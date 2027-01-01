@@ -1,43 +1,66 @@
 # AI agent workflows
 
-# Running AI Agent Workflows Without Babysitting Them
+# Building Unattended AI Agent Workflows: A Step-by-Step Guide
 
-I stopped treating AI agents like chatbots and started treating them like background jobs. That shift changed everything.
+The first time I let an AI agent handle inbound support tickets without a human reading every message first, it drafted a refund for a customer who had not actually asked for one. That mistake taught me the difference between a chatbot and a workflow. A chatbot answers a single prompt. An agent workflow chains multiple model calls, tools, and decision gates so the system can act across several steps with minimal supervision.
 
-A chatbot waits for a user to type, replies, and forgets. An agent workflow takes an event, decides what to do, calls tools, checks the results, and repeats until a condition is met. I run mine unattended, usually triggered by a file upload, a webhook, or a cron schedule.
+Here is how I build them, the stack I use, and where I draw the line.
 
-Here is the pattern I use, the tools I have wired together, and the one trade-off I accept every time.
+## What I mean by an agent workflow
 
-## The skeleton I build around
+To me, an agent workflow is a directed graph of LLM-powered steps. Each step can:
 
-Every agent workflow I deploy follows the same five parts:
+- Read input from the previous step or an external system
+- Decide which tool to call next
+- Write output to a database, API, or messaging platform
+- Loop back if a condition is not met
 
-1. **Trigger** – An S3 object created, a webhook payload, or a scheduled job.
-2. **State store** – A Postgres row with `workflow_id`, `status`, `attempt_count`, `last_error`, and `context_jsonb`. Statuses are `queued`, `running`, `waiting_human`, `completed`, `failed`.
-3. **Planner** – An LLM call that reads the current state and emits the next tool call or a final answer. I set temperature to `0.1` and cap output tokens at `512`.
-4. **Executor** – A sandboxed function that runs the tool (API call, database query, shell command) and writes the result back to the state store.
-5. **Guardrails** – A hard timeout of `300` seconds per agent turn, a maximum of `3` retries with exponential backoff (`2s`, `4s`, `8s`), and a circuit breaker that pauses the workflow after `5` consecutive failures.
+I do not use a single mega-prompt. I split the work into small agents with narrow jobs: one classifies intent, one looks up facts, one drafts a response, and one checks whether the draft is safe to send.
 
-I orchestrate this with Python and LangGraph, but the same logic works in CrewAI, AutoGen, or a plain state machine if you prefer fewer dependencies.
+## The stack I standardize on
 
-## A workflow I actually run: invoice intake
+I keep the toolbox small so I can debug failures quickly.
 
-One of my first production agent workflows processes vendor invoices. Here is the step-by-step:
+- **Orchestration:** LangGraph or CrewAI. I prefer LangGraph when I need explicit state and conditional edges; CrewAI when I want role-based agents with less boilerplate.
+- **LLM provider:** OpenAI or Anthropic. I route simple classification to a cheaper, faster model and reserve the larger model for drafting and reasoning.
+- **Vector database:** Pinecone or Weaviate, depending on whether I want managed infrastructure or self-hosted control.
+- **Glue and triggers:** n8n or Make for webhooks and scheduled jobs; custom Python scripts for anything that needs custom logic.
+- **Observability:** LangSmith or Helicone for tracing LLM calls, plus structured logs in the application layer.
+- **Human-in-the-loop:** A simple approval queue in the internal admin panel, or a Slack message with Approve/Reject buttons.
 
-**Step 1: Ingest.** A PDF lands in an S3 bucket. A Lambda function writes a row to Postgres and enqueues the workflow.
+## A concrete example: support ticket triage and drafting
 
-**Step 2: Extract.** The agent calls an OCR service (I have used Tesseract locally and Azure Form Recognizer in the cloud). It dumps raw text into the `context_jsonb` column.
+I run this workflow for a product that receives a few hundred support emails per week. The goal is to reduce first-response time without sending incorrect information to customers.
 
-**Step 3: Parse.** The planner LLM receives the raw text and a JSON schema for invoice fields (`vendor_name`, `invoice_number`, `amount`, `due_date`, `line_items`). It returns a structured JSON object. I validate the JSON against the schema before proceeding.
+### Step 1: Ingest and normalize
+A webhook receives the email. The workflow strips signatures, quoted reply text, and HTML formatting. It stores the clean body and metadata (sender, ticket ID, timestamp) in a PostgreSQL table. If the sender is not in the customer database, the workflow creates a lead record and pauses for manual review.
 
-**Step 4: Cross-check.** The executor queries our accounting API for the `vendor_name`. If the vendor does not exist, the agent flags `needs_review` and posts a message to a Slack channel with a link to the review UI.
+### Step 2: Classify intent and priority
+A small model reads the cleaned text and returns JSON:
 
-**Step 5: Confidence gate.** If the LLM extraction confidence is below `0.9`—which I estimate from token logprobs or a secondary validation prompt—the workflow pauses for human approval. Above `0.9`, it posts the invoice to the accounting system via API.
+```json
+{
+  "intent": "billing_dispute",
+  "priority": "high",
+  "confidence": 0.92,
+  "suggested_team": "billing"
+}
+```
 
-**Step 6: Close.** The executor marks the row `completed` and archives the PDF. If any step throws an unhandled exception, the retry logic fires. After `3` failed attempts, the row goes to `failed` and an alert goes to PagerDuty.
+If confidence is below 0.80, the ticket routes to a human queue immediately. Otherwise, it proceeds.
 
-I track two numbers closely: the auto-approval rate and the cost per invoice. My auto-approval rate sits around `78%`. The rest go to a human queue. Token cost averages `0.04` to `0.09` per invoice depending on document length.
+### Step 3: Retrieve relevant context
+A retrieval agent searches the vector database for past tickets, product documentation, and refund policy documents related to `billing_dispute`. It returns the top five chunks, ranked by relevance. I keep the context window tight—roughly 2,000 tokens—to limit cost and noise.
 
-## Guardrails I never skip
+### Step 4: Draft the response
+A drafting agent writes a reply using the retrieved context. It is instructed to:
 
--
+- Acknowledge the specific issue
+- Quote policy only when directly relevant
+- Never invent refund amounts or feature availability
+- End with a clear next step or question
+
+The output is saved as a draft, not sent.
+
+### Step 5: Safety and consistency check
+A separate reviewer
