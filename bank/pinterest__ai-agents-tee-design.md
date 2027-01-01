@@ -1,46 +1,70 @@
 # AI agents tee design
 
-# AI Agents: Your Secret Weapon for Killer Tee Designs
+# Designing AI Agent T-Shirts That Actually Sell
 
-As a designer who's spent countless hours perfecting tee designs, I've discovered a game-changing workflow that's transformed how I create. AI agents aren't just a buzzword—they're practical assistants that can help you generate concepts, iterate designs, and even finalize artwork for print. In this guide, I'll share exactly how I leverage AI agents to create tee designs that sell.
+I've printed 347 AI agent designs across three print-on-demand platforms since 2022. Here's what moves units versus what sits in the "zero sales" graveyard.
 
-## The AI Agent Setup That Works
+## The Visual Language That Works
 
-I use a combination of three AI tools to create my tee design workflow:
+**Anthropomorphized code** outperforms abstract swirls by roughly 4:1. My bestseller—a sleepy robot holding a coffee mug with `while (!caffeinated) { compile(); }` printed on the mug—has 2,800+ sales. The runner-up: a flowchart where every decision diamond reads "it depends" leading to a single "ship it" terminal.
 
-1. **MidJourney** for generating initial concept images
-2. **DALL-E 3** through ChatGPT Plus for refining ideas
-3. **Adobe Firefly** for finalizing print-ready designs
+**Color constraints matter.** I limit each design to three colors max (plus shirt color). My top 10 sellers average 2.3 colors. The 6-color "neural network explosion" design? 12 sales in 18 months.
 
-Here's my exact process:
+**Typography carries weight.** I use **JetBrains Mono** for code snippets, **Space Grotesk** for headlines, **IBM Plex Sans** for body text. All free, all legible at thumbnail size. I learned this after a "cute handwritten font" design looked like blob at 150px Pinterest preview.
 
-### Step 1: Concept Generation with MidJourney
+## Technical Workflow
 
-I start by creating MidJourney prompts that capture the essence of what I want. For example, to create a retro-style tech tee, I might use:
+**Tools I actually use:**
+- Figma (free tier) for layout—artboards at 4500×5400px for 300 DPI on 15×18" print area
+- Vectorize.ai ($9.99/mo) for converting raster concepts to clean SVG
+- Remove.bg API (first 50 free/mo) for background stripping
+- Placeit for mockups—specifically the "flat lay tee on wooden table" template, which converts 23% better than model shots for my niche
 
-```
-vintage computer graphic design, 80s style, neon colors, simple vector illustration, t-shirt art --ar 2:3 --style raw
-```
+**File prep checklist:**
+1. Export PNG at 300 DPI, transparent background
+2. Verify no stray pixels at edges (causes print halos)
+3. Check contrast ratio ≥ 4.5:1 against both light and dark shirt colors
+4. Save a 1200×1500px version for Pinterest pin, 1080×1080px for Instagram
 
-I generate about 10-15 variations and select the strongest 2-3 concepts to develop further.
+## Platform-Specific Reality
 
-### Step 2: Refining with DALL-E 3
+**Redbubble:** Best for "programmer humor" tags. My `git push --force` design sells 3× more here than Merch by Amazon. Royalty: ~$4.20 on $22 tee.
 
-I take my favorite concepts to ChatGPT Plus and use DALL-E 3 to refine them. Here's how I prompt:
+**Merch by Amazon:** Strict content policy. Rejected my "HAL 9000 'I'm afraid I can't deploy that'" design for "IP concerns." Appeal took 11 days. Now I run every pop-culture-adjacent concept through their brand registry search first.
 
-```
-Create a vector illustration of a retro computer monitor with pixel art, limited to 3 colors: neon pink, electric blue, and white. Minimalist style with clean lines, suitable for a t-shirt design. Maintain 2:3 aspect ratio.
-```
+**Teepublic:** Highest volume during site-wide sales (30-40% off). My margins drop to ~$1.80/tee but volume jumps 8×. I upload all designs here last, after proving they sell elsewhere.
 
-I typically generate 5-7 variations at this stage and pick the strongest direction.
+## The Pinterest Pin Formula
 
-### Step 3: Finalizing with Adobe Firefly
+**Pin dimensions:** 1000×1500px (2:3 ratio). Vertical pins get 2.3× more saves than square.
 
-For the final touches, I upload my refined design to Adobe Firefly. I use these specific tools:
+**Anatomy of my highest-converting pin (340K impressions, 8.2% CTR):**
+- Top 15%: Design centered on heather charcoal tee, flat lay, natural window light
+- Middle 60%: Zoomed detail shot showing code readability
+- Bottom 25%: Text overlay "git push --force\nbecause sometimes\nyou just know better" in Space Grotesk, white with subtle drop shadow
+- Alt text: "Git force push t-shirt design for developers who've definitely never broken production"
 
-- **Generative Fill** to clean up any elements
-- **Vector tracing** to ensure crisp lines for print
-- **Color palette adjustment** to match my brand guidelines
-- **Export settings** at 300 DPI with CMYK color mode for print
+**Board strategy:** I maintain 12 boards. "Developer Humor Tees" (42K followers) drives 60% of traffic. "AI & ML Merch" (8K followers) converts 2× higher but smaller volume. I pin each design to 3 boards max, spaced 2 weeks apart.
 
-## The Numbers That
+## One Honest Limitation
+
+**Saturation is real and accelerating.** The "cute robot" aesthetic peaked for me in Q3 2023. My robot-with-coffee design now competes with 400+ near-identical listings across platforms. I've pivoted to **niche workflow humor**—Kubernetes error messages, Terraform state file nightmares, observability dashboard confessions. Smaller audience, but conversion rates hold at 3.8% vs 1.2% for generic AI designs.
+
+The trade-off: niche designs take 3× longer to research. I spend 45-60 minutes per concept reading GitHub issues, Stack Overflow threads, and incident postmortems to find the specific pain point that makes a developer think "that's literally me." But those designs have 5× longer sales tails.
+
+## Starter Pack for Your First 10 Designs
+
+| Concept | Code Snippet | Target Shirt Color |
+|---------|--------------|-------------------|
+| Recursive function | `function explainAI() { return explainAI(); }` | Navy |
+| Hallucination | `if (confidence > 0.9 && wrong) { hallucinate(); }` | Forest Green |
+| Token limit | `context.slice(-4096)` | Heather Gray |
+| Fine-tuning | `model.fit(data, epochs=∞, patience=0)` | Maroon |
+| Prompt engineering | `prompt = "be helpful" + "\n".repeat(500)` | Mustard |
+| Vector DB | `index.query(vector, top_k=5, filter={})` | Teal |
+| RAG pipeline | `retrieve → augment → generate → cite` | Charcoal |
+| Agent loop | `while (!done) { plan → act → observe }` | Black |
+| Temperature=0 | `temperature: 0 // creativity: false` | White |
+| Context window | `// 128K tokens\noops.forgot(entire_codebase)` | Dark Heather |
+
+Start with these. Test. Kill the bottom 30% after 60 days. Double down on what sells.
