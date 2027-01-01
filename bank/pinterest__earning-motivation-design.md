@@ -1,75 +1,38 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Motivate Clicks for Automated Earning Offers
+# How I Design Earning Motivation for Automated Online Income
 
-I build Pinterest pins for automated online-earning offers by treating each pin as a tiny sales page. The goal is not to explain the whole system. The goal is to stop a scroll, communicate one outcome, and earn a click.
+I built a motivation system because my automated income flatlined when I stopped looking at it. The money kept coming in, but without a visual cue, the work felt invisible. I now design earning motivation the same way I design Pinterest pins: with a clear vertical layout, a single bold number, and a deadline-free path to the next milestone.
 
-Here is the exact design framework I use, including the tools, dimensions, and layout decisions that drive motivation.
+## My setup
 
-## 1. Start with a single outcome, not a feature
+I use three tools. Canva for the pin graphics, Google Sheets for the raw earnings log, and Notion for the dashboard where the pins live. My sheet has three columns: date, source, and amount. I do not use complex formulas. I only need the running total so I know which milestone pin to display next.
 
-A pin that says "automated income system" performs worse than a pin that names the result. I lead with what the visitor gets, not how it works.
+## The design steps
 
-Examples of headline structures I use:
-- "Make money while you sleep"
-- "Passive income from a laptop"
-- "Earn without a 9-to-5"
+**Step 1: Choose milestone amounts.**  
+I set five fixed targets: $100, $500, $1,000, $2,500, and $5,000. Each target gets its own pin. I do not add new targets until I hit the current one, which keeps the board from looking cluttered.
 
-I write the headline first, then design everything around it. If the headline does not motivate, no amount of color theory will save the pin.
+**Step 2: Create a vertical pin template.**  
+I design one base pin at 1000 x 1500 pixels. The background is a solid color with high contrast. The center holds the dollar amount in large type. Below it, I add one short phrase, such as “Next level unlocked” or “Passive income tier reached.” I duplicate this template and swap the number for each milestone.
 
-## 2. Use the standard Pinterest canvas
+**Step 3: Add a progress bar.**  
+On the dashboard pin, I include a simple bar that fills as I approach the next milestone. If I am at $320 toward the $500 pin, the bar is about 64 percent full. This visual gives me a reason to open the dashboard without checking the earnings sheet every day.
 
-I design every pin at 1000 × 1500 pixels. That 2:3 vertical ratio is the native Pinterest format, and it occupies more screen space in the feed than square or landscape images.
+**Step 4: Pin it where I work.**  
+I save the finished pins to a private Pinterest board titled “Earnings Map.” I also set the current milestone pin as my desktop background. Seeing the number while I work reminds me that the system is running, even when I am not actively managing it.
 
-Inside that canvas, I reserve:
-- Top 40 percent: headline and primary visual
-- Middle 30 percent: proof element or benefit icon
-- Bottom 30 percent: call-to-action button and URL
+**Step 5: Rotate the pin when a milestone hits.**  
+When the sheet total crosses a threshold, I swap the desktop background and dashboard image to the next pin. I archive the old one in the board so I can look back at the sequence later.
 
-This vertical stacking matches how people scroll on mobile.
+## Why this works
 
-## 3. Pick two fonts and lock the sizes
+Automated earning removes the immediate feedback of trading hours for dollars. A motivation board replaces that feedback with a visual record. The pins act as checkpoints instead of endless scrolling through a spreadsheet.
 
-I use one bold sans-serif for the headline and one clean sans-serif for supporting text. My current pair is Montserrat Bold for headlines and Open Sans Light for body copy.
+## The limitation
 
-Typical sizes on a 1000 × 1500 canvas:
-- Headline: 70 to 90 pt
-- Sub-headline: 32 to 40 pt
-- Call-to-action: 36 to 44 pt, bold
+Designing the motivation system takes upfront time that does not directly generate income. If the underlying offer or traffic source is broken, a beautiful pin will not fix it; it only makes the stall harder to ignore.
 
-I never use more than two font families on a single pin. Too many typefaces look amateur and reduce trust.
+## What to do next
 
-## 4. Color for trust and contrast
-
-I use a limited palette:
-- Background: white or very light gray
-- Headline: deep navy or charcoal
-- Accent/CTA: high-contrast yellow or orange
-- Supporting text: dark gray, not black
-
-The CTA button gets the most saturated color on the pin so the eye lands there last. I keep the background clean so the headline and button pop against the white Pinterest feed.
-
-## 5. Add one proof element
-
-Automated earning offers face skepticism. I counter that with one visual proof element per pin:
-- A laptop mockup showing a dashboard with numbers
-- A screenshot of a payment notification
-- A hand holding a phone with the app open
-
-The proof element sits below the headline and above the CTA. It does not need to show a specific dollar amount. It just needs to look like a real interface, not a stock illustration.
-
-## 6. Write the CTA as an action, not a label
-
-Bad CTA: "Learn More"
-Better CTA: "Get the Free Guide"
-Best CTA: "Start Earning Today"
-
-I place the CTA inside a rounded rectangle button in the bottom third of the pin. The button text is always larger than the surrounding body copy so it reads as the next step.
-
-## 7. Export and upload
-
-I export the final pin as a PNG at 2x resolution for sharpness on retina screens. I upload directly to Pinterest, add a keyword-rich board title, and write a description that repeats the headline outcome in plain language.
-
-## The honest limitation
-
-High-converting earning pins often look like direct-response ads. That design style can drive
+Open your earnings sheet, pick the next round number above your current total, and design one vertical pin for it. Put that pin where you will see it daily. Update it only when the number changes.
