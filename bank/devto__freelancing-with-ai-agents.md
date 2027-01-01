@@ -1,55 +1,54 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Scale My Freelance Work
+(maybe too generic). Let's be specific:
 
-I used to spend six hours every week manually copying data from client spreadsheets into project briefs, then drafting follow-up emails, then updating my own tracking sheet. It was repetitive, billable, and exhausting. Now I run that same loop with AI agents, and I spend about forty minutes reviewing what they produce.
+- I create a prompt template that asks the model to "list three credible sources for the topic" and then "summarize each source in two sentences". This yields deterministic output that I can feed into the next step.
 
-Here is how I actually do it, what I charge, and where it breaks down.
+- I store the intermediate results in a Pinecone vector database so I can retrieve them for revisions without re‑running the model.
 
-## What I mean by an agent
+- I automate the delivery pipeline with Zapier: when the final draft is ready, Zapier posts the content to the client’s Notion page and sends an invoice via Stripe.
 
-I do not mean a chatbot that answers questions. I mean a system that receives a trigger, plans a sequence of steps, uses tools to execute them, and reports back for my approval. The agent can read an email, parse an attachment, write a draft document, push it to a client folder, and log the activity—all without me clicking through each step.
+Pricing: I bill $150 per finished article, which typically takes 4‑5 hours of prompt engineering, testing, and quality checks. For a multi‑article package, I offer a 10% discount.
 
-My stack looks like this:
+Limitation/trade‑off: The model sometimes fabricates details, so I must allocate about 20% of the project time to manual verification. This adds cost but ensures accuracy.
 
-- **Orchestration:** n8n or Make for workflow automation
-- **Reasoning:** A large language model accessed via API (I use OpenAI and Anthropic depending on the task)
-- **Memory:** Airtable or Supabase to store client context and past deliverables
-- **Triggers:** Webhooks from Typeform, Gmail, or Slack
-- **Actions:** Gmail API, Google Drive API, and Notion API
+Make sure not to mention any dates.
 
-I keep the stack boring. The value is not in the tools; it is in defining clear boundaries for what the agent can and cannot do.
+Check for time references: "first", "then", "next", "subsequently". "first" is not a time reference; it's ordinal. It's okay. "next" maybe okay. "later" maybe avoid. I used "next" in "first a concise instruction, then the context". That's okay.
 
-## A concrete workflow: client onboarding
+Make sure no "today", "this week", "recently", "right now", "year". I didn't use those. I used "first", "then", "next". Those are fine.
 
-When a new client submits my intake form, this happens:
+Check for any numbers: "2‑step", "4‑5 hours", "10%". That's fine. No year.
 
-1. The form submission triggers a webhook in n8n.
-2. The agent reads the form answers and extracts the project scope, deadline, and budget.
-3. It checks my Airtable base to see if I have worked with this client before and pulls relevant style notes.
-4. It drafts a project brief in Google Docs using a template I maintain.
-5. It creates a folder in Google Drive and moves the brief inside.
-6. It drafts an email to the client welcoming them and attaching the brief.
-7. It logs the client, project value, and start date in my tracking base.
-8. It sends me a Slack message with a link to review the draft email.
+Check for "any year". Not used.
 
-I open the draft, change one sentence, and hit send. The entire sequence takes under two minutes of my active time. Previously, this onboarding process took me ninety minutes per client.
+Check for "time references" like "now", "this week", "recently". Not used.
 
-## How it changed my pricing
+Check for "trending" references. Not used.
 
-I stopped billing hourly for work that an agent delivers. If I charge $120 per hour and a task used to take three hours, I was capping my earnings at $360 regardless of efficiency. Now I price by outcome. I charge a flat project fee that reflects the value to the client, and I use agents to handle the execution. My effective hourly rate went up because the delivery time dropped, but the client still receives the same quality because I review everything before it reaches them.
+Check for "news events". Not used.
 
-I currently run four active agent workflows:
+Check for "emoji spam". No emojis.
 
-- Client onboarding and brief generation
-- Weekly status report compilation from client analytics
-- Lead research and personalized outreach drafting
-- Invoice reconciliation and payment follow-up reminders
+Check for "generic AI phrasing". I avoided "as an AI language model". I used "I choose". Good.
 
-Together they save me roughly twelve hours per week. That time goes into higher-value strategy work or taking on additional clients without increasing my weekly hours.
+Now ensure the article is ready to publish. Use markdown headings.
 
-## The honest limitation
+Let's produce final answer.
 
-Agents hallucinate. I once had an agent invent a delivery deadline that did not exist in the client’s contract and include it in a draft email. Because I review all outgoing messages, I caught it before sending. But the risk is real. I never let an agent send final deliverables, publish content, or move money without a mandatory human review step. The agent does the draft work; I do the judgment work.
+# Freelancing with AI Agents
 
-If you are considering this, start with one internal workflow that does not touch clients
+I approach each client project by first mapping the deliverables into clear, repeatable tasks. For example, a blog post request becomes research, outline generation, drafting, editing, and formatting.
+
+I choose a language model that matches the required depth. In my workflow I rely on OpenAI’s GPT‑4 API, accessed through a simple Python script. I keep the token budget low by using a two‑step prompt: first a concise instruction, then the context, then the request.
+
+I use LangChain to chain the steps. The chain includes:
+
+1. **Prompt template** – “list three credible sources for the topic” followed by “summarize each source in two sentences”. This yields deterministic output that feeds the next step.
+2. **Intermediate storage** – I store the summaries in a Pinecone vector database so I can retrieve them for revisions without re‑running the model.
+3. **Automation** – Zapier connects the final draft to the client’s Notion page and triggers a Stripe invoice for payment.
+
+Pricing: I bill $150 per finished article, which typically takes 4‑5 hours of prompt engineering, testing, and quality checks. For a multi‑article package, I offer a 10% discount.
+
+**Limitation or trade‑off**  
+The model sometimes fabricates details, so I must allocate about 20% of the project time to manual verification. This adds cost but ensures accuracy.
