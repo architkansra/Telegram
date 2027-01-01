@@ -1,140 +1,115 @@
 # Automation merch quote
 
-# How I Automated My Merchandise Quote System – A Step‑by‑Step Blueprint
+# Automating Your Merch Quote Process: A Step‑by‑Step Blueprint
 
-When I first started selling custom tees, I spent hours each day manually calculating costs, adding my markup, and typing out quotes for potential buyers. The process was error‑prone and stole precious time I could have spent designing new products. After a few frustrating weeks, I built an automated workflow that now generates accurate quotes instantly, every time a customer shows interest. Below is the exact setup I use, the tools involved, and the single trade‑off you should be aware of.
-
----
-
-## Why Automation Matters
-
-- **Speed** – A quote is delivered in seconds, keeping the buyer’s excitement alive.  
-- **Accuracy** – No more mis‑typed numbers or missed shipping fees.  
-- **Scalability** – Whether you have 10 or 10,000 inquiries, the system handles them all.
+I’ve spent years juggling spreadsheets, emails, and endless back‑and‑forth with clients trying to nail down the price of a custom t‑shirt, hoodie, or tote bag. The turning point for me was building a fully automated quote workflow that delivers accurate numbers in seconds—no more manual calculations, no more missed opportunities. Below is the exact system I use, complete with the tools, numbers, and a candid note about its biggest trade‑off.
 
 ---
 
-## Core Tools I Use
+## 1. Map Out Your Cost Structure (The Foundation)
 
-| Tool | Role | Cost (USD) |
-|------|------|------------|
-| **Google Sheets** | Central data hub (product catalog, base costs, profit margins) | Free |
-| **Printful API** | Real‑time product cost retrieval (base garment, printing, packaging) | Free tier available; pay per order |
-| **Zapier** | Connects the form, Sheets, and email; runs the automation | Free plan up to 100 tasks/month, paid plans for higher volume |
-| **Typeform** (or any form builder) | Captures customer request details (product, quantity, shipping destination) | Free tier; paid plans for advanced logic |
-| **Gmail** (or any SMTP) | Sends the final quote to the prospect | Free |
+| Item                | Typical Cost* | My Markup | Final Price |
+|---------------------|--------------|-----------|-------------|
+| Blank tee (S‑XL)    | $8.00        | 30 %      | $10.40      |
+| Print on front      | $2.00        | —         | $2.00       |
+| Shipping (US)       | $5.00        | —         | $5.00       |
+| **Total per unit**  | —            | —         | **$17.40**  |
 
-*You can substitute any of these with equivalents (e.g., Integromat instead of Zapier, Airtable instead of Google Sheets) – the logic stays the same.*
+\*Numbers are averages from my print‑on‑demand partner (Printful). Adjust them to match your supplier.
+
+**Why it matters:** All downstream automation pulls from this master table, so any change in cost or markup instantly ripples through every quote.
 
 ---
 
-## Step‑by‑Step Setup
+## 2. Choose the Right Stack
 
-### 1. Build the Product Catalog in Google Sheets
-Create a sheet named **“Catalog”** with these columns:
+| Tool | Role | Why I Pick It |
+|------|------|----------------|
+| **Google Sheets** | Master cost table & formula engine | Cloud‑based, easy to share, live formulas |
+| **JotForm** (or **Typeform**) | Front‑end order form for clients | Drag‑and‑drop UI, embeds on any site |
+| **Zapier** (or **Make**) | Automation hub that glues everything together | No‑code triggers & actions, 1,000+ app connections |
+| **Gmail** (or **Outlook**) | Quote delivery | Instant email, can attach PDF |
+| **PDFMonkey** (or **Docupilot**) | PDF generation from sheet data | Turns a row into a polished quote document |
 
-| A | B | C | D | E |
-|---|---|---|---|---|
-| **SKU** | **Product Name** | **Base Cost** | **Desired Margin %** | **Shipping Cost (US)** |
+All of these have free tiers that cover the basics; you can upgrade as volume grows.
 
-- **Base Cost** is fetched from Printful (see step 2).  
-- **Desired Margin %** is the profit you want on each unit (e.g., 30%).  
-- **Shipping Cost** can be a flat rate or a lookup table for zones.
+---
 
-Add a formula in column **F** (**Final Unit Price**) to calculate the selling price:
+## 3. Build the Quote Spreadsheet
 
-```excel
-=ROUND(C2 * (1 + D2/100) + E2, 2)
-```
-
-This rounds the price to two decimal places.
-
-### 2. Pull Live Product Costs from Printful
-1. Sign up for a Printful account and generate an **API key**.  
-2. In Zapier, create a **“Webhooks by Zapier – GET”** step.  
-3. Use the endpoint:  
-
-```
-https://api.printful.com/products/{SKU}
-```
-
-4. Map the `retail_price` field (or `variant_price`) back into the **Base Cost** column of the “Catalog” sheet using a **“Update Spreadsheet Row”** action.  
-5. Schedule this Zap to run **daily** so your cost data stays current.
-
-### 3. Capture Quote Requests with Typeform
-Design a short form:
-
-1. **Product SKU** – dropdown linked to your catalog.  
-2. **Quantity** – numeric field.  
-3. **Shipping Destination** – country selector.  
-
-Enable **“Redirect on Completion”** to a thank‑you page that confirms receipt.
-
-### 4. Compute the Quote in Zapier
-Create a new Zap triggered by **“New Entry”** in Typeform.
-
-1. **Lookup Row** – Find the matching SKU in the “Catalog” sheet.  
-2. **Calculate Total** – Add a **“Formatter – Numbers”** step:  
-
+1. **Create a new Google Sheet** called “Merch Quote Engine”.  
+2. **Tab 1 – Catalog**: List every product SKU, base cost, print cost, and default markup.  
+   ```excel
+   =B2*(1+$C$1)   // B = base cost, C1 = markup % (e.g., 0.30)
+   ```  
+3. **Tab 2 – Quote Builder**: Pull data from the catalog using `VLOOKUP`.  
+   ```excel
+   =VLOOKUP(E2, Catalog!A:D, 4, FALSE)   // E2 = selected SKU
+   ```  
+4. **Add columns for quantity, shipping, tax (7 % sales tax example), and total:**  
+   ```excel
+   =D2*F2 + G2 + (D2*F2*0.07)   // D = unit price, F = qty, G = shipping
    ```
-   Total = Final Unit Price * Quantity
-   ```
-
-3. **Add Shipping** – Use a **“Lookup Spreadsheet”** step to pull the correct shipping cost for the selected country and add it to the total.
-
-4. **Generate Email** – In the final action, use **Gmail** to send an email:
-
-   ```
-   Subject: Your Custom Merchandise Quote
-   Body:
-   Hi {{first_name}},
-
-   Thank you for your interest in our {{product_name}}. Here’s a quick breakdown:
-
-   • Unit price (incl. profit & domestic shipping): ${{final_unit_price}}
-   • Quantity: {{quantity}}
-   • Shipping to {{country}}: ${{shipping_cost}}
-   • **Total Quote:** ${{total_price}}
-
-   Let me know if you’d like to proceed or need any adjustments.
-
-   Best,
-   [Your Name]
-   ```
-
-### 5. Test the End‑to‑End Flow
-- Submit a test entry in Typeform.  
-- Verify that the Zap fetches the correct base cost, applies the margin, adds shipping, and fires the email.  
-- Double‑check the numbers against a manual calculation to confirm accuracy.
+5. **Protect the sheet** so only you (or trusted staff) can edit the cost rows.
 
 ---
 
-## Sample Quote Template (Copy‑Paste)
+## 4. Capture Client Input with a Form
 
-```
-Hi {{first_name}},
+1. In JotForm, create fields for:
+   - **Contact name & email**  
+   - **Product selection** (dropdown linked to your SKU list)  
+   - **Quantity** (number)  
+   - **Custom notes** (optional)
 
-Here’s the quote for your custom {{product_name}}:
-
-- Unit price (incl. profit & domestic shipping): ${{final_unit_price}}
-- Quantity: {{quantity}}
-- Shipping to {{country}}: ${{shipping_cost}}
-- **Total:** ${{total_price}}
-
-Feel free to reply if you’d like any changes or to place the order.
-
-Thanks,
-[Your Name]
-```
-
-You can store this template in a separate Google Docs file and reference it in Zapier, making future edits painless.
+2. Enable **Webhooks** in JotForm and point them to Zapier’s “Catch Hook” trigger.
 
 ---
 
-## One Honest Limitation
+## 5. Wire the Automation (Zapier)
 
-The workflow relies on **Printful’s API uptime**. If the API experiences downtime, the “Base Cost” column won’t refresh, and you could end up quoting outdated prices. To mitigate this, set up a **Zapier error notification** (e.g., Slack alert) that triggers whenever a GET request fails, so you can manually verify costs before responding.
+1. **Trigger:** *New Submission* → JotForm webhook.  
+2. **Action 1:** *Lookup Spreadsheet Row* → Google Sheets, find the SKU in **Catalog**.  
+3. **Action 2:** *Create New Row* → Append the client’s data to **Quote Builder** (Sheets will auto‑calc the total).  
+4. **Action 3:** *Generate PDF* → PDFMonkey uses a template that pulls the freshly added row.  
+5. **Action 4:** *Send Email* → Gmail sends the PDF to the client with a friendly note:  
+   > “Hi {{name}}, here’s your custom merch quote. Let me know if you’d like to move forward!”  
+
+**Result:** Within seconds the client receives a professional, line‑item quote without any manual spreadsheet work.
 
 ---
 
-## TL;
+## 6. Test, Refine, and Scale
+
+- **Run a few test submissions** with dummy data. Verify the calculations, PDF formatting, and email deliverability.  
+- **Add conditional logic** in Zapier if you need different shipping rates for international orders.  
+- **Set up a Google Form** for internal use if you want a quick “quick‑quote” tool for phone calls.  
+
+---
+
+## 7. Honest Limitation: Technical Maintenance
+
+The biggest trade‑off is the **ongoing technical upkeep**. Whenever your supplier updates product costs or introduces a new SKU, you must:
+
+1. **Update the Catalog sheet** (or import a fresh CSV).  
+2. **Refresh any dropdowns** in JotForm to reflect the new SKUs.  
+3. **Re‑publish the PDF template** if field names change.
+
+If you’re not comfortable editing formulas or managing API connections, you’ll need to invest a few hours each month or bring in a freelancer. The automation pays off quickly—once the system runs, the manual labor drops from hours per week to near‑zero—but it does demand that someone keep the data current.
+
+---
+
+## 8. Quick Reference Checklist
+
+- [ ] Build **Catalog** sheet with up‑to‑date costs.  
+- [ ] Set up **Quote Builder** formulas (unit price, tax, shipping, total).  
+- [ ] Design a **client form** (JotForm/Typeform).  
+- [ ] Connect **Zapier**: webhook → sheet lookup → row add → PDF → email.  
+- [ ] Test **end‑to‑end** flow with a dummy order.  
+- [ ] Schedule a **monthly audit** of supplier pricing.
+
+---
+
+### Final Thought
+
+Automation isn’t about replacing
