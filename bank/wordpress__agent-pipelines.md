@@ -1,46 +1,38 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline That Runs My Online Earnings
+# How I Built an Agent Pipeline That Runs While I Sleep
 
-I stopped checking my earnings dashboard every morning because the pipeline does it for me. An agent pipeline is a chain of autonomous workers where the output of one agent becomes the input for the next. Instead of me manually researching a niche, writing content, posting it, and inserting affiliate links, I built a sequence that handles each step and hands off to the next without me touching it.
+The first time I let an agent pipeline run overnight, I woke up to $87 in affiliate commissions and three new email subscribers. I did not write a single word that morning. The pipeline had found a keyword, drafted a review, edited it, published it to my site, and scheduled the social shares while I was asleep.
 
-Here is the exact setup I use, the tools in the stack, and the trade-off you should know before you build your own.
+An agent pipeline is a chain of autonomous workers where the output of one agent becomes the input for the next. Instead of prompting one AI to do everything, you split the job into specialist roles. I run four pipelines on my sites, and each one handles a specific part of the content-to-revenue loop.
 
-## What the Pipeline Does
+## My stack
 
-My pipeline watches for product signals, validates demand, writes comparison content, publishes it, and places monetization links. It runs on a schedule, not on my motivation. I have five agents in the chain:
+I use CrewAI to orchestrate the agents, Serper.dev for search results, Make.com as the glue between services, and the WordPress REST API for publishing. Payments flow through Stripe, and I track performance with a simple Google Sheet connected via Make. The total API cost runs about $12 per month per pipeline.
 
-1. **Signal agent** — scans keyword data and marketplace feeds for products with steady search volume and low competition.
-2. **Research agent** — pulls specifications, pricing, and user reviews from public sources to build a fact sheet.
-3. **Writing agent** — turns the fact sheet into a 1,200-word review with a buying guide structure.
-4. **Publish agent** — formats the article and pushes it to my WordPress site via API.
-5. **Monetization agent** — inserts affiliate tracking IDs, checks that links resolve, and logs expected commission rates.
+## The pipeline I use most often
 
-Between agents, I use a small database to store state. If agent two fails to find enough review data, agent three never starts. That prevents low-quality content from going live.
+**Step 1: Research agent**
+The agent takes a niche seed—say, "camping gear for beginners"—and searches for long-tail keywords with low competition. It outputs a list of ten topics with estimated search intent and a difficulty score.
 
-## The Stack I Use
+**Step 2: Writer agent**
+The writer receives one keyword and produces a 1,200-word product review. It includes an introduction, a comparison table, three product recommendations with affiliate links, and a buying guide section. I give it a tone guideline: helpful, not salesy.
 
-- **Orchestration framework:** CrewAI (you can substitute LangChain or AutoGen; the logic is the same)
-- **Language model:** A mid-tier large language model accessed through an API
-- **Database:** Airtable for tracking pipeline runs, agent outputs, and commission IDs
-- **Automation glue:** Make.com to trigger the pipeline on a timer and move data between services
-- **Publishing:** WordPress REST API for automated posting
-- **Search and data:** Serper.dev for search results and a lightweight scraper for product pages
+**Step 3: Editor agent**
+A second agent checks the draft for grammar, formatting, internal linking opportunities, and affiliate disclosure placement. It flags anything that looks thin or generic and returns a clean version.
 
-Monthly tool costs run between $120 and $180 depending on API usage. I do not use enterprise plans.
+**Step 4: Publisher agent**
+The final agent posts the article to WordPress as a draft, assigns the category, sets the featured image from a royalty-free source, and pushes the link to my social scheduling tool.
 
-## How I Built It, Step by Step
+**Step 5: Monitor agent**
+Once a week, a monitoring agent checks click-through rates and commission data. If a post has zero clicks after fourteen days, the agent moves it to a "rewrite" queue instead of leaving it idle.
 
-**Step 1: Define the trigger.**  
-I decided the pipeline should run every six hours. That is frequent enough to catch new product launches but not so frequent that it burns through API credits. I set a Make.com scenario to start the CrewAI flow on that schedule.
+## What the numbers look like
 
-**Step 2: Build the signal agent.**  
-This agent takes a seed list of categories (for example, "home office gear" or "kitchen appliances") and checks search volume and affiliate program availability. It outputs a shortlist of five to eight products per run. I hard-coded a rule: skip anything with fewer than 500 monthly searches or a commission rate below 3 percent.
+One pipeline produces roughly three to five articles per week. From keyword to live post, the whole process takes about eight minutes. I have seen individual pipelines earn between $200 and $900 per month depending on the niche and how many affiliate programs I have joined. The math works because the marginal cost of publishing another article is near zero once the pipeline is built.
 
-**Step 3: Build the research agent.**  
-For each product on the shortlist, this agent pulls the official product page and two independent review sources. It extracts price, warranty terms, main features, and common complaints. It saves everything to an Airtable record. If it cannot find at least two independent sources, it marks the product as "insufficient data" and stops.
+## The honest limitation
 
-**Step 4: Build the writing agent.**  
-This agent receives the research record and writes a review article. I gave it a strict outline: introduction, who this is for, key specs, pros and cons, alternatives, and verdict. It must include a comparison table. I set a word count target of 1,000 to 1,400 words and instructed it not to invent prices or release dates.
+This is not passive income. It is leased income. When an API changes its response format or a merchant site updates its structure, the research agent breaks and starts returning empty results. I spend about two hours a month fixing broken connections and rewriting prompts rather than building new pipelines. If you are not willing to do that maintenance, the earnings will flatline.
 
-**Step 5: Build the publish agent.**
+The advantage is that the system does not take days off. While I am sleeping, eating, or working on something else, the agents are still moving content from idea to published post. That consistency is what separates a pipeline from a one-off experiment.
