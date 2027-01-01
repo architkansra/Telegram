@@ -1,45 +1,53 @@
 # Content automation
 
-# How I Cut Content Production Time by 78% Without Losing Quality
+# My Content Automation System for Niche Sites
 
-I used to spend 12 hours writing a single pillar article. Now the same output takes me 2.6 hours. The difference isn't AI doing the work for me—it's a specific automation pipeline I built over 18 months of trial and error.
+I used to write every article by hand. That worked until I needed to publish more than four pieces a week while keeping up with client work. The bottleneck was always the blank page.
 
-## The Pipeline That Actually Works
+I built a content automation system that handles research, drafting, and publishing. It does not write and publish on its own without supervision, but it removes the slowest parts of production. Here is exactly how it works, what it costs, and where it falls short.
 
-**Stage 1: Research Aggregation (15 minutes)**
-I feed 3-5 competitor URLs into a custom Python script that pulls their H2s, word counts, and internal link structures. The script outputs a CSV with content gaps highlighted. Cost: $0. Runs locally.
+## The stack I use
 
-**Stage 2: Outline Generation (10 minutes)**
-I paste the CSV into a Notion database with a templated prompt block. The prompt forces the model to structure sections by search intent clusters, not just keywords. I review and reorder—this is the only creative decision point that can't be automated.
+I keep the tool stack small so nothing breaks when one service changes its pricing.
 
-**Stage 3: Section Drafting (90 minutes)**
-Each H2 gets its own prompt context: target word count, required data points, tone constraints. I run these in batches of 3 through a Make.com scenario that logs outputs to Google Docs. First-pass quality is ~70% publishable.
+- **Airtable**: keyword queue and content calendar
+- **Make.com**: automation glue between Airtable, the AI writer, and WordPress
+- **Claude**: article drafts
+- **Surfer SEO**: content briefs and optimization scoring
+- **WordPress**: final publishing platform
 
-**Stage 4: Fact Insertion (20 minutes)**
-A separate script cross-references every statistic claim against my verified source library (2,400+ entries in Airtable). Unverified claims get flagged red. I manually verify or cut them.
+The monthly cost runs about $78 across these tools. I treat that as a fixed production expense, not an experiment.
 
-**Stage 5: Polish Pass (45 minutes)**
-I read once for flow, once for accuracy. No AI editing tools—they flatten voice. Total: 2 hours 40 minutes.
+## The workflow, step by step
 
-## Tools I Actually Pay For
+**Step 1: Batch keyword research**
 
-- **Make.com** ($29/mo) — orchestrates the batch drafting
-- **Airtable** ($20/mo) — source library with verification status
-- **Custom Python scripts** — hosted on a $5 DigitalOcean droplet
-- **Notion** (free tier) — outline database and prompt templates
+I spend one block of time pulling 20 keywords at once. I look for terms with search volume above 500 and competition I can realistically rank for. Each row in Airtable gets the keyword, target word count, and primary intent. I do not add keywords one at a time as I think of them. Batching keeps the automation fed for weeks.
 
-Total monthly cost: $54. Compared to the $2,200/mo I used to pay a content agency.
+**Step 2: Generate briefs automatically**
 
-## The Honest Trade-Off
+When a row moves to "Ready to brief," Make.com sends the keyword to Surfer SEO and pulls back the outline structure, suggested headings, and NLP terms to include. The brief lands back in Airtable. I glance at it to make sure the outline makes sense for a human reader, then flip the status to "Drafting."
 
-This system fails on topics requiring original reporting or proprietary data. I tried automating a case study series last quarter—the output was structurally sound but hollow. Readers noticed. Comments dropped 60%. I now keep 30% of my calendar for pure manual writing on high-stakes pieces.
+**Step 3: AI draft generation**
 
-## What Broke During Testing
+Make.com sends the brief to Claude with a prompt that specifies tone, word count, and formatting requirements. The model returns a first draft of roughly 1,000 to 1,400 words. I do not publish this draft. I read it once, fix any factual errors, add a personal example or two, and rewrite the introduction so it does not sound like a generic encyclopedia entry.
 
-- **Batch sizes over 5 sections** — context drift makes later sections generic
-- **Single-prompt full drafts** — hallucination rate hits 40%+ on technical topics
-- **Skipping the fact-insertion stage** — published 3 incorrect stats before catching it
+Editing takes me about 12 to 18 minutes per article. That is the only manual writing step left in the process.
 
-## If You're Starting Today
+**Step 4: Auto-publish to WordPress**
 
-Build the source library first. Not the prompts, not the automation. A verified fact database compounds. My first 500 entries took 40 hours. Now I add 20/week in 30 minutes. That library is the only moat this system has.
+Once I mark an article as "Edited," Make.com pushes the title, body text, headings, and meta description directly to WordPress as a draft post. I log into WordPress, add a featured image, set the category, and hit schedule. From keyword to scheduled post, the active work is under 20 minutes per piece.
+
+## What this produces
+
+At steady state, I publish 12 to 16 articles per month across three niche sites. Before automation, I was lucky to publish six. The extra volume means more indexed pages, more long-tail traffic, and more affiliate clicks without hiring a writer.
+
+The math works out to roughly $5 to $6 in tool costs per published article, not counting my editing time. At my freelance rate, that editing time is expensive, but it is still cheaper than paying a subject-matter expert to write from scratch.
+
+## The honest limitation
+
+Automation flattens voice. If every article is built from the same brief template and edited by the same person, the site starts to sound consistent but generic. Readers can tell when there is no strong opinion behind the words. I trade some personality for volume, and I have to manually rewrite the introduction and conclusion of almost every piece to keep the site from feeling like a content farm.
+
+## Bottom line
+
+Content automation is a force multiplier, not a replacement for judgment. The system
