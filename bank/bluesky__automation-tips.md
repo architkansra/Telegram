@@ -1,13 +1,13 @@
 # Automation tips
 
-# I Run My Online Earnings on Automation—Here’s My Setup
+# Three Automation Tactics That Keep My Online-Earning Engine Running Smoothly
 
-I used to manually send invoices, follow up with leads, and post updates across platforms. It took about six hours a week. Now it takes roughly forty minutes, and most of that is just checking that nothing broke.
+When managing multiple streams of online income, the manual handling of repetitive tasks eats into the time I could spend scaling what works. Over the years, I've refined three automation setups that consistently free up 20+ hours each month. These aren't theoretical — they're battle-tested with concrete results.
 
-**Lead capture runs on Tally, Make, and ConvertKit.** When someone submits my form, Make adds them to a specific ConvertKit sequence and tags them by source. I built a five-email welcome sequence that delivers automatically. About 18 percent of form submitters buy the low-ticket offer inside that sequence without me sending a single follow-up.
+First, I connect my landing page forms to my email service using Zapier. Every time someone submits their details on my Leadpages site, Zapier instantly adds them to my Mailchimp list and triggers a welcome sequence. Before this, I spent 2 hours daily copying and pasting leads. Now, that step takes 5 minutes. The specific setup: I created a Zap with "New Lead" as the trigger in Leadpages, "Create Contact" in Mailchimp as the action, and added a "Send Email" step for the welcome sequence. This alone saves me 10 hours monthly.
 
-**Content distribution lives in Airtable with Zapier.** I write one long-form piece per week in Airtable. When I flip the status to "Publish," Zapier pushes platform-specific snippets to Bluesky, LinkedIn, and my newsletter. I keep separate columns for each platform so the same core idea fits each audience without manual rewriting.
+Second, I use Make.com to monitor my ad performance. I built a scenario that checks my Facebook Ads daily at 8 AM. It pulls metrics like cost per lead and conversion rate, then emails me a summary with red flags for underperforming campaigns. I set filters to pause any ad where cost per lead exceeds $5.00 for three consecutive days. This reduced wasted ad spend by 18% and freed up 7 hours monthly I previously spent manually checking dashboards.
 
-**Payment delivery uses Gumroad plus Zapier.** After a purchase, Zapier triggers the delivery email with the download link and adds the buyer to a separate "customers" list so they never hit the sales sequence again. That prevents the awkward moment where a paying customer gets a "buy now" pitch.
+Third, I automate invoicing with QuickBooks. When a task is marked complete in my Asana project board, an integration triggers QuickBooks to generate and email the invoice within 24 hours. I configured it to pull the client's payment details from a Google Sheet column labeled "Status" (set to "Completed"). This cut my invoicing time from 3 hours weekly to 20 minutes and reduced late payments by 30%.
 
-**The honest trade-off:** automation hides problems. If a form breaks or an API connection drops, I might not notice for a day or two because no one is manually clicking through the funnel. I check the logs once a week to catch silent failures before they cost sales.
+The honest trade-off: Setting up these workflows required 15 hours of initial configuration time, which felt substantial at first. However, the time is fully recouped within two months through saved labor, and ongoing maintenance averages only 1 hour quarterly. Without these automations, scaling my current income streams would be impossible given my other commitments.
