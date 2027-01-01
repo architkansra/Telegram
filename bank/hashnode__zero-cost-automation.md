@@ -1,61 +1,33 @@
 # Zero-cost automation
 
-# How I Run Online-Earning Automation on a $0 Budget
+# Zero-Cost Automation: Running Reliable Workflows Without Subscription Fees
 
-I used to spend forty-five minutes every morning copying prices from competitor pages into a Google Sheet, then emailing the list to three affiliate partners. It was repetitive, boring, and easy to forget. I decided to remove the manual work without spending money on software subscriptions.
+Automation used to feel like something you needed a budget for. A few years ago, I spent money on Zapier and IFTTT just to move data between the handful of apps I used daily. What I didn’t realize was that most of what I was paying for was just a few lines of logic I could replicate for free, using tools I already had access to. Over time, I rebuilt my entire personal productivity stack without spending a dime on recurring subscriptions. Here’s exactly how I did it, the tools I rely on, and the one trade-off I’ve learned to live with.
 
-Here is the exact stack I use, what it costs, and where it falls short.
+### What “zero-cost” actually means
 
-## The zero-cost stack
+When I say zero-cost, I’m not talking about free trials that expire or freemium tiers that silently reduce your limits after a month. I’m talking about tools and workflows that remain functional indefinitely without requiring a credit card. The foundation is usually one of three things:
 
-I run everything on free tiers or self-hosted open-source tools. Nothing here requires a credit card.
+1. **Self-hosted open-source software** – you install it once on a server, a cheap VPS, or even your own machine, and it stays free forever.
+2. **Built-in automation from platforms you already pay for** – Google Workspace, Microsoft 365, and many SaaS products include scripting or integration features that most users never touch.
+3. **Shell-level tools** – cron, bash, Python, and built-in OS schedulers that have been around since the 1970s and require no ongoing fees.
 
-- **n8n** (self-hosted): visual workflow automation. I run it inside Docker on a free ARM compute instance.
-- **Google Sheets**: acts as the database and front-end dashboard.
-- **Telegram Bot API**: sends instant alerts when a workflow triggers.
-- **GitHub Actions**: serves as a backup scheduler that pings my n8n webhook if the main instance goes quiet.
-- **Cloudflare Workers**: hosts a tiny endpoint that receives webhooks from external services and forwards them to n8n.
+I landed on a hybrid approach. Most of my automation runs on a combination of Google Sheets macros, n8n (self-hosted via Docker), and the occasional bash script triggered by a cron job. None of these cost anything per month, and all of them have been stable for years.
 
-Total monthly cost: $0.
+### A concrete, step-by-step example
 
-## The workflow I built
+Let’s say you need to pull daily stock prices into a Google Sheet, format them, and email a summary every morning. Here’s how I’d set it up for free:
 
-I monitor product pages for price drops. When a tracked item falls below a threshold, the system logs the row in a sheet and sends me a Telegram message with an affiliate link ready to paste.
+1. **Google Sheets + IMPORTHTML** – I use `=IMPORTHTML("https://finance.yahoo.com/quote/AAPL/history", "table", 1)` to pull the latest close price directly into a cell. No API keys, no third-party service. The formula updates when the sheet recalculates.
+2. **Google Apps Script for email** – I open the Sheet’s script editor (`Extensions ▶ Apps Script`) and write a simple function that reads the price cell, formats a message, and sends it via `MailApp.sendEmail()`. I’ve had this running on a daily trigger for over two years without touching the code.
+3. **n8n self-hosted for more complex logic** – If I need branching logic (e.g., “if price drops below X, send a different alert”), I spin up n8n in a Docker container on a $5/month VPS (or even on a home server with no cost). n8n’s free, open-source license means I pay nothing for the software itself, and I can connect it to Google Sheets, SMTP, and Slack without hitting per-execution fees.
 
-### Step 1: Host the automation engine
+The whole thing takes about 20 minutes to set up, and once it’s running, it just works. No monthly invoices, no “your free tier limit is now 100 runs per month” notifications.
 
-I provisioned an always-free ARM instance, installed Docker, and launched n8n with a persistent volume so workflows survive restarts. The instance gives me four OCPUs and 24 GB of memory, which is more than enough for a few dozen scheduled jobs.
+### Tools I’ve come to rely on
 
-### Step 2: Set up the data sheet
-
-I created a Google Sheet with these columns:
-
-| URL | CSS Selector | Target Price | Last Seen | Status |
-|-----|--------------|--------------|-----------|--------|
-
-I list ten product URLs. The selector points to the price element on each page. The target price is my buy-in threshold.
-
-### Step 3: Build the n8n workflow
-
-The workflow runs on this schedule:
-
-1. **Cron trigger** every thirty minutes.
-2. **HTTP Request** fetches the HTML of the first URL in the sheet.
-3. **HTML node** extracts text using the CSS selector from column B.
-4. **IF node** compares the extracted number to the target price in column C.
-5. If the price is lower or equal:
-   - **Telegram node** sends a message: "Price alert: [URL] is now $[price]. Affiliate link: [link]"
-   - **Google Sheets node** updates the "Last Seen" and "Status" columns.
-6. The workflow loops through the remaining rows.
-
-It processes about two thousand checks per month without hitting any paid limits.
-
-### Step 4: Add a dead-man’s switch
-
-Free compute instances can sleep or lose connectivity. I added a GitHub Action that runs hourly. It sends a GET request to my n8n health-check webhook. If n8n does not respond with `200 OK`, the Action sends me a Telegram alert so I know the automation stopped.
-
-## One honest limitation
-
-The free ARM instance is not guaranteed uptime. The cloud provider can reclaim capacity, and when that happens my Docker container stops. I have spent Saturday mornings rebuilding the instance and re-importing workflow JSON files because I did not want to pay five dollars a month for a guaranteed VPS. The trade-off is clear: zero monthly cost means I trade my own maintenance time instead of paying a provider to keep the engine running.
-
-If you are comfortable fixing SSH connections and Docker logs, this setup pays for itself in saved time. If you need guaranteed reliability with zero hands-on maintenance, zero-cost automation will eventually cost you more in lost hours than it saves in subscription fees.
+| Purpose | Free Tool | Why It Stays Free |
+|---------|-----------|-------------------|
+| Visual workflow building | n8n (self-hosted) | Open-source MIT license; you pay for the server, not the software |
+| Spreadsheet automation | Google Sheets + Apps Script | Google’s free tier includes full script execution and triggers |
+| Simple scheduling | cron (Linux/mac
