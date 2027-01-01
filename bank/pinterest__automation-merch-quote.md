@@ -2,21 +2,24 @@
 
 # Automating Merch Quote Pins for Pinterest
 
-I stopped designing merch quote pins one by one after I realized I was spending four hours on a single batch of twenty images. Now I run the same batch in under thirty minutes using a repeatable setup. The output goes straight to Pinterest as design pins that link to product listings.
+I sell print-on-demand merch built around short quotes, and Pinterest is my main traffic source. Instead of designing every pin by hand, I built an assembly line that turns a quote into a pin-ready image, a product mockup, and a scheduled post in about ninety seconds.
 
-## The setup
+Here is the exact workflow I use.
 
-I use a Google Sheet with three columns: Quote, Author, and Source. I keep 200 quotes in there at any time, mixing public-domain lines with original short phrases I write myself. Each row is one potential product.
+## Step 1: Keep a quote bank
+I maintain a spreadsheet with three columns: quote text, author attribution, and niche tag. I only use quotes that are in the public domain or that I write myself. A batch of fifty quotes takes me one afternoon to source and format.
 
-For the design file, I build one master template in Canva at 1000 by 1500 pixels, which is Pinterest’s standard 2:3 vertical ratio. I lock the background color, set the font pairing (Montserrat bold for the quote, Lora italic for the author), and create two text boxes that will pull data from the sheet. I leave a clean margin at the bottom so the Pinterest interface doesn’t cover the call-to-action text.
+## Step 2: Design once, replicate many times
+I build a single template in Canva at 1000 x 1500 pixels, which is the standard vertical pin ratio. The layout has a locked background color, one headline font for the quote, and a smaller sub-font for attribution. I use Canva’s bulk-create feature to import the spreadsheet and generate fifty unique images at once. Each image gets a slight background color shift by niche so the grid does not look identical on a Pinterest board.
 
-## The automation workflow
+## Step 3: Create the merch listing
+I export the best-performing designs from the batch and upload them to Printful as custom apparel and wall art. I set a base markup that lands me between twelve and eighteen dollars in profit per sale after production and shipping costs. The product title and description pull directly from the quote text so the listing matches the pin.
 
-1. **Import the data.** I open Canva’s Bulk Create tool, upload my Google Sheet, and map the Quote column to the main text box and the Author column to the signature text box.
-2. **Generate the batch.** I select 50 rows, click generate, and Canva produces 50 unique pin images in one pass. Each image keeps the same layout but swaps in the different quote and author.
-3. **Review and export.** I scroll through the generated set to catch any awkward line breaks or long quotes that crowd the edges. I export the approved files as PNGs.
-4. **Upload to Pinterest.** I upload the images in groups of ten, write keyword-rich titles and descriptions for each, and attach the link to the matching product listing—usually a t-shirt, poster, or mug in a print-on-demand shop.
+## Step 4: Push to Pinterest
+I connect the store to Pinterest and schedule the pins using Tailwind. I space them three to four days apart per niche board. A typical board holds twenty to thirty pins before I rotate in a new batch. I track outbound clicks in Pinterest Analytics; a healthy quote pin averages two to four clicks per thousand impressions.
 
 ## One honest limitation
+The system relies on visual repetition. If I run the same layout too many times without changing fonts, colors, or image ratios, Pinterest surfaces the pins less often. I have to retire a template after about six weeks and build a new one, which means the automation saves time but does not eliminate design work entirely.
 
-The trade-off is visual sameness. Because every pin uses the same locked template, the batch can look repetitive if a follower sees several in a row. I mitigate this by rotating background colors every ten designs and changing the font pairing once a month, but the system favors speed over unique illustration.
+## The numbers
+Fifty quotes produce fifty pins and roughly ten to fifteen active listings. After the initial setup, maintaining the pipeline takes me about two hours per week, mostly answering customer messages and refreshing underperforming pins. The rest runs without me opening a design file.
