@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The promise of AI in 2027 - Financial Times",
+    "topic": "axis direct 2027 stock picks",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -186,7 +186,8 @@
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798810888.9647787,
     "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798811058.724705,
     "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432,
-    "the-promise-of-ai-in-2027-financial-times": 1798811668.8459852
+    "the-promise-of-ai-in-2027-financial-times": 1798811668.8459852,
+    "axis-direct-2027-stock-picks": 1798811878.1433244
   },
   "warmup": {
     "last_run": "2027-01-01 12:14",

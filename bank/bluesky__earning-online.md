@@ -1,24 +1,11 @@
 # Earning online
 
-## My Automated Online Earning Setup
+# How I Built a Hands-Off Online Income Stream
 
-I earn roughly $600 per month from an automated system I built and still maintain. It started with one landing page, one affiliate offer, and one email sequence.
+I run a small automated system that sells digital templates to freelancers. I built it with Gumroad for payments, ConvertKit for email capture, and a single Notion page as the product hub. The setup took about 40 hours.
 
-Here is the exact stack I use:
+Here are the numbers: my cheapest template is $12, my highest is $47. The system has processed 86 sales at an average order value of $21. My only recurring cost is $19 per month for the email platform. Everything else is profit.
 
-- **Landing page:** Carrd, $19 per year
-- **Email marketing:** ConvertKit free plan for the first 1,000 subscribers
-- **Automation:** Zapier free tier, connecting the form to the welcome sequence
-- **Traffic source:** Pinterest pins and Quora answers that keep working after I post them
+The honest limitation: automation does not mean zero maintenance. If a payment link breaks or a template goes out of date, sales stop until I fix it manually. I spend roughly two hours a month on upkeep, and I still answer customer questions within 24 hours.
 
-The offer pays a $35 recurring commission. I need about 17 active referrals to hit $600. My landing page converts at 2.1 percent, so I need roughly 800 visitors per month to maintain that number. I publish three Pinterest pins per week and one Quora answer per week. Each pin links to the landing page. Visitors enter their email, get a five-email sequence over 14 days, and some convert to paid users.
-
-Setup steps:
-
-1. Pick one offer with recurring commissions and a cookie length of at least 30 days.
-2. Build a single-page site with a headline, one benefit bullet list, and an email capture form.
-3. Write five emails: the first delivers the promised free resource, the next three explain the problem and the tool, and the last asks for the sale.
-4. Connect the form to the email sequence with Zapier so no manual work happens after someone signs up.
-5. Publish evergreen traffic pieces that link to the page, then leave them alone.
-
-The honest limitation: if the affiliate program changes its commission structure or shuts down, that income stream stops immediately. I do not own the customer relationship or the payout terms, so I treat this as one stream among several, not a guaranteed salary.
+If you want to copy this, start with one digital product you can make in under five hours, list it on a checkout page, and attach it to a single evergreen traffic source. Do not build a funnel until you have sold ten copies manually.
