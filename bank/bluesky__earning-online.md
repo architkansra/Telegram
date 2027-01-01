@@ -1,22 +1,16 @@
 # Earning online
 
-# How I Built a $500/Month Affiliate Site in 90 Days
+# The Automated Side Stream I Run
 
-I started with a $12‑per‑month shared hosting plan from HostGator and installed WordPress using the one‑click installer. For keyword research I relied on Ahrefs’ “Keywords Explorer” (monthly cost $99) and filtered for terms with a keyword difficulty under 20 and a search volume above 1,000. I chose a niche—budget home‑office gear—and mapped out 30 article topics in a spreadsheet.
+I sell a single digital product for $27 through a three-email sequence. I built it in one weekend using Notion to create the product, Gumroad to handle delivery, and MailerLite’s free tier to send the emails. The landing page is a plain Carrd site with one headline, one bullet list of what’s inside, and a buy button.
 
-**Content production**  
-- Wrote 30 pillar posts (1,500–2,000 words each) in 6 weeks, outsourcing the first 10 to a freelance writer at $0.04 per word (total $600).  
-- Added comparison tables, product images from the Amazon Associates API, and internal links to keep dwell time high.  
-- Optimized on‑page SEO with Yoast: target keyword in title, first 100 words, H2, and image alt text.
+Here is the exact setup:
 
-**Monetization**  
-- Joined Amazon Associates (4 % commission on most categories) and added two higher‑paying programs: ShareASale (average 8 % on office chairs) and CJ Affiliate (10 % on ergonomic keyboards).  
-- Placed three affiliate links per article: one in the intro, one in a “Best Pick” box, one in the conclusion.
+1. **Product.** One Notion template, exported as a PDF and duplicated into a Gumroad product. No software to maintain, no inventory.
+2. **Traffic source.** One evergreen guide I wrote that ranks for a specific search phrase. I update the guide once per quarter and link to the product at the end.
+3. **Funnel.** Visitors enter their email to get a free checklist. MailerLite sends the checklist immediately, then follows up with two more emails spaced three days apart. The third email links to the $27 product.
+4. **Automation.** Gumroad delivers the file instantly after purchase. I do not touch orders.
 
-**Traffic growth**  
-- Submitted the sitemap to Google Search Console on day 1.  
-- Built 15 backlinks through guest posts on niche blogs (cost $50 each) and 10 resource‑page links via HARO pitches.  
-- By day 70 the site averaged 2,200 organic sessions per month; revenue hit $480. By day 90 it crossed $520.
+It took about six weeks to make the first sale. Now it consistently brings in between $80 and $220 per month, depending on how much search traffic the guide gets. I spend roughly two hours a month on it.
 
-**Limitation**  
-The model depends on continuous content refreshes—product prices change, new models launch, and older posts lose rankings if not updated every 4–6 months. That ongoing maintenance eats roughly 5 hours a week, which can be a bottleneck if you’re juggling multiple projects.
+The honest trade-off is that automation decays. Search rankings drift, email open rates drop, and Gumroad occasionally changes its checkout flow. If I leave it alone for three months, income flatlines. It is passive only as long as I keep the one guide and the email sequence maintained.
