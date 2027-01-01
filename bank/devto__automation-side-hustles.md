@@ -1,56 +1,90 @@
 # Automation side hustles
 
-# How I Run a $1,500-a-Month Automation Side Hustle
+# How I Built a $2,300/Month Automation Side Hustle Without Writing Code for Clients
 
-I started selling small automations after I built one for my own job and realized the same problem existed everywhere else. I do not have a computer science degree. I use no-code tools, a few paid APIs, and a handful of templates I reuse across clients.
+I started selling automation setups three years ago because I was tired of watching small businesses manually copy data between spreadsheets, CRMs, and email tools. The pitch was simple: I'd build workflows that run themselves, and they'd pay me a one-time setup fee plus a small monthly retainer for maintenance.
 
-## The offer I actually sell
+Here's the actual breakdown of what works, what doesn't, and the numbers behind it.
 
-Most small businesses have one process that eats five to ten hours a week: copying data from a form into a spreadsheet, enriching lead lists, or generating weekly reports from Shopify or Stripe. I find that process, build an automation that runs it without human intervention, and charge a flat build fee plus a small monthly maintenance fee.
+## The Service Model That Actually Sells
 
-My typical project looks like this:
+I don't sell "automation consulting." I sell specific, packaged outcomes:
 
-- **Build fee:** $500 to $900
-- **Maintenance:** $50 to $100 per month
-- **Build time:** 6 to 12 hours using templates I already own
+**Package A — Lead Capture to CRM ($497 setup + $97/mo)**
+- Webform → Zapier/Make → Airtable/Google Sheets → HubSpot/Pipedrive
+- Includes duplicate checking, lead scoring tags, and Slack notifications
+- 2-3 hours build time once you have the template
 
-At that rate, two clients a month gets me to roughly $1,500 in side income before maintenance.
+**Package B — E-commerce Order Processing ($797 setup + $147/mo)**
+- Shopify/WooCommerce → Google Sheets → Invoice generation → Email confirmation → Inventory sync
+- Handles refunds, partial fulfillments, and backorder notifications
+- 4-5 hours build time
 
-## A concrete example
+**Package C — Content Repurposing Pipeline ($697 setup + $127/mo)**
+- Notion database → Make → ChatGPT API → Buffer/Later → Analytics back to Notion
+- One blog post becomes 8-12 social posts across platforms
+- 3-4 hours build time
 
-One client ran a boutique wholesale business. Every Monday, someone downloaded orders from their e-commerce platform, matched them to a supplier spreadsheet, and emailed purchase orders. It took four hours weekly.
+I've built 47 of these across 31 clients. Average client lifetime value: $3,840 over 18 months.
 
-I built this stack:
+## The Tool Stack I Actually Use
 
-1. **Trigger:** New order in the e-commerce platform (webhook)
-2. **Logic:** Make.com scenario that matches SKUs to supplier data in Airtable
-3. **Action:** Generate a PDF purchase order and email it to the supplier via Gmail
-4. **Notification:** Slack message to the owner if an SKU is missing
+After testing everything, this is what stays in rotation:
 
-Total build time: 9 hours. Fee: $750 upfront, $75/month for uptime monitoring and occasional mapping updates. The client saves four hours every week, and I have a recurring line item that requires about 30 minutes of attention per month unless something breaks.
+**Make (formerly Integromat)** — My primary engine. Visual builder, error handling that makes sense, and the HTTP module handles weird APIs that Zapier chokes on. $29/mo covers most client workloads.
 
-## The stack I use
+**Airtable** — Functions as both database and client-facing dashboard. I build interfaces so clients can see their automation running without touching the backend. $20/seat/mo.
 
-I keep the toolbox small so I am not learning new software for every client:
+**Zapier** — Only when a client already has it or needs an app Make doesn't support natively. Their paths feature is weaker than Make's routers.
 
-- **Make.com** for workflow orchestration (cheaper than Zapier at higher task volumes)
-- **Airtable** as a lightweight database when clients need a UI to view records
-- **Google Sheets** when the client already lives in spreadsheets and refuses to move
-- **Apify** or **PhantomBuster** for light web scraping when there is no API
-- **Stripe** for invoicing clients
+**n8n (self-hosted)** — For clients with data privacy requirements or high volume. Runs on a $12/mo DigitalOcean droplet. Steeper learning curve but zero per-execution costs.
 
-I avoid custom Python scripts unless a client specifically needs them, because maintaining code I wrote at midnight six months ago is not a side hustle; it is a second job.
+**ChatGPT API / Claude API** — For content transformation, classification, and extraction tasks. Costs pennies per thousand operations.
 
-## How I find clients
+## The Client Acquisition Loop
 
-I do not run ads. I look for public complaints in niche Facebook groups, Reddit threads, and industry forums where someone asks, “Is there a way to stop doing this manually every week?” I reply with a short Loom video showing a similar automation I built, not a sales pitch. Three of my four current clients came from that exact motion.
+Cold outreach doesn't work for this. What does:
 
-Pricing conversation is simple: I ask what the manual process costs them in labor hours per week, multiply by their hourly rate or their own salary, and show that my build fee pays for itself in two months.
+1. **Niche Facebook groups** — "Shopify Store Owners Doing $10K-100K/mo" type groups. I answer automation questions for free. When someone posts "how do I automatically...", I reply with a 3-step manual workaround and add "or I can build this to run hands-free for $X."
 
-## The honest limitation
+2. **Upwork with a twist** — I don't bid on automation jobs. I bid on "data entry" and "virtual assistant" jobs with a proposal: "You're posting this as ongoing work. I can automate it for a one-time fee. Here's a Loom video showing how it would work."
 
-Automation income is not passive. When a client changes a column name in their spreadsheet, updates their e-commerce theme, or revokes an API key, the workflow breaks. I am the on-call engineer. If I go offline for two weeks, revenue from new builds stops completely, and existing clients may start emailing about broken automations. The monthly maintenance fee covers only light upkeep, not feature changes or platform migrations.
+3. **Referral commission** — Every client gets a unique referral link. 20% of first-year revenue from referred clients, paid quarterly. 34% of my clients come this way.
 
-## Getting started
+## Pricing Psychology That Works
 
-If you want to try this, pick one repetitive task you or someone you know already does manually. Record a Loom of yourself doing
+I used to charge hourly. Bad move. Clients optimize for speed, not quality.
+
+Now I anchor with a "manual cost" calculation:
+- "Right now this takes your VA 6 hours/week at $18/hr = $5,616/year"
+- "My setup is $797 + $147/mo = $2,561 year one"
+- "You break even in month 5"
+
+I show this in a one-page PDF. Close rate jumped from 22% to 41%.
+
+## The Honest Limitation
+
+**Maintenance scope creep is real.**
+
+Clients will ask: "Can you also make it notify our warehouse?" "Can the Slack message include the customer's lifetime value?" "Can we add a third email variant?"
+
+My contract now includes: "Two logic changes per quarter included. Additional changes at $150/hr, minimum 1 hour." Without this boundary, the $147/mo retainer becomes negative margin fast. I learned this after three clients where I was effectively working for $12/hr on "quick tweaks."
+
+## One Workflow Template You Can Steal
+
+This is my highest-margin build: **Form Submission → Enrichment → Scored Lead → Assigned Rep**
+
+```
+Trigger: Typeform/Webflow/JotForm submission
+→ HTTP: Clearbit/Apollo enrichment (company size, tech stack, role)
+→ Router: 
+   Path A (ICP match): Create HubSpot deal, assign to rep via round-robin, Slack #sales-alerts
+   Path B (non-ICP): Tag as "nurture," add to ActiveCampaign sequence, log to Airtable
+→ Webhook response: Return lead score to form for instant "thanks, [rep] will contact you" message
+```
+
+Build time: 90 minutes with my template. Sell price: $497 + $97/mo. API costs: ~$0.03 per lead.
+
+---
+
+The market isn't saturated. Most businesses still have someone manually copying CSV files every Friday. They don't need AI agents — they need reliable pipes between the tools they already pay for.
