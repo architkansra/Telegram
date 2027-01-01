@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "RBI looks to strengthen AI, cybersecurity capabilities via lateral hiring - Business Standard",
+    "topic": "Tell HN: You can't ever change your Anthropic email",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -199,7 +199,8 @@
     "a-toy-phone-sold-on-amazon-had-a-hidden-program-in-it-to-che": 1798828657.4354906,
     "microsoft-ai-ceo-s-predictions-for-2027-are-straight-out-of-": 1798828785.6883695,
     "how-ats-automation-reduces-recruitment-turnaround-time-shrm": 1798829289.9404907,
-    "rbi-looks-to-strengthen-ai-cybersecurity-capabilities-via-la": 1798829543.6981475
+    "rbi-looks-to-strengthen-ai-cybersecurity-capabilities-via-la": 1798829543.6981475,
+    "tell-hn-you-can-t-ever-change-your-anthropic-email": 1798829645.2239282
   },
   "warmup": {
     "last_run": "2027-01-01 17:58",
