@@ -1,44 +1,52 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Passive Income Streams
+# How I Use AI Tools to Run a Small Digital Product Line
 
-I sell three digital products on Gumroad. They bring in roughly $2,100 per month with fewer than five hours of maintenance per week. AI wrote the first drafts of my sales pages, generated the product images, and handles most of my customer FAQ responses. I did not build this overnight, and I do not rely on AI to run the business by itself.
+I sell digital templates and short audio loops through a checkout page. Most of the production work is handled by a small stack of AI tools. I do not employ anyone, and I do not run ads. The system runs on a schedule I set once.
 
-Here is the stack and the process I use, broken down by the specific jobs each tool performs.
+## The products
 
-## 1. Product creation: AI writing and image generation
+I maintain two product types:
 
-My main products are Notion templates and short PDF guides. I start every product in the same way.
+1. Notion templates for freelancers who need to track clients and invoices.
+2. Thirty-second ambient audio loops for video creators.
 
-**Writing:** I use Copy.ai to generate the initial outline and first draft of the guide text. I feed it a product description and target audience, then ask for a 1,500-word draft with specific section headers. The output usually needs a 60 percent rewrite. I replace vague claims with concrete steps, add screenshots, and insert my own voice. The final document lives in Google Docs before I export it as a PDF.
+Each product lives on Gumroad. When someone buys, Gumroad delivers the file and Stripe handles the payout. I only intervene when I add a new product or when a customer asks a question.
 
-**Images:** For product mockups and social cards, I use Midjourney. I generate clean, flat-lay style images of a laptop or tablet with placeholder text, then overlay the real product title in Canva. A single product thumbnail takes about 15 minutes to produce, compared to the several hours it used to take me to stage photos manually.
+## The tool stack
 
-**Code:** When a product includes a small calculator or spreadsheet tool, I use GitHub Copilot to write the JavaScript. I recently built a budget calculator embedded in a Notion page. Copilot wrote the form handler and validation logic in under ten minutes. I tested it locally, then pasted the snippet into an HTML embed block.
+- **Claude** — writes sales page copy and the three-email welcome sequence that goes out after purchase.
+- **Notion AI** — cleans up template instructions and translates placeholder data into realistic examples.
+- **Midjourney** — generates cover art and thumbnail images for product listings.
+- **Canva** — resizes Midjourney outputs into Gumroad-ready banners.
+- **ElevenLabs** — produces spoken-word versions of written guides when I want to offer an audio upsell.
+- **Gumroad** — hosts files, collects payment, and delivers download links.
+- **Stripe** — processes the actual card transactions.
+- **Zapier** — sends new buyer emails to MailerLite and triggers the welcome sequence.
+- **MailerLite** — stores the email list and sends the automated sequence.
 
-## 2. Sales and delivery: automation glue
+## The workflow
 
-I use Gumroad as the storefront because it handles file delivery, VAT, and payouts without requiring me to maintain a checkout page. The passive part comes from what happens after the sale.
+**Step 1: Outline the product in Notion.**  
+I write what the template does, who it is for, and what problem it solves. I keep this under one page.
 
-I connect Gumroad to Make.com (formerly Integromat). When a purchase completes, Make triggers a sequence:
+**Step 2: Draft copy with Claude.**  
+I paste the outline into Claude and ask for a sales page headline, four bullet points, and a short FAQ. I also ask for a welcome email sequence: one email immediately after purchase, one two days later, and one five days later. I edit the output so it sounds like me, not a robot.
 
-1. Add the customer to a MailerLite audience.
-2. Send a welcome email with the download link.
-3. Add a row to a Google Sheet that tracks revenue by product.
-4. Slack me a notification so I know something sold.
+**Step 3: Build the asset.**  
+For Notion templates, I build the actual workspace, add dummy data, and use Notion AI to rewrite generic instructions into step-by-step guidance. For audio loops, I generate the track, master it to -14 LUFS, and export as MP3.
 
-I check the Google Sheet once a week. If a product’s conversion rate drops below 2 percent, I review the sales page copy and test a new headline.
+**Step 4: Make the cover image.**  
+I run a Midjourney prompt describing a clean, flat-lay workspace or an abstract sound wave, depending on the product. I take the best result into Canva, add the product title in a readable font, and export at 1200 by 630 pixels.
 
-## 3. Traffic: SEO content with AI assistance
+**Step 5: List on Gumroad.**  
+I upload the file, write the description using the Claude draft, set the price, and connect my Stripe account. Templates sell for $19. Audio packs sell for $12.
 
-Passive income needs passive traffic. I publish one tutorial article per week on my own site. Each article solves a specific problem related to my products, such as “How to track freelance expenses in Notion.”
+**Step 6: Automate the follow-up.**  
+I use Zapier to watch for new Gumroad sales. When a sale happens, Zapier adds the buyer to a MailerLite audience and starts the three-email sequence. The first email delivers the download again and includes a short getting-started video. The second asks for feedback. The third offers a discount on the next product.
 
-I use Jasper to draft the article structure and write the introduction. I then write the body myself, including code snippets and step-by-step instructions. I optimize for one long-tail keyword per article using Ahrefs. After publishing, I set up an internal link to the relevant product page.
+## What the numbers look like
 
-One article about expense tracking now brings in about 800 organic visits per month. Roughly 3 percent of those visitors click through to the product page, and about 1 percent buy. That single article generates roughly $180 per month in product sales.
+Building one new product takes me about six hours, mostly spent editing AI output and testing the purchase flow. Once it is listed, maintenance is near zero. My monthly revenue from this line ranges between $400 and $900, depending on how many products are live and whether any go viral on Pinterest or Twitter. I treat the extra income as a buffer, not a salary.
 
-## 4. Customer support: AI FAQ handling
-
-The biggest maintenance drain used to be repetitive email questions. I built a simple FAQ page on my site and connected it to an AI chat widget trained on my product documentation and refund policy.
-
-When a customer asks something covered in the docs, the bot answers instantly. If it cannot answer, it creates a ticket in my help desk. I respond to those tickets once per day, usually in under 15 minutes total.
+## The honest limitation

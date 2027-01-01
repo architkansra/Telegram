@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u098f\u09ae\u09aa\u09cd\u09b2\u09af\u09bc\u09bf\u099c&apos; \u09aa\u09cd\u09b0\u09ad\u09bf\u09a1\u09c7\u09a8\u09cd\u099f \u09ab\u09be\u09a8\u09cd\u09a1 \u0985\u09b0\u09cd\u0997\u09be\u09a8\u09be\u0987\u099c\u09c7\u09b6\u09a8",
+    "topic": "\u0c1c\u0c3f\u0c02\u0c2c\u0c3e\u0c2c\u0c4d\u0c35\u0c47 \u0c1c\u0c3e\u0c24\u0c40\u0c2f \u0c15\u0c4d\u0c30\u0c3f\u0c15\u0c46\u0c1f\u0c4d \u0c1c\u0c1f\u0c4d\u0c1f\u0c41",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
