@@ -1,13 +1,24 @@
 # Automation tips
 
-# Three Automation Tactics That Keep My Online-Earning Engine Running Smoothly
+# My Automation Setup for Online Earnings
 
-When managing multiple streams of online income, the manual handling of repetitive tasks eats into the time I could spend scaling what works. Over the years, I've refined three automation setups that consistently free up 20+ hours each month. These aren't theoretical — they're battle-tested with concrete results.
+I run a small stack of automated income streams, and the biggest lesson I learned is that automation only works when the manual version already makes money. I once tried to automate a broken funnel and just scaled my losses faster.
 
-First, I connect my landing page forms to my email service using Zapier. Every time someone submits their details on my Leadpages site, Zapier instantly adds them to my Mailchimp list and triggers a welcome sequence. Before this, I spent 2 hours daily copying and pasting leads. Now, that step takes 5 minutes. The specific setup: I created a Zap with "New Lead" as the trigger in Leadpages, "Create Contact" in Mailchimp as the action, and added a "Send Email" step for the welcome sequence. This alone saves me 10 hours monthly.
+Here is what actually runs in the background:
 
-Second, I use Make.com to monitor my ad performance. I built a scenario that checks my Facebook Ads daily at 8 AM. It pulls metrics like cost per lead and conversion rate, then emails me a summary with red flags for underperforming campaigns. I set filters to pause any ad where cost per lead exceeds $5.00 for three consecutive days. This reduced wasted ad spend by 18% and freed up 7 hours monthly I previously spent manually checking dashboards.
+**Lead capture and nurturing**
+I use a landing page connected to a newsletter sequence. Visitors opt in for a free resource, then receive five emails spaced over seven days. Cold traffic converts to subscriber at roughly 12 to 18 percent, depending on the offer.
 
-Third, I automate invoicing with QuickBooks. When a task is marked complete in my Asana project board, an integration triggers QuickBooks to generate and email the invoice within 24 hours. I configured it to pull the client's payment details from a Google Sheet column labeled "Status" (set to "Completed"). This cut my invoicing time from 3 hours weekly to 20 minutes and reduced late payments by 30%.
+**Digital product delivery**
+I sell a $27 template through Gumroad. After payment, the platform delivers the file and sends the receipt automatically. I do not manually email anything. The same product has sold while I was asleep, which is the only reason the math works.
 
-The honest trade-off: Setting up these workflows required 15 hours of initial configuration time, which felt substantial at first. However, the time is fully recouped within two months through saved labor, and ongoing maintenance averages only 1 hour quarterly. Without these automations, scaling my current income streams would be impossible given my other commitments.
+**Social scheduling**
+I write twelve posts in a single session and queue them across two weeks using a scheduler. This batch process saves me about five hours per week compared to posting daily by hand.
+
+**Client onboarding**
+When someone books a call, a form submission triggers a spreadsheet entry and an automated welcome PDF. Onboarding time dropped from forty-five minutes to two minutes per client.
+
+**The honest limitation**
+Automation is not passive. I still spend one afternoon each month fixing broken connections, updating links, and checking that payments actually went through. If a platform changes its API or pricing, the whole chain can break until I repair it.
+
+Start with one manual process that already earns money, then automate the boring parts. Do not automate a process you do not understand, or you will just automate your own confusion.
