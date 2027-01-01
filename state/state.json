@@ -82,11 +82,11 @@
   "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Selling AI-generated motto and tagline packs for small brands after the Sanjay D",
+    "until": 1798783199.2297103,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -153,10 +153,10 @@
     "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725
   },
   "warmup": {
-    "last_run": "2026-12-31 22:52",
-    "spent": 25,
+    "last_run": "2027-01-01 00:06",
+    "spent": 29,
     "queue_posts": 10,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
