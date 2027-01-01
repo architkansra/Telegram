@@ -1,60 +1,111 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools: What Actually Worked for Me
+# How I Built Three AI-Powered Income Streams That Actually Pay Rent
 
-I spent six months testing every AI tool that promised "passive income while you sleep." Most failed. Three didn't.
+I've been experimenting with AI tools for side income since GPT-3's API opened up. Most attempts failed. Three stuck. Here's the unvarnished breakdown of what works, what the numbers look like, and where the grind actually lives.
 
-## The Stack That Paid for Itself
+---
 
-**Midjourney + Printful + Etsy** — $2,847 in month four, trending toward $4K/month by month six.
+## The Three Streams
 
-Here's the exact workflow:
+### 1. Niche Micro-SaaS: PDF Form Filler for Insurance Adjusters
+**Monthly revenue:** $2,100–$2,800  
+**Time invested upfront:** 6 weeks (nights/weekends)  
+**Ongoing maintenance:** 2–3 hours/month
 
-1. **Prompt engineering session** (2 hours/week): I batch-generate 50-80 designs using a template system I refined over 200 iterations. Specific prompts like "minimalist line art mountain landscape, single continuous line, white background, vector style --no shading --v 6" produce consistent, print-ready assets.
+Insurance adjusters drown in PDF forms. State-specific, carrier-specific, hundreds of variations. I built a wrapper around GPT-4Vision + pdfplumber that extracts form fields, maps them to a standardized schema, and auto-populates from claim data exports.
 
-2. **Upscale + background removal** (automated): Topaz Gigapixel AI for 4x upscaling, then Remove.bg API batch processing. Cost: ~$0.03 per design.
+**Stack:** FastAPI, PostgreSQL, React, hosted on Railway ($20/month). Stripe for billing.  
+**Customer acquisition:** Cold emailed 200 independent adjusting firms. 14 replied. 6 became paying customers at $299/month/seat.  
+**Churn:** 2 customers in 14 months. Both switched to Guidewire enterprise contracts.
 
-3. **Mockup automation**: Placeit API pushes designs to 12 product types (t-shirts, mugs, posters, phone cases). I filter for products with >40% margin after Printful's base cost.
+**The catch:** Every state regulation change breaks field mappings. I spend one Saturday per quarter updating the schema. Can't fully automate that—legal language is too ambiguous.
 
-4. **Listing deployment**: Etsy API creates listings with SEO-optimized titles I A/B tested. Conversion rate settled at 3.2% after 400+ listings.
+---
 
-**Monthly costs**: Midjourney ($30), Printful (COGS only), Etsy ($0.20/listing + 6.5% transaction), Topaz ($99 one-time), API hosting ($12). Net margin: ~68%.
+### 2. Automated Content Site: Vintage Watch Repair Guides
+**Monthly revenue:** $400–$900 (highly seasonal, peaks in November)  
+**Time invested upfront:** 3 weeks  
+**Ongoing maintenance:** 4 hours/month
 
-## The Content Site That Didn't Work
+I scraped 1,200 public domain watch repair manuals (pre-1970, copyright expired), used GPT-4 to restructure them into search-optimized guides with parts cross-references, and published to a static Astro site on Cloudflare Pages (free tier).
 
-I built a niche site using **ChatGPT + SurferSEO + WordPress**, publishing 150 articles in 60 days. Total revenue: $230 over four months.
+**Traffic source:** 87% organic search. Target long-tail: "omega seamaster 1968 crown replacement," "valjoux 7750 service manual pdf."  
+**Monetization:** Amazon Associates (watch parts/tools), AdSense, one digital product ($27 "Watchmaker's Parts Cross-Reference Database" — sells 3–8/month).
 
-**Why it failed**: Google's helpful content update penalized AI-generated content without genuine expertise signals. My articles ranked for 2-3 weeks then dropped. The sites that survived had original data, personal experience, or proprietary research — things AI can't fabricate.
+**The catch:** Google's helpful content updates crushed two competitor sites doing similar things. Mine survived because every guide includes original photos I took disassembling my own movements. AI can't generate those. That moat cost me 40 hours at a watchmaker's bench.
 
-**Lesson**: AI content works for *supporting* authority, not *establishing* it.
+---
 
-## The Newsletter Flywheel
+### 3. Template Marketplace: Notion Systems for Creative Agencies
+**Monthly revenue:** $1,500–$3,200  
+**Time invested upfront:** 10 weeks  
+**Ongoing maintenance:** 6 hours/month (support + new templates)
 
-**Beehiiv + GPT-4 + Zapier** — $1,200/month from sponsorships at 8,400 subscribers.
+Creative agencies run on chaotic Notion workspaces. I built 12 opinionated systems: resource planning, client onboarding, creative review cycles, retainer tracking. Each template includes pre-built databases, formulas, and automations (via Make.com webhooks).
 
-Workflow:
-- Curate 20 AI tool updates/week via Feedly + custom filters
-- GPT-4 summarizes each into 2-sentence blurbs (prompt: "Write 2 sentences max. Tone: practitioner sharing a discovery. No hype words.")
-- Manual review takes 15 minutes
-- Beehiiv's referral program drives 40% of growth
+**Distribution:** Gumroad + my own email list (2,400 subscribers). Launched each template to the list first, then public.  
+**Pricing:** $49–$149 per template. Bundle at $299. 60% of revenue comes from the bundle.  
+**Support load:** 15–20 emails/week. Mostly "how do I customize this formula?" I record Loom replies—scales better than text.
 
-**Trade-off**: This isn't passive. It's 3 hours/week forever. But the hourly rate exceeds my consulting work, and the asset compounds.
+**The catch:** Notion changes their API or formula syntax twice a year. Every change breaks 3–4 templates. I've automated regression testing with Playwright, but formula logic still needs manual verification.
 
-## Tools I Stopped Using
+---
 
-| Tool | Reason |
-|------|--------|
-| Jasper/Copy.ai | Overpriced wrapper on GPT-4 |
-| Auto-blogging plugins | Guaranteed deindexing |
-| AI video generators (Synthesia, HeyGen) | Uncanny valley kills trust |
-| "Passive income" course upsells | Survivorship bias packaged as curriculum |
+## Tools I Actually Pay For
+
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| GPT-4 API | ~$180 | Core logic for all three products |
+| Railway | $20 | SaaS hosting |
+| Make.com | $29 | Template automations |
+| Ahrefs | $99 | Keyword research (content site) |
+| ConvertKit | $45 | Email list (template biz) |
+| Loom | $15 | Support videos |
+| **Total** | **~$388** | |
+
+Everything else runs on free tiers: Cloudflare Pages, GitHub Actions, PostgreSQL (Supabase free), Stripe (percentage only).
+
+---
 
 ## The Honest Math
 
-**Year one total**: ~$58K across three streams.
-**Active hours**: ~10/week after month three.
-**Upfront investment**: $3,200 (tools, samples, ads for Etsy shop).
+**Combined monthly revenue:** $4,000–$6,900  
+**Combined monthly costs:** ~$388 + 12–15 hours maintenance  
+**Effective hourly rate (maintenance only):** $250–$500/hr
 
-**What nobody tells you**: The "passive" part only arrives after you've done the active work of building systems that don't require your judgment. AI handles execution. You still own the strategy, the quality bar, and the edge cases.
+But that ignores the 19 weeks of upfront work. Amortized over 18 months: **~$65/hr**. Not passive. *Deferred active work.*
 
-Start with one stream. Automate it completely before adding the second. The compounding happens in the systems, not the tools.
+The "passive" label is marketing. What these actually are: **high-leverage assets**. You front-load the labor, then collect while you sleep—until something breaks. Something always breaks.
+
+---
+
+## What I'd Do Differently
+
+1. **Start with distribution, not product.** The template business only worked because I spent 8 months writing a weekly newsletter about agency operations *before* launching. The SaaS only worked because I had adjusting contacts from a previous job. The content site was pure SEO luck—I'd never build another without an audience first.
+
+2. **Charge more, support less.** My first SaaS tier was $99/month. Support volume was 4x higher than at $299. Price filters for customers who read docs.
+
+3. **Automate the boring breaks.** I built a monitoring script that pings the SaaS API every 5 minutes and alerts me via PagerDuty when field extraction confidence drops below 0.82. Caught 3 carrier form changes before customers noticed. Worth the 6 hours to build.
+
+---
+
+## One Limitation I Haven't Solved
+
+**Platform risk is real and uninsurable.**
+
+- Notion could change their template sharing policy tomorrow.
+- Google could deindex the content site with one algorithm update.
+- A carrier could build the PDF filler in-house and mandate it.
+
+I mitigate by owning the customer relationship (email list, direct Stripe subscriptions) and keeping each stream under 40% of total revenue. But I can't eliminate it. No one can.
+
+---
+
+## If You're Starting Today
+
+Pick **one** stream. Not three. The context-switching tax is brutal.
+
+- **Technical builder?** Micro-SaaS. Pick a boring industry you have access to. Solve one painful, repetitive document workflow.
+- **Writer/researcher?** Content site. Pick a niche with expensive physical products and deep public-domain knowledge. Add original media (photos, diagrams, video) that AI can't replicate.
+- **Systems thinker?** T
