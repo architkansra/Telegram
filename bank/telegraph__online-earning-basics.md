@@ -1,51 +1,43 @@
 # Online earning basics
 
-# The Basics of Earning Money Online
+# What I Wish I'd Known Before Starting to Earn Online
 
-I made my first twenty dollars online writing a five-hundred-word product description for a pet supply store. It took three hours. I charged fifteen dollars an hour. The client paid through PayPal, and the money appeared in my bank account two days later.
+I made $47 my first month. Not life-changing, but real money deposited into my bank account from work I did at my kitchen table. Three years later, that same kitchen table funds a mortgage payment. Here's the roadmap I wish someone had handed me.
 
-The method has not changed. You offer a service someone needs, you complete it, and you get paid. Here is how I approach it.
+## The Landscape Isn't What You Think
 
-## Start with one sellable skill
+Forget the guru screenshots showing five-figure days. The actual entry points cluster around three models:
 
-You do not need a new career. You need one task you can do reliably for money. I started with writing, but the same logic applies to transcription, data entry, basic graphic design, social media scheduling, or virtual assistance.
+**Freelance services** — Writing, design, coding, video editing, admin support. Platforms: Upwork, Fiverr, Contra. My first client paid $25 for a 1,000-word blog post. Took me three hours. That's $8.33/hour before platform fees. You eat the learning curve.
 
-Pick one skill. Do not try to offer ten things at once. When I split my attention between writing, voice-over work, and website testing, I earned less than when I focused only on writing.
+**Digital products** — Templates, courses, printables, Notion systems. Gumroad, Lemon Squeezy, Stan Store handle delivery and payments. I sell a $12 Notion template for freelance writers. Net about $9 after fees. Sold 340 copies in 18 months. Passive-ish, but the upfront build took 40 hours.
 
-Set a baseline rate. For general writing, I started at fifteen dollars per hour. For fixed projects, I charged thirty dollars per article. Know your number before you talk to a client.
+**Affiliate/content** — Newsletter sponsorships, YouTube ad revenue, affiliate links. Slowest to start. My newsletter at 2,100 subscribers brings $180/month from two sponsors. Took 14 months to hit that threshold.
 
-## Choose one platform and learn its rules
+## The First 30 Days: Concrete Steps
 
-I use freelance marketplaces because they handle payments and disputes. I have worked on Upwork, Fiverr, and PeoplePerHour. Each takes a percentage of earnings—usually between ten and twenty percent—and each has its own rating system.
+**Week 1: Pick one lane.** Not "freelance writing" — "B2B SaaS case studies for series A startups." Specificity gets you hired. Create a portfolio with three spec pieces. Use real company names, fake problems. Takes a weekend.
 
-Create a profile that shows proof, not promises. Instead of saying "hard worker," I link to three samples. If you have no samples, make two. Write two product descriptions. Transcribe two minutes of audio. Design two social media posts. Put them in a Google Drive folder and share the link.
+**Week 2: Build the machine.** Upwork profile: professional photo, specific headline ("B2B SaaS Case Study Writer"), three portfolio PDFs, one client testimonial (ask a friend to review a free piece). Set availability to 10 hours/week. Connects cost $0.15 each. Budget $15 for 100 connects.
 
-Apply to five jobs a day. Do not apply to fifty. Five tailored applications take about one hour and produce better results than fifty generic bids.
+**Week 3: Pitch daily.** Ten proposals per weekday. Template: two-sentence hook referencing their job post, one relevant sample, price range, availability. Track in Notion: date, client, bid amount, response. My response rate: 12%. Interview rate: 4%. Close rate: 1.5%.
 
-## Get paid without losing money to fees
+**Week 4: Deliver and document.** First paid project — over-communicate. Send daily Loom updates. Ask for the review the moment you submit final files. That review becomes your second testimonial. Reinvest 50% of earnings into better tools (Grammarly Pro, Ahrefs, a decent microphone).
 
-You need a way to receive funds. I use PayPal for small clients and Stripe for direct invoices. For international bank transfers, I use Wise because the exchange rates are clearer than standard bank wires.
+## Tools That Actually Pay for Themselves
 
-Always invoice for the full amount before you start work, or at least take a fifty percent deposit. I learned this the hard way after completing a sixty-dollar project that the client never paid for.
+- **Notion** (free tier) — Client CRM, project tracker, content calendar
+- **Toggl Track** (free) — Time tracking reveals your real hourly rate
+- **Loom** (free tier) — Async video updates clients love
+- **Grammarly Pro** ($12/month) — Catches the errors that make you look amateur
+- **Hunter.io** (free 25 searches/month) — Finds decision-maker emails for direct outreach
 
-Keep a spreadsheet. I track the date, client, project, amount invoiced, amount received, and platform fee. This takes ten minutes a week and prevents me from wondering where the money went.
+## The Honest Trade-off
 
-## The math that matters
+**You trade time for money linearly at first.** There's no leverage until you build assets — templates, systems, audience, reputation. My first six months averaged $11/hour effective rate. Month seven hit $45/hour because I'd productized my research process into a reusable template. The curve is real, and the dip between "first dollar" and "sustainable rate" is where most quit.
 
-If you want to earn one thousand dollars a month at twenty dollars per hour, you need fifty billable hours. That is about twelve hours a week. At thirty dollars per hour, you need thirty-three hours.
+## What Comes Next
 
-Billable hours are not the same as working hours. Finding clients, sending invoices, and fixing revisions are unpaid. I budget two hours of unpaid work for every ten hours of paid work.
+Month two: Raise rates 25%. Month three: Fire the bottom 20% of clients. Month six: Package your most-requested deliverable as a $47 template. Month twelve: Hire a junior writer for the repeatable parts.
 
-## The honest limitation
-
-Income arrives in uneven chunks. One month I might earn twelve hundred dollars, and the next month six hundred. There is no paid sick leave, no employer-sponsored insurance, and no guaranteed paycheck. You are responsible for your own taxes and time off. If you cannot handle irregular cash flow, online earning will stress you out.
-
-## What to do this month
-
-1. List three skills you already have.
-2. Pick one and create three work samples.
-3. Set up a PayPal or Stripe account.
-4. Create a profile on one freelance platform.
-5. Send five applications.
-
-Do that, and you will have more information than most people who are still searching for "how to make money online."
+The kitchen table is still the same. The view from it changed because I stopped looking for shortcuts and started building the machine.
