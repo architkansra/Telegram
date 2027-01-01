@@ -1,58 +1,51 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Client Workflow
+# How I Freelance Using AI Agents
 
-I used to spend entire Fridays on admin: writing proposals, chasing briefs, formatting invoices, and updating spreadsheets. Now I run most of that through a small fleet of AI agents, and I only intervene at the approval gates. Here is exactly how I set it up, what it costs, and where it still breaks.
+I started outsourcing parts of my freelance work to AI agents after I missed a deadline because I spent six hours formatting a client spreadsheet. That was the moment I realized I was selling my time on tasks that didn’t require my judgment, only my patience.
 
-## What I mean by an agent
+An AI agent, in my setup, is different from a chatbot. A chatbot answers questions. An agent takes a goal, breaks it into steps, and uses tools—email, a database, a code interpreter, a browser—to complete pieces of the work without me clicking every button. I still steer it, but I no longer do the manual labor between decisions.
 
-I am not talking about a chatbot that answers questions in a sidebar. I mean an autonomous system that receives a goal, plans a sequence of steps, calls external tools, and delivers an output without me clicking through every turn. For freelancing, that looks like an agent that reads a client brief, researches the client’s public website, drafts a proposal, generates an invoice, and waits for my sign-off before sending anything.
+Here is the system I use, the tools I rely on, and the trade-off I accept.
 
-## My stack
+## The workflow I run for clients
 
-I built this on tools that treat APIs as first-class citizens:
+I divide my freelance work into three buckets: prospecting, delivery, and reporting. Agents handle the repetitive middle layers of each.
 
-- **n8n** for workflow orchestration and webhook handling
-- **CrewAI** for defining agent roles and delegating tasks between them
-- **OpenAI API** and **Anthropic API** as the underlying models
-- **Airtable** as the client database and project tracker
-- **Stripe** for invoicing and payment links
-- **Slack** for agent-to-human notifications and approvals
+### 1. Prospecting and outreach
+I used to spend Monday mornings copying LinkedIn profiles into a spreadsheet and writing individual emails. Now I run an agent that:
 
-The whole thing costs me roughly $120 to $180 per month in API and platform fees, depending on how many proposals I am generating. That is less than what I used to lose in unbilled admin hours.
+- Reads a list of target domains I paste into a Google Sheet.
+- Scrapes the public contact page and the company’s about page.
+- Writes a three-sentence outreach email referencing a specific detail from the site.
+- Drafts the email in my draft folder but does not send it.
 
-## The workflow, step by step
+I review each draft, change one or two sentences, and send. The agent saves me roughly four hours per week. I built this with n8n for orchestration, an LLM API for writing, and a simple headless browser for scraping. I pay about $30 per month in API costs for this workflow.
 
-Here is the exact path a new inquiry takes through my system.
+### 2. Project delivery
+This is where I bill for outcomes, not hours. A client hired me to clean and categorize 2,000 rows of messy vendor data. Doing it by hand would have taken two days. Instead, I:
 
-### Step 1: Intake capture
-A potential client fills out a Typeform. The submission hits an n8n webhook, which creates a new record in Airtable with status “New Lead.”
+- Exported the data to CSV.
+- Wrapped the file in a Python script that sends batches to an LLM with strict formatting rules.
+- Used the LLM to normalize names, fix capitalization, and tag each row with a category.
+- Imported the cleaned file back into the client’s CRM.
 
-### Step 2: Research agent
-One agent in CrewAI is assigned the role of Researcher. It receives the client’s company name and website URL. It scrapes the public homepage, the About page, and any visible pricing page, then summarizes:
-- What the company does
-- Who the likely decision-maker is
-- What services they might need based on their site copy
+I charged $1,200 for the project. The agent execution took twenty minutes. My actual work was writing the prompts, validating a sample of 50 rows, and fixing edge cases the agent flagged as uncertain. I delivered in four hours total.
 
-### Step 3: Proposal agent
-A second agent, assigned the role of Writer, takes the research summary and my standard service menu. It drafts a project proposal with:
-- A one-paragraph project understanding
-- Three scoped deliverables
-- A timeline in weeks
-- A fixed price based on my rate card
+For coding freelance work, I use agents to generate boilerplate and write unit tests. I never let an agent push to production. It writes the code; I review it, run the tests, and deploy.
 
-The agent pulls my current rates from an Airtable base so pricing stays consistent without me editing templates.
+### 3. Client reporting
+After a project ends, clients usually want a summary of what was done and what to maintain next. I feed the project notes, commit history, and deliverables into an agent that produces a one-page handoff document. I edit it for tone and send it as a PDF. This takes ten minutes instead of two hours.
 
-### Step 4: Invoice agent
-Once I mark the proposal as “Approved” in Airtable, a third agent generates a Stripe payment link and a contract draft. It populates the client name, project title, and amount automatically.
+## The stack I actually use
 
-### Step 5: Human gate
-All outputs land in a private Slack channel. I see the research summary, the proposal draft, and the invoice preview side by side. I click one button to approve or reject. If I approve, n8n sends the email and moves the Airtable record to “Active.” If I reject, the Writer agent gets my feedback and rewrites the proposal.
+- **Orchestration:** n8n or Make, depending on whether I need self-hosting or cloud convenience.
+- **LLM reasoning:** A self-hosted model via Ollama for sensitive client data, plus a commercial API for general drafting.
+- **Memory/context:** Pinecone or a local vector database so the agent remembers client preferences across projects.
+- **Storage:** Google Sheets for input/output, Notion for the final client handoff.
 
-## Numbers from my practice
+I do not recommend buying an expensive “agent platform” if you are just starting. I started with a single n8n workflow and one API key. Expand only when a task repeats at least three times.
 
-Before this setup, I spent about four hours per week on proposal writing, invoicing, and follow-up scheduling. After three months of running the agent workflow, that dropped to roughly forty-five minutes per week, almost all of it spent reviewing Slack notifications.
+## How I talk to clients about it
 
-I also noticed my proposal-to-call conversion rate stayed flat, which told me the agents were not making my pitches worse, but they were making them faster. I now take on one additional small project per month because the admin overhead no longer blocks me.
-
-## The honest
+I disclose that I use automation. I
