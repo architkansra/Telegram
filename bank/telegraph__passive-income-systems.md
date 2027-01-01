@@ -1,50 +1,34 @@
 # Passive income systems
 
-# Building Passive Income Systems That Run Without Daily Attention
+# Building a Passive Income System That Runs Without Daily Oversight
 
-I built my first passive income system because I was tired of trading hours for dollars. It was a spreadsheet template sold for $19 on Gumroad. I made $84 in the first month and $310 in the second. That small number proved the model worked, but it also showed me that “passive” does not mean “no work.” It means front-loading the effort so the asset pays you while you sleep.
+I spent eighteen months building a system that now generates income without me logging in every day. It did not start passive. The first version took two weekends to build, another month to break, and three rounds of customer emails to fix. What follows is the exact stack, the numbers, and the steps I used.
 
-Here are the three systems I actually run, with the tools, numbers, and steps I use.
+## The Core Asset
 
-## 1. Digital Product Funnel
+I sell one digital product: a template kit priced at $49. I created it once, uploaded it to Gumroad, and Gumroad handles payment processing and file delivery automatically. There is no inventory to ship and no customer portal to maintain. The product solves one narrow problem—organizing freelance client onboarding—so the audience is small but specific.
 
-I create one narrow digital asset—usually a template, checklist, or short guide—and list it on Gumroad or Lemon Squeezy. Both handle payment processing and file delivery automatically.
+## The Traffic Layer
 
-**The steps:**
-1. Pick one specific problem people search for, such as “freelance invoice tracker” or “notion habit tracker.”
-2. Build the asset once in Google Sheets, Notion, or Canva.
-3. Upload it to Gumroad and set the price between $12 and $49.
-4. Connect a free email capture form (ConvertKit or MailerLite) to a landing page.
-5. Drive traffic with one evergreen article or video that solves a piece of the problem and links to the product.
+I run a WordPress site on shared hosting. I wrote three long-form articles, each targeting a specific search question related to client onboarding. I publish one new article every two weeks and update the old ones quarterly. The site currently receives roughly 2,000 visitors per month from search.
 
-**What the numbers look like:** If 1,000 people visit the landing page and 3 percent buy a $25 template, that is $750 from a single piece of traffic. I do not touch the delivery; the platform emails the file instantly.
+## The Capture Layer
 
-## 2. Evergreen Content with Affiliate Links
+Each article ends with a simple offer: join a five-day email course on better client onboarding. I use ConvertKit for the opt-in form and the automated sequence. About 5 percent of visitors subscribe, which adds roughly 100 subscribers per month at current traffic levels.
 
-I write detailed guides that answer questions people type into search engines. Instead of chasing trends, I target topics that do not change: how to choose a bank account, how to set up a home office, or how to compare software for small business.
+## The Sales Layer
 
-**The workflow:**
-1. Find a question with steady search volume using a free tool like Google Keyword Planner or Ubersuggest.
-2. Write a 1,200- to 1,800-word guide that includes step-by-step instructions and screenshots.
-3. Insert affiliate links to tools I actually use. When someone signs up, I earn a flat fee or a percentage of the first sale.
-4. Publish on WordPress or Substack. I do not republish or rewrite unless a tool changes its interface.
+The welcome sequence runs for fourteen days. Emails one through four teach a small piece of the onboarding process. Email five presents the $49 template kit as the shortcut. Roughly 3 percent of subscribers buy within the first month. At current volume, that produces about three sales per month, or $147 in revenue. Gumroad takes its percentage per transaction; there are no monthly platform fees.
 
-**Typical returns:** A single article might earn $40 to $200 per month in affiliate commissions after it ranks. The work happens once; the payouts arrive monthly.
+## The Steps I Followed
 
-## 3. Dividend-Paying Index Funds
-
-I automate contributions into broad-market index funds that distribute dividends quarterly. I use a low-fee brokerage such as Vanguard or Fidelity and set up an automatic monthly transfer from my checking account.
-
-**The setup:**
-1. Open a brokerage account.
-2. Select one or two total-market index funds with expense ratios under 0.10 percent.
-3. Schedule an automatic deposit, even if it is only $100 per month.
-4. Reinvest dividends automatically so the position compounds.
-
-This is the slowest system to start paying meaningful cash, but it requires zero content creation and zero customer support.
+1. Pick one narrow, recurring problem people are already searching for.
+2. Build a single digital asset—PDF, spreadsheet, or template—that solves it.
+3. Set up a checkout page on Gumroad or Lemon Squeezy.
+4. Connect a landing page on WordPress to an email sequence in ConvertKit or MailerLite.
+5. Write three search-optimized articles that link to the landing page.
+6. Drive traffic through search, not social media algorithms, so the posts keep working after publication.
 
 ## The Honest Limitation
 
-None of these systems are truly hands-off forever. Digital products need occasional updates when software changes. Evergreen articles lose search position if competitors publish better guides. Index funds fluctuate with the market. The trade-off is that you trade upfront time and occasional maintenance for income that is not tied to your hourly presence. If you stop maintaining the assets, the income eventually decays.
-
-Start with one system. Build it, automate the delivery, and let it run while you build the next.
+This system is not truly "set and forget." I still spend two to four hours per month answering customer questions, updating the template when software changes, and refreshing old articles so they do not slip in search rankings. The income is passive compared to client work, but it is not labor-free. The trade-off is front-loaded effort for recurring revenue rather than trading hours for dollars continuously.
