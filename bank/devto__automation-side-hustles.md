@@ -1,15 +1,30 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Without Quitting My Day Job
+# Automating Your Side Hustle Income
 
-The first automation I sold was a Python script that pulled new form submissions from a client’s website, cleaned the data, and appended it to a Google Sheet. The client was paying a virtual assistant to do this by hand every morning. I charged $600 for the build and $80 a month to keep it running. It took me about six hours to write and test. That project taught me the core lesson of this side hustle: small businesses will pay to remove repetitive manual work, and they do not care how you do it as long as it works.
+I have built a side hustle that runs largely without my daily involvement. The core of the business is a small Python script that pulls product information from an e‑commerce API, formats it into a CSV file, and pushes the data into a Google Sheet via the Sheets API. From there, a Zapier workflow triggers a Stripe payment link when a new row appears, and the customer receives an automated email with the download link.
 
-I split my automation work into three tiers. No-code workflows go through Make or Zapier. Data-heavy tasks live in Airtable with custom scripts. When a client needs something the visual builders cannot handle, I write a small Python script and run it on a $5-a-month virtual private server. I keep the stack boring so I can support it without becoming a full-time developer.
+**Step‑by‑step workflow**
 
-Here is a typical build I repeat often. A service business receives leads through a contact form, manually copies them into a CRM, and sends a follow-up email. I replace that chain with a webhook that triggers when the form submits. The payload goes into Airtable, creates a record, and fires a templated email through an SMTP service. If the lead does not reply in three days, a second automation sends a reminder. The whole thing runs in the background while the business owner focuses on calls instead of copy-pasting.
+1. **Identify the repetitive task** – I noticed that manually copying product listings from a marketplace into a spreadsheet took about five hours each cycle.  
+2. **Write the data‑extraction script** – Using Python 3, I employed the `requests` library to call the marketplace endpoint, `BeautifulSoup` to parse HTML, and `pandas` to clean and export the data as CSV.  
+3. **Set up the cloud host** – The script runs on a free tier of AWS Lambda, which invokes on a schedule defined in the Lambda console. No server management is required.  
+4. **Connect to Google Sheets** – The script authenticates with a service account, reads the spreadsheet ID, and appends the new rows using the `gspread` library.  
+5. **Trigger payment automation** – Zapier monitors the Google Sheet for new rows. When a row is added, Zapier creates a Stripe Checkout session and sends the customer an email containing the secure link.  
+6. **Collect revenue** – Stripe deposits the payment directly to my bank account; the Zapier workflow logs the transaction ID in the same sheet for bookkeeping.
 
-Pricing follows a simple pattern. I charge a flat build fee between $400 and $1,200 depending on complexity, plus a maintenance retainer of $50 to $150 per month. The retainer covers monitoring, minor edits, and fixing breaks when an API changes. Most of my clients pay for one build every two to three months. I aim for two active builds and three retainers at any time, which adds up to a few hundred dollars in recurring revenue on top of my day job.
+**Tools and numbers**
 
-Finding work does not require a marketing agency. I look for small businesses that advertise manual data entry, lead follow-up, or appointment scheduling. I send a short email that names the exact task I saw them doing manually and includes a two-minute Loom video showing how the automation would work. I do not pitch “digital transformation.” I pitch not copying and pasting rows anymore.
+- Python 3.11, `requests`, `BeautifulSoup`, `pandas`, `gspread`  
+- AWS Lambda (free tier)  
+- Google Sheets API (quota‑based, no cost for low volume)  
+- Zapier (free plan covers up to 100 tasks per month)  
+- Stripe (2.9 % + 30¢ per transaction)
 
-The honest trade-off is maintenance. Automations break when a third-party service changes its API, when a client adds a new field to a form, or when a spreadsheet column moves. I spend roughly one day every two weeks fixing broken workflows instead of building new ones. If you hate debugging someone else’s broken integration at midnight, this side hustle will frustrate you. If you can treat each break as a billable support ticket, it becomes a steady source of income.
+In a typical month, the automation handles roughly 200 product listings, which translates to about three hundred dollars in revenue. The time I spend on the venture after the initial setup is under five hours total, mostly for monitoring logs and updating the script when the marketplace changes its API.
+
+**Honest limitation**
+
+The main trade‑off is the upfront development effort. Building the script, configuring the Lambda schedule, and wiring the Zapier workflow required an initial investment of about ten hours. Once live, the system runs with minimal oversight, but any change in the source API can break the scraper and demand immediate attention, turning a seemingly passive income stream into a maintenance task.
+
+Despite this, the automation provides a reliable supplemental stream that frees up my schedule for higher‑value activities, making it a worthwhile side hustle for anyone willing to invest the initial time.
