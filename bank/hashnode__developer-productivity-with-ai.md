@@ -1,64 +1,66 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Context
+# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
 
-The first time I let an AI write a production function, it invented a database table that did not exist. The code compiled, the tests passed locally, and the deployment failed ten minutes later with a migration error. I learned that AI is a force multiplier for typing speed, not a substitute for understanding the system.
+I've been writing production code for twelve years. Six months ago, I started treating AI as a pair programmer instead of a search engine. My throughput on routine tasks dropped from hours to minutes. But the gains aren't uniform, and pretending they are will burn you.
 
-Here is the workflow I use, the tools in my stack, and the one trade-off I accept every day.
+Here's what actually changed in my workflow, with numbers.
 
-## My setup
+## The Setup That Worked
 
-I write most of my code in VS Code with two AI sources running side by side:
+I use **Cursor** as my daily driver. It's VS Code forked with the model baked in. I pay $20/month for the Pro tier. I also keep **Claude 3.5 Sonnet** open in a browser tab for architecture discussions—the context window handles entire codebases better than the IDE integration does right now.
 
-- **GitHub Copilot Chat** for inline suggestions and explanations inside the editor.
-- **Ollama** running a local code model for snippets I do not want sent to a cloud API, especially when I am working with proprietary authentication logic or internal API schemas.
+My `.cursorrules` file is 180 lines. It encodes my team's conventions: TypeScript strict mode, no `any`, React Query for server state, Zod for validation, specific error-handling patterns. The model stops hallucinating our internal APIs once it has that context.
 
-I do not let either tool write directly to a file without a human in the loop. The AI proposes; I review, test, and commit.
+## Where the Time Goes
 
-## The workflow I follow
+**Before AI:** A typical CRUD feature—endpoint, validation, database migration, React form, error states, tests—took me 3-4 hours.
 
-### Step 1: Define the contract before asking for code
+**Now:** 45-75 minutes.
 
-Before I open the chat panel, I write the interface, type signature, or database schema by hand. If I am adding a new endpoint, I write the route path, the request shape, and the expected response first. This gives the AI a target to aim at instead of letting it guess the domain model.
+The breakdown:
+- **Scaffolding** (15 min → 2 min): I type `// POST /api/projects with Zod schema, Prisma model, React Query hook` and get 80% of the boilerplate.
+- **Business logic** (90 min → 40 min): I write the hard parts. AI handles the plumbing—mapping DTOs, wiring React Query invalidation, typing the Prisma include.
+- **Tests** (60 min → 15 min): I describe the happy path and two edge cases. It generates Vitest + Testing Library code that passes on first run about 70% of the time.
+- **Review** (30 min → 15 min): I still read every line. The bugs are subtler now—wrong invalidation keys, missing null checks on optional relations.
 
-Example: I recently needed a function that normalizes incoming webhook payloads from three different payment providers. I wrote the TypeScript interface first:
+## The Prompt Pattern That Sticks
+
+I stopped asking "write me a function." I started writing **specs as comments**:
 
 ```typescript
-interface NormalizedPayment {
-  provider: 'stripe' | 'paypal' | 'square';
-  amountCents: number;
-  currency: string;
-  status: 'pending' | 'completed' | 'failed';
-  externalId: string;
-}
+// Feature: Project member invitation
+// - POST /api/projects/:id/invite
+// - Body: { email: string, role: 'viewer' | 'editor' | 'admin' }
+// - Validation: email format, role enum, prevent self-invite
+// - Auth: require project owner or admin
+// - Side effect: send invitation email via Resend
+// - Return: { invitationId, expiresAt }
+// - Tests: happy path, invalid email, unauthorized, duplicate invite
 ```
 
-Only then did I ask the AI to implement the mapper.
+Then I hit Tab. The model fills in the route handler, the service layer, the email template, the test file. I fix the 2-3 things it gets wrong—usually the Prisma `where` clause on the duplicate check and the React Query cache key format.
 
-### Step 2: Ask for implementation against the contract
+## The Hard Limit: Context Rot
 
-I paste the interface into the chat and ask for a function that transforms raw provider JSON into `NormalizedPayment`. I specify error handling up front: unknown providers should throw, missing required fields should throw, and numeric strings should be coerced safely.
+Here's the trade-off nobody talks about: **AI makes you faster at writing code you don't understand.**
 
-The AI returned about 45 lines of TypeScript. I kept 32. The rest assumed fields existed that the real payloads sometimes omit, so I added guard clauses and re-ran the type checker.
+Last month I let it generate a WebSocket connection manager with exponential backoff, heartbeat, and automatic reconnection. It worked. Two weeks later, a race condition caused duplicate messages under load. I spent six hours debugging because I hadn't written the reconnection logic—I'd only verified it "looked right."
 
-### Step 3: Write tests first, then verify
+Now I enforce a rule: **if I can't explain the algorithm to a junior dev, I don't commit it.** I make the AI rewrite the tricky parts with comments explaining *why*, not just *what*. It adds 10 minutes per complex file. It saves hours later.
 
-I write three test cases before I accept the code:
+## What I Don't Use It For
 
-1. Happy path for each provider.
-2. Missing required field throws a validation error.
-3. Unknown provider throws an unsupported provider error.
+- **Architecture decisions**: Choosing between event sourcing and CRUD, designing the database schema, picking the caching strategy. I use Claude for *discussion*, not decisions.
+- **Performance-critical paths**: The hot loop in our PDF generator, the WebSocket message parser. AI writes O(n²) algorithms that pass tests and fail in production.
+- **Security-sensitive code**: Auth token handling, encryption, rate limiting. I write these myself and use AI only for the test cases.
 
-If the AI-generated code passes all three, I move it into the feature branch. If not, I paste the failing test output back into the chat and ask for a fix. Usually one or two iterations are enough.
+## The Metric That Matters
 
-### Step 4: Refactor manually
+I track **time-to-first-review**—from opening a ticket to opening a PR. My six-month average dropped from 4.2 hours to 1.8 hours. But **defect rate in review** stayed flat at ~3 comments per PR.
 
-AI output tends to be verbose. It likes nested conditionals and redundant null checks. After the tests pass, I rewrite the block in my own style, usually cutting the line count by 20 to 30 percent. The AI got me to a working draft; I make it maintainable.
+The speedup is real. The quality didn't improve. That's the honest picture.
 
-## Concrete numbers from my work
+---
 
-- Writing a standard CRUD endpoint with validation, service layer, and repository used to take me about 45 minutes. With AI drafting the boilerplate and me writing the tests, it takes roughly 12 minutes.
-- A complex regular expression for slug validation that had me stuck for 20 minutes was solved in under two minutes after I pasted the failing test case into the chat.
-- Explaining an unfamiliar legacy codebase to myself: I highlight a 60-line function, ask the AI to summarize its side effects, and read the summary in about 30 seconds instead of tracing the logic manually for ten minutes.
-
-These are averages across
+*If you try this: start with a `.cursorrules` file. Spend an hour documenting your stack's conventions. The first week will feel slower. Week two pays it back.*
