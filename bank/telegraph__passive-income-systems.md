@@ -1,34 +1,35 @@
 # Passive income systems
 
-# Building a Passive Income System That Runs Without Daily Oversight
+# How I Built Three Passive Income Systems That Run Without Me
 
-I spent eighteen months building a system that now generates income without me logging in every day. It did not start passive. The first version took two weekends to build, another month to break, and three rounds of customer emails to fix. What follows is the exact stack, the numbers, and the steps I used.
+I spent eighteen months building systems that generate money while I sleep. The first one broke within six weeks. The second took forty hours to set up and paid $200 in its first month. The third generates between $800 and $1,200 monthly with under five hours of maintenance. Here is how each one works, what I use, and where they fall short.
 
-## The Core Asset
+## System One: Digital Templates
 
-I sell one digital product: a template kit priced at $49. I created it once, uploaded it to Gumroad, and Gumroad handles payment processing and file delivery automatically. There is no inventory to ship and no customer portal to maintain. The product solves one narrow problem—organizing freelance client onboarding—so the audience is small but specific.
+I sell spreadsheet templates for freelancers on a digital marketplace. I built ten templates in Google Sheets, converted them to Excel files, and listed them at $14 each. Setup took about thirty hours: writing the formulas, recording a five-minute walkthrough video, and designing cover images in Canva.
 
-## The Traffic Layer
+The marketplace handles delivery and payments. It takes a 10 percent commission on every sale. I drive traffic with three Pinterest pins per template that link directly to the product page. Once a pin is indexed, it can bring sales for years without new input.
 
-I run a WordPress site on shared hosting. I wrote three long-form articles, each targeting a specific search question related to client onboarding. I publish one new article every two weeks and update the old ones quarterly. The site currently receives roughly 2,000 visitors per month from search.
+This system earns roughly $300 to $500 per month. The trade-off is that I do not own the customer list. If the marketplace changes its algorithm or fee structure, my income drops overnight.
 
-## The Capture Layer
+## System Two: Newsletter Sponsorships
 
-Each article ends with a simple offer: join a five-day email course on better client onboarding. I use ConvertKit for the opt-in form and the automated sequence. About 5 percent of visitors subscribe, which adds roughly 100 subscribers per month at current traffic levels.
+I run a weekly newsletter with 5,000 subscribers using ConvertKit. I write one short issue every Sunday. Once the list passed 4,000 subscribers, I began selling one sponsorship slot per issue for $150. Brands pay to place a text ad at the top of the email.
 
-## The Sales Layer
+The workflow is simple: I draft the newsletter in Google Docs, paste it into ConvertKit, insert the sponsor copy, and send. Writing takes ninety minutes. Scheduling takes ten minutes. I invoice the sponsor through PayPal and mark the payment as received.
 
-The welcome sequence runs for fourteen days. Emails one through four teach a small piece of the onboarding process. Email five presents the $49 template kit as the shortcut. Roughly 3 percent of subscribers buy within the first month. At current volume, that produces about three sales per month, or $147 in revenue. Gumroad takes its percentage per transaction; there are no monthly platform fees.
+This earns about $600 per month. The honest limitation is that it is not truly passive. I still have to write and send the free newsletter every week. If I stop publishing for a month, open rates fall and sponsors stop renewing.
 
-## The Steps I Followed
+## System Three: Software Affiliate Reviews
 
-1. Pick one narrow, recurring problem people are already searching for.
-2. Build a single digital asset—PDF, spreadsheet, or template—that solves it.
-3. Set up a checkout page on Gumroad or Lemon Squeezy.
-4. Connect a landing page on WordPress to an email sequence in ConvertKit or MailerLite.
-5. Write three search-optimized articles that link to the landing page.
-6. Drive traffic through search, not social media algorithms, so the posts keep working after publication.
+I maintain a WordPress site with ten long-form reviews of software tools I actually use. Each review contains an affiliate link managed through ThirstyAffiliates. When someone clicks and buys, I receive a $40 commission.
 
-## The Honest Limitation
+I wrote the ten articles over two months. Each article took five to seven hours. I optimized them for specific search phrases like "[tool name] alternative" and "[tool name] pricing." I do not publish new content anymore. The existing articles rank in search results and earn between $200 and $350 monthly.
 
-This system is not truly "set and forget." I still spend two to four hours per month answering customer questions, updating the template when software changes, and refreshing old articles so they do not slip in search rankings. The income is passive compared to client work, but it is not labor-free. The trade-off is front-loaded effort for recurring revenue rather than trading hours for dollars continuously.
+The maintenance is minimal: I check the affiliate links once per quarter to make sure none are broken, and I update the pricing section if a tool changes its plans. That takes about two hours every three months.
+
+## What I Learned
+
+None of these systems started passive. Each required front-loaded work and a period of testing before revenue appeared. I treat "passive" as "low maintenance after setup," not "no work ever."
+
+If you are building your own system, pick one channel, set a revenue target, and measure it for ninety days before adding complexity. The systems that last are the ones you can explain in a single paragraph and fix in under an hour when something breaks.
