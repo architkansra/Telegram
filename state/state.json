@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
+    "topic": "\u098f\u09ae\u09aa\u09cd\u09b2\u09af\u09bc\u09bf\u099c&apos; \u09aa\u09cd\u09b0\u09ad\u09bf\u09a1\u09c7\u09a8\u09cd\u099f \u09ab\u09be\u09a8\u09cd\u09a1 \u0985\u09b0\u09cd\u0997\u09be\u09a8\u09be\u0987\u099c\u09c7\u09b6\u09a8",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -182,7 +182,8 @@
     "new-york-s-ai-safety-law-takes-effect-requiring-developers-t": 1798804695.147637,
     "how-to-monetize-gemini-agent-micro-tasks-with-a-revenue-shar": 1798804895.5419216,
     "the-new-economics-of-outsourcing-how-ai-is-changing-exl-s-bu": 1798805187.0378456,
-    "dow-dumped-record-amount-of-likely-cancer-causing-toxin-into": 1798805372.6328769
+    "dow-dumped-record-amount-of-likely-cancer-causing-toxin-into": 1798805372.6328769,
+    "apos": 1798805559.2662933
   },
   "warmup": {
     "last_run": "2027-01-01 11:14",

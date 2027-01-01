@@ -1,17 +1,16 @@
 # AI agents
 
-# AI Agents Handle My Lead Follow-Up While I Sleep
+# My AI Agent Runs My Invoice Follow-Ups
 
-I run a small service business online, and I use AI agents to handle the boring part: following up with leads after they fill out my contact form.
+I gave an AI agent read-only access to my Gmail and a $50 monthly budget for API calls. Its job: find unpaid invoices older than 14 days, draft a follow-up email, and wait for my approval before sending.
 
-Here is the exact setup:
+Here is the setup:
 
-1. A lead submits my website form.
-2. Make.com captures the submission and sends it to an OpenAI assistant.
-3. The agent checks my Notion database to see if this lead already exists.
-4. If new, it writes a three-sentence follow-up email based on the lead’s industry and saves it as a draft in Gmail.
-5. I review the draft each morning and hit send. It takes me about eight minutes total.
+1. **Trigger.** n8n watches my inbox every six hours for messages with "invoice" in the subject and no reply from me.
+2. **Extraction.** The agent pulls the client name, amount due, and date from the email body and attaches it to a Google Sheet row.
+3. **Drafting.** An LLM writes a three-sentence reminder using a template I approved: reference the invoice number, restate the total, and ask for a payment date.
+4. **Review.** The draft lands in a "Needs Approval" label. I click a link to send or edit. Nothing goes out without my click.
 
-I pay roughly $45 per month in API and automation fees. The agent has helped me close three extra projects per quarter, adding about $2,100 to my revenue.
+In the first month, the agent drafted 42 follow-ups. I sent 38. Nine clients paid within two days of the reminder. I spent about 20 minutes total reviewing drafts instead of the four hours I used to spend scanning my inbox and writing reminders by hand.
 
-The trade-off: the agent occasionally invents details about my pricing, so I never let it send automatically. Every message gets a human read before it leaves my inbox.
+The honest trade-off: the agent occasionally pulls the wrong invoice number when two clients email in the same thread. I still have to verify every dollar amount before approving, which means it saves time but does not remove my responsibility entirely.
