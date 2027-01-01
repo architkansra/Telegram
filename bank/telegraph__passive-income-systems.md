@@ -2,42 +2,46 @@
 
 # Building a Passive Income System That Runs Without Daily Attention
 
-I spent eighteen months building systems that claimed to earn money while I slept. Most of them broke within the first month. The ones that survived share a specific structure: a digital product priced between nineteen and forty-nine dollars, a checkout tool that handles delivery and taxes automatically, and a small library of search-focused articles that bring in visitors without paid ads.
+I spent eighteen months building a system that now earns money while I sleep. It did not start that way. The first six months produced less than fifty dollars in total. What changed was not a secret tactic but a repeatable assembly line: one digital product, one traffic source, one email sequence, and a calendar reminder to check metrics once per month.
 
-Here is the system I run, with the exact tools and numbers I use.
+Here is the exact setup I use.
 
-## Step one: Pick a narrow, expensive problem
+## The product
 
-I do not try to teach people how to make money online. That market is too crowded and too noisy. Instead, I look for a specific task that takes someone three to five hours to complete manually and costs them real money if they get it wrong. Examples include calculating freelance tax estimates, organizing rental property expenses, or building a client onboarding checklist for photographers.
+I sell a single spreadsheet template priced at twenty-nine dollars. It solves one narrow problem: tracking freelance project expenses across multiple clients. I built it in Google Sheets, exported it as an Excel file, and listed it on Gumroad. Gumroad handles payment processing, file delivery, and VAT collection. I pay no monthly platform fee; Gumroad takes a percentage of each sale plus a small transaction fee.
 
-The product must solve one problem completely. If it solves five problems, it becomes a course, and courses require support. I want a spreadsheet, a template, or a small software tool that a customer downloads once and uses forever.
+Because the product is digital, fulfillment costs zero dollars per unit. A customer buys, receives an automatic download link, and I never touch the transaction.
 
-## Step two: Build the product before the audience
+## The traffic source
 
-I build the product first, then write the content that leads to it. My first product was a Notion template for tracking contractor invoices. It took me twelve hours to build and price at twenty-nine dollars. I did not have an email list. I did not have social media followers. I had one product and three articles targeting long-tail search phrases like "how to track 1099 payments" and "freelancer invoice template Notion."
+I run a WordPress site on shared hosting. I publish one long-form article every two weeks targeting specific questions people type into search engines, such as "how to track freelance expenses by client" or "spreadsheet for contractor taxes." Each article is roughly one thousand five hundred words and includes a contextual link to the product page.
 
-## Step three: Set up the automated checkout
+At current volume, the site receives about two thousand visitors per month. Roughly two percent join my email list, which I manage on ConvertKit using the free tier. From that list, approximately five percent purchase the template within sixty days of subscribing.
 
-I use Lemon Squeezy as the merchant of record. It collects sales tax, delivers the file immediately after purchase, and deposits the money into my bank account. I connect it to a simple landing page built in Carrd. The entire stack costs less than thirty dollars per month in combined fees, and there is no inventory to ship.
+Those numbers mean the system generates roughly three hundred dollars per month from evergreen articles written months ago. The exact figure fluctuates, but the floor has held steady because search traffic does not require daily posting.
 
-When someone buys, they receive an automatic download link. I do not touch the order. I do not answer setup questions because the product includes a one-page PDF with instructions.
+## The automation
 
-## Step four: Write search content that converts
+When someone joins the email list, they receive a five-email sequence spaced over fourteen days.
 
-I write eight to twelve articles per product. Each article targets a specific question someone types into a search engine. I do not write opinion pieces. I write how-to guides with screenshots and step numbers.
+- Email one delivers the promised free guide and introduces the problem.
+- Email two shows a before-and-after example of using the spreadsheet.
+- Email three shares a customer screenshot with permission.
+- Email four answers the three most common objections.
+- Email five offers a limited-time discount code and links to the Gumroad page.
 
-Inside each article, I place one product link. I do not use pop-ups. I do not use countdown timers. I rely on the article matching the search intent, and the product solving the exact problem the reader just read about.
+After the sequence, subscribers move into a monthly newsletter that I write once per quarter. The entire sequence runs automatically. I do not send broadcast emails for this funnel.
 
-My conversion rate from article visitor to buyer sits between one and two percent. That means if an article brings in five hundred visitors in a month, I can expect five to ten sales. At twenty-nine dollars per sale, that is one hundred forty-five to two hundred ninety dollars from a single article.
+## The steps to replicate it
 
-## Step five: Add email follow-up without manual work
+1. Pick a problem you have already solved for yourself or a client.
+2. Build one simple digital asset: a template, checklist, short video course, or preset.
+3. List it on a delivery platform that handles checkout and file hosting automatically.
+4. Write search-focused articles that answer questions related to that problem.
+5. Offer a free resource in exchange for an email address.
+6. Connect that email address to an automated welcome sequence that pitches the paid product.
+7. Review analytics once per month and update the top three articles only when information becomes outdated.
 
-I use ConvertKit to capture email addresses through a simple lead magnet: a free checklist related to the paid product. After someone opts in, they receive a three-email sequence over the following days. The first email delivers the free checklist. The second shares a case study of someone using the paid product. The third offers a ten percent discount that expires after forty-eight hours.
+## The honest limitation
 
-This sequence runs automatically. I wrote it once. It sends to every new subscriber regardless of when they join.
-
-## One honest limitation
-
-The traffic depends entirely on search engine rankings. If an algorithm change moves an article from position three to position ten, revenue from that article can drop by eighty percent overnight. I cannot control the ranking, and I cannot force a search engine to send visitors. I mitigate this by owning the email list, but the initial discovery still comes from a source I do not own.
-
-## What
+Passive is a relative term. The upfront work is heavy—writing articles, building the product, configuring email automation, and debugging checkout links can take hundreds of hours before the first meaningful payout. Also, because this system relies on search traffic and a one-time purchase, income stops growing if you stop maintaining the articles. Without a recurring subscription or a backlog of multiple products, a drop in search visibility can cut revenue by half within a few weeks. I treat the system as low-maintenance, not no-maintenance.
