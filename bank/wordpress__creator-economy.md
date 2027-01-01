@@ -1,53 +1,56 @@
 # Creator economy
 
-# The Creator Economy Isn't What You Think It Is
+# The Creator Economy Works When You Own the Distribution
 
-I've made $47,000 from digital products in the last 18 months. I've also spent $12,000 on courses that taught me nothing I couldn't find on YouTube. The creator economy is real, but the version sold on Twitter isn't the one that pays rent.
+I stopped treating content as a hobby and started treating it as inventory when I realized my email list was worth more than my follower count. A social media algorithm can bury a post in minutes, but a subscriber who has given you their inbox is a direct line you control. That shift is what separates a creator from someone who simply posts.
 
-## What Actually Makes Money
+Here is how I run the business side of it, the tools I use, and the trade-off I accept.
 
-**Digital products with near-zero marginal cost.** Notion templates, Notion is free for personal use and $8/month for teams. I built a project management template for creative agencies, sold it for $29, and moved 340 copies in year one. Cost to deliver: $0. Time to build: three weekends.
+## The Stack I Actually Use
 
-**Newsletter sponsorships.** My list sits at 8,400 subscribers. Open rate: 42%. I charge $180 per sponsor slot, two slots per issue, weekly. That's $1,440/month before taxes. Took me 14 months to hit this pace. The first six months paid $0.
+I keep the technical layer small. Adding more platforms does not create more income; it creates more maintenance.
 
-**Affiliate revenue from tools I actually use.** ConvertKit, Notion, Descript, Riverside. I earn $300-600/month depending on the quarter. I only recommend what's in my daily workflow. Readers know the difference.
+- **Website:** WordPress self-hosted on a shared hosting plan. This is the home base. Everything else points here.
+- **Email list:** ConvertKit. I capture addresses through a simple landing page offering a free PDF guide. The list is the asset.
+- **Payments:** Stripe connected to Gumroad for digital downloads, and Teachable for multi-module courses.
+- **Content scheduling:** Notion for the editorial calendar. I draft posts there before they ever touch WordPress.
+- **Analytics:** Google Analytics on the site, plus the native dashboard inside ConvertKit for open and click rates.
 
-## What Bleeds Money
+That is it. I do not use a separate CRM, a complex funnel builder, or a membership plugin unless a specific product requires it.
 
-**Cohort-based courses.** I launched one at $497. Spent $3,200 on ads. Made $4,100 revenue. Net: $900 for six weeks of live teaching, grading, community management, and 11 PM Slack messages. Hourly rate came to $18. I won't do it again.
+## How the Money Moves
 
-**Physical merchandise.** Print-on-demand margins are 12-18% after platform fees. You need volume that requires ad spend. Ad costs eat the margin. I lost $800 on enamel pins before admitting I don't understand ecommerce logistics.
+I sell three types of products:
 
-**Platform-native monetization.** YouTube AdSense paid $2.40 per 1,000 views on my channel. TikTok Creator Fund: $0.04 per 1,000 views. Instagram Reels bonus program: discontinued before I qualified. These are lottery tickets, not business models.
+1. **Low-ticket digital guides** priced at $27 to $49. These are PDFs or short video walkthroughs. I sell them through Gumroad.
+2. **Mid-ticket courses** priced at $149 to $299. These live on Teachable and include recorded lessons plus a private community area.
+3. **Services** booked through a Calendly link embedded on the site. Rates start at $150 per hour.
 
-## The Stack That Works
+A typical month looks like this in rough proportions:
 
-**Capture:** Notion database for content ideas, tagged by format (newsletter, video, tweet thread) and stage (raw, outlined, ready, published).
+- 60 percent of revenue comes from the email list.
+- 25 percent comes from evergreen blog traffic that lands on product pages.
+- 15 percent comes from repeat clients or word-of-mouth referrals.
 
-**Write:** Obsidian for long-form. Markdown files, local-first, zero subscription. Syncs to Notion via community plugin.
+I do not rely on ad revenue from platforms. I do not monetize through creator funds. I sell directly to people who have already opted in.
 
-**Record:** Descript for video/audio. Text-based editing cuts my post-production from 3 hours to 45 minutes per 15-minute video. $24/month.
+## The Build Sequence
 
-**Distribute:** Buffer for scheduling ($6/month), ConvertKit for email ($59/month at my list size), Notion for landing pages (free).
+If I were building this from scratch today, I would follow this order:
 
-**Analyze:** Fathom Analytics ($14/month) instead of Google Analytics. GDPR-compliant, no cookie banner needed, loads in 200ms.
+1. Pick one narrow topic. Not "fitness," but "kettlebell programming for desk workers." Not "marketing," but "email sequences for freelance designers."
+2. Publish one piece of long-form content per week on WordPress. Each piece solves one specific problem.
+3. At the bottom of every post, offer a free resource in exchange for an email address.
+4. Send one email per week to that list. Share a lesson, link to the new post, and occasionally mention a paid product.
+5. Once 500 people are on the list, launch a $27 guide based on the most-asked question you receive.
+6. Use the revenue from that guide to pay for the course platform. Build the course only after people have paid for the smaller product.
 
-Total monthly tool cost: $103. Revenue per tool dollar: ~$450.
+I have seen this sequence work because the validation happens before the heavy production. You do not record a 40-video course until someone has already handed you money for a PDF.
 
-## The Honest Trade-Off
+## The Honest Limitation
 
-You don't own the audience on any platform. ConvertKit lets you export subscribers. Twitter, LinkedIn, TikTok, YouTube do not. When the algorithm shifts—and it will—your reach drops 60-80% overnight. I watched a peer lose 90% of her TikTok views in one week. She had 400K followers. Her newsletter had 3,000.
+The trade-off is time to first dollar. This model is not fast. You will likely write for months before a single stranger buys anything. You trade immediate platform payouts for ownership of the customer relationship. If you need cash next week, this is not the path. If you want a business that survives a platform changing its terms, it is.
 
-Build the email list first. Everything else is rented land.
+## What Never Changes
 
-## What I'd Tell My Past Self
-
-Start the newsletter before you have a product. Write weekly for six months without selling anything. Learn what people actually ask you. Build the thing that answers the question you get asked most.
-
-Charge from day one, even $5. Free users don't give feedback. Paying users tell you exactly what's broken.
-
-Ignore follower counts. My highest-revenue month came when I had 4,200 Twitter followers and 6,100 email subscribers. A friend with 85K followers made 1/10th what I did because his audience wanted entertainment, not solutions.
-
-The creator economy rewards specificity. "Productivity" pays nothing. "Notion systems for architecture firms" pays $29/template, 340 times a year.
-
-Pick a lane. Stay in it. Be useful. The rest is noise.
+Platforms come and go. Commission structures shift. The constant is this
