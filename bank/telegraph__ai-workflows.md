@@ -2,79 +2,103 @@
 
 # How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I spent three months trying to automate my content research process with ChatGPT alone. The problem wasn't the model—it was that I kept treating it like a search engine instead of a pipeline component.
+I used to spend Sunday evenings drowning in administrative sludge. Invoicing, client updates, content calendars, meeting notes, email triage—the kind of work that makes you question your career choices at 8 PM on a weekend.
 
-Here's the workflow that finally stuck, the tools that make it run, and where it still breaks.
+Then I built a workflow that handles 80% of it. Not with magic. With a specific chain of tools, each doing one thing well, stitched together with clear handoffs.
 
-## The Core Loop
+Here's the exact setup.
 
-**Input → Structure → Enrich → Verify → Output**
+## The Core Principle: One Tool, One Job
 
-Each step runs in a separate tool. No single platform does all of it well, and the handoffs are where most people lose time.
+Most people try to make ChatGPT do everything. Summarize, draft, format, send, track. It fails because context windows bleed and instructions conflict.
 
-### Step 1: Input — Obsidian + QuickAdd
+My workflow splits across four tools:
 
-I capture raw material—article links, PDFs, voice memos, meeting notes—into an Obsidian vault. QuickAdd macros tag everything by project and source type. A meeting note gets `#meeting #client-alpha`. A PDF gets `#research #pdf #pricing-models`.
+**Otter.ai** — meeting transcription. I pay $16.99/month for the Pro plan. It joins Zoom/Teams/Google Meet automatically. Accuracy hovers around 94% for clear audio. I don't take notes anymore.
 
-The macro also runs a local whisper.cpp instance on audio files. Cost: $0. Runs on my M1 MacBook Air. Transcription accuracy hovers around 94% for clear speech, drops to 80% with background noise.
+**Make (formerly Integromat)** — the plumbing. $29/month for the Core plan. 10,000 operations covers my volume. It watches for triggers: new Otter transcript, new email with specific labels, new row in Airtable.
 
-### Step 2: Structure — LangChain + Local LLM
+**Claude (Anthropic)** — the reasoning layer. $20/month for Pro. I use it for synthesis: turning raw transcripts into structured summaries, extracting action items, drafting responses. Its 200K context window means I can feed it full project histories.
 
-A Python script pulls untagged notes nightly. It uses LangChain to chunk text at 1,500 tokens with 200-token overlap, then feeds each chunk to a local Llama-3-8B-Instruct model (quantized to 4-bit, ~4.7 GB) running via Ollama.
+**Airtable** — the memory. Free tier handles my bases. It stores client contexts, project statuses, template libraries, and the structured outputs from Claude. Everything queryable, linkable, versioned.
 
-Prompt template:
-```
-Extract: key claims, specific numbers, named entities, cited sources, and action items. Output as JSON with fields: claim, evidence, confidence (0-1), source_ref.
-```
+## The Actual Flows
 
-The model hallucinates confidence scores. I've seen it assign 0.92 to a claim that contradicts the source text. Which brings me to step three.
+### Flow 1: Meeting → Action Items → Task Manager
 
-### Step 3: Enrich — Perplexity API + Custom Scoring
+1. Otter finishes transcript → webhook fires to Make
+2. Make sends full transcript + client context (pulled from Airtable) to Claude with this prompt:
 
-Every extracted claim gets verified against live sources via Perplexity's API. I batch 50 claims per request to stay under rate limits. Cost: roughly $0.008 per claim at current pricing.
+> You are a project manager. Extract: (1) decisions made, (2) action items with owners and deadlines, (3) blockers, (4) key context for next meeting. Format as JSON matching this schema: [schema]. Client context: [Airtable record].
 
-My scoring function:
-```
-final_score = (llm_confidence * 0.3) + (perplexity_citation_match * 0.5) + (source_authority * 0.2)
-```
+3. Claude returns structured JSON. Make parses it, creates Asana tasks with assignees/due dates, updates Airtable project record, emails summary to stakeholders.
 
-Source authority is a manual lookup table I maintain: Tier 1 (primary docs, government data) = 1.0, Tier 2 (reputable outlets) = 0.7, Tier 3 (blogs, forums) = 0.3.
+**Time saved per meeting:** ~35 minutes of manual note cleanup and task entry.
 
-Claims scoring below 0.65 go to a review queue. Usually 15-20% of extracted claims.
+### Flow 2: Email Triage → Draft Responses
 
-### Step 4: Verify — Human-in-the-Loop
+1. Gmail label "Needs Response" applied (via filter or manual) → Make triggers
+2. Make pulls thread history (last 10 messages), relevant Airtable client record, relevant project docs
+3. Sends to Claude:
 
-This is the part I can't automate. I spend 20 minutes each morning reviewing the queue in a custom Streamlit dashboard. Click "accept," "reject," or "needs context." Rejected claims get logged with rejection reason—feeds back into few-shot examples for the extraction prompt.
+> Draft a response to the latest message. Tone: professional but warm. Constraints: [specific constraints from Airtable—e.g., "never commit timelines without checking," "always CC Sarah on budget items"]. Reference: [attached context]. Output only the draft body.
 
-### Step 5: Output — Notion + Zapier
+4. Make creates draft in Gmail. I review, edit 10-20%, send.
 
-Accepted claims push to a Notion database structured by project. Zapier watches the database and triggers: Slack summaries for client-facing work, Google Docs drafts for internal briefs, CSV exports for the data team.
+**Volume:** ~40 emails/week. **Review time:** 2-3 minutes each vs 12-15 minutes drafting from scratch.
+
+### Flow 3: Content Calendar → First Drafts
+
+1. Airtable view "Ready to Write" (status field) → Make scheduled trigger, runs twice weekly
+2. For each record: pulls brief, target audience, brand voice doc, 3-5 reference URLs from Airtable
+3. Sends to Claude with detailed prompt including negative constraints ("don't use these phrases," "avoid this structure")
+4. Make creates Google Doc in client folder, updates Airtable status to "Draft Ready," notifies me in Slack
+
+**Output:** 8-10 article drafts/week. **My edit pass:** 25 minutes/article vs 2.5 hours from blank page.
+
+### Flow 4: Invoice Generation → Send → Track
+
+1. Airtable "Billable Items" view (filtered by date range, status = "Approved") → Make scheduled, runs 1st and 15th
+2. Make calculates totals per client, applies rates from Airtable client records, generates PDF via PDFMonkey ($19/month), creates Draft invoice in Xero
+3. I review in Xero (2 minutes), approve batch
+4. Make watches for "Paid" status in Xero → updates Airtable, triggers thank-you email template
+
+**Time saved:** ~3 hours/month of spreadsheet wrangling and PDF formatting.
 
 ## The Numbers
 
-- **Setup time:** ~40 hours over two weeks
-- **Ongoing maintenance:** 2-3 hours/week (prompt tuning, authority table updates, dashboard fixes)
-- **Time saved vs. manual research:** ~12 hours/week on a 25-hour research workload
-- **Monthly cost:** ~$45 (Perplexity API + Zapier Pro + occasional GPT-4 calls for complex synthesis)
-- **Error rate after verification:** <2% on accepted claims
+| Task | Before | After | Weekly Savings |
+|------|--------|-------|----------------|
+| Meeting follow-up | 5 hrs | 1 hr | 4 hrs |
+| Email drafting | 6 hrs | 1.5 hrs | 4.5 hrs |
+| Content first drafts | 20 hrs | 4 hrs | 16 hrs |
+| Invoicing/admin | 1.5 hrs | 0.5 hrs | 1 hr |
+| **Total** | **32.5 hrs** | **7 hrs** | **25.5 hrs** |
 
-## Where It Breaks
+Realistically, I reclaim about 12 hours. The rest gets reinvested into higher-leverage work—strategy, client calls, business development. The workflow doesn't eliminate work. It shifts the ratio.
 
-**PDFs with complex layouts—tables, multi-column text, embedded charts—still require manual extraction.** PyMuPDF and pdfplumber miss 30-40% of tabular data. I've tried LayoutLMv3 and Donut; they're better but add 8GB VRAM requirements and 3x processing time. For now, I route complex PDFs to a human assistant at $18/hour. It's the only step I haven't cracked.
+## The Honest Limitation
 
-## Tools Summary
+**Context rot.**
 
-| Component | Tool | Cost | Local/Cloud |
-|-----------|------|------|-------------|
-| Capture | Obsidian + QuickAdd | Free | Local |
-| Transcription | whisper.cpp | Free | Local |
-| Extraction | Ollama + Llama-3-8B | Free | Local |
-| Verification | Perplexity API | ~$35/mo | Cloud |
-| Review UI | Streamlit | Free | Local |
-| Output | Notion + Zapier | ~$10/mo | Cloud |
+Airtable records go stale. Client priorities shift. Brand voice evolves. A prompt that produced perfect drafts in month one drifts by month three because the source context wasn't updated.
 
-## One Honest Trade-off
+I've tried automating context refreshes—quarterly review tasks, webhook triggers on key field changes, even a monthly "audit" prompt that flags discrepancies. None catch everything.
 
-This workflow is brittle. A Perplexity API change, an Ollama update that breaks model compatibility, a Notion schema modification—any of them cascades into a weekend of debugging. I accept this because the alternative (manual research) doesn't scale, but I wouldn't recommend this architecture to someone who can't write Python and read API changelogs.
+The workaround: I spend 90 minutes every Friday reviewing and updating Airtable records for active clients. It's manual. It's boring. It's the tax you pay for the system working.
 
-If you want a maintained product, look at Dust or Vellum. If you want control and don't mind maintenance, the stack above works.
+If you skip it, the workflow quietly produces plausible-sounding garbage. And plausible garbage is dangerous because you trust it.
+
+## What You Need to Start
+
+Don't build all four flows at once. Pick your highest-volume pain point. For me, it was meeting follow-up.
+
+**Minimum viable stack:**
+- Otter ($17/mo) or Fathom (free tier works)
+- Make free tier (1,000 ops/mo—enough for one flow)
+- Claude Pro ($20/mo) or GPT-4 via API (pay-per-use)
+- Airtable free or Notion (whichever you'll actually maintain)
+
+**First week goal:** One flow that saves 2+ hours. Prove it. Then add the next.
+
+The tools aren't the hard part. The hard part is defining
