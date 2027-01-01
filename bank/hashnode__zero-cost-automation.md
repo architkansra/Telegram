@@ -1,60 +1,102 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automations That Actually Run
+# Zero-Cost Automation: Tracking Prices with Python, GitHub Actions, and Telegram
 
-I stopped paying for automation when my monthly bill hit $47 for a workflow that ran twice a week. The tasks were simple: move an email attachment, rename it, and post a message to a team chat. I was paying a subscription for something a free script could do overnight. That was the moment I rebuilt my stack with tools that charge nothing, and I have not looked back.
+I check the same product page every morning. It used to take two minutes. Now a script does it while I sleep, and I get a message on my phone only when the price drops. The entire stack costs nothing: no monthly subscription, no credit card, no free trial that expires.
 
-Zero-cost automation means the software is free and the infrastructure costs nothing to operate. It does not mean "free trial" or "free forever until you hit ten tasks." I only use services with a permanent free tier or self-hosted options that run on hardware I already own.
+Here is how I built it, and where it falls short.
 
-My core stack consists of four pieces:
+## The tools
 
-- **Google Apps Script** for triggers and Gmail/Drive actions. It runs on Google's servers, requires no credit card, and costs nothing for personal accounts.
-- **n8n** self-hosted via Docker for visual workflows that connect more than two apps. The software is free; you supply the computer.
-- **GitHub Actions** for scheduled checks and repository-based tasks. The free tier includes enough monthly minutes for personal automations.
-- **Telegram Bot API** for notifications. Creating a bot through BotFather is free, and messaging yourself is free.
+I use three pieces:
 
-Here is one automation I run myself. It watches a Gmail label called `Invoices`, saves any attachment to Google Drive, logs the filename in a Sheet, and sends me a Telegram alert.
+- **Python 3** with `requests` and `BeautifulSoup4` to fetch a webpage and extract the price.
+- **GitHub Actions** to run the script on a schedule. Public repositories get unlimited free minutes; private repositories get a generous monthly allotment that is more than enough for a once-daily job.
+- **Telegram Bot API** to send myself a notification. Creating a bot through @BotFather is free, and the API has no usage fee for personal volume.
 
-### Step 1: Label the mail
-In Gmail, create a filter that applies the label `Invoices` to messages from your vendors or containing the word "invoice." Test it manually with one email first.
+I store the last known price in a small JSON file inside the repository so the script knows whether something actually changed.
 
-### Step 2: Create the script
-Go to `script.new`, create a new project, and paste this code:
+## The script
 
-```javascript
-function processInvoices() {
-  var label = GmailApp.getUserLabelByName('Invoices');
-  var threads = label.getThreads();
-  var folder = DriveApp.getFolderById('YOUR_DRIVE_FOLDER_ID');
-  var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheets()[0];
+The core logic is roughly thirty lines. It fetches the page, finds the element that contains the price, parses it into a number, compares it to the stored value, and sends a Telegram message if the new price is lower.
 
-  for (var i = 0; i < threads.length; i++) {
-    var messages = threads[i].getMessages();
-    for (var j = 0; j < messages.length; j++) {
-      var attachments = messages[j].getAttachments();
-      for (var k = 0; k < attachments.length; k++) {
-        var file = attachments[k];
-        folder.createFile(file);
-        sheet.appendRow([new Date(), messages[j].getFrom(), file.getName()]);
-        sendTelegram('Saved: ' + file.getName());
-      }
-    }
-    label.removeFromThread(threads[i]);
-  }
-}
+```python
+import os
+import json
+import requests
+from bs4 import BeautifulSoup
 
-function sendTelegram(text) {
-  var token = 'YOUR_BOT_TOKEN';
-  var chatId = 'YOUR_CHAT_ID';
-  var url = 'https://api.telegram.org/bot' + token + '/sendMessage?chat_id=' + chatId + '&text=' + encodeURIComponent(text);
-  UrlFetchApp.fetch(url);
-}
+URL = os.environ["TARGET_URL"]
+SELECTOR = os.environ.get("PRICE_SELECTOR", ".price")
+STATE_FILE = "price_state.json"
+BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+def get_price():
+    html = requests.get(URL, timeout=30).text
+    soup = BeautifulSoup(html, "html.parser")
+    element = soup.select_one(SELECTOR)
+    text = element.get_text(strip=True)
+    digits = "".join(c for c in text if c.isdigit() or c == ".")
+    return float(digits)
+
+def load_state():
+    if not os.path.exists(STATE_FILE):
+        return None
+    with open(STATE_FILE) as f:
+        return json.load(f)
+
+def save_state(price):
+    with open(STATE_FILE, "w") as f:
+        json.dump({"last_price": price}, f)
+
+def send_message(text):
+    requests.post(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+        json={"chat_id": CHAT_ID, "text": text},
+    )
+
+def main():
+    current = get_price()
+    previous = load_state()
+
+    if previous is None:
+        save_state(current)
+        return
+
+    if current < previous["last_price"]:
+        save_state(current)
+        send_message(f"Price dropped: {previous['last_price']} → {current}\n{URL}")
+
+if __name__ == "__main__":
+    main()
 ```
 
-Replace `YOUR_DRIVE_FOLDER_ID` with the ID from your Drive folder URL, `YOUR_SHEET_ID` with the ID from your Google Sheet URL, and insert your Telegram bot token and chat ID.
+## The schedule
 
-### Step 3: Get a Telegram bot
-Message BotFather on Telegram, run `/newbot`, and save the API token. Then message your new bot once and visit `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser to find your chat ID in the JSON response.
+I add a GitHub Actions workflow file at `.github/workflows/check.yml`:
 
-### Step 4: Schedule it
-In the Apps Script editor, click Triggers (clock icon), add a new
+```yaml
+name: Price check
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run checker
+        env:
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+          PRICE_SELECTOR: ${{ secrets.PRICE_SELECTOR }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM
