@@ -1,58 +1,59 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# Building a Multi-Agent Content Workflow I Can Trust
 
-I spent six weeks debugging an agent that kept rewriting its own instructions until it crashed. The fix was not a smarter model. It was a stricter workflow.
+I stopped publishing drafts manually. Instead, I run a small team of AI agents that research, write, and review content before it ever reaches my calendar. The system is not fully autonomous, and it does not replace my judgment. What it does is handle the repetitive loop of gathering sources, structuring an outline, and catching basic style errors so I spend my time on decisions, not copy-pasting.
 
-An AI agent workflow is a loop where a model chooses a tool, runs it, reads the output, and decides what to do next. Without guardrails, that loop can run forever. I learned this by watching an agent burn through $80 in API calls in one afternoon because it never recognized that the task was finished.
+Here is how I built it, what it costs, and where it still breaks.
 
-Here is the system I use now, and the exact boundaries I set around it.
+## The three agents I actually use
 
-## The stack I run
+I divided the workflow into three specialized roles. Each agent has one system prompt, one job, and one output format.
 
-- **Language:** Python
-- **Orchestration:** LangGraph for state management and conditional edges
-- **Memory:** PostgreSQL with pgvector for conversation history
-- **Queue:** Redis for job scheduling and retry tracking
-- **Models:** A large reasoning model for planning, a smaller model for classification and extraction
-- **Notifications:** Slack webhook for alerts and manual overrides
+**Agent 1: Researcher**
+Input: a topic keyword.
+Output: a JSON bundle with eight source URLs, one-sentence summaries, and publication dates.
 
-I keep the stack boring so the only unpredictable part is the model output.
+I point it at a search API and a lightweight scraper. It returns the top eight results it can access. If fewer than four sources load, the run aborts and flags the topic as thin.
 
-## A concrete workflow: inbound lead research
+**Agent 2: Writer**
+Input: the research bundle from Agent 1 plus a content brief.
+Output: a markdown draft between 800 and 1,200 words.
 
-This is the workflow I run for qualifying new business inquiries.
+The brief specifies the audience, the target keyword, and the required sections. The writer is instructed not to invent statistics and to cite claims using inline source references.
 
-**Step 1: Trigger and intake**
-A webhook receives an email. A classifier model reads the subject and body and labels it as `sales`, `support`, or `spam`. If the label is `spam`, the workflow ends. This costs less than one cent per message.
+**Agent 3: Editor**
+Input: the draft from Agent 2.
+Output: a pass/fail verdict plus a list of required changes.
 
-**Step 2: Entity extraction**
-An extraction model pulls the company name, domain, and contact name from the email. I validate the domain with a DNS check. If the domain does not resolve, the workflow pauses and flags the record for manual review.
+It checks against a twelve-point style checklist I maintain in a separate file. Items include sentence length, passive voice, headline casing, and whether every claim has a citation. If it fails, the draft goes back to Agent 2 for one revision. If it fails twice, a human gets notified.
 
-**Step 3: Research**
-A research agent uses a search API to find the company homepage and LinkedIn page. It scrapes the homepage and summarizes the value proposition in under 200 words. I set a 30-second timeout per scrape. If the site does not respond, the agent moves on without that data rather than hanging.
+## How the pieces connect
 
-**Step 4: Scoring**
-A scoring model rates the lead from 1 to 10 based on four rules I hard-coded: industry match, company size, presence of a decision-maker title, and whether the email contains a specific pain point. Each rule is weighted. The model must output a JSON object with a score and a one-sentence justification.
+I orchestrate the agents with a state machine written in Python. The flow looks like this:
 
-**Step 5: Routing**
-- Score 8 to 10: Slack notification to the sales channel with the full summary.
-- Score 5 to 7: Draft email saved to a review folder. No automatic send.
-- Score 1 to 4: Auto-reply with a calendar link. No human involvement.
+1. Trigger: I push a topic to a queue.
+2. Researcher runs and writes results to a shared store.
+3. Writer reads the store and produces a draft.
+4. Editor reads the draft and returns a verdict.
+5. If passed, the draft moves to a review folder. If failed, the writer revises once.
+6. A human opens the review folder, makes final edits, and schedules publication.
 
-**Step 6: Logging**
-Every step writes to PostgreSQL: input, output, model used, token count, and latency. I review this table weekly to find where agents hallucinate or repeat themselves.
+I use Redis as the queue and shared store because LLM calls occasionally time out, and I do not want to lose a halfway-complete research bundle when a network error happens. Each agent call has three retries with exponential backoff. On the fourth failure, the whole run stops and sends an alert.
 
-## Guardrails that prevent runaway costs
+## Concrete numbers from running it
 
-I enforce three hard limits on every agent run:
+- **Cost per finished article:** roughly $0.35 to $0.60 in API tokens, depending on topic length.
+- **Time from trigger to human-ready draft:** usually under four minutes.
+- **Human edits required:** I rewrite about 20 percent of the draft, mostly transitions and the introduction.
+- **Failure rate:** about one in twelve runs hits a hard stop because of missing sources or repeated editor rejections.
 
-1. **Maximum iterations:** 10 steps per workflow. If the agent does not reach a terminal state, it stops and returns an incomplete status.
-2. **Tool timeout:** 60 seconds for any external API call. Longer calls fail fast and trigger a retry.
-3. **Budget alert:** A daily spending cap per workflow. When the cap is hit, new runs are queued for manual approval instead of executing automatically.
+I track these numbers in a simple spreadsheet so I know when the cost per article drifts upward or when a particular agent prompt needs tuning.
 
-I also use a smaller, cheaper model for classification and extraction, reserving the larger model for the final scoring and summary. This cut my per-run cost by roughly 60 percent compared to sending every step through the most expensive model.
+## The honest limitation
 
-## Error handling
+The biggest trade-off is traceability. When the editor flags a factual error, it can be hard to tell whether the mistake came from the researcher’s summary, the writer’s interpretation, or a hallucinated citation. Because the agents pass context through a shared store, a single bad source can poison the final draft without any one agent “knowing” it failed. I still fact-check every statistic by hand before publishing, which means the system saves time on drafting but not on verification.
 
-Agents fail in ways traditional code does not. A tool might return valid JSON but factually wrong
+## What I would change next
+
+If I were rebuilding this today, I would add a dedicated
