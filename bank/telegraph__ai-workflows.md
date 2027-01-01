@@ -1,21 +1,44 @@
 # AI workflows
 
-# AI Workflows
+# Building Sustainable AI Workflows
 
-When I build an AI workflow, I treat each stage as a discrete component that can be swapped, versioned, and monitored. My typical pipeline looks like this:
+I first encountered the need for structured AI workflows while trying to automate repetitive research tasks. What began as a series of one-off prompts quickly became unwieldy, so I stepped back and asked myself what a repeatable, reliable process would look like. What followed was a series of experiments, failures, and eventually a framework I still use today.
 
-1. **Data ingestion** – I pull raw CSV files from an S3 bucket using the `boto3` library. Each file averages 120 MB, and I verify integrity with a SHA‑256 checksum before loading.
+### The Core Loop
 
-2. **Pre‑processing** – In a Jupyter notebook I employ `pandas` to clean the data, converting categorical fields with `OrdinalEncoder` and handling missing values via median imputation. The notebook runs on a machine with 16 GB RAM; processing 150,000 rows takes roughly 45 seconds.
+Every workflow I build starts with the same three questions:
+1. **What am I trying to accomplish?** I write the objective as a single sentence, then break it into concrete sub-tasks. If I can’t describe the output in specific terms, the workflow won’t work.
+2. **Which tools actually add value?** I make a shortlist. For text-heavy tasks, I reach for a large language model with a long context window. For data processing, I’ll script Python or use a lightweight ETL tool. I don’t add a tool just because it’s popular; I add it because it solves a specific step.
+3. **How will I know it’s working?** I define a metric before I write the first prompt. It could be accuracy on a test set, average response time, or the number of iterations needed to get a satisfactory result.
 
-3. **Model training** – I use PyTorch 2.2 with a ResNet‑50 architecture. Training on an NVIDIA RTX 4090 takes about 12 minutes for 10 epochs with a batch size of 64 and a learning rate of 0.001. I log metrics to `MLflow` and checkpoint the model every epoch.
+### A Concrete Example
 
-4. **Containerization** – I wrap the trained model and its inference script in a Docker image based on `python:3.11-slim`. The image size is 850 MB, and I push it to a private registry for deployment.
+Last year I set up a workflow to summarize industry reports. Instead of pasting each report into a single prompt, I split the process into four stages:
+- **Extraction:** Prompt the model to pull out key data points, tables, and conclusions.
+- **Filtering:** A Python script removes anything outside the scope of the summary.
+- **Drafting:** A second prompt writes a 300-word summary in a specific tone.
+- **Validation:** I run the output against a set of five ground-truth summaries and calculate precision and recall.
 
-5. **Serving** – The container is orchestrated by Kubernetes, exposing the model through a FastAPI endpoint. I set a horizontal pod autoscaler that triggers at 70 % CPU utilization, allowing the service to scale from 1 to 5 pods. Latency measurements show 95 % of requests return under 200 ms.
+The whole chain takes about four minutes per report, and the summaries require minimal editing. The key was not using the most powerful model available, but using the right tool for each stage and measuring the result at each step.
 
-6. **Monitoring and feedback** – I instrument the API with Prometheus, collecting request counts, error rates, and latency histograms. Alerts fire if error rate exceeds 0.5 % or if average latency surpasses 300 ms. Model drift is checked weekly by comparing feature distributions against a baseline stored in a separate S3 bucket.
+### Tools I Rely On
 
-7. **Iterative improvement** – When new data arrives, I rerun steps 1‑3, tag the new model version in `MLflow`, and trigger a canary deployment that routes 10 % of traffic to the updated model. Success is measured by a lift in validation accuracy of at least 0.3 % over the previous version.
+- **Prompt templates** with placeholders for variables I swap out regularly. This keeps the workflow flexible without rewriting the core logic each time.
+- **Retrieval-augmented generation** when the task requires up-to-date or proprietary information. I index the source material once, then query the index within the workflow.
+- **Version control for prompts.** I keep prompts in a Git repository so I can track changes, roll back when a new version underperforms, and collaborate with teammates without confusion.
 
-**One honest limitation** – The trade‑off is that high‑precision models demand more GPU memory, which caps the maximum batch size and can increase inference latency. Reducing precision to FP16 improves throughput but may lower accuracy by up to 1.5 % on sensitive tasks. Balancing memory constraints with model fidelity is an ongoing decision in my workflow.
+### The Honest Trade-Off
+
+The main trade-off I’ve encountered is between automation speed and debugging ease. A fully automated pipeline can process hundreds of items per hour, but when something goes wrong—especially with probabilistic models—it can be difficult to pinpoint whether the issue is the prompt, the data, or the model’s behavior. I mitigate this by building in observation points: logging inputs/outputs at each stage, and keeping a small manual subset I can test after every change. It slows the initial setup, but makes long-term maintenance far less painful.
+
+### Taking the First Step
+
+If you’re starting from scratch, I recommend this sequence:
+1. Pick one repetitive task you do weekly.
+2. Write down the exact input and desired output.
+3. Build a single-prompt test. Does it give you what you need?
+4. If yes, add one downstream step. If no, revise the prompt before automating further.
+
+The goal isn’t to automate everything at once. It’s to create a chain of trustworthy steps that you can iterate on, document, and rely on months from now without wondering what version of a model or tool you used.
+
+*One limitation: Workflows that depend on external APIs or data sources require ongoing monitoring. Rate limits, schema changes, or access restrictions can break a chain that once ran
