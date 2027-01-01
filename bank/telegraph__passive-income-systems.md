@@ -1,46 +1,49 @@
 # Passive income systems
 
-# How I Run Three Passive Income Systems Without Trading Hours for Dollars
+# My Passive Income System: A Step-by-Step Breakdown
 
-I built my first passive income system because I was tired of invoicing clients for every hour I worked. The goal was simple: create assets that sell or pay out while I sleep, then maintain them on a schedule that does not consume my days.
+I spent eighteen months building a system that makes money while I sleep. The first version launched over three weekends and earned $47 in its initial sales period. It now generates between $2,000 and $4,000 monthly with about four hours of maintenance per week.
 
-Here is how I set up three systems, the specific tools I use, and what I earn from each.
+Here is exactly how it is built, what it costs, and where it falls short.
 
-## System 1: Digital Templates
+## The Core Setup
 
-I sell spreadsheet templates and Notion dashboards through Gumroad. I built each product once, uploaded the file, wrote a sales page, and set up automated delivery. When someone buys, Gumroad handles payment, tax collection, and file delivery. I do not touch the transaction.
+My system has four parts: a lead magnet, an email sequence, a paid digital product, and one traffic source. Everything else is noise.
 
-**The numbers:** I price most templates at $29. A typical month brings in 35 to 45 sales, which lands between $1,015 and $1,305. Gumroad takes a 10 percent fee, so I keep roughly $914 to $1,175 before taxes.
+**Tools I use and what they cost:**
+- Landing page: Carrd ($19 per year)
+- Email marketing: ConvertKit (free up to 1,000 subscribers, then $29 per month)
+- Payments and delivery: Gumroad (no monthly fee, they take a percentage of each sale)
+- Product: A Notion template pack and a short PDF guide sold together for $49
 
-**The setup steps:**
-1. Create the product in Google Sheets or Notion.
-2. Export it as a PDF or duplicate link.
-3. Upload to Gumroad and write a short sales page with one benefit-focused headline.
-4. Connect a PayPal or Stripe account for payouts.
-5. Share the link in relevant forums, newsletters, or social profiles once, then let search engines and referrals do the rest.
+## The Steps
 
-I spend about two hours a month answering customer emails and updating a template if a tool changes its interface.
+**Step 1: Pick one narrow problem.**  
+I did not try to teach "productivity" or "make money online." I sold templates for freelance writers who track invoices and client deadlines. Narrow problems convert better because the buyer knows exactly what they are getting.
 
-## System 2: Dividend Index Funds
+**Step 2: Build a free lead magnet.**  
+I created a one-page invoice tracker in Notion and exported it as a PDF. It took one afternoon. The sole purpose of this freebie is to get an email address, not to make a sale.
 
-I hold a broad-market dividend index fund through Vanguard. I set up automatic monthly purchases from my checking account, and I configured the fund to reinvest dividends automatically. When I want cash flow instead of growth, I switch the setting to pay out dividends to my settlement fund.
+**Step 3: Set up a simple landing page.**  
+My Carrd page has a headline, three bullet points, a photo of the template, and an email capture form. No navigation menu. No social links. One call to action: "Get the free tracker."
 
-**The numbers:** The fund yields approximately 2.8 percent annually. On a $10,000 position, that is roughly $280 per year, paid quarterly. On a $50,000 position, it is about $1,400 per year. I do not pick individual stocks, so I do not spend time reading earnings reports.
+**Step 4: Write a five-email welcome sequence.**  
+After someone signs up, they get:
+- Email 1: The free tracker download.
+- Email 2: A story about how I used the system to chase a late payment.
+- Email 3: A screenshot of my actual dashboard with numbers blurred.
+- Email 4: The paid offer ($49 for the full template pack plus video walkthrough).
+- Email 5: A deadline reminder sent 48 hours before a limited-time discount ends.
 
-**The setup steps:**
-1. Open a brokerage account (I use Vanguard; Fidelity and Charles Schwab work similarly).
-2. Link a bank account for automated transfers.
-3. Buy a low-cost dividend index fund with an expense ratio under 0.15 percent.
-4. Set recurring monthly buys for an amount you can miss, such as $200 or $500.
-5. Choose reinvest or payout based on whether you are building or harvesting.
+**Step 5: Drive traffic from one channel.**  
+I write short posts on LinkedIn about freelance admin mistakes. Each post links to the landing page. I do not post on five platforms. I post on one, three times per week.
 
-This system requires almost no maintenance, but it requires capital upfront. It will not replace a salary unless the account balance is large.
+## The Numbers
 
-## System 3: Niche Content Site with Affiliate Links
+From 5,000 landing page visitors, roughly 750 sign up for the free lead magnet (a 15 percent conversion rate). Of those 750 subscribers, about 30 buy the $49 product over the following 60 days. That is roughly $1,470 from one traffic push. The rest of the monthly revenue comes from evergreen search traffic and the email sequence running on autopilot.
 
-I run a small WordPress site reviewing a specific category of home equipment. I write comparison articles and buyer’s guides, then link to products through affiliate programs. When a reader clicks and buys, I earn a commission. The site runs on SiteGround hosting, which costs about $12 per month, and I use the free version of WordPress with a lightweight theme.
+## The Honest Limitation
 
-**The numbers:** The site gets roughly 8,000 to 12,000 pageviews per month. At an average RPM of $14 from a mix of display ads and affiliate commissions, that generates between $112 and $168 per month. Individual articles I wrote two years ago still earn money because they rank in search results.
+This system is not truly passive at the start. I spent roughly 400 hours building templates, writing emails, and testing headlines before the first sale. Even now, if I stop writing LinkedIn posts for three weeks, traffic and revenue drop by about 40 percent. Passive income is better described as "front-loaded work with delayed payouts," not money for nothing.
 
-**The setup steps:**
-1. Pick a narrow topic with buyer intent (for example
+If you want to replicate this, start with one product, one email sequence, and one traffic channel. Add complexity only after the first $1,000 is in the bank.

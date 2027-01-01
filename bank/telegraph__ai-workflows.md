@@ -1,17 +1,54 @@
 # AI workflows
 
-# My AI Workflow for Consistent Publishing
+# My AI Workflow for Client Intake and Drafting
 
-I start by gathering source material in a plain‑text folder, naming each file with a short descriptive tag. I then run a Python script that uses **LangChain** to chain three prompts: a summarization prompt, a style‑adjustment prompt, and a final fact‑check prompt.  
+I used to spend Tuesday mornings copying form entries into a spreadsheet, then drafting the same three emails by hand. It was repeatable, boring, and easy to mess up when I was tired. I built an AI workflow to take over the mechanical parts, and I still use the same setup whenever a new project comes in.
 
-- **Summarization**: I feed the raw text (average length 1,200 words) to the GPT‑4 API with a temperature of 0.7 and a maximum of 2,048 tokens. The output is a concise 300‑word draft.  
-- **Style adjustment**: The draft is passed to a second prompt that steers the tone toward a target read‑time of roughly 4 minutes. I set the token limit to 1,500 and keep the temperature at 0.6 for tighter control.  
-- **Fact‑check**: The final prompt asks the model to verify each statistic against a locally stored CSV of verified sources. I limit this step to 1,024 tokens and use a temperature of 0.2 to reduce variability.  
+Here is how it works, step by step.
 
-All three prompts are executed in a single API call using the **OpenAI** “completion” endpoint, which returns a combined response in under 12 seconds on my modest GPU. The total cost per article averages about $0.018, based on the current token pricing.  
+## Step 1: Capture the intake
 
-I store the input file, the three intermediate outputs, and the final article in a **SQLite** database. The database schema includes columns for the source filename, timestamps of each processing stage, token counts, and the final article ID. This structure lets me retrieve any version quickly and audit the workflow later.  
+Clients fill out a short form with seven fields: name, company, project type, budget range, deadline, goals, and any reference materials. When the form is submitted, it triggers an automation scenario in Make.com. I pay about $10 a month for the plan that handles this volume.
 
-A typical execution processes around 300 articles in one run, consuming roughly 5 GPU hours and 150 GB of temporary storage. I monitor resource usage with **nvidia‑smi** and adjust the batch size to keep the GPU utilization above 70 % without causing memory swaps.  
+## Step 2: Log and enrich
 
-**Limitation**: The trade‑off is that longer prompts improve factual accuracy but raise the cost per article; I must balance quality against budget constraints.
+The automation creates a new record in Airtable. All seven fields land in their own columns. I added a formula field that flags any submission missing a required answer, so incomplete briefs never reach the AI.
+
+## Step 3: Draft with an LLM
+
+The automation sends the brief to an LLM API—I use OpenAI’s—through a custom prompt I wrote once and have not changed in months. The prompt asks the model to:
+
+- Summarize the client’s goal in two sentences.
+- List three recommended deliverables.
+- Draft a project overview email in my voice.
+
+The model returns the text in under ten seconds. I set a hard monthly cap of $50 on API spending so a runaway loop cannot surprise me.
+
+## Step 4: Review and send
+
+The draft lands in a Google Doc inside a client-specific folder. The automation also posts a Slack message to my workspace with a link to the doc. I open it, read the model’s output, and make three kinds of edits:
+
+1. Fix any invented details (the model sometimes adds constraints that were not in the brief).
+2. Adjust the tone if the client sounds more formal or casual than the template assumes.
+3. Paste the final email into Gmail and send it manually.
+
+I never let the automation send email on its own.
+
+## Step 5: Archive
+
+Once I mark the Airtable record as “Contacted,” the automation moves the row to a separate base for closed intake. That base is my searchable history if a client comes back six months later.
+
+## The trade-off
+
+The workflow saves me roughly 40 minutes per client, but it is not hands-off. I still review every draft because the model can sound plausible while getting a detail wrong. If you are not willing to read the output before it reaches a client, this setup will create more work than it removes.
+
+## What you need to replicate it
+
+- A form tool (Typeform, Tally, or Google Forms)
+- An automation platform (Make.com, Zapier, or n8n)
+- A database (Airtable or Google Sheets)
+- An LLM API account with a spending limit
+- A document tool (Google Docs or Notion)
+- A chat tool for notifications (Slack or Discord)
+
+Start with one repeatable task. Build the workflow for that task only. Add the next piece once the first one runs without errors for a month.

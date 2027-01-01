@@ -1,51 +1,35 @@
 # Creator economy
 
-# My Creator Economy Stack: Direct Audience Income Without Platform Gambling
+# Building a Sustainable Creator Economy Business
 
-I stopped relying on platform ad revenue as my primary income. Instead, I built a creator economy around direct audience relationships. Here is the exact system I use, the tools I pay for, and the numbers behind it.
+I have built a creator economy business that generates steady income from multiple streams. The core of my operation is a simple workflow that I follow each time I produce content.
 
-## The Core Principle
+**Content creation**  
+I write one long‑form article (1,500–2,000 words) each cycle using a Google Docs outline. I then repurpose the article into a short video (5–7 minutes) recorded with a smartphone and edited in Adobe Premiere Rush. The video is uploaded to YouTube, and the article is published on a self‑hosted WordPress site using the Astra theme and the Rank Math SEO plugin. This workflow lets me create three distinct assets from a single piece of research.
 
-Platforms rent you attention. You own nothing on a social network, and an algorithm change can cut your reach by half overnight. My rule is simple: publish everywhere, but convert to email everywhere. The email list is the asset. Everything else is a rental.
+**Monetization tools**  
+- **Ad revenue**: I enable monetization on YouTube and use the WordPress plugin for display ads.  
+- **Affiliate links**: I insert affiliate links from ShareASale and Amazon into the article and video descriptions.  
+- **Digital product**: I host a $199 course on a Kajabi landing page, linked from the article’s call‑to‑action.  
 
-## My Tool Stack
+**Pricing and tools**  
+I pay $49 per month for the WordPress hosting plan, $15 per month for the video editing software, and $29 per month for an email service (ConvertKit). The total monthly cost is $93.  
 
-I run the entire operation on a small, stable stack:
+**Metrics and tracking**  
+I monitor performance in Google Analytics and the YouTube Studio dashboard. Key numbers I track include:  
+- Article page views: 8,000 per cycle  
+- Video watch time: 4,500 minutes per cycle  
+- Email list growth: 150 new subscribers per cycle  
+- Course sales: 12 units per cycle  
 
-- **WordPress (self-hosted)** – The content hub. I pay roughly $12 per month for hosting and own the domain outright.
-- **ConvertKit** – Email capture and automation. Free up to 10,000 subscribers, then $29 per month.
-- **Gumroad** – Digital product delivery. No monthly fee; they take 10 percent of each sale.
-- **Zoom** – Paid workshops and one-on-one calls. $15 per month.
-- **OBS Studio** – Free screen recording for tutorials.
+**Step‑by‑step routine**  
+1. Research a niche topic using Ahrefs (free trial) and outline the article in Google Docs.  
+2. Write the article, embed affiliate links, and schedule the WordPress publication.  
+3. Record the video, edit it, and upload to YouTube, adding the same affiliate links in the description.  
+4. Send a newsletter to the ConvertKit list with a link to the article and a preview of the course.  
+5. Review analytics after 48 hours and adjust titles or thumbnails as needed.  
 
-Total fixed software cost: about $56 per month.
+**Honest limitation**  
+The trade‑off is that the model demands consistent production of high‑quality content. If I miss a cycle, revenue drops noticeably, so time management is a constant challenge.  
 
-## The Repeatable Process
-
-Step 1: Pick a narrow topic. I do not teach "productivity." I teach "Notion systems for freelance writers." Narrow topics convert better because the audience recognizes a specific problem.
-
-Step 2: Publish one long-form article per week on WordPress. Each article solves one tactical problem and includes a free resource—usually a checklist or template—in exchange for an email address.
-
-Step 3: Send one email per week to the list. No automated welcome sequences longer than three emails. I write like I am emailing one person, not a broadcast list.
-
-Step 4: Sell a low-ticket digital product first. My entry offer is a $27 template. It is cheap enough that a new subscriber buys without thinking, which trains them to pay me.
-
-Step 5: Upsell to a higher-ticket offer. After someone buys the template, I offer a $197 live workshop or a $49 per month community. This is where most of the profit lives.
-
-## The Numbers
-
-I track three metrics religiously:
-
-- **Subscriber value:** Across my list, each email subscriber is worth roughly $2.50 per month in product and workshop revenue.
-- **Conversion rate:** About 3 percent of new subscribers buy the $27 template within 14 days.
-- **Upsell rate:** Roughly 10 percent of template buyers purchase the $197 workshop within 60 days.
-
-With a list of 2,000 subscribers, that math produces predictable monthly revenue without needing viral traffic.
-
-## The Honest Limitation
-
-This model trades speed for control. It takes months of consistent publishing before the email list generates enough income to replace a salary, and every piece of content requires my direct time. I cannot outsource the relationship-building part without losing the trust that makes people buy.
-
-## What to Do First
-
-If you are starting from zero, install WordPress, connect an email form, and publish one useful article this week with a free download. Do not worry about social media followers yet. Worry about getting one person to give you their email address. That is where the creator economy actually begins.
+By following this repeatable system, I maintain a reliable income stream that can be scaled or adapted at any time without relying on fleeting trends.

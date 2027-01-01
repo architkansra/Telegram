@@ -1,21 +1,70 @@
 # AI agent workflows
 
-## AI Agent Workflows
+# Building Reliable AI Agent Workflows Without Over-Engineering
 
-# AI Agent Workflows
+I spent three months automating a competitor-research task with an AI agent before I realized the workflow was failing because of one missing step: a hard stop condition. The agent would keep searching, summarizing, and searching again until it hit the token limit, producing a decent report but costing four times what I budgeted.
 
-I have built a modular AI agent pipeline that runs on a modest cloud VM. The core component is a Python script that orchestrates calls to a large language model via the OpenAI API. I use LangChain to chain prompts, memory, and external tools. The workflow processes roughly 250 requests per day, with an average response latency of 2.3 seconds. Each request consumes about 1,200 tokens, translating to a monthly cost of $6 at the current rate.
+That taught me the difference between an LLM call and an agent workflow. A single prompt is stateless. A workflow is a loop with memory, tools, and decision points. Here is how I build them now.
 
-The first step is selecting the LLM. I opted for the GPT‑4 model because of its reasoning capabilities and token window. I store the model specification in a YAML file and load it at runtime. Next, I define the agent's memory using a vector store; I chose Pinecone for its low‑latency search and automatic scaling. I index up to 10,000 document chunks, each limited to 300 characters, which yields a search latency of under 100 ms.
+## What I mean by an AI agent workflow
 
-I then create a set of tools that the agent can invoke. The toolset includes a web‑scraping function, a spreadsheet update function, and a database query function. Each tool is wrapped in a thin Python class that follows a simple `execute(input) -> output` interface. I register these classes with LangChain’s `Tool` wrapper, which handles JSON payload conversion automatically.
+An AI agent workflow is a sequence where an LLM decides which tool to call, executes that tool, observes the result, and decides whether to continue or finish. I separate the logic into four parts:
 
-Testing follows a three‑stage approach. First, I run a sandbox script that feeds a list of predefined prompts and checks that the agent returns the expected JSON structure. I verify that the response length is within ±5 % of the target token count. Second, I perform an integration test where the agent interacts with a real‑world scenario: it reads a CSV file, extracts key metrics, and writes a summary back to the same file. I assert that the final CSV contains the correct totals and that the file size increased by no more than 2 KB. Third, I conduct a load test using a script that fires 50 concurrent requests for 10 minutes; I monitor CPU usage, which stays below 45 % of the VM’s capacity, and memory, which remains under 2 GB.
+1. **Trigger** – an event that starts the run (a webhook, a scheduled cron, or a new row in a database).
+2. **Planner** – the LLM that reads the goal and picks the next tool.
+3. **Executor** – the code that runs the tool and returns raw output.
+4. **Router** – logic that checks the output and either loops back to the planner or ends the workflow.
 
-Automation is handled through Docker. I write a `Dockerfile` that copies the source code, installs Python dependencies from a `requirements.txt`, and sets the entrypoint to `python agent_runner.py`. The container is built in under 2 minutes and can be deployed with a single `docker run` command. I schedule the container to start automatically via a systemd service, ensuring the agent is always available.
+Without a router, you have a chatbot. With one, you have a workflow.
 
-Monitoring is essential for reliability. I pipe the container’s stdout and stderr to a log aggregation service, where I filter for keywords such as “error”, “timeout”, and “rate limit”. I set up a simple alert that triggers when the error rate exceeds 2 % over a five‑minute window. The alert is delivered to a Slack channel via an incoming webhook.
+## A concrete workflow I run
 
-One honest limitation I have encountered is the cost‑latency trade‑off. As I add more sophisticated reasoning steps — such as multi‑turn dialogue, external API calls, and richer memory retrieval — the number of tokens processed per request rises, which drives up expense and slightly increases latency. Balancing the depth of reasoning against the budget requires careful pruning of unnecessary steps and occasional manual overrides.
+I use this setup to monitor competitor pricing pages and send a summary to Slack.
 
-Overall, the workflow delivers consistent performance, clear separation of concerns, and reproducible deployment. By adhering to the concrete steps, tools, and metrics outlined above, the system can be replicated and adapted to a variety of use cases without reliance on temporal references or external news events.
+**Tools and stack**
+- **Orchestration:** LangGraph (Python)
+- **LLM:** GPT-4o via the OpenAI API
+- **Search:** Serper.dev API
+- **Scraping:** Playwright headless browser
+- **Memory:** Postgres with pgvector for storing past snapshots
+- **Notifications:** Slack incoming webhook
+- **Scheduling:** n8n cron trigger
+
+**The flow**
+1. n8n fires every Monday at 09:00 UTC with a list of five competitor URLs.
+2. LangGraph receives the list and initializes a state object with `urls`, `findings`, and `iteration_count`.
+3. The planner LLM picks the first URL and chooses a tool: `scrape_page` or `search_pricing`.
+4. Playwright scrapes the page. The LLM extracts pricing tiers and stores them in Postgres.
+5. The router compares the new price to the stored snapshot. If it changed, the planner drafts a Slack message. If not, it moves to the next URL.
+6. After all URLs are processed, the workflow sends one Slack message and sets `iteration_count` to zero.
+
+**Numbers I track**
+- Average runtime: 45 seconds per full run
+- Tool calls per run: 12
+- Average cost: $0.18 per run
+- First-pass success rate: 80% (the rest need one retry)
+- Max retries before human alert: 3
+
+## How I implement it step by step
+
+**Step 1: Define the state schema**
+I use a TypedDict in Python that holds everything the workflow needs between steps.
+
+```python
+class AgentState(TypedDict):
+    urls: list[str]
+    current_index: int
+    findings: list[dict]
+    iteration_count: int
+    error: str | None
+```
+
+**Step 2: Build the planner node**
+The planner receives the state and returns the next tool name and arguments. I constrain it with a JSON schema so it cannot invent tools.
+
+```python
+def planner(state: AgentState) -> dict:
+    prompt = f"""
+    Goal: Extract pricing from {state['urls'][state['current_index']]}
+    Available tools: scrape_page, search_pricing, send_slack
+    Current iteration: {state['iteration_count

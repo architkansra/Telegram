@@ -1,17 +1,14 @@
 # AI agents
 
-# I Let AI Agents Handle My Lead Follow-Up
+# AI Agents That Handle My Lead Intake
 
-I built an agent that scrapes my contact form, researches each lead’s website, and writes a personalized follow-up email. I use n8n to trigger it, Perplexity for research, and Claude to draft the copy.
+I run two AI agents to manage the front end of my online-earning funnel. The first agent monitors my contact form and inbox, pulls the sender’s website and LinkedIn profile, and scores the lead on a scale of 1 to 10 based on budget signals and industry fit. The second agent drafts a personalized reply using that research and sends it through my email relay.
 
-Here is the workflow:
-1. New form submission hits my webhook.
-2. Agent pulls the lead’s domain and finds their pricing page.
-3. Claude writes a three-sentence email referencing something specific on that page.
-4. The draft sits in my Gmail outbox. I click send.
+Here is the exact setup I use:
 
-I ran 47 leads through it. Twelve replied. Three converted into $3,200 of retainer work. I spent about two hours total reviewing drafts.
+1. **Trigger:** New submission hits my form.
+2. **Enrichment:** The agent queries a public data API for company size and tech stack.
+3. **Scoring:** A language model rates the lead and writes a one-paragraph response.
+4. **Delivery:** If the score is 7 or higher, the draft goes to my outbox for my approval. If it is 6 or lower, the agent sends a standard brochure link automatically.
 
-The trade-off: the agent occasionally invents features that aren’t on the lead’s site, so I have to read every draft before sending. It saves time on research, but it does not replace my judgment.
-
-Check the link in my bio for the full setup.
+I cap the monthly API spend at $150. On average, the system processes about 40 inbound messages per week and saves me roughly five hours of manual sorting. The honest trade-off is nuance: the agent occasionally misreads sarcasm or complex requirements, so I still personally review any reply that mentions pricing or technical integration before it goes out.
