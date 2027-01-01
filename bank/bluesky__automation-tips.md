@@ -1,9 +1,16 @@
 # Automation tips
 
-# The Automation Setup That Runs While I Sleep
+# Automate Client Intake Without Sounding Like a Bot
 
-I built my first online-earning automation because I was tired of copying form entries into a spreadsheet by hand. Now I use Make to watch a specific Gmail label, parse the incoming order details with an email parser module, and push them into a Google Sheet that calculates commission splits. The whole thing cost me $9 a month at the start, and it handles about 120 transactions per cycle without me touching it.
+I use a three-step automation to handle new client inquiries. It saves me about five hours a week and keeps first-response times under four hours.
 
-Here is the exact flow: First, a customer fills out a Typeform. Second, Typeform sends the data to Make via webhook. Third, Make checks the email address against a master list in Airtable. Fourth, if the address exists, it creates a row in Google Sheets and sends a confirmation email through Gmail. If it does not exist, it flags the row for manual review. I check the flagged rows once daily, which takes under ten minutes.
+**Step 1: The intake form.**  
+I use Tally (free tier) instead of a generic contact form. It captures name, email, budget, timeline, and one paragraph about the project. When someone submits, it triggers a webhook.
 
-The honest limitation is that every API connection is a potential failure point. When a service changes its authentication or webhook format, the automation breaks silently, and I do not always notice until a customer complains. I now keep a backup manual process for the top three revenue steps so I am not fully dependent on the automation working perfectly.
+**Step 2: Routing.**  
+I send that data through Make to a Google Sheet. The sheet flags inquiries over $2,000 as "priority" and everything else as "standard." Priority inquiries go straight to my inbox for a personal reply. Standard inquiries get an automated email.
+
+**Step 3: The automated email.**  
+I wrote one template in Gmail that thanks them, links to my calendar, and sets expectations: "I reply to all inquiries within two business days." Make sends it immediately after submission. If they book a call, the sheet updates and a second automation adds them to my CRM.
+
+**The trade-off:** Automation handles the logistics, but it cannot replace the discovery call. I still spend thirty minutes on every qualified lead before sending a proposal, because clients can tell when the conversation is canned.
