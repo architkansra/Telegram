@@ -1,54 +1,49 @@
 # Online earning basics
 
-# How I Earn Money Online: A Practical Breakdown
+# The Basics of Earning Online: What I Did and What It Cost
 
-I began by selling one-hour writing blocks on a freelance marketplace. My first client paid $25 for a 600-word article. I used that money to pay for a custom domain and a basic invoicing tool. After six months of steady work, I added two more income streams and now split my time between client services, digital products, and user testing.
+I made my first $47 online by writing a 500-word product description for a pet supply store. I did not have a degree, a social following, or a certificate. I had a free account on a general freelance site and a willingness to rewrite a bad listing until the client approved it.
 
-Here is how each stream works, what I charge, and where the friction lives.
+Here is the framework I used, with the specific tools and numbers I actually worked with.
 
-## 1. Freelance Services
+## Pick one micro-service
 
-I offer writing and basic editing through two platforms: a general freelance site and a niche job board for editors. I keep my profile minimal: a headshot, a one-paragraph bio, and three samples hosted on Google Docs.
+Do not try to build a brand. Sell one small, repeatable task. Examples that still work:
 
-**My standard rates:**
-- 800-word article: $60
-- Line edit of 2,000 words: $80
-- 30-minute consultation call: $40
+- Transcribing 10 minutes of clear audio
+- Removing backgrounds from 20 product photos
+- Formatting a short ebook for Kindle
+- Writing a 300-word blog introduction
+- Data entry from scanned receipts into a spreadsheet
 
-**My weekly workflow:**
-1. Monday: Send five custom proposals. I never use templates; I reference one specific detail from the client’s posting.
-2. Tuesday–Thursday: Deliver work in Google Docs with commenting enabled.
-3. Friday: Invoice via PayPal or Stripe. I require 50% upfront for new clients.
+I chose short product descriptions because they take 20 to 40 minutes once you have a template, and clients need them constantly.
 
-One tool I cannot work without is Grammarly Premium. It catches passive voice and repetitive phrasing before I submit drafts.
+## Set up two accounts
 
-## 2. Digital Products
+Create profiles on one general freelance marketplace (such as Upwork or Fiverr) and one niche job board related to your skill. Use a clear profile photo, write one paragraph about exactly what you will do, and upload three samples. If you do not have samples, create them yourself and label them as spec work.
 
-I sell two products: a checklist for freelance writers and a Notion template for tracking invoices. I host them on Gumroad and list them for $12 and $18 respectively.
+For payments, link a PayPal account or a direct bank transfer option. Most platforms release funds 14 days after a job is marked complete, so plan your cash flow around that delay.
 
-**Setup steps:**
-1. Build the product in Google Docs or Notion.
-2. Export as PDF or duplicate the template page.
-3. Upload to Gumroad, write a 100-word description, and add one screenshot.
-4. Share the link in my email signature and on my freelance profile.
+## Price below market at first
 
-I average three to four sales per month without running ads. The revenue is small, but the product lives online and sells while I sleep.
+When I started, I charged $10 per 500 words. That was below the average rate, but it got me hired. After five positive reviews, I raised my rate to $25, then to $40. Fixed-price tasks I listed at $5 to $15. Hourly work started at $15 to $20.
 
-## 3. User Testing and Microtasks
+Expect the platform to keep 10 to 20 percent of what you earn. Build that commission into your quote so you are not surprised by the deposit amount.
 
-I spend roughly three hours per week on user-testing platforms. I record my screen and voice while navigating websites or apps, then answer follow-up questions.
+## Follow a three-step delivery loop
 
-**Typical payouts:**
-- 20-minute test: $10
-- 40-minute live interview: $60
-- Short survey: $1–$3
+1. **Confirm the scope.** Ask the client for examples, word counts, and deadlines before you accept the job.
+2. **Deliver early.** Submit the work one day before the deadline. Early delivery leads to faster approvals and better reviews.
+3. **Ask for feedback.** After the client marks the job complete, send a short message asking if they would leave a review. Reviews are the currency that moves you from $5 jobs to $50 jobs.
 
-I qualify for about half the tests I attempt. The key is completing the screener questions honestly and quickly. I keep a separate Chrome profile for this work so my personal browsing history does not interfere with demographics.
+## Add a simple digital product
 
-## The Honest Limitation
+Once you have a steady flow of client work, package your process into a file you can sell repeatedly. I sold a one-page checklist for writing Amazon product descriptions through Gumroad for $9. It took two hours to build and required no client communication.
 
-None of these streams provide a guaranteed paycheck. A client can pause work for a month, a digital product can go weeks without a sale, and user-testing platforms can stop sending screeners without warning. I treat online earning as variable income, not a salary, and I keep three months of expenses in a separate savings account to cover dry spells.
+Other timeless options: a Notion template for tracking expenses, a Lightroom preset pack, or a simple spreadsheet for freelance invoicing.
 
-## Getting Started This Month
+## The honest limitation
 
-Pick one stream. Create one profile or product listing. Set a rate that feels slightly uncomfortable. Deliver your first piece of work, collect payment, and reinvest a portion into a better tool or a paid listing. Repeat until the process feels boring, then add the next stream.
+This model trades your time for money. If you stop working, the income stops. Client work is also inconsistent; some months I earned $800, other months less than $200. The digital product side helps smooth that out, but it takes longer to build traction than client work does.
+
+Start with one service, finish one job, and collect one review. Everything else follows from there.
