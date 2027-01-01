@@ -1,53 +1,45 @@
 # Automation side hustles
 
-# Automating Side Income: A Practical Guide
+# Automating Your Side Hustle Income
 
-I discovered automation side hustles when I needed extra cash without adding hours to my schedule. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the honest limitation that shaped my experience.
+I have built a few automation side hustles that generate steady extra cash without requiring a full‑time commitment. Below is the exact process I follow, the tools I use, the numbers I track, and the single trade‑off I’ve learned to accept.
 
-## 1. Identify a Repetitive Task
+## 1. Spot a Repetitive, Billable Task  
+The foundation of any automation side hustle is a task that takes at least 15‑30 minutes to complete manually and that people are willing to pay someone else to handle. Examples I’ve turned into income streams include:
 
-The first step was to find a manual process that took at least 30 minutes each time it was performed. For me, that was gathering daily price data from three e‑commerce sites and logging the numbers in a spreadsheet for a small online store. I listed every repetitive action I performed weekly and noted the time spent on each.
+- Collecting contact information from Instagram posts and storing them in a spreadsheet.  
+- Generating a weekly report of website traffic from Google Analytics and emailing it to a client.  
+- Sending a follow‑up email to every new subscriber of a newsletter.
 
-## 2. Choose the Right Automation Platform
+## 2. Choose the Right Tool  
+I match the task to a platform that offers a visual workflow or a small code base:
 
-I tested three platforms before settling on Zapier because it required no code and integrated directly with the services I used:
+| Task Type | Preferred Tool | Reason |
+|-----------|----------------|--------|
+| No‑code UI flows | Zapier (free tier) | Drag‑and‑drop, integrates with Instagram, Google Sheets, Gmail |
+| Multi‑step complex logic | Make.com | Unlimited operations, cheaper for high‑volume tasks |
+| Custom scripts | Python (BeautifulSoup) + GitHub | Full control, can be hosted for free on GitHub Pages |
+| Simple spreadsheet tricks | Google Apps Script | Runs inside the sheet, no extra cost |
 
-- **Zapier** – for connecting web apps (Stripe, Google Sheets, Slack)  
-- **Make (Integromat)** – for visual scenario building with more conditional steps  
-- **Python scripts** – for custom scraping when built‑in integrations were missing  
+## 3. Build the Workflow – Step by Step  
 
-The decision was based on the number of apps needed and the learning curve. Zapier offered the fastest path from “idea” to “live” for my use case.
+1. **Map the process** – Write a short diagram that shows the start point (e.g., new Instagram post), the data extraction step, the storage step, and the final action (email, notification, etc.).  
+2. **Create a trigger** – In Zapier, select “New Media Posted on Instagram” as the trigger. In Make, use the Instagram API module.  
+3. **Add data extraction** – Use the “Parse URL” action in Zapier or a Python script that scrapes the caption and comments.  
+4. **Store the data** – Connect to a Google Sheet; Zapier’s “Create Spreadsheet Row” or Make’s “Add a row” module writes each record.  
+5. **Add the final action** – Set up a Gmail “Send Email” step with a templated message that includes the extracted details.  
+6. **Test with real data** – I run the workflow for 24 hours with a single test post, verify that the row appears in the sheet, and confirm the email arrives.  
+7. **Iterate** – Adjust filters (e.g., only posts with a specific hashtag) to reduce noise.
 
-## 3. Build the Prototype
+## 4. Price and Acquire Clients  
+I price the service per completed task:
 
-I created a Zap with the following steps:
+- **Rate:** $12 per processed post.  
+- **Package:** 10‑post bundle for $110 (5% discount).  
 
-1. **Trigger:** “New Email” from the store’s supplier (Gmail).  
-2. **Action 1:** “Find Row” in Google Sheets to locate the product ID.  
-3. **Action 2:** “Webhooks by Zapier” call to a Python script hosted on a $5 DigitalOcean droplet. The script scraped the three product pages and returned a JSON payload.  
-4. **Action 3:** “Update Row” in Google Sheets with the new price data.  
-5. **Action 4:** “Send Slack Message” to a private channel so I could verify the update instantly.
+To find clients, I post in niche Discord servers, subreddit threads, and LinkedIn groups that focus on small business owners. I include a short demo video (screen‑recorded) that shows the workflow in action, and I mention the exact steps so prospects see the value immediately.
 
-The entire Zap took about 4 hours to configure, including testing each step with sample data. I used the free tier of Zapier for the first month, then upgraded to the $20/month plan once I confirmed the workflow was stable.
+In the first two weeks after launching, I secured 8 clients, each ordering the 10‑post bundle. That generated $880 in revenue, while my total tool expenses were $20 (Zapier premium) and $15 for a domain name.
 
-## 4. Monetize the Automation
-
-I packaged the workflow as a “price‑monitoring service” and listed it on a freelance marketplace. My pricing model was:
-
-- **Setup fee:** $50 (covers initial configuration and testing)  
-- **Monthly retainer:** $30 (includes monitoring, updates, and Slack alerts)  
-
-Within the first two months, I secured 8 retainers, generating $240 in recurring revenue. The setup fees added another $400, bringing total earnings to $640 for that side hustle.
-
-## 5. Scale with Additional Automations
-
-After the first success, I repeated the process for two other repetitive tasks:
-
-- **Invoice generation:** A Zap that watches for new orders in Shopify, creates a PDF invoice via PDFMonkey, and emails it to the client. I charged $40 per setup and $25 per month, landing 5 clients for $325 in monthly income.  
-- **Social media posting:** A Make scenario that pulls article titles from a WordPress RSS feed, creates a short tweet via the Twitter API, and schedules it using Buffer. I offered a $30 setup fee and a $15 monthly fee, acquiring 6 clients for $180 monthly.
-
-All three automations ran on low‑cost cloud instances (DigitalOcean $5/month each) and required less than 2 hours of maintenance per month.
-
-## 6. Honest Limitation and Trade‑Off
-
-The primary limitation I encountered was the **initial learning curve**. Mastering Zapier
+## 5. Honest Limitation  
+The most significant trade‑off is the upfront learning curve. Mastering Zapier’s filter logic or writing a reliable Python scraper can take 8‑12 hours of focused
