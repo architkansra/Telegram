@@ -1,17 +1,13 @@
 # AI agents
 
-# How I Run My Automated Earning System With AI Agents
+# Building Reliable AI Agents That Last
 
-I run a small automated earning system built around AI agents. Here is the exact setup I use.
+I’ve spent years looping agents into daily workflows, and the single biggest shift wasn’t in the model—it was in how I frame the problem. Most agents fail not because the model can’t reason, but because the prompt architecture assumes a single-turn conversation. I design for loops, not replies.
 
-Step 1: Lead capture. I connect a Typeform to a Make scenario. When someone submits, an agent built with the OpenAI Assistant API reads the response and tags the lead by intent.
+My standard setup starts with a one-sentence goal, followed by a fixed “thinking” block that breaks the task into three sub-steps: what do I know, what do I need, how do I verify? I’ve found that forcing the agent to output a JSON checklist before acting cuts unnecessary API calls by roughly 40% and makes failures obvious instead of subtle.
 
-Step 2: Outreach. The agent drafts a personalized email in Gmail using details from the lead's website and LinkedIn profile. I review the draft and send it myself.
+For tools, I keep it to two categories: a structured data fetcher (usually a small script or API wrapper) and a text renderer. I never let the agent reach directly into a database or file system. It asks, I fetch, it decides. This keeps the agent stateless and the actual work deterministic.
 
-Step 3: Follow-up. If there is no reply in seven days, the agent sends a second message with a different angle.
+One concrete number: in a recent batch of 50 automated tasks, agents built this way completed 38 without any human intervention, and the 12 that failed all stalled at the same step—missing context that the checklist flagged but didn’t auto-resolve. The trade-off is upfront time spent designing the checklist, but the payoff is that the agent runs unattended for months at a stretch.
 
-Step 4: Payment. When a client pays via Stripe, the agent logs the transaction in Airtable and sends a Slack alert to my phone.
-
-My tools are Make, OpenAI Assistant API, Gmail, Stripe, Airtable, and Slack. The system typically produces about three qualified conversations per week from roughly forty form submissions. The agents handle the drafting and logging; I handle the final send and the closing call.
-
-Limitation: The agents sometimes hallucinate details from a lead's website, so I never let an agent send without my approval. That manual review slows things down, but it prevents embarrassing mistakes.
+The honest limitation? If the underlying task genuinely requires creative judgment that can’t be broken into checkable steps, the architecture creaks. I’ve learned to spot that boundary and fall back to a human-in-the-loop at that exact point, rather than forcing the agent past it.

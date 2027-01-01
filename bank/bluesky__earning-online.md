@@ -1,16 +1,18 @@
 # Earning online
 
-# My Automated Online-Earning Setup
+# The $400/Month Automation I Run From My Laptop
 
-I run a small automated system that sells digital templates to freelancers. It took me about six weekends to build, and now it runs while I sleep.
+I run a small automated system that earns about $400 a month selling a $17 digital guide. It is not passive income. It is maintenance income.
 
-Here is exactly how it works:
+Here is the exact stack I use:
 
-1. I created one Notion template for tracking client projects. I sold it for $19 on Gumroad.
-2. I wrote a three-email welcome sequence in ConvertKit. Anyone who buys gets the template link automatically via Stripe webhook.
-3. I drive traffic with one pinned post that explains the problem and links to the product. I do not run ads.
-4. I check the dashboard once a week. Stripe deposits hit my bank account two days after each sale.
+- Gumroad for product delivery
+- ConvertKit for email sequences
+- Make.com to move data between them
+- A simple three-page site built in Carrd
 
-In a typical month, this brings in between $300 and $700 with about 30 minutes of maintenance. The math is simple: $19 per sale, roughly 20 to 35 sales, minus platform fees.
+Step one: I wrote a 22-page guide on one narrow problem and priced it at $17. Step two: I built a landing page with a single call to action. Step three: I connected a five-email welcome sequence that delivers the guide and follows up twice. Step four: I set up Make.com to tag buyers in ConvertKit so they never receive the sales sequence again.
 
-The honest trade-off is that automation does not mean passive. If a customer cannot download the file, I am the support desk. I also spend the first hour of every month rewriting one piece of copy because conversion drifts over time. It is steady, but it is not effortless.
+I drive traffic with long-form search articles. Roughly two out of every hundred visitors buy. At current volume, that produces about $400 a month after fees.
+
+The honest trade-off: automation removes the repetition, but not the work. I still spend roughly two hours a week fixing broken links, answering refund requests, and updating the guide when the underlying tool changes. If you are looking for something that runs while you sleep without any oversight, this is not it.
