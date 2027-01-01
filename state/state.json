@@ -153,9 +153,9 @@
     "quadrantids-meteor-shower-peak": 1798764875.699406
   },
   "warmup": {
-    "last_run": "2027-01-01 00:06",
-    "spent": 29,
-    "queue_posts": 10,
+    "last_run": "2027-01-01 00:49",
+    "spent": 25,
+    "queue_posts": 11,
     "bank_posts": 5
   },
   "posting_pause": false,
