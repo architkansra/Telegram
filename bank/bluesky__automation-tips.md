@@ -1,14 +1,13 @@
 # Automation tips
 
-# Automation tips for online earning systems
+# Three automation rules I actually follow
 
-I run my online earning system on a stack of Make, Airtable, Gumroad, and ConvertKit. The rule I follow is: automate the delivery, never the relationship.
+I run a small automated earning system that pulls in about $400–$600 a month with under five hours of maintenance. Here is how I keep it from breaking.
 
-Here is the exact flow I use:
-1. A customer buys on Gumroad. The webhook hits Make.
-2. Make writes the buyer's email and product to Airtable.
-3. Airtable triggers a three-email welcome sequence in ConvertKit.
-4. A second Make scenario logs the sale to a Google Sheet for tax tracking.
-5. Once a month, I export the sheet and reconcile it against Stripe.
+1. I never automate what I haven’t done manually at least ten times. I built my lead capture in Notion and Zapier only after I sent 12 outreach emails by hand and tracked the replies in a spreadsheet. Manual first, then automate.
 
-The numbers: this setup handles about 40 sales a month with under five minutes of manual work. The trade-off is that when an API changes or a payment fails, I spend an hour debugging the scenario instead of earning. Automation removes repetition, but it does not remove maintenance.
+2. I use one trigger per workflow. My main automation triggers on a new Typeform submission, adds the email to ConvertKit, and sends a welcome sequence. That is three steps. More steps mean more failure points.
+
+3. I check the logs once a week. If a Zap fails more than twice in a month, I kill it and do the task manually until I can fix the root cause.
+
+The trade-off: automation saves time, but it hides errors. A broken workflow can run for weeks and send the wrong message to new subscribers before I notice.
