@@ -1,66 +1,67 @@
 # Automation side hustles
 
-# Automation Side Hustles: Selling Workflows That Run Without You
+# Three Automation Side Hustles I Built With No-Code Tools
 
-I build small automations for local service businesses and sell them as side projects. The first one I sold was a lead-capture workflow for a residential cleaning company. It took me six hours to build, and I charged $600. It still runs without me touching it.
+I built my first automation side hustle because I was tired of manually copying data from web form submissions into a spreadsheet. The setup took one afternoon. Three months later, that same workflow was paying for my internet bill. Since then, I have replicated the model across three different services, each using the same core stack: a trigger, a logic layer, and a destination.
 
-Here is how I do it, what I charge, and where it breaks.
+Here is how I structure them, what I charge, and where the model breaks down.
 
-## What I actually sell
+## 1. Lead routing for local service businesses
 
-I do not sell "AI" or vague digital transformation. I sell specific workflows that move data from one place to another so a business owner stops doing it by hand.
+Small businesses often collect leads through a contact form but have no system for distributing them. I built a workflow that captures form submissions, qualifies them by answering a few dropdown questions, and emails the right team member instantly.
 
-Common deliverables:
-- New website form submission creates a row in a spreadsheet, sends a Slack message to the owner, and emails the customer an invoice.
-- Completed job in a scheduling app triggers a review request email and adds the client to a monthly newsletter list.
-- Supplier price list uploaded to Google Drive updates a product catalog and flags items with price changes above 10 percent.
+**Tools:** Typeform, Zapier, Airtable, Gmail  
+**Setup time:** About four hours  
+**Pricing:** $200 per client per month, plus a $150 setup fee  
+**Current clients:** Three local contractors  
+**Monthly revenue:** $600
 
-Each one is a standalone system. I build it once, hand it over, and the client pays a monthly fee to keep it running.
+**The workflow:**
+1. A potential client fills out the Typeform.
+2. Zapier receives the submission and checks the "service type" field.
+3. Zapier creates a record in Airtable with the lead's name, phone number, and service requested.
+4. Zapier sends an email to the appropriate technician with the lead details and a direct link to the Airtable record.
 
-## My stack and what it costs
+The client never sees the backend. They just get emails with leads. I charge a flat monthly fee because the value is in the reliability, not the volume of leads.
 
-I use the same tools for almost every project:
+## 2. Invoice receipt archiving for freelancers
 
-- **Make.com** ($9/month for the core plan) to connect apps and run the logic.
-- **Airtable** ($20/month) as the lightweight database when a spreadsheet is not enough.
-- **Google Sheets** (free) for simple client-facing dashboards.
-- **Gmail** and **Slack** for notifications.
-- **Stripe** for payment links when the workflow includes invoicing.
+Freelancers often receive invoices as PDF attachments in email and struggle to organize them for tax season. I built a system that watches a specific Gmail label, saves attachments to Google Drive, and logs metadata in a spreadsheet.
 
-Total monthly tooling cost for a basic client setup is usually under $50. I absorb that into my retainer or pass it through at cost.
+**Tools:** Gmail, Google Drive, Make, Google Sheets  
+**Setup time:** About six hours  
+**Pricing:** $75 setup fee plus $50 per month  
+**Current clients:** Four freelancers  
+**Monthly revenue:** $200
 
-## A concrete example
+**The workflow:**
+1. The freelancer labels an email "invoice."
+2. Make detects the new labeled email.
+3. Make downloads any PDF attachments to a folder in Google Drive named by month.
+4. Make adds a row to Google Sheets with the sender, date, amount (parsed from the subject line), and Drive file link.
+5. Make sends a confirmation email to the freelancer.
 
-A landscaping client wanted to stop copying leads from their website contact form into a spreadsheet and texting them manually.
+This is low-touch income. Once the Make scenario is active, it runs without intervention unless Gmail changes its authentication requirements.
 
-The workflow I built:
+## 3. Content cross-posting for creators
 
-1. Website form submission hits a webhook in Make.
-2. Make creates a record in Airtable with the lead name, address, service type, and date.
-3. Make sends a Slack message to the owner with the lead details and a link to the Airtable record.
-4. Make sends an automated Gmail reply to the customer with a booking calendar link.
-5. If the lead is not marked as contacted in Airtable within 24 hours, Make sends a reminder email to the owner.
+Creators who write long-form content often want to share snippets on Twitter and LinkedIn without manually rewriting each post. I built a content pipeline where the creator maintains one source of truth, and the automation handles distribution.
 
-Build time: four hours. Setup fee: $550. Monthly maintenance: $90.
+**Tools:** Airtable, Make, Twitter API, LinkedIn API  
+**Setup time:** About eight hours  
+**Pricing:** $150 per client per month  
+**Current clients:** Two newsletter writers  
+**Monthly revenue:** $300
 
-## How I price it
+**The workflow:**
+1. The creator adds a row to Airtable with the headline, short summary, and link.
+2. A Make scenario watches for new rows.
+3. Make formats the text for Twitter (under 280 characters) and LinkedIn (professional tone, with line breaks).
+4. Make posts to both platforms using their respective APIs.
+5. Make updates the Airtable row with "Posted" status and the post URLs.
 
-I use two models depending on the client:
-
-**Project build:** $400 to $1,200 based on complexity. This covers setup, testing, and a one-week handover period.
-
-**Monthly retainer:** $75 to $200 per month. This covers monitoring, fixing broken connections, and minor changes like adding a new field or email template.
-
-Most of my side income comes from the retainers. Five clients at $100 per month is $500 recurring, which covers my time to check the dashboards once a week.
-
-## Finding clients
-
-I look for businesses that still handle intake by email or paper. My usual targets are cleaning services, landscaping, HVAC, pet grooming, and local boutiques.
-
-My outreach is simple: I find their website, fill out their contact form, and see how long it takes to get a response. If it takes more than a day, or if the reply looks manual and disorganized, I send a short email pointing out the gap and offering a demo video of a lead-capture workflow built for their exact form.
-
-I do not run ads. I rely on cold email, referrals, and one case study I can show in a screen recording.
+The creator still writes the content. The automation only handles the mechanical copying and formatting.
 
 ## The honest limitation
 
-Automation is not passive
+Automation side hustles are not passive
