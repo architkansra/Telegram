@@ -1,55 +1,41 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save Time (And How I Avoid the Trap)
+# How I Run My Online Earnings With AI Workflows
 
-I used to think "AI workflow" meant buying a fancy dashboard and watching a robot do everything. It didn’t. My first attempt was a disaster: I connected my CRM to an LLM, told it to "write emails," and spent three hours fixing hallucinated client names and awkward tone shifts. The automation was faster, but the output was unusable without heavy editing. That was the lesson: AI doesn’t replace the workflow; it replaces the *drudgery* within it.
+I built my first AI workflow after losing three hours to manual data entry. I was copying product descriptions from a supplier spreadsheet into a listing tool, then rewriting them for my shop. It was repetitive, and I kept making typos. Now I run the same process in under ten minutes without touching the keyboard. I want to show you the exact setup I use, what it costs, and where it still needs me.
 
-Here is the concrete, no-nonsense way I structure AI workflows now. It’s not magic. It’s just careful engineering of prompts and human checkpoints.
+## The Workflow I Use Every Week
 
-### 1. The "Human-in-the-Loop" Architecture
+I process about 40 product listings per week. Here is the four-step sequence that handles the bulk of it.
 
-The biggest mistake people make is trying to go fully autonomous too soon. I start with a **Human-in-the-Loop (HITL)** model.
+**Step 1: Trigger.** A new row appears in a Google Sheet where my supplier uploads raw product data. That sheet feeds into Make, an automation platform I chose because its visual builder is easier to debug than Zapier and its pricing scales better for high-volume runs.
 
-*   **Step 1: Input Collection.** I gather raw data (emails, meeting notes, raw text) into a single folder or database. No AI touches it yet.
-*   **Step 2: AI Drafting.** I use a tool like **Notion AI** or **Microsoft Copilot** to draft the first version. I don’t ask it to "write the report." I ask it to "summarize these 10 bullet points into a 3-paragraph executive summary, keeping a professional but urgent tone."
-*   **Step 3: Human Review.** I read the output. I fix the tone. I verify facts. This is where the value is added.
-*   **Step 4: Output Distribution.** Only after I approve the content does it go to the final destination (email, Slack, CMS).
+**Step 2: Rewrite.** Make sends the raw product title and description to the ChatGPT API with a prompt I wrote once and saved. The prompt instructs the model to rewrite the copy in my shop’s voice, keep it under 150 characters for the meta description, and highlight two specific benefits. I do not use the default “write a product description” prompt; mine includes examples of good and bad listings from my own store so the output matches my brand.
 
-**Why this works:** You get 80% of the speed with 100% of the accuracy. The AI handles the structure; you handle the nuance.
+**Step 3: Review and format.** The rewritten text lands in an Airtable base. I open it, scan for hallucinated features, and hit “approve.” This manual checkpoint takes about 30 seconds per item. Once approved, Make pushes the final copy to my store via its API and marks the row as complete in Google Sheets.
 
-### 2. The Tools I Actually Use
+**Step 4: Log.** Every finished listing is logged in Airtable with the date, product SKU, and time saved. I review that log once a month to verify the workflow is actually cutting my labor.
 
-I don’t need 15 different apps. I use three core tools:
+## What It Costs
 
-1.  **Notion:** For organizing the raw input and storing the final output. It’s my single source of truth.
-2.  **Zapier or Make.com:** For connecting apps. If a new lead comes into my CRM, Zapier triggers a workflow.
-3.  **ChatGPT (or similar LLM):** For the actual heavy lifting—drafting, summarizing, or coding.
+My monthly stack runs roughly $21:
+- Make: $9
+- ChatGPT API: about $12, depending on volume
+- Airtable: free tier
+- Google Sheets: free
 
-**Concrete Example:**
-I have a Zapier automation that watches my Gmail for emails with the subject line "Invoice." When one arrives, Zapier extracts the attachment, sends the text to an LLM via an API call, and asks it to "extract the vendor name, amount, and due date." The LLM returns a JSON object. Zapier then creates a row in my Notion database with that data. I don’t have to manually type anything.
+That replaces roughly ten hours of manual work per week. At my billing rate, the workflow pays for itself in the first hour.
 
-### 3. The One Honest Limitation: Context Window Fatigue
+## How I Set It Up
 
-The biggest trade-off in AI workflows is **context window fatigue**. LLMs have a limit on how much information they can "remember" in a single conversation. If you feed a 50-page document into an AI and ask it to find specific errors, it might miss details because it’s trying to process everything at once.
+1. **Map the data.** List every field you need: title, description, price, SKU, image URL. Do not start building until you know exactly which columns feed which step.
+2. **Write one prompt.** Keep it under 200 words. Include tone, length constraints, and two before-and-after examples.
+3. **Connect the apps.** Use Make to link Google Sheets to the AI API, then to Airtable, then to your store or delivery method.
+4. **Add the human gate.** Never let AI publish directly without a review step. I learned this after one workflow described a cotton shirt as “waterproof.”
+5. **Run a batch of ten.** Check every output. Adjust the prompt. Then turn it on.
 
-**My Fix:** I break large tasks into smaller chunks. Instead of asking an AI to "edit this 10,000-word manuscript," I ask it to "edit this 1,000-word chapter for clarity." I do this 10 times. It’s slower, but the quality is higher. I also use tools like **LongShot** or **Jasper** that are designed to handle larger contexts, but even they have limits.
+## The Limitation
 
-### 4. How to Start Today (No Code Required)
+The honest trade-off is maintenance. When my supplier changes a column header or the API pricing shifts, the workflow breaks and I spend an hour fixing it. Automation does not mean “set and forget”; it means “set and monitor.”
 
-You don’t need to be a developer. Here’s how I set up my first workflow in under an hour:
-
-1.  **Pick one repetitive task.** For me, it was writing weekly newsletter summaries.
-2.  **Create a template.** In Notion, I created a template with placeholders for [Topic], [Key Points], and [Call to Action].
-3.  **Write a prompt.** I saved a prompt in my notes: "Act as a newsletter editor. Take these bullet points and turn them into a 200-word engaging summary. Use a conversational tone."
-4.  **Test it.** I pasted my bullet points into the prompt and hit generate.
-5.  **Refine.** I edited the output. If it was good, I saved the prompt. If not, I tweaked the prompt.
-
-### 5. The Mistake I Made (And You Should Avoid)
-
-I once tried to automate my entire content calendar. I connected my social media scheduler to an AI that would "generate a week’s worth of posts." The result was generic, soulless, and missed the mark entirely. I lost more time editing than I saved by automating.
-
-**The Lesson:** Automate the *process*, not the *creativity*. Let AI handle the structure, the data entry, and the first draft. Let *you* handle the voice, the strategy, and the final polish.
-
-### Final Thought
-
-AI workflows aren’t about replacing humans. They’re about removing the friction between you and your best work. Start small. Automate one thing. Get it right. Then scale. Don’t try to build a robot army on day one. Build a better assistant.
+If you are comfortable spending an afternoon on setup and ten minutes a week on oversight, this kind of workflow can handle the repetitive part of your online earnings while you focus on the decisions that actually require your judgment.
