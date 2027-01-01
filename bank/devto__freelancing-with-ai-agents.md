@@ -1,18 +1,50 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practitioner's Guide
+# How I Freelance Using AI Agents
 
-When I started freelancing with AI agents two years ago, I was skeptical. The idea of handing off client work to an algorithm felt risky. But after building several agents for content creation and data analysis, I now rely on them for 30% of my billable hours. The key isn't the technology — it's how I structure the work.
+The first client who hired me to ship an agentic workflow ran a freight brokerage. They needed carrier onboarding packets assembled from PDFs, spreadsheets, and email threads. I quoted $4,200 for the build and delivered it in twelve days. Three of those days were spent writing prompts and defining handoffs between agents; the rest was standard integration work. I now bill $95 an hour for agent-assisted freelance projects, and I estimate that agents handle roughly 60 to 70 percent of the first-pass labor on research, drafting, and data extraction.
 
-My first real test came with a client needing weekly industry trend reports. Instead of spending 8 hours researching, I built an agent that scraped sources like TechCrunch and MIT Tech Review, synthesized key points, and generated a 2-page summary. Here’s exactly how I set it up:
+Here is how I structure the work, what I use, and where it falls short.
 
-1. **Defined scope in a strict prompt**: I wrote a 150-word instruction specifying output format (bullet points only), required sources (max 3), and a "no speculation" rule. This prevented the agent from making up trends.
-2. **Connected tools**: Used LangChain to link the LLM to a web scraping API (Scrapy) and a fact-checking module. The scraping agent ran daily at 9 AM UTC — no manual intervention needed.
-3. **Validation step**: Added a second agent to cross-check all claims against 3 verified sources. If confidence was below 85%, it flagged for my review.
-4. **Output refinement**: The final report included a "key insight" section I drafted in 10 minutes, based on the agent’s summary.
+## What I mean by agents
 
-This system now saves me 12 hours weekly on research. For a $1,500 project, it boosts my effective hourly rate by 25% — but there’s a trade-off. The biggest limitation is setup time: building a reliable agent takes 5-10 hours initially. That’s too slow for clients needing same-week deliverables, so I charge a $300 "agent setup fee" for new projects. It’s not free, but it pays off when clients see consistent quality.
+I do not mean a chatbot that answers questions. I mean a multi-step system where an LLM is given a goal, a set of tools, and permission to loop until the goal is met. One agent might scrape a vendor website, another might summarize the findings into a Notion page, and a third might draft the client email. I review the output before anything goes live.
 
-I’ve turned down higher-paying gigs because they’d require custom agent builds. Instead, I focus on repeat clients who value the efficiency. The real win? My agents handle the grunt work while I concentrate on strategy — like when one summarized 50+ market reports in 2 hours, freeing me to advise on execution. 
+## My stack
 
-This isn’t about replacing humans. It’s about using tools to work smarter, not harder. The agents don’t think — they execute. And that’s enough.
+I keep the toolbox small so I do not spend more time maintaining infrastructure than doing billable work.
+
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need strict control loops or role-based collaboration
+- **LLM provider:** OpenAI API for complex reasoning, Anthropic API for long-context document review
+- **Vector store:** Pinecone for semantic search over client documentation
+- **Glue:** Make.com for scheduled triggers and Slack notifications
+- **Storage:** Supabase for structured outputs, Notion for client-facing deliverables
+- **Deployment:** A $20-per-month VPS running Docker, plus GitHub for version control
+
+Total monthly tooling cost sits around $110, not including API usage, which I bill to the client as a line item.
+
+## A typical project flow
+
+Last quarter I built a system for a marketing consultant who needed competitive briefs on new prospects. The workflow looked like this:
+
+1. **Ingestion.** A Make scenario watches a Google Sheet. When a new domain is added, it triggers a Python script.
+2. **Research agent.** An agent queries the company website, pulls the pricing page and about page, and stores the text in Supabase.
+3. **Synthesis agent.** A second agent reads the stored text, compares it against the client’s service catalog, and writes a one-page brief in Markdown.
+4. **Review gate.** The brief lands in a Slack channel. I read it, fix hallucinated pricing figures, and click approve.
+5. **Delivery.** An approved brief is pushed to the client’s Notion workspace and emailed as a PDF.
+
+The consultant pays me $3,800 upfront plus $600 a month for maintenance. Without the agents, I would have written each brief manually at roughly two hours apiece. The system produces a first draft in under ten minutes. My job is now editing and oversight, not blank-page writing.
+
+## Pricing the work
+
+I stopped billing purely by the hour for agent projects. Clients do not want to pay for the three seconds an LLM takes to summarize a document. Instead I use value-based pricing:
+
+- **Discovery and mapping:** flat $1,200
+- **Agent build:** flat $2,500 to $6,000 depending on tool count and complexity
+- **Monthly retainer:** $400 to $900 for monitoring, prompt tuning, and API cost pass-through
+
+This protects me when the agent does in ten minutes what used to take me ten hours.
+
+## One honest limitation
+
+Agents are confidently wrong in ways that look correct. A research agent once invented a phone number for a vendor because it
