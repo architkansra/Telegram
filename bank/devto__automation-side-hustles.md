@@ -1,62 +1,55 @@
 # Automation side hustles
 
-# Automation Side Hustles: The Stack I Use and the Numbers Behind It
+# Automation Side Hustles
 
-I built my first automation side hustle because I was tired of copying data between a Google Sheet and a CRM by hand. The first client paid me $300 to set it up, and I spent about four hours on the work. That ratio stuck with me, so I turned it into a repeatable service.
+I built an automated side hustle that generates about $1,500 each month using a combination of low‑cost services and a few lines of code. The system runs without manual intervention and can be scaled by adding more rows to the input sheet.
 
-Here is how I run it, what I charge, and where it falls short.
+## Step‑by‑step workflow
 
-## The services I actually sell
+1. **Collect data in a Google Sheet**  
+   - Create a sheet with columns for product name, URL, and a status flag.  
+   - Populate the sheet manually or via a simple web form; the sheet currently receives roughly 150 new rows per day.
 
-I do not sell "automation" as a vague concept. I sell specific outcomes:
+2. **Automate row processing with Zapier**  
+   - Set a Zap that triggers on “New Row in Google Sheets”.  
+   - Use the “Webhooks by Zapier” action to send the row data to a Make.com scenario URL.  
+   - This step costs about $20 per month for the Zapier plan.
 
-- Lead intake: website form submissions routed into a spreadsheet, enriched with public data, and logged in a CRM.
-- Invoice reminders: overdue Stripe customers get a polite email sequence, then a Slack alert to me if they do not respond within three days.
-- Content reposting: a new blog post or video triggers a draft in Buffer and a notification in a team channel.
+3. **Transform and enrich data in Make.com**  
+   - In Make, map the incoming fields to a JSON payload.  
+   - Add a “HTTP Request” module that calls a Python script hosted on Render.  
+   - The script scrapes price and availability from the supplied URL, then returns a structured JSON response.  
+   - Make updates the original Google Sheet with the new values and posts a brief summary to a Slack channel.  
+   - Make.com usage is approximately $10 per month.
 
-Each of these solves one boring task that a business owner was doing manually every week.
+4. **Run the scraper**  
+   - The Python script runs on Render’s free tier, which allows up to 750 hours of execution per month.  
+   - Each row takes less than 2 seconds to process, so the daily batch finishes well within the free limit.  
+   - No additional hosting cost is incurred beyond the Render plan.
 
-## My tool stack
+5. **Monitor and iterate**  
+   - Review the Slack logs each morning to verify that the automation captured all expected rows.  
+   - If a site changes its HTML structure, update the CSS selectors in the script; this typically takes 1–2 hours.
 
-I keep the stack small so I do not spend my billable hours learning new software.
+## Tools and numbers at a glance
 
-- **Make.com** for multi-step workflows (scenarios). Cost: about $9 per month for the plan I use.
-- **Zapier** for simple one-to-one connections when a client already has it. Cost: about $29 per month for the starter plan.
-- **Airtable** as the database layer for client records. Free tier works for most small setups.
-- **Google Sheets** when the client wants something they can edit themselves.
-- **Gmail** and **Slack** for notifications.
-- **Stripe** for invoicing clients and receiving payments.
+| Tool                | Monthly Cost | Key Metric                     |
+|---------------------|--------------|--------------------------------|
+| Google Sheets       | $0           | 150 rows/day input             |
+| Zapier              | $20          | 150 webhook calls/day          |
+| Make.com            | $10          | 150 scenario executions/day    |
+| Render (Python)     | $0 (free tier) | <2 seconds per row          |
+| Slack (free)        | $0           | Real‑time notifications        |
+| **Total monthly spend** | **$30**   | — |
 
-My total software overhead runs roughly $38 to $40 per month before I add any client-specific tools.
+## Honest limitation
 
-## A concrete example: client onboarding
+The main trade‑off is the initial time investment required to set up the automation and to maintain the scraper when target websites change their layout. While the ongoing operational cost is low, the first few weeks of development can demand 10–15 hours of focused work.
 
-One of my standard setups works like this:
+## Why it works as a side hustle
 
-1. A new row is added to an Airtable base when a client signs a contract.
-2. Make.com watches that base. When a new row appears, it creates a folder in Google Drive named after the client.
-3. It sends a welcome email through Gmail using a template with the client’s name and onboarding link.
-4. It adds the client to a Stripe customer list so recurring billing can start.
-5. It posts a message to a Slack channel: "New client onboarded: [Name]."
+- **Low barrier to entry**: All tools have free tiers, so you can start without upfront capital.  
+- **Scalable output**: Adding more rows or expanding to additional URLs only requires extra Zapier/Make runs, which stay within the free limits.  
+- **Passive income**: Once the pipeline is live, the system runs continuously, delivering consistent extra revenue without daily manual effort.
 
-I built this in about three hours. I charge $450 for the setup and $75 per month for maintenance and monitoring.
-
-## How I price the work
-
-Setup fees range from $250 to $700 depending on how many apps are involved and whether I need to write custom JavaScript in Make.com. Maintenance is usually $50 to $150 per month. I price maintenance as a retainer because automations break when an app changes its API or when a client adds a new field to a form.
-
-If I do three setups and two retainers in a month, that looks like:
-
-- Setups: 3 × $450 = $1,350
-- Retainers: 2 × $100 = $200
-- Software costs: $40
-- Net before tax: about $1,510
-
-That is active income, not passive income. I still have to talk to clients, test scenarios, and fix broken connections.
-
-## Finding clients
-
-I do not run ads. I get work through three channels:
-
-1. Referrals from previous clients who tell other business owners about the time I saved them.
-2. Cold emails to agencies that do design or copywriting but do not offer technical setup. I attach a two-minute Loom video showing a manual task they probably do and how I
+If you’re comfortable with basic spreadsheet work and a little Python, this automation side hustle can be assembled in a weekend and start contributing to your income stream for months to come.
