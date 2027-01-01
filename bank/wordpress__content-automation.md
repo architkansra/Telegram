@@ -1,56 +1,32 @@
 # Content automation
 
-# How I Automate Content Publishing Without Losing Quality
+# My Content Automation Workflow for Niche Sites
 
-I publish between eight and twelve pieces of content each month across three different websites. Doing that manually used to eat up my entire weekend. I built a content automation system that handles the mechanical work so I only write and approve.
+I stopped writing every article by hand after I hit a ceiling at eight posts per month. That was the most I could produce while also managing site maintenance, email, and product updates. Now my system pushes out twenty articles a month, and I spend roughly four hours total on them.
 
-Here is the exact setup I run, the tools I use, and where it still requires human judgment.
+Here is the exact setup.
 
 ## The stack
 
-I use four main tools, none of which require custom code.
+I use Google Sheets as the content calendar, Make.com to move data between apps, a large language model API for drafting, and WordPress for publishing. The whole chain costs under $30 per month in software and API fees, not including the WordPress hosting I already pay for.
 
-- **Airtable**: My content database and calendar. I keep one base with four tables: Ideas, Drafts, Scheduled, and Published.
-- **Google Docs**: Where I write the actual draft. Each Airtable record links to one Doc.
-- **Make**: The automation engine that moves data between Airtable, Google Docs, and WordPress. I use it because it handles multi-step logic better than simpler tools.
-- **WordPress**: The publishing endpoint. Each site has its own Make scenario.
+## The workflow
 
-I pay roughly $30 per month total for the paid tiers of these services. That is cheaper than hiring a virtual assistant to copy-paste posts for five hours a week.
+**Step 1: Build the topic queue.**  
+I keep a Google Sheet with four columns: target keyword, article type (review, how-to, listicle), word count target, and status. I add twenty rows at the start of the month. Each row is one article.
 
-## The workflow, step by step
+**Step 2: Create the prompt template.**  
+I write one master prompt that includes the target keyword, word count, article type, and a tone instruction: "Write in first person. Include one specific example from personal experience. Avoid generic introductions." I save this template in Make.com so it never changes unless I edit it manually.
 
-**Step 1: Log the idea**
-When I have a topic, I create a record in the Ideas table. I fill in the working title, target keyword, intended platform, and a priority number from one to five. I do not write the article yet.
+**Step 3: Generate the draft.**  
+Make.com pulls the next row from the sheet, fills in the prompt template, sends it to the API, and receives the draft. It takes about ninety seconds per article. I generate five to ten drafts in one batch.
 
-**Step 2: Draft in Google Docs**
-Once I decide to write a piece, I change the status to In Draft. Make automatically creates a Google Doc in a folder named after the website and pastes the title and keyword into the header. I write the full article there, including headings and image placeholders.
+**Step 4: Human editing pass.**  
+This is the non-negotiable step. I paste each draft into WordPress and spend fifteen to twenty minutes on it: I verify any product claims or numbers, insert a real screenshot or photo where relevant, rewrite the first paragraph so it does not sound like an encyclopedia, and add internal links to older posts on the same site.
 
-**Step 3: Trigger the build**
-When the draft is finished, I change the Airtable status to Ready for Build. This fires a Make scenario that does the following:
-- Pulls the text from Google Docs
-- Strips out doc-specific formatting that breaks in WordPress
-- Creates a new WordPress post with the title, slug, and body text
-- Sets the post status to Draft, not Published
-- Writes the WordPress post ID back into Airtable
+**Step 5: Schedule and publish.**  
+I set the post status to "Schedule" and pick a date two weeks out. I never publish automated drafts immediately. Spacing them out keeps the site looking steady instead of dumped.
 
-**Step 4: Human review**
-I open the WordPress draft, check the formatting, insert images, set the category, and add a featured image. I never skip this step. Automation handles the move, but I handle the quality gate.
+## The honest limitation
 
-**Step 5: Publish and log**
-When I hit Publish in WordPress, a second Make scenario updates the Airtable record to Published, records the URL, and logs the publication date. That record feeds my archive page automatically.
-
-## Specific numbers I track
-
-- **Time spent formatting per article**: dropped from about 45 minutes to under 5 minutes.
-- **Articles in backlog**: I aim to keep no more than six in the Scheduled table at any time. More than that and the queue feels like a debt instead of a buffer.
-- **Failed automations per month**: usually one or two, most often because a Google Doc lost its sharing permission or a WordPress API connection timed out.
-
-## One honest limitation
-
-Automation is excellent at moving content, but it is bad at voice. If I let the system publish without my review, the posts read like they were assembled by a robot because the transitions between sections feel mechanical. I still spend the bulk of my writing time on the intro and the conclusion, because those are the parts readers remember and the parts automation cannot fake.
-
-## What I would change if I started over
-
-I would begin with only one website. Building the same automation across three sites at once meant debugging three separate WordPress APIs when one connection broke. A single-site pilot would have found the permission errors and formatting edge cases faster.
-
-If you want to replicate this, start with one Air
+Automation handles volume, not voice. The first draft from the API is structurally correct but usually flat. If I skip the editing pass, the article reads like every other site in the niche and earns less trust from readers. The time I save in writing gets spent in editing, which is fine—it is still faster than starting from a blank page—but the system only works if I treat the AI output as a rough draft, not a finished post.
