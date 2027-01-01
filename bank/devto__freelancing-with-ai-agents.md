@@ -1,113 +1,43 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide for the Modern Gig Worker
+# Freelancing with AI Agents: How I Ship Client Work Without Doing Every Step Myself
 
-I’ve spent the last few years watching the freelance landscape shift from a handful of specialized niches to a bustling ecosystem where almost every skill set can be amplified by AI. If you’re a writer, designer, developer, marketer, or consultant looking to up‑scale your workflow, this guide shows how to pair your expertise with AI agents to increase productivity, diversify your service offering, and command higher rates.
+I started using AI agents to handle the repetitive parts of freelance projects. Not to replace my judgment, but to handle the parts that used to eat my afternoons.
 
----
+When I say "agent," I mean an LLM connected to tools, given a goal, and allowed to loop through steps until the task is done. It can search the web, read a file, call an API, write a draft, check its own output, and try again if something is missing. I do not let agents talk to clients or send invoices. I use them for production work inside projects I already own.
 
-## 1. Map Your Core Competencies
+## The stack I actually use
 
-### 1.1 Identify the “Human Touch” in Your Work
-- **Creative storytelling** for copywriters  
-- **Intuitive design decisions** for UX/UI designers  
-- **Strategic insight** for consultants  
-- **Problem‑solving logic** for software engineers  
+I run most of my agent workflows in Python with LangChain and CrewAI, orchestrated through n8n. For the model layer, I alternate between the Anthropic API and OpenAI's API depending on whether I need stronger reasoning or faster drafting. I store client brand guides and past work in a vector database so the agents can reference tone and style without me re-uploading context every time.
 
-Write down the tasks that only you can deliver with authenticity. These will be the anchor points around which AI tools will orbit.
+My monthly API spend runs between $80 and $150, depending on how many large batches I process. That is a line item I bill into my project estimates.
 
-### 1.2 Quantify Your Output
-- Average project length: 3 days  
-- Hourly rate: $75  
-- Current client base: 8 recurring contracts  
+## A concrete client example
 
-Having these numbers helps you benchmark how much AI can add or replace.
+A client hired me to rewrite 60 product descriptions for an e-commerce site. In the past, this would have taken me two full days: reading the old copy, researching competitor keywords, drafting, and checking keyword density.
 
----
+I built a three-agent workflow instead:
 
-## 2. Choose the Right AI Agents
+1. **Research agent**: Reads the existing product data, pulls the top three competitor pages for each category, and extracts the keywords they rank for.
+2. **Writing agent**: Drafts each description using a brand voice document I uploaded once at the start of the engagement.
+3. **Review agent**: Checks each draft against a style guide I provided, flags missing keywords, and rewrites sentences that sound generic.
 
-| Role | Tool | Key Features | Typical Use Case |
-|------|------|--------------|-----------------|
-| **Research & Data Mining** | **ChatGPT + Browser Plugin** | Web‑enabled browsing, summarization | Market research for a content strategy |
-| **Content Creation** | **Writesonic / Jasper** | SEO‑optimized drafts, tone control | Blog posts, ad copy |
-| **Design Drafting** | **Midjourney + Adobe Photoshop** | AI‑generated images, style transfer | Social media graphics |
-| **Coding Assistant** | **GitHub Copilot** | Code autocompletion, snippet suggestions | Front‑end boilerplate |
-| **Project Management** | **Trello + Butler** | Automate card movement, reminders | Task flow for client deliverables |
+The agents produced a first draft for all 60 products in about twenty minutes. I reviewed and edited them in forty-five minutes. Total active time: just over an hour.
 
-Pick **one or two** that align closely with your core competencies. Overloading on tools can dilute focus and create friction.
+I project-priced this at $750. If I had billed hourly at my usual $80 rate, I would have earned roughly $160 for two days of work. Using agents, I earned $750 for about five hours of total involvement across setup, review, and delivery.
 
----
+## Another workflow I repeat
 
-## 3. Build an AI‑Powered Workflow
+Lead enrichment is another task I hand to agents. A client gives me a CSV with 200 company domains. An agent visits each site, identifies the likely decision-maker role, finds the email format used by that company, and writes a personalized first line based on the company's About page.
 
-### 3.1 Pre‑Project Intake
+The agent outputs a cleaned spreadsheet. I spend two hours spot-checking random rows and fixing obvious errors. Without the agent, that same list would take me a full week of manual searching.
 
-1. **Client Questionnaire** – Automate with Google Forms + Zapier → Trello card.  
-2. **Scope Confirmation** – Use ChatGPT to draft a concise project brief based on responses.  
-3. **Proposal Generation** – Jasper writes a proposal template; you customize the numbers.
+## How I price agent-assisted work
 
-### 3.2 Content Creation Cycle
+I do not charge clients for "using AI." I charge for the outcome. If I can deliver a project in five hours that used to take two days, I still price based on the value to the client, not my clock time. I build a buffer into my estimates for agent setup, prompt tuning, and the review pass I always do before delivery.
 
-| Stage | AI Tool | Human Action |
-|-------|---------|--------------|
-| Ideation | ChatGPT | Brainstorm headlines |
-| Draft | Writesonic | Generate first‑pass copy |
-| Editing | Grammarly | Polishing & tone adjustment |
-| Final Review | You | Ensure brand alignment |
+My general rule: if a task happens more than once a month across different clients, it is a candidate for an agent workflow. If it happens once and never again, I do it manually.
 
-**Result:** A 50% reduction in drafting time and a 20% increase in client satisfaction scores.
+## The honest limitation
 
-### 3.3 Design Sprint
-
-1. **Moodboard** – Midjourney generates 5 style boards.  
-2. **Initial Sketches** – Photoshop auto‑fills layers based on prompts.  
-3. **Client Feedback** – Use Figma comments; AI auto‑summarizes changes.  
-4. **Final Assets** – Export in required formats; Zapier logs file paths to client portal.
-
----
-
-## 4. Pricing Strategy with AI
-
-### 4.1 Value‑Based Pricing
-
-- **Base rate**: $75/hr  
-- **AI‑assisted tier**: $90/hr (includes AI‑generated drafts, rapid revisions)  
-- **Premium tier**: $120/hr (full‑stack AI support, rapid prototyping)
-
-Clients often accept higher rates when they see clear time savings and higher quality outputs.
-
-### 4.2 Time Tracking
-
-- **Toggl** integrated with AI agents to log actual effort versus AI‑assisted effort.  
-- Show clients a breakdown: 30% AI, 70% human oversight.
-
----
-
-## 5. Managing Client Expectations
-
-- **Transparency**: Clearly state which parts of the deliverable are AI‑generated.  
-- **Revision Policy**: Allow 2 rounds of AI‑driven edits before switching to manual revisions.  
-- **Deliverables**: Provide source files (e.g., .txt from GPT, .psd from Photoshop) to avoid “black box” concerns.
-
----
-
-## 6. One Honest Limitation
-
-**Over‑Reliance on AI Can Dilute Brand Voice.**  
-If you let AI generate most of your copy, subtle nuances that differentiate your brand may vanish. My solution is to use AI only for first drafts and to inject brand‑specific language manually during the final edit. This keeps the speed advantage while preserving authenticity.
-
----
-
-## 7. Continuous Learning Loop
-
-1. **Collect Feedback** – Post‑project survey.  
-2. **Analyze AI Performance** – Which prompts yielded the best results?  
-3. **Iterate Prompt Engineering** – Refine your prompts monthly.  
-4. **Update Toolset** – Add or replace agents that no longer meet efficiency goals.
-
----
-
-## 8. Final Takeaway
-
-Freelancing with AI agents isn’t about replacing the human element; it’s about amplifying it. By carefully selecting tools, mapping them to your core strengths, and maintaining a clear pricing and communication strategy, you can deliver higher quality work faster and command premium rates. The trade‑off is a commitment to continuous prompt refinement and a vigilant eye on preserving your unique brand voice. Once you master that balance, the freelancing landscape becomes a playground of possibilities rather than a battlefield of deadlines.
+Agents hallucinate. They will confidently invent a competitor's pricing, misread a brand guideline, or skip a step in a multi-part instruction without telling you. I treat every agent output as a first draft that requires human review. If I am not willing to spend time checking the work, I
