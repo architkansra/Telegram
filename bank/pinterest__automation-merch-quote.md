@@ -1,70 +1,68 @@
 # Automation merch quote
 
-# Automating Your Merch Quote: A Hands-On Guide to Scaling Your Design Business
+# How to Automate Your Merch Quotes: A Step-by-Step Guide for Designers
 
-If you’ve ever spent an hour manually calculating costs for a custom t-shirt, mug, or hoodie, you know the pain. I used to be the person who opened five different tabs, compared shipping rates, and manually typed out quotes for every single client. It worked, but it was slow. Now, I use a simple automation workflow that turns a customer’s request into a professional quote in under thirty seconds.
+I used to spend hours every week manually calculating prices, checking margins, and emailing quotes to clients for custom merchandise. It was tedious, prone to human error, and it kept me from actually designing. Last year, I built a simple automation system that handles the heavy lifting, and it has been a game-changer for my workflow.
 
-Here is exactly how I set it up, the tools I use, and one trade-off you need to watch out for.
+Here is exactly how I set it up, the tools I use, and the one trade-off you need to be aware of.
 
-## The Core Concept
+## The Problem with Manual Quoting
 
-The goal is to remove the "math" from the sales process. Instead of you doing the calculation, a script or no-code tool does it based on predefined rules. The customer provides their design, quantity, and product choice, and the system spits out a final price with a "Buy Now" link.
+When you’re selling custom mugs, t-shirts, or posters, the cost varies based on:
+*   **Product type** (mug vs. hoodie)
+*   **Print method** (DTG vs. screen print)
+*   **Quantity tiers** (10 units vs. 100 units)
+*   **Design complexity** (simple logo vs. full-color artwork)
 
-I rely on three main components:
-1.  **A Form Input** (to gather details)
-2.  **A Logic Engine** (to calculate costs)
-3.  **An Output Channel** (to deliver the quote)
+Doing this manually means you’re always one email away from a pricing mistake.
 
-## Step 1: Choose Your Product and Base Costs
+## The Solution: An Automated Quote Generator
 
-Before automating, you need clear data. I keep a simple spreadsheet with:
-*   Base product cost (e.g., $5.00 for a blank tee)
-*   Printing cost per unit (e.g., $3.00 for DTG)
-*   Shipping cost per unit (e.g., $2.50)
-*   Your desired profit margin (e.g., 30%)
+I built a system using **Zapier** (for automation) and **Google Sheets** (as the database). Here’s how it works:
 
-*Tip: Keep your costs updated. If your supplier raises prices, your automation will break if you don’t update the base numbers.*
+### Step 1: Create a Product Database in Google Sheets
+I created a sheet with the following columns:
+*   Product Name
+*   Base Cost
+*   Print Cost per Unit
+*   Minimum Order Quantity
+*   Price per Unit (calculated formula)
 
-## Step 2: Set Up the Input Form
+I used a simple formula like `=(Base Cost + (Print Cost * Quantity)) * 1.2` to ensure a 20% margin. This sheet becomes your single source of truth.
 
-I use **Typeform** or **Google Forms** because they are clean and easy to embed. The form should ask for:
-*   Customer Name & Email
-*   Product Type (Dropdown: T-Shirt, Hoodie, Mug)
-*   Quantity (Number input)
-*   Design File Upload (Optional, if you need to review art)
-*   Size (Dropdown: S, M, L, XL)
+### Step 2: Build a Simple Web Form
+I used **Tally.so** (free tier) to create a form where clients can select:
+*   Product type
+*   Quantity
+*   Design file upload (optional)
 
-*Why this matters:* Structured data is key. If a customer types "big shirt" instead of "XL," your automation might fail. Use dropdowns wherever possible.
+The form automatically sends the data to Google Sheets via Zapier.
 
-## Step 3: Connect the Logic Engine
+### Step 3: Automate the Calculation
+Using **Zapier**, I set up a trigger: “When a new row is added to Google Sheets.”
+The action: “Run a Google Sheets formula” or “Send an email with the calculated total.”
 
-This is where the magic happens. I use **Zapier** or **Make (formerly Integromat)**. Here’s the logic flow:
+I configured Zapier to pull the quantity from the form, look up the base cost in the sheet, apply the margin formula, and email the quote directly to the client.
 
-1.  **Trigger:** New form submission.
-2.  **Action:** Calculate the total.
-    *   *Formula:* `(Base Cost + Print Cost + Shipping) * Quantity * (1 + Margin)`
-    *   Example: ($5 + $3 + $2.50) * 1 * 1.3 = $16.90
-3.  **Action:** Generate a PDF quote or send an email with the price.
+### Step 4: Add a Human Touch
+The automation sends the quote, but I added a step where I receive a notification if the order is over $500. This allows me to personally reach out for high-value clients, ensuring the relationship feels human even if the pricing is automated.
 
-*Alternative:* If you’re using a platform like **Printful** or **Printify**, you can use their API to pull real-time pricing. This is more accurate but requires a bit more technical setup.
+## Tools I Use
+*   **Zapier**: For connecting the form to the spreadsheet and email.
+*   **Google Sheets**: For storing product costs and calculating margins.
+*   **Tally.so**: For creating the client-facing form.
+*   **Gmail**: For sending the automated quotes.
 
-## Step 4: Deliver the Quote
+## One Honest Limitation
 
-I send the quote via email with a clear subject line: "Your Custom Quote for [Product]". The email includes:
-*   A breakdown of costs (transparency builds trust)
-*   A link to pay via **Stripe** or **PayPal**
-*   A deadline for the quote (e.g., "Valid for 7 days")
+The system works perfectly for standard products. However, it struggles with **custom design complexity**. If a client’s artwork requires special handling (e.g., metallic ink, spot UV, or complex layering), the automated quote might be off by 10-15%.
 
-## One Honest Limitation: The "Custom Art" Variable
-
-The biggest trade-off with automation is handling unique designs. If a customer uploads a complex logo with 5 colors, your automated system might undercharge if it only accounts for standard 1-color prints.
-
-**My fix:** I add a simple question in the form: "Does your design have more than 4 colors?" If yes, the automation adds a $2.00 "complexity fee" to the base price. It’s not perfect, but it covers 90% of cases without me needing to review every single file.
+**My fix:** I added a checkbox in the form for “Complex Design?” If checked, the automation adds a flat $25 “complexity fee” to the quote. It’s not perfect, but it covers most edge cases without requiring me to manually review every single order.
 
 ## Why This Works
 
-*   **Speed:** You respond to leads in minutes, not hours.
-*   **Consistency:** No more forgetting to add shipping or miscalculating margins.
-*   **Scalability:** You can handle 100 orders a day without working 100 times harder.
+1.  **Speed:** Quotes go out in seconds, not hours.
+2.  **Accuracy:** No more math errors.
+3.  **Scalability:** I can handle 100 orders a day without hiring extra staff.
 
-Start small. Automate one product type first. Once you’re comfortable, expand to other items. The key is to keep your rules simple and your data accurate.
+If you’re spending more than 5 hours a week on quotes, this system pays for itself in the first week. Start small, test it with a few products, and expand from there.
