@@ -1,95 +1,78 @@
 # Automation side hustles
 
-# Building Automation Side Hustles That Actually Pay the Bills
+# How I Built Three Automation Side Hustles That Pay My Mortgage
 
-I started my first automation side hustle three years ago with a Python script that scraped job boards and reformatted listings for a niche recruiting newsletter. It made $400 the first month. Last month that same system—now with email automation, Stripe billing, and a small content team—cleared $3,200.
+I didn't set out to build a portfolio of automated income streams. I was a senior backend engineer at a fintech company, tired of the on-call rotation, and wondering if the scripts I wrote to save myself 20 minutes a day could save other people enough money to pay for themselves.
 
-The gap between those numbers wasn't luck. It was learning which automation problems people actually pay for, and which ones just look cool on GitHub.
+Three years later, three of those scripts cover my mortgage payment. Here's exactly what they are, how they work, and the one thing nobody tells you about maintaining them.
 
-## The Market Reality
+## The First One: Shopify Order Sync for Accounting Firms
 
-Most developers approach this backwards. They build a clever tool, then hunt for buyers. I did this twice. Both failed.
+**What it does:** Pulls orders from Shopify via REST API, normalizes the data (handles refunds, partial fulfillments, multi-currency), and pushes journal entries into QuickBooks Online using their batch API.
 
-What works: find a repetitive, high-value workflow in a specific industry, then automate the painful middle part.
+**Stack:** Python 3.11, FastAPI, PostgreSQL, hosted on Railway ($20/month). Scheduled via cron every 15 minutes.
 
-Three categories that consistently convert:
+**Revenue:** $2,400/month from 12 accounting firms at $200/month each.
 
-**Data extraction and normalization** — Real estate agents pulling MLS data into their CRM. E-commerce sellers syncing supplier catalogs across Shopify, Amazon, and WooCommerce. Insurance brokers standardizing carrier quotes. These aren't sexy problems. They're expensive ones.
+**The hard part wasn't the API integration.** It was the edge cases: Shopify's `processed_at` vs `created_at` timestamps drifting during high-volume flash sales, QuickBooks' 100-line-item limit per batch request, the way Canadian tax rules require separate line items for GST/PST/HST.
 
-**Report generation** — Marketing agencies spending 15 hours a week copying GA4, Search Console, and Meta Ads data into client decks. Property managers compiling maintenance logs, vacancy rates, and rent rolls for owners. One client paid me $2,800 to automate a report that took their analyst two full days every month.
+I spent six weeks on the first version. Three of those weeks were just building a test harness that replayed 18 months of real client data (anonymized) against the integration to catch every permutation of refund, partial refund, exchange rate fluctuation, and inventory adjustment.
 
-**Workflow bridges** — Connecting tools that don't talk to each other. A landscaping company using Jobber for scheduling, QuickBooks for invoicing, and Google Sheets for crew tracking. They paid $1,500 setup plus $300/month to eliminate double-entry.
+**Pricing insight:** I started at $97/month. Nobody bought. Raised to $197/month and positioned it as "reconciliation insurance" — the cost of one missed journal entry that triggers a CRA audit. Closed 4 deals in two weeks.
 
-## My Current Stack
+## The Second One: Amazon FBA Reimbursement Auditor
 
-After testing dozens of combinations, this is what I actually ship:
+**What it does:** Downloads FBA inventory reports via SP-API, cross-references against inbound shipment records and customer return reports, identifies discrepancies Amazon owes money for (lost inventory, damaged in warehouse, wrong fees charged), generates the case files with exact evidence Amazon's support team needs to approve reimbursement.
 
-**Core automation:** n8n self-hosted on a $6 DigitalOcean droplet. Handles complex logic, retries, webhooks, and costs pennies compared to Zapier's per-task pricing. I've run workflows with 50+ steps processing 10,000+ executions monthly without hitting limits.
+**Stack:** Node.js 20, TypeScript, BullMQ for job queue, Redis, PostgreSQL, hosted on Render ($45/month including managed Redis).
 
-**Browser automation:** Playwright with Python. More reliable than Selenium, handles modern SPAs, and the debugging tools actually help. I use it for sites without APIs—government portals, legacy CRMs, supplier dashboards.
+**Revenue:** $3,100/month from 31 sellers at $100/month base + 15% of recovered funds (capped at $500/month per client).
 
-**Scheduling and monitoring:** Cronicle (free, self-hosted) for job orchestration. Healthchecks.io ($16/month for 100 checks) for alerting when workflows go silent. UptimeRobot for the public-facing endpoints.
+**The breakthrough:** Most competitors just dump a CSV of "potential reimbursements." Sellers don't have time to file 47 separate cases. My version auto-generates the exact case template Amazon expects — including the `shipment_id`, `fulfillment_center_id`, `quantity`, `reason_code`, and attached PDF evidence — so the seller clicks "submit" once per case.
 
-**Billing:** Stripe Billing with metered pricing for usage-based automations. One client processes ~40,000 records monthly; they pay $0.008 per record plus a $200 base. Predictable for them, scales for me.
+**Maintenance burden:** SP-API tokens rotate every hour. LWA authorization grants expire annually. Amazon changes report schemas without notice (they removed `fulfillment_center_id` from the inventory report in March 2023, broke my parser for three days). I spend ~6 hours/month on API maintenance.
 
-**Delivery:** Most clients want a Google Sheet, Airtable base, or daily email. I build a simple admin panel with Streamlit so they can re-run, adjust parameters, and see logs without bugging me.
+## The Third One: SaaS Churn Prediction + Automated Win-Back
 
-## A Real Project Breakdown
+**What it does:** Connects to Stripe, Pulls subscription events via webhook, builds cohort retention curves, identifies accounts at >70% churn risk based on usage drop-off patterns (login frequency, feature adoption, support ticket sentiment), triggers personalized email sequences via SendGrid with dynamic content pulled from their actual usage data.
 
-Last quarter I built a system for a wholesale distributor receiving 200+ supplier price lists monthly—PDFs, Excel, CSVs, all different formats.
+**Stack:** Go 1.22, SQLite (embedded, zero infra), hosted on a $5 DigitalOcean droplet. Single binary, 12MB.
 
-**The manual process:** Two people, three days each month, copying SKUs and prices into their ERP. Errors meant wrong quotes, lost margin.
+**Revenue:** $1,800/month from 6 B2B SaaS companies at $300/month.
 
-**The automation:**
-1. Suppliers upload to a shared Google Drive folder (trigger)
-2. n8n detects new files, routes by supplier name
-3. Playwright scripts handle the three suppliers with portal-only pricing
-4. Python parsers normalize columns: SKU, description, unit, price, effective_date
-5. Validation rules flag missing SKUs, price jumps >15%, duplicate entries
-6. Clean data pushes to their ERP via REST API
-7. Exceptions route to a human review queue in Airtable
-8. Summary email to purchasing manager with variance report
+**Why Go?** The binary deploys via `scp` and runs as a systemd service. No container orchestration, no Kubernetes, no cold starts. The SQLite database handles 50M+ events on that $5 droplet because it's mostly append-only writes with periodic aggregation jobs.
 
-**Build time:** 11 days spread over three weeks.
-**My charge:** $4,500 setup + $600/month maintenance.
-**Their savings:** ~120 hours/month labor, plus fewer pricing errors.
+**The model is embarrassingly simple:** Logistic regression on 12 features (days since last login, feature adoption ratio, support tickets last 30 days, plan tier, team size, etc.). Trained offline on each client's historical data, retrained monthly via cron. AUC 0.84 — not state-of-the-art, but explainable enough that the CS team trusts it.
 
-The maintenance fee covers selector updates when supplier portals change, API version bumps, and the occasional new supplier onboarding.
+## The Honest Trade-Off Nobody Mentions
 
-## Finding Clients Without Cold Email
+**Every single one of these requires a human in the loop for edge cases.**
 
-I've never sent a cold email that converted. What works:
+The Shopify sync needs manual intervention when a client changes their chart of accounts mid-year. The FBA auditor needs a human to review cases where Amazon rejects the evidence (happens ~12% of the time). The churn tool needs someone to approve the win-back email before it sends to a $50K ARR account.
 
-**Upwork, but specific.** Search for "manual data entry," "copy paste," "Excel automation," "report generation." Filter for jobs posted by agencies or established businesses, not one-off tasks. My first three clients came from $50-100 test projects that expanded.
+I automate the 90% that's predictable. The 10% that's weird — that's where the value actually lives, and that's why clients keep paying. If I fully automated the edge cases, I'd lose the trust that justifies the price.
 
-**Industry forums and Facebook groups.** Landscapers talk in LawnSite. Property managers in BiggerPockets. Insurance agents in private Slack communities. I join, answer questions for months, then mention "I built a tool that handles X" when someone complains about the exact problem I solve.
+## What It Costs to Run
 
-**Referrals from accountants and bookkeepers.** They see every client's messy processes. A $200 referral fee gets me warm introductions to businesses already paying for professional services.
+| Service | Monthly Infra | Monthly Maintenance |
+|---------|---------------|---------------------|
+| Shopify Sync | $20 | ~4 hours |
+| FBA Auditor | $45 | ~6 hours |
+| Churn Predictor | $5 | ~2 hours |
+| **Total** | **$70** | **~12 hours** |
 
-## The Honest Limitation
+Net: ~$7,230/month before taxes. After estimated 30% tax: ~$5,060/month.
 
-**Maintenance is the real product.**
+My mortgage is $4,800.
 
-Clients don't pay for the initial build. They pay for the thing to keep working when a supplier changes their CSV column order, when an API deprecates an endpoint, when Chrome updates break a Playwright selector.
+## How to Start Without Quitting Your Job
 
-I spend roughly 40% of my billable hours on maintenance across all clients. If I stop, the automations rot. This isn't passive income—it's a service business with software leverage.
+1. **Pick one painful, repetitive process** you already understand from your day job. Not "AI content generation" — something with deterministic inputs and outputs where errors cost real money.
 
-The trade-off: I can't just "build once, sell forever." But the recurring revenue is stickier than SaaS because switching costs are high. Clients who've integrated my workflows into their operations don't churn over price.
+2. **Build for one specific company first.** Charge them $500/month to solve it. Their data, their edge cases, their feedback. Don't build a product; build a solution.
 
-## Pricing Framework That Works
+3. **Document every edge case** in a Notion page. After 3 months, you'll have the spec for the generalized version.
 
-**Setup fee:** 2-3x estimated build hours at $150/hour. Covers discovery, edge cases, testing, documentation.
+4. **Only then build the multi-tenant version.** Use the first client's revenue to fund the rewrite.
 
-**Monthly fee:** Base + usage. Base covers monitoring, alerting, infrastructure, availability for questions. Usage scales with their volume.
-
-**Annual review:** Every 12 months we renegotiate. Usually volume increases, so revenue grows without new sales effort.
-
-**Exit clause:** Either party cancels with 30 days notice. I export all workflows, credentials, documentation. No lock-in builds trust.
-
-## What I'd Tell My Past Self
-
-Don't build platforms. Build solutions for one client, then template the pattern for the next similar one.
-
-My job board scraper became a real estate listing monitor, then a government contract tracker, then a supplier price watcher. Same core architecture, different parsers and outputs. Each new client took 40% less time than the previous.
-
-The automation itself is a commodity. The domain knowledge—knowing which fields matter, what "clean" looks like, where the exceptions hide—that
+5. **Price at 10x the manual labor cost.** If it takes a bookkeeper 5 hours/month at $50/hour = $250, charge $250/month.
