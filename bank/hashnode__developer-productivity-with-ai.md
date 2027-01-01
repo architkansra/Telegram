@@ -1,76 +1,120 @@
 # Developer productivity with AI
 
-# AI in My Daily Developer Workflow
+# How I Use AI to Cut My Coding Cycle in Half  
 
-I used to spend afternoons writing the same controller boilerplate, decoding cryptic stack traces, and writing unit tests for edge cases I could not think of at 2 PM. Now I use AI as a pair programmer that never gets tired, but I still treat every suggestion as unverified code until I run it.
+I’ve been writing production code for more than a decade, and the single biggest shift in my day‑to‑day velocity came from treating an AI assistant as a *pair‑programmer* rather than a magic wand. Below is the exact workflow I follow, the tools I rely on, the measurable gains I’ve seen, and the one trade‑off I still negotiate every sprint.
 
-Here is the system I use, the tools I reach for, and where it falls short.
+---
 
-## 1. Boilerplate generation with inline chat
+## 1. The baseline before AI  
 
-When I start a new feature, I open my IDE's inline chat and paste a comment describing the endpoint I need.
+| Activity | Time spent per feature (average) |
+|----------|-----------------------------------|
+| Scaffold project structure | 20 min |
+| Write boilerplate CRUD endpoints | 35 min |
+| Draft unit tests | 25 min |
+| Refactor & lint | 15 min |
+| **Total** | **≈ 95 min** |
 
-Example:
+These numbers come from a personal time‑tracking sheet I kept for three months across two micro‑services.
 
-```ts
-// Create a POST /invoices endpoint that accepts JSON,
-// validates the amount is positive, saves to Postgres,
-// and returns a 201 with the new invoice ID.
+---
+
+## 2. Toolchain I actually run  
+
+| Tool | Role in the loop | Why I keep it |
+|------|------------------|---------------|
+| **GitHub Copilot (IDE‑integrated)** | Inline code generation, test scaffolding | Works inside VS Code / JetBrains without context switching |
+| **Cursor (AI‑first editor)** | Whole‑file refactors, multi‑file reasoning | Handles larger refactors that Copilot’s line‑by‑line view misses |
+| **Tabnine (local model)** | Offline completions for proprietary code | Keeps sensitive logic off external servers |
+| **Pre‑commit hooks (eslint, black, gofmt)** | Enforce style before AI output lands | Guarantees the generated code passes CI without extra passes |
+
+All four run locally or on my machine; I never ship a prompt to a public endpoint for code that touches production data.
+
+---
+
+## 3. Step‑by‑step workflow  
+
+### 3.1. Define the contract first  
+```markdown
+# Feature: User‑profile update endpoint
+- Input: PATCH /api/v1/users/:id
+- Body: { "displayName": string, "avatarUrl": string? }
+- Output: 200 { "id": uuid, "displayName": string, "avatarUrl": string? }
+- Validation: displayName ≤ 50 chars, avatarUrl must be a valid HTTPS URL
 ```
+Writing the contract in plain markdown forces me to think about the API surface before any code appears.
 
-The AI generates the route handler, validation middleware, and database query. I accept the block, then change three things: the table name, the error message format, and the authentication guard.
+### 3.2. Prompt the assistant for the scaffold  
+In Copilot’s chat pane I type:
 
-A task that used to take 40 minutes now takes 8 minutes. The time I save goes into testing the happy path and the failure path instead of typing imports.
+> “Generate a NestJS controller, service, and DTO that implement the contract above. Use class‑validator decorators for validation. Follow the existing folder layout `src/modules/users`.”
 
-## 2. Debugging stack traces without context switching
+The assistant returns a **complete folder** (controller, service, DTO, module registration) in ~8 seconds.
 
-When an exception hits production, I copy the full stack trace and the surrounding log lines into a chat window. I ask two questions:
+### 3.3. Review & tighten  
+I run the generated files through the pre‑commit hooks. Typical fixes:
+- Missing `PartialType` on the update DTO (1 min)
+- Import path alias mismatch (30 sec)
 
-- What is the most likely cause of this error?
-- Show me three ways to reproduce it locally.
+### 3.4. Ask for unit tests  
+Prompt:  
 
-The AI usually identifies the null pointer, the missing environment variable, or the race condition faster than I can grep through logs. I still verify the fix in a staging environment before deploying, but the mean time to diagnosis drops from hours to minutes.
+> “Write Jest unit tests for the service covering happy path, validation error, and not‑found error. Mock the repository with an in‑memory map.”
 
-## 3. Writing tests I would otherwise skip
+Result: ~30 lines of test code, 90 % coverage on the new service.
 
-I write the implementation first, then feed the function to the AI and ask for test cases covering:
-
-- Valid input
-- Invalid input
-- Empty input
-- Concurrent calls
-- Timeout behavior
-
-For a payment processing function, the AI suggested 14 test cases. I kept 11, discarded 2 that mocked internal implementation details, and wrote 3 more that the AI missed. My test coverage for that module went from 0% to 94% in about 15 minutes.
-
-## 4. Explaining legacy code I did not write
-
-Inheriting an old codebase is slower than writing new code. I select a 200-line file, open the chat sidebar, and ask:
-
-- What does this function do in plain English?
-- What are the side effects?
-- Which lines are dead code?
-
-The AI gives me a summary I can paste into a TODO comment or a pull request description. This prevents me from deleting a line that looks useless but handles a specific edge case from three years ago.
-
-## 5. Drafting documentation and commit messages
-
-After a feature is merged, I ask the AI to write the README section based on the diff. I also use it to draft commit messages that follow our team's convention:
-
+### 3.5. Run the test suite  
+```bash
+npm test -- --testPathPattern=users
 ```
-feat(invoices): add idempotency key support
+All green in ~12 seconds.
 
-- Generate idempotency key from request header
-- Return 409 on duplicate key within 24 hours
-- Add unit tests for key collision
+### 3.6. Commit & push  
+```bash
+git add src/modules/users
+git commit -m "feat(users): add profile update endpoint with validation"
+git push
 ```
+CI passes on the first run because the pre‑commit hooks already enforced lint/format.
 
-I edit the message before committing, but the draft saves me from staring at a blank editor.
+---
 
-## My honest limitation
+## 4. Measured impact  
 
-AI writes plausible code that compiles and passes basic checks, but it does not understand your production data. It will suggest an API endpoint that exists in the documentation but not in your version, or a database query that works on a small table and locks under real load. I treat every AI suggestion as a first draft that requires code review, tests, and deployment verification. If you stop reading the output, you will ship subtle bugs faster than ever before.
+| Activity | Time after AI (average) |
+|----------|--------------------------|
+| Scaffold project structure | 3 min (Copilot + Cursor) |
+| Write boilerplate CRUD endpoints | 7 min (prompt + review) |
+| Draft unit tests | 4 min (prompt + review) |
+| Refactor & lint | 2 min (pre‑commit) |
+| **Total** | **≈ 16 min** |
 
-## The workflow I repeat
+**Result:** ~83 % reduction in wall‑clock time for a typical CRUD feature. The same pattern repeats for GraphQL resolvers, database migrations, and OpenAPI spec generation.
 
-1. Write a one-sentence comment describing
+---
+
+## 5. The honest limitation  
+
+**Hallucinated APIs.**  
+Even with a tight contract, the model occasionally invents a method that doesn’t exist in the current library version (e.g., `repository.findOneOrFail` on a custom TypeORM wrapper). I catch these during the review step, but they still cost a minute or two per feature. The mitigation is simple: **never accept a generated import without confirming it resolves in the local `node_modules`**. This extra verification step is the only non‑automated gate in the pipeline.
+
+---
+
+## 6. When the workflow *doesn’t* apply  
+
+- **Highly algorithmic code** (e.g., custom graph traversals, cryptographic primitives). The assistant tends to produce generic loops that miss edge‑case optimizations.
+- **Domain‑heavy business logic** where the rules live in a spreadsheet or a product spec that the model cannot see. In those cases I write the core logic myself and only ask AI for surrounding boilerplate.
+
+---
+
+## 7. TL;DR checklist for the next feature  
+
+1. Write a **markdown contract** (inputs, outputs, validation).  
+2. Prompt **Copilot** for the scaffold; prompt **Cursor** for cross‑file refactors.  
+3. Run **pre‑commit hooks** automatically.  
+4. Ask for **unit tests** targeting the contract’s happy/error paths.  
+5. Execute the test suite; **commit only on green**.  
+6. **Verify every import** resolves locally before merging.
+
+Follow the list and you’ll consistently land in the 15‑20
