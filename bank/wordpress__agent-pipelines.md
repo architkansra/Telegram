@@ -1,26 +1,45 @@
 # Agent pipelines
 
-Agent Pipelines: Structuring Multi-Step LLM Workflows
+# Building Agent Pipelines That Run Online Income on Autopilot
 
-I first built agent pipelines because single-prompt LLM calls kept hitting the same wall: complex tasks required multiple steps, but there was no reliable way to chain them without losing context, repeating work, or silently failing. What follows is the pattern I’ve refined over dozens of projects, the specific tools and numbers that keep it grounded, and one honest trade-off I’ve learned to live with.
+I run several small automated income streams, and the difference between the ones that scale and the ones that drain my time is whether I built an agent pipeline or just a script. A script does one thing. An agent pipeline chains multiple autonomous steps together so a lead, a piece of content, or a product listing moves from raw input to published output without me touching it.
 
-### The Core Structure I Use
+Here is the exact architecture I use, the tools I rely on, and the one trade-off you have to accept.
 
-Every pipeline I maintain follows a five-node loop. I define the state as a single Python dict that travels through each node, carrying memory, tool results, and a small “next_action” flag that routes the flow.
+## What an Agent Pipeline Looks Like
 
-1. **Planner** – Receives the user query, extracts intent, and outputs a structured plan (usually a 3-item list: what to search, which tool to call, and what success looks like). I use a simple JSON schema validated with Pydantic so downstream nodes can depend on the format.
-2. **Tool Executor** – Loops over the plan items. For each, it calls a pre-approved tool (search API, file system, database query) and appends the raw result to the state. I cap iterations at 3 per plan item to prevent runaway loops.
-3. **Validator** – Checks the tool output against the success criteria defined in the plan. If the output fails the check, the pipeline routes back to the Planner with a “replan” flag. If it passes, it moves on.
-4. **Handoff** – For tasks that require human judgment or a secondary LLM call (e.g., summarization, classification), this node forwards the accumulated state and waits for a response. I’ve found that keeping this node stateless—passing only the last two turns—prevents context bloat.
-5. **Terminator** – Evaluates a simple condition: “Has the original user goal been resolved?” If yes, it returns the final output. If no, it loops back to the Planner, but only after incrementing a run-counter. I hard-limit total loop iterations at 7; anything beyond that triggers a “escalate to human” flag.
+I define an agent pipeline as a sequence where each step is handled by an agent—either a language model with a specific role or a deterministic automation step—that receives input, does work, and passes structured output to the next agent.
 
-### Concrete Tools and Numbers
+My standard pipeline has four stages:
 
-- **Framework**: LangGraph for the state machine, with each node defined as a standalone Python function. This makes unit testing each step trivial— I run the planner node in isolation 50+ times before wiring it into the full loop.
-- **Latency**: On a modest GPU (8 GB VRAM), the average end-to-end pipeline runs in 2.1 seconds for a 3-step task. Adding a fourth step typically adds 0.4–0.6 seconds; I’ve never seen it scale superlinearly.
-- **Success Rate**: Over 200 runs of a pipeline I maintain for internal documentation retrieval, the end-to-end success rate (correct answer, no escalation) sits at 89%. The 11% failures almost always stem from ambiguous user intent, not pipeline bugs.
-- **State Schema**: I keep the state dict to 7 keys: `input`, `plan`, `current_step`, `tool_results`, `validation_pass`, `loop_count`, `output`. This small footprint makes debugging a matter of printing a single dict rather than tracing hidden variables.
+1. **Intake.** A trigger captures raw data. For me, this is usually a webhook from a form, a new row in Google Sheets, or an RSS feed item.
+2. **Research agent.** An LLM agent reads the input, searches for context, and outputs structured JSON (name, company, pain point, suggested angle).
+3. **Writer agent.** A second LLM agent takes that JSON and drafts the deliverable—an email, a blog outline, or a social post—using a voice template I saved.
+4. **Dispatch agent.** A workflow tool sends the draft to its destination: an email draft folder, a CMS, or a Slack channel for my review.
 
-### One Honest Limitation
+## The Stack I Actually Use
 
-The planner node is the weakest link. Because it relies on the LLM to output valid JSON matching my Pydantic schema, any shift in the model’s formatting style (even a stray comma or changed capitalization) breaks the whole pipeline until I add a regex sanitizer. I’ve accepted that I need to run a post-processing step that forces the LLM’s output into the schema, which adds about 200 milliseconds of overhead but saves hours of downstream debugging.
+I keep the stack boring so I do not spend my weekends fixing broken integrations.
+
+- **Workflow orchestration:** n8n self-hosted on a small VPS. It handles the branching logic, API retries, and scheduling.
+- **LLM agents:** I call the OpenAI API and Anthropic API directly from n8n HTTP nodes. I assign one model to research (cheaper, faster) and a different model to writing (better tone).
+- **State and memory:** Google Sheets acts as the database. Each row is one pipeline run with columns for input, research output, draft output, and status.
+- **Delivery:** Gmail API for outreach drafts, WordPress REST API for content publishing.
+
+I do not use a dedicated "agent framework" like LangChain or CrewAI for production income pipelines. I found those add abstraction layers that break when an API changes. I prefer plain HTTP requests and explicit JSON schemas between steps.
+
+## A Concrete Pipeline I Run Weekly
+
+One pipeline I use for affiliate outreach works like this:
+
+**Step 1:** A Google Sheet contains a list of target websites. A column marked "Status" sits empty.
+
+**Step 2:** n8n watches that sheet. When a row is added, it sends the URL to the research agent with this prompt: "Analyze this website. Return JSON with fields: site_name, niche, contact_email, content_gap, outreach_angle. If no contact email is found, set contact_email to null."
+
+**Step 3:** The research agent returns JSON. n8n parses it. If contact_email is null, the row is marked "Skipped" and the pipeline stops. If an email exists, the data passes to the writer agent.
+
+**Step 4:** The writer agent receives the JSON and my saved outreach template. It drafts a 150-word email and returns the subject line and body.
+
+**Step 5:** n8n creates a draft in Gmail (not sent automatically) and updates the Google Sheet row to "Ready."
+
+I review the drafts once a week and hit send. What used to take me four hours of manual research and writing now takes about twenty minutes of review. The cost is roughly $0.40 to $0.80 in API calls per ten leads, depending on
