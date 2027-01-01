@@ -1,68 +1,33 @@
 # Automation merch quote
 
-# How to Automate Your Merch Quotes: A Step-by-Step Guide for Designers
+# Automating Quote Merchandise with Pinterest Design Pins
 
-I used to spend hours every week manually calculating prices, checking margins, and emailing quotes to clients for custom merchandise. It was tedious, prone to human error, and it kept me from actually designing. Last year, I built a simple automation system that handles the heavy lifting, and it has been a game-changer for my workflow.
+I sell quote-based T-shirts, mugs, and tote bags through a print-on-demand setup, and Pinterest is the top traffic source for my shop. Instead of making one pin per product, I built a repeatable system that turns a single quote design into multiple Pinterest assets that keep working after I publish them.
 
-Here is exactly how I set it up, the tools I use, and the one trade-off you need to be aware of.
+Here is the exact workflow I use.
 
-## The Problem with Manual Quoting
+## Step 1: Pick a quote with commercial intent
 
-When you’re selling custom mugs, t-shirts, or posters, the cost varies based on:
-*   **Product type** (mug vs. hoodie)
-*   **Print method** (DTG vs. screen print)
-*   **Quantity tiers** (10 units vs. 100 units)
-*   **Design complexity** (simple logo vs. full-color artwork)
+I search for phrases that fit specific identities—dog owners, nurses, accountants, new mothers—rather than generic motivation. A quote like "I survived another meeting that should have been an email" sells better than "Believe in yourself" because the buyer sees themselves in it. I keep a spreadsheet with quote text, target audience, and source, noting whether the phrase is public domain or original copy I wrote.
 
-Doing this manually means you’re always one email away from a pricing mistake.
+## Step 2: Design the pin in Canva
 
-## The Solution: An Automated Quote Generator
+I use Canva Pro because I need transparent backgrounds and the ability to save brand colors. My Pinterest pin canvas is 1000 by 1500 pixels. I place the quote in the center using a bold sans-serif font, add a simple background shape or texture, and include a small product mockup at the bottom. I export the final image as a PNG at 300 DPI.
 
-I built a system using **Zapier** (for automation) and **Google Sheets** (as the database). Here’s how it works:
+## Step 3: Upload to print-on-demand
 
-### Step 1: Create a Product Database in Google Sheets
-I created a sheet with the following columns:
-*   Product Name
-*   Base Cost
-*   Print Cost per Unit
-*   Minimum Order Quantity
-*   Price per Unit (calculated formula)
+I sync my designs to Printful, which connects to my Shopify store. For each quote, I create three product variations: a unisex T-shirt, a ceramic mug, and a canvas tote. I set prices so I keep between $8 and $12 profit per item after production and shipping costs.
 
-I used a simple formula like `=(Base Cost + (Print Cost * Quantity)) * 1.2` to ensure a 20% margin. This sheet becomes your single source of truth.
+## Step 4: Build the Pinterest pin
 
-### Step 2: Build a Simple Web Form
-I used **Tally.so** (free tier) to create a form where clients can select:
-*   Product type
-*   Quantity
-*   Design file upload (optional)
+I create a pin in Pinterest using the Canva image. The destination URL goes directly to the product page on my Shopify store, not to a blog post or landing page. I write a title under 100 characters that includes the quote and the product type, then add a description with two or three search phrases a buyer might use, such as "nurse gift ideas" or "funny office mug."
 
-The form automatically sends the data to Google Sheets via Zapier.
+## Step 5: Batch and schedule
 
-### Step 3: Automate the Calculation
-Using **Zapier**, I set up a trigger: “When a new row is added to Google Sheets.”
-The action: “Run a Google Sheets formula” or “Send an email with the calculated total.”
+I design five pins at once, schedule them across two weeks, and then repeat the process with a new quote. I aim for ten to fifteen pins per design over time, varying the background color or mockup angle so the same product does not look identical in every feed.
 
-I configured Zapier to pull the quantity from the form, look up the base cost in the sheet, apply the margin formula, and email the quote directly to the client.
+## The honest trade-off
 
-### Step 4: Add a Human Touch
-The automation sends the quote, but I added a step where I receive a notification if the order is over $500. This allows me to personally reach out for high-value clients, ensuring the relationship feels human even if the pricing is automated.
+This system is not passive from day one. Pinterest often takes several months to index and distribute new pins, so I cannot rely on immediate sales after uploading a design. The automation handles fulfillment and delivery, but the upfront design and pinning work still requires my time.
 
-## Tools I Use
-*   **Zapier**: For connecting the form to the spreadsheet and email.
-*   **Google Sheets**: For storing product costs and calculating margins.
-*   **Tally.so**: For creating the client-facing form.
-*   **Gmail**: For sending the automated quotes.
-
-## One Honest Limitation
-
-The system works perfectly for standard products. However, it struggles with **custom design complexity**. If a client’s artwork requires special handling (e.g., metallic ink, spot UV, or complex layering), the automated quote might be off by 10-15%.
-
-**My fix:** I added a checkbox in the form for “Complex Design?” If checked, the automation adds a flat $25 “complexity fee” to the quote. It’s not perfect, but it covers most edge cases without requiring me to manually review every single order.
-
-## Why This Works
-
-1.  **Speed:** Quotes go out in seconds, not hours.
-2.  **Accuracy:** No more math errors.
-3.  **Scalability:** I can handle 100 orders a day without hiring extra staff.
-
-If you’re spending more than 5 hours a week on quotes, this system pays for itself in the first week. Start small, test it with a few products, and expand from there.
+If you want a repeatable way to sell quote merchandise without holding inventory, this workflow scales because each new quote becomes another pin that can bring traffic months after you publish it.
