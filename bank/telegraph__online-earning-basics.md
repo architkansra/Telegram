@@ -1,17 +1,39 @@
 # Online earning basics
 
-# Online Earning Basics
+# How I Started Earning Online Without a Special Degree
 
-I began by carving out a consistent block of time each week to focus on online work. I set a goal of five hours per week and used a simple timer to keep the session focused.
+I made my first $47 online by writing a 700-word article for a blog I found on a job board. It took me four hours, and the payment hit my PayPal account three days later. Since then, I have built a mix of client work, affiliate sites, and digital products that earn between $900 and $2,400 per month, depending on how much time I put in.
 
-First, I created profiles on three major freelance platforms: Upwork, Fiverr, and Freelancer. Each profile included a clear headline, a concise description of my skills, and a professional photo. I listed specific services such as “data entry,” “article writing,” and “basic graphic design,” and I set my hourly rate at $15 for entry‑level tasks.
+Here is the breakdown of what I actually use, what I charge, and the steps I followed.
 
-Next, I used a free spreadsheet to track every job I applied for and every payment received. The sheet had columns for the platform, client name, project description, agreed rate, hours worked, and payment status. I updated the sheet after each completed task, which helped me see my actual earnings and adjust my rates over time.
+## The tools I rely on
 
-To find work, I searched for short‑term projects that matched my skill set and sent customized proposals. In each proposal I mentioned relevant experience, such as “I have completed over 30 data entry tasks with a 98% accuracy rate,” and I included a brief sample of my work. I typically sent three to four proposals per week and followed up after a few days if I hadn’t heard back.
+- **Google Docs** for drafting and sharing work with clients.
+- **Grammarly** for catching errors before I submit anything.
+- **WordPress.com** for the simple affiliate site where I review software and tools.
+- **Stripe** and **PayPal** for invoicing and receiving payments.
+- **Gumroad** for selling digital templates without handling my own checkout code.
+- **Mailchimp** (free tier) for a basic email list of readers who download my free guide.
 
-When a client hired me, I used the platform’s built‑in messaging to clarify deliverables, set milestones, and agree on a payment schedule. For payments, I linked my PayPal account to the platform, which allowed me to receive funds directly once the client approved the work. I typically saw payments arrive within two to three weeks after approval.
+I do not use expensive courses, custom-built funnels, or paid advertising. Everything runs on free or low-cost tools.
 
-A concrete step I follow is to review my spreadsheet every Sunday, calculate my net earnings after platform fees, and decide whether to increase my rate or focus on higher‑paying projects. This routine has helped me maintain a steady income stream while keeping my workload manageable.
+## What I charge and what I earn
 
-The main limitation I’ve encountered is the delay between completing a task and receiving payment. Even though I work consistently, the cash flow can be irregular because payments often take several weeks to process. This waiting period means I must plan my personal budget around potential gaps, which can be a trade‑off for those needing immediate cash.
+When I started freelancing, I charged $0.06 per word. Now I bill $65 per hour for writing and editing work. On the affiliate side, my site makes roughly $300 to $1,100 per month from referral links, depending on search traffic. Digital templates sell for $12 to $28 each, and I might move five to twenty copies in a typical month.
+
+I spend about eight to twelve hours per week on all of this combined. Some weeks are heavier on client emails; other weeks are heavier on updating old blog posts.
+
+## The steps I followed
+
+1. **Pick one skill.** I chose writing because I already did it daily. You can choose graphic design, data entry, virtual assistance, or video captioning.
+2. **Make three samples.** If you do not have clients yet, create sample projects on your own time and publish them on a free site or a shared Google Drive folder.
+3. **Set up payments.** Create a Stripe or PayPal account and connect it to your bank. Clients need a way to pay you before you send your first invoice.
+4. **Reach out directly.** I sent five short emails per week to small business blogs, offering one article at a discounted rate in exchange for a testimonial.
+5. **List one digital product.** After three months of client work, I turned my most-requested email template into a $15 PDF and listed it on Gumroad.
+6. **Build a tiny list.** I added a simple sign-up form to my site offering a free checklist. I email that list once every two weeks with new links or updates.
+
+## The honest limitation
+
+The trade-off is irregular income. Client work can disappear when a contract ends, and affiliate earnings can drop if a search algorithm changes. I do not treat online earning as a guaranteed salary, so I keep a buffer of three months’ living expenses in a separate account and I never quit a stable paycheck until the online income has matched it for at least six straight months.
+
+If you are willing to treat it like a freelance business rather than a lottery ticket, the basics are simple: pick a skill, get paid for it, and reinvest a small portion into one product you can sell repeatedly.
