@@ -1,56 +1,53 @@
 # Developer productivity with AI
 
-# AI in My Editor: A Developer's Productivity Playbook
+# How I Use AI to Ship Code Faster Without Losing Context
 
-The first time I asked an AI to write a full database migration, it invented a column type that doesn't exist in PostgreSQL. I caught it during review, but the mistake cost me fifteen minutes of debugging. That experience taught me the rule I still follow: AI writes drafts; I write production code.
+I start most mornings by pasting a function I do not understand into a chat window and asking what it does. Not because I cannot read the code, but because reading it takes forty minutes while an explanation takes forty seconds. Over the last few years, I have built a repeatable workflow around that exchange. It does not replace my judgment, but it removes the slow parts of my day.
 
-Here is how I use AI in my daily workflow, with the specific tools, steps, and numbers that actually show up in my work.
+Here is how I use AI in actual development work, with the numbers I have observed and the one trade-off I cannot ignore.
 
-## 1. Scaffolding New Features
+## 1. I explain unfamiliar code before I touch it
 
-When I start a new API endpoint, I don't stare at a blank file anymore. I open my editor's AI autocomplete and give it a focused prompt:
+When I inherit a module with no documentation, I copy fifty to one hundred lines into a chat window and ask three specific questions:
 
-> Generate an Express route handler for POST /orders. Use Joi for request validation, Prisma for the database write, and return a standardized JSON error response with status code 400 on validation failure.
+- What are the side effects of this function?
+- Which variables change state?
+- What would break if I removed this conditional block?
 
-The AI returns roughly twenty lines of boilerplate: imports, schema definition, route handler, try/catch block, and response formatting. I keep about 80 percent of it. I always rewrite the business logic inside the handler because the AI doesn't know my domain rules.
+I do not paste entire files. Large context windows invite noise. Small, bounded snippets give me answers I can verify. A recent investigation into a legacy report generator took eight minutes with this method instead of the forty-five minutes I would have spent tracing variables by hand.
 
-This cuts the scaffolding time for a standard endpoint from roughly 40 minutes down to about 10 minutes. Across five endpoints in a sprint, that's two and a half hours reclaimed.
+After the explanation, I write a failing test that captures the current behavior. Then I refactor. The AI writes the first draft of the test; I correct the assertions.
 
-## 2. Writing Tests
+## 2. I generate boilerplate, not architecture
 
-I treat test generation as a separate pass. After I finish a function, I paste it into a chat window and ask:
+I use AI for the mechanical parts of coding: converting a CSV schema into TypeScript interfaces, writing Jest test scaffolding, or converting a SQL query into a repository method.
 
-> Write Jest unit tests for this function. Include happy path, null input, empty array, and a case where the external API throws an error.
+Example prompt pattern:
 
-I usually get back eight to twelve test cases. Two or three are wrong or test behavior I didn't intend. The rest are usable after I adjust the mock data. I never copy-paste test suites without running them, but having a first draft means I spend ten minutes reviewing instead of forty minutes writing from scratch.
+> Write a Python function that reads a JSON config file, validates that these three keys exist, and returns a dataclass. Raise a descriptive error if validation fails.
 
-## 3. Explaining Legacy Code
+It produces about twenty lines of code in under ten seconds. I spend the next two minutes checking the import paths and adjusting the error messages to match my project’s style. The time saved is real, but only because I already know what the final shape should be. AI is bad at deciding architecture. It is good at filling in the skeleton once I have decided the posture.
 
-When I inherit a module with no documentation, I feed a 100-line function to the AI and ask:
+## 3. I debug stack traces by pasting the error and the surrounding code
 
-> What does this function do? List side effects and potential failure points.
+When an exception appears in production logs, I copy the stack trace and the ten lines above and below the failing call into a chat window. I ask:
 
-The AI often spots a silent failure or a deprecated library call I missed. I verify its explanation against the actual code and the git history before I make changes. This step doesn't replace reading the code, but it narrows the search area from an entire file to three specific lines.
+> What are the three most likely causes of this error, and how would I test each one?
 
-## 4. Commit Messages and Documentation
+The model usually suggests a null reference, a type mismatch, or a missing environment variable. I check those hypotheses in order. This cuts my debugging loop from context-switching between logs, editor, and documentation to a single verification step.
 
-For the final cleanup, I use AI to draft commit messages and README sections. I paste the diff summary and ask for a conventional commit message. I edit the output to match my team's style. This saves about five minutes per pull request, which adds up over a week.
+I never paste API keys, customer data, or internal credentials into the prompt. I sanitize the stack trace first.
 
-## My Tool Stack
+## 4. I write commit messages and changelog entries last
 
-I use three setups depending on the task:
+Before I commit, I run a diff through the model and ask for a conventional commit message:
 
-- **Editor autocomplete** for line-by-line code generation while I type.
-- **A chat interface** for multi-file refactors and test generation.
-- **A terminal command** that sends a file to an AI model and returns a suggested diff, which I review before applying.
+> Here is a git diff. Write a commit message in conventional commits format. Keep the subject line under fifty characters.
 
-I don't pay for every tool. I stick to one editor integration and one chat account, which keeps the cost under twenty dollars per month.
+It gets the tone right about eighty percent of the time. I edit the rest. This is one of the lowest-stakes uses, and it saves me from staring at a blank commit message for three minutes trying to sound professional.
 
-## The Honest Limitation
+## The honest limitation
 
-AI writes code that looks correct but behaves subtly wrong. I have merged AI-generated functions that passed type checks but returned null in production because the AI assumed a field always existed. Because of this, I spend more time reading and reviewing AI output than I used to spend writing code from scratch. The net speed gain is real, but it comes with a higher review tax. If you skip the review, you will ship bugs faster.
+AI writes code that looks correct but does the wrong thing. It confidently imports functions that do not exist in my version of a library, assumes environment variables I never set, and handles edge cases by ignoring them. I treat every suggestion as a draft that requires a human review. If I cannot explain why the AI-generated code works, I do not merge it.
 
-## The Workflow I Follow
-
-1. Prompt the AI for scaffolding with specific stack and constraints.
-2.
+The productivity gain comes from offloading the routine work—explanation, scaffolding, and formatting—so I can spend my attention on the decisions that actually matter.
