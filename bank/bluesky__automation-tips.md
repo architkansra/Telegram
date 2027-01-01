@@ -1,19 +1,19 @@
 # Automation tips
 
-# My 4-Step Automation Setup for Online Earnings
+# My 3-Step Automation Setup for Online Earnings
 
-I run a small automated side business that brings in roughly $1,800 to $2,400 per month. The whole stack costs me less than $60 a month in software fees, and I spend about two hours a week maintaining it. Here is the exact setup.
+I stopped manually sending invoices and follow-ups because I kept forgetting steps. The goal wasn’t to work less; it was to remove the points where I used to drop the ball.
 
-Step 1: Capture leads without touching them.
-I use Tally for intake forms. When someone submits, Zapier sends the data to Airtable and tags them in ConvertKit. The entire flow took me 15 minutes to build, and it handles about 40 signups per week without manual input.
+**Step 1: Lead capture to email sequence**  
+When someone opts in for the free guide, my form tags them in ConvertKit. That tag starts a four-email sequence spaced over nine days. I wrote the emails once. The system sends them in order without me touching it again.
 
-Step 2: Deliver the product automatically.
-I host digital products on Gumroad. Stripe processes the payment, Gumroad sends the download link, and Zapier logs the buyer in a Google Sheet. I do not open my inbox to fulfill orders.
+**Step 2: Payment to delivery**  
+I use Gumroad for checkout and Zapier to move the data. When a purchase completes, Zapier adds the buyer to a private Notion page and sends the access link automatically. I never handle delivery manually.
 
-Step 3: Repurpose content across platforms.
-I write one long-form piece in Notion each week. A Make.com scenario splits it into three short posts, schedules them to Bluesky and X, and archives the original in a content database. This keeps three channels active with about 45 minutes of writing.
+**Step 3: Abandoned cart recovery**  
+After 24 hours, an automated follow-up goes out to anyone who started checkout but didn’t finish. I recovered about 18% of lost checkouts using this sequence.
 
-Step 4: Review the numbers on Sundays.
-I check the Google Sheet dashboard every Sunday morning. If conversion drops below 2 percent, I tweak the landing page copy. If it holds steady, I leave it alone.
+**The honest limitation**  
+Automation scales mistakes as fast as it scales results. If my landing page copy is weak, I just automate the loss more efficiently. I review the numbers once a month instead of assuming the system runs itself.
 
-The honest trade-off: automation handles volume, not exceptions. When a payment fails or an API breaks, I am the support desk. I trade upfront setup time and occasional troubleshooting for a system that runs while I sleep.
+Set it, check it, adjust it.
