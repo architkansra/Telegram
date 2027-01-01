@@ -1,41 +1,52 @@
 # Automation side hustles
 
-# I Sell Boring Automations to Small Businesses
+# Building Repeatable Automation Side Hustles
 
-My first paying automation cost me three hours to build and earned me $450. A local cleaning service was copying customer details from a website contact form into a spreadsheet by hand, then texting the team separately. I connected the form to their spreadsheet and their group chat so the job appeared in both places the instant someone submitted it. They paid half upfront and half when I handed over a screen recording showing how to turn it off.
+I built my first paid automation by connecting a Typeform to a Google Sheet and sending a Slack alert whenever a new lead arrived. The client paid $400 for the setup and $150 a month to keep it running. That single workflow took me about six hours to build and test, and it required zero custom code. Since then, I have run a small portfolio of automation side hustles for solo founders and small service businesses.
 
-That was the template. I now run a side business doing exactly that kind of work: finding repetitive digital tasks small businesses do manually, building an automation to replace them, and charging a monthly fee to keep it running.
+Here is how I choose what to build, what tools I use, what I charge, and where the model breaks down.
 
 ## What I actually sell
 
-I do not build AI agents or complex software. I sell "boring automations"—the kind that move data from one place to another so a human does not have to copy-paste it. The most common requests I get are:
+Most small businesses do not need an AI strategy. They need one repetitive task moved from a human to a computer. The automations I sell most often fall into four categories:
 
-- Lead intake forms that populate a customer database and notify the owner.
-- Appointment reminders sent by text or email the day before a booking.
-- Invoice follow-ups that trigger when a payment is overdue in a spreadsheet.
-- Social media posts that cross-post from one platform to another.
-- Inventory alerts that email the owner when stock drops below a set number.
+- **Lead routing:** A website form submission gets parsed, enriched with a company domain lookup, added to a CRM, and routed to the right salesperson via email or Slack.
+- **Invoice parsing:** PDFs dropped into a folder get converted to line items in a spreadsheet, matched against a client list, and flagged for payment follow-up.
+- **Content cross-posting:** A blog post or newsletter gets published once and automatically reformatted for three other platforms with platform-specific image sizes and captions.
+- **Abandoned cart recovery:** A store platform triggers an email sequence when a checkout is started but not completed, with dynamic product names and discount codes.
 
-I price these as a setup fee plus a monthly retainer. Setup usually runs between $300 and $1,200 depending on how many apps are involved. The retainer is typically $100 to $400 per month. I frame the retainer as maintenance and monitoring, not just access. If a connection breaks, I fix it. If they want a small change, that is included within reason.
+I do not sell "automation" as a vague concept. I sell a specific outcome: "When X happens in Tool A, do Y in Tool B and notify me in Tool C."
 
-## The stack I use
+## My stack
 
-I keep my toolbox small so I am not learning a new platform for every client.
+I keep the toolbox small so I can support what I build without hiring developers.
 
-- **Make** (formerly Integromat): This is the engine for most of my builds. I prefer it over simpler tools because I can add filters, routers, and error handling without writing code.
-- **Airtable**: I use this as a lightweight database when a client needs more structure than a spreadsheet but does not want a full CRM.
-- **Google Sheets**: For clients who already live in spreadsheets and just want rows added automatically.
-- **Typeform or Tally**: For intake forms that look better than a default website contact form.
-- **Gmail and Outlook**: For sending the automated emails.
-- **Twilio**: For SMS reminders and two-way texting.
-- **Slack**: For internal notifications so the business owner sees new leads in a channel they already watch.
+- **Make.com** for visual workflow logic and multi-step scenarios. It handles webhooks, routers, and iterators better than most no-code tools for the price.
+- **Zapier** only when a client already pays for it and needs a simple two-step connection.
+- **Airtable** as a lightweight database when the workflow needs to store state between runs.
+- **Google Sheets** when the client wants to see and edit the raw data themselves.
+- **Gmail and Microsoft Outlook** for sending and receiving the actual messages.
+- **Stripe** for billing my own clients and for parsing payment webhooks inside client workflows.
+- **Python scripts on AWS Lambda** for the rare cases where Make cannot parse a file type or needs a custom calculation.
 
-A typical build looks like this: a Typeform submission triggers a Make scenario. Make checks if the requester is inside the service area. If yes, it creates a record in Airtable, sends a confirmation email through Gmail, and posts a message to a Slack channel. If no, it sends a polite rejection email instead. The client never touches Make. They just see the results in their existing tools.
+I avoid building on top of platforms with unstable public APIs or no webhook support. If I have to poll an endpoint every five minutes, I do not take the job.
 
-## How I get clients
+## A concrete example: lead intake automation
 
-I do not run ads. I find clients in three places.
+This is a workflow I have replicated for three different clients with only minor changes.
 
-First, local community Facebook groups. I search for posts where someone is complaining about spending too much time on data entry or chasing payments. I reply with a specific observation, not a pitch. I say something like, "It looks like you are typing new client info into a spreadsheet and then texting your crew. I can connect those so it happens automatically. Here is a Loom video of a similar setup I built for a landscaping company." I include a short video because it proves I can do the work.
+**Trigger:** A new submission arrives in Typeform.
 
-Second, cold email to businesses with visible contact forms. I submit their form, then email the address that receives the submission pointing out that the form works but the follow-up is manual. I attach a one-page outline of what
+**Step 1:** Make.com catches the webhook payload and extracts the email, company name, budget range, and selected service.
+
+**Step 2:** A module looks up the company domain in Clearbit to estimate company size and industry. If the lookup fails, the workflow continues with the raw domain only.
+
+**Step 3:** A router checks the budget range. Under $5,000 goes to the junior sales rep. Over $5,000 goes to the senior sales rep. Anything unclassified goes to a general inbox.
+
+**Step 4:** The lead is added to an Airtable base with status "New" and a timestamp.
+
+**Step 5:** A Slack message is posted to the #sales channel with the lead details and a link to the Airtable record.
+
+**Step 6:** An email is sent to the assigned rep with a template that includes the lead's answers.
+
+Total setup time: about eight hours including testing with dummy submissions. Monthly maintenance: usually under one hour unless the client changes their
