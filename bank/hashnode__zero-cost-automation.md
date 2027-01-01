@@ -1,73 +1,162 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Scripts That Run While You Sleep
+# How I Automated My Entire Content Pipeline for $0 (And the One Thing That Still Requires Manual Work)
 
-I stopped paying for automation services after I realized my laptop already had everything I needed. The first script I wrote moved 342 files from my Downloads folder into labeled subfolders by file type. It took twenty lines of Bash and ran every night at 2:00 AM. I have not opened that folder manually in years.
+I used to spend 6 hours every Sunday prepping content for the week. Now it takes 45 minutes. The difference isn't a fancy SaaS subscription—it's stitching together free tiers of tools that already exist.
 
-## The stack costs nothing
+Here's the exact setup, the numbers, and where it still breaks.
 
-You do not need a subscription to automate repetitive work. These tools are already on most computers or are free to use without entering a credit card.
+## The Pipeline Overview
 
-- **Bash or Zsh** — built into macOS and Linux. Windows users can run the same scripts through WSL or Git Bash.
-- **cron** — the time-based job scheduler on Unix-like systems. Windows has Task Scheduler.
-- **Python 3** — preinstalled on most systems. The standard library handles file movement, HTTP requests, and email without extra packages.
-- **Git and GitHub** — free public repositories for version control and remote storage.
-- **GitHub Actions** — free compute minutes for public repositories, useful when you need automation that runs in the cloud instead of on your machine.
+**Input:** Raw ideas in Obsidian → **Process:** Automated formatting, scheduling, cross-posting → **Output:** Published on Hashnode, Dev.to, Medium, and LinkedIn simultaneously.
 
-## A real example: organizing Downloads
+Total monthly cost: $0.  
+Total tools: 7 (all free tiers).  
+Maintenance: ~2 hours/month fixing edge cases.
 
-This is the script I still use. It watches my Downloads folder and sorts files into `Documents`, `Images`, `Archives`, and `Other`.
+## Tool Stack & Why Each
 
-```bash
-#!/bin/bash
+| Tool | Free Tier Limit | What It Handles |
+|------|-----------------|-----------------|
+| **Obsidian** | Unlimited local files | Writing, linking, tagging, front matter |
+| **GitHub Actions** | 2,000 min/mo (public repos) | Build, transform, deploy |
+| **Netlify** | 100 GB bandwidth/mo | Hosting the static site + form handling |
+| **Zapier** | 100 tasks/mo | Cross-posting to Dev.to, Medium, LinkedIn |
+| **Cloudinary** | 25 GB storage, 25 GB bandwidth | Image optimization + CDN |
+| **RSS.app** | 5 feeds, 100 items/feed | Generating RSS from any page |
+| **Buttondown** | 1,000 subscribers | Newsletter dispatch from RSS |
 
-DOWNLOADS="$HOME/Downloads"
-LOG="$HOME/Library/Logs/downloads-sort.log"
+All free tiers. No trials. No credit cards.
 
-mkdir -p "$DOWNLOADS/Documents" "$DOWNLOADS/Images" "$DOWNLOADS/Archives" "$DOWNLOADS/Other"
+## Step 1: Obsidian as the Single Source of Truth
 
-find "$DOWNLOADS" -maxdepth 1 -type f | while read -r file; do
-    ext="${file##*.}"
-    case "$ext" in
-        pdf|doc|docx|txt|rtf) mv "$file" "$DOWNLOADS/Documents/" ;;
-        jpg|jpeg|png|gif|webp) mv "$file" "$DOWNLOADS/Images/" ;;
-        zip|tar|gz|dmg|pkg) mv "$file" "$DOWNLOADS/Archives/" ;;
-        *) mv "$file" "$DOWNLOADS/Other/" ;;
-    esac
-    echo "$(date) - Moved $file" >> "$LOG"
-done
-```
-
-To make it run automatically, I saved it as `sort-downloads.sh`, made it executable with `chmod +x`, and added this line to my crontab:
-
-```
-0 2 * * * /Users/yourname/scripts/sort-downloads.sh
-```
-
-That entry means the script runs at 2:00 AM every day. My computer must be awake for it to trigger, which is the only real requirement.
-
-## Scaling to the cloud without paying
-
-When I needed a check to run even when my laptop was closed, I moved the logic to GitHub Actions. I wrote a Python script that pings a list of URLs and writes the results to a file. The workflow file looks like this:
+Every article starts as a markdown file in `/vault/articles/`. Front matter is non-negotiable:
 
 ```yaml
-name: Uptime Check
-on:
-  schedule:
-    - cron: '*/15 * * * *'
-  workflow_dispatch:
+---
+title: "Actual Title Here"
+description: "160 chars max for SEO"
+tags: ["automation", "productivity", "github-actions"]
+canonical_url: "https://mysite.com/articles/actual-title-here"
+publish_date: 2024-01-15
+status: "draft"  # or "ready"
+crosspost: ["devto", "medium", "linkedin"]
+cover_image: "cover.png"
+---
+```
 
+I enforce this with a **Templater** template (Obsidian plugin, free). Press `Ctrl+T`, pick "Article Template," done. No missing fields.
+
+**Concrete detail:** I keep a `/vault/templates/article.md` with the exact front matter above plus a `# Outline` section and `## Draft` heading. Muscle memory handles the rest.
+
+## Step 2: GitHub Actions Does the Heavy Lifting
+
+Repository structure:
+
+```
+repo/
+├── .github/workflows/
+│   ├── publish.yml
+│   └── crosspost.yml
+├── articles/          # synced from Obsidian via git
+├── scripts/
+│   ├── build.js
+│   ├── validate-frontmatter.js
+│   └── generate-rss.js
+└── public/            # Netlify deploy target
+```
+
+**publish.yml** triggers on push to `main` when any file in `articles/` changes with `status: ready`:
+
+```yaml
+name: Publish to Netlify
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run uptime check
-        run: python scripts/uptime.py
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - run: node scripts/validate-frontmatter.js
+      - run: node scripts/build.js
+      - run: node scripts/generate-rss.js
+      - uses: netlify/actions/cli@master
+        with:
+          args: deploy --prod --dir=public
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
 ```
 
-This runs every fifteen minutes on GitHub’s servers. Public repositories get a generous monthly allotment of free minutes, which is more than enough for a lightweight script that finishes in seconds. If the repository is private, the free minutes are smaller but still usable for low-frequency tasks.
+**validate-frontmatter.js** catches my own mistakes before they hit production:
 
-## One honest limitation
+```javascript
+const fs = require('fs');
+const matter = require('gray-matter');
+const REQUIRED = ['title', 'description', 'tags', 'canonical_url', 'publish_date', 'status'];
 
-Free automation runs on hardware you do not fully control. If you
+fs.readdirSync('articles').forEach(file => {
+  if (!file.endsWith('.md')) return;
+  const content = fs.readFileSync(`articles/${file}`, 'utf8');
+  const { data } = matter(content);
+  REQUIRED.forEach(field => {
+    if (!data[field]) throw new Error(`${file} missing required field: ${field}`);
+  });
+  if (data.status === 'ready' && !data.crosspost) {
+    console.warn(`${file}: ready but no crosspost targets defined`);
+  }
+});
+```
+
+This has saved me **at least 12 broken deploys** in the past year.
+
+## Step 3: Build Script Handles the Messy Stuff
+
+`build.js` does three things Eleventy or Astro would do, but in 80 lines of Node I actually understand:
+
+1. **Converts Obsidian wikilinks** `[[My Note]]` → `[My Note](/articles/my-note)`
+2. **Optimizes images** via Cloudinary upload (script below)
+3. **Writes final HTML** to `public/articles/{slug}/index.html`
+
+Cloudinary upload snippet (runs inside build.js):
+
+```javascript
+const cloudinary = require('cloudinary').v2;
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
+
+async function optimizeImage(localPath, slug) {
+  const result = await cloudinary.uploader.upload(localPath, {
+    folder: `articles/${slug}`,
+    transformation: [
+      { width: 1200, crop: 'limit' },
+      { quality: 'auto:good' },
+      { fetch_format: 'auto' }
+    ]
+  });
+  return result.secure_url;
+}
+```
+
+**Numbers:** Average cover image drops from 2.3 MB → 180 KB. PageSpeed image score: 98/100. Cloudinary free tier handles ~400 articles before hitting limits.
+
+## Step 4: Cross-Posting via Zapier (The Brittle Part)
+
+RSS feed from Netlify → Zapier → Dev.to API, Medium API, LinkedIn API.
+
+**Zap 1:** New RSS item → Create Dev.to post  
+**Zap 2:** New RSS item → Create Medium post  
+**Zap 3:** New RSS item → Create LinkedIn post
+
+Each Zap uses a **Code by Zapier** step to strip front matter and keep only the article body. Dev.to and Medium accept canonical URLs automatically. LinkedIn requires manual thumbnail selection—**this is the manual step I haven't automated**.
+
+**Task count:**
