@@ -1,66 +1,38 @@
 # AI agent workflows
 
-# Building Unattended AI Agent Workflows: A Step-by-Step Guide
+# Building Deterministic AI Agent Workflows
 
-The first time I let an AI agent handle inbound support tickets without a human reading every message first, it drafted a refund for a customer who had not actually asked for one. That mistake taught me the difference between a chatbot and a workflow. A chatbot answers a single prompt. An agent workflow chains multiple model calls, tools, and decision gates so the system can act across several steps with minimal supervision.
+I spent three months debugging a single agent loop before I realized the problem wasn't the model—it was the state machine. I had built what looked like an autonomous agent: it read an input, picked a tool, executed it, and wrote a result. In practice, it wandered. It called the same API twice, forgot context between steps, and occasionally fabricated a tool name. Once I stopped treating the agent like a chatbot and started treating it like a state machine with explicit checkpoints, the failure rate dropped from roughly 40 percent to under 5 percent.
 
-Here is how I build them, the stack I use, and where I draw the line.
+Here is the pattern I use, the tools I reach for, and one trade-off I still live with.
 
-## What I mean by an agent workflow
+## The core loop
 
-To me, an agent workflow is a directed graph of LLM-powered steps. Each step can:
+Every agent workflow I build follows the same five-node graph:
 
-- Read input from the previous step or an external system
-- Decide which tool to call next
-- Write output to a database, API, or messaging platform
-- Loop back if a condition is not met
+1. **Plan**: The model receives the user input and a list of available tools. It outputs a single next step, not a full solution.
+2. **Act**: The system executes that step using a tool wrapper. The wrapper enforces a timeout—usually 10 seconds—and captures the raw output or error.
+3. **Observe**: A second, smaller model call summarizes the tool output into a structured observation. This prevents the main agent from drowning in raw JSON or HTML.
+4. **Reflect**: The agent compares the observation against the goal. If the goal is met, it terminates. If not, it writes a revised plan.
+5. **Checkpoint**: The full state—plan history, observations, and thread ID—is written to durable storage before the next iteration.
 
-I do not use a single mega-prompt. I split the work into small agents with narrow jobs: one classifies intent, one looks up facts, one drafts a response, and one checks whether the draft is safe to send.
+I cap the loop at four iterations. If the agent has not resolved the task after four plan-act-observe cycles, it hands off to a human queue or returns a structured failure message. Without that cap, a misconfigured tool can burn through an hour of API calls in minutes.
 
-## The stack I standardize on
+## Tools and stack
 
-I keep the toolbox small so I can debug failures quickly.
+- **Orchestration**: LangGraph. I model the workflow as a directed graph with conditional edges. The graph persists state in PostgreSQL using the built-in checkpointer, so if the process crashes mid-run, I can resume from the exact node that failed.
+- **Language model**: Any model that supports tool calling and JSON mode. I keep the planner model separate from the observation model. The planner uses a larger context window; the observation model runs on a cheaper, faster endpoint because it only summarizes tool output.
+- **Tool sandbox**: Docker containers with no network access by default. Each tool gets a read-only filesystem and a 64 MB memory limit. If a tool needs external API access, I inject credentials through environment variables at runtime, never hardcoded in the agent prompt.
+- **Queue and rate limiting**: Redis. I track calls per tool per thread_id. If a single thread hits 20 calls to the same tool, the graph routes to an escalation node instead of continuing.
 
-- **Orchestration:** LangGraph or CrewAI. I prefer LangGraph when I need explicit state and conditional edges; CrewAI when I want role-based agents with less boilerplate.
-- **LLM provider:** OpenAI or Anthropic. I route simple classification to a cheaper, faster model and reserve the larger model for drafting and reasoning.
-- **Vector database:** Pinecone or Weaviate, depending on whether I want managed infrastructure or self-hosted control.
-- **Glue and triggers:** n8n or Make for webhooks and scheduled jobs; custom Python scripts for anything that needs custom logic.
-- **Observability:** LangSmith or Helicone for tracing LLM calls, plus structured logs in the application layer.
-- **Human-in-the-loop:** A simple approval queue in the internal admin panel, or a Slack message with Approve/Reject buttons.
+## A concrete example
 
-## A concrete example: support ticket triage and drafting
+I run a workflow that processes incoming support tickets. The input is a plain-text ticket and a customer ID.
 
-I run this workflow for a product that receives a few hundred support emails per week. The goal is to reduce first-response time without sending incorrect information to customers.
+- **Node 1**: Classify the ticket into one of five categories using few-shot examples embedded in the system prompt.
+- **Node 2**: If the category is billing, query the internal invoices API. If it is technical, search a vector index of documentation.
+- **Node 3**: Draft a response. The prompt includes the ticket text, the tool output, and the company’s tone guidelines.
+- **Node 4**: Verify. A separate model call checks the draft against the tool output for hallucinated facts—specifically, dollar amounts, dates, and policy claims. It returns a pass or fail with a reason.
+- **Node 5**: If pass, push to the helpdesk API. If fail, rewrite the draft once. If the rewrite also fails, mark for manual review.
 
-### Step 1: Ingest and normalize
-A webhook receives the email. The workflow strips signatures, quoted reply text, and HTML formatting. It stores the clean body and metadata (sender, ticket ID, timestamp) in a PostgreSQL table. If the sender is not in the customer database, the workflow creates a lead record and pauses for manual review.
-
-### Step 2: Classify intent and priority
-A small model reads the cleaned text and returns JSON:
-
-```json
-{
-  "intent": "billing_dispute",
-  "priority": "high",
-  "confidence": 0.92,
-  "suggested_team": "billing"
-}
-```
-
-If confidence is below 0.80, the ticket routes to a human queue immediately. Otherwise, it proceeds.
-
-### Step 3: Retrieve relevant context
-A retrieval agent searches the vector database for past tickets, product documentation, and refund policy documents related to `billing_dispute`. It returns the top five chunks, ranked by relevance. I keep the context window tight—roughly 2,000 tokens—to limit cost and noise.
-
-### Step 4: Draft the response
-A drafting agent writes a reply using the retrieved context. It is instructed to:
-
-- Acknowledge the specific issue
-- Quote policy only when directly relevant
-- Never invent refund amounts or feature availability
-- End with a clear next step or question
-
-The output is saved as a draft, not sent.
-
-### Step 5: Safety and consistency check
-A separate reviewer
+Typical run time is 12 to 18 seconds
