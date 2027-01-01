@@ -1,53 +1,62 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: What Actually Worked for Me
+# Building a Front-Loaded Income Stream with AI Tools
 
-My first attempt at AI-generated passive income made exactly zero dollars. I treated the tools like a magic button, published a dozen low-effort articles, and waited for traffic that never came. The second attempt took forty hours of upfront work, cost about $120 in software subscriptions, and now earns between $300 and $600 per month with roughly two hours of maintenance per week.
+I run several small digital properties that earn money without daily oversight. None of them started as passive income. Each one required days or weeks of setup before the first dollar appeared. AI tools shortened the production time, but they did not remove the need for judgment, editing, or maintenance.
 
-Here is the stack, the numbers, and the one trade-off I wish someone had told me upfront.
+Here is the system I use, the tools I pay for, and the numbers I have actually seen.
 
-## The tools I use
+## The Model: Asset First, Automation Second
 
-I keep the stack small. More tools mean more breakage and more monthly fees.
+Passive income from AI usually follows this sequence:
 
-- **Writing:** A large language model (I use ChatGPT) for outlines, first drafts, and code snippets. I never publish raw AI output.
-- **Images:** Midjourney for covers and feature images, then Canva for final layout and text overlays.
-- **Sales and delivery:** Gumroad for digital product delivery and payments.
-- **Automation:** Make (formerly Integromat) to move data between Gumroad, my email list, and a Google Sheet where I track revenue.
-- **Email:** ConvertKit for a simple welcome sequence and occasional broadcast.
+1. Choose a narrow topic with search intent or buyer intent.
+2. Produce a digital asset using AI for drafting and production.
+3. Publish on a platform that handles distribution or payments.
+4. Maintain the asset monthly or quarterly.
 
-Total monthly tool cost: under $60.
+The most reliable assets I have built are niche content sites, faceless video channels, and downloadable templates. All three use AI to reduce labor, not to replace decision-making.
 
-## The product: a niche template pack
+## Niche Content Sites with Affiliate Links
 
-Instead of writing a generic ebook, I built a template pack for a specific developer problem: API documentation templates for small SaaS teams. The audience is small but has money, and they search for specific phrases like "REST API documentation template" and "OpenAPI example."
+I operate a small review site in a specific consumer niche. I use a large language model to draft outlines and first drafts, then I rewrite the introduction, verify every product claim, and add my own photos where possible.
 
-The build process:
+The stack:
+- WordPress on shared hosting: about $5 per month
+- Domain registration: about $12 per year
+- AI writing assistant: $20 to $30 per month depending on usage
+- Affiliate programs: Amazon Associates and niche-specific merchant programs
 
-1. **Research:** I searched Reddit, Indie Hackers, and dev.to for complaints about API docs. I found a recurring pain point: teams know they need documentation but don't know where to start.
-2. **Outline:** I asked the language model to generate a table of contents for a starter kit, including a README template, an OpenAPI spec example, and a changelog format.
-3. **Draft:** I wrote each section myself, using the AI only to generate sample code blocks and to rephrase awkward sentences. Every output went through a heavy edit pass.
-4. **Design:** I created three cover variations in Midjourney, picked one, and assembled the final PDF in Canva.
-5. **Listing:** I uploaded the PDF to Gumroad, wrote a product description that focused on the time saved (roughly six hours per project), and set the price at $29.
+A single article targeting a long-tail keyword can take two hours from outline to publish, including fact-checking. After publication, it earns through affiliate commissions when readers click and buy. One article I published earns between $40 and $90 per month consistently. The site as a whole brings in roughly $200 to $400 per month, but that took roughly twenty published articles before traffic stabilized.
 
-## The automation flow
+The honest limitation: search traffic can drop if the platform changes its algorithm, and AI-generated content that is not edited usually ranks poorly or converts poorly. You still need human oversight.
 
-The goal was to remove manual work from the sale.
+## Faceless Video Channels
 
-When someone buys the template, Gumroad sends the file automatically. Make watches for new Gumroad sales and adds the customer to a ConvertKit sequence. The sequence delivers the download, asks for feedback three days later, and suggests a related template two weeks after purchase.
+I manage a faceless channel that explains technical topics using stock footage and AI voiceover. The workflow:
 
-I also set up a Google Sheet that logs every sale, refund, and payout. I check it once a week. If the sheet breaks, I fix it manually. That is the entire operation.
+1. Script written and refined in an LLM.
+2. Voiceover generated with ElevenLabs.
+3. Video assembled with stock clips and captions in a video editor.
+4. Uploaded to YouTube with affiliate links in the description.
 
-## The numbers
+Monthly tool costs:
+- AI voiceover: $22 per month
+- Stock footage subscription: $30 per month
+- Thumbnail design in Canva: free tier, occasionally paid elements
 
-Month one: $0. I spent forty hours building and had no traffic strategy.
+A ten-minute video costs about $3 in production and takes four to six hours to make. Revenue comes from YouTube ads and affiliate links. Individual videos earn between $10 and $150 per month depending on the topic and advertiser demand. The channel currently earns roughly $150 to $350 per month across a small library of videos.
 
-Month two: $450 net after tool costs. Traffic came from a dev.to post and a few Reddit comments where I answered questions about API docs and linked to the product in my profile.
+The trade-off: video platforms favor consistency. If you stop uploading, older videos continue earning but the channel’s growth stalls. It is semi-passive, not fully passive.
 
-Month three onward: $300 to $600 per month. Maintenance is about two hours weekly—answering customer emails, updating a template when an API standard changes, and posting once on social channels.
+## Digital Templates and Printables
 
-The margin is high because there is no inventory and no shipping. The cost to deliver one more copy is effectively zero.
+I sell Notion templates, PDF checklists, and simple design assets through Gumroad. AI helps with the copywriting and structure, while I handle the design and quality control.
 
-## The honest limitation
+Process:
+- Outline the template in an LLM.
+- Build the actual file in Notion, Canva, or a spreadsheet.
+- Write the sales page using AI drafts, then edit for voice and clarity.
+- List on Gumroad with a $9 to $29 price point.
 
-It is not passive at the start. The "passive" income only exists because I spent weeks doing active work
+Gumroad handles payment processing and file delivery. I pay nothing upfront; they take a percentage of each sale. One spreadsheet template I created earn
