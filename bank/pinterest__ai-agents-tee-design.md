@@ -1,45 +1,46 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My End-to-End Workflow
+# AI Agents: Your Secret Weapon for Killer Tee Designs
 
-I build automated t-shirt businesses using AI agents rather than drawing every graphic myself. The system I run handles niche research, image generation, mockup creation, and listing uploads with minimal daily oversight. Here is the exact process I use, including the tools, file specifications, and the one trade-off you need to accept before starting.
+As a designer who's spent countless hours perfecting tee designs, I've discovered a game-changing workflow that's transformed how I create. AI agents aren't just a buzzword—they're practical assistants that can help you generate concepts, iterate designs, and even finalize artwork for print. In this guide, I'll share exactly how I leverage AI agents to create tee designs that sell.
 
-## What an AI Agent Does in My Tee Design Workflow
+## The AI Agent Setup That Works
 
-I do not treat an AI agent as a single chatbot that spits out a finished shirt. I use a small stack of connected tools where one agent handles research, another generates the artwork, and a third formats the files for print-on-demand (POD) platforms.
+I use a combination of three AI tools to create my tee design workflow:
 
-My agent stack looks like this:
+1. **MidJourney** for generating initial concept images
+2. **DALL-E 3** through ChatGPT Plus for refining ideas
+3. **Adobe Firefly** for finalizing print-ready designs
 
-- **Niche research agent:** Scrapes best-selling shirt categories and identifies underserved sub-niches using keyword volume and competition data.
-- **Image generation agent:** Runs prompts through Midjourney or Ideogram to create vector-style graphics optimized for apparel.
-- **Preparation agent:** Removes backgrounds, upscales to print resolution, and organizes files by collection.
+Here's my exact process:
 
-I review the output manually before anything goes live, but the agent does 80 percent of the production work.
+### Step 1: Concept Generation with MidJourney
 
-## Tools and Specific Settings I Use
+I start by creating MidJourney prompts that capture the essence of what I want. For example, to create a retro-style tech tee, I might use:
 
-| Step | Tool | Setting / Specification |
-|------|------|-------------------------|
-| Graphic generation | Midjourney or Ideogram | `--ar 4:5` for vertical shirt designs, `--stylize 250` for clean line art |
-| Vector tracing | Adobe Illustrator or Inkscape | Image Trace with 6-color limit for screen-print friendly files |
-| Background removal | Remove.bg or Photoshop | Export as transparent PNG at 300 DPI |
-| Mockups | Placeit or Canva | 1000 x 1500 px for Pinterest pins; 2000 x 2000 px for store listings |
-| Print-on-demand | Printify or Printful | DTG (direct-to-garment) for full color; screen print for designs under 8 colors |
-| Listing platform | Etsy or Shopify | $24–$32 retail price, targeting $12–$18 profit after base cost and fees |
+```
+vintage computer graphic design, 80s style, neon colors, simple vector illustration, t-shirt art --ar 2:3 --style raw
+```
 
-I keep my master design files at **4500 x 5400 pixels at 300 DPI**. This is the safest resolution for most DTG printers and prevents pixelation on large shirt sizes. For screen-print submissions, I reduce the palette to **six solid colors** and provide separate color-separated files.
+I generate about 10-15 variations and select the strongest 2-3 concepts to develop further.
 
-## My Step-by-Step Production Process
+### Step 2: Refining with DALL-E 3
 
-**Step 1: Define the niche.**  
-I give my research agent a seed keyword like "fishing dad gifts" or "minimalist plant mom." The agent returns 20–30 micro-niches with estimated monthly search volume and existing competition counts. I pick niches with under 5,000 competing listings and clear visual identities.
+I take my favorite concepts to ChatGPT Plus and use DALL-E 3 to refine them. Here's how I prompt:
 
-**Step 2: Generate the graphic.**  
-I run a prompt through my image agent. Example structure:
+```
+Create a vector illustration of a retro computer monitor with pixel art, limited to 3 colors: neon pink, electric blue, and white. Minimalist style with clean lines, suitable for a t-shirt design. Maintain 2:3 aspect ratio.
+```
 
-> "Minimalist t-shirt graphic, [subject], flat vector art, white background, thick clean outlines, limited color palette, no text, no shading, suitable for apparel print --ar 4:5 --v 6"
+I typically generate 5-7 variations at this stage and pick the strongest direction.
 
-I generate 4–6 variations per concept and select the one with the cleanest lines and most balanced negative space.
+### Step 3: Finalizing with Adobe Firefly
 
-**Step 3: Clean and vectorize.**  
-I remove the background in Remove.bg, then trace the image in Illustrator. I check that all strokes are at least **1.5 points thick** so they do not disappear when printed on heathered fabric. I save the final file as both a transparent PNG and an SVG
+For the final touches, I upload my refined design to Adobe Firefly. I use these specific tools:
+
+- **Generative Fill** to clean up any elements
+- **Vector tracing** to ensure crisp lines for print
+- **Color palette adjustment** to match my brand guidelines
+- **Export settings** at 300 DPI with CMYK color mode for print
+
+## The Numbers That
