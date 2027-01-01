@@ -1,71 +1,45 @@
 # Agent pipelines
 
-# Agent Pipelines: From Conception to Production
+# Building Agent Pipelines That Run Online Income on Autopilot
 
-I first encountered agent pipelines while building a research assistant that needed to scrape data, summarize findings, and format results into a report. The vision was simple: a system that could take a query, break it into steps, execute them, and return a final answer. What I didn’t anticipate was how quickly the complexity would balloon. Every added capability—a web search, a code interpreter, a database query—introduced new failure modes, state management challenges, and coordination overhead.
+I run several small automated income streams, and the difference between the ones that scale and the ones that drain my time is whether I built an agent pipeline or just a script. A script does one thing. An agent pipeline chains multiple autonomous steps together so a lead, a piece of content, or a product listing moves from raw input to published output without me touching it.
 
-The turning point came when I stopped trying to hard-code every interaction and started thinking in terms of pipelines: discrete stages connected by well-defined handoffs. This structure didn’t just make the system more robust; it made it debuggable.
+Here is the exact architecture I use, the tools I rely on, and the one trade-off you have to accept.
 
-## The Core Architecture
+## What an Agent Pipeline Looks Like
 
-At its heart, an agent pipeline is a sequence of stages where the output of one stage becomes the input for the next. I’ve seen this implemented in various forms, from simple function-call chains to sophisticated LangGraph networks. The key insight is that each stage should be relatively independent, focusing on a specific transformation or decision.
+I define an agent pipeline as a sequence where each step is handled by an agent—either a language model with a specific role or a deterministic automation step—that receives input, does work, and passes structured output to the next agent.
 
-A typical pipeline might look like this:
+My standard pipeline has four stages:
 
-1. **Query Understanding**: Parse the user’s intent, extract entities, determine if the request is feasible.
-2. **Tool Selection**: Based on the parsed intent, choose which tools or APIs to invoke.
-3. **Execution**: Run the selected tools, handling inputs and outputs.
-4. **Result Processing**: Clean, filter, or synthesize the returned data.
-5. **Final Answer Generation**: Format the results into a user-friendly response.
+1. **Intake.** A trigger captures raw data. For me, this is usually a webhook from a form, a new row in Google Sheets, or an RSS feed item.
+2. **Research agent.** An LLM agent reads the input, searches for context, and outputs structured JSON (name, company, pain point, suggested angle).
+3. **Writer agent.** A second LLM agent takes that JSON and drafts the deliverable—an email, a blog outline, or a social post—using a voice template I saved.
+4. **Dispatch agent.** A workflow tool sends the draft to its destination: an email draft folder, a CMS, or a Slack channel for my review.
 
-What makes this pattern powerful is the ability to insert, remove, or reorder stages without rewriting the entire system. Need to add a validation step? Insert it between stages 3 and 4. Want to try a different tool? Swap stage 2’s selection logic.
+## The Stack I Actually Use
 
-## Building Blocks I’ve Used
+I keep the stack boring so I do not spend my weekends fixing broken integrations.
 
-Over the years, I’ve settled on a few reliable patterns for implementing these pipelines:
+- **Workflow orchestration:** n8n self-hosted on a small VPS. It handles the branching logic, API retries, and scheduling.
+- **LLM agents:** I call the OpenAI API and Anthropic API directly from n8n HTTP nodes. I assign one model to research (cheaper, faster) and a different model to writing (better tone).
+- **State and memory:** Google Sheets acts as the database. Each row is one pipeline run with columns for input, research output, draft output, and status.
+- **Delivery:** Gmail API for outreach drafts, WordPress REST API for content publishing.
 
-**Modular Function Calls**
-The simplest approach is a series of functions where each one returns a structured object passed to the next. I’ve used this for small-scale projects where the pipeline depth is under five stages. The main advantage is transparency—you can trace the data flow by reading the code.
+I do not use a dedicated "agent framework" like LangChain or CrewAI for production income pipelines. I found those add abstraction layers that break when an API changes. I prefer plain HTTP requests and explicit JSON schemas between steps.
 
-**State Machines**
-For more complex workflows, I’ve implemented pipelines as state machines. Each stage transitions to the next based on conditions. This is particularly useful when you need loops (e.g., “try, evaluate, refine, try again”) or conditional branching (e.g., “if the search returned results, summarize; if not, search with different keywords”).
+## A Concrete Pipeline I Run Weekly
 
-**LangChain/LangGraph Integration**
-When I needed more sophisticated orchestration, I turned to LangGraph. It provides a graph-based approach where nodes are pipeline stages and edges define the flow. The framework handles the plumbing—managing state, routing, and retries—so I can focus on the business logic of each stage.
+One pipeline I use for affiliate outreach works like this:
 
-## A Concrete Example: Research Assistant Pipeline
+**Step 1:** A Google Sheet contains a list of target websites. A column marked "Status" sits empty.
 
-Let me walk through a pipeline I built for a research assistant. The goal was to take a topic, gather information, and produce a structured summary.
+**Step 2:** n8n watches that sheet. When a row is added, it sends the URL to the research agent with this prompt: "Analyze this website. Return JSON with fields: site_name, niche, contact_email, content_gap, outreach_angle. If no contact email is found, set contact_email to null."
 
-**Stage 1: Intent Extraction**
-The first stage analyzed the user’s query to extract the core topic and any constraints. For example, “Summarize the impact of AI on healthcare in 2020” would yield: topic=“AI healthcare”, timeframe=“2020”, output_format=“summary”.
+**Step 3:** The research agent returns JSON. n8n parses it. If contact_email is null, the row is marked "Skipped" and the pipeline stops. If an email exists, the data passes to the writer agent.
 
-**Stage 2: Tool Selection**
-Based on the extracted intent, this stage decided which tools to use. For a research task, it might select: web search for general information, academic database query for peer-reviewed papers, and possibly a calculator for any statistical data.
+**Step 4:** The writer agent receives the JSON and my saved outreach template. It drafts a 150-word email and returns the subject line and body.
 
-**Stage 3: Execution**
-Each tool was invoked in sequence. The web search returned snippets and URLs; the database query returned abstracts and DOIs. I wrapped each invocation in error handling—if the web search timed out, the pipeline would flag it and move to the database query, potentially with modified search terms.
+**Step 5:** n8n creates a draft in Gmail (not sent automatically) and updates the Google Sheet row to "Ready."
 
-**Stage 4: Deduplication and Synthesis**
-This stage took all the returned results, removed duplicates (same article found via different searches), and categorized them by relevance. It also extracted key findings into a structured format.
-
-**Stage 5: Report Generation**
-Finally, the pipeline generated a report using a language model, grounded in the synthesized findings. The prompt included instructions to cite sources and stay within the 2020 timeframe.
-
-The result was a system that could handle a wide variety of research queries without needing to be reprogrammed for each one. If a user asked about “2023” instead of “2020”, only the timeframe extraction and filtering logic needed adjustment.
-
-## Honest Limitations
-
-No pipeline is without trade-offs. The main limitation I’ve encountered is latency. Each added stage introduces additional processing time, and network calls to tools compound this. A five-stage pipeline might take several seconds to return an answer, whereas a monolithic approach might feel faster (initially).
-
-Another trade-off is the increased complexity of debugging. When a pipeline fails, the error might originate three stages back, but the user sees the failure at the end. I’ve found that adding tracing and logging at each stage is essential, but it does add overhead.
-
-Additionally, pipelines can become rigid if not designed with flexibility in mind. I’ve seen projects where the pipeline was so strictly defined that it couldn’t handle edge cases, leading to a poor user experience. The key is to design stages that are robust enough to handle unexpected inputs, or to include a “fallback” stage that gracefully degrades functionality.
-
-## Getting Started
-
-If you’re looking to implement an agent pipeline, I’d recommend starting small. Identify a single use case—perhaps a simple data retrieval and formatting task—and build a three-stage pipeline: fetch, process, output. Use simple functions or a lightweight framework to connect the stages.
-
-As you gain confidence, experiment with adding stages for validation, error handling, or conditional logic. Pay attention to the state passed between stages; keeping it minimal and well-structured will save headaches down the line.
-
-Remember, the goal of a pipeline isn’t just to chain tasks together—it’s to create a system that’s maintainable, debuggable, and adaptable. With careful design, an agent pipeline can transform a fragile, hard-coded assistant into a robust tool that handles a wide range of queries with minimal intervention.
+I review the drafts once a week and hit send. What used to take me four hours of manual research and writing now takes about twenty minutes of review. The cost is roughly $0.40 to $0.80 in API calls per ten leads, depending on

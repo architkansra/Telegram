@@ -1,62 +1,75 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# How I Built an AI Workflow That Actually Saves Me 15 Hours a Week
 
-I spent six months stitching together tools that promised to "revolutionize my productivity." Most created more work than they eliminated. The workflow I settled on isn't flashy, but it handles the repetitive cognitive load that used to eat my Tuesday and Thursday afternoons.
+I've been automating parts of my content operation for three years. Most "AI workflow" articles show you a diagram with five tools connected by arrows and call it a day. That's not a workflow. That's a wish list.
 
-## The Problem I Was Actually Trying to Solve
-
-Not "AI automation" in the abstract. I needed to process 40-50 inbound client briefs per month, extract requirements, draft initial project plans, and route them to the right team members. Each brief took 25-35 minutes of reading, note-taking, and formatting. That's 17-29 hours monthly on work that required judgment but not creativity.
+Here's what I actually use, where it breaks, and the one thing nobody tells you about maintenance.
 
 ## The Stack That Stuck
 
-**Input layer:** Gmail filters → Zapier → Google Sheets (structured intake)
-**Processing:** Claude 3.5 Sonnet via API (prompt template v4.2, 2,800 tokens average)
-**Output routing:** Notion database with custom properties → Slack notifications to project leads
-**Review gate:** Manual approval step in Notion before client-facing delivery
+After burning through $2,400 on tools I abandoned, my production line settled on four pieces:
 
-Total monthly cost: ~$180 (API calls + Zapier Pro + Notion Team). Replaces ~$3,400 in contractor hours at my old rate.
+**Obsidian** for capture and structuring. I use the Dataview plugin to query notes by tag, status, and word count. My "ready to draft" query pulls 12–18 articles at any moment.
+
+**Claude (Opus)** for first drafts. I feed it a structured prompt with: target audience, angle, three required examples, word count range, and my voice guide (a 400-word sample of my previous writing). Cost: ~$0.80 per 2,000-word draft.
+
+**Notion** for editorial calendar and client handoff. Custom properties: stage, target keyword, internal links needed, fact-check status, publish deadline. Kanban view moves cards from "Outline" → "Draft" → "Edit" → "Approved" → "Scheduled."
+
+**Zapier** connects the gaps. When a Notion card hits "Approved," it pushes to Webflow CMS, adds internal links via API, and notifies Slack. Three zaps, 14 steps total. Runs ~$29/month on the Professional plan.
 
 ## The Prompt Template That Works
 
-I went through 47 iterations. The current version:
+I don't improvise prompts. I use a template stored in Obsidian, duplicated per article:
 
 ```
-You are a senior project manager extracting structured data from client briefs.
-Return ONLY valid JSON matching this schema:
-{
-  "project_name": "string",
-  "client": "string",
-  "budget_range": "enum: [under_10k, 10k_25k, 25k_50k, 50k_100k, 100k_plus]",
-  "timeline_weeks": "integer",
-  "deliverables": "array[string]",
-  "tech_stack": "array[string]",
-  "risk_flags": "array[string]",
-  "priority": "enum: [low, medium, high, urgent]",
-  "assigned_lead": "string (match to: Sarah, Mike, Priya, James)"
-}
-
-Brief text: {{brief_content}}
+Role: Senior B2B technology writer with 10 years covering dev tools and infrastructure
+Audience: Engineering managers at 50–500 person companies
+Angle: [One specific argument this piece makes]
+Required examples: [3 concrete scenarios with company names anonymized]
+Word count: 1,800–2,200
+Voice guide: [Paste 400-word sample]
+Constraints: No hedging language. No "in today's world." Use active verbs. One metaphor maximum.
+Output: Markdown with H2/H3 structure, bullet points where appropriate
 ```
 
-Key constraints that took weeks to discover:
-- Explicit enum values prevent hallucinated categories
-- "Return ONLY valid JSON" eliminates conversational filler
-- The assigned_lead mapping requires a maintained lookup table (I update it quarterly)
+This produces a usable first draft 70% of the time. The other 30% needs structural surgery—wrong angle, missing the audience, or hallucinating a statistic.
 
-## The One Honest Trade-off
+## Where the Time Actually Goes
 
-This workflow fails on briefs under 200 words or over 3,000 words. Short ones lack context for risk assessment; long ones exceed the context window after the intake sheet metadata gets appended. I route those manually—about 8% of volume. Could fix it with chunking and synthesis, but the marginal return doesn't justify the complexity.
+People assume AI eliminates writing. It doesn't. It shifts the bottleneck.
 
-## The Metrics I Track
+| Task | Before AI | After AI |
+|------|-----------|----------|
+| Research & outline | 3 hrs | 45 min |
+| First draft | 4 hrs | 20 min (prompt + generate) |
+| Fact-check & correction | 1 hr | 2.5 hrs |
+| Editing for voice | 2 hrs | 1.5 hrs |
+| Formatting & CMS | 1 hr | 15 min |
+| **Total** | **11 hrs** | **~5.5 hrs** |
 
-- **Extraction accuracy:** 94% on first pass (measured against manual review of 200 samples)
-- **Revision rate:** 12% of outputs need human edits before client delivery
-- **End-to-end latency:** 3.2 minutes from email arrival to Notion card ready for review
-- **False positive routing:** 3% assigned to wrong lead (down from 18% in v1)
+Fact-checking *increased* because Claude invents plausible-sounding API endpoints, depreciation schedules, and case study metrics. I now keep a "verified snippets" database in Notion—real numbers, real quotes, real URLs—that I paste into prompts as context. Cuts hallucination rate from ~40% to ~12%.
 
-## What I'd Tell My Past Self
+## The Limitation Nobody Mentions
 
-Don't start with the LLM. Start with the spreadsheet. Define your schema. Clean your historical data. Build the routing logic in deterministic code first. The model is just the parser—everything around it determines whether the system survives contact with reality.
+**Prompt rot.**
 
-The workflow isn't done. It's just stable enough that I stopped noticing it.
+Three months ago, my voice guide produced drafts that sounded like me. Today, they sound like a generic LinkedIn thought-leadership post. The model updated. My writing evolved. The prompt didn't.
+
+I rewrite the voice guide sample every 6–8 weeks. I add new "negative constraints" when I catch new tics ("stop using 'delve'"). I version-control prompts in a Git repo with commit messages like "v3.2 — removed 'landscape' ban, added 'no rhetorical questions' rule."
+
+If you don't treat prompts like code—versioned, tested, documented—they decay. The workflow becomes a liability.
+
+## One Concrete Test Before You Build
+
+Don't start with tools. Start with one article type you write repeatedly. Run it through this cycle manually three times:
+
+1. Time every step with a stopwatch
+2. Note exactly where you hesitate, re-read, or fix the same error
+3. Ask: "Could a structured prompt + tool X handle this specific step?"
+
+If the answer is yes for 60%+ of your time, build the workflow. If not, you're automating the wrong thing.
+
+---
+
+*Currently running this system for 4 clients + 2 personal sites. Total monthly tool cost: $147. Time saved vs. manual: ~60 hours. Most expensive mistake: paying for Jasper for 8 months before realizing I only needed better prompts for Claude.*

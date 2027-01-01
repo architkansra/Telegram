@@ -1,62 +1,40 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow and the Trade-Offs
+# Freelancing with AI Agents: My Workflow and the Trade-Off
 
-I hired my first AI agent to handle invoice follow-ups. It reads my inbox, checks which clients have unpaid balances past the due date, drafts a reminder, and waits for my approval before sending. That single task used to take me an hour every Friday. Now it takes five minutes of review.
+I stopped selling hours when I started using AI agents. My freelance business now runs on a simple shift: I define the outcome, configure the agent to chase it, and I audit the result before the client ever sees it. This is how I actually do it, not what I think might work.
 
-Here is how I actually use agents in my freelance business, what tools I connect, and where the system breaks down.
+## The setup
 
-## What I mean by an agent
+I work primarily as a technical content and automation freelancer. My stack consists of three pieces: an orchestration layer that chains prompts and API calls, a headless browser controller that can log into portals and scrape structured data, and a vector database where I store each client's style guide, past deliverables, and brand voice examples. I do not use a single off-the-shelf "freelance agent" product. I glue together scripts and services so the agent has context about the client before it generates anything.
 
-I do not mean a chat window where I paste a prompt and wait for an answer. I mean a system that can chain actions across tools without me clicking every step. It can read a form submission, create a project folder, draft a contract, add a calendar event, and flag missing information—all before I open my laptop in the morning.
+## The client intake
 
-The agent is not autonomous in the sense of acting without oversight. I treat it like a junior assistant who works fast but needs a senior editor on every output.
+When a new client signs a contract, I run them through a fixed intake form. I ask for:
 
-## My stack
+- The exact deliverable (for example: four technical blog posts, a Zapier-style integration guide, or a set of API documentation pages)
+- The target audience and their technical level
+- Three examples of content they already like
+- Any internal tools or logins the agent will need to access
 
-I use a Python-based agent framework connected to three services:
+I paste those answers into the client's project folder in the vector database. That folder becomes the agent's long-term memory for the engagement.
 
-- **Email** (via IMAP/SMTP) for reading client messages and sending drafts
-- **Notion** for project tracking and client databases
-- **Calendar** via API for scheduling and reminders
+## The production workflow
 
-I run the agent on a small virtual private server. I set a hard monthly limit on API token spending so a runaway loop does not surprise me on the bill. When I started, that limit was $25 per month. I have since raised it to $50 as I added more workflows.
+Step one is research. I tell the agent to crawl the client's public documentation, read their last five published posts, and pull competitor URLs from the intake form. The agent returns a structured outline with citations. I spend about fifteen minutes checking that the citations actually exist and that the outline matches the client's stated goals.
 
-The code is under 400 lines. Most of it is not complex logic; it is glue code that moves data between APIs and formats prompts so the agent knows which fields are required.
+Step two is drafting. I run the agent with a system prompt that includes the client's style guide from the vector store. The agent writes the first draft in Markdown, including code blocks where relevant. A 1,200-word technical article that used to take me four hours to draft now takes the agent about eight minutes. I do not send that draft to the client.
 
-## A concrete workflow: client onboarding
+Step three is human review. I read the draft line by line. I check code blocks by running them in a local environment. I verify that the tone matches the client's previous work. I typically rewrite 20 to 30 percent of the agent's output and delete any paragraphs that sound generic.
 
-Before an agent, onboarding a new client looked like this:
+Step four is delivery. I upload the final file to the client's project portal and send a short summary of what changed from the outline. The whole cycle—from intake to delivery—takes me about two hours per article, compared to six or seven hours when I wrote everything from scratch.
 
-1. Receive intake form
-2. Copy details into Notion
-3. Draft contract in Google Docs
-4. Email contract for signature
-5. Create folder in cloud storage
-6. Schedule kickoff call
-7. Send welcome email with next steps
+## Pricing and positioning
 
-That took about 45 minutes per client if nothing was missing.
-
-With the agent, the workflow is:
-
-1. Client submits intake form
-2. Agent parses the submission and creates a Notion page with the client name, project type, budget, and deadline
-3. Agent generates a contract from my template and inserts the client details
-4. Agent drafts the welcome email and the kickoff invitation
-5. I receive one notification with three items to approve: contract, email, calendar event
-6. I click approve on each, and the agent sends them
-
-Total time on my end: about six minutes. The agent handles the rest.
-
-## How this changed my pricing
-
-I still charge per project, not per hour. The agent compresses administrative time, but it does not change the value I deliver to the client. If a website copy project used to take me eight hours including admin, and now it takes two, I do not bill two hours. I bill the project rate.
-
-What changed is capacity. I can take on two additional clients per month without hiring a virtual assistant or working evenings. The agent handles the repetitive parts, and I spend the saved time on actual writing and strategy.
+Because the agent handles the first draft, I price by project rather than by hour. I charge a flat fee per deliverable that reflects the value to the client, not my keystrokes. For example, I might charge $900 for a technical guide that includes research, drafting, and one revision cycle. My effective hourly rate has gone up, but my capacity has also increased. I can manage three active clients where I used to manage one, because the agent absorbs the blank-page phase of each project.
 
 ## The honest limitation
 
-Agents are bad at tone and context. My onboarding agent once drafted a contract with the wrong project deadline because it misread a date format in the intake form. It also once sent a follow-up email to a client who had already paid, because the payment webhook had not fired yet.
+Agents are confident about things they do not know. Mine has invented API endpoints, misquoted documentation, and written code that imports packages that do not exist. Because of that, I never let an agent send a final deliverable directly to a client. The trade-off is that I spend as much time auditing agent output as I used to spend writing the first draft myself. The time savings are real, but they come with a permanent proofreading tax.
 
-I cannot fully automate anything that involves money, legal language, or sensitive client data. Every outgoing message still requires my approval. The agent saves me execution time, but it does not
+If you are considering this model, start with one repeatable deliverable and one client. Build the agent around

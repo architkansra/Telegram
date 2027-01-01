@@ -82,11 +82,11 @@
   "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I automated client onboarding for six freelance designers using Zapier and GPT-4",
+    "topic": "\u0baa\u0bbe\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd \u0b95\u0bb5\u0bbe\u0bb8\u0bcd\u0b95\u0bb0\u0bcd \u0b9f\u0bbf\u0bb0\u0bbe\u0baa\u0bbf",
     "until": 0,
-    "started_by": "buttondown",
+    "started_by": "medium",
     "used_by": [
-      "buttondown"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -174,13 +174,17 @@
     "creator-tools-update": 1798792102.7229848,
     "selling-48-hour-ai-audit-reports-to-dry-cleaners-and-laundro": 1798792138.598624,
     "i-automated-client-onboarding-for-six-freelance-designers-us": 1798792176.834399,
-    "notion-style-templates": 1798792386.1010306
+    "notion-style-templates": 1798792386.1010306,
+    "novak-djokovic-six-kings-slam": 1798795380.1636105,
+    "australian-cricket-team": 1798795760.7882106,
+    "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233,
+    "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053
   },
   "warmup": {
-    "last_run": "2027-01-01 08:07",
-    "spent": 22,
-    "queue_posts": 13,
-    "bank_posts": 1
+    "last_run": "2027-01-01 09:40",
+    "spent": 39,
+    "queue_posts": 15,
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,

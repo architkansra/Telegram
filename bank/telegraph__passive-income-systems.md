@@ -1,101 +1,45 @@
 # Passive income systems
 
-# The Passive Income System That Actually Paid My Mortgage (And the Part Nobody Talks About)
+# How I Built Three Passive Income Streams That Run Without Daily Attention
 
-I built my first system in 2018. It was a $29 PDF guide on setting up email automation for Etsy sellers. Took me three weekends to write, design in Canva, and hook up to Gumroad with a ConvertKit sequence. First month: $47. Second month: $312. By month six it cleared $2,100 with zero additional work.
+The first passive income system I built took six weeks to launch and earned $47 in its first month. I had read that passive income meant money while sleeping, but what I actually built was a machine that required heavy upfront assembly before it could run on its own. Here are the three systems I operate, the tools I use, and the real numbers behind them.
 
-That was the hook. The reality is messier.
+## System 1: Digital Template Shop
 
-## What "Passive" Actually Means in Practice
+I sell spreadsheet and Notion templates through Gumroad. Each template costs $19. Gumroad takes 10 percent plus standard payment processing, so I keep roughly $16.50 per sale.
 
-Passive income isn't passive. It's front-loaded active work that creates an asset. The asset generates revenue without your daily presence. But the asset degrades. Links rot. Platforms change algorithms. Competitors copy. Markets saturate.
+Setup steps:
+1. I built one template solving a specific problem—tracking freelance income and taxes.
+2. I recorded a five-minute Loom video showing how to use it.
+3. I wrote a simple landing page with one headline, one benefit, and a buy button.
+4. I listed it on Gumroad and connected my bank account for payouts.
 
-My Etsy guide stopped selling in month eighteen when Etsy changed their API and broke half my screenshots. Revenue dropped 90% in six weeks. I had to rebuild it — new screenshots, updated workflows, re-recorded Loom videos. Two weekends of work. Revenue recovered to $1,400/month.
+Maintenance: about two hours per month answering customer emails and updating the template when software changes break a formula. Revenue ranges between $300 and $600 per month depending on how many people discover it through organic search.
 
-That's the cycle. Build → earn → decay → maintain → earn.
+## System 2: Niche Content Site with Affiliate Links
 
-## The Three Systems That Survived Five Years
+I run a WordPress site reviewing budget software for freelancers. Hosting costs $5 per month and the domain is $12 per year. I wrote 30 articles targeting specific search queries like “best invoicing software for solo designers.” Each article contains affiliate links. When someone clicks and subscribes, I earn between $15 and $120 per referral.
 
-### 1. Micro-SaaS: Invoice Template Generator
+Setup steps:
+1. I installed WordPress on shared hosting.
+2. I published one article per week for eight months.
+3. I signed up for affiliate programs directly through software companies.
+4. I added a simple email capture form using ConvertKit to collect addresses for a free budgeting checklist.
 
-Built a simple React app that generates professional invoices as PDFs. Stripe for payments, Supabase for auth/database, Vercel for hosting. Total build time: four weeks of evenings. $19/month or $149/year.
+Maintenance: four to five hours per month. I refresh three older articles per quarter so links stay current and prices remain accurate. The site earns roughly $800 per month, though it fluctuates with search traffic.
 
-**Numbers after 3.5 years:**
-- 340 active subscribers
-- $4,860 MRR
-- 3.2% monthly churn
-- 4 hours/month maintenance (mostly Stripe disputes and dependency updates)
+## System 3: Dividend Index Fund
 
-**The stack that matters:** Next.js + Tailwind + Stripe Billing + Supabase + Resend for transactional email. No custom backend. Every custom backend I've built became technical debt within eighteen months.
+I set up an automatic monthly deposit of $500 into a low-cost total stock market index fund through Vanguard. The fund pays a dividend yield of roughly 1.5 to 2 percent annually, which I reinvest automatically.
 
-### 2. Digital Product Ladder: Notion Templates
+Setup steps:
+1. I opened a brokerage account.
+2. I linked my checking account.
+3. I scheduled a recurring buy on the first of each month.
+4. I turned on dividend reinvestment.
 
-Started with a $12 "Content Calendar" template. Added a $27 "Project Dashboard." Then a $67 "Business OS" bundle. Cross-sell rate: 23% of calendar buyers upgrade within 60 days.
-
-**Distribution:** 70% organic search (long-tail keywords like "notion content calendar template free alternative"), 20% newsletter, 10% Gumroad discover.
-
-**Maintenance:** Quarterly updates when Notion releases features that break formulas. One afternoon per quarter. I use a changelog page in each template so buyers self-serve updates.
-
-### 3. Affiliate Content Cluster: Email Marketing Tools
-
-Twelve comparison articles targeting "best email marketing for [niche]" — creators, ecommerce, agencies, nonprofits, etc. Each article: 3,000+ words, actual screenshots from my accounts, conversion data from my own campaigns.
-
-**Revenue:** $2,100–$3,400/month depending on seasonal promo cycles (Black Friday, New Year).
-
-**The moat:** I actually use these tools. Screenshots show my real dashboards. Readers can tell. AI-generated roundups don't have ConvertKit sequence screenshots with my actual open rates.
-
-## The System Architecture That Connects Them
-
-```
-Traffic → Lead Magnet → Email Sequence → Product Pitch → Purchase → Onboarding → Upsell → Retention
-```
-
-**Traffic sources (ranked by ROI):**
-1. SEO content (compound interest, zero marginal cost)
-2. Newsletter sponsorships ($200–$500 per issue, 15–25% conversion to lead magnet)
-3. Twitter threads repurposed to LinkedIn (same content, different audience)
-4. YouTube shorts driving to newsletter (low effort, high volume, low quality leads)
-
-**Lead magnets that converted >8%:**
-- "5 email automations that print money while you sleep" (PDF + Notion duplicate)
-- "Notion formula cheat sheet" (one-page PDF)
-- "Stripe webhook debugging checklist" (developers love checklists)
-
-**Email sequence:** 7 emails over 14 days. Day 1: deliver lead magnet. Day 3: case study. Day 5: objection handling. Day 7: soft pitch. Day 10: FAQ. Day 12: hard pitch with deadline. Day 14: "still interested?" 
-
-Open rates: 42% → 38% → 35% → 31% → 28% → 24% → 22%. Conversion: 3.8% of subscribers buy something within 60 days.
+Maintenance: zero hours per month. The only work is ensuring the checking account has sufficient funds.
 
 ## The Honest Limitation
 
-**Platform risk is real and uninsurable.**
-
-Gumroad could change fees (they did, from 3.5% + $0.30 to 10% flat). ConvertKit could get acquired (they did, by private equity). Notion could kill API access (they haven't, but Roam Research did). Stripe could ban your account (happened to a friend selling "high-risk" info products — $47k frozen for 120 days).
-
-I mitigate this three ways:
-1. **Own the customer relationship** — every buyer gets added to my ConvertKit list *and* exported to CSV weekly. I own the email addresses.
-2. **Diversify payment rails** — Stripe + Paddle + Lemon Squeezy. Three accounts, three payout schedules.
-3. **Build on open standards** — Notion templates are just JSON. Micro-SaaS runs on standard React/Node. No proprietary lock-in.
-
-But the hard truth: if Stripe, ConvertKit, and Notion all died tomorrow, I'd lose 80% of revenue overnight. Rebuilding would take 6–12 months. That's the risk nobody tweets about.
-
-## The Maintenance Schedule That Keeps It Running
-
-**Weekly (30 minutes):**
-- Check Stripe dashboard for failed payments
-- Reply to support emails (2–3/week average)
-- Scan analytics for traffic drops >20%
-
-**Monthly (2 hours):**
-- Update dependencies (npm audit fix)
-- Refresh one SEO article with new screenshots/data
-- Review churned customers — email exit survey, win back 15%
-
-**Quarterly (half day):**
-- Full product audit: does every feature still work?
-- Pricing review: test 10% increase on new visitors
-- Backup verification: restore Gumroad/Notion exports to local drive
-
-**Annually (weekend):**
-- Rebuild one product from scratch (this year: Invoice Generator v2 with better PDF rendering)
-- Tax structure review with CPA
-- Decide what to kill (sunset the $12 calendar template, fold
+None of these systems was passive at the start. I traded roughly 120 hours of upfront work across all three for about nine hours of monthly upkeep now. Passive income is better described as “front-loaded labor” than as money for nothing. If a platform changes its fees, a search algorithm shifts, or a dividend gets cut, income can drop without warning, so I do not rely on any single stream to cover essential expenses.
