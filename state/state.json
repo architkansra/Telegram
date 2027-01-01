@@ -159,10 +159,10 @@
     "honest-errors-or-fraud-ai-audits-of-scientific-papers-raise-": 1798781452.1699216
   },
   "warmup": {
-    "last_run": "2027-01-01 04:23",
+    "last_run": "2027-01-01 05:33",
     "spent": 40,
     "queue_posts": 17,
-    "bank_posts": 8
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
