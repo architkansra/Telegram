@@ -2,70 +2,40 @@
 
 # How I Use AI to Ship Code Faster Without Losing Context
 
-I used to spend entire mornings writing the same boilerplate: database models, API route handlers, and basic React form components. The logic was always similar, but the repetition slowed me down. Now I start most files with an AI pair programmer, and I treat the output as a first draft rather than a finished product.
+I used to spend entire afternoons staring at a blank test file, waiting for the right edge cases to occur to me. Now I open the same file, paste the function I just wrote, and ask for ten test cases covering happy paths, invalid inputs, and boundary conditions. The first draft is rarely perfect, but it gives me something to argue with instead of a blinking cursor.
 
-Here is the workflow I have settled on, with the tools and numbers that actually matter.
+My current setup pairs an inline autocomplete tool with a chat interface for larger refactors. The autocomplete handles the small stuff: import statements, repetitive API payload shapes, and the boring glue code between components. The chat interface handles structural decisions. When I need to turn a 400-line utility file into four focused modules, I paste the file and ask for a dependency graph and a split plan. I review every suggestion before I accept it, but the initial architecture takes minutes instead of hours.
 
-## 1. Start with a specification, not a blank file
+Here is how the workflow breaks down in practice.
 
-Before I open the editor, I write a short spec in plain language. It takes five minutes and prevents the AI from guessing wrong.
+### Boilerplate generation
 
-Example spec:
+When I start a new integration, I write the interface definition first—usually a TypeScript type or a Go struct describing the request and response. Then I feed that definition to the assistant and ask for the client code: error handling, retry logic, and response parsing.
 
-```
-Build a REST endpoint that accepts a JSON payload with email and password.
-Validate that the email is well-formed and the password is at least eight characters.
-Return a JWT on success. Return 400 with field-specific errors on failure.
-Log every attempt to a file named auth.log.
-```
+A typical integration that used to take me four hours now takes about ninety minutes. The time savings come from not typing the same `if err != nil` blocks or `try/catch` wrappers twenty times. I still write the business logic myself. The AI writes the scaffolding; I decide what goes inside it.
 
-I paste that into the chat window of my AI coding assistant (I use Cursor for inline edits and GitHub Copilot for autocomplete, but any IDE-integrated LLM works). The spec becomes the system prompt equivalent for that session.
+### Tests as a forcing function
 
-## 2. Generate the skeleton, then fill it by hand
+I treat AI-generated tests as a conversation, not a final answer. My process looks like this:
 
-I ask the AI to produce the file structure and imports, but I write the business logic myself.
+1. Paste the function into the chat.
+2. Ask for test cases covering normal input, empty input, null input, and one intentionally wrong type.
+3. Run the test suite.
+4. Fix the cases the AI hallucinated or misunderstood.
+5. Add one edge case of my own that the AI missed.
 
-For a Node.js route, the AI might generate this:
+Last month I had a date-parsing function that accepted three different formats. The AI generated eight test cases. Six passed immediately. Two failed because the AI assumed a timezone offset my library does not support. Fixing those two took five minutes. Writing all eight from scratch would have taken thirty.
 
-```javascript
-router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
-  // validation and auth logic here
-});
-```
+### Refactoring without breaking things
 
-I keep the skeleton, then I replace the comment with actual validation logic using a library I trust. This step takes me about ten minutes instead of thirty, because I am not staring at a blank file wondering where to put the `req.body` destructuring.
+I use the chat interface to explain code I did not write. When I inherit a legacy module, I paste a function and ask: "What does this do, and where are the side effects?" The answer is usually 80 percent correct. The other 20 percent is where I learn something the documentation never mentioned.
 
-## 3. Use AI for boilerplate, not architecture
+For refactors, I ask for a plan before any code changes. "Break this file into three modules without changing the public API." Once I approve the plan, I apply changes one module at a time and run the test suite after each step. If a test breaks, I know exactly which module introduced the regression.
 
-AI is strongest at repetitive, well-defined code. I use it for:
+### The honest limitation
 
-- Data transfer objects and type definitions
-- Unit test scaffolding
-- CSS utility classes
-- SQL migration templates
+The biggest trade-off is that I sometimes accept code that works but that I do not fully understand. When that code breaks in production six weeks later, I spend longer debugging it than I saved writing it. AI is excellent at producing plausible-looking code, and plausible is not the same as correct. I now make a rule: if I cannot explain a block of code to a teammate in two sentences, I do not merge it, regardless of who wrote the first draft.
 
-I do not use it to choose a database, design an authentication flow, or split a monolith into services. Those decisions still require context about traffic patterns, team size, and long-term maintenance that a chat window does not have.
+### What I keep and what I discard
 
-## 4. Review every line as if you wrote it
-
-AI-generated code looks correct at a glance. It often imports a module that does not exist, uses a deprecated method, or handles errors inconsistently.
-
-My review checklist:
-
-- Are all imported packages actually installed?
-- Is error handling consistent with the rest of the codebase?
-- Does this introduce a security issue, such as logging passwords or exposing stack traces?
-- Are variable names consistent with our naming convention?
-
-This review adds time. A task that takes twenty minutes to generate can take forty minutes to verify. I accept that trade-off because shipping buggy code costs more than the time I save.
-
-## 5. Refactor with context, not just completion
-
-When I need to refactor an existing file, I paste the whole file into the chat, not just the function I am changing. I ask the AI to explain what it sees before suggesting changes. If the AI misses a side effect, I know its context window is too small for this codebase, and I fall back to manual edits.
-
-For example, I once asked an AI to extract a validation helper from a 300-line service file. It suggested a new function, but it dropped the error logging that happened inside the original block. I caught it during review and restored the logging. Without that check, I would have shipped silent failures.
-
-## The honest limitation
-
-AI writes code faster than I can review it. That means I spend more time auditing than I save in drafting. On some days, the net time savings are
+I keep AI for boilerplate, test scaffolding, and explaining unfamiliar code. I discard it for architecture decisions, security-sensitive logic, and anything involving proprietary algorithms I do not want to send to an external model. The productivity gain is real, but only when I treat the assistant as a junior developer who writes fast and needs constant code review—not as a replacement for my own judgment.
