@@ -82,15 +82,14 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "River-1-Base: 2.66T-parameter open-weight model",
+    "topic": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause - IEEE Spectrum",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "timberwolves-vs-nuggets": 1798753471.7050202,
     "content-automation": 1798754613.966328,
     "ai-powered-transcription-tools-for-podcasters-to-monetize-vo": 1798754823.4890041,
     "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968,
@@ -206,7 +205,8 @@
     "designing-a-bluesky-bot-that-auto-generates-revenue-ready-me": 1798837298.574032,
     "ai-earning-systems": 1798839057.4945102,
     "crypto-hacks-hit-record-9-billion-as-ai-targets-small-projec": 1798839287.412913,
-    "river-1-base-2-66t-parameter-open-weight-model": 1798839739.8434117
+    "river-1-base-2-66t-parameter-open-weight-model": 1798839739.8434117,
+    "ai-speeds-up-fab-investigations-but-engineers-still-determin": 1798839930.4220767
   },
   "warmup": {
     "last_run": "2027-01-01 21:09",
