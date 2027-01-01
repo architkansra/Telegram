@@ -1,71 +1,46 @@
 # Creator economy
 
-# How I Built a $3,200/Month Creator Business Without Showing My Face
+# How I Built a Creator Business That Runs Without Ads
 
-I started my first faceless channel in 2019 with a $15 microphone and zero editing skills. Three years later, it pays my mortgage. Here's the exact system.
+I do not rely on ad revenue or brand deals to make money online. My income comes from selling digital products and access to a small paid community. I run the whole operation alone, and I have kept it that way on purpose.
 
-## The Model That Actually Works
+Here is the exact stack I use and the numbers behind it.
 
-Most people chase viral hits. I chase search traffic.
+## 1. I start with an email list, not a follower count
 
-My channel teaches Excel shortcuts for finance professionals. Boring? Yes. Profitable? The RPM (revenue per mille) averages $28 because advertisers pay premium for B2B audiences. A video with 50,000 views earns $1,400. A viral gaming video with 500,000 views might earn $800.
+Social platforms change their rules. An email list does not. I use ConvertKit to capture addresses through a simple landing page that offers a free checklist in exchange for an email. I do not run ads to grow it. I write one long-form article per week, include the opt-in link at the bottom, and let search and referrals do the rest.
 
-**My monthly breakdown:**
-- AdSense: $1,800
-- Affiliate commissions (Microsoft 365, Coursera): $900
-- Digital product (template pack): $500
+My list sits at roughly 2,100 subscribers. My average open rate is 38 percent. When I launch a new product, about 4 percent of the list buys within the first seven days.
 
-Total: ~$3,200/month from one channel with 47,000 subscribers.
+## 2. I sell three specific products at fixed price points
 
-## The Production System
+I keep the offer small so I can actually fulfill it myself:
 
-**Week 1: Research & Script**
-- Ahrefs Content Explorer → filter by "Excel" + KD < 10 + traffic > 500/month
-- Pick 4 topics. Example: "XLOOKUP vs VLOOKUP for financial modeling"
-- Write 1,200-word scripts using a template: Hook → Problem → Solution → Demo → CTA
-- Record voiceover in one session (4 scripts = 45 minutes)
+- A standalone PDF guide: $29
+- A Notion template bundle: $49
+- A monthly membership with one group call and a private forum: $19 per month
 
-**Week 2: Edit & Batch**
-- DaVinci Resolve (free) + screen recording via OBS
-- Template project file: intro bumper, lower thirds, end screen already placed
-- Edit all 4 videos in one 3-hour block
-- Thumbnails: Canva template, swap text/background only
+I deliver the PDFs and templates through Gumroad. The membership runs on Memberful, which integrates with my WordPress site so only paying members can see the forum and call recordings.
 
-**Week 3: Publish & Repurpose**
-- Schedule Tuesday/Thursday 10 AM EST
-- Shorts: slice 3 15-second clips per video → YouTube Shorts, Reels, TikTok
-- LinkedIn: carousel post from script highlights → drives high-intent traffic
-- Email list: 1-paragraph teaser + link (ConvertKit, 2,300 subscribers, 38% open rate)
+Across these three products, I average between $3,200 and $4,100 per month. The PDF guide brings in the most units; the membership brings in the most predictable revenue.
 
-**Week 4: Optimize**
-- Check retention graphs at 24h, 7d, 30d
-- Re-record intro if drop-off > 40% at 30 seconds
-- Update description with timestamps, affiliate links, lead magnet
+## 3. My production workflow takes one day per week
 
-## Tools I Actually Pay For
+I batch everything on Monday. I draft the weekly article in Google Docs, record a short screen-share video in Loom, design the cover image in Canva, and schedule the email in ConvertKit. The entire process takes about six hours.
 
-| Tool | Cost | Purpose |
-|------|------|---------|
-| Ahrefs Lite | $99/mo | Keyword research, competitor gaps |
-| Epidemic Sound | $15/mo | Copyright-safe music |
-| ConvertKit | $29/mo | Email automation |
-| Gumroad | 10% + $0.30 | Digital product delivery |
-| TubeBuddy Pro | $9/mo | A/B thumbnail testing |
+I repurpose each article into three short posts for LinkedIn and Twitter, but I never depend on those platforms for income. They are distribution channels, not revenue sources.
 
-Total overhead: ~$152/month. Margins stay above 95%.
+## 4. I track only two metrics
 
-## The Honest Trade-Off
+I ignore vanity numbers. I watch:
 
-**You don't build a personal brand.**
+1. Email list growth rate (target: 15 to 20 new subscribers per week)
+2. Product conversion rate from email (target: 3 to 5 percent per launch)
 
-No speaking gigs. No podcast invites. No recognition at conferences. My audience knows my voice and my Excel templates—they don't know my face or my story. If I stop uploading, revenue drops 15% per month until it flatlines at ~$400 from evergreen search traffic.
+If list growth slows, I update the free checklist or write a new search-focused article. If conversion drops, I rewrite the sales page or adjust the price.
 
-Faceless channels are assets, not identities. They sell for 30-36x monthly profit on Empire Flippers. A personal brand sells for 2-3x—if it sells at all.
+## The honest limitation
 
-I chose the asset. You might choose the identity. Neither is wrong. Just decide before you start.
+Because I am the only person running this, income stops when I stop working. There is no team to cover customer support or create content while I am sick or taking time off. The trade-off is that I keep nearly all the revenue and answer to no one, but the business does not scale beyond my own capacity unless I hire help or build more automated products.
 
-## What I'd Do Differently
-
-Start the email list on day one. I waited 14 months. Those first 8,000 subscribers would've compounded into 40,000+ by now. The template pack launched at month 18—it should've been month 3.
-
-Everything else? The system works. Boring topics. Search intent. Batch production. Own the audience off-platform. Repeat.
+If you are starting from zero, begin with one free offer, one email tool, and one paid product. Everything else can wait.
