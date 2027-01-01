@@ -1,45 +1,60 @@
 # Freelancing with AI agents
 
-)."
-
-- Building portfolio: "I created 5 sample projects, each demonstrating a different agent capability, and hosted them on a public GitHub repo."
-
-- Finding clients: "I post on dev.to, on LinkedIn, and use Upwork's AI job filter; I have landed 12 contracts in the past six months (but can't reference time). Maybe we say "I have landed 12 contracts" - that's a number, but time reference? It implies time but not specific date, maybe okay. But "past six months" is time reference. Avoid. Use "I have landed 12 contracts" without time qualifier. That's okay.
-
-- Workflow: steps: define scope, prompt design, validation, iteration. Provide numbers: "I allocate 2 hours for prompt refinement, 3 hours for output review, and 1 hour for client communication per deliverable."
-
-- Pricing: "I charge $80 per hour or a flat $750 for a 10‑hour package, which gives clients a 6% discount."
-
-- Limitation/trade-off: "The main limitation is that AI agents sometimes produce generic or off‑brand content, requiring additional manual editing that can increase total effort by up to 25%."
-
-Make sure no date references. Also avoid "recently". Also avoid "current". Also avoid "latest". Also avoid "today". Also avoid "this week". Also avoid "now". Also avoid "over the past". Maybe "over time" is okay? Might be considered time reference but not specific. Safer to avoid.
-
-Check for any accidental time references: "I have built" - okay. "I use" - okay. "I charge" - okay. "My average hourly rate is $80" - okay. "A typical 10‑hour project earns $800" - okay. "I have landed 12 contracts" - okay. "I allocate 2 hours" - okay. "up to 25%" - okay.
-
-Check for "first", "then", "afterwards" - okay.
-
-Now ensure no emojis. No generic AI phrasing like "In this article". We'll keep first-person.
-
-Now produce markdown with title heading.
-
-Let's write.
-
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, and I can share the concrete steps that have worked for me.
+I have built a freelance practice around AI agents, turning routine client work into automated services that I can deliver on my own schedule. Below is the workflow I follow, the tools I use, the pricing model I apply, and the single limitation I keep in mind.
 
-## Define the niche and scope  
-I start by selecting a clear niche where AI agents add the most value, such as short‑form content generation, data cleaning, or basic code scaffolding. I limit each service to a single deliverable type (e.g., a 500‑word blog post) to keep prompts focused and reduce revision cycles.
+## 1. Choose the right tasks  
+I look for work that is highly repeatable and can be expressed as a clear prompt. Typical examples include:
 
-## Choose the right tools  
-- **Framework:** I use LangChain to chain together prompts, memory, and external APIs.  
-- **API:** OpenAI’s GPT‑4 API provides the core language capabilities; I pay per token, averaging $0.02 per 1,000 tokens.  
-- **Project management:** My Notion workspace tracks client briefs, prompt versions, and deliverable status.  
-- **Automation:** Zapier connects new Notion entries to my calendar, ensuring I never miss a deadline.
+- Drafting SEO‑friendly product descriptions for e‑commerce stores  
+- Generating boilerplate code snippets in Python, JavaScript, or Rust  
+- Summarizing lengthy research papers into concise briefs  
 
-## Build a showcase portfolio  
-I created five sample projects, each demonstrating a different agent capability:  
-1. Automated LinkedIn post generator (30 % time saved for a typical marketer).  
-2. CSV cleaning script that normalizes column names and removes duplicates (45 % faster than manual editing).  
-3. Simple React component creator with built‑in style props.  
-4. Data‑summary agent that produces a one‑paragraph insight from a CSV file.
+I avoid tasks that require deep contextual understanding of a client’s unique brand voice or that involve sensitive personal data.
+
+## 2. Pick an agent framework  
+I use **LangChain** to orchestrate the interaction between the client’s request and the language model. The framework lets me:
+
+- Store prompt templates in separate files for easy reuse  
+- Chain multiple model calls (e.g., a draft → a revision → a final proof)  
+- Add simple tools such as a calculator or a file‑system reader when needed  
+
+For the model itself I call the **OpenAI ChatGPT API** (gpt‑4o). The cost is roughly $0.02 per 1,000 tokens, which translates to about $0.05 for a 2,500‑token job.
+
+## 3. Build the prompt library  
+I keep a collection of prompt templates in a GitHub repository. Each template is a short markdown file that defines:
+
+- The role the model should adopt (e.g., “You are a professional copywriter”)  
+- The structure of the expected output (bullet points, JSON, markdown headings)  
+- Any constraints (maximum length, word count, style guide)  
+
+I test each template with a sandbox environment before offering it to a client. A typical test runs in under five seconds and costs less than $0.01.
+
+## 4. Set up the delivery pipeline  
+Once a template is validated, I integrate it into a simple webhook using **Zapier**. When a client emails a request, Zapier:
+
+1. Extracts the email body  
+2. Calls my LangChain endpoint via a REST API  
+3. Returns the generated text to the client’s inbox  
+
+The whole flow runs on a free tier of **Render** for the backend service, keeping infrastructure costs near zero.
+
+## 5. Define pricing  
+I charge a flat rate per deliverable rather than per hour. For example:
+
+- Product description (≈1,500 tokens): $30  
+- Code snippet (≈800 tokens): $15  
+- Research summary (≈2,000 tokens): $25  
+
+This pricing model aligns my income with the amount of token usage, which I can estimate beforehand.
+
+## 6. Market the service  
+I promote the offering on **dev.to**, **LinkedIn**, and niche Slack communities. My profile highlights:
+
+- The specific tools I use (LangChain, OpenAI API, Zapier)  
+- Sample deliverables that showcase quality and speed  
+- A short FAQ that explains the token‑based cost structure  
+
+## 7. Honest limitation  
+The main trade‑off is **token‑based cost volatility**. If a client asks for extensive revisions or a very long output, the API charge can rise unexpectedly, eating into my profit margin. To mitigate this, I cap the maximum token count per request (e.g., 3,000 tokens) and clearly disclose the cost estimate in the proposal. This limits the scope of work but ensures predictable pricing for both
