@@ -1,83 +1,73 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Free Stack That Runs Without a Subscription
+# Zero-Cost Automation: Scripts That Run While You Sleep
 
-I stopped paying for automation when I realized my monthly subscription bills were eating the savings I was trying to build. I rebuilt my recurring tasks on a stack that costs exactly zero dollars per month, requires no credit card, and runs on hardware I already control or on generous free tiers.
+I stopped paying for automation services after I realized my laptop already had everything I needed. The first script I wrote moved 342 files from my Downloads folder into labeled subfolders by file type. It took twenty lines of Bash and ran every night at 2:00 AM. I have not opened that folder manually in years.
 
-Here is the stack I use and the exact workflow I run.
+## The stack costs nothing
 
-## The tools
+You do not need a subscription to automate repetitive work. These tools are already on most computers or are free to use without entering a credit card.
 
-I rely on four layers, none of which charge me a recurring fee:
+- **Bash or Zsh** — built into macOS and Linux. Windows users can run the same scripts through WSL or Git Bash.
+- **cron** — the time-based job scheduler on Unix-like systems. Windows has Task Scheduler.
+- **Python 3** — preinstalled on most systems. The standard library handles file movement, HTTP requests, and email without extra packages.
+- **Git and GitHub** — free public repositories for version control and remote storage.
+- **GitHub Actions** — free compute minutes for public repositories, useful when you need automation that runs in the cloud instead of on your machine.
 
-- **n8n** (self-hosted): A visual workflow tool I run inside Docker. It handles triggers, logic, and integrations without a cloud subscription.
-- **Oracle Cloud Always Free**: An ARM-based virtual machine with 4 OCPUs and 24 GB of RAM. It hosts my n8n instance and a few cron jobs.
-- **GitHub Actions**: 2,000 free minutes per month for public repositories. I use it for lightweight scripts that do not need a persistent server.
-- **Google Apps Script**: Free with a Google account. I use it for simple spreadsheet triggers and email notifications.
+## A real example: organizing Downloads
 
-Total monthly cost: **$0**.
+This is the script I still use. It watches my Downloads folder and sorts files into `Documents`, `Images`, `Archives`, and `Other`.
 
-## A concrete automation I run
+```bash
+#!/bin/bash
 
-I monitor a product page for a price drop and notify myself when it falls below $40.
+DOWNLOADS="$HOME/Downloads"
+LOG="$HOME/Library/Logs/downloads-sort.log"
 
-### Step 1: Host the engine
+mkdir -p "$DOWNLOADS/Documents" "$DOWNLOADS/Images" "$DOWNLOADS/Archives" "$DOWNLOADS/Other"
 
-I provisioned an Oracle Always Free instance, installed Docker, and launched n8n with a `docker-compose.yml` file:
+find "$DOWNLOADS" -maxdepth 1 -type f | while read -r file; do
+    ext="${file##*.}"
+    case "$ext" in
+        pdf|doc|docx|txt|rtf) mv "$file" "$DOWNLOADS/Documents/" ;;
+        jpg|jpeg|png|gif|webp) mv "$file" "$DOWNLOADS/Images/" ;;
+        zip|tar|gz|dmg|pkg) mv "$file" "$DOWNLOADS/Archives/" ;;
+        *) mv "$file" "$DOWNLOADS/Other/" ;;
+    esac
+    echo "$(date) - Moved $file" >> "$LOG"
+done
+```
+
+To make it run automatically, I saved it as `sort-downloads.sh`, made it executable with `chmod +x`, and added this line to my crontab:
+
+```
+0 2 * * * /Users/yourname/scripts/sort-downloads.sh
+```
+
+That entry means the script runs at 2:00 AM every day. My computer must be awake for it to trigger, which is the only real requirement.
+
+## Scaling to the cloud without paying
+
+When I needed a check to run even when my laptop was closed, I moved the logic to GitHub Actions. I wrote a Python script that pings a list of URLs and writes the results to a file. The workflow file looks like this:
 
 ```yaml
-version: '3.8'
-services:
-  n8n:
-    image: n8nio/n8n
-    restart: always
-    ports:
-      - "5678:5678"
-    environment:
-      - N8N_HOST=mydomain.com
-      - N8N_PORT=5678
-      - N8N_PROTOCOL=https
-      - NODE_ENV=production
-    volumes:
-      - ./n8n-data:/home/node/.n8n
+name: Uptime Check
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run uptime check
+        run: python scripts/uptime.py
 ```
 
-I pointed a free subdomain at the instance and set up SSL with Let's Encrypt via Certbot. The entire setup took about 90 minutes.
+This runs every fifteen minutes on GitHub’s servers. Public repositories get a generous monthly allotment of free minutes, which is more than enough for a lightweight script that finishes in seconds. If the repository is private, the free minutes are smaller but still usable for low-frequency tasks.
 
-### Step 2: Build the workflow
+## One honest limitation
 
-Inside n8n, I created this workflow:
-
-1. **Cron trigger** – Runs every 6 hours.
-2. **HTTP Request** – Fetches the product page HTML.
-3. **Code node** – Parses the price out of the HTML using a regular expression.
-4. **IF node** – Checks if `price < 40`.
-5. **True branch**:
-   - **Telegram node** – Sends me a message with the product link and price.
-   - **Google Sheets node** – Appends a row with timestamp, product, and price.
-6. **False branch** – Does nothing and ends.
-
-### Step 3: Keep it alive
-
-I added a systemd service so n8n restarts automatically if the server reboots:
-
-```ini
-[Unit]
-Description=n8n
-After=docker.service
-Requires=docker.service
-
-[Service]
-Restart=always
-ExecStart=/usr/bin/docker compose -f /opt/n8n/docker-compose.yml up
-ExecStop=/usr/bin/docker compose -f /opt/n8n/docker-compose.yml down
-
-[Install]
-WantedBy=multi-user.target
-```
-
-## What zero-cost actually means
-
-Zero dollars does not mean zero effort. I spend roughly 15 minutes per month updating Docker images, renewing certificates, and checking execution logs. When a target website changes its HTML structure, my parser breaks and the workflow stops silently unless I remember to check it.
-
-That is the honest trade-off: paid services usually include uptime monitoring, support, and automatic handling of API changes. With a zero-cost stack, I am the support team. If the instance goes down
+Free automation runs on hardware you do not fully control. If you
