@@ -1,42 +1,56 @@
 # AI tools for passive income
 
-# Building a Small Passive-Income Stream with AI Tools
+# Building a Passive Income Stream With AI Tools
 
-I sell digital products—Notion templates, printable planners, and short PDF guides—through Gumroad. I don’t write every word by hand anymore. I use AI to draft the copy, generate cover images, and format files, then I handle the final edit and upload myself.
+I started using AI writing tools to scale a niche blog. The goal was simple: publish enough useful content to earn affiliate commissions and display ad revenue without writing every sentence by hand. After several months of publishing, the site now generates a small monthly check while I spend most of my time on other projects.
 
-Here is the exact stack I use and how it fits together.
+Here is the exact workflow I use, the tools I pay for, and the trade-off I accept.
 
-## Tools I use
+## The setup
 
-- **Writing:** Claude for drafting product descriptions, email sequences, and guide content.
-- **Images:** Midjourney for cover art and mockups; Canva for final layout and PDF export.
-- **Storefront:** Gumroad for product delivery and payment processing.
-- **Automation:** Make.com to add new customers to a Notion database and trigger a welcome email.
-- **Payments:** Stripe, connected through Gumroad.
+I run a single niche site focused on home office equipment. I chose that topic because I already know the products, which makes fact-checking AI output faster. I do not write about subjects I cannot verify myself.
 
-## The workflow
+My stack costs roughly $90 per month:
 
-**1. Pick a narrow product.**  
-I do not sell “productivity templates.” I sell “a weekly content planner for freelance writers.” A specific buyer is easier to reach than a general one.
+- **Jasper** for long-form drafts and outlines ($49/month)
+- **Midjourney** for featured images and product illustrations ($10/month)
+- **Zapier** to move drafts from Google Docs to WordPress ($30/month)
+- **Grammarly** for a final readability pass (free tier)
 
-**2. Draft with AI, then edit.**  
-I prompt Claude to write the product description, the FAQ section, and a short onboarding email. I paste the output into a Google Doc, cut the fluff, and rewrite anything that sounds generic. If the AI suggests a feature I have not tested, I delete it.
+Total monthly cost: around $89. I treat that as a fixed overhead against whatever the site earns.
 
-**3. Build the asset.**  
-For a Notion template, I build the actual workspace in Notion first. For a PDF guide, I write the content in Canva, export it, and check that all links work.
+## The publishing process
 
-**4. Create visuals.**  
-I generate three to five cover variations in Midjourney, pick one, and refine it in Canva. I add the product title, a mockup of the template, and a price tag. The whole image process takes about 45 minutes.
+I publish two articles per week. Each article targets one specific buying-intent keyword, such as "best ergonomic keyboard for programmers" or "monitor arm for standing desk."
 
-**5. List and automate.**  
-I upload the file to Gumroad, write the sales page using the edited AI draft, and set the price. I connect Gumroad to Make.com so that every purchase creates a row in Notion and sends the customer a welcome email with their download link.
+Step 1: Keyword selection  
+I use a free keyword tool to find phrases with under 500 monthly searches and low competition. I ignore anything with a difficulty score above 25.
+
+Step 2: Outline generation  
+I paste the keyword into Jasper and ask for a 10-section outline. I delete sections that do not answer a buyer's question and add two sections of my own based on products I have actually used.
+
+Step 3: Drafting  
+I generate the draft section by section. I never publish raw AI text. I rewrite every introduction, add specific model numbers I can confirm, and insert at least one comparison table per article. A 1,500-word post takes me about 45 minutes from outline to publishable draft.
+
+Step 4: Images  
+I create one featured image and two in-product images with Midjourney. I use simple prompts like "ergonomic keyboard on a wooden desk, soft natural lighting, product photography, 4k." I spend no more than 10 minutes per image.
+
+Step 5: Monetization  
+I add Amazon affiliate links to every product mention. I also insert one display ad block above the fold and one at the end of the article.
+
+Step 6: Publishing  
+Zapier moves the finished Google Doc to WordPress as a draft. I schedule it for Tuesday and Thursday mornings.
 
 ## What the numbers look like
 
-A single product usually takes me six to ten hours to build from idea to listing. Once it is live, maintenance is minimal: I answer occasional support emails and refresh the cover image every few quarters. My lower-priced items sell for $12 to $25; my most expensive template is $89. Gumroad takes a percentage of each sale plus a small transaction fee, which I factor into my pricing.
+After six months of consistent publishing, the site receives roughly 12,000 page views per month. Display ads earn about $8 per 1,000 views. Affiliate commissions add another $120 to $200 per month depending on which products readers buy.
+
+That puts total monthly revenue in the $200 to $250 range. It is not life-changing money, but it covers the tool subscription and then some. The real benefit is that each article continues earning after it is published. A review I wrote last year still generates clicks every week.
 
 ## The honest limitation
 
-This is not passive from day one. The upfront work—building the product, writing the sales page, setting up automation—is real labor. AI speeds up drafting, but it does not remove the need for quality control. If you publish low-effort AI output without editing it, customers will refund and your store reputation will suffer. I treat AI as a production assistant, not a replacement for my own judgment.
+AI drafts are generic. They lack specific opinions, real-world testing, and nuanced comparisons. I spend nearly as much time editing and fact-checking as I save in initial drafting. If I skip the human rewrite, the content ranks poorly and readers do not click affiliate links. The passive part only works after the active work of editing, publishing, and waiting for search traffic to arrive.
 
-If you want to start, pick one product type, build it once, and list it. The system runs while you sleep only after you have done the work to set it up.
+## Final note
+
+Treat AI as a production

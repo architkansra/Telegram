@@ -1,45 +1,51 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Run Online Income on Autopilot
+# Building Agent Pipelines for Automated WordPress Income
 
-I run several small automated income streams, and the difference between the ones that scale and the ones that drain my time is whether I built an agent pipeline or just a script. A script does one thing. An agent pipeline chains multiple autonomous steps together so a lead, a piece of content, or a product listing moves from raw input to published output without me touching it.
+I run agent pipelines that take a keyword and turn it into a monetized WordPress draft without me writing a single paragraph. The setup is boring by design: a sequence of small, specialized agents passing structured data to each other until a post lands in my WordPress dashboard.
 
-Here is the exact architecture I use, the tools I rely on, and the one trade-off you have to accept.
+Here is how I built it, what it costs, and where it breaks.
 
-## What an Agent Pipeline Looks Like
+## What an agent pipeline is
 
-I define an agent pipeline as a sequence where each step is handled by an agent—either a language model with a specific role or a deterministic automation step—that receives input, does work, and passes structured output to the next agent.
+An agent pipeline is not one chatbot asked to "write a blog post." It is an assembly line. Agent A does research. Agent B builds an outline. Agent C drafts. Agent D edits. Agent E pushes the result to WordPress. Each agent gets a narrow job, a strict output format, and the context it needs—nothing more.
 
-My standard pipeline has four stages:
+I orchestrate mine with n8n. The language models are called through the OpenAI API. For search I use Serper. State lives in a Google Sheet. Publishing goes through the WordPress REST API.
 
-1. **Intake.** A trigger captures raw data. For me, this is usually a webhook from a form, a new row in Google Sheets, or an RSS feed item.
-2. **Research agent.** An LLM agent reads the input, searches for context, and outputs structured JSON (name, company, pain point, suggested angle).
-3. **Writer agent.** A second LLM agent takes that JSON and drafts the deliverable—an email, a blog outline, or a social post—using a voice template I saved.
-4. **Dispatch agent.** A workflow tool sends the draft to its destination: an email draft folder, a CMS, or a Slack channel for my review.
+## The pipeline I use for affiliate content
 
-## The Stack I Actually Use
+This is the exact flow I run for informational affiliate posts.
 
-I keep the stack boring so I do not spend my weekends fixing broken integrations.
+**Step 1: Trigger**
+A row gets added to a Google Sheet with a target keyword and a target affiliate program. n8n watches that sheet and starts the pipeline.
 
-- **Workflow orchestration:** n8n self-hosted on a small VPS. It handles the branching logic, API retries, and scheduling.
-- **LLM agents:** I call the OpenAI API and Anthropic API directly from n8n HTTP nodes. I assign one model to research (cheaper, faster) and a different model to writing (better tone).
-- **State and memory:** Google Sheets acts as the database. Each row is one pipeline run with columns for input, research output, draft output, and status.
-- **Delivery:** Gmail API for outreach drafts, WordPress REST API for content publishing.
+**Step 2: Research agent**
+Prompt: "Find the top five search results for [keyword]. Extract the main pain points, the common objections, and the products people mention. Output JSON with keys: pain_points, objections, products, sources."
 
-I do not use a dedicated "agent framework" like LangChain or CrewAI for production income pipelines. I found those add abstraction layers that break when an API changes. I prefer plain HTTP requests and explicit JSON schemas between steps.
+This agent costs about $0.06 per run and takes roughly 45 seconds.
 
-## A Concrete Pipeline I Run Weekly
+**Step 3: Outline agent**
+Prompt: "Using the research below, build a blog outline optimized for search intent. Include an H1, five H2s, and two H3s under each H2. Flag where an affiliate link fits naturally. Output JSON."
 
-One pipeline I use for affiliate outreach works like this:
+**Step 4: Draft agent**
+Prompt: "Write the full article based on the outline. Target 1,200 to 1,500 words. Use short paragraphs. Insert the affiliate link under the H2 where it solves the reader's problem. Do not invent statistics. Output Markdown."
 
-**Step 1:** A Google Sheet contains a list of target websites. A column marked "Status" sits empty.
+**Step 5: Editor agent**
+Prompt: "Review the draft for hallucinations, broken affiliate link placement, and readability. Rewrite any paragraph longer than three sentences. Return clean Markdown only."
 
-**Step 2:** n8n watches that sheet. When a row is added, it sends the URL to the research agent with this prompt: "Analyze this website. Return JSON with fields: site_name, niche, contact_email, content_gap, outreach_angle. If no contact email is found, set contact_email to null."
+**Step 6: Publisher**
+n8n sends a POST request to `https://mysite.com/wp-json/wp/v2/posts` with the title, content, status set to `draft`, and relevant categories. The post appears in my WordPress dashboard for review.
 
-**Step 3:** The research agent returns JSON. n8n parses it. If contact_email is null, the row is marked "Skipped" and the pipeline stops. If an email exists, the data passes to the writer agent.
+## Numbers I actually track
 
-**Step 4:** The writer agent receives the JSON and my saved outreach template. It drafts a 150-word email and returns the subject line and body.
+- Volume: 12 to 18 pipelines per day.
+- Cost per run: roughly $0.40 to $0.60 in API calls, mostly from the draft and editor agents.
+- Time from keyword to WordPress draft: under four minutes.
+- My time per post: about eight minutes to spot-check and hit publish.
+- Published rate: about 70 percent of drafts make it to live without rewriting.
 
-**Step 5:** n8n creates a draft in Gmail (not sent automatically) and updates the Google Sheet row to "Ready."
+## One honest limitation
 
-I review the drafts once a week and hit send. What used to take me four hours of manual research and writing now takes about twenty minutes of review. The cost is roughly $0.40 to $0.80 in API calls per ten leads, depending on
+The weak link is the editor agent. It catches obvious nonsense, but it misses subtle tone problems and occasionally removes affiliate links it decides look "too promotional." I cannot fully automate the publish button if I want the site to stay trustworthy, so human review stays in the loop. That trade-off means the system is semi-automated, not hands-off.
+
+If you are building this yourself, start with two agents—research and draft—and add the editor only after you see where the drafts fail. More agents mean more failure points, not more money.

@@ -1,11 +1,32 @@
 # AI agents
 
-## Building Reliable AI Agents for Long‑Term Value
+# AI Agents for Sustainable Online Earnings
 
-I design autonomous agents that handle end‑to‑end tasks in my online‑earning platform. The core pipeline runs on a modest Linux VM with 4 CPU cores, 8 GB RAM, and a single GPU. I use LangChain to chain three modules: a planner, a memory store, and an execution engine. The planner receives a concise goal description, breaks it into sub‑steps, and selects the appropriate tools. The memory store, built with Chroma, retains context across turns and holds up to 10 000 vector entries. The execution engine calls the OpenAI GPT‑4 API, sending up to 2 000 tokens per request and limiting each call to a cost of $0.12 per 1 000 tokens.
+I have built a system of autonomous AI agents that generate revenue through a variety of online channels. The setup runs on a modest cloud VM, uses Python 3.11, and leverages the OpenAI API for language tasks, LangChain for orchestration, and a PostgreSQL database to store task queues.
 
-My testing routine consists of 1 000 synthetic queries. The success rate climbs to 87 % when I include a tool‑use step that retrieves the latest pricing table from a PostgreSQL database. I measure latency with a simple timer; the average run time is 1.3 seconds, with a 95 % percentile of 2.7 seconds. The cost per full‑cycle operation averages $0.18, well within the budget for automated earnings.
+**Step 1 – Define the revenue goal**  
+I set a concrete target: $500 per month from three distinct streams – micro‑task completion, content generation for niche blogs, and automated customer support replies. Each stream is assigned its own agent.
 
-The main limitation I face is the context window of the language model, which caps the total number of tokens I can keep in memory at 8 000. When a task requires more than this, the agent must truncate earlier steps, which occasionally leads to loss of continuity. To mitigate this, I implement a sliding window that discards the least relevant history after each turn, accepting a trade‑off between recall fidelity and operational speed.
+**Step 2 – Choose the toolset**  
+- Language model: OpenAI GPT‑4 (paid per token)  
+- Orchestration framework: LangChain with a custom Python wrapper  
+- Database: PostgreSQL 15, managed on a digital‑ocean droplet  
+- Scheduler: A simple cron‑style script that triggers agents every hour
 
-Overall, the system delivers consistent performance without reliance on external calendars or news cycles, making it suitable for long‑term deployment.
+**Step 3 – Build the agents**  
+Each agent follows a three‑stage pipeline:
+
+1. **Task intake** – The scheduler pushes a JSON payload (e.g., “write a 500‑word blog post on sustainable gardening”) into a PostgreSQL table.  
+2. **Processing** – The agent pulls the payload, calls the language model via the OpenAI API, and receives a response in under 3 seconds on average.  
+3. **Delivery** – The final text is posted to a WordPress site using the REST API, or sent to a micro‑task platform via their webhook.
+
+I run five agents in parallel, each dedicated to a specific niche (e.g., “vegan recipes”, “remote work tools”). The total monthly token consumption is approximately 1.2 million tokens, costing about $24 in API fees.
+
+**Step 4 – Monitor and iterate**  
+I track three metrics in a Grafana dashboard:  
+- Tokens used per agent (average 240 k)  
+- Success rate of task completion (currently 96 %)  
+- Net profit after API and hosting costs (averaging $515)
+
+**Limitation**  
+The main trade‑off is latency versus cost: speeding up the pipeline by reducing the number of API calls lowers revenue per hour, while minimizing latency increases token usage and pushes the system toward the $24 monthly API ceiling. Balancing these factors requires constant tweaking of prompt length and batching strategy.

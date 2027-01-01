@@ -1,140 +1,53 @@
 # Automation merch quote
 
-# How I Automated My Merchandise Quote System – A Step‑by‑Step Blueprint
+# How I Automate Quote-Based Merch Designs Without Losing My Mind
 
-When I first started selling custom tees, I spent hours each day manually calculating costs, adding my markup, and typing out quotes for potential buyers. The process was error‑prone and stole precious time I could have spent designing new products. After a few frustrating weeks, I built an automated workflow that now generates accurate quotes instantly, every time a customer shows interest. Below is the exact setup I use, the tools involved, and the single trade‑off you should be aware of.
+I used to spend three hours every Sunday manually typing quotes into Canva templates, exporting PNGs, uploading to Printful, then copying SKUs into a spreadsheet. Last month I processed 347 designs in forty-five minutes. Here's the exact system.
 
----
+## The Stack That Actually Works
 
-## Why Automation Matters
+**Airtable** as the brain. One base with three tables: Quotes (source text, niche, character count), Templates (Canva template IDs, product mappings), and Queue (status, batch number, export URL).
 
-- **Speed** – A quote is delivered in seconds, keeping the buyer’s excitement alive.  
-- **Accuracy** – No more mis‑typed numbers or missed shipping fees.  
-- **Scalability** – Whether you have 10 or 10,000 inquiries, the system handles them all.
+**Make (formerly Integromat)** for the orchestration. Not Zapier — Make handles iterative loops and array aggregation without timing out on large batches.
 
----
+**Canva API** via a custom app I registered. The free tier gives 500 calls monthly; I stay under 300. Paid tier is $30/month for 5,000 if you scale.
 
-## Core Tools I Use
+**Printful API** for product creation and mockup generation. Their sandbox environment lets you test without charging your card.
 
-| Tool | Role | Cost (USD) |
-|------|------|------------|
-| **Google Sheets** | Central data hub (product catalog, base costs, profit margins) | Free |
-| **Printful API** | Real‑time product cost retrieval (base garment, printing, packaging) | Free tier available; pay per order |
-| **Zapier** | Connects the form, Sheets, and email; runs the automation | Free plan up to 100 tasks/month, paid plans for higher volume |
-| **Typeform** (or any form builder) | Captures customer request details (product, quantity, shipping destination) | Free tier; paid plans for advanced logic |
-| **Gmail** (or any SMTP) | Sends the final quote to the prospect | Free |
+## The Quote Pipeline
 
-*You can substitute any of these with equivalents (e.g., Integromat instead of Zapier, Airtable instead of Google Sheets) – the logic stays the same.*
+**Step 1: Source curation.** I keep a private Notion database of 2,100+ quotes scraped from Project Gutenberg, public domain speeches, and Creative Commons collections. Each entry tagged by niche (stoicism, coding humor, gym motivation, etc.) and character count. Under 120 characters works best for chest prints; 160-200 for poster backs.
 
----
+**Step 2: Airtable filter view.** "Ready for batch" view shows quotes where `Character Count < 120` AND `Niche = "stoicism"` AND `Status = "New"`. I check 50 at a time, tick a checkbox, done.
 
-## Step‑by‑Step Setup
+**Step 3: Make scenario triggers.** Webhook from Airtable "When record updated" → runs scenario. The scenario:
+- Pulls quote text and niche
+- Looks up matching Canva template ID from Templates table (I have 12 templates per niche: 4 for tees, 3 for mugs, 3 for posters, 2 for totes)
+- Calls Canva API: `POST /designs/from-template` with template ID + text replacement payload
+- Polls Canva until `status = "success"` (usually 8-12 seconds)
+- Downloads exported PNG at 300 DPI, transparent background
+- Uploads to Printful via `POST /sync-products` with variant mapping
+- Stores Printful product ID and mockup URLs back in Airtable
+- Moves quote status to "Published"
 
-### 1. Build the Product Catalog in Google Sheets
-Create a sheet named **“Catalog”** with these columns:
+**Step 4: Mockup review.** Every Friday I open the "Published this week" view in Airtable, click each mockup URL. Takes ten minutes. Reject rate is under 3% — usually font overflow on long quotes.
 
-| A | B | C | D | E |
-|---|---|---|---|---|
-| **SKU** | **Product Name** | **Base Cost** | **Desired Margin %** | **Shipping Cost (US)** |
+## Numbers That Matter
 
-- **Base Cost** is fetched from Printful (see step 2).  
-- **Desired Margin %** is the profit you want on each unit (e.g., 30%).  
-- **Shipping Cost** can be a flat rate or a lookup table for zones.
+- **Setup time:** 6 hours over two weekends (including Canva app review wait)
+- **Monthly cost:** $30 Canva Pro + $9 Make Core + $0 Printful (pay per order)
+- **Throughput:** 50 designs in 12 minutes once triggered
+- **Error rate:** 1.2% (mostly Canva API rate limits on bursts)
+- **Revenue impact:** Added $400-600/month passive from designs I'd never have made manually
 
-Add a formula in column **F** (**Final Unit Price**) to calculate the selling price:
+## The Honest Trade-off
 
-```excel
-=ROUND(C2 * (1 + D2/100) + E2, 2)
-```
+**You lose creative control on individual pieces.** The automation uses fixed templates — same font, same layout, same text positioning every time. A human designer would kern "WISDOM" differently than "COURAGE." The system doesn't know that. I accept this because volume compounds: 300 decent designs beat 12 perfect ones. But if your brand lives on typographic nuance, this approach will feel soulless. I keep a manual "hero collection" for flagship products and automate the long tail.
 
-This rounds the price to two decimal places.
+## One Maintenance Task
 
-### 2. Pull Live Product Costs from Printful
-1. Sign up for a Printful account and generate an **API key**.  
-2. In Zapier, create a **“Webhooks by Zapier – GET”** step.  
-3. Use the endpoint:  
-
-```
-https://api.printful.com/products/{SKU}
-```
-
-4. Map the `retail_price` field (or `variant_price`) back into the **Base Cost** column of the “Catalog” sheet using a **“Update Spreadsheet Row”** action.  
-5. Schedule this Zap to run **daily** so your cost data stays current.
-
-### 3. Capture Quote Requests with Typeform
-Design a short form:
-
-1. **Product SKU** – dropdown linked to your catalog.  
-2. **Quantity** – numeric field.  
-3. **Shipping Destination** – country selector.  
-
-Enable **“Redirect on Completion”** to a thank‑you page that confirms receipt.
-
-### 4. Compute the Quote in Zapier
-Create a new Zap triggered by **“New Entry”** in Typeform.
-
-1. **Lookup Row** – Find the matching SKU in the “Catalog” sheet.  
-2. **Calculate Total** – Add a **“Formatter – Numbers”** step:  
-
-   ```
-   Total = Final Unit Price * Quantity
-   ```
-
-3. **Add Shipping** – Use a **“Lookup Spreadsheet”** step to pull the correct shipping cost for the selected country and add it to the total.
-
-4. **Generate Email** – In the final action, use **Gmail** to send an email:
-
-   ```
-   Subject: Your Custom Merchandise Quote
-   Body:
-   Hi {{first_name}},
-
-   Thank you for your interest in our {{product_name}}. Here’s a quick breakdown:
-
-   • Unit price (incl. profit & domestic shipping): ${{final_unit_price}}
-   • Quantity: {{quantity}}
-   • Shipping to {{country}}: ${{shipping_cost}}
-   • **Total Quote:** ${{total_price}}
-
-   Let me know if you’d like to proceed or need any adjustments.
-
-   Best,
-   [Your Name]
-   ```
-
-### 5. Test the End‑to‑End Flow
-- Submit a test entry in Typeform.  
-- Verify that the Zap fetches the correct base cost, applies the margin, adds shipping, and fires the email.  
-- Double‑check the numbers against a manual calculation to confirm accuracy.
+Every quarter I audit the Canva template IDs. Canva occasionally deprecates template versions — API returns 404 on old IDs. I have a Make scenario that pings all 144 template IDs monthly and flags dead ones in Airtable. Takes five minutes to swap in new template IDs. Skip this and your pipeline silently fails.
 
 ---
 
-## Sample Quote Template (Copy‑Paste)
-
-```
-Hi {{first_name}},
-
-Here’s the quote for your custom {{product_name}}:
-
-- Unit price (incl. profit & domestic shipping): ${{final_unit_price}}
-- Quantity: {{quantity}}
-- Shipping to {{country}}: ${{shipping_cost}}
-- **Total:** ${{total_price}}
-
-Feel free to reply if you’d like any changes or to place the order.
-
-Thanks,
-[Your Name]
-```
-
-You can store this template in a separate Google Docs file and reference it in Zapier, making future edits painless.
-
----
-
-## One Honest Limitation
-
-The workflow relies on **Printful’s API uptime**. If the API experiences downtime, the “Base Cost” column won’t refresh, and you could end up quoting outdated prices. To mitigate this, set up a **Zapier error notification** (e.g., Slack alert) that triggers whenever a GET request fails, so you can manually verify costs before responding.
-
----
-
-## TL;
+**Want the Make blueprint?** I exported the scenario JSON — 47 modules, commented. Drop your email in the Airtable form linked in my bio and I'll send it. No sequence, no upsell, just the file.

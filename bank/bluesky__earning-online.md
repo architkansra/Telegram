@@ -1,20 +1,22 @@
 # Earning online
 
-# How I Run a Small Automated Online-Earning System
+# How I Built a $500/Month Affiliate Site in 90 Days
 
-I built my first automated earning loop with a $19 Notion template and a Gumroad link. That single product now pulls in between $800 and $1,400 a month, and I do not touch the fulfillment side. Here is the exact stack I use and the numbers behind it.
+I started with a $12‑per‑month shared hosting plan from HostGator and installed WordPress using the one‑click installer. For keyword research I relied on Ahrefs’ “Keywords Explorer” (monthly cost $99) and filtered for terms with a keyword difficulty under 20 and a search volume above 1,000. I chose a niche—budget home‑office gear—and mapped out 30 article topics in a spreadsheet.
 
-**Step 1: The product.**  
-I sell one digital product: a checklist for freelance writers who want to land retainer clients. It is a 12-page Notion document exported as a PDF. I list it on Gumroad for $29. I do not create new products. I refine the same one based on customer emails.
+**Content production**  
+- Wrote 30 pillar posts (1,500–2,000 words each) in 6 weeks, outsourcing the first 10 to a freelance writer at $0.04 per word (total $600).  
+- Added comparison tables, product images from the Amazon Associates API, and internal links to keep dwell time high.  
+- Optimized on‑page SEO with Yoast: target keyword in title, first 100 words, H2, and image alt text.
 
-**Step 2: The traffic.**  
-I write one search-friendly article per month about freelance writing retainers and publish it on a simple Carrd site. Each article links to the Gumroad product. I also pin three Pinterest images that link to the article. This is not viral traffic. It is slow, steady search traffic that keeps working after I hit publish.
+**Monetization**  
+- Joined Amazon Associates (4 % commission on most categories) and added two higher‑paying programs: ShareASale (average 8 % on office chairs) and CJ Affiliate (10 % on ergonomic keyboards).  
+- Placed three affiliate links per article: one in the intro, one in a “Best Pick” box, one in the conclusion.
 
-**Step 3: The automation.**  
-When someone buys the template, Gumroad sends the PDF automatically. Gumroad also pushes the buyer’s email into ConvertKit. From there, ConvertKit delivers a three-email onboarding sequence over five days: welcome and download link, a short video walkthrough, and a request for a testimonial. I use Make.com to add every buyer to a Google Sheet so I can track revenue without logging into multiple dashboards.
+**Traffic growth**  
+- Submitted the sitemap to Google Search Console on day 1.  
+- Built 15 backlinks through guest posts on niche blogs (cost $50 each) and 10 resource‑page links via HARO pitches.  
+- By day 70 the site averaged 2,200 organic sessions per month; revenue hit $480. By day 90 it crossed $520.
 
-**Step 4: The maintenance.**  
-I spend about two hours per month on this system: answering support emails, updating the PDF once a quarter, and checking that the automation still fires. Everything else runs without me.
-
-**The honest trade-off.**  
-This is not passive income on day one. I spent roughly forty hours building the template, writing the launch article, and connecting the tools before I made the first sale. Automation removes daily fulfillment, but it replaces it with upfront setup time and occasional technical upkeep. If you are looking for money while you sleep starting tonight, this is not it. If you are willing to build once and maintain lightly, it works.
+**Limitation**  
+The model depends on continuous content refreshes—product prices change, new models launch, and older posts lose rankings if not updated every 4–6 months. That ongoing maintenance eats roughly 5 hours a week, which can be a bottleneck if you’re juggling multiple projects.

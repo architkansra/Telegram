@@ -1,115 +1,107 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Monitor Web Pages for Changes Without Spending Money
+# Zero-Cost Automation: Building Production Workflows Without Paying for Tools
 
-I run a script that checks a specific product page every six hours and sends me a Telegram message when the price changes. It has been running for months, and I have not paid a cent for it. The stack is Python, GitHub Actions, and the Telegram Bot API.
+I've spent the last three years automating everything from invoice processing to social media scheduling without spending a dollar on automation platforms. No Zapier subscriptions. No n8n cloud. No Make.com bills. Here's how I do it, where it breaks, and what I'd tell my past self.
 
-Here is the exact setup I use.
+## The Stack That Costs Nothing
 
-## The tools
+**Compute:** Oracle Cloud Free Tier (4 ARM Ampere cores, 24GB RAM, 200GB block storage) — always free, not a trial. I run two Always Free instances: one for the orchestration layer, one for heavy workloads.
 
-- Python 3 with `requests` and `beautifulsoup4`
-- A GitHub repository (private or public)
-- GitHub Actions free minutes (2,000 minutes per month for private repositories, unlimited for public)
-- A Telegram bot created through @BotFather (free)
-- A chat ID to receive messages
+**Orchestration:** n8n self-hosted via Docker Compose. The community edition handles 95% of what the cloud version does. I've processed 40,000+ workflow executions on a single ARM instance without hitting resource limits.
 
-None of these require a credit card.
+**Database:** PostgreSQL on the same instance (Docker). For lighter needs, SQLite works fine — n8n supports it natively.
 
-## The script
+**Queue/Redis:** Redis container for workflow execution queue. Adds ~50MB RAM.
 
-I save this as `monitor.py` in the repository root:
+**Monitoring:** Uptime Kuma (Docker) for uptime checks, n8n's built-in execution logs for debugging.
 
-```python
-import os
-import hashlib
-import requests
-from bs4 import BeautifulSoup
+**Reverse proxy:** Caddy with automatic HTTPS via Let's Encrypt. One config file, zero maintenance.
 
-URL = os.environ.get("TARGET_URL")
-SELECTOR = os.environ.get("CSS_SELECTOR")
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
-STATE_FILE = "last_state.txt"
+Total monthly cost: $0. The Oracle account requires a credit card for verification but never charges if you stay in Always Free limits.
 
-def fetch_current_state():
-    response = requests.get(URL, timeout=30)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
-    element = soup.select_one(SELECTOR)
-    if element is None:
-        raise ValueError(f"Selector {SELECTOR} not found on page")
-    return element.get_text(strip=True)
+## A Real Workflow: Invoice → Notion → Slack → Gmail
 
-def load_last_state():
-    if not os.path.exists(STATE_FILE):
-        return None
-    with open(STATE_FILE, "r", encoding="utf-8") as f:
-        return f.read()
+This runs every weekday at 8 AM. Processes ~300 invoices/month.
 
-def save_state(content):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        f.write(content)
+**Trigger:** Cron node (0 8 * * 1-5)
 
-def send_telegram(message):
-    api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message,
-        "parse_mode": "HTML"
+**HTTP Request:** GET to my accounting API (self-hosted InvoiceNinja on the same server) with Bearer token auth. Returns JSON array of invoices with status "sent" from the last 24 hours.
+
+**Function node (JavaScript):**
+```javascript
+// Filter invoices > $500, map to Notion properties
+return items
+  .filter(item => item.json.amount > 500)
+  .map(item => ({
+    json: {
+      title: `Invoice ${item.json.invoice_number} - ${item.json.client_name}`,
+      amount: item.json.amount,
+      due_date: item.json.due_date,
+      client: item.json.client_name,
+      status: item.json.status,
+      url: `https://invoices.mydomain.com/invoices/${item.json.id}`
     }
-    requests.post(api_url, json=payload, timeout=30)
-
-def main():
-    current = fetch_current_state()
-    last = load_last_state()
-
-    if last is None:
-        save_state(current)
-        return
-
-    if current != last:
-        save_state(current)
-        message = f"<b>Change detected</b>\n{URL}\n\nNew value: {current}"
-        send_telegram(message)
-
-if __name__ == "__main__":
-    main()
+  }));
 ```
 
-The script pulls the page, extracts the text matched by a CSS selector, compares it to the last saved value, and messages me only when something actually changes. On the first run, it establishes a baseline and stays silent.
+**Notion node:** Create page in "High-Value Invoices" database. Uses Notion API token (internal integration, free).
 
-## The GitHub Actions workflow
+**Slack node:** Post to #finance-alerts channel. Message template includes amount, client, due date, link. Uses Slack Bot Token (free tier).
 
-I create `.github/workflows/monitor.yml`:
+**Gmail node:** Send summary email to me and my accountant. HTML template with table. Uses OAuth2 credentials (free).
 
-```yaml
-name: Page Monitor
+**Error handling:** Each node has "Continue On Fail" disabled. Workflow-level error trigger sends Slack DM to me with execution URL and error message.
 
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
+Execution time: 12-18 seconds. Success rate: 99.2% over 14 months.
 
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+## The Hidden Costs Nobody Mentions
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
+**Time to first working workflow:** ~6 hours for me (Docker, Caddy, n8n config, first API integration). If you've never self-hosted, budget 15-20 hours.
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests beautifulsoup4
+**Maintenance window:** 30 minutes/month average. OS updates, Docker image pulls, n8n version upgrades (breaking changes happen — v0.200+ changed webhook signatures), SSL renewal verification.
 
-      - name: Run monitor
-        env:
-          TARGET_URL: ${{ secrets.TARGET_URL }}
-          CSS_SELECTOR: ${{ secrets.CSS_SELECTOR }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CH
+**Debugging without observability:** No distributed tracing. When a webhook fails silently, you check n8n execution logs, then Docker logs, then Caddy logs, then the upstream API logs. I've spent 3-hour sessions debugging a 502 that turned out to be Oracle's network hiccup.
+
+**Single point of failure:** One ARM instance runs everything. If Oracle reclaims it (happened once in 3 years — 48 hours notice), everything stops. My recovery plan: daily n8n workflow export via cron to GitHub private repo, Docker Compose file in same repo. Restore time on new instance: ~45 minutes.
+
+**No team collaboration:** n8n community edition has no RBAC, no shared workspaces, no audit logs. I'm the only editor. If you need multiple people editing workflows, this approach fails.
+
+## When to Pay Instead
+
+I'd pay for Zapier/Make/n8n Cloud if:
+- Team > 1 person needs to edit workflows
+- You need SOC2/ISO compliance (self-hosted on Oracle doesn't give you certificates)
+- Workflow volume > 100k executions/month (ARM instance hits CPU limits)
+- You can't afford 45-minute recovery time
+- You need built-in retry logic with exponential backoff (n8n community has basic retry, but no dead-letter queue)
+
+## The One Limitation I Accept
+
+**No managed queue persistence.** If the n8n container restarts mid-execution (Oracle host maintenance, OOM kill, my bad deploy), in-flight workflows vanish. No resume. No replay. For my invoice workflow, this means ~2 invoices/month might not get posted to Notion/Slack until the next cron run. I catch them manually. For critical financial data, I'd architect differently — but for 90% of my automations, this loss rate is acceptable.
+
+## Start Here This Weekend
+
+1. Create Oracle Cloud account → provision 2x ARM Always Free instances
+2. SSH in → `curl -fsSL get.docker.com | sh` → `usermod -aG docker $USER`
+3. `git clone` my starter repo (Docker Compose: n8n, Postgres, Redis, Caddy, Uptime Kuma)
+4. Point a subdomain to instance IP → Caddy handles HTTPS automatically
+5. Access n8n at `https://auto.yourdomain.com` → set admin password
+6. Build your first workflow: HTTP Request → Function → Slack
+
+The repo structure I use:
+```
+.
+├── docker-compose.yml
+├── caddy/
+│   └── Caddyfile
+├── n8n/
+│   ├── Dockerfile (custom: adds wait-for-it.sh for DB readiness)
+│   └── .env (DB credentials, N8N_ENCRYPTION_KEY)
+└── scripts/
+    └── backup-workflows.sh (cron: 0 2 * * *)
+```
+
+Three years in, this stack has saved me roughly $18,000 in Zapier Team plan costs. The trade-off is mine to carry: I am the on-call engineer, the DBA, the security patcher, and the only person who knows how it works. For a solo practitioner, that's a feature. For a team, it's a liability.
+
+Choose accordingly.

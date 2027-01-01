@@ -1,55 +1,43 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems That Run Without Me
+# Building a Passive Income System That Runs Without Daily Attention
 
-I spent three years trading hours for dollars before I built my first system that paid me while I slept. It was not magic. It was a $17 digital checklist hosted on Gumroad, delivered automatically after purchase, and promoted through a five-email sequence in ConvertKit. The first month it made $84. The second month it made $312. That was the moment I understood the difference between active income and a system.
+I spent eighteen months building systems that claimed to earn money while I slept. Most of them broke within the first month. The ones that survived share a specific structure: a digital product priced between nineteen and forty-nine dollars, a checkout tool that handles delivery and taxes automatically, and a small library of search-focused articles that bring in visitors without paid ads.
 
-Here is how I built three systems, the exact tools I use, and the trade-off no one mentions upfront.
+Here is the system I run, with the exact tools and numbers I use.
 
-## System One: The Digital Product Funnel
+## Step one: Pick a narrow, expensive problem
 
-I create one reusable asset—a template, a checklist, or a short guide—and sell it repeatedly without holding inventory or shipping anything.
+I do not try to teach people how to make money online. That market is too crowded and too noisy. Instead, I look for a specific task that takes someone three to five hours to complete manually and costs them real money if they get it wrong. Examples include calculating freelance tax estimates, organizing rental property expenses, or building a client onboarding checklist for photographers.
 
-**Tools I use:** Gumroad for delivery and payments, ConvertKit for email automation, and Carrd for a simple landing page.
+The product must solve one problem completely. If it solves five problems, it becomes a course, and courses require support. I want a spreadsheet, a template, or a small software tool that a customer downloads once and uses forever.
 
-**Steps:**
-1. Pick a specific problem I have already solved for myself or a client.
-2. Build the product in Google Docs or Canva, then export it as a PDF.
-3. Write a landing page with one headline, three bullet points, and a buy button.
-4. Connect Gumroad to ConvertKit so every buyer enters a five-email welcome sequence that teaches them how to use the product.
-5. Drive traffic with evergreen blog posts or Pinterest pins that answer the same problem the product solves.
+## Step two: Build the product before the audience
 
-**Numbers:** I price most digital products between $17 and $47. A typical funnel converts around 2% of landing page visitors into buyers. With 500 monthly visitors, that is roughly ten sales, or $170 to $470 per month from one product.
+I build the product first, then write the content that leads to it. My first product was a Notion template for tracking contractor invoices. It took me twelve hours to build and price at twenty-nine dollars. I did not have an email list. I did not have social media followers. I had one product and three articles targeting long-tail search phrases like "how to track 1099 payments" and "freelancer invoice template Notion."
 
-## System Two: Dividend Index Funds
+## Step three: Set up the automated checkout
 
-This is the slowest system, but it requires the least ongoing maintenance once it is running.
+I use Lemon Squeezy as the merchant of record. It collects sales tax, delivers the file immediately after purchase, and deposits the money into my bank account. I connect it to a simple landing page built in Carrd. The entire stack costs less than thirty dollars per month in combined fees, and there is no inventory to ship.
 
-**Tools I use:** A low-cost brokerage account and a total stock market index fund (I use Vanguard’s VTI, though any broad-market fund works).
+When someone buys, they receive an automatic download link. I do not touch the order. I do not answer setup questions because the product includes a one-page PDF with instructions.
 
-**Steps:**
-1. Open a brokerage account and link a bank account.
-2. Set up an automatic monthly transfer—even $100 works to start.
-3. Direct that money into the index fund and turn on automatic dividend reinvestment.
-4. Leave it alone. Do not check the price daily.
+## Step four: Write search content that converts
 
-**Numbers:** Broad-market index funds have historically paid annual dividend yields between 1% and 2%. It is not get-rich-quick money, but it is cash that arrives in the account without me writing a single email or building a landing page.
+I write eight to twelve articles per product. Each article targets a specific question someone types into a search engine. I do not write opinion pieces. I write how-to guides with screenshots and step numbers.
 
-## System Three: The Niche Affiliate Content Site
+Inside each article, I place one product link. I do not use pop-ups. I do not use countdown timers. I rely on the article matching the search intent, and the product solving the exact problem the reader just read about.
 
-I write evergreen guides that solve specific problems and include affiliate links to tools I actually use.
+My conversion rate from article visitor to buyer sits between one and two percent. That means if an article brings in five hundred visitors in a month, I can expect five to ten sales. At twenty-nine dollars per sale, that is one hundred forty-five to two hundred ninety dollars from a single article.
 
-**Tools I use:** WordPress for the site, Amazon Associates and ShareASale for affiliate programs, and Ubersuggest for keyword research.
+## Step five: Add email follow-up without manual work
 
-**Steps:**
-1. Choose a narrow topic where people spend money (for example, home coffee gear or small-business accounting software).
-2. Publish 20 to 30 detailed guides answering specific questions, such as “best grinder for espresso under $100.”
-3. Insert affiliate links naturally inside the recommendations.
-4. Link the guides to each other so visitors stay on the site longer.
-5. Check affiliate dashboards monthly to see which links earn clicks.
+I use ConvertKit to capture email addresses through a simple lead magnet: a free checklist related to the paid product. After someone opts in, they receive a three-email sequence over the following days. The first email delivers the free checklist. The second shares a case study of someone using the paid product. The third offers a ten percent discount that expires after forty-eight hours.
 
-**Numbers:** A modest site with 1,000 monthly visitors and a 3% affiliate click-through rate might generate 30 clicks. If the average commission is $8, that is $240 per month from content written once.
+This sequence runs automatically. I wrote it once. It sends to every new subscriber regardless of when they join.
 
-## The Honest Limitation
+## One honest limitation
 
-None of these systems are passive at the start. The trade-off is front-loaded labor: I spent roughly 40 hours building the first digital funnel before it made its first dollar. “Passive” means the income continues after
+The traffic depends entirely on search engine rankings. If an algorithm change moves an article from position three to position ten, revenue from that article can drop by eighty percent overnight. I cannot control the ranking, and I cannot force a search engine to send visitors. I mitigate this by owning the email list, but the initial discovery still comes from a source I do not own.
+
+## What
