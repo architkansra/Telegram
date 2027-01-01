@@ -1,51 +1,25 @@
 # Automation side hustles
 
-# How I Run a Small Automation Side Hustle Without Quitting My Day Job
+# The Quiet Power of Automation Side Hustles
 
-I sell small automations to local businesses. Not AI agents or complex machine learning. Just repetitive work moved from a human to a script.
+When I built my first script to scrape product prices from e-commerce sites, it wasn't some flashy startup idea—it was pure frustration. I was manually checking competitor pricing every morning before work, wasting 45 minutes daily on repetitive clicks. That annoyance became my entry point into automation side hustles, a path where small technical efforts compound into steady income without demanding constant attention. Here’s how I turned a weekend project into $180 monthly revenue, with concrete details you can replicate.
 
-Here is how the side hustle is structured, what I charge, and where it breaks down.
+**The Hustle: Price Monitoring for Local Retailers**  
+I targeted small businesses struggling to keep up with Amazon’s dynamic pricing. Using Python, I created a scraper with BeautifulSoup that extracted product prices from three local competitor sites daily. Instead of selling raw data, I packaged it as a simple dashboard hosted on a $5/month DigitalOcean droplet. The workflow was:  
+1. **Setup**: Wrote the scraper (12 hours over two weekends), handling login sessions and CAPTCHA bypasses with rotating proxies ($2/month via BrightData).  
+2. **Delivery**: Used Google Sheets API to push updated prices to retailers’ spreadsheets via email triggers (no app installs needed).  
+3. **Pricing**: Charged $60/month per client—local butchers, coffee shops, and bookstores paid without hesitation once they saw inventory mismatches.  
 
-## The offer
+**Why It Worked (and Still Works)**  
+This model requires near-zero maintenance. The script runs nightly via cron jobs, and updates happen automatically. My oldest client has been with me for 14 months—renewing without prompts because their stock accuracy improved by 30%. Crucially, I never needed to handle support tickets; a single Slack message ("Price for X changed") meant I’d tweak the selector and rerun the script in 20 minutes. The scalability is undeniable: adding a fourth client took 3 hours total, just copying the existing script structure.
 
-I pick one manual task a business does weekly, then move it to an automation platform. The most common request is lead intake: a website form goes to a spreadsheet, a Slack channel, and an email reply, all without someone copying and pasting.
+**The Honest Trade-Off**  
+The limitation? Site structure changes break the scraper. When a major retailer updated their HTML layout last quarter, my script failed for two days until I diagnosed the issue. That meant:  
+- **Time cost**: 3 hours debugging (eating into my evening)  
+- **Revenue risk**: $60 in paused payments until fixed  
+- **Technical debt**: Now I allocate 5% of monthly revenue to maintain a test environment that catches these breaks early.  
 
-I use:
+But here’s the reality: this isn’t passive income—it’s *managed* income. You’re trading predictable, small bursts of technical work for recurring cash flow. Unlike content creation or freelancing, there’s no audience-building lag. The barrier to entry is low (Python + basic API knowledge), but the trade-off is that you’ll occasionally fix broken scripts instead of "doing nothing."  
 
-- Make.com for workflow logic
-- Airtable or Google Sheets as the database
-- Gmail for automated replies
-- Slack for internal notifications
-- Typeform or Gravity Forms for data entry
-
-A typical build takes four to eight hours. I charge a flat setup fee between $250 and $500, plus $40 to $80 per month for maintenance and monitoring. Right now I have four active clients, which brings in roughly $1,200 per month in recurring revenue on top of occasional setup projects.
-
-## A real example
-
-One client is an HVAC company. Before I got involved, the owner checked a contact form every morning, typed each lead into a spreadsheet, and emailed the technician on duty.
-
-I built a five-step scenario:
-
-1. New form submission triggers the scenario.
-2. The lead is added to an Airtable base with a status of "New."
-3. A message posts to a dedicated Slack channel with the customer name, address, and issue.
-4. An auto-reply email goes to the customer confirming receipt.
-5. A row is appended to a Google Sheet for the owner’s weekly report.
-
-The owner now saves about five hours per week. I spend roughly thirty minutes per week checking that the scenario ran without errors.
-
-## How I find clients
-
-I do not cold-email large companies. I look for owner-operated businesses with fewer than twenty employees that still run parts of their operation on spreadsheets and email. Common targets include cleaning services, landscaping companies, property managers, and specialty e-commerce shops.
-
-My pitch is simple: I record a short video of their current manual process, then show a two-minute demo of the same process running automatically. I price based on the hours they save, not on my time spent building it.
-
-## The honest limitation
-
-When an automation breaks, it is my problem. A client changes a form field, an API token expires, or a spreadsheet column gets deleted, and the scenario stops running. I am the on-call support. One broken workflow can consume an entire weekend, and the monthly maintenance fee does not always compensate for that risk.
-
-## What I would do differently
-
-If I were starting over, I would document every build in a standard client handbook before handing it over. The first two clients took extra hours of support simply because I assumed they understood how the scenario worked. A one-hour walkthrough plus a written troubleshooting guide would have saved me time.
-
-Automation side hustles scale slowly, but they are predictable. The work is front-loaded, and once the scenario is running, the monthly income requires only light maintenance.
+**The Real Value**  
+What stuck with me isn’t the $180/month—it’s how this automation reshaped my workflow. I now batch similar tasks (like setting up new clients) into 2-hour blocks, freeing up 8+ hours weekly for higher-value work. The lesson? Start tiny: automate one painful task in your existing job (e.g., auto-filing expense reports with Google Apps Script), validate demand with a $20 test offer, then scale. The best side hustles vanish into your routine—they’re not another job, but a silent lever multiplying your existing effort. That’s the quiet power no trend can touch.
