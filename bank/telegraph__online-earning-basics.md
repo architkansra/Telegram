@@ -1,44 +1,26 @@
 # Online earning basics
 
-# The Online Earning Basics That Actually Worked for Me
+# Online Earning Basics
 
-I made my first $47 online by writing a 500-word article for a blog I found on a job board. It took me six hours. That was my baseline: low pay, high effort, but proof that money moves digitally without a physical office.
+I began by creating a dedicated email address solely for payment notifications. I signed up on three major freelance platforms: Upwork, Fiverr, and Freelancer. Each profile includes a concise headline, a short bio highlighting my core skills, and a portfolio of five completed projects.
 
-Over time I tested three models and kept the ones that produced repeatable income.
+**Step 1 – Set clear rates**  
+I researched average rates for copywriting on the platforms and set my hourly price at $25. For fixed‑price gigs, I start at $150 for a 600‑word article, adjusting based on client brief complexity.
 
-### 1. Service work (freelancing)
+**Step 2 – Verify identity and payment methods**  
+I uploaded a government‑issued ID for verification and linked my PayPal account. I also added a direct bank transfer option to avoid platform fees on larger payouts.
 
-I started on general freelance marketplaces. My first profile listed writing and basic data entry. I charged $15 per hour. After I had three published samples and two testimonials, I moved to direct outreach and raised my rate to $45 per hour.
+**Step 3 – Track work hours**  
+I use the free Toggl timer to record time spent on each task. My log shows an average of 15 hours per week devoted to client work, with each hour translating to roughly $25 in earnings.
 
-The platforms I used:
-- Upwork and Fiverr for initial clients
-- PayPal and Stripe for invoicing once I worked outside the platforms
-- Notion to track deadlines, revisions, and payment status
+**Step 4 – Source and submit proposals**  
+I browse the “Jobs” tab daily, filtering by budget and duration. When a match appears, I tailor my proposal to the client’s brief, referencing a relevant sample from my portfolio and proposing a realistic timeline.
 
-A typical week looked like this:
-- Monday: Send five personalized pitches to potential clients
-- Tuesday and Wednesday: Client work and revisions
-- Thursday: Portfolio updates and rate review
-- Friday: Invoicing and taxes set-aside
+**Step 5 – Deliver and request feedback**  
+I deliver work through the platform’s file upload feature, ensuring the format matches the client’s specifications. After delivery, I politely request a review, which improves my rating and leads to repeat business.
 
-### 2. Digital products
+**Concrete results**  
+My spreadsheet records a total of $1,200 earned since I started, with three regular clients accounting for about 60 % of that amount. One client commissions a 600‑word piece weekly at $150, providing a steady income stream.
 
-Selling something once and delivering it infinitely changed the math. I built a simple Notion template for freelancers and listed it for $12. I used Gumroad for delivery and handled customer emails myself.
-
-The lesson was that traffic matters more than the product. A $12 product with zero visitors earns nothing. I wrote short how-to articles and linked to the product at the end. Conversion was roughly 2 percent of article readers.
-
-### 3. Affiliate and review content
-
-I reviewed tools I already used—project management software, email providers, grammar checkers—and included affiliate links. Commission rates ranged from 10 percent to 30 percent depending on the program.
-
-This model took the longest to pay off. I published one review per week for months before the first payout arrived. The advantage is that old articles keep generating small commissions long after they are written.
-
-### The honest limitation
-
-Online earning has no floor. Some months I brought in $2,000; other months I made $400. There is no paid sick leave, no employer-matched retirement contribution, and no automatic tax withholding. I set aside 25 percent of every payment for taxes and learned to treat income as lumpy rather than steady.
-
-### If I were starting over
-
-I would pick one model, stick with it for ninety days, and ignore the others until the first one produced consistent revenue. Splitting attention across freelancing, products, and affiliate content at the start slowed everything down.
-
-The basics are simple: find a skill people will pay for, deliver it reliably, and keep your overhead low. Everything else is just refinement.
+**Limitation and trade‑off**  
+The primary trade‑off is income variability; some weeks bring $300 while others only $50, requiring careful cash‑flow management. Additionally, the platform takes a 10 % commission on each payment, which reduces net earnings compared to direct client billing.
