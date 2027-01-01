@@ -1,120 +1,190 @@
 # AI agent workflows
 
-# Designing AI Agent Workflows that Scale
+# Building AI Agent Workflows That Actually Get Things Done
 
-I’ve spent the last few years building AI‑powered agents for a range of businesses—from automating customer support tickets to generating product descriptions at scale. The most common mistake I see is treating an agent as a single “magic button” and then hoping it will handle everything. In practice, a robust workflow is the backbone that lets the agent thrive, keep costs predictable, and stay maintainable as new features creep in.
-
-Below is a step‑by‑step blueprint I use when creating an agent workflow that actually works for production workloads. Each step is anchored in real tools, measurable metrics, and a candid note on what can go wrong.
+I’ve spent the past few years designing and tweaking AI agent workflows for a handful of clients who want to automate repetitive tasks, analyze data, or even create content. The core idea is simple: break a complex problem into a chain of smaller, well‑defined actions, let an LLM orchestrate those actions, and then wrap everything in a robust error‑handling layer. Below, I share a concrete, step‑by‑step recipe that you can adapt to almost any domain—whether you’re a data analyst, a product manager, or a solo developer.
 
 ---
 
-## 1. Define the Agent’s Core Responsibility
+## 1. Define the Problem and the Success Criteria
 
-### What to Do
-- **Scope the task**: Write a one‑sentence job description.  
-  *Example*: “Generate 5‑sentence product summaries for a catalog of 10,000 items.”
-- **Quantify volume**: How many requests per hour?  
-  *Example*: 200 requests/hour.
-- **Set success metrics**: Accuracy, latency, cost.  
-  *Example*: < 2 s average latency, < $0.01 per request, > 90 % human‑reviewed quality.
+Before you write any code, answer these three questions:
 
-### Why It Matters
-A well‑scoped job keeps the rest of the workflow focused and ensures you can measure performance without guessing.
+| Question | Why it matters | How to answer it |
+|----------|----------------|------------------|
+| **What is the goal?** | The workflow only succeeds if it reaches a clear endpoint. | Write a one‑sentence mission statement. |
+| **What are the inputs?** | The agent must know exactly what data it starts with. | List the data sources, file formats, and any credentials needed. |
+| **What counts as success?** | You need an objective metric to stop the loop. | Define a boolean flag, a score threshold, or a file‑generation check. |
 
----
-
-## 2. Choose the Right LLM & Prompt Strategy
-
-| Tool | Strength | Typical Token Cost | Notes |
-|------|----------|--------------------|-------|
-| OpenAI GPT‑4 Turbo | Fast, cheap | ~$0.001 per 1 k tokens | Great for text generation |
-| Claude 3.5 Sonnet | Strong reasoning | ~$0.003 per 1 k tokens | Better for multi‑step reasoning |
-| Gemini 1.5 Flash | Balanced | ~$0.0015 per 1 k tokens | Good for image‑to‑text tasks |
-
-### Prompt Design Checklist
-1. **Explicit instructions**: “Write a concise 5‑sentence summary.”  
-2. **Few‑shot examples**: Include 2–3 labeled examples.  
-3. **Token budget**: Aim for < 200 tokens prompt + < 400 tokens response.  
-4. **Post‑prompt filtering**: Add a “stop” token or a validation regex.
-
-### Trade‑Off
-Higher‑quality models (Claude, Gemini) cost more per token; if your volume is high, the cost can dominate unless you keep token usage tight.
+> **Trade‑off:** A too‑broad goal (e.g., “improve sales”) forces the agent to make many decisions that are hard to audit. Keep the scope tight.
 
 ---
 
-## 3. Build an Orchestrated Pipeline
+## 2. Sketch the Action Map
 
-A typical workflow looks like:
+Think of the workflow as a flowchart where each node is an *action* the LLM can call. Use a tool like **draw.io** or **Lucidchart** to make it visual. For example, a data‑cleaning agent might have:
 
-1. **Trigger** – HTTP request, queue message, or scheduled cron job.  
-2. **Pre‑processing** – Clean input, truncate to token limit, add context.  
-3. **LLM Call** – Pass prompt, receive raw text.  
-4. **Post‑processing** – Validate format, run regex checks, trim whitespace.  
-5. **Quality Assurance** – Run a lightweight rule‑based filter or a secondary LLM pass for sanity.  
-6. **Persist** – Store result in a database or file store.  
-7. **Feedback Loop** – Log user edits or rejections for future fine‑tuning.
+1. **Load Data** – read CSV from S3.
+2. **Validate Schema** – ensure required columns exist.
+3. **Impute Missing Values** – fill NaNs with median.
+4. **Normalize Columns** – scale numeric features.
+5. **Export Cleaned File** – write to S3.
 
-**Tool Stack (example)**  
-- **Orchestration**: AWS Step Functions or Azure Durable Functions.  
-- **Storage**: DynamoDB for key/value, S3 for large blobs.  
-- **Monitoring**: Prometheus + Grafana for latency, Sentry for errors.
+Each action should have:
 
----
-
-## 4. Implement Rate Limiting & Cost Controls
-
-| Layer | Strategy | Tool |
-|-------|----------|------|
-| API | Token bucket per API key | Redis |
-| Workflow | Max concurrent workers | Kubernetes HPA |
-| Billing | Daily budget alerts | Cloud Billing API |
-
-- **Set a hard ceiling**: If cost > $5/day, pause the pipeline.  
-- **Graceful degradation**: Fallback to a cheaper model or cache results when load spikes.
+- **Name** (human‑readable, e.g., `load_data`).
+- **Parameters** (JSON schema).
+- **Return type** (JSON or file path).
 
 ---
 
-## 5. Add a Human‑in‑the‑Loop (HITL) Check
+## 3. Build the Action Library
 
-Even the best prompt can misfire. For high‑stakes tasks:
+Create a Python package that exposes the actions as functions. Here’s a minimal example:
 
-1. **Flag**: Mark outputs that exceed a confidence threshold.  
-2. **Queue**: Push flagged items to a review queue (e.g., a Slack channel or a custom UI).  
-3. **Track**: Store reviewer decisions in a feedback table.
+```python
+# actions.py
+import pandas as pd
+import boto3
+from botocore.exceptions import ClientError
 
-**Result**: You can later retrain or adjust prompts based on real‑world corrections.
+s3 = boto3.client("s3")
+
+def load_data(bucket: str, key: str) -> str:
+    """Download CSV from S3 and return local path."""
+    local_path = f"/tmp/{key.split('/')[-1]}"
+    try:
+        s3.download_file(bucket, key, local_path)
+    except ClientError as e:
+        raise RuntimeError(f"S3 error: {e}")
+    return local_path
+
+def validate_schema(file_path: str, required_columns: list) -> bool:
+    df = pd.read_csv(file_path)
+    missing = set(required_columns) - set(df.columns)
+    if missing:
+        raise ValueError(f"Missing columns: {missing}")
+    return True
+
+def impute_missing(file_path: str) -> str:
+    df = pd.read_csv(file_path)
+    for col in df.select_dtypes(include="number").columns:
+        df[col].fillna(df[col].median(), inplace=True)
+    cleaned_path = file_path.replace(".csv", "_cleaned.csv")
+    df.to_csv(cleaned_path, index=False)
+    return cleaned_path
+
+def normalize_columns(file_path: str) -> str:
+    df = pd.read_csv(file_path)
+    numeric = df.select_dtypes(include="number")
+    df[numeric.columns] = (numeric - numeric.mean()) / numeric.std()
+    normalized_path = file_path.replace(".csv", "_norm.csv")
+    df.to_csv(normalized_path, index=False)
+    return normalized_path
+
+def export_cleaned(bucket: str, key: str, file_path: str) -> str:
+    try:
+        s3.upload_file(file_path, bucket, key)
+    except ClientError as e:
+        raise RuntimeError(f"S3 upload failed: {e}")
+    return f"s3://{bucket}/{key}"
+```
+
+> **Honest limitation:** The library assumes you have IAM permissions and the appropriate AWS SDK installed. If you’re on a bare‑metal server, you’ll need to embed credentials securely.
 
 ---
 
-## 6. Continuous Monitoring & Retraining
+## 4. Create the Prompt Template
 
-| Metric | Target | Alert |
-|--------|--------|-------|
-| Latency | < 2 s | 3× median |
-| Accuracy | > 90 % | 5 % drop |
-| Cost per request | <$0.01 | > $0.02 |
+The LLM needs a clear instruction set. A good template follows the **“Plan → Execute → Verify”** pattern:
 
-- **Automate retraining**: Every 10 k reviews, fine‑tune the prompt or the model weights.  
-- **Version control**: Store each prompt and model checkpoint in Git.  
-- **Rollbacks**: Keep a “last good” version to revert if a new prompt introduces regressions.
+```text
+You are an AI orchestrator. Your task: {task_description}
+
+You have access to the following tools:
+{tool_list}
+
+Follow these steps:
+1. Plan the sequence of tool calls.
+2. Execute each call with the proper arguments.
+3. After each call, verify the output.
+4. If a step fails, retry up to 2 times before aborting.
+
+Return a JSON object:
+{
+  "status": "success" | "failed",
+  "details": "...",
+  "final_output": ...
+}
+```
+
+Inject the `tool_list` by serializing the function signatures:
+
+```python
+tool_list = """
+load_data(bucket: str, key: str) -> str
+validate_schema(file_path: str, required_columns: list) -> bool
+impute_missing(file_path: str) -> str
+normalize_columns(file_path: str) -> str
+export_cleaned(bucket: str, key: str, file_path: str) -> str
+"""
+```
 
 ---
 
-## 7. Document Everything
+## 5. Set Up the Orchestrator
 
-- **Prompt**: Store the exact prompt string and token budget.  
-- **Pipeline diagram**: A simple flowchart in Markdown or Mermaid.  
-- **Cost model**: A table showing expected spend per volume.  
-- **Limitations**: One honest caveat—LLM outputs can drift over time as the model’s knowledge cutoff changes. Periodic re‑validation is essential.
+Using the **OpenAI API** (or any LLM provider that supports function calling), wire everything together:
+
+```python
+import openai
+import json
+from actions import *
+
+# Load your API key from env or secrets manager
+openai.api_key = "..."
+
+def orchestrate(task_description, input_params):
+    # Build the function definitions
+    functions = [
+        {"name": "load_data", "parameters": {"type": "object",
+            "properties": {"bucket": {"type": "string"},
+                           "key": {"type": "string"}}}},
+        # … repeat for each action …
+    ]
+
+    # Create the chat completion
+    response = openai.ChatCompletion.create(
+        model="gpt-4o",
+        messages=[{
+            "role": "system",
+            "content": "You are an AI orchestrator that calls tools."
+        }, {
+            "role": "user",
+            "content": f"{task_description}\nInput: {json.dumps(input_params)}"
+        }],
+        functions=functions,
+        function_call="auto",
+    )
+
+    # Handle function calls
+    message = response["choices"][0]["message"]
+    if message.get("function_call"):
+        func_name = message["function_call"]["name"]
+        args = json.loads(message["function_call"]["arguments"])
+        # Dynamically call the Python function
+        result = globals()[func_name](**args)
+        # Return the result back to the LLM for verification
+        # (you can loop this as needed)
+        return result
+    else:
+        return message["content"]
+```
 
 ---
 
-## 8. One Honest Limitation
+## 6. Add Robust Error Handling
 
-**Model Drift**: Even if you lock in a model version, the underlying dataset can evolve (e.g., new slang, product updates). A prompt that was perfect a month ago may start misinterpreting new terms. The remedy is continuous monitoring and periodic prompt refreshes, which adds maintenance overhead.
-
----
-
-## Wrap‑Up
-
-A well‑engineered AI agent workflow is a disciplined blend of clear job definition, cost‑aware LLM selection, robust orchestration, human oversight, and vigilant monitoring. By following these concrete steps and keeping an eye on the one trade‑off above, you can build agents that deliver reliable value—no matter when someone reads this article.
+1. **Retries** – wrap each function call in a `try/except` and retry a fixed number of times.
+2. **Timeouts** – set a maximum execution time per step (e.g., 30 s).
+3. **Logging** – log every tool call, arguments
