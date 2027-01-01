@@ -1,42 +1,60 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
+# Building Zero-Cost Automations That Actually Run
 
-I built my first automation because I was tired of copying data between a spreadsheet and an email client by hand. The cheapest commercial tool wanted fifteen dollars a month for a single two-step workflow. I refused to pay it, so I spent a weekend wiring together free tools instead. That setup has been running unattended for years, and it cost nothing to deploy.
+I stopped paying for automation when my monthly bill hit $47 for a workflow that ran twice a week. The tasks were simple: move an email attachment, rename it, and post a message to a team chat. I was paying a subscription for something a free script could do overnight. That was the moment I rebuilt my stack with tools that charge nothing, and I have not looked back.
 
-Here is the stack I actually use, the exact steps I followed, and the one trade-off you should know about before you start.
+Zero-cost automation means the software is free and the infrastructure costs nothing to operate. It does not mean "free trial" or "free forever until you hit ten tasks." I only use services with a permanent free tier or self-hosted options that run on hardware I already own.
 
-## The tools I rely on
+My core stack consists of four pieces:
 
-I run everything on hardware I already owned: an old laptop running Linux and a free GitHub account. No credit card, no trial countdown, no usage dashboard that nags you to upgrade.
+- **Google Apps Script** for triggers and Gmail/Drive actions. It runs on Google's servers, requires no credit card, and costs nothing for personal accounts.
+- **n8n** self-hosted via Docker for visual workflows that connect more than two apps. The software is free; you supply the computer.
+- **GitHub Actions** for scheduled checks and repository-based tasks. The free tier includes enough monthly minutes for personal automations.
+- **Telegram Bot API** for notifications. Creating a bot through BotFather is free, and messaging yourself is free.
 
-**n8n (self-hosted)**
-I run n8n in a Docker container on the laptop. It handles the visual workflow builder: trigger on a new file in a folder, parse the contents, send an HTTP request, write to a Google Sheet via the Sheets API. Because I self-host it, there is no per-task pricing. The only limit is my laptop’s RAM and uptime.
+Here is one automation I run myself. It watches a Gmail label called `Invoices`, saves any attachment to Google Drive, logs the filename in a Sheet, and sends me a Telegram alert.
 
-**GitHub Actions**
-For jobs that need to run on a schedule without keeping a laptop awake, I use GitHub Actions on a private repository. The free tier includes a fixed number of minutes per billing period for private repos, which is enough for my light workflows: a daily check of a public API, a nightly backup of a database, and a weekly report compiled into a Markdown file.
+### Step 1: Label the mail
+In Gmail, create a filter that applies the label `Invoices` to messages from your vendors or containing the word "invoice." Test it manually with one email first.
 
-**Google Apps Script**
-When the workflow touches Google Workspace, I write a small Apps Script bound to a Sheet. It triggers on form submission or on a time-driven trigger, copies rows to another tab, and sends an email. It runs on Google’s infrastructure, so I do not manage a server at all.
+### Step 2: Create the script
+Go to `script.new`, create a new project, and paste this code:
 
-**Shell scripts and cron**
-For anything local—renaming files, resizing images, moving logs—I write a Bash script and schedule it with cron. Zero dependencies beyond the operating system.
+```javascript
+function processInvoices() {
+  var label = GmailApp.getUserLabelByName('Invoices');
+  var threads = label.getThreads();
+  var folder = DriveApp.getFolderById('YOUR_DRIVE_FOLDER_ID');
+  var sheet = SpreadsheetApp.openById('YOUR_SHEET_ID').getSheets()[0];
 
-## A concrete workflow I run every day
+  for (var i = 0; i < threads.length; i++) {
+    var messages = threads[i].getMessages();
+    for (var j = 0; j < messages.length; j++) {
+      var attachments = messages[j].getAttachments();
+      for (var k = 0; k < attachments.length; k++) {
+        var file = attachments[k];
+        folder.createFile(file);
+        sheet.appendRow([new Date(), messages[j].getFrom(), file.getName()]);
+        sendTelegram('Saved: ' + file.getName());
+      }
+    }
+    label.removeFromThread(threads[i]);
+  }
+}
 
-Every morning, a script pulls a CSV export from a vendor’s FTP server, validates that it has exactly twelve columns, and flags any row where the total column is negative. If it finds errors, it posts a message to a private Slack channel via an incoming webhook. If the file is clean, it appends the rows to a master spreadsheet and emails me a one-line summary.
+function sendTelegram(text) {
+  var token = 'YOUR_BOT_TOKEN';
+  var chatId = 'YOUR_CHAT_ID';
+  var url = 'https://api.telegram.org/bot' + token + '/sendMessage?chat_id=' + chatId + '&text=' + encodeURIComponent(text);
+  UrlFetchApp.fetch(url);
+}
+```
 
-Here is the step-by-step:
+Replace `YOUR_DRIVE_FOLDER_ID` with the ID from your Drive folder URL, `YOUR_SHEET_ID` with the ID from your Google Sheet URL, and insert your Telegram bot token and chat ID.
 
-1. **Set up the trigger.** In n8n, I added an FTP node configured to poll a specific directory every fifteen minutes. It downloads only files newer than the last run timestamp.
-2. **Validate the data.** A Function node reads the CSV, splits it by line, and checks column count. If a row is malformed, it throws an error that stops the workflow and sends an alert.
-3. **Transform and load.** A second Function node maps the vendor’s column names to my internal schema. An HTTP Request node POSTs the cleaned rows to a Google Apps Script web app that writes them to a Sheet.
-4. **Notify.** If the HTTP Request returns a 200, an Email node sends me a summary with the row count. If it fails, a Slack node posts the error message.
+### Step 3: Get a Telegram bot
+Message BotFather on Telegram, run `/newbot`, and save the API token. Then message your new bot once and visit `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser to find your chat ID in the JSON response.
 
-The whole workflow processes about 200 rows per run and takes under ten seconds. I have not touched it manually in eighteen months.
-
-## Where I draw the line on “zero cost”
-
-Nothing is truly free. The laptop draws electricity, and if it loses power, the n8n container stops. I mitigate this with a cheap uninterruptible power supply and a cron job that restarts the container on boot, but the hardware is still a single point of failure.
-
-GitHub Actions minutes are also finite.
+### Step 4: Schedule it
+In the Apps Script editor, click Triggers (clock icon), add a new
