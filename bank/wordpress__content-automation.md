@@ -1,105 +1,34 @@
 # Content automation
 
-# My Journey with Content Automation: A Practical Setup That Works
+# How I Automate Content for My WordPress Sites
 
-I first got serious about content automation about three years ago. Like most people, I started by searching for "set and forget" systems that would generate traffic while I slept. What I found instead was a landscape of overpromised tools and underdelivered results. What follows is the exact framework I use to this day—a system that balances automation with the human touch that actually ranks.
+I run several niche WordPress sites that earn through affiliate links and display ads. Writing every post by hand used to cap my output at one article per week. I built a content automation system that handles research, drafting, and publishing while I focus on editing and promotion.
 
-## The Core Philosophy: Automation as Amplification, Not Replacement
+Here is the exact workflow I use.
 
-The biggest mistake I see people make is treating automation as a content generator. It isn't. It's a distribution and optimization engine. I treat my automated system as a way to amplify content I've already vetted, not as a way to avoid writing altogether.
+## 1. Topic sourcing
+I maintain a Google Sheet with columns for keyword, search volume, competition score, target URL, and publication status. Once a month, I pull a batch of keywords from Ahrefs and Ubersuggest and paste them into the sheet. I only select keywords where I can realistically rank on page one within six months.
 
-My rule of thumb: if I wouldn't publish a piece of content manually, I don't automate it.
+## 2. Brief generation
+I use Make (formerly Integromat) to watch for new rows marked "Ready." When a row is added, the scenario sends the keyword to an AI writing tool through an API connection and requests an outline with H2 and H3 headings. The output lands back in the sheet under a "Brief" column.
 
-## The Technical Stack I Actually Use
+## 3. Drafting
+A second Make scenario pulls the approved brief and sends it to OpenAI's API with a custom prompt I store in a Notion document. The prompt instructs the model to write 800 to 1,200 words, include a short introduction and conclusion, and avoid fluff phrases. I set the temperature to 0.7 and max tokens to 3,000. The draft returns to the sheet within two minutes.
 
-### 1. WordPress + Advanced Custom Fields
+## 4. Human editing
+I copy the draft into the WordPress editor. I rewrite the first paragraph to sound like my own voice, add specific examples from my experience, insert affiliate links, and upload two compressed images. This editing step takes me about 20 minutes per article. I never publish raw AI output.
 
-I host everything on WordPress because it's the most flexible platform for long-term content storage. I've customized my install with Advanced Custom Fields (ACF) to create content templates that match what I'd write manually.
+## 5. Scheduling
+I set the WordPress post status to "Scheduled" for Tuesday and Thursday mornings. The site publishes automatically while I work on other tasks.
 
-For example, I have a "how-to" template that includes:
-- H2 section headers formatted as questions
-- A "tools needed" list field
-- A step-by-step content field with numbered blocks
-- A "common mistakes" toggle that I can enable or disable per piece
+## Tools and monthly costs
+- Google Sheets: free
+- Make: $9 per month for the core plan
+- OpenAI API: roughly $15 to $30 per month depending on volume
+- WordPress: included in my existing hosting
+- Grammarly: free tier for final proofreading
 
-This means when I set up automation, I'm not formatting each post from scratch—I'm just filling in the blanks of a structure I've already designed.
+## One honest limitation
+Automation increases volume, but it does not replace judgment. If I skip the editing pass, the content reads generically and affiliate clicks drop. The system works because I treat the AI as a first-draft writer, not a replacement for my editorial voice.
 
-### 2. Zapier for Trigger-Based Publishing
-
-Zapier connects my keyword research tools to WordPress. When I mark a keyword as "ready to publish" in my Airtable base, a Zap triggers that:
-- Creates the WordPress post with my ACF template
-- Sets the featured image from Unsplash (filtered by category)
-- Publishes to a "draft" status
-- Sends me a notification email
-
-I've had this running for over 18 months. In that time, it's published 47 posts without a single missed step. The key is that I review every post before it goes live—I never set it to auto-publish.
-
-### 3. Internal Linking Automation via Code Snippets
-
-This is the part most people skip. I use a simple Code Snippets plugin that adds related posts at the bottom of every entry. The logic is:
-
-```php
-// Get terms of current post
-$terms = get_the_terms( $post->ID, 'category' );
-if ( $terms ) {
-    $term_ids = wp_list_pluck( $terms, 'term_id' );
-    $args = array(
-        'post_type' => 'post',
-        'tax_query' => array(
-            array(
-                'taxonomy' => 'category',
-                'field'    => 'term_id',
-                'terms'    => $term_ids,
-                'operator' => 'IN'
-            )
-        ),
-        'posts_per_page' => 5,
-        'post_not_in' => array( $post->ID )
-    );
-    $related = new WP_Query( $args );
-    if ( $related->have_posts() ) {
-        echo '<h2>Further Reading</h2>';
-        while ( $related->have_posts() ) : $related->the_post();
-            the_title( '<h3>', '</h3>' );
-        endwhile;
-    }
-}
-wp_reset_postdata();
-```
-
-This keeps visitors on my site longer and distributes link equity—two things that matter for SEO regardless of when the content was published.
-
-## What I Automate (and What I Don't)
-
-### Automated:
-- Post structure and formatting
-- Basic SEO metadata (title, description)
-- Image sourcing and attribution
-- Internal linking structure
-- Social media posting via Buffer (scheduled, not immediate)
-
-### Never Automated:
-- Keyword research decisions
-- The actual writing/editing
-- Fact-checking
-- Adding personal anecdotes or case studies
-- Responding to comments
-- Updating outdated statistics
-
-## The Trade-Off I Accept
-
-Here's the honest truth: my automated system publishes content faster than I could manually, but it doesn't publish *better* content. The posts that perform best are always the ones I've personally reviewed and enhanced.
-
-The limitation is that automation handles the "what" and "how," but the "why" still needs me. I've accepted that this system will never replace a thoughtful content strategy—it just makes the execution part less tedious.
-
-## Getting Started If You Want To
-
-If you're building your first automation system, start smaller than I did. My setup took about 20 hours of initial configuration across three different tools. A simpler approach:
-
-1. Install the "Publish to Social" plugin for WordPress
-2. Connect it to your Twitter/X and LinkedIn accounts
-3. Set a schedule to share new posts once per week
-
-Add more layers (like the ACF template or internal linking) only after you've confirmed the basic publishing workflow works for you.
-
-The goal isn't to automate everything—it's to remove the repetitive tasks so you can focus on the parts of content creation that actually require human insight.
+If you want to start, pick one category on one site and automate only the outline and draft stages. Add your own editing before you hit publish.
