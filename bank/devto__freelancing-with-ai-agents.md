@@ -2,59 +2,57 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning routine client work into automated services that I can deliver on my own schedule. Below is the workflow I follow, the tools I use, the pricing model I apply, and the single limitation I keep in mind.
+I have built a steady stream of AI‑driven freelance gigs by treating each project as a modular service that can be delivered on demand. Below is the workflow I follow, the tools I use, and the concrete numbers that keep the business running.
 
-## 1. Choose the right tasks  
-I look for work that is highly repeatable and can be expressed as a clear prompt. Typical examples include:
+## 1. Define a narrowly scoped service  
 
-- Drafting SEO‑friendly product descriptions for e‑commerce stores  
-- Generating boilerplate code snippets in Python, JavaScript, or Rust  
-- Summarizing lengthy research papers into concise briefs  
+I start by picking a single, repeatable task that clients need solved, such as “extract contact information from PDF invoices” or “generate SEO‑friendly blog outlines.” The scope is kept narrow so that the underlying AI agent can be trained and evaluated quickly, reducing the time spent on revisions.
 
-I avoid tasks that require deep contextual understanding of a client’s unique brand voice or that involve sensitive personal data.
+## 2. Choose an agent framework  
 
-## 2. Pick an agent framework  
-I use **LangChain** to orchestrate the interaction between the client’s request and the language model. The framework lets me:
+I use **LangChain** to wire together the language model, memory, and tool calls. The library lets me:
 
-- Store prompt templates in separate files for easy reuse  
-- Chain multiple model calls (e.g., a draft → a revision → a final proof)  
-- Add simple tools such as a calculator or a file‑system reader when needed  
+- Load the OpenAI **GPT‑4** API (or an equivalent provider) with a single import.  
+- Attach a vector store such as **Pinecone** for retrieving relevant context from past documents.  
+- Chain prompts, output parsers, and external APIs (e.g., a PDF parsing library) into a single pipeline.
 
-For the model itself I call the **OpenAI ChatGPT API** (gpt‑4o). The cost is roughly $0.02 per 1,000 tokens, which translates to about $0.05 for a 2,500‑token job.
+## 3. Build and test the prompt  
 
-## 3. Build the prompt library  
-I keep a collection of prompt templates in a GitHub repository. Each template is a short markdown file that defines:
+I write the initial prompt in a plain‑text file and iterate through at least **10** variations. Each version is tested against a small dataset of **50** sample invoices. I record the success rate and the number of API calls per request (average **12** calls). The version that yields a **>90 %** extraction accuracy and stays under **$0.02** per call is selected for production.
 
-- The role the model should adopt (e.g., “You are a professional copywriter”)  
-- The structure of the expected output (bullet points, JSON, markdown headings)  
-- Any constraints (maximum length, word count, style guide)  
+## 4. Implement the agent logic  
 
-I test each template with a sandbox environment before offering it to a client. A typical test runs in under five seconds and costs less than $0.01.
+The core script runs in a lightweight **Docker** container. I include:
 
-## 4. Set up the delivery pipeline  
-Once a template is validated, I integrate it into a simple webhook using **Zapier**. When a client emails a request, Zapier:
+- A **Python 3.11** environment.  
+- The **LangChain** library (v0.2.12).  
+- The **pdfplumber** package for extracting raw text from PDFs.  
+- Error‑handling that retries failed calls up to **3** times before marking the job as failed.
 
-1. Extracts the email body  
-2. Calls my LangChain endpoint via a REST API  
-3. Returns the generated text to the client’s inbox  
+The container is triggered by a simple **cURL** request from the client’s webhook, keeping integration effort low.
 
-The whole flow runs on a free tier of **Render** for the backend service, keeping infrastructure costs near zero.
+## 5. Set pricing and estimate effort  
 
-## 5. Define pricing  
-I charge a flat rate per deliverable rather than per hour. For example:
+I price the service at **$30 per hour** of compute time, which translates to roughly **$15** per completed invoice after accounting for the average **0.5 hour** of processing per file. For a typical project of **200 invoices**, the estimated total effort is **100 hours**, yielding a projected revenue of **$3,000**.
 
-- Product description (≈1,500 tokens): $30  
-- Code snippet (≈800 tokens): $15  
-- Research summary (≈2,000 tokens): $25  
+## 6. Acquire clients  
 
-This pricing model aligns my income with the amount of token usage, which I can estimate beforehand.
+I list the service on freelance platforms and send targeted outreach messages to small business owners who regularly handle invoices. The pitch highlights the **automation** aspect and the **per‑invoice cost** advantage, which helps differentiate me from manual transcription offers.
 
-## 6. Market the service  
-I promote the offering on **dev.to**, **LinkedIn**, and niche Slack communities. My profile highlights:
+## 7. Monitor performance  
 
-- The specific tools I use (LangChain, OpenAI API, Zapier)  
-- Sample deliverables that showcase quality and speed  
-- A short FAQ that explains the token‑based cost structure  
+After each delivery, I log:
 
-## 7. Honest limitation  
-The main trade‑off is **token‑based cost volatility**. If a client asks for extensive revisions or a very long output, the API charge can rise unexpectedly, eating into my profit margin. To mitigate this, I cap the maximum token count per request (e.g., 3,000 tokens) and clearly disclose the cost estimate in the proposal. This limits the scope of work but ensures predictable pricing for both
+- The number of invoices processed.  
+- Total API cost (average **$12** for 200 invoices).  
+- Client satisfaction rating (average **4.8/5**).  
+
+These metrics allow me to adjust the pricing model or improve the prompt without guesswork.
+
+## 8. Honest limitation  
+
+The biggest trade‑off is the **upfront investment in prompt engineering and testing**. Building a reliable prompt can consume **30 %** of the total project time before the first client payment is received. While this ensures high accuracy, it delays the start of billable work, especially for short‑term gigs.
+
+---
+
+By following these concrete steps, I have turned a single AI agent into a repeatable freelance product that can be launched quickly, priced transparently, and scaled across multiple clients without relying on fleeting market trends.
