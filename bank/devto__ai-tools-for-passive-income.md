@@ -1,30 +1,54 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Automating Passive Income with AI Tools: A Practitioner's Breakdown
 
-I have built several passive income streams by combining AI services with simple automation workflows. The common thread is a clear, repeatable process that runs without constant manual oversight.
+I built my first AI-assisted niche site using a workflow that cost less than $50 in API credits. It now earns a few hundred dollars a month from display ads and affiliate links, but it required about 40 hours of upfront setup before the first payout. Below is the exact stack I use, the numbers behind each stream, and the one trade-off you should accept before starting.
 
-**Automated content generation**  
-I use LangChain to chain together a prompt template and an OpenAI API call. The prompt asks the model to produce a 600‑word SEO‑optimized article on a niche keyword. I store the prompt in a JSON file and let a GitHub Action trigger the script once per day. The script calls the `gpt-3.5-turbo` model, which costs roughly $0.02 per 1,000 tokens. A typical article uses about 15,000 tokens, so the daily cost is about $0.30, or $9 per month. I publish the article to a static site hosted on Netlify, which pulls the latest markdown file from a Git repository. In the past month, each article has earned an average of $2 through affiliate links, yielding a net profit of roughly $1.70 per post after API fees.
+## 1. Niche Content Sites with AI Writing
 
-**Micro‑SaaS on serverless platforms**  
-For a second stream, I created a small web service that converts images to text using the OpenAI vision endpoint. The service is deployed on AWS Lambda with a DynamoDB table for state. A scheduled CloudWatch event invokes the Lambda every 12 hours, processes new images uploaded to an S3 bucket, and stores the extracted text in a Notion database via the Notion API. The Notion pages are then monetized through a subscription model using Stripe Checkout. The Lambda execution costs $0.00001667 per 100 ms, and with an average runtime of 500 ms per image, the monthly compute expense is under $2. The subscription price is $5 per month, and I typically have 30 active subscribers, generating $150 in revenue while keeping the operational cost minimal.
+I run a small network of informational sites in narrow verticals—specific home repair topics, pet care product comparisons, and hobby equipment guides. The workflow is repeatable:
 
-**Data‑driven insights**  
-I also employ Pinecone for vector storage to power a recommendation engine. I ingest product descriptions into embeddings using the `text-embedding-ada-002` model, store the vectors in Pinecone, and build a simple Flask app that returns related items based on similarity search. The app runs on a low‑tier Heroku dyno, costing about $7 per month. By integrating an affiliate link for each recommended product, I earn a commission on each sale. With a modest traffic volume, the net monthly earnings from this component are roughly $30 after hosting fees.
+1. Find low-competition keywords using a standard SEO tool.
+2. Send structured prompts to the OpenAI API via a Python script to generate article outlines and first drafts.
+3. Edit every draft personally for factual accuracy, add original images, and publish to WordPress.
+4. Monetize with Google AdSense and affiliate programs.
 
-**Toolchain summary**  
-- **LangChain** for prompt management and chaining  
-- **OpenAI API** (GPT‑3.5/4, vision) for content and image analysis  
-- **GitHub Actions** for daily job scheduling  
-- **Netlify** for static site deployment  
-- **AWS Lambda** + **DynamoDB** for serverless processing  
-- **Notion API** for content storage and presentation  
-- **Stripe** for subscription handling  
-- **Pinecone** for vector search  
-- **Flask** on Heroku for the recommendation service  
+Cost breakdown per site: roughly $15 per year for the domain, $60 per year for hosting, and $30 to $80 in API credits for the first 30 articles. I do not publish raw AI output. Unedited AI content tends to rank poorly and converts worse, so I treat the model as a junior writer, not a replacement.
 
-**Limitation**  
-The primary trade‑off is the need for ongoing quality control. AI‑generated text can contain factual errors or outdated terminology, which reduces credibility and can lead to lower conversion rates. I spend a few minutes each week reviewing the top‑performing posts and correcting any obvious mistakes, which slightly erodes the “hands‑off” promise but is necessary to maintain income stability.
+## 2. Digital Products and Printables
 
-By chaining these tools into a repeatable pipeline, I have created multiple revenue sources that require minimal day‑to‑day
+I create printable planners, budget trackers, and niche checklists using AI image generators and layout tools, then list them on digital marketplaces like Etsy and Gumroad.
+
+Process:
+- Generate base artwork with Midjourney.
+- Refine layouts in Canva using AI text suggestions.
+- Export as PDF and upload to the marketplace.
+- Use the platform’s built-in email tools for abandoned-cart follow-ups.
+
+I currently have about 50 listings across two shops. Individual products sell for $4 to $12. The most consistent earner is a single finance tracker that moves between one and four units daily. The bulk of my time went into keyword research for listing titles and creating mockup images, not into the AI generation itself.
+
+## 3. Faceless Video Channels
+
+I operate one faceless YouTube channel focused on software tutorials and product explainers. The pipeline looks like this:
+
+- Script written with Claude or GPT-4.
+- Voiceover generated with ElevenLabs.
+- Stock footage sourced from Pexels and Pixabay.
+- Basic cuts and captions in CapCut or Premiere Pro.
+
+Each video takes roughly two hours to assemble once the script is approved. Revenue comes from YouTube Partner Program ads and affiliate links in the description. CPMs vary heavily by niche, but technical and finance-adjacent content typically pays more per thousand views than entertainment content.
+
+## 4. Automated Newsletter and Lead Magnet
+
+I maintain a paid newsletter in a B2B niche. Free subscribers enter through a lead magnet—a short PDF guide written with AI assistance and designed in Google Slides.
+
+The system:
+- AI writes the lead magnet and the welcome email sequence.
+- ConvertKit handles delivery and automation.
+- Stripe processes the paid subscription at $9 per month.
+
+I send one curated issue per week. AI drafts the summary of industry news, but I manually select the links and add commentary. This hybrid model keeps the voice consistent while cutting drafting time by roughly half.
+
+## The Honest Limitation
+
+None of this is truly passive at the start. The first three to six months of any stream involve significant active work: building the site, creating the products, recording the videos, and troubleshooting automation. AI reduces production time, but it does not remove the need for quality control, platform compliance, or audience building. If you expect to press a button and collect checks without maintaining the system, you will
