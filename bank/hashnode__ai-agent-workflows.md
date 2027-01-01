@@ -1,45 +1,67 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Run
+# Building AI Agent Workflows for Automated Online Income
 
-I spent three hours watching an agent loop between two tools because I forgot to set a maximum iteration cap. It kept calling a web search, getting the same result, and feeding it back into a summarizer. The run burned through tokens and never returned an answer. That is the day I learned that an AI agent workflow is not just a chain of prompts. It is a controlled graph with boundaries, retries, and an exit strategy.
+I built my first AI agent workflow to handle lead qualification for a niche affiliate site. It took three evenings and cost me $14 in API credits. The workflow now runs without me touching it, filtering incoming inquiries and routing high-intent prospects to a booking calendar.
 
-Here is how I build them, the tools I use, and where they break.
+Here is exactly how I structured it, the tools I use, and the trade-off you should know before starting.
 
-## What I mean by agent workflow
+## What an AI agent workflow means here
 
-A single prompt is a stateless request. You send text, you get text. An agent workflow is different. The model can decide which tool to call, inspect the result, and decide what to do next. It can branch, loop, and hand off to a human.
+An AI agent workflow is a chain of automated steps where a large language model makes decisions instead of following rigid if-then rules. In my setup, the agent reads a raw lead message, decides if the person fits my target audience, checks their budget against my minimum project size, and either books a call or sends a polite decline.
 
-In practice, I treat every workflow as a directed graph. Nodes are either LLM calls or deterministic tools. Edges are conditional logic: "if the extraction confidence is below 0.8, route to human review; otherwise, proceed to database write."
+The difference from a standard automation is that the agent handles ambiguity. A form field either has a number or it does not. An agent can read a sentence like "I am looking to spend a few thousand, maybe five" and extract the intent.
 
-## The stack I keep coming back to
+## My current stack
 
-I do not chase every new framework. I use a small, repeatable set:
+- **n8n** for workflow orchestration and visual logic
+- **OpenAI API** (GPT-4o) as the reasoning engine
+- **Google Sheets** as the lead database and state log
+- **Gmail** via OAuth for outbound messages
+- **Calendly** for booking handoffs
+- **JSON** for passing structured data between steps
 
-- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained control over state (LangGraph) or a faster role-based setup (CrewAI).
-- **Models:** One fast, cheap model for routing and classification; one larger model for synthesis and judgment. I route simple classification to the smaller model to keep cost and latency down.
-- **Memory:** Redis for short-term conversation state; PostgreSQL with JSONB for long-term checkpoints so a workflow can resume after a failure.
-- **Tools:** A PDF parser, a SQL runner, a headless browser for web retrieval, and a calculator. Every tool returns structured JSON, never free text, so the next node can parse it reliably.
-- **Observability:** LangSmith or a custom logging wrapper that records every tool call, input, output, and token count.
+Total monthly cost stays under $30 for my volume. I process roughly 150 leads per month through this system.
 
-## A concrete workflow: vendor invoice intake
+## The workflow, step by step
 
-This is a workflow I run in production. It processes incoming invoices and decides whether they can be paid automatically.
+**Step 1: Trigger**
+A new row appears in a Google Sheet when someone submits my intake form. n8n watches that sheet and pulls the name, email, website URL, and message text.
 
-**Step 1: Ingest and parse.** An email arrives with a PDF attachment. A deterministic script extracts raw text from the PDF. No LLM is involved here because layout extraction is cheaper and more reliable with a dedicated parser.
+**Step 2: Enrichment**
+Before the agent decides, I append public data. I send the website URL to a scraping tool that returns the site title, meta description, and estimated traffic tier. I pass this context into the agent prompt so it is not deciding based only on what the lead wrote.
 
-**Step 2: Extract fields.** The raw text goes to an LLM with temperature set to 0.2. The prompt asks for vendor name, invoice number, total amount, due date, and line items. I constrain the output to JSON schema so I can validate it immediately.
+**Step 3: Agent reasoning**
+I use a system prompt that looks like this:
 
-**Step 3: Cross-reference.** A SQL tool checks the vendor name and invoice number against the accounts payable database. If the invoice already exists, the workflow stops and logs a duplicate.
+```
+You are a lead qualification agent. 
+Input: lead message, website context, budget signal.
+Task: Decide if this lead is qualified.
+Rules:
+- Qualified if they mention a budget over $2,000.
+- Qualified if their website is in the B2B SaaS niche.
+- Not qualified if they ask for free work or have no website.
+Output JSON: { "qualified": true/false, "reason": "short string", "next_action": "book_call" or "decline" }
+```
 
-**Step 4: Validate.** The extracted amount is compared to the purchase order on file. If the difference is more than 2 percent, the workflow flags it for human review. If it matches, it proceeds.
+The model returns JSON, which n8n parses into separate branches.
 
-**Step 5: Execute or escalate.** For matches under a preset threshold, the workflow creates a payment draft in the accounting system. For anything above the threshold or with mismatches, it posts a summary to a Slack channel and waits for manual approval.
+**Step 4: Routing**
+If qualified, the workflow creates a Calendly event link and sends a Gmail draft for my review. I click send. If not qualified, it sends an automated decline email with a link to my free resources.
 
-**Step 6: Log and archive.** Every decision, tool response, and LLM token count is written to PostgreSQL. If the workflow fails at step 4, it can resume from that exact checkpoint without re-parsing the PDF.
+**Step 5: Logging**
+Every decision writes back to Google Sheets: timestamp, lead email, agent decision, reason, and whether I followed up. I review this log once a month to tune the prompt.
 
-## Error handling and loops
+## Numbers that matter
 
-Agents fail in predictable ways: timeouts, rate limits, hallucinated tool arguments, and infinite loops. I defend against all four.
+- Cost per qualified lead: about $0.18 in API credits
+- Time spent managing the workflow per month: under 90 minutes
+- False positive rate: roughly 12 percent (leads marked qualified that I still reject after a call)
+- False negative rate: roughly 6 percent (leads marked unqualified that I would have taken)
 
-- **Max iterations:** I set a hard cap of
+I track these in the same Google Sheet. If the false positive rate climbs above 20 percent, I rewrite the system prompt.
+
+## The honest limitation
+
+The biggest trade-off is maintenance
