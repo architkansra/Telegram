@@ -1,62 +1,54 @@
 # AI tools for passive income
 
-# AI-Powered Passive Income: A Practical Blueprint  
+# Building an AI-Powered Content Pipeline for Passive Income
 
-I built three passive income streams using AI tools, each requiring a modest upfront investment and a clear workflow. Below is the exact process I followed, the tools I used, the numbers I tracked, and the honest trade‑off I encountered.  
+I run a small technical content site that earns passive income through affiliate links and paid subscriptions. The site publishes short programming tutorials and tool comparisons. I do not write every article by hand. Instead, I built a pipeline that uses AI to draft the content, automation to publish it, and payment processing to collect revenue. The system took me about 40 hours to assemble. It now earns roughly $800 to $1,200 per month with about two hours of weekly maintenance.
 
-## 1. AI‑Written Blog Posts for Ad Revenue  
+Here is the stack I use and the exact steps I followed.
 
-**Tool stack**  
-- OpenAI API (gpt‑3.5‑turbo) for outline generation  
-- Surfer SEO for keyword research and content scoring  
-- WordPress with the “Auto‑Publish” plugin for scheduling  
+## The tools
 
-**Steps**  
-1. Prompt the API to create a 10‑point outline for a “how‑to” topic in my niche (e.g., “automated email marketing”).  
-2. Feed the outline into Surfer to select a primary keyword with a difficulty score below 35.  
-3. Use a templated prompt to expand each outline point into a 1500‑word article, inserting the keyword naturally.  
-4. Paste the final text into WordPress, set the “publish later” date, and let the Auto‑Publish plugin handle the rest.  
+- **OpenAI API**: generates article drafts, headlines, and meta descriptions from structured prompts.
+- **Make.com**: connects Airtable, the AI API, and my publishing platform without custom backend code.
+- **Airtable**: stores the content calendar, approved topics, draft status, and published URLs.
+- **Ghost**: self-publishing platform with built-in membership and subscription features.
+- **Stripe**: processes paid subscriptions through Ghost’s native integration.
+- **Amazon Associates**: affiliate program for books, courses, and developer tools mentioned in articles.
 
-**Numbers**  
-- API cost: $0.02 per 1,000 tokens; 30 outlines × 3,000 tokens ≈ $18.  
-- WordPress hosting: $10/month.  
-- After the first month, the site attracted enough organic traffic to generate $22 in AdSense revenue.  
+I chose these tools because they expose APIs or native integrations, which means I can move data between them without writing a custom application from scratch.
 
-**Limitation**  
-The biggest trade‑off is the time needed to rank the articles; earnings are not immediate and depend heavily on SEO performance.  
+## The workflow
 
-## 2. AI‑Generated Stock Photos for Marketplace Sales  
+### Step 1: Maintain an evergreen topic list
 
-**Tool stack**  
-- Midjourney (via Discord) for image creation  
-- Adobe Lightroom for basic color correction  
-- Shutterstock contributor account  
+In Airtable, I keep a table with four columns: topic, status, target keyword, and published URL. I only add topics that do not depend on a specific software version or news cycle. Examples include "how to use SQL window functions," "debugging Python exceptions," and "comparing static site generators for personal blogs." I avoid anything tied to a specific release date or framework version because those articles decay quickly.
 
-**Steps**  
-1. Issue a detailed prompt to Midjourney (e.g., “minimalist workspace with laptop, soft natural light, 4k”).  
-2. Generate 4 variations, select the best, and run a quick color‑balance adjustment in Lightroom.  
-3. Upload the final image to Shutterstock, add relevant tags, and set a price of $2 per download.  
+### Step 2: Generate drafts with AI
 
-**Numbers**  
-- Midjourney subscription: $30/month (unlimited generations).  
-- Initial upload batch: 200 images.  
-- First‑month downloads: 120, yielding $240 in royalties.  
+When a topic moves to "ready to write," Make.com triggers an OpenAI API call. My prompt looks like this:
 
-**Limitation**  
-The upfront cost of the subscription and the need to produce a large volume of high‑quality images to see meaningful earnings.  
+```
+Write an 800-word technical tutorial about {{topic}}.
+Target audience: beginner to intermediate developers.
+Include: a short introduction, three code examples, a common pitfalls section, and a conclusion.
+Tone: practical and direct. Avoid hype.
+Keyword to include naturally: {{target keyword}}
+```
 
-## 3. No‑Code AI Chatbot for Affiliate Commissions  
+The API returns a draft in Markdown. I paste it into a Google Doc for a quick human pass. I check that code examples run, links are accurate, and the tone matches my site. This edit usually takes 15 to 20 minutes per article.
 
-**Tool stack**  
-- Bubble.io for the web app interface  
-- OpenAI API (gpt‑4) for the conversational layer  
-- Affiliate links embedded in the chatbot responses  
+### Step 3: Publish automatically
 
-**Steps**  
-1. Design a simple landing page in Bubble that explains a specific product category (e.g., “home office ergonomics”).  
-2. Create a workflow that sends the user’s query to the OpenAI API, receives a concise answer, and appends an affiliate link when appropriate.  
-3. Publish the page, enable the “public URL,” and monitor clicks via the affiliate dashboard.  
+Once the draft is marked "approved" in Airtable, Make.com sends the Markdown to Ghost via its API. Ghost creates the post, sets the publication date, and applies the correct tags. The automation also generates a meta description using a second AI prompt so each page has search-friendly metadata without manual input.
 
-**Numbers**  
-- Bubble plan: $25/month.  
-- API usage: 10,000 tokens per month ≈ $0.20.
+### Step 4: Insert monetization
+
+Every published article includes two affiliate links placed contextually—one for a relevant developer book or course, and one for a hosting or IDE product I actually use. I also run a paid newsletter tier through Ghost. Free readers get one article per week; paid subscribers receive a deeper dive and downloadable code samples. Stripe handles the recurring billing automatically.
+
+### Step 5: Measure and prune
+
+I review analytics once a month. Articles that earn less than $5 in affiliate revenue over 90 days and receive under 100 page views get rewritten or removed. This keeps the site focused on content that actually generates passive income rather than content that only looks busy.
+
+## Honest limitation
+
+The biggest trade-off is upfront maintenance. The automation breaks when an API changes, when Ghost updates its webhook format, or when an affiliate program alters its commission structure. I spend roughly two hours per month fixing broken connections and updating prompts
