@@ -1,42 +1,52 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts
+# How I Use AI Agents to Design T-Shirts That Sell
 
-I run a print-on-demand tee shop where every design starts with an AI agent and ends as a Pinterest pin. I do not sketch by hand, and I do not hire freelance artists for every niche. Instead, I orchestrate a small stack of tools that generates artwork, writes listing copy, and prepares images for Pinterest—all without me touching each file individually.
+I design t-shirts using AI agents to generate the base art, then I refine it for print and list it on print-on-demand platforms. I do not sketch concepts on paper anymore. The agents handle the initial image generation, and I handle the quality control, file prep, and listing.
 
-Here is the exact system I use.
+Here is my exact workflow.
 
-## Step 1: Generate the base artwork
+## Step 1: Pick a Niche With Room for Specific Graphics
 
-I start in Midjourney or Ideogram with a prompt built around a specific niche keyword, such as "retro camping" or "minimalist architecture." I keep the prompt constrained so the output stays printable:
+I start with a narrow niche instead of a broad one. "Funny t-shirts" is too competitive. "Funny t-shirts for HVAC technicians" or "minimalist trail-running shirts" converts better because the buyer sees themselves in the design.
 
-- Aspect ratio: 3:4
-- Stylize: low
-- Background: solid white or transparent
-- Color limit: no more than six distinct colors
+I keep a running list of sub-niches in a spreadsheet. Each entry has a note about whether it works better with illustration-style art, typography, or photographic mockups. I aim for niches where people buy gifts for others, because gift buyers search by interest rather than by brand.
 
-I upscale the selected image to 4500 x 5400 pixels at 300 DPI, which is the standard file size most print providers accept for direct-to-garment printing. If the background is not transparent, I run it through remove.bg or Photoshop to isolate the graphic. I save the final PNG in sRGB color mode.
+## Step 2: Run the AI Agent Prompt
 
-## Step 2: Let the agent handle the repeatable work
+I use a custom agent setup that chains two tools together. The first agent writes image prompts based on the niche. The second agent generates the image. I typically run Midjourney for illustrated graphics and Ideogram when the design needs clean text on the shirt.
 
-I connect an AI agent to my print provider using Make.com (n8n works too). The agent receives a niche keyword, generates ten design concepts through the image API, and writes three listing titles and ten tags for each concept. I review the output in a spreadsheet before anything goes live.
+For a single design, I generate between 40 and 60 variations. I look for:
 
-For each niche, I set the agent to produce:
+* Clear subject with no extra limbs or distorted faces
+* Enough negative space around the edges for cropping
+* Colors that contrast well on both black and white fabric
 
-- 20 design variations
-- 5 mockup images on different shirt colors
-- 1 product description under 150 words
+I save the best three to five outputs per niche.
 
-The agent pushes the approved files to Printify, where I set a base price of $24.99 for a standard cotton tee. My target profit after production and platform fees is roughly $8 per shirt.
+## Step 3: Clean and Size the File
 
-## Step 3: Build the Pinterest pin
+Raw AI output is rarely print-ready. I take the chosen image into Photoshop or GIMP and:
 
-I open Canva and use a vertical template at 1000 x 1500 pixels (2:3 ratio). I place the tee mockup on the right third of the pin and leave the left two-thirds for a clean title overlay. I use one bold sans-serif font, no more than two colors, and I never crowd the image with text.
+* Remove the background using Remove.bg or the select-and-mask tool
+* Upscale to at least 4500 by 5400 pixels at 300 DPI
+* Convert to PNG with a transparent background
+* Check the design at shirt scale by placing it on a blank tee mockup
 
-The pin title stays under 100 characters. The description includes two or three keywords related to the niche and a direct link to the product page. I schedule the pin to a board dedicated to that niche, and I repeat the process for every new design batch the agent produces.
+If the agent added garbled text or weird artifacts, I redraw that section manually or discard the image. I do not upload files with visible AI errors.
 
-## The honest limitation
+## Step 4: Build the Pinterest Pin
 
-AI agents are excellent at volume, but they are weak at text inside images. If a design includes a slogan or typography, the agent often misspells words or warps the lettering. I always check the final mockup zoomed in at 100 percent before publishing, and I fix any text errors manually in Canva or Illustrator. That manual check is the one step I cannot fully automate without risking a listing with a typo.
+Pinterest drives traffic to my listings, so every design gets a dedicated pin. I use a 2:3 vertical aspect ratio (1000 by 1500 pixels). The top two-thirds show the shirt on a mockup. The bottom third has bold, readable text that names the niche or the joke.
 
-This setup keeps my tee catalog full and my Pinterest boards active without me designing every shirt from scratch.
+I upload the pin to a board dedicated to that niche. The board name and pin description use the same keywords buyers search for, such as "nurse gift shirt" or "camping t-shirt design." I link the pin directly to the product page on my print-on-demand shop.
+
+## Step 5: Publish and Repeat
+
+I upload the final PNG to Printful or Printify, connect it to my shop, and set the price. I usually mark up the base cost by 40 to 60 percent, depending on the niche and how complex the design is.
+
+I repeat this cycle until I have 12 to 20 active designs in a niche, then I move to the next one.
+
+## One Trade-Off
+
+The agent can generate a hundred shirt concepts in an afternoon, but it cannot tell you which ones will actually sell. I still have to order samples, check print quality, and wait for sales data before I know if a design works. The speed of creation is real; the speed of validation is not.
