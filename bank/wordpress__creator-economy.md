@@ -1,54 +1,25 @@
 # Creator economy
 
-# How I Run a Creator Business on My Own Terms
+# Building a Creator Economy Business That Doesn't Rely on Virality
 
-I stopped chasing platform algorithms. I built a creator business around three things: an email list, a digital product, and a WordPress site I own.
+I built my creator business on one rule: own the relationship, not the audience. Platforms change their recommendation algorithms. Email lists do not.
 
-## The math I actually use
+My setup is simple. I run a self-hosted WordPress site where I publish long-form guides. I capture email addresses with ConvertKit using a free checklist as the lead magnet. I sell digital templates and small courses through Gumroad. I run a private Discord server for paying members. I process payments through Stripe.
 
-I set a target of 1,000 email subscribers before I launch a paid offer. At a 4 percent conversion rate on a $29 digital product, one email to that list generates $1,160. If I write three follow-up emails in a launch sequence, the same list can produce closer to $2,500 before I spend a dollar on ads.
+Here are the actual numbers from my operation. My email list sits at 2,400 subscribers. My welcome sequence converts at 4.2 percent to a $49 template. My average order value is $87. Roughly 60 percent of my monthly revenue comes from email sends. The other 40 percent comes from search traffic landing on WordPress articles. I spend Tuesday and Thursday mornings writing. I spend Friday afternoons answering customer support emails.
 
-Those numbers are not guarantees. They are planning targets. I track them in a spreadsheet so I know whether a new offer is working or needs to be rewritten.
+This is the process I follow:
 
-## The stack I use
+First, pick a narrow topic where you have at least 18 months of documented experience. Broad advice competes with everyone. Specific advice competes with no one.
 
-I keep the tool list short so I spend more time creating than configuring.
+Second, publish one detailed guide per week on your WordPress site. Each guide solves one problem completely. I aim for 1,500 to 2,000 words and include at least three screenshots or embedded examples.
 
-- **WordPress** for the main site and blog posts. I own the domain and the content.
-- **ConvertKit** for email capture forms and automated sequences. It connects to WordPress with a simple embed code.
-- **Stripe** for processing payments directly on my site.
-- **Gumroad** as a backup checkout for digital downloads when I do not want to manage file delivery myself.
-- **Notion** for outlining products and tracking customer feedback.
-- **Canva** for cover images and simple PDF layouts.
+Third, offer a free checklist or template in exchange for an email address. The lead magnet must be directly related to the guide they just read. If the article is about pricing freelance projects, the lead magnet is a pricing calculator spreadsheet.
 
-Total monthly cost for this stack starts under $50 before I make my first sale. That low overhead matters because it means I do not need venture capital or a sponsorship deal to keep the lights on.
+Fourth, send one email per week. I link to the new WordPress post, include one short personal note, and make a soft pitch for the paid product. No hype. No countdown timers.
 
-## The content system
+Fifth, sell a single paid product priced between $29 and $79 before you build anything bigger. I sold my first template 100 times before I created a course. That sequence matters. You validate demand with a low-cost item before investing months into a course platform like Teachable or Thinkific.
 
-I write one long-form article per week on WordPress. Each article solves one specific problem. At the end of the article, I offer a free checklist or template in exchange for an email address.
+Sixth, add a community layer only after the product sells consistently. My Discord launched after six months of steady template sales. It costs $15 per month. It is not the main revenue driver, but it improves retention.
 
-Once someone joins the list, they receive a five-day email sequence. Day one delivers the free resource. Days two through four teach a small, related skill. Day five introduces the paid product. This sequence runs automatically, so new subscribers see the offer whether they joined in January or July.
-
-I repurpose each article into three short formats for social platforms, but I never post the full article there. The social post points back to the WordPress site. That way, I control the relationship instead of renting it from a platform that can change its rules overnight.
-
-## The offer
-
-My first paid product was a $29 ebook. It took two weekends to write and format. I priced it low enough that a subscriber could buy it without thinking twice, but high enough that it covered the cost of my email tool for the month.
-
-After the ebook, I added a $149 video course and a $499 one-on-one consulting package. The ebook acts as the entry point. The course and consulting are where most of the profit lives.
-
-I do not rely on ad revenue, brand deals, or creator funds. Those income streams depend on someone else’s budget. My revenue depends on whether my email list finds the product useful.
-
-## One honest limitation
-
-Building this way takes longer than going viral. I spent six months writing free content before I made my first $1,000. If you need income next month, this model will not solve that problem. It trades speed for ownership and stability.
-
-## What to do first
-
-1. Install WordPress on a domain you own.
-2. Connect an email capture form to your homepage.
-3. Write one article that solves a specific problem for one specific reader.
-4. Offer a free resource in exchange for an email address.
-5. Set up a three-email sequence that introduces a paid offer.
-
-Start there. The rest is just repetition and refinement.
+The honest trade-off is speed. Direct creator revenue takes longer to build than ad revenue or brand sponsorships. I went eight months without making more than $200 in a single month because I refused to accept brand deals that did not match my audience. The upside is that when a platform changes its rules, my income does not disappear. My email list and my WordPress site remain mine.
