@@ -1,38 +1,55 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Framework
+# Building Reliable AI Agent Workflows: A Step-by-Step Framework
 
-The first autonomous agent I deployed entered an infinite loop, called the same search tool forty times, and burned through twenty dollars in API credits before I noticed the terminal was still running. That failure taught me the difference between a clever demo and a workflow I can trust.
+The first agent I built looped for fourteen hours and cost me $87 in API calls before I killed the process. It had no exit condition, no step limit, and no way to tell when it was stuck. Since then, I have shipped three agent workflows that run unattended in production, and the difference was not a better model. It was a stricter boundary around what the agent is allowed to do.
 
-An AI agent workflow is not a single prompt. It is a structured loop where a model decides which tools to use, interprets the results, and decides what to do next. Over time I have settled on a repeatable pattern that keeps those loops bounded, observable, and cheap enough to run repeatedly.
+An AI agent workflow is a loop where a model decides which tool to call, executes that tool, reads the result, and decides again until a goal is met. Without hard constraints, that loop is an open-ended expense. I treat every agent like a state machine with a budget, a timeout, and a kill switch.
 
-## The four-node pattern I use
+## The Stack I Use
 
-Every agent workflow I build follows the same skeleton. I name the nodes after their function, not after any specific library, because the logic matters more than the framework.
+- **Orchestration:** LangGraph with Python
+- **State storage:** PostgreSQL for checkpoints, Redis for rate-limit counters
+- **Model access:** Anthropic and OpenAI APIs
+- **Tools:** A read-only SQL wrapper, a search API client, and an SMTP sender
 
-1. **Intent parser.** Converts raw user input into a strict JSON schema. I use Pydantic models to force fields like `objective`, `constraints`, and `expected_output_format`. If validation fails, the workflow stops immediately instead of guessing.
-2. **Planner.** Breaks the objective into no more than five sub-tasks. I set temperature to 0.1 here so the plan stays deterministic. Each sub-task gets a name, a list of required tools, and a success criterion.
-3. **Executor.** Runs one sub-task at a time. Each tool call has a thirty-second timeout and a maximum of three retries. If a tool fails three times, the executor flags the sub-task as blocked and moves to the next one rather than stalling the whole run.
-4. **Verifier.** Checks the final output against a rubric before returning it to the user. I use a separate model call for this, usually at temperature 0.0, with instructions to reject vague answers, missing citations, or unsupported claims. If verification fails, the verifier sends a structured error note back to the planner, which revises the plan and runs again.
+I keep the stack small. Adding more frameworks adds more failure modes.
 
-## A concrete example: research brief generation
+## Step 1: Define the Goal State Before Writing Code
 
-I recently rebuilt an internal tool that produces short research briefs from a list of URLs. Here is how the workflow processes a single request:
+I start by writing the exit condition in plain language. For a research agent, the goal might be "return three verified sources with URLs and a one-paragraph summary." For a data agent, it might be "write the cleaned CSV to disk and email the link."
 
-- **Input:** Five URLs and a request to summarize pricing models.
-- **Intent parser output:** `{"objective": "extract pricing tiers", "constraints": ["include currency", "note free tiers"], "expected_output_format": "markdown table"}`
-- **Plan:** Visit each URL, locate the pricing section, extract tier names and monthly costs, normalize currency to USD, compile table.
-- **Execution:** The browser tool fetches pages in parallel where possible. A parser extracts text. A normalization step converts "€29/mo" to USD using a fixed exchange rate stored in a config file, not an external API, so the cost does not fluctuate.
-- **Verification:** The verifier checks that every URL has a corresponding row, every price includes a currency symbol, and no row contains the phrase "I could not find." Missing rows trigger a retry for that specific URL only.
+I translate that into code as a boolean function:
 
-A full run takes about ninety seconds and costs roughly four cents in tokens. The same request handled by a single long prompt without verification often hallucinates prices or skips URLs entirely.
+```python
+def is_complete(state):
+    return len(state["verified_sources"]) >= 3
+```
 
-## Memory and state
+If I cannot define completion in one sentence, I do not build the agent yet.
 
-I give the agent a short-term memory buffer that holds the last ten tool results within a single run. For cross-run memory, I store successful plans and their outputs in a vector store with a similarity threshold of 0.85. When a new request arrives, the intent parser checks for similar past successes and reuses the plan structure if the match is strong enough. This reduces token usage by about thirty percent on repetitive tasks.
+## Step 2: Cap Every Loop
 
-## Tools I actually reach for
+An agent without an iteration cap is a credit-card trap. I set a hard limit of ten reasoning steps per run. If the agent reaches step ten without meeting the goal state, it returns the best partial result it has and stops.
 
-- **Python** for orchestration and schema validation
-- **Pydantic** for input and output contracts
-- **A local vector store** (FA
+I also enforce a per-step timeout of thirty seconds. Tool calls hang. APIs go silent. A thirty-second ceiling keeps the pipeline from blocking forever.
+
+## Step 3: Build Tools That Fail Predictably
+
+Each tool returns either a success payload or a structured error object. I never let a raw exception bubble into the model's context window. If the search API returns a 429, my wrapper catches it, waits two seconds, retries once, and returns `{"error": "rate_limited", "retry_after": 2}` so the model can decide whether to back off or switch tools.
+
+I also strip PII from tool outputs before they go back to the model. A database tool should not return full credit-card numbers just because the agent asked for customer records.
+
+## Step 4: Add Checkpoints So Crashes Do Not Mean Starting Over
+
+LangGraph checkpoints every node to PostgreSQL. If the process dies at step seven of ten, I can resume from step seven with the full conversation history intact. I checkpoint after every tool execution, not just at the end of the run.
+
+This matters because long-running agents sometimes get interrupted by deployments, network blips, or instance preemption. Without checkpoints, you pay for the same tokens twice.
+
+## Step 5: Set a Monetary Budget Per Run
+
+I track token usage in Redis and hard-stop the agent if estimated cost exceeds five dollars for a single execution. The model does not see this budget; my orchestration layer does. When the limit is hit, the agent returns a gracefully truncated answer rather than burning an unbounded amount.
+
+## Observability Is Not Optional
+
+I log every agent decision: which tool was selected, what arguments were passed, what the tool returned, and how many tokens the exchange consumed. I review these logs weekly to find loops where the agent
