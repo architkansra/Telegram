@@ -1,77 +1,17 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero-Cost Automation: Running Workflows Without Paying for SaaS
 
-I built a zero‑cost automation pipeline that moves data between services without paying for any third‑party tool. The system runs entirely on free tiers and open‑source scripts, and it can be set up in under an hour.
+I automate repetitive tasks using tools that cost nothing. Not a trial. Not a freemium plan that cuts off after 100 runs. I mean zero dollars, month after month.
 
-## Define the trigger
-I chose “new email with subject *Invoice*” as the trigger. The condition is simple: when Gmail receives a message whose subject line contains the word *Invoice*, the email is considered a new invoice.
+The setup I rely on combines three layers: self-hosted workflow software, free scheduled compute, and glue code.
 
-## Create a free IFTTT applet
-1. Sign in to IFTTT with a free account.  
-2. Create a new applet:  
-   - **If This** → Gmail → “New email matching search” → set the search query to `subject:Invoice`.  
-   - **Then That** → Webhooks → “Send a web request”.  
-3. Configure the web request:  
-   - URL: `https://<your‑glitch‑project>.glitch.me/ingest`  
-   - Method: POST  
-   - Content Type: `application/json`  
-   - Body: `{"subject":"{{Subject}}","sender":"{{Sender}}","received_at":"{{ReceivedAt}}"}`
+First, I run n8n inside Docker on an old laptop that sits on a shelf. It cost me nothing extra because I already owned the hardware. The laptop handles webhooks, RSS feeds, and form submissions. A typical workflow watches a webhook URL, parses the incoming JSON, and appends a row to a Google Sheet using n8n’s built-in Google Sheets node. No cloud subscription required.
 
-IFTTT’s free tier allows up to 5 applets and 1 000 actions per month, which is ample for occasional invoicing.
+Second, I use GitHub Actions for timed jobs that need to run in the cloud. The free tier gives 2,000 minutes per month for private repositories, which is enough for daily or hourly checks. I have one action that fetches a public API endpoint every six hours, compares the response to the previous run, and sends me an email if the data changed. The workflow file lives in `.github/workflows/` and triggers on a `schedule` cron expression.
 
-## Host a lightweight receiver
-I deployed a tiny Node.js project on Glitch’s free tier. The project contains a single endpoint that receives the JSON payload and forwards it to a Google Sheet via the Sheets API.
+Third, I write small Python scripts for logic that does not fit a visual builder. One script monitors a specific folder on my computer, renames incoming PDFs based on their content, and moves them to an archive directory. It runs through the system’s native task scheduler—cron on Linux, Task Scheduler on Windows—so no third-party service is involved at all.
 
-**`index.js` (≈15 lines)**
-```javascript
-const {WebhookHandler} = require('@glitchproject/glitch');
-const {google} = require('googleapis');
-const fs = require('fs');
+When I connect these pieces, I use webhooks as the glue. n8n exposes a public URL, GitHub Actions sends an HTTP POST to that URL when a condition is met, and n8n executes the downstream steps. The entire chain costs nothing to run.
 
-const webhook = new WebhookHandler();
-
-webhook.on('post', async (req, res) => {
-  const {subject, sender} = req.body;
-  const auth = new google.auth.GoogleAuth({
-    keyFile: JSON.parse(fs.readFileSync('service-account.json')),
-    scopes: ['https://www.googleapis.com/auth/spreadsheets']
-  });
-  const sheets = google.sheets({auth});
-  await sheets.spreadsheets.values.append({
-    spreadsheetId: '1AbCdefGhIjKlMnOPqrSTuvwxYZ1234567890',
-    range: 'Invoices!A:Z',
-    valueInputOption: 'RAW',
-    requestBody: {
-      values: [[subject, sender, new Date().toISOString()]]
-    }
-  });
-  res.send('OK');
-});
-
-module.exports = webhook;
-```
-The only cost is the free Glitch runtime, which provides 1 000 hours of execution per month. The service‑account JSON file is stored securely in Glitch’s secret manager; no external hosting fees are incurred.
-
-## Automate periodic processing
-For tasks that need a regular schedule (e.g., nightly aggregation), I use GitHub Actions. The free tier supplies 2 000 minutes of CI time per month, more than enough for a simple nightly job.
-
-**`.github/workflows/nightly.yml`**
-```yaml
-name: Nightly aggregation
-on:
-  schedule:
-    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
-  workflow_dispatch:
-jobs:
-  aggregate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-      - name: Set up Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - name: Install deps
-        run: npm ci
+The honest trade-off is maintenance. Because everything is self-hosted or scripted by me, there is no support team to restart a crashed container or fix a broken API integration. If the laptop loses power or a Docker image stops pulling, the automation halts until I intervene. Zero cost means I am the sysadmin, the developer, and the on-call engineer.
