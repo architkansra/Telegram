@@ -1,32 +1,39 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# My AI Agent Workflow for T-Shirt Design
 
-I have been designing tee designs using AI agents for several years, and the workflow remains the same whether the piece is published tomorrow or months later. My process starts with a clear concept, then I craft a prompt that specifies style, color palette, and composition. I typically use a 500 × 500‑pixel canvas in Stable Diffusion, set the CFG scale to 7.5, and generate four variations in under 30 minutes. After the initial batch, I select the strongest image, upscale it to 3000 × 3000 pixels with Topaz Gigapixel AI, and run a quick color‑balance pass in Adobe Photoshop. The final file is exported as a 300 DPI PNG with a transparent background, ready for upload to Printful.
+I started using AI agents for t-shirt design after I realized I was spending more time removing backgrounds and resizing mockups than actually creating. In my setup, an AI agent is a chained sequence of tools that takes a niche idea and outputs a print-ready graphic plus a Pinterest-ready pin image without me touching every step by hand.
 
-**Step‑by‑step workflow**
+## The tool stack I use
 
-1. **Concept definition** – I write a one‑sentence brief, for example “a minimalist mountain silhouette with a bold teal accent”.  
-2. **Prompt creation** – I combine the brief with style keywords: “flat illustration, vector style, limited to three colors, high contrast”. I keep the prompt under 20 words to stay focused.  
-3. **Generation** – In Stable Diffusion I set the sampler to Euler a, steps to 30, and hit generate. The system returns four 512 × 512 images.  
-4. **Selection** – I review the four outputs side by side and pick the one that best matches the brief. This usually takes 5 minutes.  
-5. **Upscaling** – I feed the chosen image into Topaz Gigapixel AI, using the “Standard 2×” mode, which brings the resolution to 1024 × 1024, then repeat to reach 3000 × 3000.  
-6. **Refinement** – In Photoshop I adjust hue/saturation, add a subtle texture overlay, and ensure the edges are crisp. I keep the file size under 5 MB for fast upload.  
-7. **Export** – I save the final PNG with a transparent background, naming the file with the design title and a numeric code for version control.
+- **Ideogram** for designs that include text or slogans
+- **Midjourney** for illustration-heavy graphics
+- **Remove.bg** for background isolation
+- **Canva** for mockup placement and pin layout
+- **Printful** or **Printify** for print-on-demand fulfillment
+- **Make** to watch a folder and move finished files between tools
 
-**Tools and numbers I rely on**
+I work at 4500 x 5400 pixels at 300 DPI for the main design file. That size covers most print-on-demand vendors and leaves room for cropping into different pin ratios later.
 
-- Stable Diffusion (v5.2) – 500 × 500 canvas, 30 steps, CFG 7.5  
-- Topaz Gigapixel AI – 2× upscale, 3000 × 3000 final size  
-- Adobe Photoshop – color correction, texture overlay, file size <5 MB  
-- Printful – automatic PNG upload, 300 DPI requirement
+## My design-to-pin workflow
 
-**Honest limitation**
+**Step 1: Generate the core graphic**  
+I write a prompt that specifies the art style, color palette, and shirt color. For example, instead of asking for "a cool cat shirt," I prompt for "flat vector illustration of a sleeping tabby cat, minimalist line art, navy blue background, no text, white outline, centered composition." I generate four variations and pick the one with the cleanest lines.
 
-The main trade‑off is that AI‑generated artwork can sometimes produce shapes that are too perfect, lacking the organic imperfections that give hand‑drawn designs character. To compensate, I always add a manual touch‑up layer in Photoshop, which adds roughly 10 minutes per design but restores the human feel.
+**Step 2: Clean and isolate**  
+I run the selected image through Remove.bg to strip the background, then check the edges in Canva. If the AI left halo artifacts around fur or hair, I use the erase tool to fix them manually. A clean cutout matters more than a perfect generation because print providers reject files with messy transparency.
 
-Overall, this workflow delivers consistent, scalable tee designs without relying on a specific release schedule, making the content evergreen for any future publication.
+**Step 3: Build the mockup**  
+I place the cutout on a blank t-shirt template in Canva. I position the design 3 to 4 inches below the neckline for adult unisex tees. I save the mockup as a PNG at 2000 x 2000 pixels.
 
-## AI Agents Tee Design
+**Step 4: Create the Pinterest pin**  
+Pinterest performs best with vertical images, so I use a 1000 x 1500 pixel canvas. I drop the t-shirt mockup on the left third of the pin and add a short headline on the right third using a bold sans-serif font. I keep the headline under six words and use high contrast against the background. I export the pin as a JPG at 80% quality.
 
-I have been designing tee designs using AI agents for several years, and the workflow remains the same whether the piece is published tomorrow or months later. My process starts with a clear concept, then I craft a prompt that specifies style, color palette, and composition. I typically use a 500 × 500‑pixel canvas in Stable Diffusion, set the CFG scale to 7.5, and generate four variations in under 30 minutes
+**Step 5: Automate the hand-off**  
+I have Make monitor my design folder. When a new pin file appears, it copies the image and the product title to my Pinterest scheduler and to my store’s draft listing. I still review the draft before publishing, but the file movement happens without me.
+
+## One honest limitation
+
+AI agents handle execution well, but they do not check for trademarks or copyrighted phrases. I once generated a shirt with a popular sports slogan that looked great but could not be sold legally. I now run every text-based design through a trademark search tool before I upload it, which adds an extra step but prevents account strikes.
+
+If you are building this for the first time, start with one niche and ten designs. Measure which pins get saves and clicks, then double down on the visual style that performs. The system scales only after you know what your audience actually wants to wear.
