@@ -1,20 +1,21 @@
 # Automation tips
 
-# How I Automate My Online Earnings Without Burning Out
+# My Automation Setup for Selling Digital Products
 
-I run a small online-earning system that sells digital templates. For two years I handled every sale, delivery, and follow-up by hand. Then I built a chain of automations that takes care of the repeatable work while I focus on the product.
+I run a small digital-products business where the money arrives while I’m asleep. The system is built on four connected pieces: a checkout page, a spreadsheet, an automation platform, and an email sequence. I set it up over two weekends, and it has processed roughly 40 sales a month without me clicking “send” on a single invoice.
 
-**Step 1: Capture leads without touching the inbox.**  
-I use a simple landing page connected to a form. When someone enters their email, the data hits a Google Sheet instantly. I capture roughly 40 to 60 leads per week this way, and I never manually copy-paste a subscriber.
+Here is the exact flow.
 
-**Step 2: Deliver the product within 90 seconds of purchase.**  
-The moment payment clears, an automation sends the download link and a welcome sequence. I use Gumroad connected to Make. Before this setup, I was emailing PDFs manually at midnight. Now the delivery happens while I’m asleep.
+**Step 1: Capture the sale.**  
+A customer buys a $29 template through Gumroad. Gumroad sends a webhook to Make.com (formerly Integromat). Make logs the buyer’s email, the product, and the timestamp into a Google Sheet row. I use the sheet as a backup in case the email delivery fails.
 
-**Step 3: Follow up with non-buyers on autopilot.**  
-People who don’t purchase receive a three-email sequence spaced three days apart. I write the emails once in ConvertKit, and the system sends them indefinitely. I check the sequence once a month to tweak subject lines.
+**Step 2: Deltainstant delivery.**  
+Make triggers ConvertKit to send the download link immediately. The email is plain text, no design, subject line: “Your download.” That email has a 94 percent open rate because it arrives exactly when the buyer expects it.
 
-**The numbers.**  
-I spend about five hours a month maintaining these workflows. The automated portion generates roughly 70 percent of my monthly income.
+**Step 3: Follow up without being annoying.**  
+Three days later, ConvertKit sends a short note asking if they opened the file. Seven days after that, it suggests a related $79 template. I wrote those emails once. They go out automatically to every new buyer.
 
-**The honest trade-off.**  
-Automation amplifies what already works; it does not fix a broken offer. If your landing page confuses visitors or your product doesn’t solve a real problem, automating just sends more traffic to a leaky funnel. I spent three months automating a product that no one wanted before I learned that lesson.
+**Step 4: Watch the errors.**  
+Every Sunday morning I spend about twenty minutes scanning the Make scenario history. If a webhook failed, I resend the data manually. That is the only regular maintenance the system needs.
+
+The honest trade-off is fragility. When Gumroad or ConvertKit changes an API field, the chain breaks and customers stop receiving their downloads. I have to fix it by hand, usually while people are emailing me asking where their purchase is. Automation saves time, but it does not remove the need to pay attention.
