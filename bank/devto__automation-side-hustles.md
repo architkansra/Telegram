@@ -1,65 +1,42 @@
 # Automation side hustles
 
-# Automating a Side Hustle: A Practical Guide
+# How I Built a $1,200/Month Automation Side Hustle Without Quitting My Job
 
-## Introduction  
+## The offer that actually sells
 
-I discovered that a modest automation script could become a reliable side income. The process is straightforward, requires only a few tools, and can be scaled without a large upfront investment.
+I sell one thing: lead intake automation for small service businesses. A home cleaning company gets a website form submission and someone manually copies it into a spreadsheet. I charge $600 to build the pipe and $150 a month to monitor it. Three clients cover my car payment. Six clients cover my rent.
 
-## Step‑by‑Step Workflow  
+## My stack
 
-1. **Identify a high‑demand data niche**  
-   I chose a niche where fresh listings appear daily: small‑business inventory counts on a popular e‑commerce platform. The market values up‑to‑date numbers, and sellers are willing to pay for accurate, ready‑to‑use spreadsheets.
+- Make.com (scenario builder, $9/month for the core plan)
+- Typeform or Tally (intake form, free tier works)
+- Google Sheets (database, free)
+- Slack or Gmail (notifications, free)
 
-2. **Write the data‑scraping script**  
-   - Language: Python 3.9  
-   - Libraries: `requests`, `beautifulsoup4`, `pandas`  
-   - Core logic: send a GET request to the public page, parse the HTML table, convert to a DataFrame, and export to CSV.  
-   - Code length: ~150 lines, including error handling and rate‑limit pauses (1‑second delay between requests).
+That is the whole stack. I do not use custom code. If a client needs something more complex, I refer them out.
 
-3. **Set up a cloud execution environment**  
-   - Provider: Serverless Functions (e.g., AWS Lambda)  
-   - Memory allocation: 512 MB  
-   - Cost: $5 per month (free tier covers initial usage)  
-   - Scheduling: a CloudWatch Event rule triggers the function every 24 hours.
+## The exact workflow I sell
 
-4. **Store the output**  
-   - Destination: Google Sheets via the Sheets API.  
-   - I used a service‑account JSON key and the `gspread` library to append the CSV rows to a dedicated spreadsheet.  
-   - The spreadsheet is shared with a “view only” link that I embed in my sales page.
+1. **Intake.** Customer fills out a Typeform on the business website.
+2. **Capture.** Make watches for new submissions.
+3. **Log.** Make adds a row to a Google Sheet with the customer name, address, service type, and date.
+4. **Notify.** Make sends a Slack message to the owner and a confirmation email to the customer.
+5. **Handoff.** I record a 10-minute Loom video showing the client how to find the sheet and where to click if a lead does not show up.
 
-5. **Create a sales page and payment flow**  
-   - Platform: Gumroad (no‑code, handles digital delivery).  
-   - Product title: “Daily Inventory Tracker – CSV Bundle”.  
-   - Price: $12 per download.  
-   - I linked the Gumroad product URL to the Google Sheet’s view‑only URL, so customers receive immediate access after purchase.
+## How I find clients
 
-6. **Automation of delivery**  
-   - When a purchase is completed, Gumroad sends an email containing the shareable link.  
-   - The email is generated automatically; no manual step is required.
+I search for local businesses with a contact form but no obvious CRM. I fill out their form, wait to see if a human replies within a day, and note how long it takes. If the reply is slow or the owner says they "just check emails," I send a short email:
 
-## Concrete Results  
+> I submitted a request through your website. It took 18 hours to get a reply. I can connect your form to a spreadsheet and Slack so leads hit your phone instantly. Flat build fee, small monthly upkeep. No contract.
 
-- Initial development time: 2 days (≈12 hours of coding and testing).  
-- Monthly hosting cost: $5.  
-- Gross revenue after 4 weeks: $180 (15 downloads).  
-- Net profit (revenue minus hosting): $175.  
+I charge half upfront and half after the first live lead flows through.
 
-## Honest Limitation  
+## One honest limitation
 
-The biggest trade‑off is maintenance. The target website occasionally changes its HTML structure, requiring a quick update to the parsing logic. Each adjustment consumes about 30 minutes of my time, and there is no guarantee that the script will remain functional indefinitely without periodic monitoring.
+You become the unpaid help desk. When a client adds a column to the Google Sheet or renames a field in Typeform, the automation breaks. Make throws an error, the lead stops flowing, and the client texts you at 9 p.m. You either spend Saturday fixing it or you lose the monthly fee. I now include one free fix per month in the upkeep fee and charge $75 for anything after that.
 
-## Tools Summary  
+## What I would do if I started over
 
-| Task | Tool | Reason |
-|------|------|--------|
-| Scripting | Python 3.9 | Readable, extensive libraries |
-| Scraping | requests, beautifulsoup4 | Simple HTTP and HTML parsing |
-| Data handling | pandas | Efficient CSV/Excel conversion |
-| Cloud execution | AWS Lambda (Serverless) | Low cost, automatic scaling |
-| Spreadsheet output | Google Sheets API + gspread | Easy sharing, no extra storage |
-| Sales & delivery | Gumroad | Handles payment, file linking, email automation |
+I would pick one industry—pet grooming, mobile car detailing, or HVAC—and build the exact same automation five times for free or cheap to get case studies. Then I would raise the price. The first build takes 10 hours. The fifth takes three. The margin lives in the repetition, not the invention.
 
-## Conclusion  
-
-Building a small automation side hustle is feasible with basic programming skills and inexpensive cloud services. The key is to pick
+If you can explain a spreadsheet to someone who has never touched Make, you can run this side hustle.
