@@ -1,59 +1,54 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# I Freelance Using AI Agents—Here Is My Exact Setup
 
-The first time I let an agent handle client intake while I slept, it booked three discovery calls and drafted two proposals before I opened my laptop. I was not using a chatbot to write emails. I was using an autonomous system that read incoming messages, checked my calendar, pulled company details from a website, and wrote personalized replies based on rules I set. That changed how I price and deliver freelance work.
+I billed $1,800 last month for a lead-generation project that took me six hours of actual work. The rest was handled by a set of AI agents I configured once and reused across three clients.
 
-I define an AI agent as software that can plan a sequence of steps, call external tools, and act without me clicking every button. A standard prompt asks a model to write something. An agent decides what to write, where to send it, and whether the task is complete.
+I do not call this passive income. It is freelance work with a layer of automation that handles the repetitive parts so I can focus on strategy and client calls. Below is the system I run, the tools I use, and the trade-off I accept every time I deliver work.
 
-Here is how I run my freelance business with agents, the exact stack I use, and where it still falls short.
+## What I mean by an AI agent
 
-## My agent stack
+To me, an agent is not just a chatbot. It is a small program that takes an input, decides which steps to take, calls tools when needed, and returns a finished output. My agents browse the web, read Google Sheets, draft documents, and send messages through Slack. I set the rules once. The agent repeats them for every new client.
 
-I do not build custom infrastructure from scratch. I glue together existing tools so the agents have somewhere to act.
+## My stack
 
-- **Make.com** for orchestration and triggers
-- **OpenAI or Anthropic models** for reasoning and drafting
-- **Google Sheets** as a lightweight database for leads and client briefs
-- **Slack** for approval notifications
-- **Gmail** for outgoing communication
+I use four main pieces:
 
-A typical automation looks like this:
+- **n8n** for workflow orchestration
+- **OpenAI API** for reasoning and writing
+- **Google Sheets** as the database and queue
+- **Slack** for notifications and approvals
 
-1. A new email arrives in Gmail with the label "new lead."
-2. The agent reads the email and extracts the company name, website, and budget range.
-3. It scrapes the company's public services page to understand what they sell.
-4. It writes a short, specific proposal draft in a Google Doc.
-5. It sends me a Slack message: "New lead from Acme Co. Proposal draft ready. Approve to send?"
-6. I click a button in Slack. The agent sends the email from my Gmail account.
+Everything connects through n8n. When a new row appears in my intake sheet, a workflow starts. When an agent finishes a draft, it posts a message to a private Slack channel where I review it before anything goes to a client.
 
-Before this setup, I spent about five hours a week on admin and initial outreach. Now it takes me roughly forty-five minutes. That time goes back into billable client work.
+## The workflow I use for every project
 
-## A client project example
+### Step 1: Intake
+Clients fill out a short form with their target audience, goal, and budget. The form writes directly to a Google Sheet. That sheet is the trigger for the entire agent chain.
 
-One of my recurring clients pays for SEO content packages. I used to do all the research, outlining, and first drafts myself. Each article took me about fourteen hours from brief to finished draft.
+### Step 2: Research agent
+The first agent takes the client’s industry and target location. It searches for competitor websites, extracts pricing pages, and summarizes the top three value propositions. It writes the results into the same Google Sheet row so I can see them immediately.
 
-I built an agent workflow for that client:
+### Step 3: Drafting agent
+A second agent reads the research summary and the client’s form answers. It writes a project brief or a set of outreach emails. I give it a strict style guide in the prompt: short sentences, no passive voice, one call to action per message.
 
-1. I feed the agent a primary keyword and the client's brand voice document.
-2. The agent pulls the top ten search results, extracts common headings, and identifies gaps in the existing content.
-3. It generates a detailed content brief with target word count, suggested outline, and internal linking opportunities.
-4. I review and edit the brief in thirty minutes.
-5. The agent writes a first draft based on the approved brief.
-6. I rewrite the introduction, add case studies from my own experience, and fact-check every claim.
+### Step 4: Review agent
+A third agent checks the draft against a checklist I provided. It flags missing details, broken formatting, or tone issues. If it finds a problem, it marks the row as “needs human fix” in the sheet. If it passes, it marks the row as “ready for review.”
 
-Delivery time dropped to about six hours per article. The client pays a flat project fee of $1,200 per article. Because I am not selling hours, the efficiency gain increases my effective rate without changing the client's price.
+### Step 5: Human delivery
+I open the sheet, read the flagged drafts, make edits, and send them to the client. I never let an agent send a message directly to a client without my eyes on it first.
 
-## Pricing when agents do the work
+## Numbers that matter
 
-Charging by the hour fights against automation. If an agent cuts a ten-hour task down to two hours, hourly billing punishes me for being efficient.
+- I run this system for **four active clients** at a time.
+- Each new client setup takes about **two hours** of agent configuration.
+- Once configured, a standard project takes me **30 to 60 minutes** of review time instead of four to six hours of manual work.
+- I charge per project, not per hour. My clients pay for the outcome. The agent handles the volume; I handle the quality.
 
-I switched to project-based and value-based pricing for anything an agent touches.
+## How I talk to clients about it
 
-- Lead generation and outreach: flat fee per qualified meeting booked
-- Content production: flat fee per article or per content cluster
-- Data cleanup and enrichment: flat fee per thousand records
+I tell clients I use automation tools to speed up research and drafting. I do not say “an AI agent wrote this.” I say “I use a workflow that drafts the first version, and I personally edit everything before delivery.” That sets the right expectation without overselling the technology.
 
-Example: I charge $3,000 to build a lead-scoring agent that routes inbound inquiries to the right salesperson. A manual virtual assistant doing the same work might cost $8,000 over three months. The client pays for the outcome, not my time.
+## The honest limitation
 
-When I talk to clients, I do not lead with "I use AI agents
+Agents are confident even when they are wrong. My research agent once invented a competitor’s pricing tier because it misread a table on a website. I caught it during my review, but if I had skipped that step, the client would
