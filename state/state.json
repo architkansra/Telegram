@@ -82,11 +82,11 @@
   "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "novak djokovic six kings slam",
+    "topic": "australian cricket team",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -175,7 +175,8 @@
     "selling-48-hour-ai-audit-reports-to-dry-cleaners-and-laundro": 1798792138.598624,
     "i-automated-client-onboarding-for-six-freelance-designers-us": 1798792176.834399,
     "notion-style-templates": 1798792386.1010306,
-    "novak-djokovic-six-kings-slam": 1798795380.1636105
+    "novak-djokovic-six-kings-slam": 1798795380.1636105,
+    "australian-cricket-team": 1798795760.7882106
   },
   "warmup": {
     "last_run": "2027-01-01 08:07",
