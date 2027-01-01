@@ -157,10 +157,10 @@
     "tell-hn-opus-5-5-is-aggressively-checking-licenses": 1798777362.9783366
   },
   "warmup": {
-    "last_run": "2027-01-01 03:51",
-    "spent": 24,
-    "queue_posts": 15,
-    "bank_posts": 3
+    "last_run": "2027-01-01 04:23",
+    "spent": 40,
+    "queue_posts": 17,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,

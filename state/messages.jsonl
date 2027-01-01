@@ -1,4 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T01:53:19Z"}
 {"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (503) - ye source is run me khali rahega", "ts": "2027-01-01T01:53:29Z"}
 {"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: River AI releases cutting-edge River-1-Base model ", "ts": "2027-01-01T01:53:30Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4389 -> 3775 chars)", "ts": "2027-01-01T01:53:58Z"}
@@ -398,3 +397,4 @@
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-01T04:22:49Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T04:22:58Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2027-01-01T04:22:58Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 40/40, queue total 17, bank total 8", "ts": "2027-01-01T04:23:01Z"}
