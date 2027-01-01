@@ -82,11 +82,11 @@
   "last_commit": "198f241bcef607eb8a3f9e8b29a1078cd4830042",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0917\u094d\u0930\u093e\u092e\u0940\u0923 \u0906\u0935\u093e\u0938 \u092f\u094b\u091c\u0928\u093e",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "AI dreams take stage at CES exhibit but fears lurk in background - The Hindu",
+    "until": 1798806732.994782,
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
