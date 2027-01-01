@@ -1,13 +1,13 @@
 # Automation tips
 
-# Automation Tips That Actually Pay Off
+# Automation rules I actually use
 
-I automate exactly three parts of my online earning system: lead capture, payment follow-up, and client onboarding. Everything else stays manual until I have done it by hand at least ten times.
+I run a small online-earning system that captures leads, delivers digital products, and sends follow-up messages without me logging in every day. Here is how I built it.
 
-My rule is simple: if a task takes under five minutes and happens less than once a week, I do it manually. If it repeats, I document it first. I record a Loom video of myself completing the task, then build the automation in Make using those exact steps. I run the manual and automated versions side by side for one full billing cycle before I trust the automation with real money.
+First, every automation starts with a trigger and ends with a logged status. When someone submits my opt-in form, the data goes to a Google Sheet, then to an email sequence, then to a product delivery link. I build the chain in Make.com. The rule is simple: if step two fails, step three never runs. I learned this after losing 42 signups because a delivery email bounced and sat unnoticed for three days.
 
-The stack I use is Tally forms feeding into Make, which creates a row in Airtable and sends a Stripe payment link. That setup has handled hundreds of transactions without me touching it once it was live.
+Second, I cap each workflow at five steps. Beyond that, one broken API connection stops the entire chain and takes longer to diagnose than it is worth. I keep a plain text file with the exact webhook URLs and error codes for each flow so I can fix a break in under ten minutes.
 
-The honest trade-off is maintenance. APIs change, clients upload the wrong file type, and webhooks fail. I spend roughly one morning each month fixing broken connections, and if I am not available to monitor them, revenue can stall until I notice.
+Third, I never automate the first human contact. The welcome message is automated, but the first reply to a customer question is written by me. Automation handles fulfillment; trust handles the sale.
 
-Start with one repetitive task. Automate it. Prove it saves time. Then add the next one.
+The honest trade-off: I spend about four hours a month maintaining the pipes. If I skip that maintenance, the system earns nothing while I sleep.
