@@ -1,35 +1,53 @@
 # Creator economy
 
-# Sustaining a Creator Economy Business
+# The Creator Economy Works If You Own the Distribution
 
-I run a creator economy business that relies on a blend of audience building, digital product sales, and membership subscriptions. The core of my operation is a three‑step funnel that I have refined over years of iteration.
+I make most of my online income from three digital products and a paid newsletter. I do not rely on a single social media algorithm to pay my bills, and I do not post daily dance videos or chase trending audio. My business is small, boring, and repeatable.
 
-**Step 1 – Niche selection and audience foundation**  
-I focused on a niche that combines practical skill teaching with community interaction. Using a free platform, I posted daily short videos that demonstrated a specific technique. Within the first six months, the subscriber count reached 3,200, and the engagement rate averaged 7 % per post.
+Here is exactly how I built it, what it costs, and where it falls short.
 
-**Step 2 – Lead capture and email automation**  
-I created a lead magnet — a 10‑page PDF checklist — hosted on a landing page built with Carrd. The opt‑in form is connected to ConvertKit, where I set up an automated sequence that delivers the checklist, followed by a series of educational emails. The sequence includes a soft pitch for a $49 digital course. Conversion from lead to paying customer averages 15 %, resulting in roughly $2,400 of revenue per billing cycle.
+## What I sell
 
-**Step 3 – Membership and recurring revenue**  
-To increase lifetime value, I launched a Patreon‑style membership tier on a private Discord server. The tier offers monthly live Q&A sessions, exclusive resources, and a private Slack channel for peer interaction. Currently, 120 members pay $15 per month, generating $1,800 of recurring income.
+I keep three offers. That is it.
 
-**Tools and metrics I rely on**  
-- **ConvertKit** for email capture and automation (open rate 42 %, click‑through rate 12 %).  
-- **Gumroad** for delivering the digital course (payout fees 5 %).  
-- **Zapier** to connect new leads to my CRM and trigger welcome emails.  
-- **Google Analytics** to monitor traffic sources; organic search accounts for 58 % of visitors.  
-- **Notion** to track content ideas, task assignments, and performance KPIs.
+- A $27 Notion template for freelance project tracking
+- A $149 video course on editing podcast audio in Audacity
+- A $19-per-month membership with a monthly template drop and a group call
 
-**A concrete workflow**  
-1. I spend 2 hours each morning creating short video scripts and recording footage.  
-2. After editing, I upload the video to YouTube, schedule it for publishing, and add a link in the video description.  
-3. The description contains a UTM‑tagged link that feeds into ConvertKit.  
-4. New subscribers receive the PDF checklist within 5 minutes, followed by three educational emails over the next week.  
-5. After the third email, a button appears linking to the Gumroad product page.  
-6. Purchasers receive a confirmation email with a link to join the Discord community.  
-7. Weekly, I review the dashboard in Notion to adjust ad spend, tweak email copy, and plan the next piece of content.
+Selling three things means I only need to write three sales pages, set up three checkout flows, and manage one customer-support inbox. More offers would split my attention and slow down email writing.
 
-**Honest limitation**  
-The trade‑off I face is time allocation: the hours I devote to creating fresh video content reduce the time available for product development and community moderation. Scaling the business further would require either hiring additional creators or investing in paid promotion, both of which increase overhead.
+## The stack I actually use
 
-By keeping the funnel simple, using automated tools, and monitoring clear metrics, I maintain a sustainable creator economy that continues to generate income regardless of external market shifts.
+I run this on a self-hosted WordPress site. My monthly tool bill before revenue is roughly $60.
+
+- **Website:** WordPress with a lightweight theme and WPForms for contact
+- **Email marketing:** ConvertKit (free up to 1,000 subscribers, then $29/month)
+- **Payments:** Gumroad for digital downloads, Stripe for membership recurring billing
+- **Video recording:** Loom for screencasts
+- **Video editing:** DaVinci Resolve (free version)
+- **Graphics:** Canva Pro ($12.99/month)
+- **Course hosting:** Gumroad’s built-in delivery for the video course; membership content lives behind a WordPress password-protected page
+
+I do not use a course platform with a 10% transaction fee. I do not use a landing-page builder that costs $99/month. Cheap tools force me to focus on the product instead of the dashboard.
+
+## How I get traffic without burning out
+
+I publish two long-form articles per month on my WordPress site. Each article targets one specific problem—something like “how to reduce podcast background noise” or “freelance invoice template for designers.” I write them once, and they keep drawing search traffic for years.
+
+From each article, I link to a free checklist in exchange for an email address. That is my only lead magnet. I send one email per week to the list. When I have 1,200 subscribers, a broadcast usually produces two to four sales within two days.
+
+I use one short-form social account as a discovery layer only. I repurpose article highlights into short posts, but I never treat that platform as my home base. If it changes its rules tomorrow, my revenue does not move.
+
+## Revenue reality
+
+The first three months earned zero dollars. By month six, I was at roughly $400 per month. By month twelve, I crossed $1,800 per month. Right now, the business averages between $2,000 and $3,500 per month, depending on whether I ran a launch that month.
+
+About 60% of revenue comes from email broadcasts. The rest comes from evergreen search traffic clicking directly to product pages. Membership revenue is the most predictable part because it recurs, but it is also the part that demands the most ongoing work.
+
+## The honest limitation
+
+This model is slow. It took me a full year to reach the point where the income replaced a part-time job, and I still handle every support email, every refund, and every broken download link myself. There is no team. If I stop writing emails for a month, revenue drops. The trade-off is that I own the customer list and the platform, so no algorithm can unpublish me overnight.
+
+## If you are starting today
+
+Pick one problem you can solve in under 30 minutes. Build one digital product that solves
