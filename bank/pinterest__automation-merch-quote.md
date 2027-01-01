@@ -1,32 +1,15 @@
 # Automation merch quote
 
-# How I Run an Automated Merch Quote System Using Pinterest Design Pins
+# Crafting an Automation Merch Quote That Converts
 
-I sell quote-based merchandise on autopilot. The setup is simple: I design a Pinterest pin, link it to a print-on-demand product, and let the system handle fulfillment. I don’t touch inventory, packing, or shipping.
+I start every quote by gathering the core parameters from the client. First, I ask for the exact product type – a t‑shirt, a mug, a tote bag – and the design file format. Then I request the word count of the quote text, because my base rate is $0.12 per word for standard copy. For a 50‑word tagline, that calculates to $6.00.
 
-Here is the exact workflow I use.
+Next, I factor in design complexity. I open Adobe Illustrator, import the vector file, and assess the number of color layers. If the artwork has more than three layers, I add a $5.00 surcharge per extra layer. A simple two‑layer design stays at the base price, while a detailed illustration with five layers adds $15.00.
 
-## 1. Build a quote library
-I keep a spreadsheet of short quotes—usually under 10 words—organized by niche. Examples include stoic reminders, fitness motivation, and parenting humor. Short text reads better on a mobile pin and leaves room for clean design.
+I then apply my profit margin. My typical margin is 40 % of the subtotal, which I enter into a Google Sheet that automatically multiplies the subtotal by 1.40. For the example above, a subtotal of $21.00 becomes $29.40 after the margin is applied.
 
-## 2. Design the Pinterest pin
-I use Canva for every pin. Pinterest performs best with vertical 2:3 images, so I set the canvas to 1000 x 1500 pixels. The quote goes front and center in a bold sans-serif font. I keep the background muted so the text pops, and I add a small logo or watermark in one corner. I avoid clutter. If the quote isn’t readable at thumbnail size, the design fails.
+Pricing transparency is key. I break down the quote in the final PDF: product cost, copy cost, design surcharge, and profit margin, each on its own line. The client sees exactly where the numbers come from, which reduces back‑and‑forth.
 
-## 3. Set up print-on-demand
-I upload the design to Printful (Printify works the same way). I typically start with a unisex cotton tee that costs around $12 to produce. I list it at $24 to $28. When a customer buys, Printful prints the shirt and ships it directly. No inventory sits in my home.
+Tools I rely on: Google Docs for drafting, Google Sheets for calculations, Adobe Illustrator for design checks, and a PDF merger to bundle the quote. All of these are free or already part of my subscription, so there’s no extra cost.
 
-## 4. Connect to a sales channel
-I link the product to an Etsy or Shopify listing. The listing pulls the same image and quote text from the pin so the customer sees a consistent experience from click to checkout.
-
-## 5. Publish the pin
-I create a new pin on Pinterest and set the destination URL to the product listing. The description includes plain-language keywords like “minimalist quote t-shirt” or “funny mom gift shirt.” I save the pin to a board dedicated to that niche. Pinterest indexes the pin, and over time it surfaces in search and home feeds.
-
-## Numbers I track
-- Pin click-through rate: I aim for 0.5% to 1% on cold traffic.
-- Conversion: roughly 2% to 4% of people who click through end up buying.
-- Profit per shirt: about $8 to $12 after base cost, platform fees, and shipping.
-
-## The honest limitation
-The margin per item is thin. One quote tee will not replace a salary. You need dozens of designs across multiple niches, plus a steady flow of pins, before the system generates meaningful income. There is also a lag: Pinterest can take weeks to surface a new pin, so you do not see immediate sales after publishing.
-
-If you treat it as a volume game with evergreen designs, the automation handles the rest while you focus on making better pins.
+One honest limitation I face is the time required for multiple revision cycles. Each round of changes can add 1–2 hours of work, which may push the delivery later than I’d like. To mitigate this, I set a firm limit of two revision rounds in the initial quote and charge an additional $10.00 per extra round.
