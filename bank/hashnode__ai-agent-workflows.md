@@ -1,46 +1,64 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Unsupervised
+# Building Deterministic AI Agent Workflows
 
-I started building AI agent workflows after I got tired of copying and pasting between my CRM, my notes, and my invoice generator. The first version took three hours to set up and broke every time the LLM changed its output format. After running about forty production workflows across client onboarding, content research, and expense reconciliation, I settled on a pattern that works without babysitting.
+I spent three months debugging a single agent loop before I realized the problem wasn't the model—it was the workflow. The agent kept hallucinating citations, getting stuck in infinite retry loops, and outputting JSON that broke my parser. Once I stopped treating the LLM as a magic black box and started designing the workflow like a state machine, the failure rate dropped from roughly 40 percent to under 5 percent.
 
-## What I mean by "agent workflow"
+Here is how I structure AI agent workflows, the exact tools I use, and the one trade-off I still live with.
 
-An agent workflow is not just a chatbot with a fancy prompt. It is a directed graph where language models decide which tool to call next, based on the output of previous steps. Unlike a static prompt chain, an agent can loop, skip steps, or flag a result for human review before moving forward.
+## What I mean by an agent workflow
 
-The difference matters. A static chain fails hard when one step returns unexpected data. An agent workflow can detect that failure, retry with a different tool, or route the exception to a queue.
+To me, an agent workflow is a directed graph of LLM calls. Each node does one specific job—extract, transform, validate, or route—and passes structured state to the next node. It is not a single prompt that hopes for the best. It is a pipeline where the model is a component, not the entire architecture.
 
-## My stack
+I keep the graph explicit. If a step can fail, I code the failure path. If a step needs human review, I insert a pause. This makes the system debuggable instead of mysterious.
 
-I use a small, repeatable set of tools:
+## The stack I use
 
-- **CrewAI** for role-based agent orchestration. I define agents with names like "Researcher," "Enricher," and "Writer," each with a specific goal and a backstory that constrains behavior.
-- **LangChain** when I need a custom state machine rather than a role-based crew.
-- **OpenAI GPT-4** or **Claude** for reasoning, depending on which model handles the task more cheaply.
-- **Pinecone** for vector memory when the workflow needs to remember context across runs.
-- **n8n** as the glue between webhooks, databases, and email.
-- **Python** for custom tool wrappers that scrape websites, validate email formats, or query internal APIs.
+- **Language:** Python 3.11
+- **Orchestration:** LangGraph for stateful, cyclic graph execution
+- **LLM provider:** OpenAI API
+- **Models:** `gpt-4o-mini` for routing and classification, `gpt-4o` for synthesis and writing
+- **Validation:** Pydantic v2 for strict input/output schemas
+- **State storage:** Redis for checkpoints and conversation history
+- **Retry policy:** 3 attempts with exponential backoff, capped at 30 seconds per call
 
-## A concrete workflow: lead qualification
+## A concrete workflow: research-to-brief pipeline
 
-Here is the exact flow I run for inbound sales leads.
+I built this to turn raw source documents into formatted briefs. It has five nodes.
 
-**Step 1: Trigger.** An inbound email hits a webhook in n8n. The payload includes sender address, subject, and body text.
+### 1. Router
 
-**Step 2: Researcher agent.** This agent extracts company name, domain, industry, and estimated company size from the email body. It also runs a domain lookup to verify the company exists. Output is a structured JSON object.
+Input: raw text or URL content.  
+Model: `gpt-4o-mini`, temperature 0.  
+Output: a JSON object with `category`, `priority`, and `requires_web_search` (boolean).
 
-**Step 3: Enricher agent.** The agent queries a B2B data provider for firmographic data: employee count, revenue range, tech stack, and funding stage. If the data provider returns nothing, the agent retries once with a domain-only query.
+The router decides which downstream branch to activate. If `requires_web_search` is true, the workflow pauses for a tool-calling node; otherwise it skips directly to drafting. This prevents unnecessary tool calls and saves tokens.
 
-**Step 4: Qualifier agent.** This agent compares the enriched data against my ideal customer profile. Rules include: 50 to 500 employees, SaaS or fintech industry, headquartered in North America, and not a direct competitor. It outputs a score from 0 to 100 and a one-sentence rationale.
+### 2. Extractor
 
-**Step 5: Branching.** 
-- Score above 70: the Writer agent drafts a personalized outreach email using the research and enrichment data. The draft lands in my draft folder for review. It is never sent automatically.
-- Score below 70: the lead is logged to a Google Sheet labeled "nurture" and the workflow ends.
+Input: source text.  
+Model: `gpt-4o`, temperature 0.2.  
+Output: Pydantic-validated list of entities, claims, and dates with confidence scores between 0 and 1.
 
-**Step 6: Human checkpoint.** I review the draft, edit if necessary, and send. The agent logs whether I sent, edited, or rejected the draft so it can learn which patterns lead to acceptance.
+I constrain the output schema so strictly that any extra field causes a validation error and triggers a retry. The model cannot ramble. It must return exactly what the schema defines.
 
-## Numbers I track
+### 3. Drafter
 
-- **Setup time:** roughly six hours for the first version of a new workflow. Cloning it for a different client takes about forty-five minutes.
-- **Cost per run:** between $0.08 and $0.22 in API tokens, depending on email length and how many enrichment lookups are required.
-- **Routing accuracy:** about 85 percent of leads are routed to
+Input: extracted entities and user brief requirements.  
+Model: `gpt-4o`, temperature 0.7.  
+Output: markdown draft under 800 words.
+
+The drafter receives only the validated facts, not the raw source. This reduces hallucination because the model is working from structured data rather than trying to read and summarize in one pass.
+
+### 4. Critic
+
+Input: draft and original source facts.  
+Model: `gpt-4o`, temperature 0.  
+Output: pass/fail verdict plus a list of specific corrections.
+
+The critic checks every claim in the draft against the extracted entity list. If a claim appears in the draft but not in the extractor output, it is flagged. The critic runs a maximum of two correction loops. If it fails twice, the workflow escalates to a human review queue instead of spinning forever.
+
+### 5. Assembler
+
+Input: approved draft and metadata.  
+Output: final markdown file with frontmatter.
