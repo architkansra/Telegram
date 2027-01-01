@@ -1,17 +1,32 @@
 # AI workflows
 
-# My AI Workflow for Consistent Publishing
+# AI Workflows
 
-I start by gathering source material in a plain‑text folder, naming each file with a short descriptive tag. I then run a Python script that uses **LangChain** to chain three prompts: a summarization prompt, a style‑adjustment prompt, and a final fact‑check prompt.  
+I design AI workflows that move data from raw sources to deployed models, using reproducible tools and clear steps.
 
-- **Summarization**: I feed the raw text (average length 1,200 words) to the GPT‑4 API with a temperature of 0.7 and a maximum of 2,048 tokens. The output is a concise 300‑word draft.  
-- **Style adjustment**: The draft is passed to a second prompt that steers the tone toward a target read‑time of roughly 4 minutes. I set the token limit to 1,500 and keep the temperature at 0.6 for tighter control.  
-- **Fact‑check**: The final prompt asks the model to verify each statistic against a locally stored CSV of verified sources. I limit this step to 1,024 tokens and use a temperature of 0.2 to reduce variability.  
+## Data acquisition  
+I pull data from APIs, databases, or CSV files. For example, I query a PostgreSQL database with psycopg2 or download a public dataset via wget.
 
-All three prompts are executed in a single API call using the **OpenAI** “completion” endpoint, which returns a combined response in under 12 seconds on my modest GPU. The total cost per article averages about $0.018, based on the current token pricing.  
+## Storage  
+I store intermediate files in a cloud bucket (e.g., AWS S3) and version them with DVC, which tracks changes to data and code.
 
-I store the input file, the three intermediate outputs, and the final article in a **SQLite** database. The database schema includes columns for the source filename, timestamps of each processing stage, token counts, and the final article ID. This structure lets me retrieve any version quickly and audit the workflow later.  
+## Preprocessing  
+I write Python scripts using pandas for cleaning, and I normalize features with scikit‑learn's StandardScaler. I also handle missing values by imputing with the median.
 
-A typical execution processes around 300 articles in one run, consuming roughly 5 GPU hours and 150 GB of temporary storage. I monitor resource usage with **nvidia‑smi** and adjust the batch size to keep the GPU utilization above 70 % without causing memory swaps.  
+## Experiment tracking  
+I log parameters, metrics, and artifacts in MLflow; each run receives a unique run ID. This lets me compare different model configurations side by side.
 
-**Limitation**: The trade‑off is that longer prompts improve factual accuracy but raise the cost per article; I must balance quality against budget constraints.
+## Model selection  
+I try a handful of algorithms — logistic regression, random forest, and a small PyTorch neural net — each trained for 50 epochs with a batch size of 32. I use early stopping based on validation loss.
+
+## Evaluation  
+I split data with an 80/20 stratifiable split, compute accuracy, precision, recall, and use cross‑validation to estimate variance. I store evaluation results in a CSV file for later review.
+
+## Deployment  
+I export the trained model as an ONNX file, then containerize it with Docker. The container runs behind a FastAPI endpoint on a Kubernetes cluster, scaled horizontally to handle load.
+
+## Monitoring  
+I set up Prometheus alerts for latency and error rates, and I log predictions to a BigQuery table for drift detection. Weekly I review a dashboard that shows prediction distribution and model confidence.
+
+## One honest limitation  
+The biggest trade‑off is the need for labeled data; acquiring a robust labeled dataset can be costly and time‑consuming, which may limit the speed at which I can iterate on new models.
