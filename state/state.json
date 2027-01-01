@@ -53,13 +53,13 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798797355.4397337,
+    "social": 1798810133.9153194,
     "article": 1798798333.7190428,
-    "devto": 1798794747.7310264,
+    "devto": 1798810319.0617294,
     "bluesky": 1798796432.2599013,
     "hashnode": 1798797540.7870152,
-    "mastodon": 1798794747.7310264,
-    "nostr": 1798794747.7310264,
+    "mastodon": 1798810466.3972206,
+    "nostr": 1798810688.2939603,
     "pinterest": 1798803668.6982195,
     "medium": 1798803668.6982195,
     "telegram_channel": 1798799477.3737283,
@@ -79,19 +79,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
+  "last_commit": "00e9d5b5ebd56fd871c4ac9b5332445e9a50a203",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Internet Will Never Be The Same Again: Ashwini Vaishnaw's AI Warning - NDTV",
-    "until": 1798830751.7786562,
-    "started_by": "devto",
+    "topic": "I sold 47 AI-generated meal-plan PDFs to CrossFit gyms in three weeks using noth",
+    "until": 0,
+    "started_by": "nostr",
     "used_by": [
-      "devto",
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
-    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798723501.532374,
     "google-treated-consent-as-a-speed-bump-in-the-ai-race-a-1bn-": 1798724512.6430662,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1798727897.7449536,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798728924.396434,
@@ -185,7 +183,22 @@
     "the-new-economics-of-outsourcing-how-ai-is-changing-exl-s-bu": 1798805187.0378456,
     "dow-dumped-record-amount-of-likely-cancer-causing-toxin-into": 1798805372.6328769,
     "apos": 1798805559.2662933,
-    "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907
+    "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907,
+    "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798810164.5190299,
+    "ai-in-indian-cinema-creative-people-embrace-technology-guard": 1798810200.463157,
+    "china-calls-on-ai-developers-to-control-extreme-risks-financ": 1798810226.8584356,
+    "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798810266.118925,
+    "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798810298.1785798,
+    "axis-direct-2027-stock-picks": 1798810341.6015756,
+    "a-slang-term-meaning-ai-took-my-job-is-word-of-the-year-in-j": 1798810371.160244,
+    "the-promise-of-ai-in-2027-financial-times": 1798810389.8115623,
+    "how-i-turned-a-self-hosted-mastodon-scheduler-into-a-29-gumr": 1798810433.304828,
+    "selling-spreadsheet-automation-templates-to-local-plumbers-a": 1798810466.3928754,
+    "selling-nostr-profile-optimization-bots-for-500-sats-a-pop": 1798810510.1009905,
+    "running-a-compute-to-earn-sidecar-that-pays-you-in-stablecoi": 1798810540.9525857,
+    "ai-earned-passive-income-via-attention-mining-micro-tasks-on": 1798810586.7139215,
+    "ai-earning-through-micro-consent-data-2027": 1798810638.0262458,
+    "i-sold-47-ai-generated-meal-plan-pdfs-to-crossfit-gyms-in-th": 1798810688.2896507
   },
   "warmup": {
     "last_run": "2027-01-01 13:22",
@@ -232,7 +245,8 @@
       "2f64ed380eba17da",
       "c25c2ed06cfa00cc",
       "3184a8e347d76797",
-      "13e0447211626146"
+      "13e0447211626146",
+      "18c23a8157d48cd0"
     ],
     "hashnode": [
       "58eb837d27368645",
@@ -336,7 +350,8 @@
       "freelancing-with-ai-agents",
       "ai-tools-for-passive-income",
       "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
-      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed"
+      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed",
+      "why-is-everyone-making-the-same-game"
     ],
     "hashnode": [
       "zero-cost-automation",
@@ -405,11 +420,6 @@
   },
   "ready_queue": {
     "devto": [
-      {
-        "topic": "Why is everyone making the same game?",
-        "content": "# Why Is Everyone Making the Same Game? (And How to Break the Homogeneity)\n\nScroll through Steam, itch.io, or the App Store for the last six months and you\u2019ll spot the pattern: isometric pixel-art RPGs, \"cozy\" farming sims with different colors, hyper-casual puzzles with identical mechanics. It\u2019s a feedback loop, not coincidence.\n\nI\u2019ve shipped three titles and watched two fail. The pressure to minimize risk in a saturated market has created creative stagnation. The tools to break out are accessible if you know where to look.\n\n## The \"Safe Bet\" Trap\n\nData-driven design has replaced intuition. Publishers and investors use analytics to predict success. When *Stardew Valley* or *Hades* perform well, the market floods with clones. This isn\u2019t lazy design; it\u2019s risk mitigation. Customer acquisition costs (CAC) are skyrocketing, so deviating from a proven formula feels dangerous.\n\nHomogeneity breeds indifference. Players are tired of the same mechanics in different skins. They want novelty, even if it\u2019s risky.\n\n## How to Stand Out in a Sea of Sameness\n\n### 1. **Subvert the Genre, Don\u2019t Just Clone It**\nDon\u2019t make another farming sim. Try farming with a twist. What if crops are mutated in a post-apocalyptic world? What if the \"farm\" is a spaceship? Keep the core loop (planting, harvesting, selling) but change the context or stakes.\n\n### 2. **Leverage AI for Unique Assets, Not Just Content**\nTools like Midjourney or DALL-E generate art that doesn\u2019t look like stock assets. Don\u2019t just slap AI art on a generic game. Use AI to generate mechanics. Create dynamic dialogue trees that respond to player choices in real-time for a more personalized experience.\n\n### 3. **Focus on Niche Communities**\nTarget a specific niche instead of the mass market. Are there fans of 19th-century naval warfare who are underserved? Players who love *roguelike* mechanics but hate combat? Build for them. Niche communities are loyal and spread the word.\n\n### 4. **Transparency and Storytelling**\nPlayers connect with developers, not just games. Share your journey. Show your failures. Be honest about your limitations. This builds trust and makes your game feel human in an automated world.\n\n## The Honest Limitation\n\nBreaking the mold takes more time and money. Sticking to a proven formula lets you prototype faster. Innovating means spending more time on design iteration and marketing to explain your unique value proposition. You need to be prepared for a longer development cycle and a steeper learning curve.\n\n## Tools to Help You Break Free\n\nIf you\u2019re ready to stop making the same game, use these tools to stand out:\n\n- **Unity or Unreal Engine**: Both offer robust asset stores and community plugins to prototype unique mechanics quickly.\n- **Midjourney or DALL-E**: For generating unique art styles that don\u2019t look like stock assets.\n- **Twine**: For prototyping narrative-driven games with unique dialogue systems.\n- **Itch.io**: For releasing niche games to a community that values innovation over polish.\n\n## Final Thoughts\n\nThe game industry is at a crossroads. We can keep churning out safe bets or take a risk and create something new. The tools are there. The audience is waiting. The question is: will you?\n\nIf you\u2019re looking for a way to track your game\u2019s performance and find your niche, I recommend using **Semalt** (https://semalt.com) for SEO and analytics. It\u2019s a great tool for understanding your audience and optimizing your marketing strategy.\n\nWhat\u2019s your take? Are you tired of the same old games? Let me know in the comments.",
-        "slug": "why-is-everyone-making-the-same-game"
-      },
       {
         "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
         "content": "# North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto\n\nStrong passwords no longer guarantee your digital identity is safe. A recent *Wall Street Journal* investigation found that North Korean state-sponsored hackers are leveraging American AI tools to fabricate identities, steal files, and drain cryptocurrency wallets with precision.\n\nThis represents a new phase of cyber warfare where AI is the weapon and your personal data is the battlefield.\n\n## How the Heist Worked\n\nThe attack relied on generative AI rather than sophisticated malware. North Korean hackers, often linked to the Lazarus Group, turned American AI into a theft tool through these steps:\n\n1.  **Data Harvesting:** Hackers stole large datasets of personal information, including photos, names, and biometric data from compromised servers.\n2.  **AI-Generated Identities:** They fed this data into American AI models to create synthetic identities. These profiles were generated using deep learning techniques to mimic human behavior and appearance, allowing them to pass initial verification checks.\n3.  **Social Engineering:** Using these synthetic identities, hackers posed as legitimate users, colleagues, or friends to gain trust and access to sensitive systems.\n4.  **File and Crypto Theft:** Once inside, they used AI to analyze network traffic and identify high-value targets, specifically cryptocurrency wallets and proprietary files. The AI helped them navigate complex systems faster than human operators.\n\n## Why This Matters to You\n\nThe scale of this operation suggests that anyone with a digital footprint is vulnerable.\n\n*   **Dynamic Identity Theft:** Traditional identity theft relies on static data like your SSN or birth date. AI-driven theft creates dynamic identities that evolve and adapt, making them harder to detect.\n*   **Cryptocurrency Risk:** If you hold crypto, your private keys are only as secure as the device and network you use. AI-powered hackers can exploit vulnerabilities in real-time, draining wallets before you notice.\n*   **Corporate Espionage:** Companies using AI for security might be blindsided by AI-powered attackers. The defenders are often playing catch-up.\n\n## The Honest Limitation\n\nAI is a tool, not a shield. While American AI helped North Korean hackers steal, it can also help you detect these attacks. However, the technology is moving faster than our ability to regulate it. Most consumers lack access to the same AI-driven security tools as large corpor",
@@ -486,7 +496,7 @@
   "today": {
     "date": "2027-01-01",
     "counts": {
-      "social": 3,
+      "social": 4,
       "article": 3,
       "pinterest": 1,
       "medium": 1,
@@ -495,7 +505,10 @@
       "wordpress": 1,
       "buttondown": 1,
       "hashnode": 1,
-      "affiliate_deals": 1
+      "affiliate_deals": 1,
+      "devto": 1,
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "article": 2,
@@ -504,7 +517,8 @@
     "failed": {
       "article": 1,
       "wordpress": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "devto": 1
     },
     "draft": {},
     "last_link": {
@@ -514,17 +528,15 @@
       "article": "2027-01-01T10:12:13Z",
       "telegraph": "2027-01-01T05:57:25Z",
       "wordpress": "2027-01-01T08:26:22Z",
-      "hashnode": "2027-01-01T09:59:00Z"
+      "hashnode": "2027-01-01T09:59:00Z",
+      "devto": "2027-01-01T13:31:58Z"
     }
   },
-  "heartbeat": 1798800859.1844556,
+  "heartbeat": 1798809745.8839,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798792029.0641656,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798798260.799936,
-    "devto": 1798416692.7976503,
-    "mastodon": 1798791609.0176368,
     "itchio": 1798792689.0113585
   }
 }
