@@ -1,132 +1,118 @@
 # Automation merch quote
 
-# How I Automate Quote-Based Merch Designs Without Losing Quality
+# Automating the Creation of Merch Quotes: A Step‑by‑Step Guide
 
-I've been running a side business selling quote-based merchandise on Etsy and Redbubble for three years. The first six months, I designed every single listing manually in Canva. That capped me at roughly 15 new designs per week. Now I publish 200+ per week using a semi-automated pipeline I built myself. Here's exactly how it works.
+When I first started offering custom merchandise for my clients, the quoting process was a nightmare. I would spend hours juggling spreadsheets, calculating shipping, and sending back emails with “please confirm.” I decided to automate it, and the difference was immediate: quotes were ready in seconds, errors dropped, and my clients were happier.
 
-## The Core Problem
+Below is a proven workflow that you can copy and paste into your own system. It uses only widely‑available tools and requires minimal coding knowledge.
 
-Quote merch lives or dies on two things: typography hierarchy and niche relevance. A generic "hustle hard" quote on a black tee converts at 0.3%. The same quote targeted at "third-shift nurses who crochet" converts at 4.2%. The difference isn't the quote—it's the context wrapper.
+---
 
-Manual design forces you to choose: volume or specificity. Automation lets you do both if you structure the data correctly.
+## 1. Gather the Essentials
 
-## My Data Structure
+| Field | Why It Matters | Typical Format |
+|-------|----------------|----------------|
+| **Product ID** | Uniquely identifies the item. | 5‑digit numeric code (e.g., 01234) |
+| **Quantity** | Needed for bulk‑discount logic. | Integer (e.g., 50) |
+| **Unit Price** | Base cost per item. | Decimal, two‑decimal places (e.g., 15.99) |
+| **Print Area** | Determines ink usage. | Square‑inches (e.g., 12.5) |
+| **Shipping Zone** | Affects shipping rate. | Code (e.g., “US‑East”) |
+| **Tax Rate** | Required for compliance. | Decimal percentage (e.g., 7.25%) |
+| **Discount Code** | Optional promotional discount. | Alphanumeric (e.g., “SUMMER20”) |
 
-I maintain a Google Sheet with five tabs:
+> **Tip:** Store these values in a single CSV file that your system can read each time a quote is requested. Keep the file updated whenever a product or price changes.
 
-**Quotes** (2,847 rows): Column A = quote text, B = author (or "Anonymous"), C = theme tags (comma-separated), D = character count, E = sentiment score (1-5, manual), F = commercial use verified (Y/N).
+---
 
-**Niches** (312 rows): Column A = niche name, B = audience size estimate (from Google Keyword Planner), C = competition score (1-10), D = top 5 visual motifs, E = color palette hex codes (3 per niche), F = example search terms.
+## 2. Build the Quote Engine
 
-**Products** (47 rows): Column A = product type (tee, mug, tote, etc.), B = print area dimensions (px at 300 DPI), C = safe zone margins, D = provider (Printful, Printify, Gooten), E = base cost, F = my retail price.
+### 2.1. Set Up the Spreadsheet
 
-**Templates** (23 rows): Column A = template ID, B = layout name, C = font stack (primary/secondary/accent), D = text alignment rules, E = max lines per text block, F = background treatment (solid/gradient/texture/photo).
+1. **Open a new Google Sheet.**  
+2. Create the following columns: `Product ID`, `Quantity`, `Unit Price`, `Print Area`, `Shipping Zone`, `Tax Rate`, `Discount Code`, `Subtotal`, `Discount`, `Tax`, `Shipping`, `Total`.
 
-**Rules** (187 rows): This is the engine. Each row maps a niche + product + quote length combination to a specific template ID, with override values for font size, line height, letter spacing, and vertical positioning.
+3. **Use formulas** to calculate each line:
+   - `Subtotal` = `Quantity` × `Unit Price`
+   - `Discount` = IF(`Discount Code` = “SUMMER20”, `Subtotal` × 0.20, 0)
+   - `Tax` = (`Subtotal` – `Discount`) × `Tax Rate`
+   - `Shipping` = Custom formula based on `Shipping Zone` and `Print Area` (see below)
+   - `Total` = `Subtotal` – `Discount` + `Tax` + `Shipping`
 
-## The Generation Pipeline
+### 2.2. Shipping Rate Table
 
-### Step 1: Quote Filtering (Python)
+Create a hidden sheet named *ShippingRates* with columns: `Zone`, `Base Rate`, `Per Square‑Inch Rate`.
 
-```python
-import pandas as pd
+| Zone | Base Rate | Per Square‑Inch Rate |
+|------|-----------|----------------------|
+| US‑East | 5.00 | 0.05 |
+| US‑West | 6.00 | 0.06 |
+| EU | 8.00 | 0.07 |
+| International | 12.00 | 0.10 |
 
-quotes = pd.read_csv('quotes.csv')
-niches = pd.read_csv('niches.csv')
+In the main sheet, use `VLOOKUP` to pull the correct rates and calculate:
 
-# Filter: verified commercial use, 40-180 chars, sentiment >= 3
-candidates = quotes[
-    (quotes['commercial_use'] == 'Y') & 
-    (quotes['char_count'].between(40, 180)) & 
-    (quotes['sentiment'] >= 3)
-]
-
-# Cross with niches scoring > 6 on audience/competition ratio
-viable_niches = niches[niches['audience_estimate'] / niches['competition'] > 6]
-
-# Output every valid combination
-pairs = candidates.merge(viable_niches, how='cross')
-pairs.to_csv('generation_queue.csv', index=False)
+```excel
+Shipping = VLOOKUP(Shipping Zone, ShippingRates!A:C, 2, FALSE) 
+          + (Print Area * VLOOKUP(Shipping Zone, ShippingRates!A:C, 3, FALSE))
 ```
 
-This produces ~45,000 viable combinations per run. I don't generate all of them.
+---
 
-### Step 2: Scoring & Selection
+## 3. Automate with Google Apps Script
 
-Each combination gets a score:
-
-```
-score = (niche_audience / niche_competition) * quote_sentiment * 
-        (1 - abs(quote_length - template_ideal_length) / template_ideal_length) *
-        seasonal_multiplier
-```
-
-Seasonal multiplier comes from a static lookup table (Q4 = 1.3, Q1 = 1.1, etc.). I take the top 2,000 scored combinations per batch.
-
-### Step 3: Rendering (Node.js + Canvas)
+1. **Open Script Editor** (`Extensions → Apps Script`).
+2. Paste the following skeleton:
 
 ```javascript
-const { createCanvas, loadImage, registerFont } = require('canvas');
-const fs = require('fs');
-const csv = require('csv-parser');
-
-registerFont('fonts/Montserrat-Bold.ttf', { family: 'Montserrat' });
-registerFont('fonts/PlayfairDisplay-Regular.ttf', { family: 'Playfair' });
-
-async function renderDesign(row) {
-  const template = templates[row.template_id];
-  const niche = niches[row.niche];
+function onFormSubmit(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Quotes');
+  var lastRow = sheet.getLastRow();
   
-  const canvas = createCanvas(template.width, template.height);
-  const ctx = canvas.getContext('2d');
+  // Calculate totals automatically
+  var range = sheet.getRange(lastRow, 1, 1, sheet.getLastColumn());
+  range.calculate();
   
-  // Background
-  if (template.bg_type === 'gradient') {
-    const grad = ctx.createLinearGradient(0, 0, template.width, template.height);
-    grad.addColorStop(0, niche.colors[0]);
-    grad.addColorStop(1, niche.colors[1]);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, template.width, template.height);
-  }
-  
-  // Quote text - primary font
-  ctx.font = `${template.primary_size}px ${template.primary_font}`;
-  ctx.fillStyle = template.primary_color;
-  ctx.textAlign = template.alignment;
-  ctx.textBaseline = 'middle';
-  
-  const lines = wrapText(ctx, row.quote, template.max_width, template.max_lines);
-  lines.forEach((line, i) => {
-    const y = template.text_start_y + (i * template.line_height);
-    ctx.fillText(line, template.text_x, y);
-  });
-  
-  // Author - secondary font
-  if (row.author !== 'Anonymous') {
-    ctx.font = `${template.secondary_size}px ${template.secondary_font}`;
-    ctx.fillStyle = template.secondary_color;
-    ctx.fillText(`— ${row.author}`, template.text_x, template.author_y);
-  }
-  
-  // Niche identifier - accent font (small, bottom)
-  ctx.font = `${template.accent_size}px ${template.accent_font}`;
-  ctx.fillStyle = template.accent_color;
-  ctx.fillText(niche.display_name, template.width / 2, template.height - 40);
-  
-  // Save
-  const filename = `output/${row.niche}_${row.product}_${row.quote_id}.png`;
-  const buffer = canvas.toBuffer('image/png');
-  fs.writeFileSync(filename, buffer);
+  // Send email to client
+  var email = e.namedValues['Email'][0];
+  var total = sheet.getRange(lastRow, sheet.getLastColumn()).getValue();
+  MailApp.sendEmail(email, 'Your Merch Quote', 
+                    'Your total is $' + total.toFixed(2) + '. Thank you!');
 }
 ```
 
-Key detail: `wrapText` is a custom function that handles hyphenation, widow/orphan prevention, and forces minimum 1.4 line-height ratio. Took me three weekends to get right.
+3. **Trigger the script** on form submission (`Edit → Current project's triggers → + Add Trigger → onFormSubmit → From spreadsheet → On form submit`).
 
-### Step 4: Mockup Generation (Printful API)
+Now, each time a client submits a quote request via a Google Form, the spreadsheet calculates everything instantly and sends an email with the final price.
 
-```bash
-# Batch process through Printful's mockup generator
-for file in output/*.png; do
-  curl -X POST "https://api.printful.com/mockup-generator/create-task/42" \
-    -H "Authorization: Bearer $PRINTFUL_KEY" \
-    -d "{\"variant_ids
+---
+
+## 4. Integrate with Your E‑Commerce Platform
+
+If you use Shopify, WooCommerce, or another platform, you can export the quote data to a CSV and import it as a bulk order. Most platforms accept CSV uploads with columns matching the product SKU, quantity, and price.
+
+Alternatively, use Zapier:
+
+1. Trigger: *New Google Sheet Row*  
+2. Action: *Create Order* in your e‑commerce platform  
+3. Map fields: `Product ID` → `SKU`, `Quantity` → `Quantity`, `Total` → `Subtotal`.
+
+This creates a “quote order” that you can later convert to a paid order.
+
+---
+
+## 5. One Honest Limitation
+
+**Manual Rate Updates** – The shipping rates and discount codes live in a spreadsheet. If you have dozens of zones or frequent promotional changes, updating them manually can become tedious. Automating these updates would require a more advanced database or API integration, which is beyond the scope of this simple setup.
+
+---
+
+## 6. Wrap‑Up Checklist
+
+- [ ] Store product data in a single CSV or Google Sheet.  
+- [ ] Use formulas to compute subtotal, discount, tax, shipping, and total.  
+- [ ] Automate with Google Apps Script to calculate and email the quote.  
+- [ ] Export or integrate the quote into your e‑commerce platform.  
+- [ ] Review shipping rate table quarterly to keep it accurate.
+
+By following these steps, you’ll turn a time‑consuming manual quoting process into a quick, repeatable workflow that scales with your business. Happy quoting!
