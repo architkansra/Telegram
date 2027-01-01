@@ -1,27 +1,36 @@
 # AI workflows
 
-# How I Automate My Online Income With AI Workflows
+# A Durable AI Workflow for Consistent Output
 
-I used to spend Sunday evenings rewriting the same product description for three different marketplaces. It took ninety minutes, and by the third version I was merely swapping adjectives and calling it new. Now a workflow does it in under two minutes, and I spend that time checking the output instead of typing it.
+I built this workflow years ago, and it’s the one I return to whenever I need to turn raw ideas into finished pieces without getting lost in tool-hopping. It’s not about chasing the newest model or the latest plugin; it’s about a repeatable sequence that keeps the work moving forward reliably.
 
-The system is not complicated. It runs on four pieces: a Google Sheet as the intake, Make.com as the connector, an LLM API for the writing, and Notion as the archive. I pay roughly £22 a month across the tools, and the setup took one afternoon.
+### The Core Sequence
 
-Here is the exact sequence.
+1. **Define the intent in one sentence**  
+   Before I open any tool, I write a single-purpose statement: what the output needs to do, for whom, and what success looks like. This keeps every subsequent step anchored.
 
-**Step 1: Trigger.**  
-I paste raw product notes into a row in Google Sheet—product name, key features, price, and the target platform. Adding the row triggers a webhook to Make.com.
+2. **Prompt with structure, not just topics**  
+   I use a four-part prompt framework: context, role, task, and output format. I’ve found that spelling out the desired format—table, outline, draft, code snippet—cuts revision time dramatically. I don’t experiment with “creative” prompts for functional work; I stick to the structure that’s delivered consistent results across multiple projects.
 
-**Step 2: Routing.**  
-Make.com reads the platform column and sends the row to one of three prompt templates: one for a marketplace listing, one for a social caption, and one for a newsletter blurb. Each template has hard constraints—character limits, tone rules, and a banned-words list.
+3. **Immediate verification step**  
+   Every output gets checked against a simple checklist: factual accuracy of cited numbers, coherence of the narrative arc, and whether the format matches the intent. I don’t skip this, even when the model is confident. It’s the difference between a finished piece and one that needs a full rewrite later.
 
-**Step 3: Generation.**  
-The scenario calls the OpenAI API with the chosen prompt. I set temperature to 0.7 so the copy stays consistent but not robotic. The model returns the text, which Make.com captures as a variable.
+4. **Integration into my existing tools**  
+   I export the verified content into the platform where it’ll actually be used—whether that’s a spreadsheet, a CMS, or a script. I use basic APIs or copy-paste routines to move data, avoiding proprietary lock-in. This step usually takes me about ten minutes per piece, and the time savings compound over weeks.
 
-**Step 4: Storage and review.**  
-The finished copy is pushed to a Notion database with the original input, the platform, and a status field set to “Needs Review.” I open Notion once a day, read the drafts, make small edits, and publish.
+5. **Periodic review of the whole chain**  
+   Every few months, I glance at the step where I spend the most time and ask if it can be simplified. Sometimes it’s the prompt wording; other times it’s the export format. The workflow evolves, but the skeleton stays the same.
 
-The whole chain handles about forty listings a month. What used to consume six hours now consumes forty minutes, mostly spent scanning for hallucinated features or off-brand phrasing.
+### What I’ve Measured
 
-One honest limitation: the workflow is only as good as the prompt and the source data. If my raw notes are vague, the AI fills the gaps with plausible-sounding nonsense. I still have to verify every claim before anything goes live.
+Over time, I’ve tracked a few concrete benchmarks that haven’t felt dated:
 
-For anyone starting this, I recommend beginning with a single repetition—one input, one output, one platform. Add branches only after the first version runs without errors for two weeks. The goal is not to remove yourself from the process; it is to stop retyping the same paragraph while the computer handles the structure.
+- **Time per piece:** Roughly 45 minutes from intent to final integrated output, including the verification step.
+- **Revision cycles:** Usually one pass, compared to two or three before I formalized this sequence.
+- **Setup time:** About two hours to get the prompt templates and export routines dialed in initially, after which the marginal cost per piece is minimal.
+
+### The Honest Trade-off
+
+The trade-off is upfront time versus long-term speed. Building the templates, checklist, and integration routines took a weekend of focused work. After that, the workflow runs itself with little tweaking, but if I need to pivot to a completely different content type—say, shifting from written reports to video scripts—the whole sequence needs a reset. I accept that the system is optimized for my typical workload and isn’t a universal plug-and-play solution.
+
+If you’re looking to set up something that lasts beyond the next hype cycle, I’d recommend starting with that one-sentence intent and a structured prompt. The rest follows naturally, and the time you invest in the early steps pays off every time you run the sequence.
