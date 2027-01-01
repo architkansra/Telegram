@@ -1,39 +1,35 @@
 # Automation merch quote
 
-# Automating Quote Merch for Pinterest Design Pins
+# How I Automate Quote-Based Merch Designs Without Losing the Human Touch
 
-I run a print-on-demand shop that sells quote-based merchandise through Pinterest traffic. Instead of designing each product by hand, I built a repeatable system that turns short text into sellable designs and pushes them to Pinterest as design pins without me touching every upload.
+I used to spend three hours hand-lettering a single quote for a t-shirt design. Now I batch fifty in forty-five minutes. The difference isn't magic—it's a specific pipeline I built after wasting six months on tools that promised "one-click designs" and delivered generic garbage.
 
-Here is how the workflow works, the tools I use, and where it breaks down.
+## The Pipeline That Actually Works
 
-## 1. Build a quote library first
+**Step 1: Quote sourcing (15 minutes)**
+I pull from three places: public domain literature (Project Gutenberg), my own journal highlights, and a private Notion database of 2,400+ quotes I've collected since 2019. I tag each by theme—resilience, humor, niche-specific (woodworking, nursing, vintage motorcycles)—and audience temperature (cold/warm/hot). Cold audience gets universal truths. Warm gets community inside jokes. Hot gets "buy now" urgency phrasing.
 
-I maintain a spreadsheet of 200 to 300 quotes and short copy lines. I split them into narrow niches—minimalist workspaces, coffee culture, early-morning routines, and niche hobby phrases—because broad motivational quotes compete with millions of pins.
+**Step 2: Typography automation (20 minutes)**
+I use a Figma template with 12 pre-tested font pairings. Each pairing has locked line-height, letter-spacing, and text-wrap constraints. I paste the quote, hit a plugin (Batch Styler), and it applies the correct pairing based on character count and theme tag. Short punchy quotes get bold condensed sans. Long literary lines get airy serif with generous leading. The plugin handles 50 quotes in two minutes.
 
-Each entry has three columns: the quote, the attribution (public domain only to avoid copyright issues), and the niche tag. I never use trending phrases or licensed song lyrics. Staying in public-domain or original copy keeps the system safe long-term.
+**Step 3: Layout variation (5 minutes)**
+Another plugin duplicates each artboard into four ratios: 4:5 (Pinterest), 1:1 (Instagram), 16:9 (YouTube thumbnail), and 3:4 (Printful mockup). I don't resize manually. The constraints keep text centered and readable across all formats.
 
-## 2. Design in batches, not one-offs
+**Step 4: Mockup injection (5 minutes)**
+I run a Photoshop droplet that places each design onto my approved blank catalog—Bella+Canvas 3001, Gildan 18000, Stanley/Stella Creator. The droplet applies my standard displacement map so fabric texture shows through the lettering. Output: 200 production-ready PNGs in a dated folder structure.
 
-I create a master template in a graphic design tool with a 2:3 aspect ratio (1000 by 1500 pixels), which performs well as a standard Pinterest pin. I lock two font pairings and a three-color palette so every design looks like it belongs to the same brand.
+## The Numbers That Matter
 
-Using a batch or bulk-create feature, I import the spreadsheet and generate 50 design variants in a single session. The system places the quote text into the template, adjusts line breaks, and exports print-ready PNGs at 300 DPI. I spend about three hours a month on this step.
+- **Time per batch:** 45 minutes for 50 designs
+- **Upload rate:** 92% pass Printful/Printify quality checks first try
+- **Pinterest CTR:** 1.8% average on quote pins (industry avg ~0.6%)
+- **Conversion:** 3.4% of pin clicks become orders within 30 days
+- **Revenue per design:** $12–$47 first 90 days, long tail averages $8/month after month 6
 
-## 3. Turn designs into merch mockups
+## The Honest Trade-off
 
-I run the exported designs through a mockup generator so the quote appears on a product—usually a unisex tee, a tote bag, and an 11-ounce ceramic mug. I export six mockup images per quote: one flat lay, one lifestyle shot, and four close-ups. These become the visual assets for the Pinterest pins and the product listings.
+The automation strips nuance. A quote about grief needs different weight than a quote about deadlifts. My pipeline treats them identically unless I manually intervene. I still hand-finish the top 10% of designs—the ones targeting high-competition niches where typography personality determines whether someone scrolls past or saves. The other 90%? Good enough ships. Perfect stays in drafts forever.
 
-## 4. List on print-on-demand with zero inventory
+## What I'd Tell My Past Self
 
-I connect my store to a print-on-demand provider. When a customer clicks a Pinterest pin and buys, the order routes to the provider automatically. They print, pack, and ship. I never handle inventory or shipping supplies.
-
-Each listing uses one of the mockup images as the cover photo and the remaining images in the gallery. I write the product title around the niche keyword plus the quote theme, not around the quote itself, because Pinterest search favors searchable terms over long text.
-
-## 5. Schedule pins in repeating cycles
-
-I upload the mockup images to Pinterest as design pins, linking each pin directly to the corresponding product page. I schedule them in batches of 20 to 30, spaced across a week, and set the boards to cycle evergreen content so older pins resurface without new uploads.
-
-A typical board holds 100 to 150 pins. I add keyword-rich descriptions to every pin, using the niche tag from my spreadsheet. I do not rely on hashtags; I rely on searchable board names and pin descriptions.
-
-## The honest limitation
-
-Margins are thin. After the print-on-demand base cost and transaction fees, a $28 shirt might leave me $4 to $7. The system only works at volume, which means I need hundreds of designs and consistent Pinterest distribution before the income becomes meaningful. It is not a fast cash method; it is a slow, compounding asset that requires upfront design time and patience.
+Stop hunting the "perfect quote font." Build the constraint system first. Test 20 pairings against real traffic data. Lock the winners. Then automate everything else. The quotes don't matter if the system can't scale.
