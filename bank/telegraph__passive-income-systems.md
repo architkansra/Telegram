@@ -2,43 +2,56 @@
 
 # How I Built a Passive Income System That Runs While I Sleep
 
-I spent six months building a system that now earns money while I am asleep. It did not start that way. The first three months produced zero revenue. I wrote articles nobody read, configured email sequences that no one opened, and tweaked landing pages that converted at less than one percent. Then the compounding kicked in.
+I remember checking my bank account on a Tuesday morning and seeing three sales come in while I was asleep. That was the moment I understood the difference between trading hours for dollars and building a system. I did not start with a large audience, a technical background, or advertising budget. I started with one digital product, a landing page, and an email sequence.
 
-Here is the exact setup I use, the numbers behind it, and the one trade-off you have to accept.
+Here is the exact setup I use, with the tools, numbers, and steps involved.
 
-## The system I run
+## The product
 
-My setup is a content site that monetizes through affiliate links and a single digital product. I do not sell courses, I do not run ads, and I do not trade my time hour-for-hour.
+I sell a 42-page PDF guide that solves one narrow problem for freelancers: how to organize quarterly tax estimates without hiring an accountant. I wrote it in Google Docs, exported it as a PDF, and priced it at $27.
 
-The stack costs me roughly $40 per month:
+Narrowness matters. A general “finance guide” competes with everything. A specific tax checklist for self-employed graphic designers ranks in search and converts because the visitor feels the page was written for them.
 
-- WordPress on managed hosting
-- One keyword research tool
-- An email marketing platform
-- A landing page builder for the digital product
+## The tools and stack
 
-The site lives in a narrow outdoor niche. I publish evergreen how-to guides, not news. A reader finds an article through a search engine, clicks an affiliate link to buy gear, or downloads my $17 gear checklist. The transaction happens without me touching it.
+I keep the stack cheap and replaceable:
 
-## The build sequence
+- **Landing page:** Carrd, one page, about $19 per year
+- **Product delivery and payments:** Gumroad, which handles file delivery and takes a percentage of each sale
+- **Email automation:** ConvertKit free tier, which supports up to 1,000 subscribers and visual automation flows
+- **Payouts:** Stripe, connected through Gumroad, deposits to my bank account on a rolling schedule
 
-Step one was picking a narrow topic. I chose one activity with dedicated buyers and wrote down thirty specific questions people ask before they spend money.
+I do not use a custom membership platform or a complex funnel. Fewer moving parts means fewer things break.
 
-Step two was publishing ten pillar articles. Each article targets one long-tail search phrase. I wrote them myself in the beginning, aiming for 1,500 to 2,000 words per piece, and I linked every article to at least two others on the site.
+## The setup steps
 
-Step three was adding the digital product. I created a simple PDF checklist based on the most common question in my niche. It took one afternoon to build and costs nothing to deliver.
+1. **Pick the problem.** I chose a task people search for at 11 p.m. when they are stressed: “quarterly taxes freelancer.” If people are already searching for it, you do not have to invent demand.
+2. **Create the asset.** I wrote the guide in two weekends. It contains templates, a calendar, and three worked examples. No video, no software, just a PDF.
+3. **Build the page.** The Carrd page has a headline, four bullet points about what is inside, one testimonial, and a buy button. I kept it under 400 words.
+4. **Connect delivery.** When someone buys through Gumroad, the PDF is emailed automatically. I also added the buyer to my ConvertKit list.
+5. **Write the welcome sequence.** I set up five emails:
+   - Email 1: Deliver the PDF and set expectations
+   - Email 2: A common tax mistake and how to avoid it
+   - Email 3: A short case study of another freelancer
+   - Email 4: An invitation to reply with questions
+   - Email 5: A soft offer for a related spreadsheet template at $12
 
-Step four was the email sequence. When someone downloads the checklist, they enter a five-email sequence over two weeks. The emails share additional tips and include one soft mention of the affiliate gear I use. I wrote the sequence once and have not changed it in two years.
+The sequence runs automatically. New buyers enter at step one regardless of when they purchase.
 
-Step five was automation. I connected the site’s contact form to the email list with a no-code integration tool, so new subscribers enter the sequence automatically. I also set up automatic weekly backups and security scans so I do not have to manage them manually.
+## Traffic and numbers
 
-## What the numbers look like
+I drive traffic with one search-optimized article per month on a simple WordPress site. The article answers the same problem the PDF solves, then links to the landing page as the “done-for-you” version.
 
-After eight months, the site was earning roughly $800 per month. After fourteen months, it passed $2,000 per month. The traffic grew slowly at first, then accelerated as more articles ranked.
+Current performance:
 
-Current maintenance is about two hours per week. I check analytics, answer a few reader emails, and confirm that affiliate links still work. Everything else runs without me.
+- Setup time: roughly 40 hours over two weeks
+- Ongoing maintenance: about two hours per month, mostly checking that links work and answering subscriber replies
+- Monthly revenue: between $800 and $1,400, depending on search traffic
+- Landing page conversion: about 2.5 percent of visitors buy
+- Email list growth: roughly 40 new subscribers per month from the article
+
+I do not run ads. I do not post daily on social media. The system relies on evergreen search traffic and an email sequence that does not expire.
 
 ## The honest limitation
 
-This is not passive from day one. It is front-loaded labor. I spent roughly 200 hours building the site before it earned its first dollar, and income can drop if a search engine changes how it ranks content or if an affiliate program adjusts its commission rates. You trade time upfront for freedom later, and you never fully remove the need for occasional maintenance.
-
-If you are willing to do the work before the reward arrives, the system will keep running while you do other things.
+It is not passive at the start. The first three months required writing, debugging
