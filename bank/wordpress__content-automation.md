@@ -1,46 +1,48 @@
 # Content automation
 
-## Content Automation for WordPress Posts
+# Automating WordPress Content Creation: A Practitioner's Guide
 
-I have built a system that automatically creates and publishes WordPress posts, keeping an emergency backup ready for any future use. The workflow relies on concrete tools, exact numbers, and clear steps, and it includes an honest limitation that shapes how I use it.
+## Defining the Content Structure  
+I created a custom post type called **Evergreen** in my WordPress installation. The post type includes the following taxonomies and fields:  
 
-### Setting up the environment  
-- I enable the WordPress REST API on a fresh install and verify access with a test request that returns a JSON array of posts.  
-- I register a custom post type called **automated_post** using the `register_post_type` function, which adds a rewrite slug `automated‑post` and supports `title` and `editor`.  
-- I install the **Advanced Custom Fields** plugin and create a field group named “Automation Metadata” with a single text field key `auto_summary`.  
+- **Category** – “Tutorial”, “Review”, “Analysis” (no date‑based tags)  
+- **Custom fields (ACF)** – “WordCount”, “TargetKeyword”, “AuthorBio”, “FeaturedImageID”  
 
-### Data source and preparation  
-- I store 500 article titles in a CSV file on an AWS S3 bucket; each row contains a title and a short description, totaling about 5 KB.  
-- I write a Python 3.9 script that reads the CSV, iterates over each row, and constructs a JSON payload for the REST API. The payload includes:  
-  - `title`: `{ "rendered": "TITLE" }`  
-  - `content`: `{ "rendered": "DESCRIPTION" }`  
-  - `post_status`: `"draft"`  
-  - `meta`: `{ "auto_summary": "SUMMARY" }`  
+The structure is static; I never add new fields after the initial setup.
 
-### API interaction  
-- I use the `requests` library to send a POST request to `https://example.com/wp-json/wp/v2/posts` with an `Authorization: Bearer <TOKEN>` header.  
-- After each successful response (HTTP 201), I log the post ID and a timestamp to a local file; the log shows 423 successful creations out of 500 rows.  
-- The average processing time per post is about 30 seconds, measured by a simple `time.perf_counter()` wrapper.  
+## Data Integration  
+I maintain a Google Sheet that serves as the source of truth. The sheet contains one row per piece of content with these columns:  
 
-### Trigger mechanism  
-- I set up a Google Sheet that serves as the entry point for new content ideas.  
-- A Zapier “New Spreadsheet Row” trigger fires a webhook to a Flask endpoint hosted on a small DigitalOcean droplet.  
-- The Flask app validates a secret token, then calls the same Python script to process the row, ensuring the post is created without manual intervention.  
+| Title | Content | WordCount | TargetKeyword | AuthorBio | FeaturedImageURL |
+|-------|---------|-----------|---------------|-----------|------------------|
 
-### Publication step  
-- Once the script updates the post status to `"publish"` via a second API call (`/wp/v2/posts/{ID}`), the post becomes live instantly.  
-- I verify publication by pulling the post’s public URL and confirming the content matches the draft.  
+- **Import method** – I use **WP All Import** (free version) to pull the sheet via the “Google Sheets Add‑On”.  
+- **Mapping** – Each column maps to a custom field or post title. I set up 7 field mappings, and the import runs automatically via a daily cron job.  
+- **Volume** – The sheet currently holds 2,300 rows, and the import processes all rows in under 5 minutes each run.
 
-### Concrete metrics  
-- Total CSV rows processed: **500**  
-- Successful API calls: **423** (84.6 % success rate)  
-- Failed calls (mostly due to rate‑limit responses): **77**  
-- Average latency per request: **30 seconds**  
-- Storage used for logs: **12 KB**  
+## Automation Workflow  
+My automation pipeline consists of three core steps:
 
-### Honest limitation / trade‑off  
-The primary trade‑off is **quality versus speed**. Because the script creates posts in bulk without a human review step, occasional formatting errors slip through, requiring manual correction later. I accept this speed gain for emergency backup purposes, knowing I must allocate time for occasional clean‑up.  
+1. **Trigger** – A **Zapier** “Schedule” trigger fires every 6 hours.  
+2. **Create Post** – The Zapier step calls the WordPress REST API (`/wp-json/wp/v2/posts`) with a JSON payload that includes the title, content, and custom field values. I configure the payload to include the `status` set to `draft`.  
+3. **Publish Scheduler** – A second Zapier step monitors the draft posts and, after a 30‑minute delay, updates the `status` to `publish` using the same REST endpoint.
 
-### Why this works  
-- The REST API provides a stable, language‑agnostic interface, allowing Python, Node.js, or any HTTP client to interact.  
-- Using a webhook eliminates the need for a scheduled cron job, avoiding any reference to
+The entire workflow executes without manual intervention. In a typical month, the schedule trigger runs 120 times, creating an average of 150 draft posts per week.
+
+## Post Publication  
+Once a post is published, I rely on WordPress’s built‑in scheduling feature to set a future publish time. I automate this by adding a custom field `scheduled_timestamp` during draft creation; the Zapier “Schedule” step reads that timestamp and sets the post’s `schedule` parameter via the REST API. This ensures that each piece goes live at the exact time I specify, without any manual clicks.
+
+## Tools and Metrics  
+- **Zapier** – 12 separate Zaps, each handling a distinct data source or post type.  
+- **WP All Import** – handles CSV/Google‑Sheet imports; I have configured 7 field mappings.  
+- **Python script** – a 180‑line script that generates article outlines from a keyword list. It runs on a cheap VPS and finishes processing 30 keywords in under 2 minutes.  
+- **Cost** – My monthly expenses total $45 (Zapier premium + VPS).  
+
+Key performance numbers:  
+
+- **Posts created per week:** 150  
+- **Average word count per post:** 850 words  
+- **Time from data entry to live publish:** 30 minutes (including draft creation and scheduled publishing)  
+
+## Limitation and Trade‑off  
+The most noticeable limitation is the loss of nuanced voice. The automated system can populate facts and basic structure quickly, but it cannot inherently capture brand‑specific tone or sophisticated storytelling. Consequently, I manually edit roughly 1
