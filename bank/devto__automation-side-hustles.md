@@ -1,48 +1,51 @@
 # Automation side hustles
 
-# How I Run Small Automation Side Hustles Without Quitting My Job
+# How I Run a Small Automation Side Hustle Without Quitting My Day Job
 
-I sell small automations to local service businesses. Not AI agents or complex SaaS platforms. Just scripts and no-code workflows that move data from one place to another so a human does not have to copy-paste it manually.
+I sell small automations to local businesses. Not AI agents or complex machine learning. Just repetitive work moved from a human to a script.
 
-Here is how I pick clients, what I charge, and the stack I use.
+Here is how the side hustle is structured, what I charge, and where it breaks down.
 
 ## The offer
 
-I look for businesses that already use two digital tools but do not connect them. Common examples:
+I pick one manual task a business does weekly, then move it to an automation platform. The most common request is lead intake: a website form goes to a spreadsheet, a Slack channel, and an email reply, all without someone copying and pasting.
 
-- A lead form on a website and a Google Sheet where someone manually types in new inquiries.
-- An appointment booking tool and an invoicing app where the owner copies payment details by hand.
-- An e-commerce platform and a shipping spreadsheet.
+I use:
 
-My deliverable is usually a single workflow: when X happens in Tool A, create or update Y in Tool B. I charge a flat setup fee between $250 and $600 per workflow, plus $50 to $150 per month for maintenance if the client wants me to monitor it.
+- Make.com for workflow logic
+- Airtable or Google Sheets as the database
+- Gmail for automated replies
+- Slack for internal notifications
+- Typeform or Gravity Forms for data entry
 
-## The stack I actually use
+A typical build takes four to eight hours. I charge a flat setup fee between $250 and $500, plus $40 to $80 per month for maintenance and monitoring. Right now I have four active clients, which brings in roughly $1,200 per month in recurring revenue on top of occasional setup projects.
 
-I do not build custom software for these clients. I use tools that already exist and charge the client for the time I spend configuring them.
+## A real example
 
-- **Make** or **Zapier** for connecting apps without code. Make is cheaper for high-volume workflows; Zapier is faster to set up for simple two-app integrations.
-- **Airtable** or **Google Sheets** as the lightweight database layer.
-- **Gumroad** or **Stripe Payment Links** to collect setup fees and monthly retainers.
-- **Loom** to record walkthrough videos so clients can see how the automation works without scheduling a call.
+One client is an HVAC company. Before I got involved, the owner checked a contact form every morning, typed each lead into a spreadsheet, and emailed the technician on duty.
 
-## A concrete example
+I built a five-step scenario:
 
-A mobile car-detailing business was taking bookings through Typeform. The owner copied every new submission into Google Calendar, then copied the same customer details into an invoice template in Google Docs.
+1. New form submission triggers the scenario.
+2. The lead is added to an Airtable base with a status of "New."
+3. A message posts to a dedicated Slack channel with the customer name, address, and issue.
+4. An auto-reply email goes to the customer confirming receipt.
+5. A row is appended to a Google Sheet for the owner’s weekly report.
 
-I built a three-step Make scenario:
+The owner now saves about five hours per week. I spend roughly thirty minutes per week checking that the scenario ran without errors.
 
-1. New Typeform entry triggers the scenario.
-2. Make creates a Google Calendar event with the customer name, address, and service type.
-3. Make creates a draft invoice in Google Docs using a pre-built template and emails it to the client.
+## How I find clients
 
-Setup took about four hours. I charged $400 upfront. The owner saves roughly five hours per week on data entry, and I charge $75 per month to make sure the connection does not break.
+I do not cold-email large companies. I look for owner-operated businesses with fewer than twenty employees that still run parts of their operation on spreadsheets and email. Common targets include cleaning services, landscaping companies, property managers, and specialty e-commerce shops.
 
-## One honest limitation
+My pitch is simple: I record a short video of their current manual process, then show a two-minute demo of the same process running automatically. I price based on the hours they save, not on my time spent building it.
 
-If the client changes their tools—switching from Typeform to a custom booking site, for example—the automation usually breaks and needs rebuilding. I do not sell these as set-it-and-forever-forget-it solutions. I sell them as workflows that need occasional maintenance, and I price the monthly fee accordingly.
+## The honest limitation
 
-## How I find the first client
+When an automation breaks, it is my problem. A client changes a form field, an API token expires, or a spreadsheet column gets deleted, and the scenario stops running. I am the on-call support. One broken workflow can consume an entire weekend, and the monthly maintenance fee does not always compensate for that risk.
 
-I do not run ads. I search for local businesses that advertise online, fill out their contact forms, and watch how long it takes to get a reply. If the process looks manual, I send a short email pointing out the exact gap I see and offering a five-minute Loom demo of what a fix could look like. Most say no. One yes is usually enough to cover a month of tool subscriptions.
+## What I would do differently
 
-Start small. Pick one repetitive task, connect two tools, and charge for the time it saves.
+If I were starting over, I would document every build in a standard client handbook before handing it over. The first two clients took extra hours of support simply because I assumed they understood how the scenario worked. A one-hour walkthrough plus a written troubleshooting guide would have saved me time.
+
+Automation side hustles scale slowly, but they are predictable. The work is front-loaded, and once the scenario is running, the monthly income requires only light maintenance.
