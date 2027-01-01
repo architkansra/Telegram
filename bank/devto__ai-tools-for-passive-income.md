@@ -1,45 +1,54 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: My Setup
+# Building a Semi-Passive Content Funnel with AI Tools
 
-I use AI tools to run three small income streams that require about six hours of maintenance per week. They are not fully passive, but they are close enough that I can step away for a month without revenue dropping to zero.
+I run a small digital product shop. Most of my revenue comes from a single Notion template for freelancers, but I spent years writing blog posts and recording videos by hand. I rebuilt the front end of that business around AI tools so the content pipeline keeps running while I focus on product updates.
 
-Here is the exact stack I use, the numbers behind it, and the one trade-off I accept.
+Here is the exact stack I use, what it costs, and how the pieces fit together.
 
-## The tools I use and what they produce
+## The tool stack
 
-**Writing: Claude and Copy.ai**
+- **OpenAI API** for drafting long-form articles and email sequences. I use the API rather than a chat interface so I can pipe output directly into other tools.
+- **Midjourney** for feature images and social thumbnails. I keep a saved style reference so the visuals look like they belong to the same brand.
+- **Make.com** for automation. It watches a Notion database, triggers the AI draft, creates the image, and queues the post.
+- **Notion** as the content database and editorial calendar.
+- **Gumroad** for delivery and payments. It handles file hosting, tax, and email receipts without me touching a server.
+- **ConvertKit** for the email list. I use it only for the welcome sequence and occasional broadcast.
 
-I use Claude for long-form articles and Copy.ai for short email sequences and product descriptions. A 1,200-word blog post takes me roughly 40 minutes to draft and edit. When I wrote from scratch, the same post took four hours. I publish these articles on a niche blog and monetize them with affiliate links and display ads. The blog brings in between $300 and $600 per month, depending on traffic.
+Monthly tool cost runs about $45 to $60 depending on API usage.
 
-**Digital art: Midjourney**
+## The workflow
 
-I generate printable wall art with Midjourney, upscale the images, and list them on Etsy as instant downloads. I spend about 30 minutes per listing, mostly on keyword research and mockup generation. Each listing sells between zero and eight copies per month. Across 40 listings, this stream adds roughly $200 to $400 monthly.
+**Step 1: Pick one narrow topic.**  
+I do not try to cover "productivity." I cover "Notion dashboards for freelance designers." Narrow topics rank easier and convert better because the visitor knows exactly what problem is being solved.
 
-**Voiceovers: ElevenLabs**
+**Step 2: Build a prompt library.**  
+I keep a Notion page with master prompts. One drafts a 1,200-word article. Another turns that article into a five-email welcome sequence. A third writes three X posts and one LinkedIn post from the same article. The prompt includes my tone rules: short sentences, no bullet-point overload, one concrete example per section.
 
-I write short scripts for faceless YouTube videos about home organization and personal finance. I generate the voiceover with ElevenLabs, pair it with stock footage, and upload the finished video. I do not show my face or record my own voice. The channel earns money through YouTube Partner Program ads and affiliate links to tools I mention. It currently contributes $150 to $300 per month.
+**Step 3: Generate the draft.**  
+I paste a headline into the OpenAI API prompt and get a first draft in under a minute. I do not publish raw AI output. I rewrite the introduction and conclusion, inject one personal story, and check every claim. That editing pass takes about 45 minutes per article.
 
-## My repeatable process
+**Step 4: Create the visuals.**  
+I run the article title through Midjourney using a saved style code. I generate four variations, pick one, and resize it for the blog header and social previews. Total time: ten minutes.
 
-1. **Pick an evergreen niche.** I choose topics that do not go out of style, such as home organization, pet care, or basic personal finance. Evergreen topics keep search traffic steady over months and years.
+**Step 5: Automate distribution.**  
+In Make.com, I set up a scenario:
+1. New row added to Notion database.
+2. Send title to OpenAI API.
+3. Receive draft text.
+4. Send title to Midjourney.
+5. Receive image URL.
+6. Create draft post in Notion.
+7. Add subscriber to ConvertKit sequence if they opted in.
 
-2. **Generate the first draft with AI.** I give the tool a detailed outline and ask for a draft, not a final product. I never publish raw AI output without reading it first.
+Once the scenario is active, publishing a new piece means adding one row to Notion. The draft and image wait for my approval before anything goes live.
 
-3. **Edit for voice and accuracy.** I rewrite the introduction, add a personal example, and fact-check every number. AI hallucinates statistics and citations, so verification is non-negotiable.
+**Step 6: Gate the best content behind a product.**  
+Free articles bring traffic. At the end of each article is a link to a free Notion checklist. To download it, the visitor enters their email. The welcome sequence delivers the checklist, then introduces the paid template over five days. Gumroad delivers the template automatically after purchase.
 
-4. **Publish where traffic already exists.** I post articles on my blog, list digital downloads on Etsy, and upload videos to YouTube. I do not build my own audience from scratch; I borrow the platform’s existing traffic.
+## What the numbers look like
 
-5. **Add a monetization layer.** Every piece of content includes either an affiliate link, a digital product for sale, or both. Without this layer, traffic is just traffic.
-
-6. **Repurpose across formats.** One blog post becomes a newsletter, a Pinterest pin, and a short video script. This multiplies the return on the initial time investment.
-
-## Honest limitation
-
-The biggest trade-off is that AI-generated content often sounds generic unless I spend significant time editing it. If I skip the editing step, readers bounce quickly, affiliate clicks drop, and the income stream dies within weeks. The “passive” part only works after I put in the upfront work to make the content useful and human-sounding.
-
-## What I would do differently if I started over
-
-I would start with only one income stream instead of three. Managing multiple platforms split my attention and slowed my progress. I would also spend more time learning prompt engineering before publishing anything, because better prompts mean less editing time later.
-
-AI tools will not build passive income for you while you sleep, but they can compress the production time enough to make small, steady streams realistic.
+- Upfront setup: one weekend to wire the automation and write the master prompts.
+- Ongoing maintenance: roughly 30 minutes per week to review drafts and fix any failed automation steps.
+- Monthly tool cost: $45–$60.
+- Revenue: the funnel has produced between $300 and $900 per month
