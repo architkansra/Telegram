@@ -1,42 +1,50 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# My Agent Pipeline Setup for Automated Online Earning
 
-I remember the first pipeline I built cost me $47 in API calls and returned zero dollars. That was the moment I stopped treating agents like chatbots and started treating them like assembly lines.
+I run agent pipelines to handle repetitive steps in my online earning setup instead of doing them manually. A pipeline is a sequence of autonomous agents that pass work to each other without human intervention between stages. I use mine for lead qualification, content drafting, and offer delivery.
 
-An agent pipeline is a sequence of autonomous steps where each agent receives structured input, does one specific job, and passes structured output to the next agent. The chain does not branch into open-ended conversation. It moves data through stations until a result is produced—or rejected.
+## The stack I actually use
 
-Here is the pipeline I run for automated lead-to-offer delivery, the tools I use, and the numbers behind it.
+- Python 3.11 for orchestration
+- LangChain for agent chaining
+- OpenAI API for reasoning and generation
+- n8n for visual workflow triggers and webhooks
+- PostgreSQL for state and run history
+- Redis for short-term caching between steps
+- Docker to keep the environment identical across machines
 
-## The stack
+Monthly infrastructure cost lands between $30 and $90 depending on volume. Token usage is the variable piece.
 
-I orchestrate everything in n8n. Reasoning happens through the OpenAI API. Lead data lives in Airtable. Payments process through Stripe. Outbound messages go through Twilio for SMS and SendGrid for email. Vector memory is stored in Pinecone so the pipeline can recall past interactions with the same lead without rebuilding context from scratch.
+## How the pipeline is structured
 
-Each tool handles one responsibility. The agents never log into dashboards or click buttons. They exchange JSON.
+My pipeline has four stages. Each agent receives input, does one job, and writes output to a shared database before handing off to the next agent.
 
-## The pipeline steps
+**Stage 1: Intake agent**  
+Watches a webhook from my landing page form. Validates email format, checks if the domain is disposable, and scores budget seriousness on a scale of 1 to 5. It auto-rejects about 40 percent of submissions that score below 3.
 
-**Step 1: Intake agent.**  
-A webhook captures a lead submission from a landing page. The agent parses the name, email, budget, and problem description. It assigns a score from 0 to 100 based on keyword matches and form completeness. Leads below 60 are logged and discarded. This costs roughly $0.04 per submission.
+**Stage 2: Research agent**  
+Takes the accepted lead’s website URL, scrapes the homepage and pricing page, then writes a three-sentence business summary. It uses roughly 1,500 tokens per run and saves the summary to PostgreSQL.
 
-**Step 2: Qualification agent.**  
-Qualified leads move to a second agent that checks the lead against an ideal customer profile stored in Airtable. It verifies industry, company size, and whether the lead already exists in the CRM. Duplicates are merged. New profiles are created with a status of "pending." This step takes about three seconds.
+**Stage 3: Offer agent**  
+Matches the summary against four service tiers I maintain in a spreadsheet. It drafts a proposal, generates a PDF, and calculates a price based on the tier. Proposals above $2,000 get flagged for my review.
 
-**Step 3: Offer agent.**  
-Approved leads enter the offer agent. It pulls the lead's problem statement and matches it to one of five service templates in my knowledge base. It generates a personalized offer, including a price and a 48-hour validity window, then saves the draft as a record in Airtable. I review every draft before it goes out. This manual checkpoint costs me about ten minutes per day but prevents embarrassing mismatches.
+**Stage 4: Delivery agent**  
+Sends the PDF via SendGrid, logs the send time and message ID to PostgreSQL, and creates a Trello card only if the lead replies within 48 hours.
 
-**Step 4: Delivery agent.**  
-Once I approve the draft, the delivery agent sends the offer via email and SMS. It logs the send time and message ID. If the lead does not respond within 24 hours, a follow-up agent triggers a second message with a shorter deadline.
+A full run takes 12 to 18 seconds. Cost per run is about $0.04 to $0.07. I process roughly 200 runs per month.
 
-**Step 5: Reconciliation agent.**  
-A Stripe webhook watches for payment events. When a payment arrives, the reconciliation agent tags the lead as "paid" in Airtable and triggers an onboarding sequence. If payment fails, the lead returns to the offer agent with a revised discount of 10 percent, but only once. Repeat failures kill the lead automatically.
+## One honest limitation
 
-## The numbers
+The biggest trade-off is latency versus autonomy. Because each agent waits for the previous one to finish and write to the database, a slow API response in stage two stalls the entire chain. I have seen single runs stretch past 90 seconds when an external site is slow to scrape, which means I cannot promise instant delivery to leads. I mitigate this with a 30-second timeout and a retry queue, but the delay remains.
 
-I process roughly 120 leads per month through this pipeline. The average API cost per lead is about $0.82. Roughly 6.4 percent of leads convert to a paid offer. The time from initial submission to delivered offer is under 90 seconds. Gross revenue attributable to this pipeline sits around $3,200 per month, after subtracting API and tooling costs but before taxes.
+## How I deploy it
 
-## The honest limitation
+1. Write each agent as a separate Python module with a single `run(input_dict)` function.
+2. Wrap each module in an n8n HTTP Request node or a custom Python node.
+3. Connect nodes in sequence: intake → research → offer → delivery.
+4. Add a PostgreSQL node after every stage to save state. If the pipeline breaks at stage three, I can resume from stage two without re-scraping.
+5. Set a webhook URL in n8n and point your form or lead source to it.
+6. Monitor failed runs in a dashboard. I check the error log once a week and reprocess anything stuck in a retry loop.
 
-The trade-off is fragility. A prompt that parses budgets correctly in one month can fail when a lead writes "$5k" instead of "5000," or when an underlying model changes how it formats JSON. I spend about two hours every month fixing edge cases and rewriting prompts. If you cannot tolerate occasional broken handoffs and manual patching, an agent pipeline will cost more time than it saves.
-
-##
+Agent pipelines work best when each stage has a narrow, verifiable output. If you try to make one agent do everything, debugging becomes impossible and costs spike. I keep my agents small, cheap, and replaceable.

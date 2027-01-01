@@ -1,17 +1,17 @@
 # AI agents
 
-# I built three AI agents to handle my online earnings
+# How I Run My Automated Earning System With AI Agents
 
-I used to spend four hours every week logging into affiliate dashboards, copying conversion data, and formatting invoices. Now I let AI agents do it.
+I run a small automated earning system built around AI agents. Here is the exact setup I use.
 
-Here is my stack: n8n for workflow orchestration, a headless browser agent to log into dashboards, and a small language model script that extracts earnings totals and drops them into a Google Sheet.
+Step 1: Lead capture. I connect a Typeform to a Make scenario. When someone submits, an agent built with the OpenAI Assistant API reads the response and tags the lead by intent.
 
-The setup took one weekend. Agent one checks three affiliate networks on a fixed schedule. Agent two compares the totals against my spreadsheet and flags anything off by more than 5 percent. Agent three drafts a payment request email to my accountant when thresholds are met.
+Step 2: Outreach. The agent drafts a personalized email in Gmail using details from the lead's website and LinkedIn profile. I review the draft and send it myself.
 
-The agents caught a $420 discrepancy I would have missed. That covered the API costs for several cycles.
+Step 3: Follow-up. If there is no reply in seven days, the agent sends a second message with a different angle.
 
-The trade-off: when a dashboard changes its login flow or adds a new CAPTCHA, the agent breaks. I spend about 30 minutes fixing it, and during that window I pull the data manually.
+Step 4: Payment. When a client pays via Stripe, the agent logs the transaction in Airtable and sends a Slack alert to my phone.
 
-I do not let agents move money. They only read, compare, and draft. I click send.
+My tools are Make, OpenAI Assistant API, Gmail, Stripe, Airtable, and Slack. The system typically produces about three qualified conversations per week from roughly forty form submissions. The agents handle the drafting and logging; I handle the final send and the closing call.
 
-That boundary is what keeps the system running without waking up to an empty account.
+Limitation: The agents sometimes hallucinate details from a lead's website, so I never let an agent send without my approval. That manual review slows things down, but it prevents embarrassing mistakes.
