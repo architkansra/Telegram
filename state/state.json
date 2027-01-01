@@ -83,15 +83,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Altman says AI 'models now smarter than people in important ways,' calls for regulation - Mashable",
-    "until": 1798863253.5685892,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "how-gemini-s-2026-workplace-agent-pilot-is-reshaping-microta": 1798755250.7465968,
-    "ai-powered-micro-task-arbitrage-where-users-earn-0-02-0-05-p": 1798755705.3361912,
     "online-earning-basics": 1798756110.2364826,
     "agent-pipelines": 1798756469.4300969,
     "how-i-turned-a-single-ai-prompt-into-a-9-200-digital-product": 1798756686.7589934,
@@ -205,7 +204,8 @@
     "crypto-hacks-hit-record-9-billion-as-ai-targets-small-projec": 1798839287.412913,
     "river-1-base-2-66t-parameter-open-weight-model": 1798839739.8434117,
     "ai-speeds-up-fab-investigations-but-engineers-still-determin": 1798839930.4220767,
-    "law-firms-feared-an-ai-bust-instead-they-got-a-boom-wsj": 1798841467.3991091
+    "law-firms-feared-an-ai-bust-instead-they-got-a-boom-wsj": 1798841467.3991091,
+    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798842114.2463937
   },
   "warmup": {
     "last_run": "2027-01-01 21:48",
