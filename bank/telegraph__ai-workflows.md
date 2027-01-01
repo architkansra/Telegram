@@ -1,42 +1,27 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Earnings
+# Building an AI Workflow That Earns While I Sleep
 
-I stopped writing every piece of outreach by hand. My current system handles the first draft, the research, and the follow-up scheduling while I review the output in about fifteen minutes a day.
+I run a small portfolio of niche websites. For years, I wrote every article by hand, posted it manually, and watched traffic trickle in. I replaced that manual loop with an AI workflow that now publishes three articles a week across two sites without me touching the keyboard after the initial setup.
 
-Here is the exact stack and the steps I follow.
+Here is the exact stack I use:
 
-## The tools I use
+- Make.com (scenario automation)
+- OpenAI GPT-4 (drafting)
+- Perplexity API (fact-checking and sourcing)
+- Airtable (content calendar and queue)
+- WordPress API (publishing)
 
-- **Make.com** for connecting apps without writing code
-- **Airtable** as the database for leads, projects, and status tracking
-- **Anthropic Claude** via API for drafting and summarizing
-- **Perplexity** for background research on prospects and topics
-- **Google Sheets** for quick exports and manual overrides
+Step 1: Idea queue. I keep a running list of keywords in Airtable. Each row has a target keyword, a search volume estimate, and a status field. I spend about 30 minutes on Sunday adding 10 to 15 ideas.
 
-## The workflow, step by step
+Step 2: Research. Make.com watches the Airtable base. When a row moves to "Ready," it sends the keyword to Perplexity. Perplexity returns facts, stats, and source URLs. I do not let the AI invent sources; I pull real URLs and paste them into the brief.
 
-**Step 1: Capture.**  
-A new lead enters Airtable through a form submission or a manual entry. The record includes name, company, website, and a notes field.
+Step 3: Drafting. The brief goes to OpenAI with a strict prompt: write 1,200 words, H2 structure, include the keyword in the first paragraph, no fluff intros. I get a draft in about 90 seconds.
 
-**Step 2: Research.**  
-Make.com watches for new records. When one appears, it sends the company domain to Perplexity with a saved prompt asking for three recent initiatives, the likely decision-maker role, and one specific pain point. The response lands back in Airtable.
+Step 4: Human edit. I read every draft. I cut the robotic transitions, add one personal example, and insert an affiliate link where it fits naturally. This takes 12 to 15 minutes per article.
 
-**Step 3: Drafting.**  
-Claude receives the research summary and writes a 120-word outreach email. The prompt instructs it to avoid corporate buzzwords, mention one specific detail from the research, and end with a low-friction question. The draft is saved as a new record.
+Step 5: Publish. Make.com pushes the final text to WordPress via API, sets the category, and schedules it for Tuesday and Thursday at 8:00 a.m.
 
-**Step 4: Human review.**  
-I open Airtable once per day. I scan the drafts, change anything that sounds robotic, and flip a status field to "Approved." This takes me roughly fifteen minutes for fifty leads.
+Numbers: The whole pipeline costs me roughly $60 a month in tool subscriptions and API usage. It produces six articles a month. At my old freelance rate, that would be $900 to $1,200 in writing fees. My sites earn between $800 and $1,400 a month from display ads and affiliate commissions, so the workflow pays for itself many times over.
 
-**Step 5: Distribution.**  
-Approved records trigger an email send through my sending platform. If there is no reply in seven days, Make.com automatically queues a follow-up with a different angle.
-
-## What the numbers look like
-
-Before this setup, I wrote about ten personalized emails per hour and spent three hours a day on prospecting. Now I process fifty leads in the time it takes to drink a cup of coffee. My tool stack costs roughly two hundred dollars per month across API usage and platform subscriptions. The output volume is roughly five times higher than manual work, and my reply rate has stayed within five points of my handwritten baseline.
-
-## The honest limitation
-
-Automation magnifies mistakes. If my research prompt pulls the wrong company detail or Claude hallucinates a product feature, I can send fifty flawed emails before I notice the error during review. I still have to read every draft. The system saves writing time, but it does not remove the need for judgment.
-
-If you are building this yourself, start with one trigger and one action. Get a single lead moving from form to draft automatically before you add research, follow-ups, or multiple AI models. A brittle workflow with five steps is worse than a simple one that actually runs.
+The honest limitation: the first draft always sounds generic until I edit it. If I skip the human pass, bounce rates go up and affiliate clicks drop. The AI handles volume; I still handle voice.
