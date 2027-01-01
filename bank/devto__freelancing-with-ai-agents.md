@@ -1,40 +1,53 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow and the Trade-Off
+# Freelancing with AI Agents: How I Automate Client Work Without Replacing Myself
 
-I stopped selling hours when I started using AI agents. My freelance business now runs on a simple shift: I define the outcome, configure the agent to chase it, and I audit the result before the client ever sees it. This is how I actually do it, not what I think might work.
+I started using AI agents for freelance work after a client asked me to rebuild the same lead-scoring spreadsheet three times. The logic never changed, but the source data did, and I was tired of copying rows by hand. That project became my first agent: a script that reads incoming form submissions, researches each company, scores the lead, and writes the result to a shared sheet. It took me about fourteen hours to build and test. The client paid a flat project fee of $1,800 and now pays me a monthly retainer of $400 to keep it running.
 
-## The setup
+Here is how I actually do this work, the stack I use, and where it falls short.
 
-I work primarily as a technical content and automation freelancer. My stack consists of three pieces: an orchestration layer that chains prompts and API calls, a headless browser controller that can log into portals and scrape structured data, and a vector database where I store each client's style guide, past deliverables, and brand voice examples. I do not use a single off-the-shelf "freelance agent" product. I glue together scripts and services so the agent has context about the client before it generates anything.
+## What I mean by an agent
 
-## The client intake
+To me, an agent is not just a chatbot. It is a program that takes a goal, decides which steps to take, calls external tools when needed, and reports back. It can browse a website, query a database, draft an email, or update a CRM without me clicking every button. I still write the instructions and approve the critical outputs, but the routine execution happens without me.
 
-When a new client signs a contract, I run them through a fixed intake form. I ask for:
+## My stack
 
-- The exact deliverable (for example: four technical blog posts, a Zapier-style integration guide, or a set of API documentation pages)
-- The target audience and their technical level
-- Three examples of content they already like
-- Any internal tools or logins the agent will need to access
+I keep the toolbox small so I do not spend more time maintaining infrastructure than delivering work.
 
-I paste those answers into the client's project folder in the vector database. That folder becomes the agent's long-term memory for the engagement.
+- **Language:** Python
+- **Agent framework:** CrewAI (I have also used LangChain and AutoGen, but CrewAI’s role-based setup maps cleanly to client deliverables)
+- **LLM provider:** OpenAI API and Anthropic API, depending on whether the task needs strong reasoning or long-context document reading
+- **Vector database:** Pinecone, for clients who need agents to search through their own PDFs or support tickets
+- **Orchestration:** n8n, for triggering agents on webhooks or schedules
+- **Communication:** Slack notifications and email via SendGrid
+- **Payments:** Stripe invoices for project fees and retainers
 
-## The production workflow
+## A concrete project example
 
-Step one is research. I tell the agent to crawl the client's public documentation, read their last five published posts, and pull competitor URLs from the intake form. The agent returns a structured outline with citations. I spend about fifteen minutes checking that the citations actually exist and that the outline matches the client's stated goals.
+One client runs a small e-commerce brand and needed competitor price monitoring across five retail sites. Previously, a virtual assistant spent roughly six hours each week checking pages manually.
 
-Step two is drafting. I run the agent with a system prompt that includes the client's style guide from the vector store. The agent writes the first draft in Markdown, including code blocks where relevant. A 1,200-word technical article that used to take me four hours to draft now takes the agent about eight minutes. I do not send that draft to the client.
+I built an agent that:
+1. Visits the competitor URLs on a schedule.
+2. Extractes price and stock status using a scraping tool.
+3. Compares the data against the client’s own pricing.
+4. Drafts a Slack message when a competitor drops below a threshold.
+5. Logs everything to a Google Sheet for the client’s records.
 
-Step three is human review. I read the draft line by line. I check code blocks by running them in a local environment. I verify that the tone matches the client's previous work. I typically rewrite 20 to 30 percent of the agent's output and delete any paragraphs that sound generic.
+Build time: sixteen hours. Project fee: $2,200. Ongoing maintenance: $300 per month. The client saves roughly five hours of labor weekly, and I earn recurring revenue for something that runs in the background.
 
-Step four is delivery. I upload the final file to the client's project portal and send a short summary of what changed from the outline. The whole cycle—from intake to delivery—takes me about two hours per article, compared to six or seven hours when I wrote everything from scratch.
+## My workflow, step by step
 
-## Pricing and positioning
+**1. Pick a task with clear rules and messy repetition.**
+Good candidates: lead enrichment, content summarization, invoice categorization, support ticket triage. Bad candidates: anything requiring high-stakes legal judgment or unpredictable creative direction.
 
-Because the agent handles the first draft, I price by project rather than by hour. I charge a flat fee per deliverable that reflects the value to the client, not my keystrokes. For example, I might charge $900 for a technical guide that includes research, drafting, and one revision cycle. My effective hourly rate has gone up, but my capacity has also increased. I can manage three active clients where I used to manage one, because the agent absorbs the blank-page phase of each project.
+**2. Map the workflow on paper before touching code.**
+I draw the inputs, the decisions, the tools, and the outputs. If I cannot explain the process in five steps, the agent will fail.
 
-## The honest limitation
+**3. Build a single-agent prototype first.**
+I start with one agent and one tool—usually web search or a CSV reader. I run it manually five times and inspect every output. If the hallucination rate is above ten percent, I tighten the prompt or change the model before adding complexity.
 
-Agents are confident about things they do not know. Mine has invented API endpoints, misquoted documentation, and written code that imports packages that do not exist. Because of that, I never let an agent send a final deliverable directly to a client. The trade-off is that I spend as much time auditing agent output as I used to spend writing the first draft myself. The time savings are real, but they come with a permanent proofreading tax.
+**4. Add tools one at a time.**
+Each new tool is a new failure point. I add a database connection, test it, then add email sending, then add scheduling. I never deploy a multi-tool agent on day one.
 
-If you are considering this model, start with one repeatable deliverable and one client. Build the agent around
+**5. Insert human-in-the-loop checkpoints.**
+For client-facing work, the agent
