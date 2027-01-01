@@ -1,46 +1,55 @@
 # Automation side hustles
 
-# How I Built a Side Hustle Selling Small Automations
+# Selling Small Automations: A Practical Side Hustle
 
-I started selling small automations after I built one for my own invoicing and realized other freelancers had the same problem. The version I sell now takes a form submission, checks if the client exists in a spreadsheet, generates a PDF invoice, emails it, and logs the payment status. I charge a flat fee to build it and a smaller monthly fee to keep it running.
-
-Here is how the work actually looks.
-
-## The stack I use
-
-I keep the toolbox small. Most clients do not need enterprise software.
-
-- **Make** (or Zapier) for the workflow logic
-- **Google Sheets** as the database
-- **Gmail** and **Slack** for notifications
-- **DocuSign** or **HelloSign** for signatures
-- **Python** with **Selenium** only when a website has no API and I need to scrape or fill forms
-
-I avoid custom hosting. Everything runs in the cloud so I do not have to manage servers.
+The first automation I sold was a Google Sheets row that triggered a Slack message. The client paid me $350. It took me four hours to build, most of which was spent copying data between browser tabs because I had not yet learned how to map fields properly. That job taught me the pattern I still use: find a repetitive manual task, move it into a no-code tool, and charge for the time the client gets back.
 
 ## What I actually sell
 
-The most common request is lead intake. A service business gets inquiries through a website form. They want the lead added to a spreadsheet, a welcome email sent, and a task created in their project board. I build that once and hand it off.
+I do not sell "digital transformation." I sell small, bounded automations that solve one annoying task. Common examples:
 
-Pricing:
+- New Typeform responses added to Airtable and routed to the right Slack channel based on the answer.
+- Gmail attachments saved to a specific Google Drive folder and logged in a spreadsheet.
+- New Shopify customers added to a newsletter list with a welcome tag.
+- Invoice PDFs parsed from email and entered into an accounting spreadsheet.
 
-- Simple 3-step workflow: $150 to $250
-- Multi-step workflow with conditional logic: $300 to $500
-- Workflow that calls a private API or scrapes a site: $600 and up
-- Ongoing maintenance: $50 to $100 per month
+These are not complex systems. They are single-purpose workflows that replace copying and pasting between two apps.
 
-I usually cap my active client load at two so I have time to fix broken connections without missing deadlines.
+## The stack I use
 
-## A typical build, step by step
+I keep the toolset small so I do not spend my side-hustle time learning new platforms.
 
-1. **Record the manual process.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, every copy-paste, and every decision point.
-2. **Map it in a spreadsheet.** I list the trigger, the actions, and the data that moves between them. If the client cannot explain it in a sheet, I do not build it yet.
-3. **Build in Make.** I connect the trigger module to the action modules, add filters for edge cases, and set up error handling so one failed email does not stop the whole scenario.
-4. **Test with dummy data.** I run ten fake submissions through the workflow before the client sees it. I check for missing fields, duplicate records, and wrong email addresses.
-5. **Record a handoff video.** I walk the client through the scenario, show them where to find logs, and explain what to do if an automation turns red.
+- **Make.com** for the actual workflow logic. I prefer it over Zapier for multi-step scenarios because the visual builder makes it easier to show a client exactly where data moves.
+- **Zapier** only when a client already has a paid account and refuses to connect another tool.
+- **Airtable** as a lightweight database when the client needs more structure than a spreadsheet but less than a full app.
+- **Google Sheets** for simple lists and logs.
+- **Loom** to record a walkthrough for the client so they do not schedule a meeting just to ask how it works.
 
-## One honest limitation
+Monthly tool costs stay under $60 total across all client accounts, though most clients pay for their own workspace plans.
 
-Automations break when APIs change or when a client adds a column to their source sheet without telling me. I spend roughly one day every two weeks fixing broken connections instead of building new ones. That maintenance time is baked into my monthly fee, but it means I cannot treat the work as purely passive income.
+## How I find work
 
-If you want to start, pick one repetitive task you already do, document it in a spreadsheet, and build the smallest version that works. Everything else comes after that first scenario runs without errors.
+I do not bid on generic freelance marketplaces where automation is a race to the bottom on price. Instead, I look for businesses already using two or three cloud tools and ask one question: "What do you copy and paste every week?"
+
+Usually the answer is something like lead intake, weekly reporting, or onboarding paperwork. I ask for a screen recording of the task, then I build a prototype in Make using dummy data. If it works, I quote a flat project fee.
+
+## Pricing and scope
+
+My standard pricing is:
+
+- **Build fee:** $300 to $800 per automation, depending on the number of steps and whether I need to clean messy data first.
+- **Handoff:** One 30-minute video call plus a Loom recording showing how to turn it on and off.
+- **Support window:** 14 days of bug fixes after delivery.
+- **Optional maintenance:** $50 per month if the client wants me to monitor it and fix API breaks.
+
+Most builds take me between three and six hours. That works out to an effective hourly rate well above my day job, which is the point of the side hustle.
+
+I scope strictly. If a client wants "a system that manages my entire business," I say no. I build one workflow at a time. Additional workflows are separate projects with separate quotes.
+
+## The honest limitation
+
+Automation side hustles are not passive income. APIs change, clients rename columns in their spreadsheets, and third-party apps update their authentication requirements. When a workflow breaks, the client messages me directly. I have spent Saturday mornings fixing a connection because a client's entire lead process stopped. Unless you productize the automation into a template you sell many times, you are trading custom labor for money, not building a machine that runs while you sleep.
+
+## Getting started
+
+Pick one tool you already know well. Find one person who does manual data entry between
