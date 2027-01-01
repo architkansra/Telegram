@@ -1,30 +1,64 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practical Blueprint
+# Building AI Agent Workflows That Run Unattended
 
-When I design an AI agent workflow, I start by breaking the process into clear, measurable steps that stay effective no matter when the content is read.
+I stopped treating AI agents like chatbots and started treating them like scheduled jobs. The difference is that a chatbot waits for a person to type, while a workflow needs to start on its own, handle errors without supervision, and stop when it is done. I have been running these in production for internal operations, and the pattern below is what I use to keep them reliable.
 
-## 1. Define the Trigger  
-I set a simple HTTP endpoint using **FastAPI** that receives a JSON payload. The endpoint expects a single key, `task`, with a string value. I limit the payload size to 1 KB to keep latency low.
+## The pattern I use
 
-## 2. Choose the Action  
-The core of the workflow runs on **LangChain** with the **OpenAI** API. I configure a single prompt that combines a classification step and a generation step. The prompt template is stored as a Python f‑string, and I pass the `task` value directly into the template.
+Every agent workflow I build follows five stages:
 
-## 3. Data Handling  
-I route the response through a small Python script that extracts the generated text, checks its length (max 500 characters), and writes the result to a **PostgreSQL** table. The table schema includes `id` (SERIAL PRIMARY KEY), `task` (TEXT), `output` (TEXT), and `status` (VARCHAR).
+1. **Trigger** – An event starts the run. This can be a webhook, a cron schedule, or a new row in a database.
+2. **Planner** – The model looks at the input and writes a short list of steps. It does not execute anything yet.
+3. **Executor** – A separate process carries out each step using tools: API calls, database queries, file reads, or emails.
+4. **Verifier** – Another model or a rule-based check confirms the result matches expectations before moving on.
+5. **Memory** – The run writes its state to a database so it can resume if interrupted.
 
-## 4. Error Management  
-I wrap every external call in a try/except block. For API timeouts I set a 5‑second timeout and retry up to 2 times. If the PostgreSQL insert fails, I log the error to **Sentry** and mark the `status` as `failed`. Successful runs are marked `completed`.
+I keep the planner and executor in different functions. The planner never touches production systems, and the executor never makes strategic decisions. That separation prevents the agent from inventing actions on the fly.
 
-## 5. Testing and Deployment  
-I containerize the service with **Docker**, using a base image of `python:3.11-slim`. The container runs a **Gunicorn** worker with 2 CPU cores and 2 GB RAM. I deploy the container to a cloud VM that has a persistent SSD. Before going live, I run a smoke test that sends 100 sample payloads and verifies that at least 95 % return a `completed` status within 2 seconds.
+## Tools and numbers I use
 
-## 6. Scaling Considerations  
-When traffic spikes, I increase the number of Gunicorn workers to 4 and enable horizontal pod autoscaling based on CPU utilization. This approach lets the system handle up to 2 000 requests per hour without code changes.
+- **Language:** Python
+- **Orchestration:** LangGraph or a lightweight state machine built on top of PostgreSQL
+- **Model API:** OpenAI or Anthropic, depending on which model is cheaper for the task
+- **State store:** PostgreSQL with JSONB columns for run history
+- **Isolation:** Docker containers with no network access to internal services unless explicitly allow-listed
+- **Timeout:** 60 seconds per tool call, 10 minutes per full run
+- **Retries:** Maximum of three attempts per step, with exponential backoff starting at two seconds
+- **Tool-call limit:** Five calls per run. If the agent needs more, it hands off to a human.
 
-## 7. Honest Limitation  
-A key trade‑off is the added latency from the LangChain orchestration layer; each request typically takes 1.2 seconds longer than a direct API call. To mitigate this, I run the heavy‑weight model on a dedicated GPU instance only when the task requires complex reasoning, otherwise I fall back to a lightweight local model.
+These numbers are not arbitrary. I set them after runs that looped forever or burned through API credits because the model kept retrying the same failed call.
 
----
+## Concrete example: invoice intake
 
-This blueprint stays relevant regardless of when it is accessed, offering concrete steps, specific tools, measurable limits, and a clear trade‑off that any practitioner can replicate.
+Here is a simplified workflow I use for processing vendor invoices sent by email.
+
+1. A new email arrives with a PDF attachment.
+2. The trigger saves the PDF to object storage and inserts a row into the `runs` table with status `pending`.
+3. The planner reads the email subject and body, then decides whether the document looks like an invoice, a receipt, or spam.
+4. If it is an invoice, the executor extracts text using a PDF parser, then calls a validation tool that checks the vendor name and total amount against the purchase-order table.
+5. The verifier compares the extracted total to the PO total. If they match within a two-percent tolerance, the run marks the invoice as `approved`. If not, it sets status to `flagged` and creates a ticket in the accounting queue.
+6. The run writes the final status and all extracted fields back to PostgreSQL.
+
+Pseudocode for the executor step:
+
+```python
+def execute_step(step, context):
+    if step.name == "extract_text":
+        return pdf_parser.extract(context["file_url"])
+    
+    if step.name == "validate_po":
+        po = db.query(
+            "SELECT * FROM purchase_orders WHERE vendor = %s",
+            [context["vendor"]]
+        )
+        if not po:
+            raise ValidationError("No matching purchase order")
+        return po
+    
+    raise UnknownStepError(step.name)
+```
+
+The executor does not decide what to do next. It returns data or raises an error, and the orchestrator routes to the verifier or to an error handler.
+
+## Guardrails I set
