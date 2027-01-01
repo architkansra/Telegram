@@ -1,34 +1,45 @@
 # AI workflows
 
-# How I Built an AI Workflow That Handles My Client Intake
+# How I Run an AI Lead-to-Invoice Workflow
 
-I used to spend the first hour of every workday copying form responses into a Notion database, Googling each new client’s company, and drafting a short summary for my notes. It was repetitive, and I kept forgetting one detail or another. I built an automated workflow to take over that intake work, and it now runs without me touching it.
+I used to copy-paste client details from a form into an email, then rewrite the same pitch for every new lead. It took about 25 minutes per client, and I was losing weekends to admin.
 
-Here is the exact setup I use.
+Now I run a workflow that handles the intake, drafts the outreach, and queues the invoice. I still approve every message before it goes out, but the heavy lifting is done by a scenario I built in Make, connected to Airtable, the OpenAI API, and Stripe.
 
-## The trigger
+Here is the exact setup.
 
-A potential client fills out a short form on my website. I use Tally for the form because it sends data instantly to the next step. The form asks for name, email, company website, budget range, and one open-ended question: “What are you trying to fix?”
+## The stack
 
-## The automation
+- **Make** for the automation scenario
+- **Airtable** as the lead database
+- **OpenAI API** (GPT-4o, temperature 0.3, max tokens 400) for drafting
+- **Gmail** for sending approved drafts
+- **Stripe** for invoicing
 
-I run the workflow through Make.com. When a new form submission arrives, Make triggers a scenario with four modules:
+## The four steps
 
-1. **Parse the response.** I send the open-ended answer to an AI model via API with a prompt that extracts three fields: the client’s primary goal, their urgency level, and whether they mentioned a competitor. I save those as separate variables.
-2. **Research the domain.** I pass the company website to Perplexity with a prompt asking for a one-paragraph summary of what the business does and who their customers are.
-3. **Write the summary.** I combine the parsed fields and the Perplexity research into a second AI prompt that drafts a 150-word client brief in my voice.
-4. **Log and notify.** Make creates a new page in my Notion client database with the name, email, budget, extracted fields, AI summary, and a link to the original form. Then it sends me a Slack message: “New intake ready for review.”
+**Step 1: Capture the lead.**  
+A prospect fills out a short intake form. The submission creates a new record in Airtable with fields for name, company, budget, timeline, and project type. I use a single-select field called "Status" set to "New."
 
-The entire chain finishes in about 90 seconds. When I open Slack, the brief is already waiting.
+**Step 2: Enrich and draft.**  
+Make watches the Airtable base. When a record hits "New," it sends the lead details to the OpenAI API with this prompt:
 
-## What I actually do
+> Write a 120-word outreach email for a freelance copywriter. Tone: direct, no fluff. Reference the client's budget of {{Budget}} and timeline of {{Timeline}}. Include one specific question about their current project. End with a Calendly link. Do not use the words "excited" or "thrilled."
 
-I do not send the AI draft straight to a client. I read it once, tweak two or three sentences, and move the Notion page from “Incoming” to “Reviewed.” That manual step takes me roughly two minutes per client.
+The API returns a draft, which Make writes back into an Airtable field called "AI Draft."
 
-## The trade-off
+**Step 3: Human approval.**  
+I open Airtable once a day. I read the AI draft, fix any hallucinated numbers, and change the Status to "Approved." If something is off, I edit the draft directly in Airtable and then set it to Approved. I never let the AI send without this click.
 
-The honest limitation is accuracy. The AI extracts the structured facts correctly about four out of five times, but it sometimes misreads tone in the open-ended answer or hallucinates a detail from the company website. I treat every output as a first draft, not a final document. If I skipped my review pass, I would send the wrong context to a client once every few weeks.
+**Step 4: Send and invoice.**  
+When Status flips to "Approved," Make sends the email through Gmail and creates a Stripe invoice for 50 percent of the quoted project fee. The client gets the draft and the invoice at the same time.
 
-## Why this shape works
+## The numbers
 
-The workflow only handles intake. It does not write proposals, schedule calls, or follow up. Keeping the scope small means the automation breaks rarely, and when it does break, I notice immediately because a Slack message never arrives. I add new clients to Notion, I just no longer type their details by hand.
+I process about 40 leads a month. The workflow saves me roughly six hours of writing and invoicing each month. Each approved lead generates an invoice averaging $350. The entire scenario costs me under $15 a month in API and platform fees.
+
+## The limitation
+
+The AI sometimes invents details or pulls the wrong custom field, especially when a lead uses odd capitalization in the form. Because of that, I trade full automation for accuracy. It is a semi-automated system, not a set-it-and-forget-it machine. If I skip the approval step, I end up sending emails with wrong names or mismatched budgets, which costs more time to fix than the automation saves.
+
+If you want to replicate this, start with one scenario and one client type. Do not try to automate your entire business in a weekend. Build the approval step first, then remove it only when you trust the output.
