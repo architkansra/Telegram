@@ -1,31 +1,35 @@
 # Content automation
 
-). I verify that the response returns a post ID, confirming successful creation.
+## Automating WordPress Content Creation
 
-Third, I configure WP Cron to run a scheduled script every 6 hours. The script queries the WordPress API for drafts whose “publish_date” is in the past and automatically changes their status to “publish”. This step ensures that articles go live without manual intervention.
+I build automated workflows that turn structured data into published WordPress posts without manual typing. The system I use includes a Google Sheet, Zapier, the WordPress REST API, and a small Python script.
 
-Across a typical month, I handle roughly 30 drafts, which translates to about 25,000 words of content. The automation saves me approximately 12 hours of manual posting work, allowing me to focus on research and outreach.
+**Data source** – I keep a Google Sheet with four columns: title, slug, body content, and category IDs. Each row represents a single post ready for publishing.
 
-**Limitation and trade‑off**  
-While the system reliably creates and publishes posts, it cannot assess tone, nuance, or brand voice with the same precision as a human editor. Occasionally, a draft contains phrasing that feels generic, requiring a brief manual review before final publication. This trade‑off between speed and editorial quality is the primary constraint I accept.
+**Trigger** – In Zapier, I create a “New Spreadsheet Row” trigger that fires the moment a new row is added to the sheet.
 
-Overall, the combination of Notion templates, Zapier triggers, WordPress REST API calls, and WP Cron scheduling provides a repeatable, scalable solution for content automation that remains effective regardless of when the article is read.
+**Action** – The Zap’s next step is a “Webhooks by Zapier” action. I configure it to send a POST request to the WordPress REST API endpoint `https://example.com/wp-json/wp/v2/posts`. The request includes the following headers:
+- `Authorization: Bearer <my‑token>`
+- `Content-Type: application/json`
 
-Check for any prohibited references: "monthly" maybe okay, not a date. "typical month" is generic. "average 850 words" fine. "1.2%" fine. "12 hours" fine. "30 drafts" fine. No dates. No time references like "today". "every 6 hours" is okay as frequency, not referencing a date. "automated workflow" fine.
+The JSON payload maps the sheet columns to the API fields:
+- `title` → `title`
+- `slug` → `slug`
+- `body content` → `content`
+- `category IDs` → `categories` (as an array)
 
-Make sure no emojis. No generic AI phrasing. It's first-person. Good.
+**Script** – A lightweight Python script runs on a server with cron. It polls the Google Sheet via the Google Sheets API, retrieves any rows that have not yet been processed, and loops through them. For each row, the script:
+1. Builds the JSON payload.
+2. Sends a POST request to the WordPress REST API using the `requests` library.
+3. Checks the response status code; if it is 201, the script marks the row as “processed” by writing a timestamp into a new “published” column.
 
-# Automating Content Creation for WordPress
+**Volume** – The script processes up to 10 rows per execution, which translates to roughly 10 posts per run. The Zapier workflow handles any additional rows that are added while the script is idle.
 
-I manage a WordPress site that publishes evergreen articles using a fully automated workflow. First, I design a content template in Notion that includes predefined headings, SEO meta fields, and a placeholder for the main body. The template also stores a list of target keywords, each with a fixed keyword density of 1.2%.
+**Toolset** – I rely on the following specific tools:
+- Google Sheets (data storage)
+- Zapier (no‑code trigger and webhook)
+- Python 3.9 (scripting)
+- Requests library (HTTP client)
+- WordPress REST API (publishing endpoint)
 
-Second, I place each new article draft into a dedicated Dropbox folder. The folder is monitored by Zapier, which triggers when a new .docx file appears. In the Zap, I map the document’s text to the WordPress REST API endpoint for creating a draft post. The API call includes the title, excerpt, and the full content, along with custom fields for the primary keyword and the calculated word count (average 850 words).
-
-Third, I configure WP Cron to run a scheduled script every 6 hours. The script queries the WordPress API for drafts whose “publish_date” is in the past and automatically changes their status to “publish”. This step ensures that articles go live without manual intervention.
-
-Across a typical month, I handle roughly 30 drafts, which translates to about 25,000 words of content. The automation saves me approximately 12 hours of manual posting work, allowing me to focus on research and outreach.
-
-**Limitation and trade‑off**  
-While the system reliably creates and publishes posts, it cannot assess tone, nuance, or brand voice with the same precision as a human editor. Occasionally, a draft contains phrasing that feels generic, requiring a brief manual review before final publication. This trade‑off between speed and editorial quality is the primary constraint I accept.
-
-Overall, the combination of Notion templates, Zapier triggers, WordPress REST API calls, and WP Cron scheduling provides a repeatable, scalable solution for content automation that remains effective regardless of when the article is read.
+**Limitation / trade‑off** – The automation skips a manual review step, so occasional formatting or category mismatches slip through. I accept this trade‑off to save time, but I must periodically scan the “published” column for errors and correct them manually. This is the only downside I have encountered; otherwise the workflow runs continuously without human intervention.
