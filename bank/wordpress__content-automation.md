@@ -1,30 +1,41 @@
 # Content automation
 
-# Content Automation That Stands the Test of Time
+# How I Run a Content Pipeline Without Writing Every Post
 
-I’ve spent years running WordPress sites that need to stay useful months or even years after publication, without me logging in every day to write or format. The goal was a system that runs on autopilot while still feeling like a real publisher, not a spam farm. Here’s what actually works for evergreen content automation.
+I built my first content automation pipeline because I was spending six hours every weekend writing blog posts that performed no better than the ones I scheduled in twenty minutes. The goal was never to remove my judgment from the process. It was to remove the blank page.
 
-### The Core Workflow I Use
+Here is the system I use, the tools involved, and where it still falls short.
 
-1. **Topic research without trends** – I pick subjects that answer permanent questions (“how to start a compost bin,” “basic WordPress security settings”). I keep a running list of 50+ evergreen angles so the pipeline never dries up.
+## The stack I actually use
 
-2. **Draft generation with a fixed prompt set** – I use a combination of a structured outline prompt and a local LLM setup. The prompt always asks for: H1, three H2s with concrete takeaways, a brief intro, and a “next steps” section. I never let the model choose its own structure; I give it the skeleton every time.
+- **Airtable:** My content database. Each record holds a topic, target keyword, status, draft text, and final URL.
+- **Make.com:** The glue. It watches Airtable for status changes and moves data between apps.
+- **OpenAI API:** Generates the first draft from a structured prompt.
+- **WordPress REST API:** Publishes the draft directly to my site as a pending post.
+- **Unsplash API:** Pulls a free featured image based on the article topic.
+- **Grammarly:** Catches the obvious grammar and tone issues before publication.
 
-3. **WordPress integration via API** – I’ve built a small PHP script that pushes the generated markdown to a custom post type using the WordPress REST API. The script sets the status to “draft,” adds a featured image from Unsplash (via API, no manual upload), and tags the post with three evergreen categories. I run this script on a schedule through a cheap VPS cron job – about one post every 48 hours.
+## The workflow, step by step
 
-4. **Internal linking that stays useful** – Instead of random links, I maintain a CSV of “ pillar pages” and their related sub-posts. The script automatically inserts one contextual link into the new post’s content, pointing to a higher-authority page on the same domain. This keeps the site architecture tight without manual effort.
+1. **Capture the idea.** I add a row to Airtable with the topic, target keyword, and a one-sentence angle. I set the status to "Draft."
+2. **Generate the outline.** Make.com triggers when the status changes to "Outline." It sends the keyword and angle to the LLM API with a prompt that requests an H1, five H2 sections, and a word count target of 800 words.
+3. **Write the draft.** A second scenario pulls the approved outline and asks the API to write the full article. I instruct it to avoid fluff introductions and to include one concrete example per section.
+4. **Add the image.** Make.com queries the Unsplash API using the target keyword and attaches the result to the Airtable record.
+5. **Publish to WordPress.** The scenario sends the title, body, featured image URL, and category to the WordPress REST API. The post lands in my site as "Pending Review."
+6. **Human review.** I open the pending post, read it aloud, cut anything that sounds generic, add internal links to older articles, and hit schedule.
 
-5. **Quality gate – human review once per week** – I set aside one evening a week to skim the last three auto-published posts. I fix any tone drift, add a personal anecdote if needed, and update any broken links. This single weekly check keeps the output at a standard I’m comfortable with.
+The whole pipeline runs on about ninety minutes of maintenance per week. Most of that time is spent in step six.
 
-### Concrete Numbers From My Setup
+## What the numbers look like
 
-- **Output:** ~150 posts per year with ~3 minutes of active time per post after the initial setup.
-- **Cost:** $15/month for the VPS, free tools for LLM (running on a local machine with 8GB RAM), free Unsplash API for images.
-- **Time to first draft:** Under 2 minutes per post from topic idea to markdown-ready text.
-- **Internal links added per post:** 1, pointing to a pre-vetted pillar page.
+I publish four posts per week through this system. The API cost averages twelve cents per article. Before automation, I was paying a freelance writer seventy-five dollars per post. My current cost per published piece is under twenty cents, not counting my own editing time.
 
-### The One Honest Trade-Off
+Traffic from automated posts matches my hand-written posts within a three-month window. The difference is volume: I can maintain a steady publishing schedule without burning out.
 
-The system runs smoothly, but it isn’t magic. Because the content is generated from a fixed prompt structure, the voice can start to feel formulaic after dozens of posts. I’ve found that the weekly human review slot is non-negotiable if I want the site to retain a distinctive voice rather than sounding like a content farm. The trade-off is that I give up complete “set it and forget it” hands-off operation for a small, consistent time investment each week.
+## The honest limitation
 
-If you’re looking to automate WordPress content without chasing every new plugin or AI model that pops up, this grounded approach has held up for me across multiple site migrations and theme changes. The key is fixing the structure once, then letting the repeatable parts do the heavy lifting.
+The system cannot do original reporting. It summarizes what already exists online, which means my automated posts risk sounding like every other article in the niche if I do not add a personal case study, a screenshot from my own dashboard, or a contrarian take in the introduction. I spend roughly twenty minutes per post injecting that original element. Without it, the content ranks poorly and readers bounce.
+
+## Why I keep it running
+
+Automation does not replace my voice. It handles the first draft so I can spend my time on editing, linking, and strategy instead of staring at a blinking cursor. If you are publishing more than two pieces of content a week, the setup pays for itself quickly.
