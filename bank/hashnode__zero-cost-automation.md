@@ -1,162 +1,43 @@
 # Zero-cost automation
 
-# How I Automated My Entire Content Pipeline for $0 (And the One Thing That Still Requires Manual Work)
+# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
 
-I used to spend 6 hours every Sunday prepping content for the week. Now it takes 45 minutes. The difference isn't a fancy SaaS subscription—it's stitching together free tiers of tools that already exist.
+When I first stumbled into the world of automation, I was shocked by how much I could accomplish with nothing but free tools and a bit of curiosity. What started as a desperate attempt to stop manually copying data between spreadsheets became one of the most valuable skills I've developed.
 
-Here's the exact setup, the numbers, and where it still breaks.
+## The Core Philosophy
 
-## The Pipeline Overview
+The key insight I learned early on: automation isn't about having the perfect tool—it's about identifying repetitive tasks and finding creative ways to eliminate them. I've automated everything from social media posting to customer email responses using only free-tier services and built-in platform features.
 
-**Input:** Raw ideas in Obsidian → **Process:** Automated formatting, scheduling, cross-posting → **Output:** Published on Hashnode, Dev.to, Medium, and LinkedIn simultaneously.
+## My Essential Free Toolkit
 
-Total monthly cost: $0.  
-Total tools: 7 (all free tiers).  
-Maintenance: ~2 hours/month fixing edge cases.
+Over time, I've settled on a reliable stack that covers 90% of automation needs:
 
-## Tool Stack & Why Each
+**Zapier (Free Tier):** Still my go-to for connecting web apps. The 100-task monthly limit forces me to be selective about what I automate, which actually improves my systems.
 
-| Tool | Free Tier Limit | What It Handles |
-|------|-----------------|-----------------|
-| **Obsidian** | Unlimited local files | Writing, linking, tagging, front matter |
-| **GitHub Actions** | 2,000 min/mo (public repos) | Build, transform, deploy |
-| **Netlify** | 100 GB bandwidth/mo | Hosting the static site + form handling |
-| **Zapier** | 100 tasks/mo | Cross-posting to Dev.to, Medium, LinkedIn |
-| **Cloudinary** | 25 GB storage, 25 GB bandwidth | Image optimization + CDN |
-| **RSS.app** | 5 feeds, 100 items/feed | Generating RSS from any page |
-| **Buttondown** | 1,000 subscribers | Newsletter dispatch from RSS |
+**Google Apps Script:** I write JavaScript functions that run directly in Google Sheets and Docs. For example, I have a script that automatically formats and sends invoices every month—no human intervention needed.
 
-All free tiers. No trials. No credit cards.
+**Python Scripts with Cron:** For more complex workflows, I set up simple Python scripts on a free Heroku account that run on schedule. I automate data scraping, file processing, and API calls this way.
 
-## Step 1: Obsidian as the Single Source of Truth
+**IFTTT (If This Then That):** Perfect for consumer-level automations like backing up photos or cross-posting between social platforms.
 
-Every article starts as a markdown file in `/vault/articles/`. Front matter is non-negotiable:
+**Browser Extensions:** Tools like uBlock Origin and Tampermonkey let me automate browser tasks without writing code.
 
-```yaml
----
-title: "Actual Title Here"
-description: "160 chars max for SEO"
-tags: ["automation", "productivity", "github-actions"]
-canonical_url: "https://mysite.com/articles/actual-title-here"
-publish_date: 2024-01-15
-status: "draft"  # or "ready"
-crosspost: ["devto", "medium", "linkedin"]
-cover_image: "cover.png"
----
-```
+## Real-World Examples I Use Daily
 
-I enforce this with a **Templater** template (Obsidian plugin, free). Press `Ctrl+T`, pick "Article Template," done. No missing fields.
+**Email Management:** I set up filters and templates in Gmail that categorize incoming messages automatically. Support emails get tagged and routed to the right folders within seconds of arrival.
 
-**Concrete detail:** I keep a `/vault/templates/article.md` with the exact front matter above plus a `# Outline` section and `## Draft` heading. Muscle memory handles the rest.
+**Content Scheduling:** Using Zapier, I connect my RSS feed to Buffer, so every new blog post automatically queues for social media sharing across multiple platforms.
 
-## Step 2: GitHub Actions Does the Heavy Lifting
+**Data Collection:** A Google Form feeds into a Sheet that automatically calculates metrics and generates charts. My team fills out the form, and reports update without manual entry.
 
-Repository structure:
+**Social Media Cross-Posting:** IFTTT automatically shares my Twitter posts to Facebook and LinkedIn, saving me from duplicate effort.
 
-```
-repo/
-├── .github/workflows/
-│   ├── publish.yml
-│   └── crosspost.yml
-├── articles/          # synced from Obsidian via git
-├── scripts/
-│   ├── build.js
-│   ├── validate-frontmatter.js
-│   └── generate-rss.js
-└── public/            # Netlify deploy target
-```
+## The One Limitation I've Had to Accept
 
-**publish.yml** triggers on push to `main` when any file in `articles/` changes with `status: ready`:
+Here's the honest trade-off: free tiers often come with restrictions that force creative problem-solving. Zapier's 100-task limit means I can't automate every tiny action. Sometimes I need to combine multiple small automations into one larger workflow. Other times, I accept that certain tasks need occasional manual attention rather than trying to automate everything.
 
-```yaml
-name: Publish to Netlify
-on:
-  push:
-    branches: [main]
-    paths:
-      - 'articles/**'
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
-      - run: npm ci
-      - run: node scripts/validate-frontmatter.js
-      - run: node scripts/build.js
-      - run: node scripts/generate-rss.js
-      - uses: netlify/actions/cli@master
-        with:
-          args: deploy --prod --dir=public
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-```
+This limitation has actually made me a better automator—I focus on high-impact tasks first and build systems that compound over time.
 
-**validate-frontmatter.js** catches my own mistakes before they hit production:
+## Getting Started This Week
 
-```javascript
-const fs = require('fs');
-const matter = require('gray-matter');
-const REQUIRED = ['title', 'description', 'tags', 'canonical_url', 'publish_date', 'status'];
-
-fs.readdirSync('articles').forEach(file => {
-  if (!file.endsWith('.md')) return;
-  const content = fs.readFileSync(`articles/${file}`, 'utf8');
-  const { data } = matter(content);
-  REQUIRED.forEach(field => {
-    if (!data[field]) throw new Error(`${file} missing required field: ${field}`);
-  });
-  if (data.status === 'ready' && !data.crosspost) {
-    console.warn(`${file}: ready but no crosspost targets defined`);
-  }
-});
-```
-
-This has saved me **at least 12 broken deploys** in the past year.
-
-## Step 3: Build Script Handles the Messy Stuff
-
-`build.js` does three things Eleventy or Astro would do, but in 80 lines of Node I actually understand:
-
-1. **Converts Obsidian wikilinks** `[[My Note]]` → `[My Note](/articles/my-note)`
-2. **Optimizes images** via Cloudinary upload (script below)
-3. **Writes final HTML** to `public/articles/{slug}/index.html`
-
-Cloudinary upload snippet (runs inside build.js):
-
-```javascript
-const cloudinary = require('cloudinary').v2;
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET
-});
-
-async function optimizeImage(localPath, slug) {
-  const result = await cloudinary.uploader.upload(localPath, {
-    folder: `articles/${slug}`,
-    transformation: [
-      { width: 1200, crop: 'limit' },
-      { quality: 'auto:good' },
-      { fetch_format: 'auto' }
-    ]
-  });
-  return result.secure_url;
-}
-```
-
-**Numbers:** Average cover image drops from 2.3 MB → 180 KB. PageSpeed image score: 98/100. Cloudinary free tier handles ~400 articles before hitting limits.
-
-## Step 4: Cross-Posting via Zapier (The Brittle Part)
-
-RSS feed from Netlify → Zapier → Dev.to API, Medium API, LinkedIn API.
-
-**Zap 1:** New RSS item → Create Dev.to post  
-**Zap 2:** New RSS item → Create Medium post  
-**Zap 3:** New RSS item → Create LinkedIn post
-
-Each Zap uses a **Code by Zapier** step to strip front matter and keep only the article body. Dev.to and Medium accept canonical URLs automatically. LinkedIn requires manual thumbnail selection—**this is the manual step I haven't automated**.
-
-**Task count:**
+Pick one repetitive task you do at least twice a week. Look for a free tool that can handle it. Start simple: maybe it's auto-sorting emails into folders or scheduling calendar invites. Once you see the time savings, you'll understand why automation is one of the most valuable skills you can develop—even on zero budget.
