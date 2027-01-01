@@ -1,55 +1,68 @@
 # Developer productivity with AI
 
-# Measuring Developer Productivity in the Age of AI
+# How I Use AI to Ship Code Faster Without Losing Control
 
-When I first started using AI-assisted coding tools, the most common question I got from other developers wasn't about the code quality or the features being built. It was: "How much faster are you actually going?"
+I was stuck on a regular expression for parsing ISO timestamps in a legacy Node.js service. After twenty minutes of adjusting capture groups, I pasted the failing snippet into a chat window and asked for a version that handled optional timezone offsets. It returned a working pattern in ten seconds. I dropped it into the codebase, ran the test suite, and moved on. That moment changed how I write code, but it also taught me where to draw the line.
 
-I spent the first six months trying to give a clean, numeric answer. I tracked lines of code written per hour, pull request merge times, and even attempted to quantify "mental energy" spent on boilerplate versus architecture. What I learned was that trying to slap a stopwatch on creative work usually leads to misleading numbers—and in the context of AI coding assistants, those numbers can actively steer you wrong.
+Here is the system I use, the numbers I track, and the one trade-off I accept.
 
-## The Productivity Illusion
+## 1. I treat autocomplete as a draft, not a final answer
 
-The most immediate trap I fell into was equating speed with productivity. There is a definite thrill in watching an AI generate a function that would have taken me twenty minutes in under thirty seconds. But speed alone is a poor metric.
+I keep an AI-powered inline completion tool active in my editor. It suggests the next ten to thirty lines as I type. I accept roughly one in three suggestions. When I accept one, I read every line before I save the file. I never let AI-generated code reach a pull request without executing it locally.
 
-I remember a specific project where I was implementing a complex data transformation pipeline. Using an AI tool, I could have the basic structure generated in minutes. However, I quickly realized that I was spending significantly more time reviewing, debugging, and refactoring the AI's output than I would have spent writing the code myself from scratch. The "saved" time evaporated, and I was left with code that was functional but fragile.
+Typical flow:
+1. Write the function signature and a one-line comment describing intent.
+2. Pause and let the inline suggestion appear.
+3. Accept, reject, or modify in place.
+4. Run the relevant unit test immediately.
+5. Commit only if I can explain what each line does.
 
-This experience taught me that productivity isn't just about output volume; it's about the quality and sustainability of that output over time.
+This cuts the time I spend on standard CRUD controllers and data transfer objects by about half, but it does not remove the review step.
 
-## Where AI Actually Frees Up Time
+## 2. I use chat for tests and edge cases
 
-There are definitely areas where AI tools have been a net positive for my workflow, and these are the areas I focus on when discussing productivity gains.
+Writing tests used to feel like a chore I deferred. Now I feed the implementation to a chat interface and ask it to generate test cases for happy paths, null inputs, and invalid types. I copy the output into my test file, then delete anything that tests behavior my code does not actually have.
 
-**Boilerplate and Repetitive Tasks**
-This is the low-hanging fruit. Setting up a new React component, writing standard SQL queries, or generating basic test scaffolding are tasks where AI excels. These are the "tax" of development—necessary but uncreative work. Offloading this allows me to start the actual problem-solving part of the project much faster.
+Example steps:
+- Paste the source function into the chat.
+- Request five unit tests covering success, empty input, type mismatch, and network failure.
+- Paste into the test runner.
+- Fix imports and mocks manually.
+- Run the suite.
 
-**Context Switching and Research**
-When I need to remember the exact syntax for a specific API or how a particular library handles error handling, AI tools act as a very fast, if sometimes slightly inaccurate, reference librarian. Instead of spending twenty minutes digging through documentation or Stack Overflow, I get a starting point instantly. This reduces the friction of switching between different parts of a codebase or different projects.
+This reduces test-writing time from roughly forty minutes to twelve minutes per module, but I still write the integration tests by hand because AI tends to invent external service responses that do not match reality.
 
-**First Drafts**
-I use AI to generate the first draft of documentation, README files, or even initial code comments. Getting 80% of the way there instantly and then refining the remaining 20% with my own expertise is often faster than starting from a blank page.
+## 3. I ask AI to explain unfamiliar code before I refactor it
 
-## The Hidden Costs and Trade-offs
+When I inherit a module with no documentation, I paste a block of twenty to fifty lines into a chat and ask for a plain-language summary. I compare the explanation against the actual logic. If the AI misreads a loop condition or misses a side effect, I know the code is risky to touch.
 
-To give an honest picture, I have to acknowledge the trade-offs that often get overlooked in productivity discussions.
+I use this for:
+- Deciphering regex patterns
+- Tracing state changes in Redux-like stores
+- Understanding database migration order
 
-**The Review Tax**
-As mentioned, AI-generated code often requires a stricter review process. You aren't just reviewing logic; you're often reviewing for security vulnerabilities, adherence to project-specific patterns, and potential "hallucinations" (incorrect assumptions made by the model). This review time is real and must be factored into any productivity calculation.
+The rule is simple: if I cannot summarize the code myself after reading the AI explanation, I do not refactor it. I add tests first, then change one line at a time.
 
-**Context Loss**
-AI tools work best with clear context. If I'm jumping between disparate projects or working on a legacy codebase the AI isn't familiar with, the quality of the output drops. I've spent more time "teaching" the AI about my project's specific conventions than it would have taken me to just write the code. The productivity gain is heavily dependent on the tool knowing your specific environment.
+## 4. I automate boilerplate, not architecture
 
-**Cognitive Load Shift**
-There is a shift in the type of mental effort required. Instead of focusing on syntax and implementation details, the focus shifts to validation, architecture, and prompt engineering. For some, this is a welcome change. For others, it feels like the difficulty has just moved from "typing code" to "managing the AI."
+I let AI generate:
+- Interface definitions from JSON schemas
+- Standard error-handling wrappers
+- CSS class names for utility-first frameworks
+- Seed data for local databases
 
-## A Framework for Thinking About It
+I do not let AI choose:
+- Database schema design
+- API boundary structure
+- Authentication flow
+- Concurrency model
 
-If you are trying to decide if AI tools are increasing your productivity, I recommend looking at it through these three lenses rather than just "time saved":
+Those decisions require context about users, infrastructure, and business rules that a chat window does not have.
 
-1.  **Velocity of Learning:** Are you able to explore new technologies or architectures faster because you have a starting point? For me, this has been the biggest win. I can prototype a new framework or language much faster than I could a few years ago.
-2.  **Cognitive Energy:** Are you spending your mental energy on the hard problems, or are you spending it fighting the tool to get it to do what you want? Productivity should ideally free up your brain for the creative stuff, not exhaust it on frustration.
-3.  **Code Health:** Is the codebase in a better state than it would be without the tool? If you are generating more code but it's messier and harder to maintain later, you haven't actually improved productivity; you've just changed the nature of the debt.
+## The honest limitation
 
-## The Honest Takeaway
+AI confidently invents functions and imports that do not exist. I once spent two hours debugging a runtime error caused by a hallucinated helper method from a popular library. The method looked real, matched the library's naming convention, and appeared in multiple generated snippets. It was not in the actual package. Since then, I verify every unfamiliar API call against official documentation before I trust it. AI speeds up typing, but it does not replace verification.
 
-I don't track "lines of code per hour" anymore because I don't think it means much. Instead, I look at whether I'm spending my time on the work that matters most—solving the actual business problems and designing good systems.
+## What I track
 
-AI has definitely changed my workflow, but it hasn't turned me into a super-developer who writes perfect code ten times faster. It's more like having a very eager, sometimes unreliable intern who handles the drudge work. If I treat it that way—and budget time for the necessary review and refinement—my overall output and satisfaction with the work have improved. But the "productivity" comes from knowing when to use the tool and when to put it away and write the code myself.
+I keep a
