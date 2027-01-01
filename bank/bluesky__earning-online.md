@@ -1,17 +1,15 @@
 # Earning online
 
-# How I Set Up a Small Automated Income Stream
+# How I Run a Small Automated Online Earning System
 
-I sell a $27 digital checklist through Gumroad. When someone buys, Zapier adds them to ConvertKit and triggers a three-email sequence that pitches a $199 template bundle. Setup took one weekend. I spend about four hours a month checking logs and updating links.
+I sell a $29 digital checklist through Gumroad. I drive traffic with a pinned Bluesky post that links to a Notion landing page. When someone buys, Stripe handles payment and ConvertKit delivers the file automatically. I spend about 45 minutes a day checking messages and analytics.
 
-The math: 40 visitors a day at a 2% checkout rate equals roughly two sales daily. That’s $54 before the upsell. About one in five buyers takes the bundle, adding another $80. Total around $134 a day from traffic I already have.
+Here is the setup:
 
-My process:
+1. Pick one micro-problem you can solve in a PDF or Notion template.
+2. Price it between $15 and $49.
+3. List it on Gumroad and connect Stripe for payouts.
+4. Write one short post explaining the problem and the fix.
+5. Pin that post and let it work while you sleep.
 
-1. Pick one problem you can solve in a PDF or Notion page.
-2. List it on Gumroad with a $17–$37 price point.
-3. Connect Gumroad to ConvertKit via Zapier so buyers enter a nurture sequence.
-4. Write three plain-text emails: delivery, case study, offer.
-5. Drive traffic with one long-form post per week pinned to your profile.
-
-Trade-off: It is not passive until you have traffic. The first three months I made $11 total because no one visited the page. Automation handles delivery; it does not handle attention.
+The honest trade-off: automation handles delivery, but it does not handle trust. You still have to show up and reply to people, or nobody buys.
