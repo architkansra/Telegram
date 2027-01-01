@@ -1,165 +1,56 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide to Scaling Your Solo Business
+# Freelancing with AI Agents: My Setup and What Actually Bills
 
----
+I bill clients for outcomes, not hours, but I still track where my time goes. A client brief that used to take me two days now takes me six hours. The difference is an agent I built to scrape public filings, summarize competitors, and draft a project outline.
 
-When I first started taking on freelance gigs, the biggest bottleneck was the amount of time spent on repetitive tasks—drafting proposals, polishing copy, extracting insights from raw data, and even handling routine client communications. I tried to outsource parts of the workflow, but hiring a virtual assistant was expensive and the onboarding curve kept me from realizing any real efficiency gains.
+Here is how I use AI agents in freelance work, what I charge for, and where the system still breaks down.
 
-Everything changed the moment I built a small “AI agent” that could handle those chores on demand. In this article I’ll walk you through how I set up my own agent, the tools I rely on, the exact steps you can replicate, and the trade‑off you need to keep in mind before you hand over critical work to a machine.
+## What I mean by an agent
 
----
+I do not mean a chatbot that answers questions in a sidebar. I mean an autonomous loop: the agent plans a task, acts on it through tools, observes the result, and repeats until the goal is met or it hits a limit.
 
-## 1. Why an AI Agent Makes Sense for Solo Freelancers
+For freelance work, I run agents for three repeatable jobs:
 
-| Pain point | Traditional solution | AI‑agent solution |
-|------------|----------------------|-------------------|
-| Writing proposals | Manual drafting (hours per bid) | Auto‑generated drafts in seconds |
-| Proofreading copy | Human editor or self‑review (minutes) | Instant grammar & style checks |
-| Data wrangling | Spreadsheet gymnastics (minutes–hours) | Automated parsing & summarisation |
-| Client follow‑ups | Email templates + manual fill‑in (minutes) | Context‑aware replies on the fly |
+- **Research briefs:** Search the web, pull pricing pages, read PDFs, and output a structured brief.
+- **First-draft code:** Scaffold a repository, write boilerplate, and run lint checks before I review it.
+- **Admin intake:** Parse client emails, extract requirements, and create tasks in my project board.
 
-The payoff is simple: **more billable hours**. By offloading low‑value tasks to an agent, you can focus on the creative or strategic work that commands higher rates.
+I do not let agents talk to clients directly. They draft, I send.
 
----
+## My current stack
 
-## 2. Core Ingredients of an AI Agent
+I keep the stack small so I am not maintaining infrastructure instead of billing.
 
-1. **LLM Provider** – I use the OpenAI GPT‑4o model because of its strong instruction following and token‑efficient pricing.
-2. **Orchestration Layer** – LangChain lets me chain together prompts, tools, and memory.
-3. **Tool Plugins** – Built‑in utilities such as a web scraper, CSV parser, and email sender.
-4. **Persistence** – A lightweight SQLite DB stores conversation context and client data.
-5. **Hosting** – A modest VPS (2 vCPU, 2 GB RAM) runs the agent 24/7 for under $10 / month.
+- **CrewAI** for orchestrating multiple agents with different roles (researcher, writer, reviewer).
+- **Ollama** running Llama 3 locally for drafts that contain client data I do not want sending to a public API.
+- **Serper.dev** for Google search results inside agent workflows.
+- **Make** to connect agent outputs to Notion and Slack without writing glue code.
+- **GitHub** for version control on anything the agent writes.
 
-> **Quick cost snapshot** (as of the latest public pricing):  
-> - GPT‑4o: $0.003 per 1 000 prompt tokens, $0.012 per 1 000 completion tokens.  
-> - Typical freelance task uses ~250 prompt tokens + 500 completion tokens → $0.009 per request.  
-> - 100 requests a month ≈ $0.90, comfortably covered by a cheap server.
+A typical research agent costs me under $2 in API tokens per brief. If I bill that brief at $150, the margin is obvious.
 
----
+## A concrete workflow
 
-## 3. Building the Agent: Step‑by‑Step
+Last month I took on a website migration project. Instead of manually auditing the old site, I did this:
 
-Below is the exact workflow I follow to spin up a functional agent. Feel free to copy‑paste and adapt.
+1. I gave the agent a sitemap URL and a list of priority pages.
+2. The agent crawled the pages, extracted headings and metadata, and flagged missing alt text.
+3. It compared the structure against a competitor’s site and produced a content gap report in Markdown.
+4. I reviewed the report, edited three sections, and delivered it to the client.
 
-### 3.1. Set Up the Environment
+Total agent time: about twenty minutes. My review time: forty-five minutes. I billed a flat project fee, so the efficiency went straight to margin.
 
-```bash
-# 1️⃣ Create a fresh virtual environment
-python -m venv ai-freelance
-source ai-freelance/bin/activate
+## Pricing and disclosure
 
-# 2️⃣ Install required packages
-pip install openai langchain python-dotenv pandas requests
-```
+I charge per project, not per hour. If an agent cuts my delivery time from two days to four hours, the client still pays for the outcome, not my clock time. That is the point of freelancing.
 
-Create a `.env` file with your API key:
+I disclose agent use in one sentence in my contract: "I may use automated tools to assist with research and drafting; all final deliverables are reviewed by me." I have never had a client object, but I have had clients ask me not to put their raw data into a public model. For those clients, I run everything through Ollama locally.
 
-```dotenv
-OPENAI_API_KEY=sk-XXXXXXXXXXXXXXXXXXXXXXXX
-```
+## The honest limitation
 
-### 3.2. Define the Core Agent
+Agents are confident when they are wrong. One of my research agents once invented a competitor’s pricing tier because it misread a PDF table. I caught it during review, but if I had shipped it blind, it would have damaged my credibility. I now treat every agent output as a first draft that requires human verification. If you cannot review the work, you cannot use the agent.
 
-```python
-import os
-from langchain.llms import OpenAI
-from langchain.chains import LLMChain
-from langchain.prompts import PromptTemplate
-from dotenv import load_dotenv
+## What I would do if I were starting now
 
-load_dotenv()
-
-# LLM configuration (adjust temperature for creativity)
-llm = OpenAI(model_name="gpt-4o", temperature=0.2)
-
-# Prompt for proposal generation
-proposal_prompt = PromptTemplate(
-    input_variables=["client_name", "project_desc", "rate"],
-    template="""
-You are a freelance copywriter. Write a concise, professional proposal for {client_name}
-who wants: {project_desc}. Quote a rate of ${rate}/hour and include a brief timeline.
-Keep the tone friendly yet authoritative. Limit to 150 words.
-""",
-)
-
-proposal_chain = LLMChain(llm=llm, prompt=proposal_prompt)
-```
-
-### 3.3. Add a Simple Tool: CSV Summariser
-
-```python
-import pandas as pd
-
-def summarise_csv(path: str) -> str:
-    df = pd.read_csv(path)
-    # Basic stats: rows, columns, missing values, sample rows
-    rows, cols = df.shape
-    missing = df.isnull().sum().sum()
-    sample = df.head(2).to_markdown()
-    return f"""CSV Summary:
-- Rows: {rows}
-- Columns: {cols}
-- Missing cells: {missing}
-- Sample data:
-{sample}
-"""
-```
-
-### 3.4. Orchestrate a Multi‑Step Interaction
-
-```python
-def generate_proposal(client_name, project_desc, rate):
-    # Step 1: Draft proposal
-    proposal = proposal_chain.run(
-        client_name=client_name,
-        project_desc=project_desc,
-        rate=rate,
-    )
-    # Step 2: Attach a data insight if CSV is supplied
-    if os.path.exists("client_data.csv"):
-        insight = summarise_csv("client_data.csv")
-        proposal += f"\n\n---\n**Data Insight**\n{insight}"
-    return proposal
-
-# Example usage
-print(generate_proposal(
-    client_name="Acme Corp",
-    project_desc="refreshing their blog with SEO‑optimized articles",
-    rate=45
-))
-```
-
-Running the script yields a ready‑to‑send proposal in under a second.
-
-### 3.5. Deploy as a Simple HTTP Service (Optional)
-
-If you want to call the agent from any device, wrap it with Flask:
-
-```python
-from flask import Flask, request, jsonify
-
-app = Flask(__name__)
-
-@app.route("/proposal", methods=["POST"])
-def proposal_endpoint():
-    data = request.json
-    result = generate_proposal(
-        client_name=data["client_name"],
-        project_desc=data["project_desc"],
-        rate=data["rate"]
-    )
-    return jsonify({"proposal": result})
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000)
-```
-
-Deploy the Flask app on your VPS and you now have a **remote AI drafting assistant** accessible via a simple `curl` command.
-
----
-
-## 4. Real‑World Use Cases I’ve Automated
-
-| Task | Prompt | Typical Tokens | Avg. Time Saved |
-|------|
+I would pick one repetitive task I hate—intake forms, competitor research, or boilerplate code—and build a single-agent workflow for it. I would not try to automate my entire business at once. Once that agent saves
