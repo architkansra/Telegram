@@ -2,54 +2,57 @@
 
 # How I Use AI Agents to Design T-Shirts That Sell
 
-I run a print-on-demand tee shop where the design work is handled by a small team of AI agents. I do not draw every graphic myself. Instead, I set up a loop where one agent finds underserved niches, another writes image prompts, a third cleans up the files, and a fourth drafts the listing copy. I review the output, approve what looks right, and push it to my store. The whole system runs without me touching a tablet or hiring a freelance designer.
+I run a print-on-demand tee business where AI agents handle most of the design work. My process is repeatable, and I use it to build small collections around specific niches without hiring a graphic designer.
 
-Here is the exact workflow I use, with the tools and numbers I track.
+## The tools I use
 
-## 1. Niche research agent
+- Midjourney for image generation
+- Ideogram when I need readable text on the design
+- Adobe Photoshop for cleanup and color correction
+- Remove.bg for isolating artwork from backgrounds
+- Canva for mockups and Pinterest pins
+- Printify for production and shipping
+- Etsy for the storefront
 
-I start by feeding a keyword seed into an AI agent connected to search data. The agent returns 30 micro-niches with estimated monthly search volume and competition scores. I look for niches under 5,000 competing results on Etsy but with at least 800 monthly searches.
+## My design workflow
 
-Recent winners in my spreadsheet include:
-- vintage botanical illustrations for chemistry teachers
-- minimal line art of specific dog breeds with job titles
-- sarcastic accounting puns for tax season
+I start with a narrow niche instead of a broad category. "Funny gardening shirts" performs better for me than "funny shirts." I pick three seed keywords, such as "succulent," "overwatering," and "sarcastic."
 
-I pick three niches per batch and move them to the design agent.
-
-## 2. Design generation agent
-
-The design agent writes Midjourney prompts using a fixed template:
+Next, I prompt an AI agent to generate ten variations of a central graphic. I use a prompt structure like this:
 
 ```
-/imagine prompt: flat vector illustration of [subject], centered composition, white background, bold clean lines, t-shirt graphic, no text, no shading, minimalist --ar 4:5 --stylize 150 --v 6
+A centered vector-style illustration of a wilted succulent in a terracotta pot, thick outlines, flat colors, isolated on white background, no text, no shading, minimalist, suitable for screen printing on a black cotton t-shirt
 ```
 
-I run 12 variations per niche. From those, I select two concepts that have clear silhouette readability at thumbnail size. I upscale the chosen images to 4,000 pixels on the longest side.
+I generate images at 1024x1024 pixels, then upscale the best ones to 4500x5400 pixels at 300 DPI using Photoshop’s Super Resolution or an external upscaler. Print providers require high resolution, and I keep final files under 20 megabytes to avoid upload errors.
 
-## 3. File cleanup agent
+If the design includes text, I use Ideogram because it renders letters more reliably than other image models. I still proofread every character before uploading.
 
-Raw AI output usually needs background removal and edge cleanup. I run the PNG through Remove.bg, then open it in Adobe Illustrator to run Image Trace with the "Sketched Art" preset. I expand the paths, delete stray anchors, and export a transparent PNG at 300 DPI.
+## Preparing files for print
 
-The file size stays under 20 MB, which is the upload limit for most print-on-demand platforms.
+I open the upscaled image in Photoshop and:
 
-## 4. Mockup and listing agent
+1. Convert to sRGB color profile.
+2. Remove the background with Remove.bg, then refine edges manually.
+3. Place the artwork on a black, white, and heather gray template to check contrast.
+4. Save as a transparent PNG.
 
-I place the cleaned graphic onto a heather gray unisex tee mockup in Canva using the smart mockup plugin. I export three angles: front view, flat lay, and detail crop.
+I aim for the design to fill about 80 percent of the print area. For a standard adult tee, that means the artwork is roughly 11 inches wide by 11 inches tall.
 
-A separate agent writes the listing package:
-- 5 title variations under 140 characters
-- 13 tags using long-tail phrases
-- a 150-word description highlighting fabric weight and fit
+## Mockups and Pinterest pins
 
-I paste the copy into Printify, connect the product to my Etsy listing, and set the retail price.
+Before listing, I create three product images: a flat lay, a model shot, and a close-up detail. I use Canva’s mockup templates or place my PNG on blank apparel photos I license.
 
-## 5. Pricing and profit math
+For Pinterest, I design vertical pins at 1000x1500 pixels. Each pin shows the tee on a model, the niche keyword in large text at the top, and my shop name at the bottom. I write the pin description using the same keywords I used in the Etsy title, such as "gardener gift shirt" or "succulent lover tee." The pin links directly to the product listing.
 
-My base cost for a standard cotton tee through Printify is around $9.50. I list the shirt at $27.99. After Etsy fees, transaction fees, and Printify production, I net roughly $11.50 to $13.50 per shirt.
+## Listing and pricing
 
-I produce about 15 finished designs per week. Each design takes roughly 20 minutes from agent prompt to live listing. At that volume, I add roughly 60 new SKUs to my store every month without increasing my labor hours.
+I upload the PNG to Printify, select a unisex cotton tee, and set the retail price between $22 and $28 depending on the base cost. My target profit after platform fees and production is roughly $7 to $9 per shirt.
 
-## The honest limitation
+I write titles like "Sarcastic Succulent Gardener T-Shirt" and fill all thirteen Etsy tags with niche-specific phrases. I add the same keywords to the Pinterest board description.
 
-AI agents struggle with text inside designs. If I want a shirt that says "Senior Dog Dad" in a specific font, the image generator usually misspells words or warps the lettering. I have to add typography manually in Canva or Illustrator, which breaks the fully automated flow and adds about 10 minutes per design. For text-heavy shirts, I do not use the agent pipeline at all; I
+## The limitation
+
+AI image generators struggle with consistent character anatomy and complex text layouts. I spend about twenty minutes fixing hands, fingers, or misspelled words for every final design, and I still reject roughly half of what the agent produces. If you need a perfectly matching collection with identical art style across fifty shirts, you will spend more time editing than you save in generation.
+
+This workflow works best
