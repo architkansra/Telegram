@@ -1,48 +1,53 @@
 # AI agent workflows
 
-# How I Run AI Agent Workflows Without Supervision
+# Building AI Agent Workbreaks That Actually Finish
 
-I spent three hours watching an agent loop itself into a $12 API bill because I forgot to cap the iteration count. The task was simple: scrape a list of URLs, summarize each page, and email me the results. Instead, the agent re-read the same page eight times, changed its mind about the summary format twice, and never sent the email. That failure taught me how I build AI agent workflows now.
+The first agent workflow I deployed cost $47 in API fees over a single weekend because I forgot to add a step limit. The agent kept researching the same company, rewriting the same email, and calling the same search tool until I manually killed the process. That incident taught me that an AI agent is not a magic black box. It is a state machine with probabilistic nodes, and if you do not constrain it, it will burn budget and time.
 
-An AI agent workflow is not just a prompt with a model attached. It is a sequence of deterministic steps where a large language model makes decisions, but the surrounding system enforces limits. I separate the thinking from the execution. The agent proposes actions; my orchestration layer approves, runs, or blocks them.
+Here is how I build agent workflows now, the tools I use, and the one trade-off I accept every time.
 
-Here is the pattern I use.
+## What I mean by an agent workflow
 
-### 1. Trigger
-I start with an event, not a continuous loop. Common triggers are a webhook, a cron schedule, or a new row in a database. I never let an agent poll indefinitely. If there is no new input, the workflow does not start.
+To me, an agent workflow is a directed graph where each node is either an LLM call or a deterministic tool, and edges are conditions that decide what happens next. It is not just a chatbot with memory. It is a program that can reason, act, observe the result, and decide whether to repeat or stop.
 
-### 2. Plan
-The agent receives the input and returns a JSON plan. I require three fields: `steps`, `tools`, and `stop_condition`. An example plan looks like this:
+I typically cap my workflows at three agents. More than that, and debugging becomes a forensic exercise. Each agent has one job:
 
-```json
-{
-  "steps": ["fetch_url", "extract_text", "summarize", "send_email"],
-  "tools": ["web_scraper", "text_model", "smtp"],
-  "stop_condition": "summary_length_under_200_words"
-}
-```
+1. **Planner** – Breaks the goal into subtasks.
+2. **Worker** – Executes tools (search, database query, email draft).
+3. **Reviewer** – Checks output against a rubric before the workflow ends.
 
-If the plan is missing any field, the workflow halts. I do not let the agent improvise its own structure.
+## My current stack
 
-### 3. Act with hard limits
-Each step runs inside a container with a time cap. I set a 60-second timeout per step and a maximum of five steps per run. The agent can request more steps, but the orchestrator denies anything beyond five. I also set a dollar ceiling: if the estimated API cost for the run exceeds $0.50, the workflow pauses for manual approval.
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained state control (LangGraph) or faster role-based setup (CrewAI).
+- **LLM:** GPT-4o for reasoning, Claude 3 Sonnet for long-context document review.
+- **Vector memory:** Pinecone, with a namespace per workflow run so agents do not bleed context between unrelated jobs.
+- **Trigger and glue:** n8n for webhooks and cron schedules; custom Python scripts for heavy lifting.
+- **Logging:** LangSmith or Arize Phoenix to trace every tool call and token.
 
-### 4. Observe and reflect
-After each step, I capture the raw output and the exit code. If a step fails, the agent gets one chance to revise its approach. I give it the error message and the previous output, then ask for a corrected plan. If it fails a second time, the workflow stops and sends me an alert. I do not allow infinite retry loops.
+I set temperature to 0.2 for worker agents and 0.7 for planner agents. I limit each run to ten steps maximum and three retries per tool failure.
 
-### 5. Output
-The final step writes to a destination I control: a spreadsheet row, an email, or a Slack message. The agent never has direct write access to production databases. It produces a payload, and my system writes it.
+## Step-by-step: how I build one
 
-### Tools I actually use
-- **n8n** for orchestration and visual flow control
-- **OpenAI API** (gpt-4o-mini for planning, gpt-4o for complex reasoning)
-- **Pinecone** for short-term memory when the workflow needs context from previous runs
-- **Apify** for web scraping
-- **SendGrid** for email delivery
+**Step 1: Define the goal in one sentence.**  
+Example: "When a new lead submits our contact form, research their company, score fit from 1 to 10, and draft a personalized outreach email."
 
-A typical run costs me between $0.02 and $0.08, depending on how many pages the agent processes. I track every run in a log table with input, output, token count, and cost so I can spot regressions.
+**Step 2: Draw the graph on paper before coding.**  
+I map nodes as boxes and edges as arrows. I mark every place where the workflow can loop back, and I draw a hard "stop" node after the final review.
 
-### The honest trade-off
-The biggest limitation is non-determinism. The same input can produce a different plan on different runs, which makes debugging frustrating. I have seen a workflow succeed five times and fail on the sixth because the model chose a different tool order. I compensate with strict schemas and narrow tool choices, but I never fully eliminate the variability. If you need guaranteed identical output every time, a deterministic script is the better choice.
+**Step 3: Assign tools to specific agents only.**  
+The planner does not get a database write tool. The worker does not get a model-selection tool. Limiting tool access prevents the agent from inventing side effects I did not authorize.
 
-I review my agent workflows monthly to prune
+**Step 4: Add a human-in-the-middle gate.**  
+For anything that sends an email, writes to production, or spends money, I insert an approval node. The workflow pauses, sends me a Slack message with the proposed action, and waits for a yes/no response.
+
+**Step 5: Log token usage per node.**  
+I wrap every LLM call in a callback that records input tokens, output tokens, and cost. If one node starts consuming 80 percent of the budget, I know exactly where to optimize.
+
+**Step 6: Test with adversarial inputs.**  
+I feed the workflow blank form submissions, fake company names, and URLs that return 404. If the agent hallucinates a fix instead of stopping, I add a validation node before the failure reaches production.
+
+## A concrete example: lead research workflow
+
+I run this workflow on a schedule every morning.
+
+1. **Trigger:** n8
