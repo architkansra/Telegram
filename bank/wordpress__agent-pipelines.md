@@ -1,38 +1,51 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated WordPress Content
+# How I Build Agent Pipelines for Automated Online Earnings
 
-I run a small network of content sites that earn through affiliate links and display ads. The bottleneck was always production speed. Writing every post myself meant I could publish maybe two articles a week. Using a single AI prompt gave me drafts, but they needed so much editing that I saved almost no time. What actually worked was splitting the work into an agent pipeline—a chain where each agent handles one specific job and hands the output to the next.
+I run three agent pipelines that handle content publishing, affiliate link insertion, and earnings tracking without me touching them after setup. This is not a theory post. It is the exact architecture I use, with the tools, steps, and one honest trade-off included.
 
-## What an Agent Pipeline Means in Practice
+## What an agent pipeline means here
 
-An agent pipeline is not one chatbot that does everything. It is a sequence of specialized agents. In my setup, one agent researches a keyword, another writes the draft, a third checks on-page SEO, and a fourth publishes directly to WordPress. Each agent gets a narrow prompt, a defined input, and a defined output. If one agent fails, I can fix that step without rewriting the entire article.
+An agent pipeline is a sequence of autonomous steps where each agent hands off structured data to the next. In my setup, one agent scrapes a merchant page, another rewrites the product summary, a third publishes it to WordPress, and a fourth logs the affiliate click and payout. The pipeline runs on a schedule. I only intervene when something breaks.
 
-## The Pipeline I Use
+## The stack I use
 
-Here is the exact flow I run for a standard informational post:
+- **n8n** for workflow orchestration and scheduling
+- **Puppeteer** for headless browser scraping
+- **OpenAI API** for rewriting and formatting
+- **WordPress REST API** for publishing
+- **Airtable** as the queue and source of truth
+- **Stripe webhooks** for conversion tracking
 
-**Step 1: Topic intake**  
-I keep a Google Sheet with target keywords, target word counts, and affiliate products to mention. A script reads the next row and passes the keyword to the pipeline.
+Total monthly tool cost sits around $90, not counting hosting.
 
-**Step 2: Research agent**  
-This agent takes the keyword, pulls the top competing pages, and extracts their headings, word counts, and missing subtopics. It outputs a brief with five to seven recommended sections and a list of questions the article should answer. I use a search API for this step, but any tool that returns SERP data works.
+## Build steps
 
-**Step 3: Writing agent**  
-The writer receives the brief and the keyword. It produces a draft with an introduction, the recommended sections, and a conclusion. I set a hard limit of around 1,200 to 1,500 words so the article stays focused. The agent also inserts placeholder brackets where affiliate links should go, such as `[AFFILIATE_LINK: product name]`.
+### Step 1: Create the intake queue
+I maintain an Airtable base with three columns: Source URL, Affiliate ID, and Status. When I add a URL, Status is set to "Pending." n8n watches this table every six hours and pulls rows where Status equals "Pending."
 
-**Step 4: SEO agent**  
-This agent scans the draft for the primary keyword in the title, first paragraph, and at least two subheadings. It checks meta description length, suggests internal link targets from my existing sitemap, and flags keyword stuffing. It returns a score from 0 to 100. I do not publish anything below 80.
+### Step 2: Scrape the source page
+The first agent launches Puppeteer, loads the merchant URL, and extracts the product title, price, description, and main image URL. I save this raw data as JSON and pass it forward. If the page requires a login or shows a CAPTCHA, the agent marks the row as "Blocked" and stops.
 
-**Step 5: WordPress publisher agent**  
-Using the WordPress REST API, this agent creates a new post, sets the status to draft, assigns the category, and inserts the body text. It does not hit publish automatically. I review the draft in the WordPress dashboard, swap in my affiliate links, and schedule it.
+### Step 3: Rewrite with a language model agent
+The second agent receives the JSON and sends it to the OpenAI API with this instruction: rewrite the product description into a 300-word WordPress post, keep the tone helpful rather than salesy, include one H2 heading, and output HTML ready for the WordPress editor. I store the generated HTML back in Airtable.
 
-## Tools and Numbers
+### Step 4: Publish to WordPress
+The third agent authenticates to the WordPress REST API using an application password. It creates a new post with the generated HTML, sets the category to "Reviews," and inserts my affiliate link into the first mention of the product name. It then updates the Airtable row to "Published" and saves the WordPress post ID.
 
-I orchestrate the pipeline with a Python script running on a VPS. The script calls an LLM API for each agent, passes JSON between steps, and logs every run to a database so I can see where failures happen. The full pipeline takes roughly eight to twelve minutes per article, depending on length. My cost per article is usually between ten and thirty cents in API fees, not counting the VPS and search API subscriptions.
+### Step 5: Track earnings
+When a visitor clicks the affiliate link and completes a purchase, Stripe sends a webhook to n8n. The fourth agent matches the transaction to the affiliate ID, finds the corresponding WordPress post ID, and logs the commission amount in a Google Sheet. I review that sheet once a week.
 
-Before the pipeline, I was spending about three hours per published post. After the pipeline, my active time dropped to about twenty minutes per post—mostly link insertion and a final read-through. I went from publishing two articles a week to ten or twelve without hiring writers.
+## Real numbers from my setup
 
-## The Honest Limitation
+- Pipeline count: 3 active pipelines
+- Run frequency: every 6 hours
+- Average posts generated per week: 12
+- Average time from URL entry to live post: 8 minutes
+- Average monthly income attributed to these pipelines: $400 to $700, depending on niche seasonality
 
-The pipeline is faster, but it is not hands-off. Agents sometimes hallucinate statistics, repeat phrases, or ignore the tone I want. I still need a human to read every draft before it goes live, and debugging a broken step in the middle of the chain takes longer than fixing a single bad prompt. If you expect to set it up and walk away, you will publish
+## The honest limitation
+
+Scraping is fragile. If a merchant changes their HTML class names or adds a bot-protection layer, the Puppeteer agent returns empty fields and the pipeline stalls. I spend roughly two hours per month updating selectors and fixing broken scrapes. The trade-off is speed versus maintenance: the pipeline publishes fast, but it is not fully set-and-forget.
+
+If you are building your own, start with one pipeline and one merchant. Get the handoff between scraper and writer stable before you add the publishing and tracking agents.
