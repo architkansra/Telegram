@@ -1,50 +1,38 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools
+# How I Use AI Tools to Build Passive Income Streams
 
-My first AI-generated product earned $87 in its first month. It was not life-changing, but it proved the workflow worked. I had spent weeks writing, designing, and setting up delivery by hand. Once I replaced the manual parts with AI tools and automation, the same product continued selling without daily input. That is the difference between active work and a passive stream.
+I used to write every blog post by hand. It was slow, and most of them earned nothing. After I started using AI to handle the rough drafts, I built a small portfolio of content sites that generate revenue while I sleep. Here is the exact setup I run, the numbers behind it, and the one trade-off you need to accept.
 
-Here is how I use AI tools to build and maintain digital products that sell while I am not working.
+## The model I actually use
 
-## Start with a narrow product, not a platform
+I do not rely on AI to "make money while I sleep" with zero effort. I use it to lower the cost of creating niche content. My sites answer specific questions—things like "best budget espresso grinder under $200" or "how to replace a dishwasher drain hose." When a reader clicks an affiliate link or buys a digital template I link to, I earn a commission. AI writes the first draft. I edit, fact-check, and publish.
 
-Passive income fails when the product is too broad. I do not sell "AI content." I sell specific digital assets: Notion templates for freelancers, printable finance trackers, and short PDF guides for niche software skills.
+## My tool stack and monthly costs
 
-The AI does not pick the niche for me. I pick a problem I have already solved myself, then use AI to speed up production. For example, I built a budgeting template for freelance developers because I needed one for my own taxes. I knew the exact fields, categories, and pain points. That domain knowledge matters more than the tool I used to write the copy.
+I keep the stack small. Adding more tools does not increase income; it increases maintenance.
 
-## Writing and content production
+- **AI writing assistant:** I use a large language model to generate outlines and first drafts. I prompt it with the target keyword, the audience, and the specific angle I want. Cost: roughly $20–$30 per month depending on usage.
+- **Website:** WordPress on shared hosting. Cost: about $5–$10 per month.
+- **Keyword research:** A free browser extension plus manual checks on search autocomplete. Cost: $0.
+- **Email capture and automation:** A simple newsletter form connected to an email provider. Cost: free tier up to a few thousand subscribers, then roughly $15 per month.
+- **Digital product delivery:** Gumroad for selling PDF templates and checklists. Cost: free to list, they take a percentage of each sale.
 
-I draft almost everything with an AI assistant first, then edit heavily. My workflow looks like this:
+Total fixed cost: under $60 per month before I make a dollar.
 
-1. Outline the product in a plain text file.
-2. Feed the outline to a writing model with a strict word count and tone constraint.
-3. Paste the output into a document and rewrite every introduction and conclusion.
-4. Run a grammar check, then read it aloud to catch awkward phrasing.
+## The workflow I follow
 
-A typical 30-page guide takes me about six hours from outline to final PDF. Without AI, the same project took me twenty hours. The time saved goes into marketing, not into writing more content.
+1. **Pick a narrow topic.** I choose a subject where I can realistically rank for long-tail phrases. Broad topics like "fitness" are too competitive. "Knee strengthening for runners over 40" is a better target.
+2. **Generate an outline.** I paste the topic into the AI tool and ask for an H1, H2s, and the questions a beginner would ask. I rewrite the outline so it matches what I would actually cover.
+3. **Draft section by section.** I do not ask the AI to write a full 2,000-word article in one prompt. I ask it to draft one section at a time, giving it specific details to include. This keeps the tone consistent and reduces hallucinations.
+4. **Fact-check every claim.** AI will invent statistics, product prices, and compatibility details. I verify every number before publishing. If I cannot verify it, I cut it.
+5. **Add original value.** I include at least one thing the AI cannot know: a photo I took, a personal note about using the product, or a comparison table I built myself. This is what separates the page from generic AI spam.
+6. **Insert monetization.** I add affiliate links where they fit naturally, and I place an email capture form offering a related checklist. On some posts, I link to a paid template I sell on Gumroad.
+7. **Publish and forget (mostly).** I do not promote every post on social media. I rely on search traffic. I update the highest-earning articles once or twice a year.
 
-I use a mix of tools depending on the task. For long-form structure, I prefer models with large context windows. For short sales copy and email sequences, I use faster, cheaper models. I never publish raw AI output. Readers can tell when no human edited the text, and unedited copy converts poorly.
+## Realistic numbers
 
-## Visuals and branding
+After about a year of publishing two articles per week across three niche sites, here is what the revenue looks like:
 
-Cover images and social cards drive more clicks than people admit. I generate base images with Midjourney or DALL-E, then finish them in Canva or Figma.
-
-For a recent product, I created thirty image variations in one afternoon. I selected three, adjusted the typography, and exported them at the dimensions required by Gumroad and Twitter. The entire visual identity cost under twenty dollars in tool credits.
-
-If you are selling templates, you also need preview images that show the product inside. I take screenshots of the actual Notion page or spreadsheet, then overlay AI-generated background elements so the preview looks polished without looking fake.
-
-## Delivery and automation
-
-A passive product needs a storefront that handles payments and file delivery automatically. I use Gumroad for simple digital downloads and Lemon Squeezy when I need tax handling for international sales.
-
-Once a customer buys, the system sends the file and a receipt without me touching it. I connect the store to an email sequence using Zapier or Make. The sequence delivers:
-
-- Day 0: Download link and welcome message
-- Day 3: One tip for using the product
-- Day 7: A request for a review or testimonial
-
-I write the emails once. The automation sends them forever. If I update the product, I upload the new file to the store, and existing customers receive the updated version automatically.
-
-## The honest trade-off
-
-AI reduces production time, but it does not remove the need for distribution. I have seen people upload AI-generated ebooks to marketplaces and expect sales to appear. They do not. The products that keep earning are the ones I actively market for the first thirty to sixty days: posting in relevant communities, sharing walkthroughs, and collecting email addresses.
+- **Affiliate commissions:** roughly $400–$700 per month, split across Amazon Associates and a few niche affiliate programs.
+- **Digital product sales:** roughly $150
