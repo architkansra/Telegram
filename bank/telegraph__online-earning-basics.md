@@ -1,17 +1,20 @@
 # Online earning basics
 
-**Foundations of Sustainable Online Earnings**
+# Online Earning Basics
 
-I’ve been running small online income streams for several years, and the most useful framework I’ve found starts with three concrete steps. I’m not talking about get-rich-quick schemes or fleeting trends; this is the practical baseline that has kept money flowing consistently, even when the broader economy shifted.
+I start by picking a skill I already know well, such as graphic design or copywriting, and create a simple portfolio on a platform like Upwork. I charge $25 per hour and set a minimum project fee of $150 to ensure worthwhile effort.
 
-**Pick a skill or product that matches a steady demand**
-I started by matching what I already knew to what people already needed. That meant offering copyediting services on a freelance marketplace, and later adding affiliate links to a niche blog I maintained. The key was starting with something I could execute without a steep learning curve, then scaling from there. If you’re more technically inclined, setting up a basic dropshipping catalog or creating templates for Notion/Excel can hit the same pathway.
+**Step 1:** Identify a marketable skill and list at least three sample works.  
+**Step 2:** Build a profile with a clear headline, a concise description, and a professional photo.  
+**Step 3:** Set a transparent rate — for example, $25 per hour or $150 per project — and include a short “how I work” note.  
+**Step 4:** Deliver the first project on time, request a review, and use that feedback to adjust pricing.
 
-**Use the same few tools every time**
-I keep my toolkit minimal and repeatable. A reliable payment processor (I use direct bank transfer options where available), a spreadsheet for tracking every invoice and payout, and one communication platform for client messages. I don’t chase every new app that launches; I stick with what lets me invoice, track, and get paid without friction. The numbers I see most often: roughly 10 to 15 hours a week yields enough to cover a fixed monthly expense, like my internet bill or a portion of rent. Your mileage will vary based on the service you offer and how quickly you can deliver.
+I track every hour and payment in a Google Sheet, logging the client name, hours worked, rate, and total earned. When a job is completed, I invoice through the platform and withdraw the funds to my PayPal account, which charges a 2.9 % processing fee.
 
-**One honest limitation**
-The trade-off is time-to-payoff. It takes several active months to build enough credibility and repeat clients for the income to become predictable. There’s no upfront cost to start, but there is an upfront investment of your time and a willingness to handle the administrative side— invoicing, briefs, revisions— yourself. If you’re looking for cash flow starting next week, this route won’t match that expectation.
+**Tools I rely on:**  
+- Upwork (or Fiverr) for client matching  
+- Google Sheets for earnings tracking  
+- Wave for free invoicing  
+- PayPal for secure payouts  
 
-**The evergreen core**
-What stays constant is this: pick one service or product, set up a simple tracking system, and treat each completed transaction as a data point. Over time, the pattern becomes clear, and the work itself starts to compound. I’ve found that staying consistent with a narrow focus beats jumping between every new “method” that pops up. The basics don’t age; they just get repeated.
+The main limitation is that platform fees can eat up 15‑20 % of each transaction, so I allocate extra time to find higher‑value clients and sometimes accept lower‑fee direct contracts to improve net profit. This trade‑off means my overall earnings depend on balancing platform convenience with fee efficiency.
