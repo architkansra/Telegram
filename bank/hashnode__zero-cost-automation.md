@@ -1,82 +1,85 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Run for $0
+# Zero-Cost Automation: How I Run Scheduled Tasks Without Paying for a SaaS
 
-I started automating because I was tired of copying data between spreadsheets and had no budget for software. My first script was a 12-line Python file that renamed 200 image files in a folder. It took me 40 minutes to write and saved me two hours every week. That was the moment I realized automation does not require a credit card; it requires a language runtime and a trigger.
+I stopped paying for automation tools after my monthly bill hit $29 for a workflow that took 30 seconds to run. I rebuilt the same logic using free tiers and open-source tools, and it has run unattended for months.
 
-Here is the stack I actually use, the exact workflow I built with it, and the trade-off no one mentions up front.
+The setup handles one specific job: every time a form submission arrives in my inbox, the script extracts the attachment, renames it with a timestamp, saves it to a folder, and appends a row to a tracking spreadsheet. Previously I did this by hand. Now it runs on a schedule without me touching it.
 
-## The Zero-Cost Stack
+## The stack I use
 
-These are the tools I keep in regular rotation. None of them require a paid plan for the volume I run.
+I rely on three layers, all of which have permanent free tiers:
 
-- **Python 3** — The glue. I write scripts in Python because `pip install` handles almost every integration I need.
-- **GitHub Actions** — Free CI minutes. I use it to run scripts on a schedule without leaving a computer turned on.
-- **n8n (self-hosted)** — A visual workflow tool I run inside Docker on an old laptop. The community edition is free under a fair-code license.
-- **Google Apps Script** — Free JavaScript environment tied to a Google account. Good for touching Google Sheets, Gmail, and Calendar without provisioning a server.
-- **Telegram Bot API** — Free messaging endpoint. I use it to receive alerts from scripts instead of paying for SMS or push notification services.
-- **SQLite** — A file-based database that requires no server installation. It lives as a single file on disk.
+- **Google Apps Script** for the core logic and triggers
+- **GitHub Actions** for scheduled execution when I need more control than a built-in trigger allows
+- **Gmail and Google Sheets** as the data source and destination
 
-Total recurring cost: zero dollars.
+No paid seats, no credit card required, and no usage-based billing that surprises me at the end of the month.
 
-## A Concrete Workflow: Daily Digest
+## Step 1: Write the automation in Google Apps Script
 
-I built a daily digest that scans a public RSS feed, filters entries for specific keywords, and sends a summary to my phone. Here is the exact setup.
+I open the script editor from a Google Sheet (Extensions > Apps Script) and write a function that does the actual work. Here is a simplified version of what I use:
 
-**Step 1: Create a Telegram bot.**  
-Message the BotFather on Telegram, create a new bot, and save the API token. Note the chat ID by sending the bot a message and calling `https://api.telegram.org/bot<TOKEN>/getUpdates`.
-
-**Step 2: Write the Python script.**  
-Save this as `digest.py`:
-
-```python
-import feedparser
-import requests
-import os
-
-BOT_TOKEN = os.environ["BOT_TOKEN"]
-CHAT_ID = os.environ["CHAT_ID"]
-FEED_URL = "https://example.com/rss"
-
-feed = feedparser.parse(FEED_URL)
-keywords = ["automation", "python", "productivity"]
-matches = []
-
-for entry in feed.entries:
-    text = (entry.title + " " + entry.get("summary", "")).lower()
-    if any(k in text for k in keywords):
-        matches.append(f"{entry.title}\n{entry.link}")
-
-if matches:
-    message = "New items:\n\n" + "\n\n".join(matches[:5])
-else:
-    message = "No matches today."
-
-url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-requests.post(url, data={"chat_id": CHAT_ID, "text": message})
+```javascript
+function processAttachments() {
+  var threads = GmailApp.search('has:attachment subject:"Form Submission"');
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Log');
+  
+  threads.forEach(function(thread) {
+    var messages = thread.getMessages();
+    messages.forEach(function(message) {
+      var attachments = message.getAttachments();
+      attachments.forEach(function(attachment) {
+        var file = DriveApp.createFile(attachment);
+        var folder = DriveApp.getFolderById('FOLDER_ID_HERE');
+        folder.addFile(file);
+        DriveApp.getRootFolder().removeFile(file);
+        
+        var date = new Date();
+        sheet.appendRow([
+          message.getDate(),
+          message.getFrom(),
+          attachment.getName(),
+          file.getUrl()
+        ]);
+      });
+      message.markRead();
+    });
+  });
+}
 ```
 
-**Step 3: Add a GitHub Actions workflow.**  
-Create `.github/workflows/digest.yml`:
+This searches for unread emails with attachments, saves each file to a specific Drive folder, logs the sender, filename, and link to the sheet, and marks the email as read so it is not processed twice.
+
+## Step 2: Set the trigger
+
+Inside the Apps Script editor, I click the clock icon (Triggers) and add a new trigger:
+
+- Choose which function to run: `processAttachments`
+- Select event source: Time-driven
+- Type of time based trigger: Hour timer
+- Select interval: Every 6 hours
+
+That means the script wakes up four times a day, checks for new matching emails, and processes whatever it finds. I keep the volume low—usually under 40 files per week—so I never bump into execution limits.
+
+## Step 3: Add a backup scheduler with GitHub Actions
+
+Apps Script triggers are reliable for simple jobs, but I wanted a second layer for tasks that need to run on a strict calendar even if Google’s trigger service hiccups. I created a private repository, added a small Node.js script, and configured a workflow file:
 
 ```yaml
-name: Daily Digest
+name: Nightly Export
 on:
   schedule:
-    - cron: '0 8 * * *'
-  workflow_dispatch:
-
+    - cron: '0 2 * * *'
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install dependencies
-        run: pip install feedparser requests
-      - name: Run digest
-        env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      - uses: actions/checkout@v3
+      - run: node export.js
+    env:
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+      API_KEY: ${{ secrets.API_KEY }}
+```
+
+The `cron: '0 2 * * *'` line runs the job every night at 2:00 UTC. GitHub Actions
