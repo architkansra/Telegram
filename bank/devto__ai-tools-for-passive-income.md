@@ -1,51 +1,52 @@
 # AI tools for passive income
 
-# Building a Small Passive Income Stream with AI Tools
+# Building Passive Income with AI Tools: What Actually Works
 
-I started using AI tools to build a passive income stream because I was tired of trading hours for dollars. I did not expect it to be truly passive from day one, and it was not. What I did find was a way to separate content creation from content delivery, which eventually let a small library of digital products earn money while I slept.
+I spent months testing AI tools to see which ones could generate income without daily work. Most failed. Three setups stuck, and together they produce about $1,200 per month. None of them required me to show my face, write code from scratch, or manage a team.
 
-Here is the exact setup I used, the workflow I followed, and the numbers I saw.
+Here is exactly how each one works, what tools I use, and where the limits are.
 
-## The stack I actually paid for
+## 1. Niche content sites with AI-assisted writing
 
-I kept the tool list short. More subscriptions do not equal more income.
+I run two small content sites in narrow B2B niches. My workflow:
 
-- **AI writing assistant:** For drafting product descriptions, email sequences, and short guides. I used a general-purpose LLM through a chat interface, plus a dedicated copywriting tool for longer sales pages.
-- **AI image generator:** For cover art and blog headers. I used a text-to-image model that accepted aspect ratios and style references.
-- **Storefront:** Gumroad for hosting digital files and handling checkout. It takes a percentage per sale, so there were no monthly fees to start.
-- **Email automation:** ConvertKit Free plan for the first 1,000 subscribers, then I moved to a paid tier.
-- **Total monthly cost:** About $45 to $60 depending on image generation volume.
+1. Find a keyword with low competition using Ahrefs or SEMrush.
+2. Generate an outline with an AI writing tool (I use Jasper and Copy.ai interchangeably).
+3. Expand each section, then rewrite every paragraph myself so the tone matches the site and the facts are accurate.
+4. Publish on WordPress with a lightweight theme and display ads through Mediavine or AdThrive once traffic qualifies.
 
-## The product I built
+The passive part comes after publication. A single article can earn between $15 and $60 per month in ad revenue depending on the niche. I aim for 30 to 40 articles per site, then let search traffic do the work. I only update articles when rankings drop, which happens maybe twice a year per site.
 
-I chose a narrow niche: one-page operational checklists for solo consultants. Things like client onboarding, project scoping, and invoice chasing. The reason for the narrow focus was simple: AI is good at generating structured, repetitive content, but it struggles with broad authority. A small, specific library performs better than a general blog.
+## 2. Digital templates sold on marketplaces
 
-I made five products. Each one was a PDF checklist paired with a short Notion template.
+I create simple spreadsheet templates and Notion pages for freelancers and small business owners. AI helps me draft the structure and write the instructional copy inside the templates.
 
-## The workflow, step by step
+Tools in this stack:
+- Midjourney or DALL-E for cover images and preview graphics
+- Canva for layout cleanup
+- Gumroad or Lemon Squeezy for delivery and payments
 
-**Step 1: Pick a problem people search for.**  
-I did not use AI for this part. I looked at forums, Reddit threads, and competitor products to find recurring complaints. I wanted topics where someone would gladly pay $9 to avoid figuring it out themselves.
+Each template sells for $12 to $28. I upload once and the marketplace handles file delivery. My best-performing listing has sold consistently for over a year with zero changes. The catch is that marketplaces take 10 percent of each sale, and you still need to drive some initial traffic through Pinterest or Reddit before the algorithm picks it up.
 
-**Step 2: Generate the first draft.**  
-I prompted the writing tool with a strict outline: problem, context, step-by-step actions, common mistakes, and a quick reference summary. I asked for a tone that was direct and devoid of fluff. The first draft was always mediocre.
+## 3. Faceless short-form video channels
 
-**Step 3: Edit like a human.**  
-I rewrote the introduction, removed repetitive phrases, and inserted real examples from my own consulting work. AI can generate structure, but it cannot generate lived experience. This editing step took about 90 minutes per product.
+I operate two faceless channels that use AI voiceovers and stock footage. One covers personal finance basics, the other explains software tutorials.
 
-**Step 4: Create visual assets.**  
-I used the image generator to make cover art. Prompt: "flat vector illustration of a clipboard with a checklist, minimalist style, white background, muted teal and gray." I generated 20 variations and picked three. Total time: 15 minutes.
+Workflow per video:
+1. Write a script using an AI writing tool, then edit it for flow and accuracy.
+2. Generate voiceover with ElevenLabs.
+3. Assemble stock footage from Pexels or Storyblocks.
+4. Add captions with CapCut or Premiere Pro.
+5. Upload to YouTube and enable monetization once requirements are met.
 
-**Step 5: Package and publish.**  
-I exported the PDF, uploaded it to Gumroad, wrote a sales page using the AI draft as a base, and set the price at $9. I connected ConvertKit to deliver the file automatically after purchase.
+A video that performs well can earn between $5 and $25 per 1,000 views through ad revenue, plus affiliate links in the description. The library effect is real: videos made six months ago still generate views and income today.
 
-**Step 6: Build a simple funnel.**  
-I wrote a five-email welcome sequence. Email one delivered the free lead magnet (a one-page version of the checklist). Emails two through five explained the full product and linked to the paid version. I set it to send automatically after someone joined the list.
+## The honest limitation
 
-## What the numbers looked like
+AI tools reduce production time, but they do not remove the need for quality control. I have published AI-generated content that contained outdated facts or generic phrasing, and those pieces earned almost nothing. Every asset still requires human review before it goes live. Passive income from AI is more accurately described as front-loaded work with delayed returns, not money while you sleep.
 
-Month one: $0 earned. I spent roughly 40 hours building the first three products and setting up the automation.
+## What I would do if starting over
 
-Month two: $47 earned. Two sales of the full bundle and a few individual checklists. Traffic came from one Reddit post and a handful of search visits.
+I would pick one niche, publish ten pieces of content using the AI-assisted writing method above, and wait for traffic before adding monetization. Spreading across too many tools at once is the fastest way to burn time without earning anything.
 
-Month three
+AI is a force multiplier for distribution and production, but it is not a substitute for choosing a real audience and solving a real problem.
