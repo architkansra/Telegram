@@ -1,110 +1,61 @@
 # AI workflows
 
-# Building AI Workflows That Actually Work: A Practitioner's Guide
+# Building Evergreen AI Workflows for Online Earnings
 
-I've spent countless hours staring at blank code files and wondering where my AI project went wrong. The difference between a prototype that works once and a workflow that scales reliably comes down to structure, not magic.
+I used to copy-paste client details from a web form into a spreadsheet, draft a custom email, and log the response by hand. Each lead took about twenty minutes. Now an AI workflow handles the intake, research, and first draft while I review the output in under two minutes.
 
-## The Foundation: Data Pipeline First
+Here is the exact setup I run.
 
-Before touching a single model, I map out my data journey. I start with a simple CSV structure: inputs in column one, expected outputs in column two, and metadata in column three. This isn't sexy, but it's saved me from rebuilding datasets three times already.
+## The Trigger
 
-My current preference is SQLite for storage—yes, a single file database—because it handles concurrent writes without the overhead of PostgreSQL setup. For preprocessing, I chain operations using `pandas` pipes:
+Every new inquiry hits a Tally form connected to Make.com. The form captures name, website, budget, and a short description of the project. Make watches for new submissions and passes the payload to the next module. I chose Tally because it is free for unlimited submissions and sends clean JSON to Make without custom code.
 
-```python
-def clean_text(df):
-    df['cleaned'] = df['raw'].str.lower().str.replace(r'[^a-z\s]', '', regex=True)
-    return df
+## The AI Research Step
 
-pipeline = (df
-    .pipe(clean_text)
-    .assign(word_count=lambda x: x['cleaned'].str.split().str.len())
-)
-```
+Make sends the website URL to the OpenAI API with this instruction:
 
-## Model Selection: Less Is More
+> Visit the company website and summarize what they do, who their ideal customer is, and one specific gap I can help them fix. Keep it under eighty words. Return plain text only.
 
-I stopped chasing the latest model release months ago. Instead, I test three baselines: a small distilled model (200M parameters), a medium general model (7B), and my fallback—simple heuristics or rule-based patterns.
+I use the gpt-4o-mini model because it costs roughly $0.15 per million input tokens and $0.60 per million output tokens. At my volume, the entire research step costs less than two dollars per month. The model returns a short summary that I inject back into the Make scenario.
 
-For text classification, I default to `distilbert-base-uncased` because it balances speed and accuracy. I load it with `transformers`:
+## The Drafting Step
 
-```python
-from transformers import pipeline
+A second OpenAI call turns the form data and website summary into a cold email. The prompt includes my pricing tiers and a hard rule: never promise results I cannot control. The output lands in a Google Sheet row alongside the lead's name, email, and website.
 
-classifier = pipeline(
-    "text-classification",
-    model="distilbert-base-uncased-finetuned-sst-2-english",
-    device=0  # GPU
-)
-```
+## The Routing Logic
 
-The trade-off? I lose some performance on niche domains, but I gain consistency across projects.
+I added a filter in Make. If the AI confidence score is above 0.8 and the budget field is not empty, the draft moves to Gmail as a scheduled send. If either condition fails, the row is flagged in Airtable for manual review. About one in five leads lands in the manual queue. I open Airtable once a day, read the flagged row, and either edit the draft or reject the lead.
 
-## Automation Layer: Keep It Dumb, Keep It Working
+## The Tracking Sheet
 
-I use `prefect` for orchestration, but I've also run successful workflows with plain bash scripts. The key is state tracking:
+The Google Sheet logs every run:
+- Timestamp
+- Lead name
+- Website
+- API cost for that run
+- Email status (sent, queued, rejected)
+- Reply received (yes/no)
 
-```yaml
-# prefect flow
-- task: validate_input_data
-  retry: 2
-- task: preprocess_batch
-  depends_on: validate_input_data
-- task: run_inference
-  timeout: 300
-- task: postprocess_results
-```
+I check the sheet weekly to see which website summaries generate replies and which get ignored. If a certain industry stops responding, I tweak the research prompt and redeploy the scenario.
 
-I check data validity before processing—missing files crash entire pipelines when I let them. A simple file existence check prevents most failures.
+## Numbers From My Setup
 
-## Evaluation That Matters
+- Leads processed per month: roughly 150
+- Monthly API cost: under $5
+- Time spent per lead: under two minutes, down from twenty
+- Reply rate: about 12 percent
+- Conversion to paid discovery call: roughly 4 percent
 
-I generate predictions in batches of 500 and write results to Parquet files for analysis. I calculate three metrics always: precision at top-1, precision at top-5, and processing time per item.
+## The Honest Trade-Off
 
-```python
-from sklearn.metrics import precision_score
+The workflow saves hours, but it is not hands-off. When a lead form changes a field name or the AI model updates its output format, the Make scenario breaks and leads pile up unprocessed. I spend about thirty minutes each month fixing connections and rewriting prompts. Automation removes the repetitive work, but it trades it for occasional maintenance.
 
-# Always compare against ground truth
-precision = precision_score(y_true, y_pred, average='weighted')
-```
+## How to Start Your Own
 
-I log everything to Weights & Biases, but I've also used plain JSON files when I need offline access.
+1. Pick one repeating task in your earning system—intake, follow-up, or content repurposing.
+2. Connect a form tool to Make.com or Zapier.
+3. Add one AI module to research or draft based on the form input.
+4. Route approved drafts to your email or CRM; send exceptions to a spreadsheet for review.
+5. Log every run in a sheet so you can see what is actually working.
 
-## Deployment: Containerize or Die
-
-I build Docker images with multi-stage builds to keep sizes under 1GB:
-
-```dockerfile
-FROM python:3.10-slim as builder
-COPY requirements.txt .
-RUN pip install --user -r requirements.txt
-
-FROM python:3.10-slim
-COPY --from=builder /root/.local /root/.local
-COPY src/ /app/
-CMD ["python", "/app/main.py"]
-```
-
-My current limitation: I don't handle model updates automatically. Every new version requires manual redeployment, which adds 2-3 hours of work per update but prevents unexpected behavior changes.
-
-## Monitoring: Trust Nothing
-
-I set up health checks that verify three things: input data format, model response time, and output structure. Alerts go to Slack with a specific channel for each model.
-
-```python
-def health_check():
-    start = time.time()
-    result = classifier("test input")
-    latency = time.time() - start
-    
-    if not isinstance(result, list) or len(result) == 0:
-        raise ValueError("Invalid output structure")
-    
-    if latency > 2.0:
-        raise TimeoutError("Model too slow")
-```
-
-## The Reality Check
-
-My workflows aren't perfect. I still lose data occasionally during edge cases where text encoding breaks. I handle this with try-except blocks around individual records, logging failures to a separate file for manual review. It's not elegant, but it keeps production running.
-
-The goal isn't building the fanciest pipeline—it's building one you can actually maintain when things go wrong at 11 PM.
+Start with a single scenario. Once it runs cleanly for thirty days, add the next one.
