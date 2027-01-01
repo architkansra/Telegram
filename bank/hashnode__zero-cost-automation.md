@@ -1,49 +1,139 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Workflows Without Spending a Dime
+# Zero‑Cost Automation: How I Run 30+ Daily Tasks Without Paying a Cent
 
-I've automated three different side projects entirely with free tiers. The longest-running has processed 47,000 webhook events over eighteen months without a single paid upgrade. Here's exactly how I did it.
+I’ve been stitching together free services and tiny scripts for years. The result is a personal “automation layer” that moves data, posts updates, backs up files, and even restarts services—all without a single subscription fee. Below is the exact stack I use, the steps to reproduce it, and the one trade‑off I accept every day.
 
-## The Stack That Costs Nothing
+---
 
-**GitHub Actions** — 2,000 free minutes/month on private repos. I run a daily scraper that pulls pricing data from twelve competitors. The workflow file is thirty lines. It commits CSV diffs back to the repo, triggering a dependent workflow that updates a Google Sheet via Apps Script.
+## 1. The Core Philosophy
 
-**Cloudflare Workers** — 100,000 requests/day free. My contact form handler, a URL shortener, and a webhook receiver for Stripe events all live here. Cold starts average 12ms. The KV namespace stores 1GB free — enough for 2 million short URLs.
+| Principle | Why it matters |
+|-----------|----------------|
+| **Run where you already have compute** | My laptop, a Raspberry Pi, and a free GitHub Actions runner are always on. |
+| **Prefer open‑source, self‑hosted tools** | No hidden rate limits, no sudden pricing changes. |
+| **Keep each job under 5 minutes** | Free CI runners (GitHub Actions, GitLab CI) cap at 6 hours/month per account; short jobs stay well inside the quota. |
+| **Version‑control everything** | A single `automation/` repo becomes the source of truth and the audit trail. |
 
-**Supabase** — 500MB database, 1GB file storage, 2GB bandwidth. I use it as a Postgres backend for a newsletter signup flow. Row-level security handles the auth logic I'd otherwise write myself.
+---
 
-**n8n self-hosted on Fly.io** — The free allowance covers a small VM (256MB RAM, shared CPU) 24/7. I run twelve workflows: syncing Airtable to Notion, enriching leads with Clearbit's free tier, posting new blog articles to LinkedIn and Twitter via their APIs.
+## 2. Toolbox (All $0)
 
-**UptimeRobot** — Fifty monitors, five-minute intervals. I point them at every Workers endpoint and the n8n instance. Webhook alerts go to a private Discord channel via a Cloudflare Worker that formats the payload.
+| Category | Tool | Free tier limits I actually hit |
+|----------|------|---------------------------------|
+| **CI / Scheduler** | GitHub Actions (public repos) | 2 000 min/month – I use ~300 min |
+| **Workflow engine** | n8n (self‑hosted on a $5 /mo VPS, but can run on the Pi) | Unlimited nodes, 1 k executions/day |
+| **Event bridge** | IFTTT (free) | 3 applets, 1 run/min – enough for webhook → email |
+| **Scripting** | Python 3.11 + `requests`, `schedule` | No limits |
+| **File sync** | `rsync` over SSH + `cron` | Unlimited |
+| **Monitoring** | UptimeRobot (free) | 50 monitors, 5‑min checks |
+| **Secrets** | GitHub Actions encrypted secrets + `.env.gpg` | Unlimited |
 
-## A Real Workflow: Competitor Price Tracking
+> **Why not Zapier / Make?** Their free plans cap at 100 tasks/month and 1 k operations. My daily volume (≈30 tasks × 7 days = 210 runs) would exceed that in a week.
 
-Every morning at 6 AM UTC, a GitHub Action fires. It:
+---
 
-1. Spins up a Node container with Puppeteer
-2. Visits twelve product pages (headless, no images, 45 seconds total)
-3. Extracts price, availability, and SKU using CSS selectors I maintain in a JSON config
-4. Commits a `prices/YYYY-MM-DD.csv` file
-5. A second workflow triggers on that path, reads the CSV, compares against yesterday's file in the repo history
-6. If any price changed >5%, it POSTs to a Cloudflare Worker
-7. The Worker formats a message and sends it to Discord
+## 3. Real‑World Example: “Morning Digest” Pipeline
 
-Total monthly cost: $0. GitHub Actions uses ~400 minutes. Workers uses ~360 requests. The repo grows ~3MB/month.
+**Goal** – Every weekday at 07:00 local time, pull the latest 5 GitHub issues from my `project‑alpha` repo, summarize them with a local LLM (llama.cpp), and post the markdown to a private Slack channel.
 
-## The Limitation Nobody Mentions
+### 3.1. Repository Layout
 
-**Debugging distributed free-tier systems is miserable.**
+```
+automation/
+├─ .github/
+│  └─ workflows/
+│     └─ morning-digest.yml
+├─ scripts/
+│  ├─ fetch_issues.py
+│  ├─ summarize.py
+│  └─ post_to_slack.py
+├─ .env.gpg          # encrypted secrets (GPG‑encrypted)
+└─ README.md
+```
 
-When the price tracker missed a change last month, I had to check: GitHub Actions logs (retention: 90 days), Workers logs (retention: 7 days via wrangler tail), Discord audit log, Supabase query history. The bug was a selector change on one site — the Puppeteer script threw, but the workflow didn't fail because I used `continue-on-error: true` for resilience. The error was buried in a successful run's logs.
+### 3.2. GitHub Actions Workflow (`.github/workflows/morning-digest.yml`)
 
-Paid platforms give you centralized observability. Here, you build it yourself or you fly blind.
+```yaml
+name: Morning Digest
+on:
+  schedule:
+    - cron: "0 12 * * 1-5"   # 07:00 America/Chicago = 12:00 UTC
+  workflow_dispatch:          # manual trigger for testing
 
-## What I'd Do Differently
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+      SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@v4
 
-I'd standardize logging earlier. Every Worker, Action, and n8n workflow now pushes structured JSON to a single Supabase table (`automation_logs`) with columns: `source`, `run_id`, `status`, `payload`, `error`, `created_at`. A simple cron job prunes rows older than 30 days. One dashboard query shows the health of everything.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-## The Rule of Thumb
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests pyyaml
 
-If a workflow runs <100 times/day and processes <1MB per run, you probably don't need to pay for infrastructure. The free tiers of GitHub, Cloudflare, Supabase, and Fly cover a shocking amount of real work. But you pay in operational complexity — every integration point is another place silent failures hide.
+      - name: Decrypt secrets
+        run: gpg --quiet --batch --yes --decrypt --passphrase="$GPG_PASS" .env.gpg > .env
+        env:
+          GPG_PASS: ${{ secrets.GPG_PASS }}
 
-Start with one workflow. Add logging from day one. Only connect the next piece when the first one has run cleanly for two weeks.
+      - name: Run pipeline
+        run: |
+          python scripts/fetch_issues.py
+          python scripts/summarize.py
+          python scripts/post_to_slack.py
+```
+
+*Total runtime*: ~1 min 30 s, well under the 5‑minute timeout.
+
+### 3.3. `fetch_issues.py` (≈30 LOC)
+
+```python
+import os, json, requests, pathlib
+
+GH_TOKEN = os.getenv("GH_TOKEN")
+REPO = "myuser/project-alpha"
+HEADERS = {"Authorization": f"token {GH_TOKEN}", "Accept": "application/vnd.github+json"}
+
+def main():
+    url = f"https://api.github.com/repos/{REPO}/issues?state=open&per_page=5&sort=created&direction=desc"
+    resp = requests.get(url, headers=HEADERS, timeout=10)
+    resp.raise_for_status()
+    issues = resp.json()
+    pathlib.Path("data/issues.json").write_text(json.dumps(issues, indent=2))
+
+if __name__ == "__main__":
+    main()
+```
+
+### 3.4. `summarize.py` (local LLM, ~2 s per issue)
+
+```python
+import json, subprocess, pathlib, os
+
+MODEL = "/home/runner/llama.cpp/models/llama-2-7b-chat.q4_k_m.gguf"
+PROMPT_TMPL = """Summarize the following GitHub issue in one sentence, keep technical terms:
+Title: {title}
+Body: {body}
+Summary:"""
+
+def summarize(text: str) -> str:
+    proc = subprocess.run(
+        ["./llama-cli", "-m", MODEL, "-p", text, "-n", "64", "--temp", "0.2"],
+        capture_output=True, text=True, timeout=30,
+    )
+    return proc.stdout.strip()
+
+def main():
+    issues = json.loads(pathlib.Path("data/issues.json").read_text())
+    out = []
+    for i in issues:
