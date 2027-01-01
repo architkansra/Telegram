@@ -1,123 +1,110 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
 
-I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and tests. Last month I did it in forty-five minutes. The difference wasn't skill—it was knowing exactly what to delegate and what to keep.
+I used to spend six hours on a feature that now takes me two and a half. The difference isn't magic—it's knowing exactly where AI accelerates me and where it creates more work than it saves.
 
-Here's my actual workflow, the tools I pay for, and the one place AI still burns me.
+## The Setup That Actually Works
 
-## My Daily Stack
+I run a local-first workflow with **Cursor** as my primary editor, **Claude 3.5 Sonnet** for architecture discussions, and **GitHub Copilot** for inline completions. I pay for all three because the $50/month combined cost pays for itself in a single afternoon of avoided context-switching.
 
-**Cursor** ($20/month) — My primary editor. The inline edit (Cmd+K) and chat (Cmd+L) stay open side-by-side. I use Claude 3.5 Sonnet for architecture questions, GPT-4o for quick refactors.
+My rule: AI writes the first draft. I write the second. I never accept a suggestion without reading it line by line.
 
-**GitHub Copilot** ($10/month) — Still the best autocomplete for boilerplate. I keep it enabled but treat suggestions as drafts.
+## Where AI Saves Me Hours
 
-**Raycast AI** (free tier) — Quick lookups without leaving the keyboard. "What's the TypeScript utility type for making all properties optional?" Done in two seconds.
+### Boilerplate That Used to Eat Mornings
 
-Total: $30/month. Pays for itself if it saves me one hour.
+Last month I needed a REST API with authentication, rate limiting, and OpenAPI docs for a side project. Three years ago this was a full day. With Cursor's `@codebase` context, I described the requirements in a comment block, hit `Cmd+K`, and got:
 
-## The 80/20 Tasks I Delegate
+- Express + TypeScript scaffold with Zod validation
+- JWT middleware with refresh token rotation
+- Redis-backed rate limiter (100 req/min per IP)
+- Swagger UI at `/docs` with all schemas generated from Zod
 
-### 1. Scaffolding New Features
+**Time: 47 minutes.** I spent another 20 minutes fixing the refresh token expiry logic—the AI had set it to 7 days instead of my required 30.
 
-```
-Prompt: "Create a NestJS module for user notifications with:
-- PostgreSQL entity (id, userId, type, payload, readAt, createdAt)
-- Service with create, markRead, getUnreadCount methods
-- Controller with GET /notifications?unreadOnly=true&page=1&limit=20
-- Swagger decorators
-- Unit tests for service using Jest"
-```
+### Test Generation That Catches Real Bugs
 
-Cursor generates ~200 lines across four files. I spend ten minutes fixing imports, adjusting the pagination default from 20 to 50, adding an index on `userId, readAt`. The alternative: forty minutes of typing.
+I feed the AI my implementation and ask: "Write integration tests for the happy path, then three edge cases a junior dev would miss."
 
-### 2. Transforming Data Shapes
+For a payment webhook handler, it generated tests covering:
+- Idempotency key replay (caught a duplicate charge bug)
+- Malformed signature header (prevented 500 errors from Stripe retries)
+- Network timeout during downstream service call (revealed missing circuit breaker)
 
-Backend returns snake_case. Frontend needs camelCase. Old me wrote mappers by hand. Now:
+**Result: 84% coverage in 15 minutes vs. 2 hours manual.** I still write unit tests myself—the AI tends to mock too aggressively.
 
-```
-Prompt: "Write a TypeScript function that recursively converts all object keys from snake_case to camelCase. Handle arrays, nested objects, null/undefined. No lodash."
-```
+### Refactoring Legacy Codebases
 
-Returns a fifteen-line utility I've reused across three projects. Added one edge case: it was converting `user_id` to `userId` but also `API_KEY` to `aPIKey`. Fixed with a regex exception for consecutive uppercase.
+I inherited a 12,000-line React codebase with zero tests and prop drilling six levels deep. I asked Cursor to:
 
-### 3. Writing Tests I'd Otherwise Skip
+1. Identify all components using `useContext` for the same three values
+2. Extract a single `AppProvider` with TypeScript interfaces
+3. Update every consumer component
 
-I hate writing tests for happy-path CRUD. AI doesn't.
+**Two hours.** Would have taken me two days manually. The AI missed one dynamic import in a lazy-loaded route—I caught it during the smoke test.
 
-```
-Prompt: "Generate Jest tests for this service method. Cover: success case, not found, validation error, database timeout. Use the existing test utilities in __mocks__/prisma.ts"
-```
+## Where AI Creates More Work
 
-Output needs cleanup—usually mocks are too loose—but it catches the error branches I'd forget. Coverage on my notification module went from 12% to 87% in one afternoon.
+### Architecture Decisions It Can't Make
 
-### 4. Explaining Legacy Code
+I asked Claude to design a microservice boundary for a monolith split. It gave me a clean domain-driven design with event sourcing. Beautiful on paper. 
 
-Inherited a 2,000-line webpack config with custom plugins. Instead of reading line-by-line:
+**The problem:** It didn't know our team of three can't operate Kafka, our compliance team forbids event replay, and our latency budget is 50ms p99.
 
-```
-Prompt: "Explain what this webpack config does. Focus on: entry points, code splitting strategy, the custom plugin at line 340, and why there are two separate outputs."
-```
+I spent three hours explaining constraints, then designed the boundary myself in 45 minutes. AI doesn't know your organizational reality.
 
-Got a structured breakdown in thirty seconds. Verified the plugin actually does what the comment claims (it didn't—dead code from a migration two years ago).
+### Debugging Production Issues
 
-## The Workflow That Actually Works
+When our checkout service started returning 502s under load, I pasted the stack trace and Docker configs into Claude. It suggested:
+- Increase Node.js `--max-old-space-size`
+- Add connection pooling to PostgreSQL
+- Implement request queuing
 
-**Step 1: Write the spec first.** One paragraph describing inputs, outputs, edge cases, performance constraints. Paste it into the chat. This prevents the "vibe coding" trap where AI solves the wrong problem elegantly.
+**None worked.** The real issue: a third-party fraud API with a 2-second timeout that our circuit breaker didn't account for. AI sees code, not system behavior.
 
-**Step 2: Generate in small chunks.** One file per prompt. If the response exceeds 150 lines, I've asked for too much. Break it down.
+### The "Almost Right" Trap
 
-**Step 3: Review diffs, don't read generated code.** Cursor shows a diff view. I scan for: wrong imports, missing null checks, hardcoded values that should be config, SQL injection vectors. Accept or revert per hunk.
+This is the biggest time sink. AI generates code that *looks* correct but has subtle bugs:
 
-**Step 4: Run the test suite immediately.** `npm test` before I touch anything. If tests pass, I move on. If they fail, I paste the error back to AI with "fix this."
-
-**Step 5: One manual integration test.** Hit the actual endpoint with Postman or curl. AI hallucinates response shapes sometimes.
-
-## Concrete Numbers From My Last Project
-
-| Task | Before AI | After AI | Time Saved |
-|------|-----------|----------|------------|
-| REST CRUD endpoint (with validation, tests, docs) | 90 min | 25 min | 65 min |
-| Database migration + seed script | 45 min | 12 min | 33 min |
-| React form with Zod validation + error handling | 60 min | 18 min | 42 min |
-| Dockerfile + docker-compose for local dev | 30 min | 8 min | 22 min |
-| **Total for typical feature** | **~3.5 hrs** | **~1.2 hrs** | **~65%** |
-
-These are real timestamps from my Toggl logs. Your mileage varies by codebase familiarity and complexity.
-
-## Where AI Still Fails Me (The Honest Trade-off)
-
-**Architectural decisions with long-term consequences.**
-
-I asked Cursor to "design a caching layer for our product catalog." It gave me a clean Redis wrapper with TTL, cache-aside pattern, and cache invalidation on write. Looked great.
-
-Three months later: cache stampede on Black Friday. The invalidation strategy didn't account for concurrent writes to the same product. We needed a distributed lock or write-through with eventual consistency. AI gave me the textbook answer, not the production answer.
-
-Now I treat AI as a *drafter* for architecture. I'll prompt: "List five caching strategies for a read-heavy product catalog with 10k SKUs, including trade-offs for each." I get a comparison table. I pick. I implement the critical path myself.
-
-**The rule:** AI proposes. I dispose. Any code that touches money, user data, or system stability gets my eyes on every line.
-
-## One Prompt Template I Use Daily
-
-Save this. Use it constantly.
-
-```
-Context: [One sentence: what service, what language, key constraints]
-Task: [Specific, bounded outcome]
-Constraints:
-- Use existing patterns from [file/path]
-- No external dependencies beyond [approved list]
-- Must handle [specific edge case]
-- Follow our error handling convention: [link or description]
-Output: [Single file / diff / test file only]
+```typescript
+// AI suggestion
+const user = await db.users.findUnique({ 
+  where: { email }, 
+  include: { subscriptions: true } 
+});
+return user.subscriptions[0]; // Crashes when user has zero subscriptions
 ```
 
-Example:
-```
-Context: NestJS order service, TypeScript, PostgreSQL via Prisma
-Task: Add idempotency key support to POST /orders
-Constraints:
-- Use existing patterns from src/common/guards/idempotency.guard.ts
-- No external dependencies beyond prisma, @nestjs/common
-- Must handle duplicate key within 24hr window returning original response
-- Follow our error handling convention: throw
+I now add a comment: `// TODO: handle empty array` before accepting any data access code. Learned this after three production incidents.
+
+## My Actual Workflow
+
+| Task | Tool | Time Before | Time Now | Verification Step |
+|------|------|-------------|----------|-------------------|
+| New endpoint + tests | Cursor + Copilot | 3-4 hrs | 45 min | Run tests, check OpenAPI |
+| Bug fix in unknown codebase | Cursor `@codebase` | 2-3 hrs | 30 min | Add failing test first |
+| Database migration | Claude (planning) + Cursor (SQL) | 1 hr | 15 min | Run against staging copy |
+| Code review | Manual (AI assists) | 30 min | 20 min | I read every diff |
+
+## The Honest Trade-off
+
+**I've lost some deep understanding of code I didn't write.**
+
+When AI generates a complex regex for log parsing or a recursive tree traversal, I often can't explain *why* it works six months later. I mitigate this by:
+- Adding explanatory comments for anything non-obvious
+- Rewriting one AI-generated function per week from scratch
+- Keeping a "patterns I should know" Notion page
+
+But there's no free lunch. The 50% speedup comes with a maintenance tax I'm still calculating.
+
+## Start Small
+
+Don't overhaul your workflow. Pick **one** repetitive task this week:
+- Generate a CRUD endpoint with tests
+- Convert a JavaScript file to TypeScript with strict mode
+- Write a GitHub Actions workflow from a description
+
+Measure the time. Read every line. Decide if it's worth it for *your* codebase, your team, your constraints.
+
+The AI isn't replacing you. It's handling the typing so you can focus on the decisions that actually matter.
