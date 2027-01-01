@@ -1,27 +1,63 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Setup for Client Delivery
+# How I Freelance by Building AI Agents for Clients
 
-I used to spend six hours every Monday copying client briefs into Notion, drafting outlines, and chasing feedback. Now I hand off intake, research, and first drafts to a small team of agents, and I spend my time editing, billing, and actually talking to clients.
+I remember the first client who paid me to build an agent instead of writing custom software by hand. It was a logistics company that needed incoming vendor emails triaged and reply drafts generated. I charged $4,200 for the build and $600 per month for maintenance. The agent still runs without me touching it.
 
-I run three agents for each project. The first agent parses the client brief and extracts deliverables, deadlines, and style constraints. The second agent searches a vector database of my past work and relevant public documentation to pull context. The third agent writes a first draft using my saved voice profile. I review the draft, make structural edits, and send it to the client. The whole loop takes about three days instead of ten, and I can manage four active clients instead of two.
+Here is how I run this freelance practice, the stack I use, and the one trade-off I tell every client upfront.
 
-## My Stack
+## What I actually sell
 
-I connect the agents through an orchestration framework that watches a webhook. When a client submits a brief through my intake form, the webhook triggers the first agent. I store client style guides and previous projects in a vector database so the research agent can retrieve relevant examples without me hunting through old folders. The drafting agent calls an LLM API with a system prompt that includes the client’s brand voice and the extracted requirements.
+I do not sell "AI strategy" or "workshop sessions." I sell agents that do one bounded job well. The services that have paid consistently are:
 
-Here is the flow I use:
+- Inbox triage and draft replies for operations teams
+- Lead research and CRM enrichment from website and LinkedIn inputs
+- Invoice parsing and routing to accounting software
+- Support ticket categorization and suggested response drafting
 
-1. Client submits brief via webhook.
-2. Intake agent extracts scope, tone, and deadline into a JSON object.
-3. Research agent queries the vector database and returns three source summaries.
-4. Drafting agent produces a first draft in Markdown.
-5. I open the draft, edit for accuracy, and deliver to the client.
+The client pays for an outcome, not for a prompt. If the agent does not reduce manual hours, I do not invoice the full amount.
 
-I charge $800 per long-form deliverable. API costs and vector database storage run about $120 per month across my client base, which is roughly 15 percent of project revenue on smaller jobs and much less on retainers.
+## My stack
 
-## The Trade-Off
+I keep the toolset small so I can support it without a dedicated devops person:
 
-Agents are fast, but they hallucinate specifics. I have caught them inventing client names, misquoting statistics, and flattening a brand’s voice into generic marketing language. I never send agent output to a client without reading it line by line. The time I save on drafting gets spent on fact-checking and voice calibration, which means this setup scales my capacity, but it does not eliminate my involvement.
+- **n8n** for workflow orchestration and tool calling
+- **OpenAI Assistants API** or **Anthropic API** for reasoning, depending on which model handles the client's domain better
+- **Supabase** for conversation memory and structured state
+- **Slack** or email for human-in-the-loop notifications when confidence is low
+- **Google Sheets** or **Airtable** as a lightweight database when the client does not have an API-ready system
 
-If you are considering this, start with one agent and one repeatable task. Do not try to automate the client relationship. Automate the paperwork around it, keep the judgment yourself, and price your services based on the outcome you deliver, not the hours you save.
+I avoid building agents that require custom model training. Fine-tuning creates maintenance debt I cannot bill for.
+
+## The project workflow
+
+### Step 1: Record the manual process
+Before I write anything, I ask the client to record a Loom video of themselves doing the task manually. I watch for three things: the trigger (an email arrives, a form is submitted), the decision points (is this spam? which department owns this?), and the output (a draft email, a CRM row, a calendar event).
+
+If the process has more than five judgment steps, I scope it down. Agents fail when they are asked to reason about too many edge cases at once.
+
+### Step 2: Define inputs, tools, and outputs
+I write a one-page spec:
+
+- **Input:** What starts the agent? (webhook, scheduled poll, email forward)
+- **Tools:** What can the agent touch? (Gmail API, HubSpot API, Slack API)
+- **Output:** What does it produce, and where does it go? (draft in Gmail, row in Airtable, Slack message)
+- **Confidence threshold:** At what probability does a human need to review before anything is sent?
+
+This spec becomes the acceptance criteria for the project.
+
+### Step 3: Build and test against historical data
+I build the agent in n8n using the LLM node connected to the chosen API. I then run it against 50 to 100 historical records from the client. I compare the agent's output to what the human did.
+
+If accuracy is below 90 percent on the easy cases, I narrow the scope or add more tool definitions. I do not ship an agent that guesses more than it knows.
+
+### Step 4: Parallel run
+For two weeks, the agent runs in shadow mode. It drafts replies or suggests tags, but a human reviews and sends everything. I log every override. The overrides become the next set of instructions.
+
+### Step 5: Handoff and runbook
+I deliver a document that covers:
+
+- How to restart the agent if it stops
+- What error messages mean
+- When to retrain or adjust prompts
+- Who to contact if an API key rotates
