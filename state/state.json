@@ -82,12 +82,11 @@
   "last_commit": "ca33cf2a29bfd9381ad1bda04f29872d7de10a8e",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "River AI releases cutting-edge River-1-Base model developed in 60 days - SiliconANGLE",
-    "until": 0,
+    "topic": "What Do People Do All Day?",
+    "until": 1798792126.2188342,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
