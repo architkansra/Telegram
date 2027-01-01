@@ -1,36 +1,57 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: How I Run Workflows Without Paying for SaaS
+# Zero-Cost Automation for Online Earning Workflows
 
-I used to pay $29 a month for a workflow tool that did one thing: it watched a Gmail label, parsed PDF attachments, and appended rows to a Google Sheet. After six months, I realized I was paying for infrastructure I already owned. I rebuilt the same pipeline for zero dollars using self-hosted software, free tiers, and a laptop that was already sitting on my desk. I have been running it that way for over two years.
+I spent $0 building the automation that handles my lead capture, follow-up reminders, and payout tracking. Not "free trial" zero. Actually zero. The only cost was an old laptop sitting on a shelf and a few weekends of configuration.
 
-Zero-cost automation means replacing subscription services with open-source tools, generous free tiers, and hardware you already control. It does not mean using "free trials" that expire. It means designing systems where the marginal cost of running another workflow is zero.
+Here is the exact stack I use, the workflow I built with it, and the one trade-off I accept every day.
 
-## The stack I actually use
+## The stack
 
-I run four layers. None of them require a credit card.
+I run everything on three layers:
 
-**Orchestration:** n8n, self-hosted via Docker. I run it on an old Intel NUC that also acts as a home media server. The community edition is source-available and free to self-host. It handles visual workflow building, HTTP requests, and branching logic without the per-task pricing of cloud automation platforms.
+1. **n8n self-hosted via Docker** on an old laptop with 8 GB of RAM. It handles the visual workflow logic.
+2. **GitHub Actions** for scheduled triggers. A cron job fires every 15 minutes to wake up the workflow if the laptop is online.
+3. **Google Sheets** as the database and **Telegram Bot API** for instant notifications.
 
-**Scheduling and lightweight compute:** GitHub Actions. Private repositories include 2,000 free minutes per month. I use about 45 minutes a month for nightly checks and data syncs. For anything that needs to run more frequently than once a day, I fall back to cron on the NUC.
+No monthly subscriptions. No credit card required.
 
-**Glue logic:** Google Apps Script. It is free, triggers on time intervals or Gmail events, and reads/writes Google Sheets natively. I use it as the bridge between Gmail and my self-hosted n8n instance.
+## A concrete workflow: lead capture to payout log
 
-**Storage:** SQLite. A single file on the NUC’s SSD. No managed database, no connection limits, no monthly bill.
+This is the automation I actually use for my online earning system.
 
-## A concrete workflow: invoice intake
+### Step 1: Capture
+A visitor fills out a Google Form. The form writes directly to a Google Sheet. Columns include: `timestamp`, `email`, `offer`, `status`.
 
-Here is the exact pipeline I run for processing vendor invoices.
+### Step 2: Trigger
+A GitHub Action runs on a `schedule` event:
+```yaml
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+```
+It sends an HTTP request to my self-hosted n8n webhook.
 
-1. **Capture:** Gmail applies the label `invoices` to any message with a PDF attachment from a known vendor domain.
-2. **Trigger:** A Google Apps Script bound to that Gmail account runs every five minutes. It searches for threads with the `invoices` label, downloads the PDF attachments to Google Drive, and sends an HTTP POST to my n8n webhook with the file URL, sender address, and timestamp.
-3. **Parse:** n8n receives the webhook, downloads the PDF, and runs it through a local OCR node (Tesseract, wrapped in a Python script executed via n8n’s Execute Command node). It extracts the invoice number, total amount, and due date.
-4. **Validate:** A code node checks that the total is greater than zero and that the invoice number does not already exist in the SQLite database. If it is a duplicate, n8n stops and logs the event.
-5. **Store:** n8n inserts the row into SQLite and appends a copy to a Google Sheet for my accountant.
-6. **Notify:** n8n sends a Slack message via an incoming webhook to a private channel. The message includes the amount and a link to the source PDF in Drive.
+### Step 3: Process
+Inside n8n, the workflow:
+1. Reads new rows from Google Sheets where `status` is empty.
+2. For each row, sends a Telegram message to me: `New lead: {{email}} for {{offer}}`.
+3. Waits for my reply (manual trigger in n8n) or auto-approves if the offer is under $50.
+4. Writes `processed` back to the `status` column and appends a row to a separate `payouts` sheet with the amount and date.
 
-I process roughly 40 invoices a month this way. The total compute time is under ten minutes. The cost is $0. The previous SaaS version cost $348 per year.
+### Step 4: Notify
+If the payout sheet crosses $100 in pending earnings, n8n sends me a Telegram alert so I know to initiate a withdrawal.
 
-## A second workflow: automated backups
+## Numbers that matter
 
-Every night at 02:00, a GitHub Actions workflow runs on a schedule. It connects via SSH to the NUC, tars the n8n data folder and the SQLite database, encrypts the archive with age, and pushes it to a private GitHub repository using Git LFS. The repository retains 90 days of history. Restoration takes one command
+- **Monthly software cost:** $0.
+- **Self-hosted n8n limit:** None, other than the hardware it runs on.
+- **GitHub Actions free minutes:** 2,000 minutes per month for private repositories. My 15-minute cron uses a fraction of that.
+- **Google Sheets API quota:** 500 requests per 100 seconds per project. I stay well under that with under 100 leads per week.
+- **Setup time:** Roughly 12 hours across two weekends, mostly spent debugging OAuth for Google Sheets and port-forwarding on my home router.
+
+## The honest limitation
+
+The trade-off is reliability. Because n8n runs on a laptop in my apartment, if the power goes out or the Wi-Fi drops, the automation stops. I traded money for uptime. A $5 VPS would remove that single point of failure, but then it would no longer be zero-cost. I monitor it with a simple Telegram heartbeat every morning, and if I miss two heartbeats in a row, I know the laptop is offline.
+
+If you are comfortable maintaining a Docker container and accepting occasional downtime, this stack works. If you need guaranteed 24/7 execution without touching hardware, zero-cost automation will eventually cost you in time instead of money.
