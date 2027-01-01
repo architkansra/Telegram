@@ -1,43 +1,35 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# How I Use AI Agents to Design T-Shirts for Pinterest
 
-I used to draw tee concepts by hand. Now I run a small print-on-demand shop where AI agents handle the heavy lifting, and I spend my time on the parts that actually move revenue: picking niches, pricing, and Pinterest distribution.
+I run a print-on-demand tee shop, and for a long time the bottleneck was artwork. I used to sketch concepts by hand or pay a designer for every new idea. Now I use AI agents to generate tee designs and turn them into Pinterest-ready pins without hiring a freelancer for each drop.
 
-Here is the exact workflow I use, with the tools and numbers I rely on.
+An AI agent, in my setup, is a chained workflow: one prompt researches a niche, a second prompt writes image-generation prompts, and a third prompt formats the final layout. I do not click through every step manually. The agent handles the repetition while I review the output.
 
-## The Setup
+Here is the exact process I follow.
 
-I use three main tools in a loop:
+## 1. Pick a narrow niche
 
-- **Midjourney** for image generation
-- **Adobe Illustrator** for cleanup and vector prep
-- **Printful** for fulfillment and mockups
+Broad categories like "funny tees" get lost on Pinterest. I target specific visual niches such as vintage trail maps, minimalist botanical line art, or 1980s arcade typography. I keep a running list of 10 to 15 niches in a spreadsheet, each with 3 to 5 color palettes.
 
-I also run a simple agentic prompt chain through **Claude**: one agent proposes design concepts, a second agent critiques them for print constraints, and a third writes the product titles and Pinterest descriptions.
+## 2. Let the agent generate design concepts
 
-## Step-by-Step Process
+I feed the niche and color palette into my agent workflow. It returns 20 image prompts optimized for a tee-front layout. I run those prompts through Midjourney at 4096 x 4096 pixels. I look for clean subject isolation, high contrast, and plenty of negative space around the edges so the design prints well on fabric.
 
-**1. Pick a micro-niche**
-I do not target "funny t-shirts." I target something specific, like "weekend trail runners who own rescue greyhounds." Narrow niches convert better on Pinterest because the search intent is clear.
+## 3. Clean and mock up the artwork
 
-**2. Generate 20 concepts**
-I prompt the concept agent with the niche and a style constraint: flat vector art, maximum three colors, no gradients, centered composition. The agent outputs 20 text prompts. I run the best 10 through Midjourney at 1024 × 1024 pixels.
+I remove the background using Photoshop or a background-removal tool, then save the artwork as a transparent PNG at 300 DPI. I place it on a blank tee mockup from Printful or Placeit, making sure the design sits centered on the chest and does not wrap awkwardly around seams.
 
-**3. Select three finalists**
-I look for designs that read clearly at thumbnail size. If I cannot tell what the shirt says or shows from across a room, I discard it. I usually keep two or three out of ten.
+## 4. Build the Pinterest pin
 
-**4. Clean up for print**
-I import the chosen image into Illustrator. I trace it to vector, limit the palette to three spot colors, and expand all strokes. Print-on-demand vendors reject files with transparency issues or RGB color profiles, so I convert everything to CMYK and save as a transparent PNG at 300 dpi.
+Pinterest favors vertical images. I design every pin at a 2:3 aspect ratio, typically 1000 x 1500 pixels. The left two-thirds show the tee mockup; the right third holds a bold headline in a sans-serif font, such as "Retro Trail Tee" or "Minimalist Leaf Design." I add a small logo mark in the bottom corner and export as a PNG under 20 MB.
 
-**5. Build the listing**
-I upload the PNG to Printful, pair it with a standard unisex cotton tee mockup, and set the retail price at $24.99. My base cost is roughly $12.50, leaving about $8.50 profit per sale before ads.
+## 5. Pin to a themed board
 
-**6. Create the Pinterest pin**
-I design a vertical pin at 1000 × 1500 pixels. The top third shows the tee on a model, the middle third shows a flat-lay detail, and the bottom third contains the product title in a bold sans-serif font. I write the description using the third agent’s output, focusing on search phrases like "greyhound owner gift" or "trail running apparel."
+I upload the pin to a Pinterest board named after the niche, not my shop name. For example, a board called "Vintage Hiking Tees" performs better than a board called "My Shop." I write a keyword-rich description and link directly to the product page.
 
-## The Honest Limitation
+## One honest limitation
 
-AI agents are fast, but they default to generic aesthetics. If I do not force strict constraints—three colors, no gradients, bold outlines—the output looks like every other AI tee shop on the platform. I spend more time editing and rejecting designs than I did when I illustrated everything myself. The trade-off is volume versus originality: I can publish 50 designs in an afternoon, but only a few will have a distinct enough look to build a brand around.
+AI agents frequently misspell words or add extra fingers to hands holding a tee. I proof every design before it goes live, which means the workflow is fast but not fully hands-off. The trade-off is speed versus quality control: I can produce 50 designs in an afternoon, but I still spend time fixing artifacts that the agent misses.
 
-If you are building a Pinterest funnel for an automated tee shop, consistency beats perfection. I pin three times a week, link directly to the Printful product page, and let the search algorithm do the rest.
+If you want a steady stream of tee content for Pinterest, this system works because it separates idea generation from production. The agent handles the volume; I handle the standards.
