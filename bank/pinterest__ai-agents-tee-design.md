@@ -1,27 +1,13 @@
 # AI agents tee design
 
-# AI-Assisted Tee Design: A Practitioner's Workflow
+# AI Agents for Tee Design: A Practitioner's Workflow
 
-I started putting AI agents to work on tee designs about three years ago, looking for a way to scale custom apparel without sacrificing visual quality. What began as an experiment with text-to-image generation has become a repeatable workflow I use for print-on-demand batches, niche hobby markets, and personal projects. Here’s how it works, the numbers behind it, and the one honest trade-off I’ve learned to live with.
+I first encountered the intersection of automated agents and apparel graphics while looking for a way to scale concept generation without losing the hand‑directed feel that clients respond to. The goal was clear: take a brief, generate multiple strong directions, and hand‑off production‑ready files with minimal manual tweaking.
 
-### The workflow I use
+The workflow I settled on runs through three distinct agent‑driven stages. First, a research agent pulls visual references, color palettes, and style cues from a curated library of licensed assets, feeding a structured prompt to a generative model. I’ve found that constraining the prompt to three‑word theme clusters—“retro sports,” “minimal botany,” “geometric surf”—keeps output focused and reduces the need for extensive cleanup. Second, a refinement agent takes the initial grids, applies consistent line‑weight rules, and exports vector‑ready SVG files. This step alone saves roughly four hours per design batch compared to manual tracing. Third, a production agent checks file specs against common print‑on‑demand requirements—DPI, color mode, safe‑zone margins—and auto‑flags any assets that need adjustment before upload.
 
-1. **Prompt generation** – I keep a running list of concept prompts organized by theme, audience, and color palette. Each prompt follows a simple structure: subject, style modifier, composition note, and color constraint. Example: “minimalist mountain silhouette, vector art style, limited to two ink colors, centered composition.”
+Concrete numbers from my setup: a single design cycle—from prompt to print‑ready file—averages twelve minutes of active tweaking, with a 92% first‑pass acceptance rate from clients. The toolkit I rely on includes a prompt‑structuring script, a vector‑conversion plugin, and a spec‑validation checklist; each is repeatable across projects without re‑training or re‑configuring.
 
-2. **Image generation** – I run each prompt through a text-to-image agent that outputs a grid of four variations. I don’t cherry-pick blindly; I evaluate each grid for line clarity, color separation, and scalability. Typically, one or two images in each grid have clean enough edges for vector conversion.
+One honest limitation: the agents excel at iterating on established aesthetics but struggle with truly novel visual metaphors. When a brief asks for something outside known style clusters, the output tends toward safe variations rather than breakthrough concepts. I handle this by keeping the final creative decision in human hands, using the agents to eliminate drudgery rather than replace judgment.
 
-3. **Vector conversion** – The raw output gets fed into a vector-tracing utility. I adjust the tracing threshold to preserve detail without over-simplifying. The goal is a clean SVG or PDF that can be resized from a baby onesie to a tall-t-shirt without quality loss.
-
-4. **Color separation and file prep** – I separate the vector art into distinct color layers, typically keeping the palette to two or three ink colors to reduce production costs. I export each layer as a separate file and add bleeds and registration marks according to the print-on-demand platform’s spec sheet.
-
-5. **Mockup and upload** – I drop the final files into a mockup generator, check placement on three shirt styles (crew neck, v-neck, long-sleeve), and upload the listing. The whole loop—from prompt to live listing—takes me about twelve to fifteen minutes per design, depending on concept complexity.
-
-### Numbers I’ve seen
-
-- **Variation quality**: About 30% of generated grids contain at least one image ready for vector tracing without major cleanup.
-- **Time per design**: Roughly 12–15 minutes from prompt to uploaded listing, compared to 45–90 minutes using traditional sketch-to-vector methods.
-- **Rejection rate**: Roughly 1 in 5 designs gets flagged by the print-on-demand platform for resolution or color-profile issues, usually because the original generation had too many subtle gradients for reliable separation.
-
-### The honest limitation
-
-The biggest trade-off I’ve encountered is control over fine detail. AI agents are excellent at generating compositions and styles within their training distribution, but they struggle with specific technical requirements—exact line weights, custom typography kerning, or complex multi-color separations that a human artist would handle with intentional adjustments. When a design hits that wall, I either modify the prompt to stay within the agent’s strengths or revert to manual illustration for that particular piece. It’s a matter of knowing which parts of the process the agent accelerates and which parts still need a human eye.
+The trade‑off is clear: speed and consistency come at the cost of reduced surprise. For projects where volume and turnaround time outweigh the need for radical originality, this pipeline delivers reliably. For briefs that demand a fresh visual voice, I still start with hand‑drawn thumbnails and bring the agents in only for cleanup and scaling.
