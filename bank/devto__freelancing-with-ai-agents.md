@@ -1,53 +1,53 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Automate Client Work Without Replacing Myself
+# I Freelance Using AI Agents—Here Is My Actual Workflow
 
-I started using AI agents for freelance work after a client asked me to rebuild the same lead-scoring spreadsheet three times. The logic never changed, but the source data did, and I was tired of copying rows by hand. That project became my first agent: a script that reads incoming form submissions, researches each company, scores the lead, and writes the result to a shared sheet. It took me about fourteen hours to build and test. The client paid a flat project fee of $1,800 and now pays me a monthly retainer of $400 to keep it running.
+The first client project I handed off to an agent was a content audit for a SaaS site. I spent more time fixing the agent’s mistakes than I would have spent doing the audit myself. That taught me the rule I still use: agents handle preparation and drafting, never final delivery.
 
-Here is how I actually do this work, the stack I use, and where it falls short.
+Here is the system I run now, the tools I use, and where it breaks down.
 
-## What I mean by an agent
+## What I mean by “agent”
 
-To me, an agent is not just a chatbot. It is a program that takes a goal, decides which steps to take, calls external tools when needed, and reports back. It can browse a website, query a database, draft an email, or update a CRM without me clicking every button. I still write the instructions and approve the critical outputs, but the routine execution happens without me.
+I do not mean a chatbot I babysit all day. I mean a small program that takes a goal, breaks it into steps, calls tools on its own, and reports back when it is done or stuck. I build mine with n8n for orchestration, the OpenAI Assistants API for reasoning, and Notion as the shared memory layer between me and the agent.
 
-## My stack
+## My freelance stack
 
-I keep the toolbox small so I do not spend more time maintaining infrastructure than delivering work.
+- **Intake:** Tally form connected to a n8n webhook
+- **Memory:** Notion database with one page per client project
+- **Reasoning:** OpenAI Assistants API with code interpreter enabled
+- **Search:** Serper API for competitor research
+- **Delivery:** Email via SendGrid, files via Google Drive
 
-- **Language:** Python
-- **Agent framework:** CrewAI (I have also used LangChain and AutoGen, but CrewAI’s role-based setup maps cleanly to client deliverables)
-- **LLM provider:** OpenAI API and Anthropic API, depending on whether the task needs strong reasoning or long-context document reading
-- **Vector database:** Pinecone, for clients who need agents to search through their own PDFs or support tickets
-- **Orchestration:** n8n, for triggering agents on webhooks or schedules
-- **Communication:** Slack notifications and email via SendGrid
-- **Payments:** Stripe invoices for project fees and retainers
+Total monthly tool cost runs around $60–$90 depending on API usage.
 
-## A concrete project example
+## The workflow, step by step
 
-One client runs a small e-commerce brand and needed competitor price monitoring across five retail sites. Previously, a virtual assistant spent roughly six hours each week checking pages manually.
+**Step 1: Client intake triggers the project**
+When a client submits the intake form, n8n creates a Notion page with the project brief, deadline, and budget. It also creates a folder in Google Drive. The agent gets read access to that Notion page only.
 
-I built an agent that:
-1. Visits the competitor URLs on a schedule.
-2. Extractes price and stock status using a scraping tool.
-3. Compares the data against the client’s own pricing.
-4. Drafts a Slack message when a competitor drops below a threshold.
-5. Logs everything to a Google Sheet for the client’s records.
+**Step 2: Research agent runs first**
+I assign the agent a goal: “Find the client’s top three competitors, list their pricing pages, and summarize their main value propositions.” It uses Serper to search, visits the pages, and writes a one-page brief into Notion. This takes about 10 minutes and costs roughly $0.40 in API tokens.
 
-Build time: sixteen hours. Project fee: $2,200. Ongoing maintenance: $300 per month. The client saves roughly five hours of labor weekly, and I earn recurring revenue for something that runs in the background.
+**Step 3: Drafting agent produces the first version**
+For writing work, I give the agent the research brief plus the client’s style guide (a PDF I upload to the assistant’s knowledge base). It drafts the deliverable—usually a blog post, landing page copy, or audit report—and saves it as a Google Doc.
 
-## My workflow, step by step
+**Step 4: Review agent checks for gaps**
+A second assistant reads the draft against the original requirements and flags anything missing: no call to action, wrong word count, missing internal links. It posts a checklist to the Notion page.
 
-**1. Pick a task with clear rules and messy repetition.**
-Good candidates: lead enrichment, content summarization, invoice categorization, support ticket triage. Bad candidates: anything requiring high-stakes legal judgment or unpredictable creative direction.
+**Step 5: I do the human pass**
+I open the draft, fix tone issues, verify any facts the agent cited, and delete placeholder text. Then I download the file and send it to the client myself. The agent never sends client-facing messages.
 
-**2. Map the workflow on paper before touching code.**
-I draw the inputs, the decisions, the tools, and the outputs. If I cannot explain the process in five steps, the agent will fail.
+## Numbers I track
 
-**3. Build a single-agent prototype first.**
-I start with one agent and one tool—usually web search or a CSV reader. I run it manually five times and inspect every output. If the hallucination rate is above ten percent, I tighten the prompt or change the model before adding complexity.
+| Metric | Before agents | With agents |
+|--------|---------------|-------------|
+| Research time per project | 3–4 hours | 20 minutes |
+| First draft time | 5–6 hours | 45 minutes |
+| API cost per project | $0 | $0.50–$2.00 |
+| Hours billed per project | 8–10 | 3–4 |
 
-**4. Add tools one at a time.**
-Each new tool is a new failure point. I add a database connection, test it, then add email sending, then add scheduling. I never deploy a multi-tool agent on day one.
+I keep my client rates the same, so the time savings go straight to margin. On a $1,200 project, cutting delivery time from two days to half a day means I can take on more work without hiring a subcontractor.
 
-**5. Insert human-in-the-loop checkpoints.**
-For client-facing work, the agent
+## How I handle clients
+
+I tell clients I use automation to speed up research and drafting, but I never say an agent wrote their deliverable. If they ask, I say I use internal tools to organize information and produce first drafts, and that I personally review and edit everything before it reaches them
