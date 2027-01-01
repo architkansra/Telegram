@@ -1,35 +1,55 @@
 # Developer productivity with AI
 
-# AI Didn't Replace My Coding Process—It Changed Where I Spend My Time
+# How I Use AI to Ship Code Faster Without Breaking Things
 
-I was debugging a pagination bug in a React table. Two hours in, I traced the issue to a memoization dependency array. I opened Copilot Chat, pasted the component, and asked why the table skipped page three when the filter changed. It flagged a stale closure in 10 seconds. I fixed it, added a test, and moved on. That task used to consume an entire afternoon. Now it takes a fraction of the time, but only because I know what to ask and how to verify the answer.
+I used to keep a text file of boilerplate snippets for every project. When I needed a React form handler, a database migration, or a Jest test suite, I copied and pasted from that file, then spent twenty minutes fixing variable names and edge cases. Now I ask an AI assistant to draft it, and I spend those twenty minutes reviewing and integrating instead of typing from scratch.
 
-## Boilerplate and Scaffolding
+Here is the workflow that actually works for me, with the tools and numbers I track.
 
-When I start a new API endpoint, I do not type the route handler from scratch. I describe the contract to the AI: a POST route that accepts a JSON body, validates it against a Zod schema, writes to PostgreSQL, and returns a 201 with the created record. The AI generates the handler, the schema, and the error wrapper in about 30 seconds.
+## 1. I treat the AI as a junior pair programmer, not an autopilot
 
-My rule is to treat that output as a first draft, not a final commit. I spend the next 10 minutes adjusting the error messages to match my project's conventions, removing unused imports, and ensuring the database column names match my migrations. Without that review pass, the code looks correct but fails in production because it references tables that do not exist yet.
+I run GitHub Copilot inside VS Code and use Cursor for larger refactors. For architecture questions or unfamiliar libraries, I paste error messages and code blocks into ChatGPT or Claude. I never paste production secrets, API keys, or customer data into any of them.
 
-The time savings are real. A route that used to take me 45 minutes now takes 12, including my review. The catch is that I cannot skip the review. AI-generated boilerplate often includes packages I do not use or patterns that conflict with my linting rules.
+My rule is simple: if the AI writes it, I read it. Every line. I have caught AI-generated functions that imported nonexistent packages, used deprecated methods, or silently returned `null` instead of throwing an error.
 
-## Debugging and Log Analysis
+## 2. The prompt template I reuse
 
-Stack traces are where I see the biggest speedup. Instead of reading through 200 lines of minified source maps, I paste the error message and the surrounding function into the chat window. I ask it to explain the failure in plain language and suggest three likely causes.
+For feature work, I use a consistent prompt structure:
 
-Last month, a background job failed with a connection timeout. The AI pointed out that the database pool was exhausting its connections because the job spawned a new client inside a loop. I had missed that pattern during manual review because I was focused on the query itself. After applying the fix, the job ran reliably.
+```
+Context: I am working in a [language] project using [framework]. The codebase follows [style guide or pattern].
 
-I always run the fix against a local database before deploying. AI can identify the likely cause, but it cannot see my network configuration or firewall rules, so its suggested fix might not apply to my environment.
+Task: Write a function that [specific behavior].
 
-## Writing Tests
+Constraints: Handle [error case], return [type], and do not use [library or pattern].
 
-I use AI to generate test cases for edge conditions I tend to overlook. I paste a pure function—say, a date-range validator—and ask for unit tests covering empty input, invalid formats, leap years, and time zones. It produces a Jest file with 12 cases in under a minute.
+Tests: Include unit tests for [happy path] and [edge case].
+```
 
-I then run the suite. Usually, two or three cases fail because the AI assumed a different date library or a different return shape. I fix those tests and add one of my own based on a real bug report from users. The result is a test file I would not have written manually, because I would have stopped at the happy path.
+Being specific about constraints cuts down on back-and-forth. A vague prompt like "write a login component" returns generic code I have to rewrite. A constrained prompt returns something I can merge in under ten minutes.
 
-This workflow works best when the function is isolated. If the code depends on a third-party SDK, the AI invents mock objects that do not match the actual SDK interface. I keep my testable logic separate from side effects so the generated tests remain useful.
+## 3. Where I see the biggest time savings
 
-## Documentation and Onboarding
+Boilerplate is the clearest win. Writing a standard CRUD controller, a form validation schema, or a Dockerfile used to take me forty-five minutes. With an AI draft, I am usually done in eight to twelve minutes, including review.
 
-When I join a new codebase, I ask the AI to explain the directory structure and the data flow between the frontend and the API layer. I paste a few key files and request a map of how a user action travels from a button click to a database write.
+Debugging is the second win. When I paste a stack trace and the surrounding function, the AI often spots the off-by-one error or the missing null check I stared past for twenty minutes. I estimate I save roughly thirty to forty percent of my time on repetitive tasks. Complex logic and new domains do not get faster; they just get a starting point.
 
-The AI gives me a starting point, but I verify every claim by grepping the repository. It once told me a feature flag was checked in middleware when it was actually checked inside the controller. That mistake would have
+## 4. My review checklist before merging AI code
+
+1. Run the existing test suite to confirm nothing broke.
+2. Read the AI-generated code aloud to check for logic that compiles but does the wrong thing.
+3. Verify every imported package exists in my lock file.
+4. Write at least one test case the AI did not suggest.
+5. Run a linter and type checker.
+
+If I skip step two, I almost always regret it during code review.
+
+## 5. The honest trade-off
+
+AI writes plausible-looking code fast, but it also writes confident-looking code that is subtly wrong. I have merged AI suggestions that passed type checks but failed in production because they handled an edge case incorrectly. The time I save drafting is time I must spend reviewing. If I am not willing to review every line, I do not use the tool for that task.
+
+## What I would tell someone starting out
+
+Pick one repetitive task in your workflow—writing tests, generating API clients, or converting JSON to types—and automate the draft with AI. Measure how long it takes you to review and merge versus writing it yourself. Expand from there only where the review stays fast.
+
+The goal is not to write less code. It is to ship correct code with less typing.
