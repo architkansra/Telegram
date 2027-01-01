@@ -1,87 +1,47 @@
 # Zero-cost automation
 
-# Running My Automation on a Zero-Dollar Budget
+# Zero-Cost Automation: My Free-Tool Stack and One Honest Trade-Off
 
-I used to spend Friday afternoons copying rows from one spreadsheet into another, then emailing the result to three people. It took forty minutes every time, and I kept forgetting a column. I decided to stop doing it by hand, but I also refused to pay for a subscription just to move data around.
+I run several automated workflows without paying a cent for software. Not a trial. Not a "forever free" plan that expires after three months. I mean tools that cost zero dollars as long as I stay within their public limits. Here is exactly what I use, how I put it together, and where it breaks down.
 
-Here is the setup I built, what it costs, and where it breaks down.
+## The Core Stack
 
-## The stack I actually use
+I rely on four tools that never ask for a credit card:
 
-Everything in this pipeline runs on free tiers or local hardware. I do not enter a credit card for any of it.
+**GitHub Actions** — 2,000 free minutes per month for private repositories, unlimited for public ones. I use it to run scripts on a schedule or when code is pushed.
 
-- **GitHub Actions** – triggers workflows on a schedule or when code is pushed. My account includes a monthly allotment of build minutes at no charge.
-- **Python 3** – handles the logic inside those workflows. I install only standard-library modules plus `requests` so I do not depend on heavy packages.
-- **Google Apps Script** – reads and writes to Google Sheets without spinning up a server.
-- **n8n** – self-hosted through Docker on an old laptop I keep plugged in at home. It connects services that do not have native webhooks.
-- **A free webhook service** – catches notifications and forwards them to a Discord channel I created for logs.
+**Google Apps Script** — Built into every Google account. It runs JavaScript in Google’s cloud and can read/write Sheets, Gmail, Drive, and Calendar without any server setup.
 
-Total monthly cost: zero dollars.
+**Telegram Bot API** — Completely free. I create a bot through @BotFather, get a token, and send messages to myself or a group using a simple HTTP request.
 
-## A concrete example: the weekly report pipeline
+**n8n (self-hosted)** — The desktop app is free. I run it on an old laptop at home and connect services through a visual workflow editor.
 
-I automate a report that pulls numbers from a form, formats them, and sends a summary to a team channel.
+## A Concrete Automation I Built
 
-**Step 1: Collect the data**
+I wanted to know when a specific webpage changes so I can act quickly. I did not buy a monitoring service. Here is the exact setup:
 
-A Google Form writes responses to a Google Sheet. I open Apps Script from the sheet (Extensions > Apps Script) and paste a function that grabs the last row:
+1. I created a public GitHub repository.
+2. I added a Python script (`check.py`) that fetches the page, hashes the HTML, and compares it to a stored hash in a text file.
+3. If the hash differs, the script sends a POST request to my Telegram bot with the URL and a timestamp.
+4. I added a `.github/workflows/monitor.yml` file that runs `check.py` every six hours using `schedule:`.
+5. I committed the code. GitHub Actions runs it automatically.
 
-```javascript
-function sendNewResponse() {
-  var sheet = SpreadsheetApp.getActiveSheet();
-  var lastRow = sheet.getLastRow();
-  var data = sheet.getRange(lastRow, 1, 1, 5).getValues()[0];
-  
-  var payload = JSON.stringify({
-    name: data[0],
-    email: data[1],
-    score: data[2],
-    timestamp: data[4]
-  });
-  
-  UrlFetchApp.fetch("YOUR_N8N_WEBHOOK_URL", {
-    method: "post",
-    contentType: "application/json",
-    payload: payload
-  });
-}
-```
+Cost: $0.  
+Runtime: About 30 seconds per execution.  
+Monthly usage: Roughly 120 minutes out of my 2,000-minute allowance.
 
-I set a trigger so this runs on every form submission. That costs nothing.
+Another example: I use Google Apps Script to move Gmail messages labeled "Invoice" into a Google Sheet. The script triggers on a timer, grabs the sender, subject, and date, appends a row, and then removes the label so it does not process the same email twice. I wrote it in about 40 lines of JavaScript and deployed it from the browser.
 
-**Step 2: Process it in n8n**
+## How I Connect the Pieces
 
-On the old laptop, I run n8n in Docker:
+Most of my zero-cost automations follow the same pattern:
 
-```bash
-docker run -it --rm \
-  -p 5678:5678 \
-  -v n8n_data:/home/node/.n8n \
-  n8nio/n8n
-```
+- **Trigger:** A schedule (cron), a webhook, or an event in Google Workspace.
+- **Logic:** A short script in Python or Google Apps Script.
+- **Delivery:** Telegram, email via a free SMTP tier, or a write-back to a spreadsheet.
 
-I create a workflow with these nodes:
+I avoid tools that charge per task once you cross a low threshold. If a platform offers 100 tasks per month and charges $20 for the 101st, I do not build mission-critical workflows on it. I keep the logic in code I control, and I use the free tier only for delivery.
 
-1. **Webhook** – receives the JSON from Apps Script.
-2. **Code** – a short JavaScript block that validates the score. If it is below 70, the workflow flags the row for review.
-3. **HTTP Request** – appends a row to a second Google Sheet using the Sheets API with a service account key I generated once.
-4. **Discord** – posts a one-line message to a private channel: `New response: [name] scored [score]`.
+## The Honest Limitation
 
-The whole workflow takes about two seconds to execute.
-
-**Step 3: Schedule cleanup**
-
-Every Sunday at 02:00, a GitHub Actions workflow runs a Python script that archives rows older than thirty days into a separate tab and sends me an email if the archive contains more than one hundred rows.
-
-The workflow file looks like this:
-
-```yaml
-name: Weekly Archive
-on:
-  schedule:
-    - cron: '0 2 * * 0'
-jobs:
-  archive:
-    runs-on: ubuntu-latest
-    steps:
-      - uses:
+Zero-cost automation costs time instead of money. When a free service changes its API, drops a feature, or rate-limits my IP, there is no support ticket to open. I have to debug it myself, often by reading documentation at odd hours. I also accept that free tiers can disappear or shrink without notice, so I never build a business-critical pipeline on a single free tool without a manual fallback. The trade-off is simple: I pay in maintenance hours to keep the dollar cost at zero.
