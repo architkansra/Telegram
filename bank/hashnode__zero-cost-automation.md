@@ -1,71 +1,92 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation Pipelines
+# Zero-Cost Automation: Running Scheduled Tasks Without Paying for a Service
 
-I stopped paying for automation after my monthly SaaS bill reached $89 for three tools I rarely used. That was the moment I rebuilt my workflows using only free tiers, open-source software, and scripts I host myself. The result costs nothing per month, and it runs without my intervention.
+I stopped paying for automation when I realized my server was already idle eight hours a day. Instead of subscribing to a workflow platform, I wrote a shell script, scheduled it with cron, and routed alerts through a free SMTP relay. It has run without interruption for three years.
 
-Here is how I do it.
+Here is the exact setup I use, with the tools, commands, and trade-offs.
 
-## The stack I actually use
+## The core stack
 
-I rely on four layers, each with a hard cost of zero:
+Everything below costs zero dollars. It assumes you have access to a Linux machine—either a VPS you already pay for, a Raspberry Pi, or a GitHub Actions runner.
 
-1. **GitHub Actions** — Free for public repositories. Private repositories get 2,000 build minutes per month on the free plan, which is enough for daily or hourly jobs.
-2. **n8n** — Self-hosted workflow automation. I run it on a free Oracle Cloud Always Free instance (one ARM Ampere A1 compute instance with up to 24 GB RAM and 4 OCPUs). The binary is open source, so there are no seat licenses.
-3. **Make.com** — The free tier allows 1,000 operations per month. I use it only for lightweight glue between SaaS apps where I do not want to maintain a server.
-4. **Cron + Python** — For anything that runs on a VPS I already pay for, a shell script and a crontab entry cost nothing extra.
+- **Bash** for glue logic
+- **cron** for scheduling
+- **Python 3** for anything Bash cannot handle cleanly
+- **curl** and **jq** for API calls
+- **msmtp** or **Postfix** for email relay
+- **GitHub Actions** as a free cloud scheduler if you do not want to leave a machine on
 
-## A concrete example: nightly database export
+## Step 1: Write the script
 
-I have a small Postgres database on a VPS. Every night at 02:00, I want a dump uploaded to an S3-compatible bucket so I have off-site backups. I do not use a paid backup service.
+I automate database backups. The script dumps a SQLite database, compresses it, uploads it to an S3-compatible bucket, and emails me if anything fails.
 
-This is the GitHub Actions workflow I use, stored at `.github/workflows/db-backup.yml`:
+```bash
+#!/bin/bash
+set -euo pipefail
 
-```yaml
-name: Database Backup
-on:
-  schedule:
-    - cron: '0 2 * * *'
-  workflow_dispatch:
+DB="/var/lib/myapp/data.sqlite"
+BACKUP_DIR="/tmp/backups"
+BUCKET="s3://my-zero-cost-backups"
+DATE=$(date +%Y-%m-%d_%H-%M-%S)
+ARCHIVE="$BACKUP_DIR/db_$DATE.sqlite.gz"
 
-jobs:
-  backup:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+mkdir -p "$BACKUP_DIR"
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+sqlite3 "$DB" ".backup '$DB.tmp'" 2>/dev/null || true
+gzip -c "$DB.tmp" > "$ARCHIVE"
+rm -f "$DB.tmp"
 
-      - name: Install dependencies
-        run: pip install boto3
+aws s3 cp "$ARCHIVE" "$BUCKET/" --quiet
 
-      - name: Dump and upload database
-        env:
-          DB_HOST: ${{ secrets.DB_HOST }}
-          DB_USER: ${{ secrets.DB_USER }}
-          DB_PASS: ${{ secrets.DB_PASS }}
-          DB_NAME: ${{ secrets.DB_NAME }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          BUCKET_NAME: ${{ secrets.BUCKET_NAME }}
-        run: |
-          FILENAME="backup-$(date +%Y%m%d).sql"
-          pg_dump -h "$DB_HOST" -U "$DB_USER" "$DB_NAME" > "$FILENAME"
-          python3 - <<'PY'
-          import boto3, os
-          s3 = boto3.client('s3')
-          filename = os.environ['FILENAME']
-          s3.upload_file(filename, os.environ['BUCKET_NAME'], filename)
-          print(f"Uploaded {filename}")
-          PY
+echo "Backup completed: $ARCHIVE" | msmtp -t -a default alerts@example.com
+
+rm -f "$ARCHIVE"
 ```
 
-The secrets live in GitHub repository settings. The job consumes roughly three minutes of build time per run. At daily frequency, that is about 90 minutes per month—well inside the 2,000-minute free allowance.
+Key details:
+- `set -euo pipefail` makes the script exit immediately on any error, which is how cron knows something broke.
+- `sqlite3 .backup` creates a consistent snapshot without locking the application.
+- `msmtp` is a lightweight SMTP client. I configure it once in `~/.msmtprc` with credentials for a free email relay (many providers offer a free tier for transactional mail).
 
-## Where n8n fits in
+## Step 2: Schedule it with cron
 
-For event-driven work, I self-host n8n. A typical workflow I run watches an email inbox for invoices, extracts the PDF attachment, and writes a row to a Google Sheet. Because I host n8n myself, there is no per-execution fee. The only constraint is the Oracle Cloud instance: if I run too many heavy workflows
+On the server, I run:
+
+```bash
+crontab -e
+```
+
+Then I add this line:
+
+```cron
+0 3 * * * /home/user/scripts/db_backup.sh >> /home/user/logs/backup.log 2>&1
+```
+
+This runs every day at 3:00 AM. Standard output and errors append to a log file so I can inspect failures later without receiving an email every morning.
+
+To test the schedule immediately, I run the script manually first:
+
+```bash
+/home/user/scripts/db_backup.sh
+```
+
+If it returns exit code `0` and the file appears in the bucket, the cron entry is safe to enable.
+
+## Step 3: Handle APIs without a paid connector
+
+When I need to pull data from a web API instead of a local database, I use Python with only the standard library plus `requests` (installable via `pip install requests`).
+
+Example: check a price endpoint and send a Telegram alert if it drops below a threshold.
+
+```python
+import json
+import os
+import requests
+
+URL = "https://api.example.com/price"
+THRESHOLD = 42.00
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+
+response = requests.get(URL, timeout
