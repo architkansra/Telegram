@@ -1,48 +1,52 @@
 # Freelancing with AI agents
 
-# How I Freelance by Building AI Agent Workflows
+# How I Freelance Using AI Agents
 
-The first client I billed for an AI agent was an e-commerce shop that needed someone to read incoming order emails, check inventory, and draft shipping replies. I did not sell them "AI." I sold them a workflow that handled roughly 80 percent of those messages without a human touching the inbox. They paid a flat build fee plus a monthly retainer, and I have repeated that model with several clients since.
+I started using AI agents because I was tired of selling hours. As a freelancer, your income caps when you trade time for money, so I built a workflow where autonomous agents handle the repetitive research and drafting while I handle strategy, quality control, and client management. Here is how it works, what I charge, and where it breaks down.
 
-Here is how I structure the work, what I charge, and where the system breaks down.
+## What I mean by an agent
 
-## What I actually sell
-
-Small businesses do not want to manage prompts or monitor token usage. They want a task removed from their plate. I position myself as someone who builds and maintains autonomous agents that connect to the tools they already use.
-
-Common scopes I have delivered:
-
-* Lead qualification: an agent reads web-form submissions, enriches them with public data, scores them, and posts qualified leads to a CRM.
-* Invoice processing: an agent watches a shared inbox, extracts line items from PDFs, matches them to purchase orders, and flags exceptions for review.
-* Content distribution: an agent takes an approved blog post, rewrites it for three social platforms, schedules the posts, and logs engagement.
-
-I do not promise full autonomy. I promise a defined outcome with human checkpoints.
+A chatbot answers one question. An agent takes a goal, breaks it into steps, uses tools to gather information, and loops until the task is done. I do not sell "AI content." I sell completed work products—prospect lists, SEO briefs, competitor summaries—where an agent did 70 to 80 percent of the labor and I did the final review.
 
 ## My stack
 
-I keep the stack boring and replaceable. If a client wants to hire someone else six months from now, they should be able to.
+I keep the stack boring so it does not break under me.
 
-* **Orchestration:** LangGraph or CrewAI, depending on whether the workflow is deterministic or needs more open-ended reasoning.
-* **Memory/state:** Supabase or Airtable for storing conversation history, job status, and client-specific rules.
-* **Connectors:** Gmail API, Slack API, and webhooks through n8n or Make for gluing legacy apps together.
-* **LLM provider:** I route different tasks to different models. Complex reasoning goes to a larger model; simple extraction goes to a smaller, cheaper one.
-* **Deployment:** A small VPS running Docker, or a serverless function if the client prefers managed infrastructure.
+- **Orchestration:** CrewAI or LangGraph, depending on whether I need sequential tasks or a state machine
+- **LLM:** OpenAI API or Anthropic, selected per task based on context window and cost
+- **Scraping:** Apify for public web data; Playwright when I need to log into a protected portal
+- **Storage:** Supabase for structured outputs; Google Sheets for client handoffs
+- **Glue:** n8n to move data between the agent and the client’s CRM
+- **Billing:** Stripe, flat project fees only
 
-I write the core logic in Python. I avoid no-code-only builders because clients eventually ask for edge cases that visual editors cannot handle.
+## A typical project
 
-## Pricing
+Last month, a client hired me to build a custom outreach list for 120 B2B SaaS companies. In the past, this would have taken a virtual assistant two weeks. I did it in three days, most of which was prompt tuning and QA.
 
-I use two numbers: a project build fee and a monthly maintenance retainer.
+Here is the exact flow:
 
-* Build fee: typically between $2,500 and $6,000, depending on the number of integrations and the complexity of the decision logic.
-* Monthly retainer: usually $400 to $900. This covers monitoring, prompt tuning, API fixes, and retraining when the client’s process changes.
+1. **Ingestion.** The client uploads a CSV of target domains.
+2. **Research.** An agent visits each company’s website, reads the pricing page and blog, identifies the tech stack from public headers, and finds the most likely decision maker by role title.
+3. **Drafting.** A second agent writes a personalized first line for cold email based on the research.
+4. **Review.** I read every output. I delete hallucinated phone numbers, fix wrong job titles, and rewrite robotic intros.
+5. **Delivery.** I push the cleaned data to a shared Google Sheet and invoice a flat fee.
 
-If a client wants a one-time build with no retainer, I decline or charge significantly more upfront. Agents break when upstream APIs change, and I am not willing to debug someone else’s production workflow for free.
+The agent runtime cost me about $35 in API tokens. I billed the client $2,100.
 
-## My delivery process
+## Pricing and positioning
 
-1. **Discovery call.** I map the current manual process step by step. I ask who handles exceptions and what “done” looks like. If the client cannot describe the workflow without AI, I do not take the project.
-2. **Paper prototype.** I draw the agent loop on paper: trigger, reasoning step, tool call, human checkpoint, output. I show the client where a human must approve before anything is sent.
-3. **Sandbox build.** I build the agent against dummy data. I run it 50 times and record the failure rate. If it fails more than 10 percent of the time, I narrow the scope or add more validation steps.
-4. **Pilot with human-in-the-loop.** For the first two weeks, every agent output goes to a human for approval before it reaches a customer or a database. This builds trust and surfaces edge cases.
-5. **Handoff and documentation
+I stopped charging hourly for agent-delivered work. If I charge $80 per hour and the agent finishes in four hours, I make $320. If I charge $1,800 per project and the agent finishes in four hours, I make $1,800. The client pays for the outcome, not my keystrokes.
+
+My current rate card for agent-built projects:
+
+- Prospect research and enrichment: $1,000 to $3,000 per 100 records
+- SEO content brief generation: $600 to $1,200 per brief
+- Competitor monitoring setup: $2,500 flat, plus $400 per month for maintenance
+
+I never tell clients the work is fully automated. I say I use "automated research pipelines" and that a human reviews every deliverable. That framing protects me when an agent misses a detail.
+
+## Client management
+
+Clients expect speed when they hear "AI agent." I manage that by setting delivery windows that account for my review time, not just the agent’s runtime. If an agent can research 50 companies in 20 minutes, I still promise delivery in three business days. That buffer lets me fix errors without panic.
+
+I also include a revision round in
