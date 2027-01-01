@@ -1,42 +1,37 @@
 # AI tools for passive income
 
-# Building a Small Passive-Income Stream with AI Tools
+# Building a Passive Income Loop with AI Tools
 
-I sell digital products—Notion templates, printable planners, and short PDF guides—through Gumroad. I don’t write every word by hand anymore. I use AI to draft the copy, generate cover images, and format files, then I handle the final edit and upload myself.
+I run three small niche websites that together bring in roughly $900 to $1,400 per month. Most of the content is drafted by AI, and the publishing pipeline is automated enough that I spend about four hours per week on oversight. It took me about six weeks to build the first site to the point where it earned its first dollar, and another three months to reach a steady baseline. Here is how I put it together, what I use, and where it still breaks.
 
-Here is the exact stack I use and how it fits together.
+## The sites I run
 
-## Tools I use
+Each site targets a narrow topic with searchable intent—things like specific appliance repair guides, regional gardening calendars, and software tutorial comparisons. I do not try to compete with major publishers. I target long-tail questions that get 50 to 300 searches per month and write answers that are directly useful.
 
-- **Writing:** Claude for drafting product descriptions, email sequences, and guide content.
-- **Images:** Midjourney for cover art and mockups; Canva for final layout and PDF export.
-- **Storefront:** Gumroad for product delivery and payment processing.
-- **Automation:** Make.com to add new customers to a Notion database and trigger a welcome email.
-- **Payments:** Stripe, connected through Gumroad.
+## The tools in my stack
 
-## The workflow
+I use a large language model for drafting articles and outlines, an image generation model for featured images and diagrams, a scheduling tool to queue posts, and an affiliate network dashboard to track revenue. The language model costs roughly $0.02 to $0.08 per article in API fees depending on length. Image generation adds about $0.04 per image. I pay for one domain per site and basic hosting, which runs under $15 per month total across all three.
 
-**1. Pick a narrow product.**  
-I do not sell “productivity templates.” I sell “a weekly content planner for freelance writers.” A specific buyer is easier to reach than a general one.
+## My production workflow
 
-**2. Draft with AI, then edit.**  
-I prompt Claude to write the product description, the FAQ section, and a short onboarding email. I paste the output into a Google Doc, cut the fluff, and rewrite anything that sounds generic. If the AI suggests a feature I have not tested, I delete it.
+1. I start with a keyword list. I look for questions where the top results are thin or outdated, then I validate search volume with a free keyword tool.
+2. I prompt the language model to write an outline, not a full article. I review the outline and add missing sections before asking for the draft.
+3. I generate one featured image and any step-by-step diagrams needed.
+4. I paste the draft into my content management system, format headings, add internal links to older posts, and insert affiliate links where relevant.
+5. I schedule the post to publish two days later so I can do a final read-through.
 
-**3. Build the asset.**  
-For a Notion template, I build the actual workspace in Notion first. For a PDF guide, I write the content in Canva, export it, and check that all links work.
-
-**4. Create visuals.**  
-I generate three to five cover variations in Midjourney, pick one, and refine it in Canva. I add the product title, a mockup of the template, and a price tag. The whole image process takes about 45 minutes.
-
-**5. List and automate.**  
-I upload the file to Gumroad, write the sales page using the edited AI draft, and set the price. I connect Gumroad to Make.com so that every purchase creates a row in Notion and sends the customer a welcome email with their download link.
+I publish one article per site per week. That is 12 articles monthly across the three properties.
 
 ## What the numbers look like
 
-A single product usually takes me six to ten hours to build from idea to listing. Once it is live, maintenance is minimal: I answer occasional support emails and refresh the cover image every few quarters. My lower-priced items sell for $12 to $25; my most expensive template is $89. Gumroad takes a percentage of each sale plus a small transaction fee, which I factor into my pricing.
+A single article typically takes me 25 minutes from keyword to publish. At current traffic levels, each article earns between $2 and $11 per month in affiliate revenue after it has been indexed for about 60 days. The back catalog does the heavy lifting: articles published six to twelve months ago generate about 70 percent of monthly income. I do not rely on ad networks as the primary source; affiliate links convert better for my niche topics.
 
 ## The honest limitation
 
-This is not passive from day one. The upfront work—building the product, writing the sales page, setting up automation—is real labor. AI speeds up drafting, but it does not remove the need for quality control. If you publish low-effort AI output without editing it, customers will refund and your store reputation will suffer. I treat AI as a production assistant, not a replacement for my own judgment.
+AI drafts are structurally sound but often miss nuance. I have published pieces that ranked well but received complaints in the comments because a step was oversimplified or a product recommendation was slightly off. I now treat every AI draft as a first draft that requires fact-checking, which adds about 10 minutes per article. If you skip that step, you risk publishing content that ranks briefly and then loses trust—or traffic—when readers spot errors.
 
-If you want to start, pick one product type, build it once, and list it. The system runs while you sleep only after you have done the work to set it up.
+## What I would do differently if starting over
+
+I would spend more time on the first site before launching the second. Splitting attention early meant none of the three sites reached critical mass quickly. A single site with 40 solid articles performs better than three sites with 12 articles each. I would also keep a spreadsheet of every affiliate link and its commission rate so I do not lose track when programs change terms.
+
+This system is not passive in the sense of requiring zero work. It is passive in the sense that the work happens upfront and in small weekly batches, while the older content keeps earning without daily attention.
