@@ -1,71 +1,56 @@
 # Agent pipelines
 
-# Agent Pipelines: From Conception to Production
+# Building Agent Pipelines for Automated Online Earnings
 
-I first encountered agent pipelines while building a research assistant that needed to scrape data, summarize findings, and format results into a report. The vision was simple: a system that could take a query, break it into steps, execute them, and return a final answer. What I didn’t anticipate was how quickly the complexity would balloon. Every added capability—a web search, a code interpreter, a database query—introduced new failure modes, state management challenges, and coordination overhead.
+I used to run one AI agent to write articles and publish them to WordPress. It worked until it didn't. The agent would pick a keyword, draft a post, and push it live. The problem was quality control: affiliate links went to dead products, headlines were generic, and the site picked up thin content flags. I rebuilt the workflow as a pipeline—four or five agents that pass work to each other like stations on an assembly line. Each agent does one job, and none of them publish without the previous agent signing off.
 
-The turning point came when I stopped trying to hard-code every interaction and started thinking in terms of pipelines: discrete stages connected by well-defined handoffs. This structure didn’t just make the system more robust; it made it debuggable.
+## What an Agent Pipeline Looks Like
 
-## The Core Architecture
+A pipeline chains specialized agents together instead of asking one model to handle everything. In my setup, the flow runs like this:
 
-At its heart, an agent pipeline is a sequence of stages where the output of one stage becomes the input for the next. I’ve seen this implemented in various forms, from simple function-call chains to sophisticated LangGraph networks. The key insight is that each stage should be relatively independent, focusing on a specific transformation or decision.
+1. **Research agent** takes a keyword and pulls five source URLs.
+2. **Outline agent** turns those sources into an H2/H3 structure with a word count target.
+3. **Drafting agent** writes each section separately, following tone and length rules.
+4. **Editor agent** checks for broken affiliate placeholders, readability, and disclosure text.
+5. **Publisher agent** posts to WordPress through the REST API and assigns categories.
 
-A typical pipeline might look like this:
+If the editor agent flags an issue, the draft loops back to the drafting agent. Nothing goes live without passing every station.
 
-1. **Query Understanding**: Parse the user’s intent, extract entities, determine if the request is feasible.
-2. **Tool Selection**: Based on the parsed intent, choose which tools or APIs to invoke.
-3. **Execution**: Run the selected tools, handling inputs and outputs.
-4. **Result Processing**: Clean, filter, or synthesize the returned data.
-5. **Final Answer Generation**: Format the results into a user-friendly response.
+## The Stack I Use
 
-What makes this pattern powerful is the ability to insert, remove, or reorder stages without rewriting the entire system. Need to add a validation step? Insert it between stages 3 and 4. Want to try a different tool? Swap stage 2’s selection logic.
+I run this on a small VPS with Python. The core pieces are:
 
-## Building Blocks I’ve Used
+- **n8n** for orchestrating the handoffs between agents
+- **OpenAI API** (GPT-4o-mini for drafting, GPT-3.5-turbo for simple classification)
+- **Serper.dev** for search results in the research step
+- **WordPress REST API** for publishing and updating posts
+- **JSON** for the payload that moves between agents
 
-Over the years, I’ve settled on a few reliable patterns for implementing these pipelines:
+A typical run costs me about $0.06 to $0.12 in API fees per article, depending on length. The whole pipeline finishes in roughly three to five minutes from keyword to published draft.
 
-**Modular Function Calls**
-The simplest approach is a series of functions where each one returns a structured object passed to the next. I’ve used this for small-scale projects where the pipeline depth is under five stages. The main advantage is transparency—you can trace the data flow by reading the code.
+## Step-by-Step Build
 
-**State Machines**
-For more complex workflows, I’ve implemented pipelines as state machines. Each stage transitions to the next based on conditions. This is particularly useful when you need loops (e.g., “try, evaluate, refine, try again”) or conditional branching (e.g., “if the search returned results, summarize; if not, search with different keywords”).
+### Step 1: Set the trigger
+I start with a Google Sheet that contains one column of target keywords. n8n watches that sheet and starts the pipeline when a new row appears. You can also trigger it from a product feed if you are running affiliate content around physical items.
 
-**LangChain/LangGraph Integration**
-When I needed more sophisticated orchestration, I turned to LangGraph. It provides a graph-based approach where nodes are pipeline stages and edges define the flow. The framework handles the plumbing—managing state, routing, and retries—so I can focus on the business logic of each stage.
+### Step 2: Build the research agent
+The research agent receives the keyword, queries Serper.dev, and returns the top five URLs with titles and snippets. I save those into a JSON object that gets passed to the next agent. I limit it to five sources so the context window stays tight and the cost stays low.
 
-## A Concrete Example: Research Assistant Pipeline
+### Step 3: Build the outline agent
+The outline agent reads the research JSON and produces:
+- A headline under 60 characters
+- Five to seven H2 headings
+- A target word count (usually 1,200 to 1,800 words)
+- Notes on which sections need affiliate links
 
-Let me walk through a pipeline I built for a research assistant. The goal was to take a topic, gather information, and produce a structured summary.
+I prompt it to avoid clickbait phrasing and to match the structure of the top-ranking pages it found in research.
 
-**Stage 1: Intent Extraction**
-The first stage analyzed the user’s query to extract the core topic and any constraints. For example, “Summarize the impact of AI on healthcare in 2020” would yield: topic=“AI healthcare”, timeframe=“2020”, output_format=“summary”.
+### Step 4: Build the drafting agent
+This is the most expensive step. I split the outline into sections and call the drafting agent once per section. It writes 200 to 300 words per call, inserts `[AFFILIATE_LINK]` placeholders where the editor will fill them later, and keeps a consistent voice. I found that asking for one full article in a single prompt produces repetitive, lower-quality output.
 
-**Stage 2: Tool Selection**
-Based on the extracted intent, this stage decided which tools to use. For a research task, it might select: web search for general information, academic database query for peer-reviewed papers, and possibly a calculator for any statistical data.
-
-**Stage 3: Execution**
-Each tool was invoked in sequence. The web search returned snippets and URLs; the database query returned abstracts and DOIs. I wrapped each invocation in error handling—if the web search timed out, the pipeline would flag it and move to the database query, potentially with modified search terms.
-
-**Stage 4: Deduplication and Synthesis**
-This stage took all the returned results, removed duplicates (same article found via different searches), and categorized them by relevance. It also extracted key findings into a structured format.
-
-**Stage 5: Report Generation**
-Finally, the pipeline generated a report using a language model, grounded in the synthesized findings. The prompt included instructions to cite sources and stay within the 2020 timeframe.
-
-The result was a system that could handle a wide variety of research queries without needing to be reprogrammed for each one. If a user asked about “2023” instead of “2020”, only the timeframe extraction and filtering logic needed adjustment.
-
-## Honest Limitations
-
-No pipeline is without trade-offs. The main limitation I’ve encountered is latency. Each added stage introduces additional processing time, and network calls to tools compound this. A five-stage pipeline might take several seconds to return an answer, whereas a monolithic approach might feel faster (initially).
-
-Another trade-off is the increased complexity of debugging. When a pipeline fails, the error might originate three stages back, but the user sees the failure at the end. I’ve found that adding tracing and logging at each stage is essential, but it does add overhead.
-
-Additionally, pipelines can become rigid if not designed with flexibility in mind. I’ve seen projects where the pipeline was so strictly defined that it couldn’t handle edge cases, leading to a poor user experience. The key is to design stages that are robust enough to handle unexpected inputs, or to include a “fallback” stage that gracefully degrades functionality.
-
-## Getting Started
-
-If you’re looking to implement an agent pipeline, I’d recommend starting small. Identify a single use case—perhaps a simple data retrieval and formatting task—and build a three-stage pipeline: fetch, process, output. Use simple functions or a lightweight framework to connect the stages.
-
-As you gain confidence, experiment with adding stages for validation, error handling, or conditional logic. Pay attention to the state passed between stages; keeping it minimal and well-structured will save headaches down the line.
-
-Remember, the goal of a pipeline isn’t just to chain tasks together—it’s to create a system that’s maintainable, debuggable, and adaptable. With careful design, an agent pipeline can transform a fragile, hard-coded assistant into a robust tool that handles a wide range of queries with minimal intervention.
+### Step 5: Build the editor agent
+The editor agent receives the full draft and checks:
+- Affiliate disclosure appears within the first 150 words
+- No more than three affiliate links per 1,000 words
+- Readability at roughly an eighth-grade level
+-
