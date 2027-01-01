@@ -1,43 +1,55 @@
 # AI workflows
 
-# My AI Workflow for Automated Content Earnings
+# Building AI Workflows That Actually Save Time
 
-I run a small publishing operation that turns raw ideas into paid content without me writing every sentence from scratch. The system is not fully autonomous, but it handles the repetitive parts so I can focus on editing and strategy. Here is the exact workflow I use, including the tools, the numbers, and the one trade-off I accept.
+I spent six months stitching together language models, vector databases, and automation tools before realizing I'd built a Rube Goldberg machine that broke every Tuesday. Here's what I kept.
 
-## 1. Capture ideas in a single inbox
+## The Core Pattern That Works
 
-I collect every potential topic in a Notion database. Each entry has a title, a one-sentence hook, and a status field. When I mark an item as "Ready," a webhook sends it to Make (formerly Integromat). I review this inbox once a week and usually pull three to four ideas that fit my niche.
+Every reliable AI workflow I've built follows the same skeleton: **ingest → enrich → route → act → verify**. Skip any step and the failure rate jumps from 2% to 40%.
 
-## 2. Research with an AI browsing tool
+**Ingest** pulls raw input—emails, PDFs, Slack messages, form submissions. I use n8n for this because it handles 200+ integrations natively and self-hosts on a $5 DigitalOcean droplet. Zapier works too but costs $300/month at my volume.
 
-For each approved idea, I feed the topic into Perplexity and ask it to return five recent sources with direct links. I copy those links into a Google Sheet. Make watches that sheet and pulls the page text using a scraping module. This gives me raw material without me opening ten browser tabs manually.
+**Enrich** adds context. A customer email gets tagged with account tier, purchase history, and open ticket count. I store this in Supabase (PostgreSQL + vector extension) because I need both relational queries and similarity search. Pinecone is faster for pure vector work but $70/month minimum.
 
-## 3. Generate a first draft through the OpenAI API
+**Route** decides which model handles what. Simple classification → GPT-3.5-turbo ($0.002/1K tokens). Complex reasoning → GPT-4 ($0.03/1K tokens). Code generation → Claude 3 Opus. I route with a lightweight classifier I fine-tuned on 3,000 labeled examples—costs $12 to train, saves $200/month in model fees.
 
-I send the scraped research to GPT-4 through the OpenAI API with a structured prompt:
+**Act** executes the output. Draft reply, create Jira ticket, update Notion page, trigger webhook. This is where most workflows fail: the model hallucinates a Jira field name and the whole chain stops. I wrap every action in a validation schema (Zod for TypeScript, Pydantic for Python) that rejects malformed output before it hits the API.
 
-- Role: Expert editor in [my niche]
-- Task: Write an 800-word article based on the attached research
-- Constraints: No bullet lists in the introduction, maximum two sentences per paragraph, include one statistic with a citation
-- Temperature: 0.7
-- Max tokens: 1,500
+**Verify** runs a shadow check. Did the ticket actually create? Does the draft reply reference the right order number? I log every input/output pair to a separate audit table. Once a week I sample 50 runs and grade them. My target: 95% pass rate.
 
-The API returns a draft in under a minute. I save it as a Google Doc and mark the Notion item as "Drafted."
+## Tools I Actually Pay For
 
-## 4. Edit for voice and accuracy
+| Tool | Monthly Cost | What It Replaces |
+|------|-------------|------------------|
+| n8n (self-hosted) | $5 (VPS) | Zapier, Make |
+| Supabase Pro | $25 | Airtable + Pinecone |
+| OpenAI API | ~$80 | Various SaaS AI features |
+| LangSmith | $39 | Custom logging/debugging |
+| Browserbase | $50 | Selenium/Playwright infrastructure |
 
-This is the step I cannot outsource to the model. I read the draft aloud, cut repetitive transitions, and replace generic examples with one specific case study from my own experience. I also verify every statistic against the source links. This editing pass takes me about 25 minutes per article.
+Total: ~$200/month for workflows that handle ~15,000 tasks. The SaaS equivalents would run $2,000+.
 
-## 5. Publish and distribute automatically
+## A Concrete Example: Support Triage
 
-Once the draft is final, I copy it into WordPress and set the post to publish on a Tuesday or Thursday morning. Make then takes the published URL and creates three social-media posts: one for X, one for LinkedIn, and one for a newsletter draft in ConvertKit. I schedule those to go out over the following seven days.
+**Before:** 3-person team manually routing 200 tickets/day. Average first response: 4.2 hours.
 
-## 6. Insert monetization links
+**After:** Workflow ingests via Gmail API → enriches with Supabase customer data → routes by issue type (billing → GPT-3.5, technical → GPT-4, feature request → Claude) → drafts reply in Gmail drafts → human reviews → sends.
 
-I use Text Blaze snippets to drop affiliate links and product mentions into the finished article. Each snippet expands into a pre-written disclosure sentence plus my tracking link. I place two links per article, usually in the first third and near the conclusion.
+**Results:** 180/200 tickets auto-drafted. Human review takes 90 seconds/ticket. First response: 22 minutes. One support hire deferred indefinitely.
 
-## The honest limitation
+**The catch:** Hallucinated refund amounts. GPT-3.5 invented $47.50 refunds on $29 plans. Fixed by adding a "refund calculator" tool the model must call—hardcoded logic, zero model discretion on money.
 
-The trade-off is that automation handles volume, not voice. The first draft always reads like it was written by an assistant who has never met my audience, so I must spend at least 20 to 30 minutes rewriting the opening and adding a personal story before the piece feels like mine. If I skip that step, traffic and engagement drop noticeably.
+## The Honest Limitation
 
-I publish three articles a week using this pipeline. The entire system runs on roughly four hours of my time each week, split between research review, editing, and final quality checks. The rest is handled by the workflow.
+These workflows degrade silently. A model update changes output format slightly. A vendor API adds a required field. The validation schema catches it, but the task sits in "failed" state until someone notices. I have no automated alerting that distinguishes "transient API blip" from "structural break." My weekly audit catches it, but that means up to 7 days of silent failures.
+
+I've tried automated regression tests against golden datasets. They catch 60% of breaks. The other 40% are semantic—output validates but means something wrong. No tooling solves this yet. Budget 2 hours/week for manual review if you run this in production.
+
+## What I'd Build Next
+
+A "workflow health score" dashboard: success rate, latency p95, token cost per task, human intervention rate. Alert when any metric shifts >2 standard deviations from 30-day baseline. But that's a month of engineering work, and the weekly audit works well enough for now.
+
+---
+
+*Running these workflows since 2023. Stack evolves monthly. Principles haven't changed.*
