@@ -1,37 +1,57 @@
 # AI tools for passive income
 
-# Building a Passive Income Loop with AI Tools
+# Building Passive Income with AI Tools: My Setup
 
-I used to think passive income meant setting up a system and walking away. The reality is closer to building a machine that needs oiling. I sell digital templates and short guides. AI handles the drafting, image generation, and email sequencing. I handle the strategy, editing, and customer support. It is not fully passive, but it is leveraged.
+I started using AI tools to build passive income because I was tired of trading hours for dollars. The goal was not to replace active work entirely, but to create assets that earn money while I sleep. Over time, I have assembled a repeatable system that uses AI for content creation, product development, and distribution.
 
-## The assets I create
+Here is how I do it, what I pay, and what actually returns money.
 
-I build two main types of products: Notion-style templates and PDF guides priced between $12 and $49.
+## 1. Niche content sites with AI writing
 
-For writing, I use an AI writing assistant to draft outlines and first drafts. I feed it a target audience, a problem, and a desired outcome. It returns a structure I can expand. I never publish raw output. I rewrite every section until the voice sounds like mine, because readers can tell when a piece was generated end-to-end without an editor.
+I run a small portfolio of niche websites. Each site targets a specific topic—personal finance tools, home organization, or outdoor gear—and earns through display ads and affiliate links.
 
-For visuals, I generate cover images and promotional graphics with an image generation tool. I describe the style I want—flat vector, muted colors, clean typography—and iterate on prompts until I have a usable set. I then assemble everything in Canva, export as PDF or PNG, and upload to Gumroad.
+My workflow:
 
-## The automation glue
+1. I find low-competition keywords using a standard SEO tool.
+2. I feed the keyword into an AI writing assistant and ask for a detailed outline.
+3. I expand the outline into a full draft, then rewrite the introduction and conclusion myself so the voice does not sound generic.
+4. I add affiliate links where they fit naturally and publish.
 
-The passive part comes from connecting the pieces so a sale happens while I am asleep.
+I publish two articles per week per site. Each article runs 800 to 1,200 words. A single site with 40 articles typically earns between $15 and $40 per month in ad revenue once it is indexed, with affiliate commissions adding another $20 to $100 depending on the niche. The AI writing tool costs roughly $30 to $50 per month across my accounts.
 
-1. A visitor lands on a landing page built in Carrd.
-2. They enter an email address to join a free newsletter.
-3. Make (or Zapier) adds that email to MailerLite and triggers a five-email welcome sequence.
-4. Email three in the sequence includes a link to a paid product.
-5. When someone buys, Gumroad delivers the file automatically and sends a receipt.
+The real passive part comes months later, when older articles continue to earn without new work. I only update them when rankings drop.
 
-I write the email sequence once. AI helps me draft variations for subject lines and follow-ups, but I approve every message before it goes live. The system runs on its own after that.
+## 2. Digital product templates
 
-## Traffic without constant content
+I sell digital templates on marketplaces like Gumroad and Etsy. These include budgeting spreadsheets, content calendars, and Notion workspaces.
 
-I do not post daily on social media. Instead, I publish one long-form article every two weeks on a niche topic related to my templates. AI helps me turn that article into three short social posts and a Pinterest pin. The long-form article keeps attracting search traffic months after publication, which feeds the email list without me touching it again.
+AI helps me in three places:
 
-## One honest limitation
+- Copywriting: I use an AI tool to write product descriptions, FAQ sections, and email sequences.
+- Structure: I ask the AI to outline what should be inside a template so I do not forget key sections.
+- Imagery: I generate cover images with an AI image generator so I do not need to hire a designer for every product.
 
-AI-generated drafts tend to sound generic unless you edit them heavily. If you publish unedited output, your emails and product pages will blend in with everyone else using the same tools. The trade-off is that you still need to spend time on voice, positioning, and customer support. AI multiplies your output; it does not replace judgment.
+I price most templates between $12 and $27. Once a product is listed, the marketplace handles delivery. I spend about five hours building a new template and then zero hours fulfilling orders. A small catalog of five products can generate $200 to $600 per month, though it takes time to build initial traffic.
 
-## What I would do first
+## 3. Faceless video content
 
-If I were starting over, I would pick one narrow problem—like a budget tracker for freelancers or a content calendar for indie makers—and build one template around it. I would use AI to write the copy and generate the graphics, set up a Gumroad page, connect a simple email sequence, and write one article that solves a piece of that problem. Everything else can be added later.
+I create short informational videos for platforms that support ad revenue and affiliate links. I do not appear on camera.
+
+My stack:
+
+- AI script generator for the video outline and narration text.
+- AI voiceover tool for realistic narration.
+- Stock footage and screen recordings for visuals.
+- Auto-caption tool for accessibility.
+
+Each video runs 8 to 12 minutes. I produce one per week. Revenue comes from platform ads and affiliate links in the description. A channel with consistent uploads can earn $2 to $8 per thousand views, but the income is back-loaded. The first few months often earn almost nothing.
+
+## 4. Automation glue
+
+I connect the pieces with no-code automation tools. When someone buys a template, an automation sends a welcome email, adds the customer to a spreadsheet, and tags them in my email marketing tool. When I publish a new article, an automation shares a summary to my social accounts.
+
+This removes manual follow-up work. I spend about one hour per week checking that automations are running, and the rest is hands-off.
+
+## Honest limitation
+
+AI can draft content quickly, but it cannot build trust. Readers and buyers still want a human perspective, especially for product recommendations. I have found that fully AI-generated pages without personal editing earn significantly less than pages where I add my own
