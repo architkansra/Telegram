@@ -1,35 +1,32 @@
 # Automation merch quote
 
-# Automating Quote Merch: My Pinterest Pin System
+# How I Run an Automated Merch Quote System Using Pinterest Design Pins
 
-I started selling quote merch because I did not want to hold inventory or ship packages myself. The problem was that designing every shirt, tote, and mug by hand ate up my entire week. I built a system that turns a spreadsheet of quotes into Pinterest-ready product pins in a single afternoon, and I still use it months later.
+I sell quote-based merchandise on autopilot. The setup is simple: I design a Pinterest pin, link it to a print-on-demand product, and let the system handle fulfillment. I don’t touch inventory, packing, or shipping.
 
-## 1. Build the quote spreadsheet
+Here is the exact workflow I use.
 
-I keep a Google Sheet with three columns: quote, author, and niche. I only use quotes I wrote myself or quotes in the public domain to avoid copyright strikes. For a first batch, I aim for 50 to 100 rows. I group them by niche—fitness, parenting, coffee, or remote work—because Pinterest performs better when pins stay within a clear topic.
+## 1. Build a quote library
+I keep a spreadsheet of short quotes—usually under 10 words—organized by niche. Examples include stoic reminders, fitness motivation, and parenting humor. Short text reads better on a mobile pin and leaves room for clean design.
 
-## 2. Bulk-generate the designs
+## 2. Design the Pinterest pin
+I use Canva for every pin. Pinterest performs best with vertical 2:3 images, so I set the canvas to 1000 x 1500 pixels. The quote goes front and center in a bold sans-serif font. I keep the background muted so the text pops, and I add a small logo or watermark in one corner. I avoid clutter. If the quote isn’t readable at thumbnail size, the design fails.
 
-I use Canva Pro with the Bulk Create feature. I set up a Pinterest pin template at 1000 by 1500 pixels, add a text box for the quote and a smaller one for the author, then connect the spreadsheet fields to those text boxes. Canva generates all 50 or 100 designs at once. I use one consistent font pairing—usually Montserrat for the quote and Playfair Display for the author—so the whole collection looks like one brand.
+## 3. Set up print-on-demand
+I upload the design to Printful (Printify works the same way). I typically start with a unisex cotton tee that costs around $12 to produce. I list it at $24 to $28. When a customer buys, Printful prints the shirt and ships it directly. No inventory sits in my home.
 
-I export the batch as PNG files at 300 DPI. That same file works for both the product listing and the Pinterest pin, which saves me from resizing everything twice.
+## 4. Connect to a sales channel
+I link the product to an Etsy or Shopify listing. The listing pulls the same image and quote text from the pin so the customer sees a consistent experience from click to checkout.
 
-## 3. Create mockups for Pinterest
+## 5. Publish the pin
+I create a new pin on Pinterest and set the destination URL to the product listing. The description includes plain-language keywords like “minimalist quote t-shirt” or “funny mom gift shirt.” I save the pin to a board dedicated to that niche. Pinterest indexes the pin, and over time it surfaces in search and home feeds.
 
-A plain quote on a white background does not sell. I drop the designs into mockup templates on tees, canvas totes, and ceramic mugs. Canva has built-in smart mockups, but I also use Placeit for lifestyle scenes where a person is wearing the shirt. I save the mockup images in folders by niche so I can pin them to the right Pinterest board later.
+## Numbers I track
+- Pin click-through rate: I aim for 0.5% to 1% on cold traffic.
+- Conversion: roughly 2% to 4% of people who click through end up buying.
+- Profit per shirt: about $8 to $12 after base cost, platform fees, and shipping.
 
-## 4. Publish to print-on-demand
+## The honest limitation
+The margin per item is thin. One quote tee will not replace a salary. You need dozens of designs across multiple niches, plus a steady flow of pins, before the system generates meaningful income. There is also a lag: Pinterest can take weeks to surface a new pin, so you do not see immediate sales after publishing.
 
-I connect my store—usually Etsy or Shopify—to a print-on-demand provider like Printful. I upload the design, pick the products, set the price, and write the listing. When someone buys, the provider prints and ships the order automatically. I do not touch inventory or shipping.
-
-My typical markup lands profit around $8 to $12 per shirt after the base cost and platform fees. It is not a get-rich-quick number, but it repeats without my daily involvement.
-
-## 5. Pin to Pinterest
-
-I create a vertical pin using the mockup image. The pin title includes the niche keyword plus "quote shirt" or "funny mug." The description repeats the main keyword naturally and links directly to the product page. I pin to a themed board, not a generic one, and I space the pins out over a few days instead of dumping them all at once.
-
-Pinterest acts as a search engine here, so a well-keyworded pin can keep bringing traffic long after I publish it.
-
-## The honest trade-off
-
-The biggest downside is margin. Because print-on-demand handles fulfillment, the base cost per item is high, so I cannot compete on price with bulk printers. I make up for it in volume and time saved, not in high profit per sale. If you are looking for $50 profit per shirt, this model will disappoint you. If you want a system that runs while you sleep, it works.
+If you treat it as a volume game with evergreen designs, the automation handles the rest while you focus on making better pins.
