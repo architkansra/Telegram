@@ -1,63 +1,53 @@
 # Automation merch quote
 
-# Automating Merch Quote Generation for Print‑on‑Demand Stores  
+# How I Automate Quote Merch Designs for Pinterest
 
-I run a small print‑on‑demand shop and used to spend hours manually copying product specs into a spreadsheet, then emailing the customer a price. After a few weeks of trial and error I built a fully automated quote pipeline that now spits out a complete, branded quote in under five seconds per request. Below is the exact stack, the step‑by‑step flow, the numbers I see in production, and the one trade‑off I still live with.
+I started automating quote merch after I spent three weekends designing pins by hand and selling almost nothing. The bottleneck was not the ideas; it was the production. I needed a system that could turn a list of phrases into print-ready products and Pinterest assets without rebuilding everything from scratch each time.
 
----
+Here is the exact workflow I use, with the tools and numbers I track.
 
-## Tools I Use  
+## 1. Build a quote bank before you open a design file
 
-| Component | Why I Chose It | Key Settings |
-|-----------|----------------|--------------|
-| **Google Forms** | Free, no‑code front end for customers to submit design ideas, quantities, and shipping zip. | Required fields: product type, size, color, quantity, zip code. |
-| **Google Sheets** | Acts as the central log and staging table. | One sheet “Raw Requests”, one sheet “Quotes Ready”. |
-| **Zapier (or Make)** | Connects Forms → Sheets → API without writing server code. | Two Zaps: *Form → Sheet* (instant), *Sheet → Printful API* (trigger on new row). |
-| **Printful API (v2)** | Returns real‑time base price, variant SKU, and mockup URL. | API key stored in Zapier’s “Secret” store; rate limit 60 calls/minute. |
-| **Google Docs + Apps Script** | Generates a polished PDF quote with logo, line items, and terms. | Template uses `{{placeholders}}` replaced by script. |
-| **Gmail API (via Zapier)** | Sends the PDF to the customer automatically. | Uses a dedicated “quotes@” address for reply tracking. |
+I keep a spreadsheet with three columns: quote text, attribution status, and niche. I aim for 100 quotes per niche before I start designing. I source from public domain texts, original copy I write myself, or phrases I license. I never pull random quotes from social media and assume they are free to use.
 
----
+Each niche gets its own folder. Examples I have run include gardening, shift work, and home office setups. I limit each batch to two font pairings and one color palette so the whole collection looks like a brand instead of a scrapbook.
 
-## Step‑by‑Step Workflow  
+## 2. Set up one master template
 
-1. **Customer submits a request** – The Google Form validates required fields and writes a row to *Raw Requests* (timestamp, form ID, all answers).  
-2. **Zapier picks up the new row** – A “New Spreadsheet Row” trigger fires instantly.  
-3. **Build the Printful payload** – A **Code by Zapier** step (JavaScript) maps form fields to the Printful `POST /quotes` endpoint:  
-   ```js
-   return {
-     external_id: `quote-${$inputData.rowId}`,
-     items: [{
-       variant_id: $inputData.variantId,   // looked up from a static variant‑map sheet
-       quantity: parseInt($inputData.qty, 10),
-       files: [{ url: $inputData.designUrl }]
-     }],
-     shipping: {
-       address: { zip: $inputData.zip, country: "US" }
-     }
-   };
-   ```  
-4. **Call Printful** – Zapier’s **Webhooks** action sends the payload. The response includes `price`, `currency`, `shipping_rate`, and a `mockup_url`.  
-5. **Write results back to Sheets** – A second **Google Sheets** action updates the *Quotes Ready* sheet with the returned numbers and the mockup link.  
-6. **Generate PDF** – An **Apps Script** bound to the *Quotes Ready* sheet runs on edit: it copies a Google Docs template, replaces `{{customer_name}}`, `{{product}}`, `{{price}}`, `{{shipping}}`, `{{mockup}}`, then exports a PDF to Drive.  
-7. **Email the quote** – Zapier’s **Gmail** action attaches the PDF and sends it from `quotes@myshop.com` with a short, branded message.  
-8. **Log & follow‑up** – The same row gets a “sent” timestamp; a daily filter in Sheets shows any quotes older than 48 h without a reply, so I can nudge manually.
+I design in Canva using a single master template sized at 4500 by 5400 pixels. That covers the largest print-on-demand product I sell, usually a unisex tee or a tote bag. I set up:
 
----
+- One text box for the quote, locked to a specific font and size range
+- One background layer that can be swapped in seconds
+- One small logo or signature mark in the corner
 
-## Numbers That Matter  
+I duplicate this file 50 times at a time. Each duplicate gets one quote from the spreadsheet. I export the finished designs as transparent PNGs at 300 DPI.
 
-| Metric | Current Value | How I Measured It |
-|--------|---------------|-------------------|
-| **Average end‑to‑end latency** | 4.2 seconds (Form → PDF in inbox) | Zapier task history timestamps |
-| **Quotes processed per hour** | ~150 (peak) | Sheets row count / hour during a promo |
-| **Printful API success rate** | 99.3 % | Zapier “Errored” vs “Success” counts |
-| **PDF generation time** | 0.7 seconds per quote | Apps Script execution logs |
-| **Monthly API cost** | $0 (Printful free tier) + $19.99 Zapier Starter | Billing dashboards |
-| **Manual intervention needed** | 1–2 % (edge‑case variants, international shipping) | Manual review queue in Sheets |
+## 3. Create Pinterest pins from the same files
 
----
+For Pinterest, I do not redesign from scratch. I take the same 4500 by 5400 design and crop it to three standard sizes:
 
-## The Trade‑off  
+- Standard pin: 1000 by 1500 pixels
+- Long pin: 1000 by 2100 pixels
+- Square pin: 1000 by 1000 pixels
 
-**Rate‑limit ceiling** – Printful caps the quote endpoint at 60 requests per minute. During a flash sale I hit that ceiling and Zapier started queuing tasks, adding up to 30 seconds of extra latency per quote. The workaround is a simple **throttle step** (Zapier’s “Delay” action set to 1 second) which smooths the flow but adds a tiny constant overhead. If you expect >3,60
+I add a short headline above the design in the pin image itself, usually three to five words that restate the quote’s benefit. I keep the file under 10 megabytes so it uploads quickly.
+
+I make three pins per product. One shows the product mockup flat. One shows the quote text large over a lifestyle background. One is a close-up of the fabric or material texture.
+
+## 4. Connect the store to Pinterest
+
+I use Printful or Printify for fulfillment and connect the store to Etsy or Shopify. When a new product publishes, I manually create the matching Pinterest pin and link it directly to the product page. I do not rely on auto-import because the auto-generated pin usually pulls the wrong crop and the wrong description.
+
+I write each pin description as one sentence that includes the niche and the product type, followed by two or three relevant keywords. I do not stuff hashtags.
+
+## 5. Schedule in batches
+
+I upload pins to Tailwind and schedule them at intervals. I space pins for the same product at least seven days apart. I schedule no more than 15 pins per day per board. I use five to seven boards per niche, mixing product pins with quote-only inspiration pins.
+
+## Honest limitation
+
+Automation speeds up production, but it does not fix bad quote selection. If the phrase does not connect with a specific buyer identity, no amount of pin scheduling will move inventory. I have deleted entire batches of 50 designs because the quotes were too generic. The upfront time spent researching niches and testing quote language is still unavoidable.
+
+## The checklist I run before publishing
+
+- Quote checked
