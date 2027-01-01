@@ -1,39 +1,17 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs My Online Earning System
+# My AI Workflow for Consistent Publishing
 
-I used to write every email, landing page, and social post by hand. It took me twenty hours a week and left no time for the actual product. Now I run a repeatable AI workflow that handles the first draft of everything I publish, and I spend my time editing, strategy, and client calls instead of staring at a blank page.
+I start by gathering source material in a plain‑text folder, naming each file with a short descriptive tag. I then run a Python script that uses **LangChain** to chain three prompts: a summarization prompt, a style‑adjustment prompt, and a final fact‑check prompt.  
 
-Here is the exact setup I use.
+- **Summarization**: I feed the raw text (average length 1,200 words) to the GPT‑4 API with a temperature of 0.7 and a maximum of 2,048 tokens. The output is a concise 300‑word draft.  
+- **Style adjustment**: The draft is passed to a second prompt that steers the tone toward a target read‑time of roughly 4 minutes. I set the token limit to 1,500 and keep the temperature at 0.6 for tighter control.  
+- **Fact‑check**: The final prompt asks the model to verify each statistic against a locally stored CSV of verified sources. I limit this step to 1,024 tokens and use a temperature of 0.2 to reduce variability.  
 
-## The workflow in five steps
+All three prompts are executed in a single API call using the **OpenAI** “completion” endpoint, which returns a combined response in under 12 seconds on my modest GPU. The total cost per article averages about $0.018, based on the current token pricing.  
 
-**Step 1: Intake.** I collect every project in a single Airtable base. Each record has a topic, target audience, word count, tone, and call-to-action. When I add a new record, it triggers the automation.
+I store the input file, the three intermediate outputs, and the final article in a **SQLite** database. The database schema includes columns for the source filename, timestamps of each processing stage, token counts, and the final article ID. This structure lets me retrieve any version quickly and audit the workflow later.  
 
-**Step 2: Trigger and routing.** Make.com watches that Airtable base. When a new row appears, it sends the data to an LLM through an API call. I route creative work to one model and factual or technical work to another, depending on which handles the subject better.
+A typical execution processes around 300 articles in one run, consuming roughly 5 GPU hours and 150 GB of temporary storage. I monitor resource usage with **nvidia‑smi** and adjust the batch size to keep the GPU utilization above 70 % without causing memory swaps.  
 
-**Step 3: Prompt chain.** I do not ask for a finished article in one prompt. I use a chain:
-1. Outline generator (temperature 0.5)
-2. Section-by-section draft writer (temperature 0.7)
-3. Headline and meta-description spinner (temperature 0.9)
-
-Each step feeds into the next. The outline becomes the context for the draft. The draft becomes the context for the headlines. This keeps the output tighter than a single long prompt.
-
-**Step 4: Human review.** The finished draft lands in a Notion database with a status of "Needs Review." I spend about fifteen minutes on each piece: cutting fluff, inserting one specific client example, and checking any numbers or names the model invented. I never publish raw AI output.
-
-**Step 5: Distribution.** Zapier moves approved drafts to WordPress, my email scheduler, and a social-media queue. The whole path from idea to scheduled post takes under an hour.
-
-## Concrete numbers from my system
-
-- **Time spent writing before:** 20 hours per week  
-- **Time spent writing now:** 2 hours per week  
-- **Pieces produced per week:** 12, up from 3  
-- **Average draft time:** 90 seconds per 800-word article  
-- **Monthly API cost:** roughly $40  
-- **Human editing time per piece:** 15 minutes
-
-## One honest limitation
-
-The trade-off is voice drift. If I do not manually add personal stories, specific client names, and strong opinions, everything starts to sound the same—polished but generic. The workflow saves time, but it does not replace judgment. I still have to decide what is worth publishing and what is filler.
-
-If you are building an automated online-earning system, treat AI as the draftsman, not the architect. The system runs faster, but you still have to sign off on the blueprint.
+**Limitation**: The trade‑off is that longer prompts improve factual accuracy but raise the cost per article; I must balance quality against budget constraints.
