@@ -1,54 +1,40 @@
 # Automation side hustles
 
-# Automation Side Hustles: What I Actually Build and Charge
+# How I Run Automation Side Hustles Without Hiring Anyone
 
-I started charging for automation work after I built a script that moved form submissions from a client's website into their accounting software. The job took me four hours. I billed $600. That was the moment I stopped treating automation as a hobby and started treating it as a service.
+I automate repetitive work for small businesses and keep the margin. No employees, no office. Just a few connected tools and a rule: if I do something twice by hand, I build a workflow for it.
 
-An automation side hustle is simple: find a task a business does manually, connect the tools they already use, and charge for the time you save them. You do not need to build a SaaS product. You do not need venture funding. You need one repeatable workflow and one client who hates copying data between spreadsheets.
+## The stack I actually use
 
-## The stack I use
+- **Make** for multi-step logic and data transformation. I started on the $9 per month plan.
+- **Airtable** as a lightweight database for client records and job queues.
+- **Zapier** for simple one-to-one connections when setup speed matters more than cost.
+- **Gmail** and **Slack** for alerts when a workflow breaks.
+- **Stripe** for collecting payments from clients.
 
-I keep my toolbox small. Most client work comes down to four tools:
+Total monthly tool spend across my side hustles is usually under $100, depending on how many active workflows I am running.
 
-- **Make** (formerly Integromat) for visual workflows between apps
-- **Zapier** for quick one-off zaps when the client already pays for it
-- **Airtable** as a lightweight database when the client has no backend
-- **Python** with `requests` and `BeautifulSoup` for anything the no-code tools cannot handle
+## Side hustle one: Lead enrichment and CRM entry
 
-I also use Google Apps Script when the client lives entirely inside Google Workspace. It is free, it runs on Google's servers, and it is easy to hand off.
+A client exports new website inquiries as a CSV. I built a workflow that watches a Google Drive folder, pulls each row, runs the email through a verification service, and creates a record in their CRM if the address is valid. Invalid rows go into a separate Airtable base for manual review.
 
-## Three service models that repeat
+I charge $200 for the initial setup and $150 per month for upkeep. The workflow runs in about four minutes per batch. I spend roughly twenty minutes a week checking error logs and restarting failed records.
 
-I have sold the same three builds to different clients in different industries. The specifics change, the shape does not.
+## Side hustle two: Content distribution
 
-### Model 1: Lead capture to CRM or spreadsheet
-A business collects leads through Typeform, Tally, or a WordPress contact form. Someone manually copies each lead into a CRM or Google Sheet. I build a workflow that captures the submission, enriches it with a lookup, and appends it to the destination.
+When a client publishes a blog post, an automation grabs the RSS item, formats a summary, and posts it to their social accounts with a tracking link. It also sends a Slack message to the client so they know the post went live.
 
-Typical build time: 2 to 5 hours  
-Typical charge: $350 to $800 flat, plus $50 to $150 per month for monitoring and minor fixes
+I charge a flat $300 setup fee per client plus $75 per month to monitor the connections. The hardest part is not the automation; it is writing the summary templates so the posts do not sound robotic.
 
-### Model 2: Weekly report aggregation
-A team pulls numbers from Shopify, Stripe, and Facebook Ads every Monday morning to paste into a slide deck. I build a scheduled scenario that pulls the data, formats it in Airtable, and emails a PDF or a link.
+## How I start a new automation side hustle
 
-Typical build time: 6 to 12 hours  
-Typical charge: $900 to $1,800 flat, plus optional monthly retainer
+1. Find a task a business owner does manually at least once a week.
+2. Record a video of them doing it so you see every click and copy-paste.
+3. Map the trigger (new row, new email, new file) and the final action.
+4. Build the workflow in Make or Zapier using your own dummy data first.
+5. Run it live for two weeks while you check the error logs daily.
+6. Sell the outcome, not the tool. Clients care about saved hours, not whether you used Make or Zapier.
 
-### Model 3: E-commerce order routing
-An online store receives orders on one platform but fulfills them through a separate warehouse or 3PL. I build a flow that pushes new orders to the fulfillment system and sends the customer a shipping notification.
+## The honest limitation
 
-Typical build time: 8 to 15 hours  
-Typical charge: $1,200 to $2,500 flat
-
-## How I find the first client
-
-I do not post on job boards and compete on price. I look for businesses that are already paying for software but not using it together. A local cleaning company using Jobber and QuickBooks. A creator using Gumroad and ConvertKit. A real estate agent using a lead form and a spreadsheet.
-
-I send a short message:
-
-> I noticed you use [Tool A] and [Tool B]. I build automations that move data between them so your team stops copying and pasting. I can show you a 10-minute demo of what that looks like for your exact setup.
-
-If they reply, I record a Loom video walking through their current manual process and what the automated version would do. I do not give away free builds. I sell the demo, then I sell the implementation.
-
-## A starter project you can build this weekend
-
-Pick one manual task you or someone you know does every week. Write down every click, every copy-paste, and every file move
+Automation side hustles break. APIs change, authentication tokens expire, and a client will upload a malformed CSV at midnight. Because there is no team, you are the support desk, the developer, and the account manager. The profit is high only if you can tolerate fixing broken workflows on your own schedule.
