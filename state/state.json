@@ -98,12 +98,11 @@
   "last_commit": "d50c219cc0598532441209409e9a3d4d37ecc439",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "scout op kashvi breakup",
+    "topic": "women&apos;s super smash",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -224,7 +223,8 @@
     "tell-hn-travis-ci-shutting-down-by-july-2027": 1798845182.6080923,
     "the-frustrations-of-show-hn-in-the-ai-age": 1798845851.4493132,
     "newer-claude-seems-more-willing-to-implement-user-tracking": 1798846046.3925033,
-    "scout-op-kashvi-breakup": 1798846621.7576385
+    "scout-op-kashvi-breakup": 1798846621.7576385,
+    "women-apos-s-super-smash": 1798846707.494525
   },
   "warmup": {
     "last_run": "2027-01-01 23:33",
