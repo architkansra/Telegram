@@ -1,36 +1,75 @@
 # AI workflows
 
-# The AI Workflow That Runs My Online Earnings
+# How I Built an AI Workflow That Actually Saves Me 15 Hours a Week
 
-I built an automated content pipeline that handles client requests from intake to delivery without me touching each order. It generates roughly $4,200 per month, and I spend about five hours a week on oversight instead of doing the production work myself.
+I've been automating parts of my content operation for three years. Most "AI workflow" articles show you a diagram with five tools connected by arrows and call it a day. That's not a workflow. That's a wish list.
 
-Here is how the workflow is put together, step by step.
+Here's what I actually use, where it breaks, and the one thing nobody tells you about maintenance.
 
-## Step 1: Intake and routing
+## The Stack That Stuck
 
-Clients fill out a short form with their topic, word count, tone, and target audience. The form feeds into Make.com, which watches for new submissions. When a submission arrives, Make creates a record in Airtable with a status of "Pending" and triggers the next scenario. This removes manual copy-pasting and ensures no request gets lost in an inbox.
+After burning through $2,400 on tools I abandoned, my production line settled on four pieces:
 
-## Step 2: Research and brief generation
+**Obsidian** for capture and structuring. I use the Dataview plugin to query notes by tag, status, and word count. My "ready to draft" query pulls 12–18 articles at any moment.
 
-Make sends the form data to the OpenAI API with a prompt that instructs the model to produce a content brief: working title, target keywords, outline with H2 and H3 headings, and a list of source angles to cover. I keep the prompt under 300 words so it runs quickly and cheaply. The brief lands back in the Airtable record, where I glance at it for five seconds before moving on.
+**Claude (Opus)** for first drafts. I feed it a structured prompt with: target audience, angle, three required examples, word count range, and my voice guide (a 400-word sample of my previous writing). Cost: ~$0.80 per 2,000-word draft.
 
-## Step 3: Draft production
+**Notion** for editorial calendar and client handoff. Custom properties: stage, target keyword, internal links needed, fact-check status, publish deadline. Kanban view moves cards from "Outline" → "Draft" → "Edit" → "Approved" → "Scheduled."
 
-Once I mark a record as "Approved," a second Make scenario sends the brief to a different OpenAI prompt that writes the full draft. I use a temperature setting of 0.7 so the output stays creative but predictable. The draft saves as a Google Doc in a client-specific folder, and the client receives an email with a view-only link.
+**Zapier** connects the gaps. When a Notion card hits "Approved," it pushes to Webflow CMS, adds internal links via API, and notifies Slack. Three zaps, 14 steps total. Runs ~$29/month on the Professional plan.
 
-## Step 4: Delivery and payment
+## The Prompt Template That Works
 
-The same scenario that creates the Google Doc also generates a Stripe invoice for the agreed rate—usually $95 to $125 per piece—and emails it to the client. When payment clears, Airtable updates the status to "Paid" and the workflow is complete.
+I don't improvise prompts. I use a template stored in Obsidian, duplicated per article:
 
-## The numbers behind it
+```
+Role: Senior B2B technology writer with 10 years covering dev tools and infrastructure
+Audience: Engineering managers at 50–500 person companies
+Angle: [One specific argument this piece makes]
+Required examples: [3 concrete scenarios with company names anonymized]
+Word count: 1,800–2,200
+Voice guide: [Paste 400-word sample]
+Constraints: No hedging language. No "in today's world." Use active verbs. One metaphor maximum.
+Output: Markdown with H2/H3 structure, bullet points where appropriate
+```
 
-- Monthly tool stack cost: $89 (Make, Airtable, OpenAI API usage, Stripe fees)
-- Initial setup time: roughly 14 hours across two weekends
-- Average output: 40 pieces per month
-- My active involvement: one quick review per brief and a final read of each draft before delivery
+This produces a usable first draft 70% of the time. The other 30% needs structural surgery—wrong angle, missing the audience, or hallucinating a statistic.
 
-## The honest limitation
+## Where the Time Actually Goes
 
-I cannot fully walk away from this system. The AI occasionally invents statistics, misattributes quotes, or drifts off the requested tone. If I skip my review step, clients notice. The trade-off is that I traded upfront setup time and permanent light oversight for a workflow that produces income while I am not actively writing.
+People assume AI eliminates writing. It doesn't. It shifts the bottleneck.
 
-If you are building something similar, start with one repeatable service, automate the intake first, and only add AI generation once the manual process is boring and predictable.
+| Task | Before AI | After AI |
+|------|-----------|----------|
+| Research & outline | 3 hrs | 45 min |
+| First draft | 4 hrs | 20 min (prompt + generate) |
+| Fact-check & correction | 1 hr | 2.5 hrs |
+| Editing for voice | 2 hrs | 1.5 hrs |
+| Formatting & CMS | 1 hr | 15 min |
+| **Total** | **11 hrs** | **~5.5 hrs** |
+
+Fact-checking *increased* because Claude invents plausible-sounding API endpoints, depreciation schedules, and case study metrics. I now keep a "verified snippets" database in Notion—real numbers, real quotes, real URLs—that I paste into prompts as context. Cuts hallucination rate from ~40% to ~12%.
+
+## The Limitation Nobody Mentions
+
+**Prompt rot.**
+
+Three months ago, my voice guide produced drafts that sounded like me. Today, they sound like a generic LinkedIn thought-leadership post. The model updated. My writing evolved. The prompt didn't.
+
+I rewrite the voice guide sample every 6–8 weeks. I add new "negative constraints" when I catch new tics ("stop using 'delve'"). I version-control prompts in a Git repo with commit messages like "v3.2 — removed 'landscape' ban, added 'no rhetorical questions' rule."
+
+If you don't treat prompts like code—versioned, tested, documented—they decay. The workflow becomes a liability.
+
+## One Concrete Test Before You Build
+
+Don't start with tools. Start with one article type you write repeatedly. Run it through this cycle manually three times:
+
+1. Time every step with a stopwatch
+2. Note exactly where you hesitate, re-read, or fix the same error
+3. Ask: "Could a structured prompt + tool X handle this specific step?"
+
+If the answer is yes for 60%+ of your time, build the workflow. If not, you're automating the wrong thing.
+
+---
+
+*Currently running this system for 4 clients + 2 personal sites. Total monthly tool cost: $147. Time saved vs. manual: ~60 hours. Most expensive mistake: paying for Jasper for 8 months before realizing I only needed better prompts for Claude.*
