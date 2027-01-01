@@ -2,46 +2,45 @@
 
 # Building Agent Pipelines for Automated Online Earnings
 
-I stopped building one-off AI prompts and started chaining them together. The difference is that a single prompt gives you one result, while an agent pipeline gives you a repeatable production line. In my setup, each agent handles one narrow job, passes structured data to the next agent, and never sees the full picture. That compartmentalization is what makes the system stable enough to run without daily supervision.
+The first agent pipeline I built cost me $47 in API fees and earned nothing. The second pipeline paid for those fees and then some.
 
-## What an agent pipeline looks like in practice
+An agent pipeline is a chain of autonomous steps where each step hands its output to the next. Unlike a single prompt that writes one article, a pipeline splits the work: one agent finds the topic, another researches it, a third drafts, a fourth edits, and a fifth publishes. I run mine to support affiliate content and digital product sales on WordPress sites.
 
-An agent pipeline is a sequence of autonomous steps where the output of one agent becomes the input of the next. I use this for niche-site outreach and affiliate offer placement. The pipeline starts with a trigger—usually a new entry in a spreadsheet or a fresh item in a feed—and ends with a published message, a drafted email, or a logged task.
+Here is how I structure them, the tools I use, and where they break down.
 
-Here is the four-agent chain I run:
+## The pipeline I run
 
-**Agent 1: Intake.**  
-Reads a target URL or RSS item. Extracts the site name, niche category, contact email, and a one-sentence summary. Outputs a JSON object. If the email field is empty, the pipeline stops and flags the row for manual review.
+My standard pipeline has five stages. It starts with a keyword or product idea and ends with a published WordPress post that includes monetization links.
 
-**Agent 2: Qualification.**  
-Scores the prospect from 0 to 100 based on rules I hard-coded: domain age, presence of a monetization page, content freshness, and topic fit. Anything below 70 is rejected. Qualified leads move forward; rejected leads are archived with a reason code.
+**Stage 1: Trigger**
+I use n8n as the orchestration layer. A manual trigger or a scheduled watch on a Google Sheet row starts the run. The sheet contains a niche, a seed keyword, and a target affiliate program.
 
-**Agent 3: Message drafting.**  
-Receives the qualified JSON and writes a short outreach message. It pulls three variables: the prospect’s first name (if available), their niche, and one specific observation from Agent 1’s summary. The output is plain text under 120 words, no placeholders left blank.
+**Stage 2: Research agent**
+The first agent calls Serper.dev to pull the top search results for the seed keyword. It extracts titles, URLs, and snippets, then summarizes what the top three pages cover and where they leave gaps. Output: a brief with three underserved angles.
 
-**Agent 4: Delivery.**  
-Sends the message through an email API or appends it to a queue in Airtable for manual approval. It logs the timestamp, the agent version used, and whether the send succeeded.
+**Stage 3: Writing agent**
+A second agent receives the brief and drafts a 1,200- to 1,800-word post. I prompt it to write in a first-person practitioner voice, include one concrete example per section, and avoid generic introductions. It outputs raw Markdown.
 
-I orchestrate this with n8n, but Make or a custom Python script works the same way. The language models I use are split by task: a fast, inexpensive model for classification in Agent 2, and a stronger model for writing in Agent 3.
+**Stage 4: Review agent**
+A third agent checks the draft against a rubric: no unsupported claims, at least two internal link opportunities, natural placement for one affiliate link, and a clear call to action. If it fails, it sends the draft back to the writing agent with specific notes. I allow two revision loops before it proceeds anyway.
 
-## The numbers I track
+**Stage 5: Publishing agent**
+The final agent pushes the approved Markdown to WordPress via the REST API, sets the category and tags, creates a featured image placeholder, and schedules the post. It also logs the post URL and expected affiliate link in Airtable.
 
-- **Cost per full pipeline run:** under $0.05 in API fees.
-- **Volume:** roughly 100 prospects per day without manual intervention.
-- **Pass rate:** about 30 percent make it from Agent 1 to Agent 4.
-- **Reply rate:** between 2 and 5 percent, depending on the niche.
+## Specific tools and numbers
 
-Those figures are not promises. They are what I see when the prompts are stable and the data sources are clean.
+- **Orchestration:** n8n self-hosted on a $6/month VPS.
+- **LLM:** OpenAI API, gpt-4o-mini for drafting and review; costs about $0.012 to $0.03 per pipeline run depending on length.
+- **Search:** Serper.dev, roughly $0.001 per search.
+- **CMS:** WordPress with the REST API enabled and application passwords for authentication.
+- **Tracking:** Airtable base with columns for keyword, post URL, publication date, clicks, and earnings.
 
-## Error handling and human checkpoints
+A full pipeline run takes about four to seven minutes. I typically run 10 to 15 per week across three sites. At current token prices, each run costs under $0.05 in API fees, not counting the VPS and search API.
 
-Pipelines break when an agent hallucinates a missing field or returns malformed JSON. I handle this with two rules:
+## Where I place the earning logic
 
-1. **Schema validation between agents.** If Agent 2 does not return a score between 0 and 100, the pipeline halts and sends me an alert instead of passing garbage to Agent 3.
-2. **Human-in-the-middle for high-value targets.** If a prospect meets a revenue threshold I set, Agent 4 does not send automatically. It drafts the message and waits for my approval.
+The pipeline does not just publish content. Before the publishing agent fires, a separate logic block checks whether the target niche has an active affiliate program in my approved list (ShareASale, Amazon Associates, or a direct partner). If yes, the writing agent is instructed to weave in one affiliate link naturally. If no, the pipeline still publishes but flags the row in Airtable for manual review so I can decide whether to add a digital product banner instead.
 
-I review the logs once a week to catch drift. Prompts that worked last month can silently degrade when the underlying model changes, so I treat the pipeline instructions as code that needs version control.
+I track earnings per pipeline rather than per post. One pipeline that targets a high-intent software review keyword has historically outperformed broad informational pipelines by about 3:1 in affiliate clicks, even with lower traffic.
 
-## The honest limitation
-
-The biggest trade-off is observability. When a single prompt fails, you know exactly why. When a four-agent pipeline fails, the error can live in any one of the steps, and the symptom often shows up two agents downstream. Debugging
+##
