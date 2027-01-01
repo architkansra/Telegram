@@ -1,61 +1,42 @@
 # Content automation
 
-# How I Automate 80% of My Content Pipeline Without Losing the Human Element
+# How I Automate Content for My WordPress Sites
 
-I used to spend 15 hours a week just on content operations. Now it's closer to three. The difference isn't AI writing my posts—it's a system that handles everything *around* the writing.
+I run four niche WordPress sites that earn through affiliate links and display ads. I do not write every post by hand. Instead, I use a content automation pipeline that moves a topic from a spreadsheet to a scheduled draft with almost no manual typing.
 
-Here's the actual setup.
+Here is the exact setup I use, the numbers behind it, and the one trade-off I cannot ignore.
 
-## The Stack That Runs Itself
+## The stack
 
-**Airtable** is the backbone. Every content idea, assignment, draft, review, and publish date lives in one base. I have 12 views filtered by status, platform, assignee, and due date. No spreadsheets, no Notion databases that drift out of sync.
+- **Google Sheets** — holds my topic queue, target keywords, and affiliate merchant names.
+- **Make** — watches the sheet and moves data between apps.
+- **OpenAI API** — writes the first draft based on a prompt I control.
+- **WordPress** — receives the draft and schedules publication.
+- **Unsplash** — supplies a featured image via direct URL.
 
-**Make (formerly Integromat)** connects Airtable to everything else. When a record moves to "Approved," Make:
-- Creates the WordPress draft with categories, tags, and featured image placeholder
-- Pushes the meta description to Yoast via API
-- Schedules the social variants in Buffer
-- Notifies the designer in Slack with the exact specs
-- Logs the publish date in a separate analytics base
+## The workflow
 
-Cost: $29/month for the Make plan. Saves roughly 6 hours weekly.
+**Step 1: Queue the topic**
+I add a row to the sheet with the working title, primary keyword, target word count, and the affiliate product I want to mention. I only add topics I have already validated for search intent.
 
-**Zapier** handles the lighter lifts—new Google Doc → Airtable record, form submissions → content briefs, webhook pings from the CMS. Another $19/month.
+**Step 2: Generate the draft**
+Make watches for new rows. When it sees one, it sends a prompt to the API that includes the keyword, word count, and required affiliate mention. The API returns a full article draft, including an H1, subheadings, and a short conclusion.
 
-**Custom GPTs** (not ChatGPT proper) do the heavy lifting on repetitive writing tasks. I've trained three:
-1. *Brief Expander* — turns a 50-word topic into a 400-word structured brief with H2s, target keywords, internal link opportunities, and a suggested CTA
-2. *Meta Writer* — generates titles, descriptions, and social copy that actually match our voice guidelines
-3. *Repurposer* — takes a published URL and outputs a LinkedIn carousel outline, a Twitter thread, and a newsletter blurb
+**Step 3: Attach an image**
+Make pulls a relevant photo from Unsplash using a keyword match and attaches the image URL to the WordPress post.
 
-These run via Make webhooks. Zero manual prompting after setup.
+**Step 4: Publish as draft**
+The automation creates a new WordPress post, sets it to draft status, and assigns the default category. It never publishes automatically.
 
-## The Workflow in Numbers
+**Step 5: My human pass**
+I open each draft and spend roughly 10 to 15 minutes editing it. I add one personal example, check that internal links point to existing posts on the same site, verify the affiliate link works, and rewrite any section that sounds generic. Then I set a publish date.
 
-| Stage | Before Automation | After Automation |
-|-------|-------------------|------------------|
-| Brief creation | 45 min | 8 min (Brief Expander + human polish) |
-| CMS entry | 12 min | 0 min (auto-created) |
-| Social scheduling | 25 min | 3 min (review only) |
-| Image requests | 15 min back-and-forth | 2 min (auto-specs to designer) |
-| **Total per piece** | **~97 min** | **~13 min** |
+## The numbers
 
-We publish 22 pieces monthly across blog, LinkedIn, and newsletter. That's roughly 31 hours saved per month.
+Across my four sites, I publish three posts per week per site, which is twelve posts total. Before automation, writing that much content took me about six hours a week. Now, the automation produces the first drafts in minutes, and my total editing time is about 45 minutes per week.
 
-## Where the Human Stays
+The monthly cost for Make operations and API usage stays under $60, depending on volume. That is cheaper than hiring a freelance writer for even a single long-form article.
 
-The system stops at "draft ready for review." Every piece gets read by me or my editor before it goes live. The Brief Expander misses nuance about 30% of the time—it'll suggest a beginner angle for an advanced audience, or miss a critical objection we need to address. The Meta Writer occasionally writes clickbait. The Repurposer hallucinates quotes.
+## The honest limitation
 
-I tried letting AI publish directly once. Lost two subscribers and got a reply calling out "generic AI fluff." Not worth it.
-
-## The Honest Trade-off
-
-**Setup took 40 hours over two weeks.** Debugging Make scenarios, training the GPTs on 50+ examples of our actual content, building the Airtable schema with 47 fields. If you publish four posts a month, this ROI doesn't exist. The break-even is roughly 12 pieces monthly.
-
-Also: when Make breaks (happens maybe once a quarter), I lose half a day tracing webhook failures. No vendor support for custom scenarios.
-
-## What I'd Build Next
-
-A feedback loop. Published piece → GA4 data → Airtable → Brief Expander learns which structures actually convert. Currently that's a manual quarterly review. Automating it would close the system.
-
----
-
-*Want the Airtable base template and Make blueprints? I've packaged them with setup videos at [link] — $147, one-time. Includes the exact GPT instructions I use.*
+The trade-off is voice. Automated drafts are factually correct but flat. If I skip the human edit and publish raw output, readers bounce faster and affiliate clicks drop. I cannot fully remove myself from the process; the automation handles the blank page, but I still have to supply the perspective that keeps people reading.
