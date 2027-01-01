@@ -1,47 +1,62 @@
 # Automation side hustles
 
-# I Build $500 Automation Side Hustles for Service Businesses
+# I Sell Small Automations to Local Businesses: My Side Hustle Stack
 
-The first automation I sold was a 20-minute Make scenario that copied form submissions into a Google Sheet and sent a Slack alert. I charged $400. The client had been doing it by hand every Monday morning for two years. They paid me because they wanted their Monday mornings back, not because they cared about webhooks or modules.
+My first paying automation cost me three hours to build and earned $450. It moved new Typeform entries into a Google Sheet, sent a Slack alert to the business owner, and created a draft invoice in QuickBooks. That was the moment I realized people will pay to remove manual work they hate doing.
 
-Here is how I run this side hustle, the exact stack I use, and the one trade-off that keeps it from being passive income.
+I run this as a side hustle alongside a full-time job. I do not build custom software. I connect tools the client already owns so information stops getting copied by hand.
 
-## The Offer I Actually Sell
+## What I sell
 
-I do not sell "automation." I sell the removal of a repetitive task. The easiest pitch is to find a business that already does something manually twice a week and show them how it happens without them touching it.
+The easiest sales are bounded, painful, and repetitive. I look for tasks where a human opens two browser tabs and copies data from one to the other.
 
-The service I repeat most often is lead intake. A service business (pressure washing, landscaping, HVAC) gets inquiries through a website form or Facebook. Someone on their team copies the name, phone number, and address into a spreadsheet, then sends a follow-up text. I build the automation that does that copying and texting for them.
+Common examples:
+- New website form submissions added to a spreadsheet and emailed to the team
+- Appointment confirmations copied from a calendar into an invoicing app
+- Leads from a Facebook form moved into a CRM and followed up with a text message
+- E-commerce orders synced from a store platform into a shipping spreadsheet
 
-## My Standard Stack
+My standard stack is Make.com, Airtable, Google Workspace, Slack, and Gmail. I pick two or three tools the client already pays for and build the bridge between them.
 
-I keep the toolset boring so clients can hand it off to another freelancer if they want.
+## How I find work
 
-- **Make** (formerly Integromat) for the workflow logic
-- **Google Sheets** as the database
-- **Gmail** or **Twilio** for notifications
-- **Airtable** if the client needs a simple CRM view instead of a sheet
+I target local service businesses: cleaning companies, landscapers, accountants, real estate agents, and boutique studios. These owners usually have one person wearing every hat, including data entry.
 
-Total monthly tool cost for me: under $30. The client usually pays for their own Make and Twilio accounts.
+My outreach is short. I do not lead with "automation" because that sounds expensive. I ask what they copy and paste every week. If they have an answer, I offer to record a five-minute video showing how the task could run without them.
 
-## The Build Process
+I have found clients through:
+- Cold email to businesses listed in local directories
+- Referrals from one happy client
+- Posting a screen-recorded demo on LinkedIn with the sensitive data blurred out
 
-1. **Record the manual process.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, every copy-paste, and every decision point.
-2. **Draw the scenario.** I map it in Make: trigger (new form response), action (add row to Google Sheet), action (send email or SMS), action (post to Slack channel).
-3. **Build with dummy data.** I submit five fake leads through the client’s actual form to make sure the fields match. If the form asks for "Phone" but the sheet column is labeled "Mobile," the automation breaks.
-4. **Add one safety check.** I include a filter so the scenario only runs if the email address is not empty. This prevents blank rows from cluttering the sheet.
-5. **Handoff.** I record a 10-minute Loom video showing how to turn it on, how to turn it off, and where the data lands. I do not leave the client dependent on me for daily operations.
+## My build process
 
-## Pricing and Math
+Every project follows the same steps so I do not reinvent the wheel each time.
 
-- **Setup fee:** $300 to $800, depending on how many apps are connected
-- **Optional maintenance:** $100 per month for monitoring and minor fixes
+**Step 1: Watch the task happen.** I get on a call and ask the client to show me exactly what they do. I note every click, every field they type, and every place they hesitate.
 
-A typical lead-intake automation takes me three to six hours to build and test. At $500, that is roughly $83 to $166 per hour. The client saves about five hours per week of manual data entry. At their internal labor rate, the automation pays for itself in the first month.
+**Step 2: Map trigger and actions.** I write it out like this:
+- Trigger: New row in Google Sheet
+- Action 1: Create contact in Airtable
+- Action 2: Send Slack message to #sales
+- Action 3: Send Gmail to client with template
 
-I do not charge by the hour. I charge by the outcome. If I can build it in two hours because I have done the same scenario three times before, I still charge $500.
+**Step 3: Build the scenario in Make.com.** I use Make because its visual scenario editor makes it easy to show a non-technical client how data moves. A typical scenario has four to six modules and runs on a schedule or a webhook.
 
-## How I Find Clients
+**Step 4: Test with dummy data.** I run the automation five times with fake names and emails. I check that nothing duplicates and that error handling sends me a notification if a step fails.
 
-I look for businesses that are big enough to have a website form but small enough that the owner still does admin work. I search local directories, read reviews, and look for complaints about slow response times. Then I send a short email:
+**Step 5: Handoff.** I do a fifteen-minute screen share, give the client owner access to the scenario, and write a one-page doc explaining what the automation does and who to contact if it stops.
 
-> I noticed your contact form goes to an inbox. I built an automation that logs new submissions into a spreadsheet and texts you immediately so you never
+## Pricing and numbers
+
+I charge a flat build fee plus an optional monthly maintenance fee.
+
+- Simple two-app sync: $300 to $600 build
+- Multi-step scenario with error handling and Airtable: $800 to $1,500 build
+- Maintenance and monitoring: $50 to $150 per month
+
+At my current rate, one client per month covers the cost of my tool subscriptions and adds meaningful extra income. I aim to keep total side-hustle work under ten hours a week so it does not collide with my main job.
+
+## The honest limitation
+
+Automations break when an app changes
