@@ -1,42 +1,47 @@
 # Agent pipelines
 
-# Building a Three-Agent Pipeline for Automated Outreach
+# How I Built an Agent Pipeline for Automated Lead Handling
 
-The first pipeline I built cost me $12 in API credits and booked zero calls. It had four steps, two language models, and zero validation between them. The research agent pulled outdated details, the copy agent wrote emails that sounded like spam, and the delivery agent sent them anyway. I learned that an agent pipeline is only as strong as its weakest gate.
+I built my first agent pipeline because I was tired of manually copying form submissions into a spreadsheet, then emailing each person individually. The pipeline I run now has four agents chained together. When a visitor submits a request on my site, the first agent reads the message, the second agent scores the lead, the third agent drafts a reply, and the fourth agent logs everything to a database. I only step in if the score falls below a certain threshold.
 
-An agent pipeline is a sequence where the output of one autonomous step becomes the input for the next. Instead of one prompt trying to do everything, you split the work: one agent researches, one drafts, one reviews, and one executes. Each step runs in isolation, passes structured data forward, and can kill the run before money is wasted.
+Here is how it works, the tools I use, and where it breaks.
 
-Here is the pipeline I run now, the tools I use, and the numbers behind it.
+## What an agent pipeline actually is
 
-## The Stack
+An agent pipeline is a sequence of autonomous steps. Each step is assigned a specific job and a strict output format. The output of one agent becomes the input for the next. Unlike a simple automation that moves data from point A to point B, an agent can make a judgment call—deciding whether a lead is serious, rewriting a message to match a specific tone, or flagging a request for manual review.
 
-- **Orchestration:** n8n (self-hosted)
-- **Research agent:** GPT-4o-mini with a web-scraping tool
-- **Copy agent:** Claude 3 Haiku
-- **Compliance agent:** GPT-3.5-turbo acting as a classifier
-- **Delivery/logging:** Google Sheets and SendGrid
-- **Validation:** A short Python script in an n8n code node
+## The stack I use
 
-Total cost per completed run: about $0.05 to $0.07. Average execution time: 38 seconds.
+- **Trigger:** Webform submission captured by Make.com
+- **Agent 1 (Intake):** OpenAI GPT-4o-mini via API, parsing name, email, budget, and timeline
+- **Agent 2 (Qualification):** Same model, scoring the lead from 1 to 10 based on budget and urgency
+- **Agent 3 (Drafting):** Same model, writing a short reply in my voice
+- **Storage:** Google Sheets, one row per lead
+- **Delivery:** Gmail draft created automatically, not sent without my click
 
-## The Five Steps
+Total monthly cost for API credits and automation runs: roughly $18 to $30, depending on volume.
 
-**Step 1: Lead intake.** A new row appears in a Google Sheet. n8n triggers on the row and passes the lead’s name, company domain, and role into the pipeline. If any of those three fields are blank, the run stops immediately.
+## The pipeline, step by step
 
-**Step 2: Research agent.** The agent receives the company domain, scrapes the homepage and pricing page, and returns a JSON object with three fields: `industry`, `likely_pain_point`, and `recent_change`. It is prompted to output only JSON and to mark `recent_change` as `null` if it cannot verify anything specific.
+**Step 1: Intake.**  
+When the webform fires, Make.com sends the raw text to Agent 1. The prompt instructs it to extract four fields and return clean JSON. If a field is missing, Agent 1 marks it as "not provided" rather than failing.
 
-**Step 3: Copy agent.** The draft agent receives the JSON from step 2 plus the lead’s role. It writes a cold email under 120 words, three short paragraphs, no buzzwords, and one specific question tied to `likely_pain_point`. If `recent_change` is not null, it must reference it in the first sentence.
+**Step 2: Qualification.**  
+Agent 2 receives the extracted JSON and applies my scoring rules: budget over $1,000 adds three points, timeline under two weeks adds two points, company email adds one point. Anything below five is tagged "low priority."
 
-**Step 4: Compliance agent.** A classifier reads the draft and scores it from 1 to 10 on spam risk and personalization quality. If the score is below 8, the run is routed to a “needs review” tab in Google Sheets instead of being sent. If it passes, it moves to delivery.
+**Step 3: Drafting.**  
+Agent 3 writes a 75-word reply. It references the lead's specific details so the message does not look like a template. The draft lands in my Gmail as a draft message, not a sent email.
 
-**Step 5: Delivery.** The approved email is queued in SendGrid with a tracking pixel. The lead row in Google Sheets is updated with status `sent`, `queued_for_review`, or `rejected`, plus a timestamp of when the pipeline finished.
+**Step 4: Logging.**  
+Agent 4 writes a row to Google Sheets with the lead's name, score, status, and a link to the Gmail draft.
 
-## One Honest Limitation
+**Step 5: My review.**  
+I open the sheet once a day. High-scoring leads get a quick edit and a send. Low-scoring leads get archived. The whole review takes about eight minutes.
 
-The pipeline breaks when lead data is thin. If the research agent returns `null` for `likely_pain_point`, the copy agent tends to hallucinate a problem and write something generic. I added a validation gate that rejects about 20 percent of leads before the copy step, which saves API money but means I manually follow up on a fifth of my list. The trade-off is fewer sends, but higher quality per send.
+## Honest limitation
 
-## How to Start
+The pipeline struggles with nuance. If a lead writes something sarcastic or uses industry slang the model has not seen in training, Agent 2 can misjudge the score. I have sent polite replies to people who were actually complaining, and I have ignored messages that turned out to be high-value opportunities. The trade-off is speed versus judgment: I save hours of manual work, but I accept a small error rate that requires a daily spot-check.
 
-Pick one repetitive task in your workflow that already has clear inputs and outputs. Build a two-agent version first: one agent prepares the data, one agent produces the final artifact. Add a human review step between them before you automate delivery. Once that runs cleanly for a month, add the third agent and remove the manual gate.
+## Why I keep it running
 
-Agent pipelines work
+Before the pipeline, I answered every inquiry myself and often replied hours later. Now, the first response is drafted within seconds of submission. I still write the final sentence and hit send, but the pipeline handles the sorting, scoring, and first draft. That separation is the point: the machine does the repetitive work, and I do the deciding.
