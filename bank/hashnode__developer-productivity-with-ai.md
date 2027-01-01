@@ -1,61 +1,43 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control
+# AI Doesn't Write My Code, But It Writes My Boilerplate
 
-I start most projects the same way: I open an empty file, type a comment describing what I want to build, and let an autocomplete engine suggest the first block of code. I am not talking about letting an agent build a product while I sleep. I am talking about a daily workflow where AI handles the repetitive parts of development so I can spend more time on decisions that actually require judgment.
+I used to spend entire afternoons writing the same boilerplate files: repository interfaces, DTO mappings, basic React props, and the repetitive setup that makes up the first hour of any feature. Then I started treating AI as a pair programmer instead of a magic box, and my output changed without my fundamentals eroding.
 
-Here is the system I use, the tools I reach for, and the one trade-off I have learned to watch for.
+Here is how I actually use it, with the tools and numbers I track.
 
-## 1. Boilerplate and scaffolding
+## 1. Scaffolding in minutes instead of hours
 
-The first thirty minutes of any feature are usually the least interesting: setting up folder structures, writing interface definitions, and connecting standard library imports. I use inline autocomplete for this.
+When I start a new feature, I prompt GitHub Copilot (or Cursor, depending on the project) with the exact shape I need:
 
-In my editor, I write a comment like this:
+> Generate a TypeScript React component for a user profile card. Props: name, avatarUrl, role, onEdit. Include validation with Zod, a loading state, and unit tests using Vitest.
 
-```ts
-// Create an Express route that validates a JSON body,
-// returns a 400 error for missing fields, and saves
-// the record to a PostgreSQL database using Prisma.
-app.post('/records', async (req, res) => { ... })
-```
+What used to take me two hours—setting up the folder, writing the interface, stubbing the test file, configuring mocks—now takes twenty minutes. I still review every line. The AI handles the repetitive syntax; I decide the architecture.
 
-The suggestion usually covers 70 to 80 percent of the implementation. I accept the block, then immediately do three things:
+The key is being specific. Vague prompts like "build a dashboard" produce generic code I have to throw away. Specific contracts produce code I can merge.
 
-1. Check that the imported packages match my project's versions.
-2. Replace generic variable names like `data` or `res` with domain-specific names.
-3. Remove any error handling that swallows exceptions silently.
+## 2. Reading legacy code I didn't write
 
-This step saves me roughly fifteen to twenty minutes per feature. Across a week, that is about two hours I can spend on edge cases instead of typing `npm install` and writing the same `try/catch` block for the tenth time.
+I regularly inherit functions that are 300 lines long with nested conditionals and no documentation. Instead of tracing execution manually for an hour, I paste the function into Claude and ask:
 
-## 2. Refactoring legacy functions
+> Explain what this function does. List every edge case it handles, and identify any branches that look unreachable.
 
-I keep a chat window open alongside my editor for bigger structural changes. When I find a function that has grown past two hundred lines, I paste it into the chat with a single instruction: "Break this into smaller, named functions. Keep the public API identical."
+It gives me a map in ten minutes. I verify the critical paths against the actual test suite, then refactor with confidence. I never paste production secrets or customer data into the prompt. That boundary is non-negotiable.
 
-The model returns a refactored version. I do not copy-paste it directly. Instead, I use it as a diff against my original. I look for:
+## 3. Writing the tests I would otherwise skip
 
-- Logic that changed behavior subtly (off-by-one errors in loops are common).
-- New dependencies that were not in my original imports.
-- Error handling that was removed or weakened.
+I am honest: I used to skip edge-case tests because writing them felt tedious. Now I highlight a function in my editor, open Continue.dev, and request:
 
-Last month, I refactored a data-processing function from 210 lines down to 48 lines across four helper functions. The review took twelve minutes. Writing that refactor by hand would have taken me close to an hour, and I likely would have missed the opportunity to extract the validation logic into its own module.
+> Write test cases for this function, including invalid inputs, empty arrays, null values, and concurrent calls.
 
-## 3. Writing tests from existing code
+I get fifty lines of test code in seconds. I delete the ones that don't make sense, fix the ones that mock the wrong dependencies, and keep the rest. My test coverage went from roughly 45 percent to over 80 percent on the services I own, not because I became more disciplined, but because the friction dropped.
 
-I write tests after the feature works, not before. AI helps here by generating the initial test cases from a working function.
+## 4. Commit messages and pull request descriptions
 
-I paste a function and ask for unit tests in the framework my project uses. For a Python module, that might look like:
+I feed the staged diff to an AI assistant and ask for a conventional commit message and a one-paragraph PR summary. It saves me five to ten minutes per change. More importantly, it forces me to articulate what changed before I ask a human to review it. If the AI-generated summary sounds confused, I know my diff is too large and I split it.
 
-```python
-def calculate_discount(price: float, tier: str) -> float:
-    ...
-```
+## The trade-off
 
-I request pytest cases covering happy paths, boundary values, and invalid inputs. The model typically produces ten to fifteen test functions. I run them, fix the ones that fail because my assumptions were wrong, and then add two or three tests of my own that the model did not think of.
+The honest limitation is that AI makes it easy to ship code I do not fully understand. I have caught myself accepting a suggested regex or utility function, running the tests, seeing them pass, and merging—only to debug a subtle behavior issue two weeks later because I never internalized how the code worked. I now have a rule: if I cannot explain a block of code to a junior developer in plain language, I do not merge it, regardless of who suggested it.
 
-In one service, this process pushed test coverage from roughly 40 percent to 78 percent in under an hour. The coverage number matters less to me than the fact that I now have a safety net before I refactor again.
-
-## 4. Debugging stack traces
-
-When an error appears in production logs, I copy the stack trace and the surrounding code block into a chat window. I ask: "What are the most likely causes of this error, and what should I check first?"
-
-The model usually returns a ranked
+AI handles the volume. I still own the responsibility.
