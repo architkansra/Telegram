@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Trump hesitates to sign AI chip export bill: 'We'll see.' - Mashable",
+    "topic": "new ott releases movies",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -198,7 +198,8 @@
     "rbi-looks-to-strengthen-ai-cybersecurity-capabilities-via-la": 1798829543.6981475,
     "tell-hn-you-can-t-ever-change-your-anthropic-email": 1798829645.2239282,
     "hakeem-jeffries-calls-for-pause-of-advanced-ai-models-financ": 1798832179.0938814,
-    "trump-hesitates-to-sign-ai-chip-export-bill-we-ll-see-mashab": 1798832366.581828
+    "trump-hesitates-to-sign-ai-chip-export-bill-we-ll-see-mashab": 1798832366.581828,
+    "new-ott-releases-movies": 1798832594.3318608
   },
   "warmup": {
     "last_run": "2027-01-01 18:55",
