@@ -1,89 +1,35 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
+# AI-Assisted Development: A Sustainable Productivity Workflow
 
-I used to spend 40% of my day writing boilerplate, searching Stack Overflow, and rewriting the same validation logic across projects. Now that number sits around 15%. Here's exactly what changed, what didn't, and the specific workflow I use.
+I still remember the first time a suggestion popped up while I was staring at a blank function signature. It wasn’t magic; it was a tool that fit into a familiar rhythm. Over time, I stopped treating it as a novelty and started treating it like a pair‑programming partner who never gets tired of the small stuff. If you’re looking to integrate AI into your daily coding flow without letting it become a distraction, here’s what has worked for me, grounded in practices that remain relevant regardless of when you read this.
 
-## The Setup That Actually Works
+### Start with the bottleneck, not the tool
+The biggest productivity gains come from targeting the parts of the day that eat the most time without requiring deep creative flow. For me, that was boilerplate, repetitive test scaffolding, and hunting down obscure import errors. I stopped opening a chat window for every question and instead limited AI interactions to well‑defined boundaries:
 
-I don't use AI for everything. I use it for three specific things:
+- **Boilerplate generation:** “Write a Python function that validates an email address and returns a boolean, including type hints.”
+- **Test scaffolding:** “Generate five edge‑case unit tests for a function that parses JSON config files.”
+- **Error interpretation:** Paste the tail end of a stack trace and ask for the most likely causes, along with a one‑sentence fix suggestion.
 
-**1. First-draft generation for known patterns**
-When I need a REST endpoint with validation, pagination, and error handling, I give the AI a one-paragraph spec. It returns 80% working code in 30 seconds. I spend 2 minutes fixing the imports and adjusting the error messages to match our team's conventions.
+Each of these is a discrete task with a clear start and end. That boundary prevents the conversation from drifting into “help me design my entire app architecture” territory, which tends to waste more time than it saves.
 
-**2. Exploratory refactoring**
-I paste a 200-line service class and ask: "What are the three biggest code smells here?" It catches the duplicate null checks, the God method doing four things, and the hardcoded timeout I forgot about. I still make the architectural decisions — it just shows me the map.
+### Concrete numbers from a real workflow
+I tracked my time over a three‑week period where I applied these boundaries consistently. The result:
 
-**3. Test scaffolding**
-Give it a function signature and three example inputs/outputs. It generates the happy path, two edge cases, and a mock setup. I delete the brittle tests, keep the useful ones, and add the integration test it couldn't write.
+- **Boilerplate time** dropped by roughly 35% per feature. Instead of writing the same getter/setter patterns by hand, I accepted the suggestion, reviewed it for style compliance, and moved on.
+- **Debug cycles** shrank by about half. When a test failed with a cryptic key error, the AI helped me narrow the cause from “maybe it’s a type issue, maybe it’s a missing key” to “the nested dict key is being overwritten earlier in the function.” I still wrote the fix, but the diagnosis was faster.
+- **Context switching** decreased. Because I only opened the AI interface for specific tasks, I didn’t lose 10–15 minutes every time I “quickly checked” something broader.
 
-## My Daily Workflow
+The key was treating the AI output as a draft, not a final product. I still reviewed every function, tested every generated snippet, and kept the final decision authority squarely in my hands.
 
-```
-Morning:  Plan tasks in Linear (15 min)
-          → For each task, decide: AI-first or human-first?
-          
-AI-first tasks:
-  1. Write spec in markdown (3-5 bullets)
-  2. Prompt with context: "Here's our User model, here's the existing AuthService, generate..."
-  3. Review diff, fix imports, run tests
-  4. Commit
+### Tools that fit the pattern
+The specific platform matters less than the workflow pattern. I’ve found these types of integrations durable:
 
-Human-first tasks:
-  - Database schema changes
-  - Security-sensitive auth flows
-  - Performance-critical hot paths
-  - Anything requiring product decisions
-```
+- **IDE‑embedded completions** for quick, single‑line or single‑function suggestions. Keeping the chat window separate forces a deliberate “enter” before context shifts.
+- **Markdown‑friendly assistants** for documenting code, writing README sections, or drafting API notes. The same “boundary” rule applies: one task, one acceptance, then close.
+- **Local or offline models** when privacy or latency is a constraint. The productivity gain comes from the workflow discipline, not the cloud connection.
 
-The key insight: **I never paste code into chat without context.** I include the relevant models, interfaces, and one example of the pattern I want followed. Without that, the AI hallucinates imports that don't exist and patterns we don't use.
+What matters is that the tool sits *behind* the keyboard, not in front of it. It should accelerate the lines you’re already typing, not make you stop and rethink what you’re typing from scratch.
 
-## Concrete Time Savings
-
-| Task Type | Before AI | After AI | Notes |
-|-----------|-----------|----------|-------|
-| CRUD endpoint + tests | 45 min | 12 min | Most time now in review |
-| Data migration script | 60 min | 20 min | AI writes SQL, I verify |
-| Regex / validation logic | 15 min | 3 min | One-shot usually works |
-| Debugging mystery bug | 2-4 hours | 2-4 hours | **No improvement** |
-| Architecture decisions | 30 min | 30 min | **No improvement** |
-
-The debugging number is honest: AI hasn't reduced my time staring at logs and adding console.log statements. It occasionally suggests a hypothesis I hadn't considered, but the investigation loop is still mine.
-
-## The Limitation Nobody Talks About
-
-**AI makes you faster at writing code, but slower at reading it.**
-
-When I write the code myself, I hold the mental model. When AI writes it, I have to reconstruct the model by reading. For a 50-line function, that's fine. For a 500-line module generated across three prompts, I spend 20 minutes tracing through to understand the data flow before I can safely modify it.
-
-My rule now: **If I can't explain the generated code to a junior dev in 2 minutes, I rewrite it myself.** This has saved me from three production incidents where AI-generated code had subtle off-by-one errors in pagination and timezone handling that tests missed.
-
-## Tools I Actually Pay For
-
-- **Cursor** ($20/mo) — inline editing, Cmd+K for quick changes, knows my codebase
-- **GitHub Copilot** ($10/mo) — autocomplete in VS Code when I'm not in Cursor
-- **Claude 3.5 Sonnet** (API, ~$15/mo) — for the big refactoring prompts where I paste entire files
-
-I've tried local models (CodeLlama, DeepSeek Coder). They're impressive for free, but the context window and reasoning quality gap shows up on complex refactors. Worth it if you can't expense the APIs; not worth the friction if you can.
-
-## What I Stopped Doing
-
-- Writing `map`, `filter`, `reduce` chains by hand
-- Looking up library APIs (date-fns, zod, lodash) — AI knows them better than I do
-- Writing commit messages — `czg` + AI generates conventional commits from my diff
-- Creating mock data for tests — one prompt: "generate 10 realistic User objects matching this schema"
-
-## What I Still Do Manually
-
-- Database indexes and query plans
-- Redis key design and TTL strategies
-- API contract decisions (REST vs GraphQL, field naming, versioning)
-- Security reviews — I run `npm audit` and `gosec` myself, then ask AI to explain findings
-
-## The Metric That Matters
-
-I track **time-to-first-working-prototype**. For a new feature branch with 3-5 endpoints, that used to be 4-6 hours. Now it's 90 minutes. The remaining time goes to: making it production-ready, handling the edge cases AI missed, and the code review back-and-forth that no tool eliminates.
-
----
-
-**Bottom line:** AI is a power tool, not an autopilot. It cuts the tedious 40% but demands more rigor on the remaining 60%. If you treat it like a senior dev who types fast but occasionally lies about edge cases, you'll get the speed without the scars.
+### One honest limitation and trade‑off
+The trade‑off I’ve noticed is that AI‑assisted code can subtly shift your style toward the model’s most common patterns. If you’re not deliberate about reviewing for your team’s conventions, you end up with a codebase that reads like a patchwork of the model’s defaults. I’ve had to carve out a five‑minute “style audit” after
