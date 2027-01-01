@@ -1,17 +1,26 @@
 # Earning online
 
-# How I Built a Hands-Off Affiliate Site That Pays Monthly
+# A Simple Automated System for Earning Online
 
-I run a small portfolio of affiliate sites that earn between $800 and $1,200 per month with under five hours of maintenance per week. Here is the exact setup I use.
+I run a small online earning system that brings in between $400 and $900 per month. It requires about four hours of maintenance each week and does not depend on having a large audience.
 
-**Step 1: Pick a narrow buyer-intent niche.** I target product comparisons where someone already has a credit card out—replacement parts, software alternatives, or specialty kitchen gear. Broad lifestyle topics do not work for this model.
+Here is the exact setup I use:
 
-**Step 2: Build on WordPress with cheap infrastructure.** I use a lightweight theme (GeneratePress) and hosting that costs roughly $5 per month. I install Rank Math for SEO and Pretty Links to cloak and track affiliate URLs.
+**1. The offer**  
+I created one digital template in Notion, exported it as a PDF, and sell it for $27. I built it once and do not recreate it for every sale.
 
-**Step 3: Publish ten review articles before launching.** Each article targets one long-tail keyword with under 200 monthly searches. I write them myself in about 90 minutes each, then schedule them to publish twice a week.
+**2. The storefront**  
+I host a one-page sales site on Carrd, which costs $19 per year. The page contains a headline, three short bullet points, and a Gumroad embed that handles payment and file delivery automatically.
 
-**Step 4: Capture emails with a free PDF checklist.** I use the ConvertKit free plan and send one broadcast per month rounding up new reviews. This list drives about 30 percent of my affiliate revenue.
+**3. The traffic**  
+I publish informational articles on a basic WordPress site. Each article targets a specific, low-competition search phrase and includes a contextual link to the template. I do not run ads. I do not post daily on social media.
 
-**Step 5: Let pages age without paid promotion.** I do not buy backlinks. I do not post on social media. I wait for search traffic to compound.
+**4. The capture**  
+Every article ends with a free checklist. Visitors exchange an email address for it, and they enter an automated welcome sequence in ConvertKit. Over seven days, the sequence introduces the paid template.
 
-The honest trade-off is that this model takes months before the first payout arrives, and most sites earn nothing for the first 90 days. It is not a fast-start system.
+**5. The repeatable step**  
+Whenever I want to increase earnings, I publish one more article targeting another search phrase. The older articles keep working without additional effort.
+
+**The honest limitation:** This system is not passive from day one. It typically takes several months of publishing before search traffic compounds enough to produce consistent income, and you still have to write the articles yourself.
+
+If you want to start, pick one narrow topic, build one simple digital product, write five articles around specific questions people search for, and connect them with an email sequence. The tools cost less than $100 per year, and the process repeats indefinitely.
