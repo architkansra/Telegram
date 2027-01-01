@@ -1,62 +1,52 @@
 # AI tools for passive income
 
-# Building a Front-Loaded Income Stream with AI Tools
+# Building a Hands-Off Content Asset with AI Tools
 
-I run several small digital properties that earn money without daily oversight. None of them started as passive income. Each one required days or weeks of setup before the first dollar appeared. AI tools shortened the production time, but they did not remove the need for judgment, editing, or maintenance.
+I run a small digital product that sells a downloadable guide and template bundle. I built it using a mix of AI writing tools, image generation, and no-code automation. It now brings in between $300 and $800 per month, depending on traffic, and requires about two hours of maintenance each month. It is not passive from day one, but once the system is running, the day-to-day work is minimal.
 
-Here is the system I use, the tools I pay for, and the numbers I have actually seen.
+Here is the exact setup I use, the tools I pay for, and the trade-off you should expect.
 
-## The Model: Asset First, Automation Second
+## The stack I use
 
-Passive income from AI usually follows this sequence:
+I keep the tool list short. Adding more services means more things to break and more monthly bills to track.
 
-1. Choose a narrow topic with search intent or buyer intent.
-2. Produce a digital asset using AI for drafting and production.
-3. Publish on a platform that handles distribution or payments.
-4. Maintain the asset monthly or quarterly.
+- **AI writing:** A large language model for drafting long-form content, outlines, and email sequences. I use it to write the first draft of every guide and landing page.
+- **Image generation:** Midjourney for cover art, social media thumbnails, and template preview images.
+- **Automation:** Make (formerly Integromat) to connect the storefront to email delivery. Zapier works as an alternative if you prefer a simpler interface.
+- **Storefront:** Gumroad for hosting the file and processing payments. Lemon Squeezy is a viable alternative if you need VAT handling built in.
+- **Traffic:** A simple blog on a subdomain where I publish AI-assisted, human-edited articles that rank for specific long-tail searches.
 
-The most reliable assets I have built are niche content sites, faceless video channels, and downloadable templates. All three use AI to reduce labor, not to replace decision-making.
+Total monthly tool cost: roughly $60 to $90, depending on image generation volume.
 
-## Niche Content Sites with Affiliate Links
+## The build process, step by step
 
-I operate a small review site in a specific consumer niche. I use a large language model to draft outlines and first drafts, then I rewrite the introduction, verify every product claim, and add my own photos where possible.
+### 1. Pick a narrow problem
+I do not try to teach “productivity” or “marketing.” I target one specific workflow, such as “Notion setup for freelance writers” or “spreadsheet system for rental property tracking.” Narrow topics have less competition and higher purchase intent.
 
-The stack:
-- WordPress on shared hosting: about $5 per month
-- Domain registration: about $12 per year
-- AI writing assistant: $20 to $30 per month depending on usage
-- Affiliate programs: Amazon Associates and niche-specific merchant programs
+### 2. Draft the product with AI
+I prompt the writing tool to create an outline, then generate each section one at a time. I never publish raw AI output. I rewrite every paragraph, add my own screenshots, and insert concrete examples from my own work. A 20-page guide usually takes me about four to six hours of writing and editing after the AI draft is done.
 
-A single article targeting a long-tail keyword can take two hours from outline to publish, including fact-checking. After publication, it earns through affiliate commissions when readers click and buy. One article I published earns between $40 and $90 per month consistently. The site as a whole brings in roughly $200 to $400 per month, but that took roughly twenty published articles before traffic stabilized.
+### 3. Generate visual assets
+I use Midjourney to create a cover image and three to five preview images for the product page. I keep the style consistent so the listing looks professional. This step takes about one hour.
 
-The honest limitation: search traffic can drop if the platform changes its algorithm, and AI-generated content that is not edited usually ranks poorly or converts poorly. You still need human oversight.
+### 4. Set up the store and automation
+I upload the PDF and template files to Gumroad, set the price, and connect it to Make. When someone buys, Make triggers an email with the download link and adds the buyer to a simple email list. The entire automation takes about 30 minutes to configure and test.
 
-## Faceless Video Channels
+### 5. Publish supporting content
+I write two or three blog posts per month that address the same problem the product solves. I use AI to draft the structure and first pass, then I edit for accuracy and voice. Each post links naturally to the product. This is the primary traffic source.
 
-I manage a faceless channel that explains technical topics using stock footage and AI voiceover. The workflow:
+## What the numbers actually look like
 
-1. Script written and refined in an LLM.
-2. Voiceover generated with ElevenLabs.
-3. Video assembled with stock clips and captions in a video editor.
-4. Uploaded to YouTube with affiliate links in the description.
+After the initial build, which took roughly 40 hours spread over two weeks, the product settled into a pattern:
 
-Monthly tool costs:
-- AI voiceover: $22 per month
-- Stock footage subscription: $30 per month
-- Thumbnail design in Canva: free tier, occasionally paid elements
+- **Setup time:** 40 hours
+- **Monthly maintenance:** 1.5 to 2 hours
+- **Monthly revenue:** $300 to $800
+- **Conversion rate:** roughly 2 to 3 percent of blog visitors who reach the product page
+- **Refund rate:** under 1 percent
 
-A ten-minute video costs about $3 in production and takes four to six hours to make. Revenue comes from YouTube ads and affiliate links. Individual videos earn between $10 and $150 per month depending on the topic and advertiser demand. The channel currently earns roughly $150 to $350 per month across a small library of videos.
+These numbers are not guaranteed. They depend on the niche, the quality of the asset, and whether the content keeps ranking in search results.
 
-The trade-off: video platforms favor consistency. If you stop uploading, older videos continue earning but the channel’s growth stalls. It is semi-passive, not fully passive.
+## The honest limitation
 
-## Digital Templates and Printables
-
-I sell Notion templates, PDF checklists, and simple design assets through Gumroad. AI helps with the copywriting and structure, while I handle the design and quality control.
-
-Process:
-- Outline the template in an LLM.
-- Build the actual file in Notion, Canva, or a spreadsheet.
-- Write the sales page using AI drafts, then edit for voice and clarity.
-- List on Gumroad with a $9 to $29 price point.
-
-Gumroad handles payment processing and file delivery. I pay nothing upfront; they take a percentage of each sale. One spreadsheet template I created earn
+It is not passive income at the start.

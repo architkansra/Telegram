@@ -1,113 +1,60 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents: My Setup and What Actually Works
 
-I've been freelancing full-time for six years. Last year, I started delegating specific, repeatable tasks to AI agents—not chat prompts, but actual agents with memory, tool access, and defined workflows. They now handle roughly 40% of my billable hours. My clients don't know, and honestly, they don't need to. The work quality is the same or better.
+I use three AI agents to run the backend of my freelance business. One handles research, one drafts proposals, and one tracks follow-ups. They do not replace my client work, but they handle the administrative drag that used to eat my mornings.
 
-Here's exactly how I set it up, what breaks, and where I still have to step in.
+Here is the exact setup I run, the numbers I track, and the one trade-off I accept.
 
-## The Architecture: Three Agents, One Orchestrator
+## The stack I use
 
-I run three specialized agents through a local orchestrator (I use **LangGraph** with **LangChain**, self-hosted on a $40/month Hetzner VPS). Each agent has a narrow scope, persistent memory, and access to specific tools.
+I keep the tool list short so I am not debugging integrations instead of billing clients.
 
-### Agent 1: Spec-to-Code (Frontend)
-**Scope:** Convert Figma specs → React/TypeScript components with Tailwind
-**Tools:** Figma API, file system, ESLint/Prettier, Storybook
-**Memory:** Component library patterns, design token mappings, client-specific conventions
+- **Orchestration:** n8n (self-hosted on a small VPS). It connects the agents to my email, calendar, and database without writing custom glue code for every step.
+- **Reasoning:** OpenAI Assistant API and Anthropic Claude, depending on the task. I use Claude for long-form drafting and OpenAI for structured data extraction.
+- **Research:** Perplexity API and SerpAPI for web lookups.
+- **Memory:** Airtable. Every lead, proposal, and client note lives in a base that the agents can read and write to.
+- **Notifications:** Gmail and Slack. Agents draft messages there; I hit send.
 
-```python
-# Simplified LangGraph node
-def extract_spec(state):
-    figma_file = figma_client.get_file(state["figma_url"])
-    components = parse_figma_components(figma_file)
-    return {"components": components, "design_tokens": extract_tokens(figma_file)}
+Total monthly spend on API tokens and hosting stays under $60. That is cheaper than one hour of my billable time.
 
-def generate_component(state):
-    for comp in state["components"]:
-        code = llm.invoke(
-            COMPONENT_PROMPT.format(
-                spec=comp,
-                tokens=state["design_tokens"],
-                patterns=load_pattern_library(state["client_id"])
-            )
-        )
-        write_file(f"src/components/{comp.name}.tsx", code)
-        run_lint_and_format(f"src/components/{comp.name}.tsx")
-```
+## Agent one: Research and lead qualification
 
-**Output:** Production-ready components that pass our CI pipeline. I review ~15% of them—mostly complex state logic or accessibility edge cases.
+Before I had an agent, I spent roughly 45 minutes researching every inbound lead. I would visit their website, read their About page, check their tech stack, and decide if they were a good fit.
 
-### Agent 2: API Contract → Tests → Implementation
-**Scope:** OpenAPI spec → contract tests → Express/FastAPI route handlers
-**Tools:** Spectral (linting), Pact (contract testing), database migration CLI, Redis client
-**Memory:** Existing route patterns, error handling conventions, auth middleware usage
+Now the workflow looks like this:
 
-This agent reduced our backend ticket cycle from 4 hours to 45 minutes for CRUD-heavy work. It writes the test first, watches it fail, then implements until green. I only intervene on business logic that isn't in the spec—permission checks, complex queries, third-party integrations.
+1. A lead submits my contact form.
+2. n8n captures the submission and sends the website URL to the research agent.
+3. The agent scrapes the homepage, pulls the company description, identifies the industry, and estimates company size from public data.
+4. It writes a one-paragraph summary and a fit score from one to ten.
+5. The result lands in Airtable and pings me in Slack.
 
-### Agent 3: Documentation & Changelog Maintenance
-**Scope:** Code changes → updated README, API docs, CHANGELOG.md, migration guides
-**Tools:** Git diff analysis, conventional commits parser, MkDocs, GitHub API
-**Memory:** Project glossary, versioning policy, breaking change patterns
+The agent finishes in about three minutes. I review the score and decide whether to reply. I have stopped chasing low-fit leads entirely because the agent surfaces them before I waste time on a discovery call.
 
-This one runs on every merged PR. It's saved me ~6 hours/month of tedious writing. The output isn't perfect—sometimes it misses context about *why* a change matters—but it catches 90% of the mechanical updates.
+## Agent two: Proposal drafting
 
-## The Orchestrator: How They Talk to Each Other
+I used to write every proposal from scratch. Even with templates, I spent two hours customizing scope, timeline, and pricing for each client.
 
-The orchestrator isn't magic. It's a state machine with explicit handoffs:
+The drafting agent works like this:
 
-```
-PR opened → Spec-to-Code agent runs → creates branch → opens draft PR
-           → API agent picks up related backend work → creates branch
-           → Doc agent updates both PRs with generated docs
-           → Human review gate (me) → merge → Doc agent finalizes changelog
-```
+1. I fill out a short intake form with the client's goals, budget range, and deliverables.
+2. The agent queries my Airtable base for three relevant past projects.
+3. It writes a first draft covering problem statement, proposed approach, timeline, and investment.
+4. It saves the draft as a Google Doc and notifies me.
 
-Each agent writes structured logs to **PostgreSQL** (not vector DB—regular JSONB columns). I query this for debugging and billing transparency. When a client asks "how long did feature X take?", I can show: `Agent: 23 min, Human review: 12 min, Integration: 18 min`.
+I edit the draft, adjust the numbers, and send it. My average proposal time dropped from two hours to twenty minutes. Because the agent pulls from real past work, the examples are accurate and specific, not generic filler.
 
-## Concrete Numbers From 8 Months of Production
+## Agent three: Follow-ups and admin
 
-| Metric | Before Agents | After Agents | Notes |
-|--------|---------------|--------------|-------|
-| Avg. component ticket | 3.2 hrs | 0.8 hrs | Includes review time |
-| Backend CRUD ticket | 4.1 hrs | 0.75 hrs | Tests included |
-| Documentation/PR | 45 min | 3 min | Auto-generated, human-approved |
-| **My review time/PR** | — | **18 min** | This is my new bottleneck |
-| Client-reported bugs | 2.3/month | 1.1/month | Agents don't forget edge cases in specs |
+The biggest leak in my freelance business was not bad work. It was forgotten follow-ups. I would send a proposal and then nothing for three weeks.
 
-**Revenue impact:** I took on 3 additional retainer clients without hiring. My effective hourly rate went from $140 → $220 because the same calendar hours produce more billable deliverables.
+The admin agent watches my Gmail for threads where I sent a proposal but received no reply. After seven days, it drafts a short follow-up message and saves it as a Gmail draft. It also creates a calendar reminder for me to check in.
 
-## The Honest Limitation: Context Rot
+I still write the final message myself most of the time, but the agent ensures nothing slips through the cracks. My proposal response rate improved because follow-ups actually happen now instead of being postponed until I remember.
 
-Here's what nobody tells you: **agents accumulate stale context.**
+## Quality control: human in the loop
 
-Agent 1's pattern library gets outdated when the design system evolves. Agent 2's memory of "how we do auth" drifts when we rotate JWT secrets or add MFA. Agent 3 hallucinates breaking changes when a refactor touches 50 files but only 2 are semantic.
+I never let an agent send a message to a client without my review. The rule is simple: agent drafts, human sends.
 
-I spend ~3 hours/month **pruning memory**—deleting obsolete patterns, updating convention docs, rewriting few-shot examples. If I skip this for two months, quality drops noticeably. The agents start generating code that *looks* right but uses deprecated utilities or misses new security requirements.
-
-This is the tax. It's not "set and forget." It's "set, monitor, prune, repeat."
-
-## What I Wouldn't Delegate (Yet)
-
-- **Architecture decisions**: Database schema design, service boundaries, tech stack choices
-- **Client communication**: Scope negotiations, expectation setting, "this will take longer because..." conversations
-- **Security-sensitive code**: Payment flows, auth logic, PII handling—I write and review these myself
-- **Debugging production incidents**: Agents can't SSH into a container and `strace` a hanging process
-
-## The Stack If You Want to Replicate This
-
-| Layer | Tool | Cost |
-|-------|------|------|
-| Orchestration | LangGraph (self-hosted) | $0 |
-| LLM | GPT-4o via API (batch pricing) | ~$180/mo |
-| Hosting | Hetzner CX42 (8 vCPU, 16GB RAM) | $40/mo |
-| Memory | PostgreSQL 16 + pgvector | Included in VPS |
-| Observability | LangSmith (free tier) + custom dashboards | $0 |
-| CI/CD | GitHub Actions | Included in plan |
-
-Total: **~$220/month** for infrastructure that replaces ~$4,000/month of junior contractor time.
-
-## One Practical Starting Point
-
-Don't build three agents. Build **one** that solves your most repetitive, spec-driven task.
-
-For me, it was "Figma → React component." I started with a 200-line Python script that called GPT-
+I read every proposal, every

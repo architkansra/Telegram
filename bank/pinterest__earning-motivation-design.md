@@ -2,45 +2,42 @@
 
 # Designing Pinterest Pins That Sustain Earning Motivation
 
-I run a small automated online-earning system that funnels Pinterest traffic into digital offers. After testing more than three hundred pins, I learned that motivation is a design problem before it is a copy problem. Most pins fail because they look like advertisements instead of evidence.
+I built my first automated earning system on the assumption that traffic would take care of itself if the offer was strong enough. It did not. What finally stabilized the income was not a new traffic source or a better product. It was a motivation system built into the Pinterest pin design itself.
 
-Here is the system I use to build evergreen motivation pins, including the exact numbers, tools, and steps I follow.
+Most creators treat pins as billboards: big promise, bright colors, and a link. That works for a single click, but it does not sustain the daily effort required to run an automated system. When the initial excitement fades, the pins stop getting saved, the boards go quiet, and the automation runs into an empty funnel. I design pins to protect motivation at two levels: for the person scrolling Pinterest, and for myself as the operator maintaining the system.
 
-## The visual hierarchy
+Here is the framework I use, with the exact tools, dimensions, and trade-offs I have encountered.
 
-I design every pin at 1000 by 1500 pixels, which is the 2:3 aspect ratio Pinterest displays in the feed. I work in Canva Pro because the brand kit lets me lock my colors and fonts so I do not have to re-decide them for every image.
+## Design for saves, not just clicks
 
-My layout rules:
+A click is a momentary action. A save is a commitment to return. For an automated earning system, saves are the more reliable metric because they compound board authority over time and keep the pin in front of the same audience repeatedly.
 
-- **Background:** white or off-white (#F7F7F7). Busy backgrounds lose to clean ones.
-- **Focal image:** one screenshot only—usually a payout notification or a dashboard view. I never use collages. One number per pin keeps the eye anchored.
-- **Typography:** two fonts maximum. Headline in Montserrat Bold at 80 points. Subtext in Open Sans Regular at 40 points. Anything smaller is unreadable on mobile.
-- **Color:** one accent color per pin. I use burnt orange (#D35400) against neutral grays. It stands out in a home-feed scroll without looking like a casino banner.
+I structure every pin around a single saved idea rather than a hard sell. The visual headline states a specific outcome, not a vague benefit. Instead of "Make money online," I use language like "3 templates that automate client onboarding" or "Set up one board and schedule 20 pins." The number creates a concrete mental image, and the word "automate" signals that the system handles the repetition.
 
-## The motivation copy formula
+The body copy stays under 20 words. Any longer, and the text becomes illegible on mobile feeds, which is where most Pinterest browsing happens. I keep the call to action in the bottom third of the pin, separated by a thin divider line so it reads as a next step rather than the main message.
 
-I write headlines using this structure: result plus method plus timeframe. Examples:
+## Canvas and layout specifications
 
-- "$412 from automated pins"
-- "12 sales with one template"
-- "$0 ad spend, daily payouts"
+I work in a 1000 by 1500 pixel canvas, which is the 2:3 vertical ratio that performs best in the Pinterest feed. Inside that canvas, I reserve a center safe zone of roughly 800 by 1200 pixels. Critical text and the main visual element stay inside that zone so they are not cropped out on different screen sizes.
 
-I keep the headline to five words or fewer. The subtext adds one concrete step: "Free template. No ads. Set it once."
+My tool stack is simple and repeatable:
+- Canva Pro for the brand kit, where I lock in hex codes and font pairings so I do not make color decisions every time I open a new file.
+- Figma when I need to build modular template components that I can swap out quickly.
+- Remove.bg for isolating product screenshots or headshots against clean backgrounds.
 
-I avoid words like "secret," "hack," or "fast." Those trigger skepticism. Specific numbers trigger trust.
+For typography, I pair one display font for the primary promise with one neutral sans-serif for supporting details. A serif such as Playfair Display combined with Open Sans or Montserrat is readable at small sizes and carries enough visual weight to stop a scroll without looking like a generic advertisement.
 
-## The earning loop
+I follow a 60-30-10 color rule: 60 percent neutral background, 30 percent secondary brand color for shapes and dividers, and 10 percent accent color for the call-to-action button or arrow. This keeps the design calm enough to feel trustworthy while directing the eye to exactly one interactive point.
 
-A motivation pin only works if the click leads somewhere that confirms the promise. My landing page repeats the exact same number and color from the pin. If the pin says "$412," the landing page header says "$412." That visual continuity is what keeps a visitor from bouncing.
+## The motivation loop in the copy
 
-I also include a single screenshot of the automated system in action on the thank-you page. Seeing the mechanism removes the abstract feeling of "make money online" and replaces it with something a person can picture themselves operating.
+Pinterest users are often in planning mode, not buying mode. A pin for an automated earning system must bridge that gap by showing the mechanism, not just the result.
 
-## One honest limitation
+I divide the pin copy into three layers:
 
-Motivation pins attract clickers, not necessarily doers. A high-click design can bring traffic that wants the result without wanting to build the system. I have seen pins with 50,000 impressions convert to almost zero active users because the visual promise outpaced the actual work required. Design can motivate, but it cannot replace the setup.
+1. The outcome headline: what changes after they use the system.
+2. The mechanism subhead: how the automation works in plain terms.
+3. The low-friction step: what they do next, usually saving the pin or visiting a landing page.
 
-## How I batch them
-
-I create ten pins at one time. I duplicate the same layout, change the headline number and the screenshot, and export them as PNGs. I schedule them to post across different boards so the same audience does not see the identical image twice in one week. The designs never reference a date, a holiday, or a platform update, so they stay valid indefinitely.
-
-If you are building an automated earning system, start with one number you can prove, one accent color, and one 1000-by-1500 canvas. Everything else is decoration.
+Example structure:
+- Headline: "Autom
