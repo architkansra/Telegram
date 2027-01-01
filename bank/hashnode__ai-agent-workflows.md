@@ -1,160 +1,143 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Hands‑On Guide
+# Building Reliable AI Agent Workflows: What Actually Works in Production
 
-I’ve spent countless hours stitching together autonomous agents that can plan, execute, and adapt without human nudges. The process feels a lot like setting up a small factory: raw inputs arrive, machines (the agents) transform them, and the output is either shipped downstream or fed back for re‑processing. Below is the exact workflow I use, the tools that keep everything humming, and the one hard truth you’ll have to accept when you scale.
+I've spent the last two years moving AI agents from impressive demos to systems that handle real customer traffic. The gap is wider than most people expect. Here's what I've learned works—and what doesn't.
 
----
+## The Core Problem: Agents Are Unreliable by Default
 
-## 1. Define the Problem in Concrete Terms  
+A single LLM call fails maybe 2-5% of the time. Chain five calls together and you're looking at 20%+ failure rates. Add tool use, and you get hallucinated function parameters, infinite loops, and agents that confidently lie about what they did.
 
-Before any code touches an LLM, I write a **Problem Specification Sheet** (PSS). It is a single‑page markdown file that contains:
+My first production agent was a customer support triage system. It looked great in testing. In production, it hallucinated ticket categories, called the wrong APIs, and once told a customer their refund was processed when it hadn't been. That incident taught me to design for failure from day one.
 
-| Field | Example |
-|-------|---------|
-| **Goal** | Summarize a 50‑page research PDF and extract actionable recommendations. |
-| **Input format** | PDF, plain‑text, or URL. |
-| **Output format** | JSON with `summary`, `key_points`, and `action_items`. |
-| **Success metric** | > 85 % overlap with a human‑written reference (BLEU‑like score). |
-| **Constraints** | Max 2 seconds per API call, total cost < $0.02 per document. |
+## Architecture That Survives Contact with Reality
 
-Having a PSS forces me to think about **what** the agent must achieve, not **how** it will achieve it. The downstream steps all reference this sheet.
+### 1. Explicit State Machines, Not Implicit Chains
 
----
+Don't string prompts together and hope. Define states explicitly:
 
-## 2. Choose the Core Engine  
-
-I usually pick one of two models:
-
-| Model | Token limit | Cost per 1 k tokens* | Typical latency |
-|-------|-------------|----------------------|-----------------|
-| **gpt‑4‑turbo** | 128 k | $0.03 | ~800 ms |
-| **claude‑3‑opus** | 200 k | $0.04 | ~650 ms |
-
-\*Prices are illustrative; actual rates vary per provider.  
-I favor the model with the **higher token window** when the task needs to keep large context (e.g., summarizing long documents). If cost is the primary driver, I drop to a cheaper model and compensate with smarter chunking (see Section 4).
-
----
-
-## 3. Scaffold the Agent with a Framework  
-
-I build the skeleton using **LangChain** because it gives me:
-
-1. **Prompt templates** that can be rendered on‑the‑fly.
-2. **Memory abstractions** (`ConversationBufferMemory`, `ConversationSummaryMemory`).
-3. **Tool integration** (`tool_use` pattern, HTTP request wrappers).
-
-```python
-from langchain import LLMChain, PromptTemplate
-from langchain.memory import ConversationSummaryMemory
-from langchain.llms import OpenAI
-
-# Prompt template that enforces JSON output
-prompt = PromptTemplate(
-    input_variables=["document"],
-    template="""
-You are a concise analyst. Read the following text and output a JSON object with:
-- "summary": a 3‑sentence overview,
-- "key_points": a list of up to 5 bullet points,
-- "action_items": a list of concrete next steps.
-
-Return ONLY valid JSON. Do not add explanations.
-
-Text:
-{document}
-"""
-)
-
-chain = LLMChain(
-    llm=OpenAI(model="gpt-4-turbo"),
-    prompt=prompt,
-    memory=ConversationSummaryMemory(llm=OpenAI(model="gpt-4-turbo"))
-)
+```
+States: INTAKE → CLASSIFY → ENRICH → ROUTE → RESOLVE → CLOSE
+Transitions: Each has success/failure/escalation paths
 ```
 
-The **memory** layer ensures the agent can recall prior interactions across multiple calls—essential when a task is split into chunks.
+I use a simple JSON schema for this. Each state has:
+- Required inputs (validated before entry)
+- Expected outputs (validated before exit)
+- Max retries (usually 2)
+- Fallback behavior (escalate to human, queue for review, return error)
 
----
+This alone eliminated 80% of the "agent went rogue" incidents.
 
-## 4. Chunk, Process, and Re‑assemble  
+### 2. Tool Calling with Strict Schemas
 
-Long inputs exceed the model’s token window. My approach is deterministic:
+Every tool gets a JSON Schema with `additionalProperties: false`. No exceptions. If the model tries to pass extra fields, the call fails and we retry with a correction prompt.
 
-| Step | Action | Tool |
-|------|--------|------|
-| **Chunking** | Split PDF into 4 k‑token slices using `pypdf2` and `tiktoken`. | `pdfminer.six`, `tiktoken` |
-| **Parallel processing** | Fire off a separate LLM request per slice (max 5 concurrent workers). | `concurrent.futures.ThreadPoolExecutor` |
-| **Merge** | Feed each slice’s JSON into a second‑stage “synthesizer” chain that deduplicates and orders items. | LangChain again, with a *merge* prompt. |
-
-```python
-def synthesize(responses: List[dict]) -> dict:
-    merge_prompt = PromptTemplate(
-        input_variables=["chunks"],
-        template="""
-You have received several JSON fragments from different sections of a document.
-Combine them into a single, coherent JSON object respecting the original schema.
-Eliminate duplicate points and preserve the original order of appearance.
-
-Fragments:
-{chunks}
-"""
-    )
-    merge_chain = LLMChain(llm=OpenAI(model="gpt-4-turbo"), prompt=merge_prompt)
-    return merge_chain.run(chunks="\n".join(map(json.dumps, responses)))
+```json
+{
+  "name": "create_ticket",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "category": {"type": "string", "enum": ["billing", "technical", "account"]},
+      "priority": {"type": "integer", "minimum": 1, "maximum": 4},
+      "summary": {"type": "string", "maxLength": 200}
+    },
+    "required": ["category", "priority", "summary"],
+    "additionalProperties": false
+  }
+}
 ```
 
-The **synthesizer** guarantees a single, well‑formed output regardless of how many slices you processed.
+### 3. Observability Built In, Not Bolted On
 
----
+Every agent run logs:
+- State transitions with timestamps
+- Token usage per step
+- Tool calls with inputs/outputs
+- Retry counts
+- Final outcome
 
-## 5. Add External Tools (When Needed)  
+I store this in ClickHouse. Queries like "show me all runs that retried CLASSIFY more than once" or "what's the p95 latency for ENRICH" are trivial. Without this, you're debugging blind.
 
-If the task calls for up‑to‑date information (e.g., checking a stock ticker) I wrap a small **Tool** around a REST endpoint:
+## Concrete Patterns That Work
 
-```python
-from langchain.tools import BaseTool
-import requests
+### The Validator-Refiner Loop
 
-class StockPriceTool(BaseTool):
-    name = "stock_price"
-    description = "Fetches the latest price for a given ticker symbol."
+For any output that matters, use a second, cheaper model to validate:
 
-    def _run(self, ticker: str) -> str:
-        resp = requests.get(f"https://api.example.com/price/{ticker}")
-        resp.raise_for_status()
-        return str(resp.json()["price"])
+```
+Primary model (GPT-4o) → generates response
+Validator model (GPT-4o-mini) → checks against criteria
+If fail → feedback to primary → retry (max 2)
 ```
 
-The agent can now invoke `stock_price` inside its reasoning chain. I keep the tool sandboxed to avoid unwanted side effects.
+Criteria examples:
+- "Does the response cite only provided context?"
+- "Are all required fields present?"
+- "Is the tone appropriate for a billing dispute?"
 
----
+Cost: ~$0.002 per validation. Worth every penny.
 
-## 6. Evaluate and Iterate  
+### Human-in-the-Loop as a First-Class State
 
-I run two automated checks after each run:
+Don't treat escalation as failure. Design it as a normal state:
 
-| Check | Implementation |
-|-------|----------------|
-| **Schema validation** | `jsonschema.validate` against a pre‑defined schema. |
-| **Similarity score** | Compute `rouge_l` against a human reference using `rouge_score`. |
-
-If the similarity falls below 0.85, I trigger a **re‑run** with an adjusted temperature (e.g., 0.4 → 0.2) and a higher `max_tokens` limit. The whole loop is orchestrated by a simple Airflow DAG, but a cron job works just as well for low volume.
-
----
-
-## 7. Deploy as an API  
-
-I expose the workflow behind a **FastAPI** endpoint:
-
-```python
-from fastapi import FastAPI, UploadFile
-app = FastAPI()
-
-@app.post("/process")
-async def process(file: UploadFile):
-    pdf_bytes = await file.read()
-    result = run_workflow(pdf_bytes)   # all steps from 2‑6
-    return result
+```
+ESCALATE_WAIT → (human acts) → RESUME_FROM_CHECKPOINT
 ```
 
-The endpoint returns a
+The agent checkpoints its full context before escalating. When the human resolves it, the agent picks up exactly where it left off. This requires serializing the entire conversation state—tools called, outputs received, intermediate reasoning. I use msgpack for this; it's compact and fast.
+
+### Deterministic Preprocessing
+
+Anything that can be deterministic should be. Regex, string matching, database lookups—do these *before* the agent sees the input.
+
+Example: Order number extraction. A regex catches 95% of formats. The agent only handles the weird edge cases. This reduces token usage and eliminates a whole class of hallucinations.
+
+## Tools I Actually Use
+
+| Purpose | Tool | Why |
+|---------|------|-----|
+| Orchestration | Temporal | Durable execution, built-in retries, visibility |
+| Validation | Pydantic + custom validators | Schema enforcement at runtime |
+| Observability | ClickHouse + Grafana | Fast analytical queries on millions of runs |
+| Evaluation | Braintrust | Regression testing on real production traces |
+| Prompt versioning | Git (plain text files) | Diffs, history, code review |
+
+I've tried LangChain, LlamaIndex, AutoGen, CrewAI. They add abstraction layers that make debugging harder. Temporal + raw API calls + explicit state machines gives me control without the magic.
+
+## Evaluation: The Part Everyone Skips
+
+You need three evaluation layers:
+
+**1. Unit tests for tools** — Fast, deterministic, run on every PR.
+```python
+def test_create_ticket_validates_priority():
+    with pytest.raises(ValidationError):
+        create_ticket(category="billing", priority=5, summary="test")
+```
+
+**2. Golden set evaluation** — 200-500 real production traces (anonymized). Run nightly. Compare new prompt/model against previous version. Metrics: task success rate, tool call accuracy, hallucination rate.
+
+**3. Canary deployment** — Route 5% of traffic to new version. Alert if error rate > 2x baseline or latency > 2x baseline. Auto-rollback on failure.
+
+Without the golden set, you're guessing. With it, I caught a regression where GPT-4o-mini started dropping required fields in tool calls—something unit tests missed because the schema was valid, just incomplete.
+
+## The Honest Limitation
+
+**Agents still can't reliably handle multi-step reasoning with branching logic across more than 3-4 steps.** 
+
+I've tried every prompting technique: chain-of-thought, tree-of-thought, reflexion, ReAct, plan-and-execute. They work for demos. In production, the model loses track of context, contradicts earlier steps, or gets stuck in loops. 
+
+My workaround: decompose complex workflows into multiple single-purpose agents with explicit handoffs. Each agent does one thing well. The orchestrator (deterministic code) manages flow. This works—but it means you're building software engineering, not "agentic AI." The industry marketing implies autonomy; the reality is careful engineering.
+
+## What I'd Tell My Past Self
+
+1. **Start with the failure modes.** List every way the agent can fail. Design mitigations before writing a single prompt.
+
+2. **Invest in the golden set early.** 50 real traces beat 10,000 synthetic ones.
+
+3. **Use the cheapest model that works for each step.** Classification? GPT-4o-mini. Complex reasoning? GPT-4o. Validation? GPT-4o-mini. This cuts costs 10x vs using the biggest model everywhere.
+
+4. **Treat prompts as code.** Version them. Review
