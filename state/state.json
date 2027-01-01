@@ -82,15 +82,14 @@
   "last_commit": "198f241bcef607eb8a3f9e8b29a1078cd4830042",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Last Shelf \u2013 A Project to Decentralize Anna's Archive",
+    "topic": "ESDS Software Begins Sydney AI Cluster Operations With 8,208 NVIDIA GPUs - Kotak Neo",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954,
     "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798711802.973664,
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657,
     "ai-and-jobs-in-2027-what-microsoft-openai-and-nvidia-chiefs-": 1798713722.0420747,
@@ -159,7 +158,8 @@
     "ai-accountability-who-should-be-responsible-when-artificial-": 1798786685.318515,
     "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798787285.9750612,
     "ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-backgr": 1798787462.9863448,
-    "the-last-shelf-a-project-to-decentralize-anna-s-archive": 1798787674.584857
+    "the-last-shelf-a-project-to-decentralize-anna-s-archive": 1798787674.584857,
+    "esds-software-begins-sydney-ai-cluster-operations-with-8-208": 1798789132.715229
   },
   "warmup": {
     "last_run": "2027-01-01 07:15",
