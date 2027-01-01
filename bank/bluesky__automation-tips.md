@@ -1,13 +1,5 @@
 # Automation tips
 
-# Three Automations That Run My Online Earnings
+# The 3 Automation Rules I Use for Online Earnings
 
-I run three automations to collect and deliver payments without touching each sale.
-
-First, a Stripe webhook sends every successful charge to a Google Sheet row. I added a filter so only payments over $50 trigger a welcome email. That one rule saved me from manually tagging buyers.
-
-Second, I use Make to watch a specific folder in Dropbox. When I drop a new PDF guide there, the automation uploads it to ConvertKit and adds the buyer to a seven-day email sequence. The sequence spaces messages 48 hours apart and ends with a soft offer for the next product.
-
-Third, I set up a Zapier path that splits support emails by keyword. Messages containing "refund" go to one Gmail label; everything else goes to another. I check the refund label once daily and answer the rest within two business days.
-
-The trade-off is maintenance. When I change a product price or retire a link, I have to hunt down every automation touching it or customers hit dead ends. I schedule a quarterly check to catch broken connections before they cost sales.
+I run my automated income streams with Make, Zapier, and Gumroad. I connect Typeform leads to a Google Sheet, then trigger a welcome sequence in ConvertKit. The full flow takes 17 minutes to build and runs without me touching it. I check the logs once a week to catch broken connections. The honest trade-off: when an API fails, I lose sales until I notice the error. Automation handles the delivery, but it does not handle the monitoring.
