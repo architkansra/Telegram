@@ -1,48 +1,50 @@
 # Creator economy
 
-# How I Run a One-Person Creator Business
+# Building a Creator Income Stream That Doesn’t Depend on Ad Revenue
 
-I sell a $49 Notion template for freelance writers. It brings in about $3,100 a month. I have two thousand newsletter subscribers and no employees. I do not run ads. I do not have a course with forty modules. I write one email a week and link to a sales page.
+I stopped chasing platform ad revenue years ago. The payouts were too small and too dependent on algorithm changes. Instead, I built a creator business around digital products, an email list, and a single low-ticket offer. Here is the exact system I use, the tools I pay for, and the numbers behind it.
 
-Here is how the system works, and where it breaks.
+## The Offer Stack
 
-## What I mean by creator economy
+I sell three things:
 
-To me, the creator economy is not a gold rush. It is a direct relationship between a person who makes something useful and a group of people willing to pay for it. The middle layer—publishers, ad networks, gatekeepers—gets thinner. The creator keeps most of the money and most of the risk.
+1. **Free lead magnet** — a Notion template or checklist delivered via email in exchange for an address.
+2. **Core product** — a $27 PDF guide or mini-course.
+3. **Upsell** — a $97 template pack or video course.
 
-My product is a digital template. It costs nothing to reproduce, but it took me three weekends to build and refine. I sell it through Gumroad. Payments process through Stripe. I capture email addresses with ConvertKit. That is the whole stack.
+I do not run a membership, I do not sell physical merch, and I do not rely on brand deals. Keeping the catalog small means I can update every product myself without hiring a team.
 
-## The stack I actually use
+## The Tools I Pay For
 
-- **Newsletter:** ConvertKit. Free plan up to one thousand subscribers, then $29 per month.
-- **Payments:** Gumroad. They take 10 percent of each sale and handle VAT.
-- **Product:** Notion template, duplicated for the buyer via a share link.
-- **Traffic:** One long-form post per week on LinkedIn and one email per week to the list. No paid promotion.
+- **Email:** ConvertKit ($29/month at my list size). I use it for the welcome sequence, broadcast emails, and the automated upsell funnel.
+- **Payments and delivery:** Gumroad. It hosts the files, handles VAT, and sends download links automatically.
+- **Product creation:** Notion for writing and outlining, Canva for cover images, and OBS Studio for screen-recorded video lessons.
+- **Traffic source:** My own WordPress site. I publish search-friendly articles that link to the lead magnet landing page.
 
-I chose Gumroad because it collects sales tax automatically. If I used Stripe alone, I would spend hours calculating VAT for European buyers. The 10 percent fee is the price of not doing that math myself.
+I spend roughly $90 per month on software. Everything else is time.
 
-## My weekly workflow
+## The Numbers That Matter
 
-**Monday:** Draft one email. Eight hundred to one thousand words. One specific problem, one example from my own freelance work, one link to the template sales page.
+My landing page converts at about 25 percent for the free lead magnet. Of those new subscribers, roughly 4 percent buy the $27 core product within the first 14 days. The $97 upsell converts at about 12 percent of core-product buyers.
 
-**Wednesday:** Publish the same essay on LinkedIn. I do not repurpose it into a carousel, a short video, and a podcast. I paste the text and add a link to the newsletter signup.
+If I send 1,000 visitors to the lead magnet page, the math looks like this:
 
-**Friday:** Check Gumroad analytics. I look at three numbers: unique visitors to the sales page, conversion rate, and refund rate. If conversion is below 2 percent, I rewrite the headline. If refunds exceed 5 percent, I look at whether the template description matches what buyers actually receive.
+- 250 new subscribers
+- 10 core-product sales = $270
+- 1 upsell sale = $97
+- Total = $367 per 1,000 visitors
 
-**Sunday:** Off. No content, no checking stats.
+That is higher than what most ad networks pay for the same traffic, and I own the customer list.
 
-This schedule has stayed the same for two years. The only variable is the topic of the email.
+## The Weekly Workflow
 
-## Pricing and numbers
+1. **Monday:** Write one search-optimized article for the WordPress site. Include a call-to-action for the lead magnet.
+2. **Wednesday:** Send one email to the list. Share a tip, link to the new article, and mention the paid product once.
+3. **Friday:** Check Gumroad analytics. Move any subscribers who bought the $27 product into the upsell email sequence.
+4. **Weekend:** Off. I do not answer support emails or post on social media.
 
-I started at $19. Sales were steady but the revenue did not cover the time I spent answering support emails. I moved to $29, then $49. Conversion dropped slightly, but total revenue went up because each sale covered more of my time. At $49, I need about sixty-five sales per month to hit the $3,100 figure.
+## The Honest Limitation
 
-My email list converts at roughly 3 percent when I mention the product. Cold traffic from LinkedIn converts closer to 0.8 percent. That gap is why I treat the newsletter as the asset and social media as the top of the funnel.
+The trade-off is audience latency. You need traffic before this system earns anything, and building that traffic takes longer than creating the product. I spent six months publishing articles before I made my first $100. If you need income within the next 30 days, this model will not deliver it.
 
-## The honest limitation
-
-Everything depends on one inbox. If ConvertKit changes its pricing, if my emails land in spam, or if I stop writing for six weeks, revenue drops immediately. I do not own the social platforms where people find me, and I do not own the payment processor. I rent the relationship with my audience through a third-party tool, and that rent can go up or the terms can change without my permission.
-
-## What I would tell someone starting
-
-Pick one narrow problem. Do not teach "freelancing"; teach "how to write a freelance writing contract." Build the smallest useful version of a solution. Put it behind a simple payment link.
+If you can treat the first quarter as an investment phase and keep the offer stack small, the creator economy becomes a matter of repeatable math rather than luck.
