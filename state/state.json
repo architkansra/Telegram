@@ -82,11 +82,11 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0cad\u0cbe\u0cb0\u0ca4\u0cc0\u0caf \u0cb0\u0cbf\u0cb8\u0cb0\u0ccd\u0cb5\u0ccd \u0cac\u0ccd\u0caf\u0cbe\u0c82\u0c95\u0ccd",
+    "topic": "localhost has automatic subdomains",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "devto",
     "used_by": [
-      "bluesky"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -194,7 +194,8 @@
     "why-2027-could-be-the-year-consumers-delegate-to-ai-forbes": 1798818045.5053313,
     "southampton-vs-cardiff-city": 1798818208.152005,
     "kamal-yojana-online-registration-form-check-status": 1798818545.2740018,
-    "u-p-cm-forms-panel-to-probe-use-of-ai-in-teacher-exam-papers": 1798818781.1346414
+    "u-p-cm-forms-panel-to-probe-use-of-ai-in-teacher-exam-papers": 1798818781.1346414,
+    "localhost-has-automatic-subdomains": 1798820346.4145722
   },
   "warmup": {
     "last_run": "2027-01-01 15:57",

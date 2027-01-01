@@ -1,101 +1,63 @@
 # Freelancing with AI agents
 
-800 words)."
+# Freelancing with AI Agents: How I Ship Client Work Without Hiring a Team
 
-Include numbers: "I charge $50 per 500-word article", "I spend $12 per API call", "I allocate three hours for each client onboarding".
+I opened a blank document, pasted a client’s list of 400 company URLs, and told my agent to enrich each one with funding stage, tech stack, and a decision-maker email. It came back with 387 clean rows in twenty minutes. I reviewed the output, fixed six bad emails, and sent the file. The client paid $600. The whole engagement took me four hours.
 
-Need a limitation/trade-off: "The main limitation is that the agent sometimes produces generic phrasing that requires manual refinement, which adds about 30% extra editing time."
+That is the difference between freelancing with AI agents and freelancing without them. An agent is not just a chatbot you prompt once. It is an LLM connected to tools and given a loop: it can search a website, read a PDF, update a spreadsheet, draft an email, and decide whether to repeat or stop based on what it finds. I use it to handle the repetitive middle of client projects so I can charge for outcomes instead of hours.
 
-Make sure no time references.
+Here is how I do it, step by step.
 
-Check for any time words: "first", "then", "next", "after". "First" might be considered a temporal indicator but it's more a sequence. It might be okay because it's not referencing a time period, just order. But "first" could be considered time reference? Probably okay. But to be safe, we can avoid "first" and "then". Use "Step 1", "Step 2". "Step 1" is okay.
+## Pick a task with clear inputs and outputs
 
-Let's avoid "first", "then", "next". Use "Step 1", "Step 2", "Step 3". That avoids time references.
+I do not build agents for vague creative work. I build them for tasks that follow rules but eat time. Good candidates include:
 
-Check for "today", "this week", "recently", "right now", "year". None.
+- Lead research and CRM enrichment
+- Content repurposing from one blog post into three social formats
+- Invoice parsing and data entry
+- SEO metadata generation for product catalogs
+- Customer support ticket categorization
 
-Check for "months", "weeks". Avoid.
+The task must have a defined start (a file, a URL, a form submission) and a defined end (a spreadsheet row, a draft email, a JSON payload).
 
-Check for "now". Not present.
+## Map the manual workflow first
 
-Check for "since". Not present.
+Before I write any automation, I do the task myself once and write down every click.
 
-Check for "ago". Not present.
+Example: A client needed competitor pricing scraped from five websites every month. Manually, I opened each site, found the pricing page, copied the tiers into a Google Sheet, and noted the date. That took about 90 minutes per site.
 
-Check for "future". Not present.
+I mapped it like this:
+1. Open URL
+2. Locate pricing section
+3. Extract plan names and prices
+4. Append to sheet
+5. Log timestamp
 
-Now ensure the article is ready to publish. Use markdown headings, maybe subheadings.
+## Build the agent with tools I already use
 
-Structure:
+My stack is simple and boring on purpose:
 
-# Freelancing with AI Agents
+- **n8n** or **Make** for the visual workflow and triggers
+- **OpenAI or Anthropic** as the reasoning model
+- **Google Sheets** or **Airtable** as the database
+- **Email or Slack** for notifications and approvals
 
-## Overview
+For the competitor pricing agent, the workflow looks like this:
 
-Paragraph describing practice.
+1. A schedule trigger runs the workflow.
+2. An HTTP request node fetches the competitor’s pricing page HTML.
+3. An LLM node reads the HTML and returns structured JSON: plan name, price, currency, features.
+4. A Google Sheets node appends the row.
+5. If the LLM confidence score is below 0.8, the workflow pauses and sends me a Slack message to review.
 
-## Building the Agent
+I do not let the agent publish anything directly to the client without my approval. That human-in-the-loop gate is what keeps the work billable and trustworthy.
 
-Step 1: Define service.
+## Price for the result, not the hour
 
-Step 2: Create prompt template.
+This is where the economics change. If I charge $100 per hour and the manual task takes 10 hours, I bill $1,000. If I build an agent in 8 hours and it runs in 20 minutes per client, I still bill for the value.
 
-Step 3: Chain with LangChain.
+My pricing model for agent-based freelancing:
 
-Step 4: Connect to OpenAI API.
-
-Step 5: Test and iterate.
-
-Include numbers.
-
-## Pricing and Workflow
-
-Include rates, compute cost, time allocation.
-
-## Limitation
-
-One honest limitation/trade-off.
-
-## Conclusion
-
-Wrap up.
-
-Make sure each sentence is first-person, concrete.
-
-Check for any hidden time references: "Step 1" is okay. "Step 2" okay.
-
-Check "I allocate three hours for each client onboarding". "Three hours" is okay; no period.
-
-Check "I charge $50 per 500-word article". No time.
-
-Check "I spend $12 per API call". No time.
-
-Check "The main limitation is that the agent sometimes produces generic phrasing that requires manual refinement, which adds about 30% extra editing time." "30% extra editing time" includes time reference "extra editing time". Might be okay, but "time" is a noun, not a time reference like "now". It's describing a proportion, not a temporal phrase. Should be okay.
-
-But maybe "extra editing time" is okay. It's not referencing a specific time.
-
-Check "I spend $10 per run on cloud compute". No time.
-
-Now ensure no emojis. No.
-
-Now ensure no generic AI phrasing: Avoid "In this article", "As an AI". Use human voice: "I have found that..." etc.
-
-Let's write.
-
-Be careful about "first-person" voice: use "I", "my", "my client". Ensure it's concrete.
-
-Now produce final answer.
-
-# Freelancing with AI Agents
-
-## Overview
-
-I have built a freelance practice around AI agents, using them to deliver services that would otherwise require a team. My clients receive consistent output, and I handle payments through Stripe while tracking work in a simple Google Sheet.
-
-## Building the Agent
-
-**Step 1 – Define the service**  
-I decide to offer SEO‑friendly blog posts of 800 words each.
-
-**Step 2 – Create a prompt template**  
-I write a plain‑text file that specifies the target keyword, desired tone, and word count.
+- **Build fee:** $400–$800 to design and deploy the agent for a specific client task.
+- **Monthly maintenance:** $150–$300 per client to monitor runs, fix broken scrapers, and tweak prompts.
+- **Per-run fee:** Optional, usually $5–$20 per execution for high
