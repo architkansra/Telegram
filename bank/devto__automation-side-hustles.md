@@ -1,45 +1,54 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# How I Built an Automation Side Hustle for Small Businesses
 
-I have built a few automation side hustles that generate steady extra cash without requiring a full‑time commitment. Below is the exact process I follow, the tools I use, the numbers I track, and the single trade‑off I’ve learned to accept.
+I started selling automation setups to small businesses after I built one for my own consulting work and realized most owners were doing the same repetitive data entry by hand. The pattern was always the same: a lead came in through a website form, someone copied it into a spreadsheet, sent a follow-up email, and added a task to a project board. That manual handoff took fifteen minutes per lead and happened ten times a week. I charged $450 to replace that workflow with a scenario that runs in the background.
 
-## 1. Spot a Repetitive, Billable Task  
-The foundation of any automation side hustle is a task that takes at least 15‑30 minutes to complete manually and that people are willing to pay someone else to handle. Examples I’ve turned into income streams include:
+Here is how I structure the work, what I charge, and where the friction actually lives.
 
-- Collecting contact information from Instagram posts and storing them in a spreadsheet.  
-- Generating a weekly report of website traffic from Google Analytics and emailing it to a client.  
-- Sending a follow‑up email to every new subscriber of a newsletter.
+## The offer I sell
 
-## 2. Choose the Right Tool  
-I match the task to a platform that offers a visual workflow or a small code base:
+I do not sell "automation" as a vague concept. I sell one specific outcome: information moves from point A to point B without a human touching it twice. My most common package covers three steps:
 
-| Task Type | Preferred Tool | Reason |
-|-----------|----------------|--------|
-| No‑code UI flows | Zapier (free tier) | Drag‑and‑drop, integrates with Instagram, Google Sheets, Gmail |
-| Multi‑step complex logic | Make.com | Unlimited operations, cheaper for high‑volume tasks |
-| Custom scripts | Python (BeautifulSoup) + GitHub | Full control, can be hosted for free on GitHub Pages |
-| Simple spreadsheet tricks | Google Apps Script | Runs inside the sheet, no extra cost |
+1. Capture: a form submission, email, or spreadsheet row enters the system.
+2. Transform: the data is cleaned, split, or enriched (for example, separating a full name into first and last fields, or looking up a time zone from a ZIP code).
+3. Deliver: the result lands in a CRM, a project board, a Slack channel, or an email inbox.
 
-## 3. Build the Workflow – Step by Step  
+I have delivered this exact architecture for a property management company routing maintenance requests, an e-commerce shop syncing orders to a fulfillment spreadsheet, and a marketing agency moving new clients from a sales pipeline into an onboarding folder.
 
-1. **Map the process** – Write a short diagram that shows the start point (e.g., new Instagram post), the data extraction step, the storage step, and the final action (email, notification, etc.).  
-2. **Create a trigger** – In Zapier, select “New Media Posted on Instagram” as the trigger. In Make, use the Instagram API module.  
-3. **Add data extraction** – Use the “Parse URL” action in Zapier or a Python script that scrapes the caption and comments.  
-4. **Store the data** – Connect to a Google Sheet; Zapier’s “Create Spreadsheet Row” or Make’s “Add a row” module writes each record.  
-5. **Add the final action** – Set up a Gmail “Send Email” step with a templated message that includes the extracted details.  
-6. **Test with real data** – I run the workflow for 24 hours with a single test post, verify that the row appears in the sheet, and confirm the email arrives.  
-7. **Iterate** – Adjust filters (e.g., only posts with a specific hashtag) to reduce noise.
+## My actual stack
 
-## 4. Price and Acquire Clients  
-I price the service per completed task:
+I keep the toolset small because clients do not want to learn a new operating system. They want their current tools to talk to each other.
 
-- **Rate:** $12 per processed post.  
-- **Package:** 10‑post bundle for $110 (5% discount).  
+- **Make.com** for multi-step logic. It handles branching, filters, and error handling better than simpler tools when a workflow has more than three steps.
+- **Zapier** for simple two-app connections when the client already has a paid plan and wants something they can tweak themselves.
+- **Airtable** as a lightweight database when the client needs to view, filter, and update records manually.
+- **Google Sheets** when the client already lives in spreadsheets and just needs rows appended automatically.
+- **Gmail** and **Slack** for notifications and outbound messages.
+- **Typeform** or **Tally** for intake forms that feed the automation.
 
-To find clients, I post in niche Discord servers, subreddit threads, and LinkedIn groups that focus on small business owners. I include a short demo video (screen‑recorded) that shows the workflow in action, and I mention the exact steps so prospects see the value immediately.
+I do not build custom code unless the client specifically requests it. Maintenance is lower when I stick to no-code platforms with public APIs and visual editors.
 
-In the first two weeks after launching, I secured 8 clients, each ordering the 10‑post bundle. That generated $880 in revenue, while my total tool expenses were $20 (Zapier premium) and $15 for a domain name.
+## A concrete example
 
-## 5. Honest Limitation  
-The most significant trade‑off is the upfront learning curve. Mastering Zapier’s filter logic or writing a reliable Python scraper can take 8‑12 hours of focused
+A landscaping business wanted to stop copying new website inquiries into a shared Google Sheet, then messaging the crew lead in Slack, then emailing the customer a welcome packet. The owner was doing this for every lead, usually after hours.
+
+I built a scenario that:
+
+1. Watches a Typeform submission.
+2. Creates a row in a Google Sheet with the lead details.
+3. Sends a Slack message to the crew lead channel with the job address and service type.
+4. Sends the customer a templated email from a shared Gmail alias.
+5. Adds a task to a Trello board if the service type is "installation" rather than "maintenance."
+
+I charged $600 for the build and testing. The client pays a separate fee if they want me to monitor it and fix breakages. That engagement took me about six hours across two days.
+
+## Pricing
+
+I price by the project, not by the hour. Hourly pricing penalizes me for getting faster at something. My typical range:
+
+- Simple two-app sync: $250–$400
+- Multi-step workflow with conditions and error handling: $500–$900
+- Full intake-to-delivery system with database and notifications: $1,000–$1,800
+
+I also offer a maintenance option at
