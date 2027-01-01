@@ -1,69 +1,38 @@
 # Agent pipelines
 
-# Agent Pipelines: My Setup for Automated Online Earnings
+# Building Agent Pipelines for Automated WordPress Content
 
-I stopped manually chasing leads and built an agent pipeline instead. It is a chain of autonomous agents where the output of one becomes the input of the next, handling a repeatable business process without me touching it after the initial setup.
+I run a small network of content sites that earn through affiliate links and display ads. The bottleneck was always production speed. Writing every post myself meant I could publish maybe two articles a week. Using a single AI prompt gave me drafts, but they needed so much editing that I saved almost no time. What actually worked was splitting the work into an agent pipeline—a chain where each agent handles one specific job and hands the output to the next.
 
-Here is exactly how I built mine, what it earns, and where it breaks.
+## What an Agent Pipeline Means in Practice
 
-## What an Agent Pipeline Is
+An agent pipeline is not one chatbot that does everything. It is a sequence of specialized agents. In my setup, one agent researches a keyword, another writes the draft, a third checks on-page SEO, and a fourth publishes directly to WordPress. Each agent gets a narrow prompt, a defined input, and a defined output. If one agent fails, I can fix that step without rewriting the entire article.
 
-An agent pipeline is not a single chatbot. It is a sequence. Each agent has one job, one prompt, and one output format. Agent A qualifies a lead. Agent B researches that lead. Agent C writes the outreach. Agent D sends it. Agent E follows up if there is no reply.
+## The Pipeline I Use
 
-Because each agent is narrow, I can swap one out without rebuilding the whole system. Because they are chained, a web form submission on my site can turn into a paid client while I am asleep.
+Here is the exact flow I run for a standard informational post:
 
-## My Stack
+**Step 1: Topic intake**  
+I keep a Google Sheet with target keywords, target word counts, and affiliate products to mention. A script reads the next row and passes the keyword to the pipeline.
 
-I run this on a combination of no-code orchestration and lightweight scripting:
+**Step 2: Research agent**  
+This agent takes the keyword, pulls the top competing pages, and extracts their headings, word counts, and missing subtopics. It outputs a brief with five to seven recommended sections and a list of questions the article should answer. I use a search API for this step, but any tool that returns SERP data works.
 
-- **Trigger:** Typeform or WPForms submission captured by Make.com
-- **Agent logic:** Python scripts calling an LLM API (structured JSON output)
-- **Research:** Serper.dev or similar search API for company and contact data
-- **CRM/airtable:** Airtable base with stages: New, Qualified, Contacted, Replied, Closed
-- **Email:** SendGrid API via Make.com
-- **Payments:** Stripe payment links generated automatically when a deal reaches the Closed stage
+**Step 3: Writing agent**  
+The writer receives the brief and the keyword. It produces a draft with an introduction, the recommended sections, and a conclusion. I set a hard limit of around 1,200 to 1,500 words so the article stays focused. The agent also inserts placeholder brackets where affiliate links should go, such as `[AFFILIATE_LINK: product name]`.
 
-Total monthly tool cost runs roughly $90 to $140 depending on API usage volume.
+**Step 4: SEO agent**  
+This agent scans the draft for the primary keyword in the title, first paragraph, and at least two subheadings. It checks meta description length, suggests internal link targets from my existing sitemap, and flags keyword stuffing. It returns a score from 0 to 100. I do not publish anything below 80.
 
-## The Pipeline Steps
+**Step 5: WordPress publisher agent**  
+Using the WordPress REST API, this agent creates a new post, sets the status to draft, assigns the category, and inserts the body text. It does not hit publish automatically. I review the draft in the WordPress dashboard, swap in my affiliate links, and schedule it.
 
-### Step 1: Intake and Qualification
-A visitor fills out a form on my site describing their project, budget, and timeline. That data hits Make.com, which sends it to Agent 1.
+## Tools and Numbers
 
-Agent 1 is a simple LLM prompt:
-- Input: form fields
-- Task: score the lead from 1 to 10 on fit, estimate project value, and flag missing info
-- Output: JSON with `score`, `estimated_value`, `missing_fields`, `reason`
+I orchestrate the pipeline with a Python script running on a VPS. The script calls an LLM API for each agent, passes JSON between steps, and logs every run to a database so I can see where failures happen. The full pipeline takes roughly eight to twelve minutes per article, depending on length. My cost per article is usually between ten and thirty cents in API fees, not counting the VPS and search API subscriptions.
 
-If score is below 6, the lead gets an automated polite decline. If 6 or above, it moves to Agent 2.
+Before the pipeline, I was spending about three hours per published post. After the pipeline, my active time dropped to about twenty minutes per post—mostly link insertion and a final read-through. I went from publishing two articles a week to ten or twelve without hiring writers.
 
-### Step 2: Research
-Agent 2 takes the lead’s company name and website. It queries a search API, scrapes the homepage and About page, and pulls:
-- Industry
-- Approximate company size
-- Recent blog post or product launch
-- Best contact email pattern
+## The Honest Limitation
 
-It writes a one-paragraph brief and saves it to the Airtable record.
-
-### Step 3: Outreach Drafting
-Agent 3 receives the qualified lead plus the research brief. It drafts a short, plain-text email:
-- Subject line under 50 characters
-- One sentence referencing the research
-- One sentence about what I do
-- One low-friction call to action (a Calendly link or a reply request)
-
-It saves the draft to Airtable but does not send it yet.
-
-### Step 4: Human Gate and Send
-I review the draft once a day. This takes about ten minutes. If it looks right, I flip a checkbox in Airtable. Make.com sees the checkbox, triggers Agent 4, and the email sends via SendGrid.
-
-I keep the human gate because I have had agents hallucinate details or sound too aggressive. The gate costs me ten minutes daily but prevents reputation damage.
-
-### Step 5: Follow-Up
-Agent 5 checks Airtable every morning for records in the Contacted stage with no reply after four days. It sends a one-line follow-up referencing the original email. After two follow-ups with no response, the lead moves to a nurture list.
-
-## Numbers I Actually See
-
-- **Agents in chain:** 5
-- **Leads processed
+The pipeline is faster, but it is not hands-off. Agents sometimes hallucinate statistics, repeat phrases, or ignore the tone I want. I still need a human to read every draft before it goes live, and debugging a broken step in the middle of the chain takes longer than fixing a single bad prompt. If you expect to set it up and walk away, you will publish
