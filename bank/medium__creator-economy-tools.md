@@ -1,50 +1,53 @@
 # Creator economy tools
 
-# The Three-Tool Stack I Use to Run a Creator Business Alone
+# The Creator Stack I Use to Earn Online Without a Team
 
-I used to think I needed a team to sell digital products. I spent months building a website that made $40. Then I stripped everything down to three tools and started generating consistent monthly revenue without hiring anyone.
+I stopped trying to build a creator business with a dozen disconnected apps. After moving products between Gumroad, ConvertKit, and Notion, I settled on a stack that costs less than $100 per month and requires about five hours of maintenance per week. Here is exactly what I use, what I pay, and how the pieces fit together.
 
-Here is the exact stack, the numbers behind it, and the one trade-off I accept every month.
+## Email: ConvertKit
 
-## The payment layer: Gumroad
+I run my list on ConvertKit. The free plan supports up to 10,000 subscribers, which covers most creators until they are ready to monetize seriously. I use three sequences:
 
-I use Gumroad to host and sell my digital products. It charges 10% per transaction and has no monthly fee, which means I pay nothing until I make something.
+1. A welcome sequence that delivers the lead magnet and introduces the paid offer.
+2. A nurture sequence that sends one useful idea per week.
+3. A sales sequence that fires only when someone clicks a product link but does not buy.
 
-I sell a $27 Notion template for freelancers. Setting up the product page took twenty minutes: upload the file, write a description, add a cover image, and connect a Stripe account. When someone buys, Gumroad handles tax collection, file delivery, and payouts. I receive payments every Friday.
+My open rate sits between 38 and 44 percent. I tag subscribers based on the freebie they downloaded, so I never send a product pitch to someone who already owns it.
 
-For a creator just starting, removing the monthly subscription cost matters. I kept $0 in fixed overhead for my first twelve months of selling.
+## Landing Pages: Carrd
 
-## The email layer: ConvertKit
+I build every landing page on Carrd. A Pro account costs $19 per year. I use one-page sites for lead magnets, product sales, and waitlists. Each page has one goal and one button. I connect the button to Gumroad for checkout and to ConvertKit for tagging.
 
-I use ConvertKit to capture email addresses and send automated sequences. The free plan supports up to 10,000 subscribers, which covers most solo creators for a long time.
+Load time averages under two seconds on mobile. I do not use custom code. I duplicate a high-converting template, change the headline and testimonial, and publish.
 
-My setup is simple:
-- A landing page offering a free checklist in exchange for an email address
-- A five-email welcome sequence sent over fourteen days
-- A weekly broadcast every Sunday
+## Product Delivery: Gumroad
 
-The welcome sequence ends with a soft pitch for the $27 template. Roughly 3% of new subscribers buy from that sequence. About 80% of my total revenue comes from email, not from social media posts.
+I sell digital products through Gumroad. They take 10 percent of each sale, and there is no monthly fee. I upload the file, set the price, and Gumroad handles delivery, VAT, and receipts.
 
-## The content layer: Loom, CapCut, and YouTube
+For a $27 ebook, I net about $24.30 per sale. I use Gumroad’s “affiliate links” to track where buyers come from. If a subscriber buys through an email link, ConvertKit tags them as a customer, and they exit the sales sequence automatically.
 
-I do not film with a camera crew. I record my screen with Loom (free plan covers recordings up to five minutes), edit the footage in CapCut on my phone, and upload the finished video to YouTube as an unlisted link.
+## Community: Discord
 
-I embed those unlisted videos inside Notion pages, then share the Notion page URL on Twitter and LinkedIn. This keeps viewers inside my ecosystem rather than sending them away to a platform I do not control.
+I run a free Discord server for buyers and list members. It costs nothing. I have four channels: announcements, wins, questions, and office hours. I hop into office hours once per week for 30 minutes. No paid community platform, no monthly subscription to manage.
 
-Creating one tutorial takes me about two hours total: recording, editing, and writing the accompanying notes. I publish one new piece per week.
+## Analytics: Google Analytics and ConvertKit Reports
 
-## My weekly workflow
+I install Google Analytics on every Carrd page. I track three events: page view, button click, and purchase completion. ConvertKit shows me subscriber growth, open rates, and link clicks. I check both dashboards once per week on Sunday morning and make one change based on the data.
 
-Monday: Outline the tutorial in Notion  
-Tuesday: Record and edit the video (2 hours)  
-Wednesday: Write the Sunday email (15 minutes)  
-Thursday–Saturday: Engage with replies and comments  
-Sunday: Send the broadcast to the list
+## The Workflow
 
-That is the entire operation. Two hours of creation, fifteen minutes of writing, and a handful of minutes responding to messages.
+Here is the step-by-step path a new subscriber travels:
 
-## The honest trade-off
+1. Visitor lands on a Carrd page.
+2. Visitor enters an email address to receive a free PDF.
+3. ConvertKit adds them to the list and starts the welcome sequence.
+4. On day three, the sequence links to a paid product on Gumroad.
+5. If they buy, Gumroad sends the product and ConvertKit tags them as a customer.
+6. They receive an invite to the Discord server.
+7. If they do not buy, they enter the weekly nurture list.
 
-Doing everything alone means there is no one to cover customer support when I am sick or traveling. Refund requests, login issues, and payment disputes land in my inbox on Saturday mornings. I accept that trade-off because it keeps my costs low and my decisions fast, but it also means the business does not run without me.
+## One Honest Limitation
 
-If you want to start, pick one product, one payment tool, and one email tool. Launch that combination before you build anything else.
+The biggest trade-off is fragmentation. Because I use separate tools for email, pages, payments, and community, customer data lives in four places. If a subscriber wants a refund, I have to check Gumroad, manually remove their Discord role, and suppress them in ConvertKit. There is no single dashboard that shows lifetime value across all channels. I accept that manual work in exchange for keeping monthly costs under $100 and avoiding platform lock-in.
+
+If you are just starting, pick one channel, one product
