@@ -82,11 +82,11 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "localhost has automatic subdomains",
+    "topic": "kerala lottery results",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -195,7 +195,8 @@
     "southampton-vs-cardiff-city": 1798818208.152005,
     "kamal-yojana-online-registration-form-check-status": 1798818545.2740018,
     "u-p-cm-forms-panel-to-probe-use-of-ai-in-teacher-exam-papers": 1798818781.1346414,
-    "localhost-has-automatic-subdomains": 1798820346.4145722
+    "localhost-has-automatic-subdomains": 1798820346.4145722,
+    "kerala-lottery-results": 1798820608.9316065
   },
   "warmup": {
     "last_run": "2027-01-01 15:57",
