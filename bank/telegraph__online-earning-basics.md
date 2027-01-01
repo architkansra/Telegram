@@ -1,64 +1,54 @@
 # Online earning basics
 
-# How I Started Earning Money Online: A Practical Guide
+# How I Earn Money Online: A Practical Breakdown
 
-I made my first dollar online writing a 400-word product description for a craft supply store. It took me two hours and paid $8. The hourly rate was poor, but the deposit into my account proved the model worked. Since then, I have built a small freelance business entirely from home, and the steps below are the ones I actually followed.
+I began by selling one-hour writing blocks on a freelance marketplace. My first client paid $25 for a 600-word article. I used that money to pay for a custom domain and a basic invoicing tool. After six months of steady work, I added two more income streams and now split my time between client services, digital products, and user testing.
 
-## Pick one skill and sell it
+Here is how each stream works, what I charge, and where the friction lives.
 
-Generalists struggle to get hired. I started with writing because I already did it every day, but the same logic applies to graphic design, data entry, transcription, virtual assistance, or video editing. Choose one service you can deliver without asking a client to teach you.
+## 1. Freelance Services
 
-My first three services were:
-- Blog posts: $40 per 1,000 words
-- Email newsletters: $60 per issue
-- Product descriptions: $15 each
+I offer writing and basic editing through two platforms: a general freelance site and a niche job board for editors. I keep my profile minimal: a headshot, a one-paragraph bio, and three samples hosted on Google Docs.
 
-I listed those exact prices on my profile and did not deviate until I had ten reviews.
+**My standard rates:**
+- 800-word article: $60
+- Line edit of 2,000 words: $80
+- 30-minute consultation call: $40
 
-## Set up payment infrastructure before you look for clients
+**My weekly workflow:**
+1. Monday: Send five custom proposals. I never use templates; I reference one specific detail from the client’s posting.
+2. Tuesday–Thursday: Deliver work in Google Docs with commenting enabled.
+3. Friday: Invoice via PayPal or Stripe. I require 50% upfront for new clients.
 
-You need a way to receive money that is separate from your personal spending. I opened a free checking account labeled only for business income and linked it to PayPal and Stripe. Both platforms are widely accepted by clients and marketplaces.
+One tool I cannot work without is Grammarly Premium. It catches passive voice and repetitive phrasing before I submit drafts.
 
-I also created a simple invoice template in Google Docs with:
-- My name and business email
-- Client name and project title
-- Deliverable description
-- Rate and total due
-- Payment terms (net 15)
-- PayPal.me link
+## 2. Digital Products
 
-Sending a professional invoice on day one prevents awkward payment conversations later.
+I sell two products: a checklist for freelance writers and a Notion template for tracking invoices. I host them on Gumroad and list them for $12 and $18 respectively.
 
-## Choose your entry point
+**Setup steps:**
+1. Build the product in Google Docs or Notion.
+2. Export as PDF or duplicate the template page.
+3. Upload to Gumroad, write a 100-word description, and add one screenshot.
+4. Share the link in my email signature and on my freelance profile.
 
-There are two main ways to find work: marketplaces and direct outreach.
+I average three to four sales per month without running ads. The revenue is small, but the product lives online and sells while I sleep.
 
-**Marketplaces** (such as Upwork, Fiverr, or PeoplePerHour) bring clients to you, but they take a commission—usually 10 to 20 percent of each project. I started on a marketplace because I had no portfolio and no network. My first five jobs came from there.
+## 3. User Testing and Microtasks
 
-**Direct outreach** means emailing businesses or posting in niche forums where your target clients gather. I moved to direct outreach after three months because I wanted to keep 100 percent of my fees. I sent short, specific emails to twenty small businesses per week. Two replied. One hired me.
+I spend roughly three hours per week on user-testing platforms. I record my screen and voice while navigating websites or apps, then answer follow-up questions.
 
-## Price for profit, not for popularity
+**Typical payouts:**
+- 20-minute test: $10
+- 40-minute live interview: $60
+- Short survey: $1–$3
 
-New earners often undercharge to win work. That is a trap. I use a simple formula:
+I qualify for about half the tests I attempt. The key is completing the screener questions honestly and quickly. I keep a separate Chrome profile for this work so my personal browsing history does not interfere with demographics.
 
-Hourly rate = (desired monthly income + monthly expenses) ÷ billable hours
+## The Honest Limitation
 
-If I want to net $2,000 per month, have $400 in business expenses, and can realistically bill 60 hours, my floor is $40 per hour. I quote project prices based on that floor, plus a 25 percent buffer for revisions.
+None of these streams provide a guaranteed paycheck. A client can pause work for a month, a digital product can go weeks without a sale, and user-testing platforms can stop sending screeners without warning. I treat online earning as variable income, not a salary, and I keep three months of expenses in a separate savings account to cover dry spells.
 
-I set aside 25 percent of every payment into a separate savings account for taxes. I learned this the hard way after my first tax season.
+## Getting Started This Month
 
-## Deliver work that generates referrals
-
-One happy client is worth more than ten job board applications. I always:
-- Ask for a written brief before starting
-- Send a draft at the halfway point
-- Deliver the final file in the format the client requested
-- Ask for a review or testimonial within three days of delivery
-
-Reviews act as permanent advertising. My first ten reviews brought in my next twenty clients without me applying to a single new posting.
-
-## One honest limitation
-
-Online earning carries all the risk. If a client disappears halfway through a project, you are not paid for the hours already worked, and there is no employer to provide health insurance, paid time off, or a guaranteed paycheck. Income fluctuates by season, and some months earn half of what others do. You must treat it like running a small business, not collecting a salary.
-
-## Start
+Pick one stream. Create one profile or product listing. Set a rate that feels slightly uncomfortable. Deliver your first piece of work, collect payment, and reinvest a portion into a better tool or a paid listing. Repeat until the process feels boring, then add the next stream.
