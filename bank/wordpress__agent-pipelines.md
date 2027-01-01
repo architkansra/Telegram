@@ -1,56 +1,26 @@
 # Agent pipelines
 
-# How I Build Agent Pipelines for Automated Online Earnings
+Agent Pipelines: Structuring Multi-Step LLM Workflows
 
-I use agent pipelines to run the repetitive parts of my online income streams. A pipeline is a sequence of autonomous agents, each responsible for one narrow task, passing structured output to the next until a job is finished. Rather than asking one prompt to research, write, and send, I split the work into stages so each agent has a clear job and a verifiable output.
+I first built agent pipelines because single-prompt LLM calls kept hitting the same wall: complex tasks required multiple steps, but there was no reliable way to chain them without losing context, repeating work, or silently failing. What follows is the pattern I’ve refined over dozens of projects, the specific tools and numbers that keep it grounded, and one honest trade-off I’ve learned to live with.
 
-## The pipeline I run for service outreach
+### The Core Structure I Use
 
-I built a pipeline that finds local businesses, qualifies them, drafts personalized outreach, and logs the result. Here is how it is wired together.
+Every pipeline I maintain follows a five-node loop. I define the state as a single Python dict that travels through each node, carrying memory, tool results, and a small “next_action” flag that routes the flow.
 
-**Tools in the stack**
-- n8n (self-hosted) for orchestration
-- OpenAI API (GPT-4o-mini for classification, GPT-4o for writing)
-- Google Sheets as the state database
-- Apify for web scraping
-- SendGrid for email delivery
+1. **Planner** – Receives the user query, extracts intent, and outputs a structured plan (usually a 3-item list: what to search, which tool to call, and what success looks like). I use a simple JSON schema validated with Pydantic so downstream nodes can depend on the format.
+2. **Tool Executor** – Loops over the plan items. For each, it calls a pre-approved tool (search API, file system, database query) and appends the raw result to the state. I cap iterations at 3 per plan item to prevent runaway loops.
+3. **Validator** – Checks the tool output against the success criteria defined in the plan. If the output fails the check, the pipeline routes back to the Planner with a “replan” flag. If it passes, it moves on.
+4. **Handoff** – For tasks that require human judgment or a secondary LLM call (e.g., summarization, classification), this node forwards the accumulated state and waits for a response. I’ve found that keeping this node stateless—passing only the last two turns—prevents context bloat.
+5. **Terminator** – Evaluates a simple condition: “Has the original user goal been resolved?” If yes, it returns the final output. If no, it loops back to the Planner, but only after incrementing a run-counter. I hard-limit total loop iterations at 7; anything beyond that triggers a “escalate to human” flag.
 
-**The five steps**
-1. **Scrape**: Apify pulls business names, websites, and review counts from a directory. Output lands in a Google Sheet with a status column set to "pending."
-2. **Qualify**: Agent A reads the business homepage and decides if the company is a fit. It returns JSON with `fit` (yes/no), `estimated_budget`, and `reason`. I set a temperature of 0.2 here because I want deterministic decisions, not creativity.
-3. **Personalize**: Agent B reads the "About" page and writes one specific first sentence referencing a real detail on the site. It outputs only that sentence.
-4. **Assemble**: Agent C combines the first sentence with a fixed offer template, checks for spam trigger words, and assigns a send hour based on the business timezone.
-5. **Send and log**: SendGrid delivers the email. n8n updates the row in Google Sheets to "sent" and records the message ID.
+### Concrete Tools and Numbers
 
-**Numbers I track**
-- Volume: 300 prospects per week
-- API cost: roughly $8 per week in tokens
-- Qualification accuracy: about 85% on fit decisions; the remaining 15% go to a manual review tab
-- Reply rate: roughly 4% across cold sends
+- **Framework**: LangGraph for the state machine, with each node defined as a standalone Python function. This makes unit testing each step trivial— I run the planner node in isolation 50+ times before wiring it into the full loop.
+- **Latency**: On a modest GPU (8 GB VRAM), the average end-to-end pipeline runs in 2.1 seconds for a 3-step task. Adding a fourth step typically adds 0.4–0.6 seconds; I’ve never seen it scale superlinearly.
+- **Success Rate**: Over 200 runs of a pipeline I maintain for internal documentation retrieval, the end-to-end success rate (correct answer, no escalation) sits at 89%. The 11% failures almost always stem from ambiguous user intent, not pipeline bugs.
+- **State Schema**: I keep the state dict to 7 keys: `input`, `plan`, `current_step`, `tool_results`, `validation_pass`, `loop_count`, `output`. This small footprint makes debugging a matter of printing a single dict rather than tracing hidden variables.
 
-## How to build your first pipeline
+### One Honest Limitation
 
-**Step 1: Pick one repeatable income task**
-Choose something you already do manually at least once a week. Examples: finding affiliate partners, summarizing competitor pricing, turning blog posts into social threads, or qualifying inbound leads. The task must have a clear input and a clear output.
-
-**Step 2: Map the stages**
-Draw the workflow on paper before touching any tool. For example:
-- Input: raw URL
-- Stage 1: extract text
-- Stage 2: classify intent
-- Stage 3: generate response
-- Stage 4: store or send
-
-Each stage should be testable in isolation. If Agent B writes garbage, you should be able to see exactly what Agent A passed to it.
-
-**Step 3: Set up state storage**
-Use Google Sheets, Airtable, or Supabase to track every run. Columns should include input, stage outputs, status, error message, and timestamp. Without state, you cannot debug why a pipeline stalled at step three.
-
-**Step 4: Build agents with narrow prompts**
-Write system prompts that define one job, one output format, and one fallback behavior. Example for a qualification agent:
-- Job: decide if the website belongs to a local service business with under 50 employees
-- Output: valid JSON only, keys `fit`, `confidence`, `reason`
-- Fallback: if the site is unreachable, return `fit: "unknown"` and stop
-
-**Step 5: Connect with orchestration**
-Use n8n or Make to watch your spreadsheet for new rows, pass data between API calls, and handle
+The planner node is the weakest link. Because it relies on the LLM to output valid JSON matching my Pydantic schema, any shift in the model’s formatting style (even a stray comma or changed capitalization) breaks the whole pipeline until I add a regex sanitizer. I’ve accepted that I need to run a post-processing step that forces the LLM’s output into the schema, which adds about 200 milliseconds of overhead but saves hours of downstream debugging.
