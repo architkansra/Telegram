@@ -1,32 +1,46 @@
 # Automation side hustles
 
-# My $3,000/Month Automation Side Hustle: Building Digital Products That Sell While I Sleep
+# How I Run an Automation Side Hustle
 
-I built my first automated income stream by accident while trying to solve a problem in my own coding workflow. I was manually converting Figma designs to production-ready React components—a process that took me 4-6 hours per project. Instead of charging clients for this repetitive work, I asked myself: what if I could package this service into a digital product?
+I sell small automations to solo business owners. Not full software products. Just connectors between tools they already use. The first one I sold cost me six hours and earned $250. It moved new Typeform entries into a Google Sheet, then pinged the owner in Slack. That was three years ago, and I still charge for variations of that same workflow.
 
-The result was a Notion template collection for designers and developers. I spent three weeks building it, documenting every template with detailed instructions, and setting up a simple Gumroad store. The initial investment was about $200 for design assets and my time.
+## What I actually build
 
-Here's exactly how it works:
+Most of my revenue comes from four repeatable patterns:
 
-1. **Product Creation**: I identify a repetitive task I do regularly
-2. **Template System**: I build a Notion database or workflow template that automates 80% of the process
-3. **Documentation**: I write step-by-step guides with screenshots
-4. **Sales Platform**: I use Gumroad for payment processing and delivery
-5. **Marketing**: I share the product in relevant communities and social media
+1. **Lead intake:** Form submission to CRM or spreadsheet, plus instant Slack or email notification.
+2. **Invoice follow-up:** When a Stripe payment fails, automatically email the client and add a task to Trello.
+3. **Content reposting:** When a new row appears in Airtable, post the text and image to Twitter, LinkedIn, and a Telegram channel.
+4. **Inventory alerts:** When stock drops below a threshold in Google Sheets, email the supplier and log the request.
 
-My current portfolio includes:
-- A content calendar template that saves 5+ hours weekly
-- A client onboarding system for freelancers
-- A project tracking dashboard for remote teams
+My stack is deliberately boring: Make (formerly Integromat), Zapier for simple two-step zaps, Airtable as a lightweight database, Google Sheets for client-facing logs, and Gmail or Slack for notifications. I rarely write custom code unless a client needs something the no-code tools cannot handle, such as parsing messy PDFs with Python.
 
-Each template sells for $29-49, and I have consistent buyers from design and development communities. My highest-performing product has generated over $18,000 in lifetime revenue with minimal maintenance.
+## Pricing and scope
 
-The automation comes from three key elements: the initial product creation (one-time effort), passive sales through Gumroad's platform, and community-based marketing that doesn't require daily active management.
+I charge flat fees for builds and monthly retainers for maintenance. A typical project breaks down like this:
 
-However, there's a trade-off: I need to think like both a product creator and a marketer. The templates that perform best solve very specific pain points rather than broad problems. My first attempt—a general productivity suite—sold fewer than 50 copies because it was too generic. The client onboarding system, which addresses a specific workflow challenge, has sold over 400 times.
+- **Build fee:** $350 to $700, depending on the number of steps and apps involved.
+- **Maintenance:** $60 to $150 per month to monitor error logs, update credentials, and fix broken connections when an API changes.
+- **Rush fee:** 50 percent extra if the client needs it delivered in under 48 hours.
 
-To get started, you don't need technical skills beyond basic Notion proficiency. The barrier to entry is really just identifying a problem you already solve in your day-to-day work. Look at tasks you perform regularly that take more than 30 minutes each time—that's your market opportunity.
+One client pays me $420 upfront plus $90 monthly for a workflow that takes new website contact form entries, checks them against a blocklist in Airtable, creates a contact in their CRM, and assigns a follow-up task to their virtual assistant. The entire automation runs on Make’s free tier plus a $9 Airtable plan. My monthly cost to host it is effectively zero.
 
-I check my Gumroad dashboard once weekly to monitor sales and occasionally update documentation. Total time investment: about 90 minutes per month for maintenance. The initial setup took roughly 20 hours spread across two weeks, but I've recovered that investment multiple times over.
+## How I find work
 
-The key insight? Automation side hustles aren't about building complex software—they're about systematizing knowledge you already possess and packaging it for others who face the same challenges.
+I do not run ads. I message owners in niche communities where manual copy-pasting is obvious: Etsy seller forums, real estate Slack groups, and indie hacker Discord servers. I look for people complaining about spending hours moving data between two apps. I send a short message with a specific observation, not a generic pitch.
+
+Example outreach: “I noticed you manually copy order details from your shop dashboard into a spreadsheet every morning. I built a tool that does that for a similar shop and saves them about five hours a week. Happy to show you a recording.”
+
+I usually contact ten owners per week. One or two reply. One in four of those becomes a paying client. The conversion rate is low, but the lifetime value of a maintenance client makes the outreach worth it.
+
+## A typical build process
+
+1. **Record the manual process.** I ask the client to record a five-minute Loom video showing exactly what they do, click by click.
+2. **Map the steps.** I list every trigger, action, and decision point in a spreadsheet before touching any tool.
+3. **Build in Make first.** It handles complex logic and error routing better than Zapier for multi-step workflows, and the operation pricing is predictable.
+4. **Document with screenshots.** I record a short walkthrough video for the client so they can hand it to an assistant if they hire one later.
+5. **Set up monitoring.** I configure Make’s error notifications to email me if a scenario fails, so I catch issues before the client does.
+
+## The honest limitation
+
+Automation is not passive income.

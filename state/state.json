@@ -98,11 +98,11 @@
   "last_commit": "9c871773ee5466b09734b73ab767d7581c9a376d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tell HN: Travis CI shutting down by July 2027",
+    "topic": "The frustrations of Show HN in the AI age",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -220,7 +220,8 @@
     "u-s-urges-faster-exit-from-older-encryption-after-ai-finds-f": 1798844285.6781497,
     "how-a-i-coaxes-us-to-turn-our-brains-off-the-new-york-times": 1798844478.2019966,
     "ask-hn-what-career-will-you-switch-to-when-ai-replaces-devel": 1798844970.1817026,
-    "tell-hn-travis-ci-shutting-down-by-july-2027": 1798845182.6080923
+    "tell-hn-travis-ci-shutting-down-by-july-2027": 1798845182.6080923,
+    "the-frustrations-of-show-hn-in-the-ai-age": 1798845851.4493132
   },
   "warmup": {
     "last_run": "2027-01-01 23:15",
