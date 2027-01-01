@@ -1,60 +1,52 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Run Without a Monthly Bill
+# Zero-Cost Automation: My $0 Stack for Repetitive Work
 
-I stopped paying for automation software after my monthly bill passed $40. My first automation was a 12-line Python script that moved email attachments from my inbox to a local folder. It ran on a laptop I already owned. Since then, I have replaced every paid automation service in my workflow with a combination of open-source tools, free-tier SaaS plans, and utilities already installed on my operating system. Zero dollars per month does not mean zero effort, but it does mean the only recurring cost is electricity and my own time.
+I used to pay $29 a month for a workflow tool that sent me price alerts and copied rows between spreadsheets. I canceled it after building the same system on hardware I already owned, using only free tiers and open-source tools. Here is how I did it, step by step.
 
-## The ground rules
+## The stack I actually run
 
-I treat “zero cost” as zero recurring cash outflow. If I already own the hardware, using it does not add a line item to my budget. I avoid tools that require a credit card to start, even if they offer a trial. My stack must work on Linux, macOS, or Windows without me buying a dedicated server.
+I run everything on a repurposed laptop with Ubuntu and Docker installed. The core pieces are:
 
-The tools I actually use:
+- **n8n** (self-hosted via Docker) for visual workflow building
+- **GitHub Actions** for scheduled triggers on the free tier
+- **Google Apps Script** for reading and writing to Google Sheets
+- **Telegram Bot API** for instant notifications
 
-- **n8n** – self-hosted via Docker. Visual workflow builder with hundreds of nodes. No per-task fee when you run it yourself.
-- **GitHub Actions** – 2,000 free minutes per month for private repositories. Good for scheduled checks, deployments, and lightweight data jobs.
-- **Make** – free tier allows 1,000 operations per month. I use it only for simple glue between two web apps where I do not want to manage a server.
-- **cron** – built into Linux and macOS. Task Scheduler on Windows. These run shell scripts on a schedule with no external service involved.
-- **Python** and **Bash** – pre-installed on most Unix-like systems. I write small scripts for file manipulation, log parsing, and API calls.
-- **SQLite** – a single file database. No server to install or pay for.
+None of these required a credit card. The only recurring cost is electricity, which I was already paying for the laptop.
 
-## A concrete workflow: website uptime and alerting
+## Workflow one: price monitoring
 
-Here is one automation I run that costs nothing and has operated for months without intervention.
+I track three product pages and get alerted when any price drops below $45.
 
-I monitor three personal websites. If any returns a status code other than 200, I want a message in a private Discord channel. I built this with a Bash script, cron, and a Discord webhook.
+1. A GitHub Action runs on a schedule and fetches the HTML of each page.
+2. A small Python script inside the action parses the price element and compares it to my threshold.
+3. If the price is lower, the action sends an HTTP request to my self-hosted n8n instance.
+4. n8n formats the message and forwards it to my Telegram bot.
+5. The same action appends a row to a Google Sheet via Apps Script so I have a history.
 
-The script lives at `/home/user/scripts/uptime.sh`:
+The free GitHub Actions tier provides 2,000 minutes per month. This workflow uses roughly 12 minutes per month across all three checks.
 
-```bash
-#!/bin/bash
+## Workflow two: form intake to task list
 
-URLS=("https://example.com" "https://example.org" "https://example.net")
-WEBHOOK="https://discord.com/api/webhooks/.../..."
+When someone fills out a Google Form, I want the entry in n8n without paying for a middleware connector.
 
-for URL in "${URLS[@]}"; do
-  CODE=$(curl -o /dev/null -s -w "%{http_code}" --max-time 10 "$URL")
-  if [ "$CODE" != "200" ]; then
-    MESSAGE="⚠️ $URL returned $CODE"
-    curl -X POST -H "Content-Type: application/json" \
-      -d "{\"content\": \"$MESSAGE\"}" "$WEBHOOK"
-  fi
-done
-```
+1. The Google Form writes responses to a linked Google Sheet.
+2. Google Apps Script watches the sheet for new rows.
+3. On a new row, Apps Script sends a JSON payload to a webhook in n8n.
+4. n8n creates a task in my self-hosted task board and sends me a Telegram summary.
 
-I made it executable:
+Setup took one afternoon. The Apps Script editor is free, and the webhook endpoint costs nothing because it lives on my existing n8n instance.
 
-```bash
-chmod +x /home/user/scripts/uptime.sh
-```
+## Specific numbers from my setup
 
-Then I added a cron entry to run every five minutes:
+- Docker container for n8n: ~300 MB RAM idle
+- Time to create a Telegram bot and get an API token: under five minutes
+- Number of workflows currently running: 4
+- Monthly cost: $0
 
-```bash
-*/5 * * * * /home/user/scripts/uptime.sh >> /home/user/logs/uptime.log 2>&1
-```
+## The honest limitation
 
-Total monthly cost: $0. Total operations: 864 checks per month across three sites. The only thing I consume is a few minutes of CPU time and a small log file.
+Running n8n on my own hardware means I am the operations team. If the laptop loses power, the Docker container stops, and webhooks fail until I restart it. There is no support ticket to open and no uptime guarantee. I trade money for time and for the responsibility of keeping the machine awake.
 
-## How I decide what to automate
-
-I do not automate everything. My rule is: if I do a task more than twice a week and it takes more than five minutes, it is a candidate. If it involves moving data between two services I already use, I check whether Make’s free tier can handle
+If you want automation without a monthly bill, start with one repetitive task, pick one free tool, and build the connection yourself. The logic is the same whether you pay for it or not; only the infrastructure changes.
