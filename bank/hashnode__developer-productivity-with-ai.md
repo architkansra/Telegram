@@ -1,37 +1,47 @@
 # Developer productivity with AI
 
-# My AI-Augmented Development Workflow
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I used to spend afternoons writing the same CRUD controllers, the same Dockerfiles, the same regex patterns for email validation. I still write them, but I no longer start from a blank file. Over the last year, I have folded AI into my daily loop as a pair programmer that never gets tired of repetition. It has not replaced my judgment, but it has changed where I spend my energy.
+I used to spend mornings writing boilerplate before the real work began. Setup files, repetitive CRUD endpoints, and test scaffolding ate up time that should have gone to architecture and edge cases. I started integrating AI into my editor not as a replacement for thinking, but as a way to remove the friction between an idea and working code.
 
-Here is the system I use, the tools that earned a permanent place in my setup, and the one trade-off I have learned to manage.
+Here is the system I actually use, with the tools, numbers, and trade-offs I have lived with.
 
-## 1. I let AI write the boilerplate, I write the boundaries
+## My Daily Stack
 
-My IDE has inline completion enabled. When I start a new service, I type the first line of a route handler or a database migration and let the model suggest the rest. For a standard Express route with input validation and error handling, the suggestion usually covers 80 percent of the structure. I accept it, then I rewrite the parts that touch business logic, authentication, and database transactions.
+I keep three tools in regular rotation:
 
-The concrete time difference is stark. Scaffolding a new REST endpoint with validation, a model, and a route file used to take me about forty minutes. With inline suggestions, I get to a compilable draft in five minutes. The remaining thirty-five minutes go into edge cases, unit tests, and deciding where the logic actually belongs.
+- **GitHub Copilot** for inline completions while I type inside a single file.
+- **Cursor** for multi-file refactoring and large-scale renames across a project.
+- **Ollama** running a local code model when I need to paste proprietary logic into a prompt without sending it to a cloud API.
 
-Tools I use for this:
-- GitHub Copilot for inline completion inside VS Code and JetBrains IDEs.
-- Cursor for multi-file edits when I need the model to understand context across three or four files at once.
+I do not use more than this. Adding every new extension creates more context switching than it saves.
 
-## 2. I paste legacy code into the chat and ask for a summary, not a rewrite
+## How I Actually Work
 
-Joining a project with undocumented code used to mean two days of reading, tracing variables by hand, and asking teammates questions that interrupted their flow. Now I copy a suspicious function into the IDE chat panel and ask: "What does this do, and what are the failure modes?"
+**Step 1: Write the failing test first.**  
+I write a test that describes the behavior I want, then run it to confirm it fails. Only then do I open the AI chat panel and paste the test file as context.
 
-The model often returns a plain-English summary that catches the obvious bugs: a missing null check, an off-by-one loop, a SQL query that ignores the index. I verify the summary against the actual code, then write a test that locks in the current behavior before I refactor anything.
+**Step 2: Ask for implementation, not architecture.**  
+Instead of "build a payment module," I prompt: "Given the test file at tests/payment_test.py, implement the `ChargeProcessor` class in src/payment.py so the test passes." Keeping the scope small means the AI generates code I can verify line by line.
 
-This cut my onboarding time on a legacy codebase from two days to roughly four hours. The key is that I never ask the model to rewrite legacy code on the first pass. I ask it to explain. Rewriting comes after I understand the invariants.
+**Step 3: Review every suggestion.**  
+I never accept a block of code without reading it. If I do not understand a line, I ask the model to explain it, then I rewrite it in my own words before saving.
 
-## 3. I use AI as a rubber duck for debugging
+**Step 4: Run the suite and commit.**  
+If the tests pass and the linter is clean, I commit. If not, I treat the AI output as a draft, not a final answer.
 
-When I hit a stack trace I do not recognize, I paste the error and the surrounding twenty lines into the chat. I ask for three possible causes, ranked by likelihood. The model is wrong more often than it is right, but it is wrong in useful directions. It reminds me to check the environment variable I forgot, the nullable column I assumed was required, or the race condition I ignored.
+## The Numbers I Track
 
-For example, I recently debugged a timeout in a background job. The model suggested checking the database connection pool size. It turned out the real issue was a missing index, but the suggestion forced me to look at the connection layer, where I found the pool was exhausting itself because of the missing index. The model pointed me to the right neighborhood, even if it did not identify the exact house.
+I do not rely on vague feelings of speed. I time specific tasks:
 
-I keep a scratchpad open while debugging. Every time the model suggests a fix, I write it down as a hypothesis and test it before I apply it. I do not paste API keys, customer data, or internal credentials into the chat window.
+- Writing REST endpoint boilerplate: **45 minutes** manually, **12 minutes** with AI-generated scaffolding plus review.
+- Generating unit tests for a 200-line service module: **90 minutes** manually, **25 minutes** with AI drafting the cases and me filling in the assertions.
+- Renaming a domain concept across 14 files: **40 minutes** manually, **8 minutes** with multi-file AI refactoring and a grep verification.
 
-## 4. I generate documentation after the code is stable
+The time saved is real, but it is not uniform. Debugging AI-generated code that looks correct but mishandles an edge case can erase the entire gain.
 
-I write the code and tests first. Once a feature is merged, I ask the model to draft a README section or an API doc based on the diff. It produces a first draft in seconds.
+## The Honest Trade-off
+
+The biggest risk is comprehension debt. When AI writes the code, I am tempted to skip the mental work of modeling the data flow myself. Six months later, I am the one debugging a service I did not fully design, and the original context is gone. I now treat AI output like junior-level pull requests: useful, but requiring a senior review before it merges.
+
+If you adopt this stack, start with one file type—tests, or boilerplate, or documentation—and measure your own time before expanding. The tools change less than the habit of verifying everything they produce.
