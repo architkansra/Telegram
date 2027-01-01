@@ -1,41 +1,53 @@
 # Automation side hustles
 
-# Selling Small Automations to Local Service Businesses
+# How I Build Small Automation Side Hustles Without Quitting My Day Job
 
-I started by automating one task for a local window-cleaning business: when a customer filled out a Typeform, the system added a row to Google Sheets, sent a confirmation email through Gmail, and posted a message to a Slack channel the owner checked every morning. I charged $350 for the setup and $50 per month for maintenance. That single client covered my Zapier Professional plan and left enough profit to register a second domain.
+I started my first automation side hustle with a $19 monthly Zapier plan and a messy Google Sheet. A local marketing agency was manually copying form submissions into a spreadsheet, then emailing each lead individually. I built a two-step automation that routed submissions to Airtable and triggered personalized Gmail drafts. They paid me $600 to build it.
 
-Here is how I built the side hustle, tool by tool.
+That project taught me the pattern: find a task someone repeats at least five times a day, move it from human hands to a tool, and charge for the time you give back.
 
-## The Offer
+## The Workflow I Use
 
-I did not sell "automation." I sold a specific outcome: no more manual data entry after a new lead comes in. Local service businesses—window cleaners, carpet installers, HVAC technicians—usually collect leads through a website form or a text message, then someone copies that information into a spreadsheet or a calendar by hand. That copying takes 10 to 15 minutes per lead. If a business gets 20 leads a week, that is five hours of admin work every month.
+Every automation side hustle follows the same five steps for me.
 
-I positioned the fix as: lead arrives, spreadsheet updates, owner gets notified, customer gets a confirmation. No manual typing.
+**Step 1: Record the manual process.**  
+I ask the client to record a five-minute Loom video showing exactly how they do the work now. I watch it and write down every click, copy-paste, and decision point. If a step requires human judgment—like deciding whether a lead is qualified—I note it as a branch point rather than trying to automate it away.
 
-## The Stack
+**Step 2: Map the tools.**  
+I list the apps involved and check if they have APIs or native integrations. My default stack is:
+- Make.com for complex multi-step workflows ($9/month for the core plan)
+- Zapier for simple two-app connections ($29/month when I need it)
+- Airtable as the database layer ($20/month per workspace)
+- Google Sheets when the client already lives in spreadsheets
+- Gmail or Slack for notifications
 
-I used three tools repeatedly across different clients:
+**Step 3: Build with dummy data.**  
+I never connect a client’s live data on the first pass. I create test records in Airtable or Sheets, run the automation ten times, and watch for failures. A common failure point is a required field being blank, so I add filters that stop the workflow instead of sending broken data downstream.
 
-- **Typeform** for the intake form. It looks clean on mobile and sends structured data to the next step.
-- **Zapier** for the glue. A free account handles simple one-step flows; the Professional plan is necessary once you need multi-step Zaps or filters.
-- **Google Sheets** as the lightweight database. It is free, easy to share with clients, and requires zero SQL knowledge.
+**Step 4: Handoff with documentation.**  
+I record a 15-minute walkthrough video showing how to turn the automation on and off, where to find error logs, and who to email if something breaks. I charge a flat setup fee plus a monthly maintenance retainer.
 
-Later I added **Make** for scenarios that needed conditional branching without paying for premium Zapier tasks, and **Airtable** when a client outgrew the row limits of a single spreadsheet.
+**Step 5: Price for outcomes, not hours.**  
+For a simple lead-routing automation, I charge $400 to $800 upfront and $100 to $200 per month for maintenance. For a multi-app sync involving three or four tools, the setup fee starts at $1,500. I have found that small business owners pay more for “you never have to think about this again” than for “I built this in four hours.”
 
-## A Typical Build
+## A Real Example
 
-1. **Interview the client.** I ask them to show me exactly what they do after a new customer contacts them. I watch them type into a spreadsheet or open a calendar app. I write down every manual step.
-2. **Map the flow.** I draw three boxes: trigger, action, notification. For example, new Typeform submission → create Google Sheets row → send Gmail template → post Slack message.
-3. **Build in a sandbox.** I create a test Typeform, connect it to a dummy spreadsheet, and run the Zap five times with fake data. I check that timestamps, email addresses, and phone numbers land in the correct columns.
-4. **Handoff.** I transfer ownership of the Zapier account or add the client as an admin. I record a three-minute Loom video showing where to find the logs if a lead stops appearing.
-5. **Charge.** Setup fees range from $250 to $600 depending on complexity. Maintenance runs $40 to $80 per month, which covers monitoring and minor edits.
+One client ran a property management business. Every new tenant application arrived as a PDF attachment. They downloaded it, renamed it, uploaded it to Dropbox, and entered the tenant’s name and move-in date into a spreadsheet.
 
-## Pricing Reality
+I built this flow:
+1. Gmail watches for emails with “application” in the subject.
+2. Make parses the PDF attachment and extracts the name and date using a simple text parser.
+3. Make creates a row in Airtable.
+4. Make uploads the PDF to a Dropbox folder named after the tenant.
+5. Slack sends a message to the leasing agent.
 
-My first three clients paid under $300 total because I underestimated the time spent debugging email formatting and spreadsheet permissions. After that, I raised setup fees to $400 minimum and required a two-month maintenance commitment upfront. Recurring revenue is the only reason the side hustle survives slow months; one-time setup fees create feast-or-famine cash flow.
+Setup fee: $1,200. Monthly maintenance: $150. The client saved about six hours per week.
 
-## The Trade-Off
+## Where to Find Work
 
-The honest limitation is client dependency. If a business changes its website, switches to a different CRM, or stops checking Slack, the automation breaks and the client cancels. You are not selling software you own; you are selling a bridge between tools the client controls. When the client changes a tool, your income can disappear overnight without warning.
+I get most of my automation clients from three sources:
+- Local business owners I already know who complain about “copying and pasting all day”
+- Upwork clients searching for “Zapier expert” or “Make.com automation”
+- Referrals from accountants and bookkeepers whose clients use messy spreadsheets
 
-If you start this, pick one narrow niche, build the same automation three times, and only then expand to new tools. Repetition is what turns a custom project into
+When I message a prospect, I
