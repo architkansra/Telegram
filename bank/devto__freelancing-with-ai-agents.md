@@ -1,48 +1,64 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Workflow Setup
+# How I Freelance Using AI Agents
 
-I hit a ceiling when I was manually copying data between client spreadsheets, email drafts, and project briefs. The work was repetitive, the margins were thin, and I could only take on so many clients before my inbox became unmanageable. I started building AI agents to handle the intake and research parts of my freelance process, and now I run most of my client onboarding through autonomous loops instead of manual copy-paste.
+The first client project I ran through an AI agent was a lead-qualification workflow for a consulting firm. I spent six hours building it, and it handles 40 inbound emails a week without me touching them. The client paid $1,200 for the setup and a $200 monthly retainer for monitoring. That project changed how I price freelance work.
 
-Here is how I set it up, what I charge, and where the system still breaks down.
+I stopped selling hours. I sell outcomes. An AI agent lets me deliver work that would otherwise take a junior assistant ten hours a week, but I bill for the system, not the time.
 
-## What I mean by an agent
+Here is the workflow I use, repeated across clients.
 
-I do not mean a chatbot that answers questions in a sidebar. I mean a multi-step program that receives an input, decides what to do, uses tools to gather information, writes a deliverable, and flags exceptions for my review. The agent has access to an API, a scratchpad for memory, and a set of rules that tell it when to stop and ask me.
+## Step 1: Pick a task with clear rules
 
-## My stack
+I only agentify tasks that have unambiguous inputs and outputs. Good candidates:
 
-I keep the stack simple so it survives tool changes:
+- Inbound lead triage from a website form
+- Weekly competitor price scraping and summary
+- Meeting transcript cleanup and action-item extraction
+- Drafting social media posts from a blog URL
 
-- **Orchestration:** n8n or Make for connecting triggers and steps
-- **Reasoning:** An LLM API with a system prompt and JSON output mode
-- **Browsing:** Playwright or Puppeteer for reading public client pages
-- **Storage:** Google Drive or Airtable for saving final deliverables
-- **Notifications:** Slack or email when an agent needs human review
+Bad candidates: anything requiring nuanced judgment, legal sign-off, or emotional context. If I cannot write the decision logic in plain English, I do not build an agent for it.
 
-## The workflow I run for every new client
+## Step 2: Map the agent roles
 
-When a client fills out my intake form, the following sequence starts automatically:
+I use CrewAI for most builds because it lets me assign distinct roles to separate agents. For the lead-qualification project, I built three agents:
 
-1. **Ingestion agent.** Reads the form submission and extracts the client’s website, industry, and stated goals. It saves these into a short-lived project record.
-2. **Research agent.** Visits the client’s homepage and two linked pages. It pulls the value proposition, pricing structure, and contact information. It writes the findings into a structured summary.
-3. **Drafting agent.** Receives the research summary and my service template. It writes a project proposal, a scope of work, and three possible timelines. It outputs everything in Markdown.
-4. **Review agent.** Compares the draft against my brand guidelines and checks for placeholder text or unsupported claims. If it finds an issue, it pauses and messages me. If it passes, it saves the draft to my Drive folder and emails me a link.
+1. **Researcher** – pulls the sender’s company info from a domain lookup API.
+2. **Qualifier** – scores the lead from 1 to 10 based on company size, industry, and budget signals.
+3. **Writer** – drafts a rejection or sales outreach email based on the score.
 
-I review the output before the client ever sees it. The entire loop takes about eight minutes. Doing the same intake manually used to take me ninety minutes.
+Each agent has a backstory, a goal, and a toolset. The Researcher gets a web search tool. The Qualifier gets no internet access, only the researcher’s output. The Writer gets a Gmail draft tool but no send permission.
 
-## Numbers I track
+## Step 3: Add a human checkpoint
 
-I bill per project, not per hour, so time saved goes directly to margin. Across three active clients, I run roughly twelve agent flows per week. That frees up about ten hours that I either use for higher-value work or use to take on one additional small project each month.
+This is non-negotiable. Every agent output lands in a review queue before it reaches a client or a customer. I use a simple Slack webhook: the agent posts the draft, and I click Approve or Edit. Approved items go live; edited items get saved for fine-tuning the prompt later.
 
-My setup cost was under one hundred dollars in API credits and automation platform fees during the first month. After that, the marginal cost per client intake is a few cents.
+The checkpoint catches hallucinations, wrong company names, and tone mismatches. It adds five minutes of my time per batch and prevents embarrassing mistakes.
 
-## One honest limitation
+## Step 4: Connect the pipes
 
-The agents hallucinate client-specific context if I do not give them a strict schema. If the research agent misreads a pricing page, the drafting agent will confidently build a proposal around the wrong number. I spend about fifteen minutes auditing every agent output before delivery. I have not found a way to eliminate that review step without risking errors reaching the client.
+I wire the agents together with n8n for scheduling and API glue. A typical flow looks like this:
 
-## What I would do differently
+- Gmail trigger: new email in `leads@` inbox
+- HTTP request: extract sender domain
+- Python script: pass data to CrewAI agent crew
+- Slack message: post draft for approval
+- Gmail action: send approved reply
 
-If I were starting over, I would build one agent for a single repetitive task instead of trying to automate the whole pipeline at once. Debugging a five-agent loop is harder than fixing a single broken step, and the first version of my full pipeline failed twice because one agent passed malformed JSON to the next.
+I host the stack on a $6-per-month VPS running Docker. Total monthly infrastructure cost across three client bots is under $30.
 
-Agents will not replace your judgment, but they can handle the structure around it. If you are
+## Step 5: Price for value, not labor
+
+Before agents, I charged $75 an hour for virtual assistant work. After agents, I charge a flat project fee plus a maintenance retainer.
+
+Example pricing structure:
+
+- Discovery and process mapping: $500 flat
+- Agent build and testing: $1,000 to $2,500 depending on complexity
+- Monthly monitoring and prompt tuning: $150 to $300
+
+Clients pay less than they would for a part-time employee, and I earn more per hour than I ever did billing by time. The risk is that if the agent breaks, I owe the client a fix within the retainer window.
+
+## The honest limitation
+
+Agents drift. A prompt that worked in January can fail in March because the underlying model changed its behavior, or because a third-party API changed
