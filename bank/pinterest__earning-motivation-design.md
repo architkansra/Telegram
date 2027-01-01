@@ -1,62 +1,46 @@
 # Earning motivation design
 
-# Earning Motivation Design  
+# How I Design Pinterest Pins That Keep an Automated Earning System Moving
 
-When I design pins for an automated online‑earning system, I treat each element as a lever that nudges viewers toward action. Below is the exact workflow I follow, the tools I rely on, and the single trade‑off I accept to keep the process sustainable.  
+I learned that a Pinterest pin does not sell an online course. It sells a feeling of progress. My first batch of earning-system pins looked like every other side-hustle graphic: neon arrows, stock photos of laptops, and bold text promising passive income. They earned saves, but almost no clicks. I changed the approach once I stopped treating Pinterest like a billboard and started treating it like a motivation engine.
 
-## 1. Define the core promise  
+Here is the system I use, the exact numbers I track, and the one trade-off I accept.
 
-I start by writing a single, quantifiable promise that can be read at a glance.  
-- **Example:** “Earn $300 per month with passive tasks.”  
+## The design brief that drives motivation
 
-The number is specific, the time frame is implied, and the verb “earn” creates a clear financial incentive.  
+Before I open any design tool, I write one sentence describing the emotional state I want the viewer to feel. Not “excited,” but specific: “relieved that the setup is already done,” or “curious about what the dashboard looks like after login.” That sentence becomes the filter for every color, font, and image choice.
 
-## 2. Choose the canvas size  
+For an automated online-earning system, motivation comes from proof of process, not proof of wealth. I avoid images of cash stacks or luxury cars. Instead, I use clean screenshots of the actual interface, a simple workflow diagram, or a photo of a notebook with a handwritten next step. The goal is to make the earning system feel reachable, not aspirational in a distant way.
 
-Pinterest pins perform best at a vertical ratio of 2:3.  
-- I set the dimensions to **1000 × 1500 px** in Canva.  
-- This size fits the platform’s preview grid and loads quickly on mobile devices.  
+## My pin production setup
 
-## 3. Select a limited color palette  
+I work in Canva Pro because the brand kit locks my colors and fonts across every variation. My standard pin dimensions are 1000 × 1500 pixels, which is the 2:3 vertical ratio Pinterest displays most consistently in the feed.
 
-I limit myself to **three colors**:  
-1. A deep teal for trust (HEX #006D77)  
-2. A bright amber for urgency (HEX #FFB400)  
-3. White for background contrast  
+My brand kit uses three fixed elements:
+- **Primary background:** deep navy (#1A237E)
+- **Accent color:** high-visibility yellow (#FFEB3B) for buttons and arrows
+- **Body text:** white (#FFFFFF) at 48 points minimum for mobile readability
 
-Using a restricted palette reduces visual noise and speeds up the design cycle.  
+I use two fonts only: Montserrat Bold for headlines and Open Sans Regular for supporting text. More than two fonts breaks visual trust on a fast-scrolling platform.
 
-## 4. Build the layout in Canva  
+Each pin follows a strict layer limit: no more than five text layers and one focal image. If I need to explain more than that, the pin is doing too much work.
 
-1. **Header** – I add a bold headline using the “League Spartan” font, size 48 pt, in white on the teal background.  
-2. **Promise** – Directly beneath, I place the numeric claim (“$300 per month”) in amber, size 60 pt, centered.  
-3. **Visual cue** – I insert a simple icon of a dollar sign (from Canva’s free elements) sized to 15 % of the canvas width.  
-4. **Call‑to‑action** – At the bottom, I add a concise CTA (“Start now”) in black, size 36 pt, with a small arrow icon pointing right.  
+## The template batching workflow
 
-All layers are aligned using Canva’s built‑in grid, ensuring consistent margins of 50 px on each side.  
+I design in batches of twenty pins using five master templates. Each template serves one job in the motivation sequence:
 
-## 5. Test with A/B variations  
+1. **Problem template:** Shows a cluttered screen or a tangled to-do list with a headline like “Too many steps, not enough output.”
+2. **Solution template:** Shows the same screen simplified, with the automated system interface highlighted.
+3. **Process template:** A three-step numbered graphic showing setup, activation, and result.
+4. **Proof template:** A blurred dashboard screenshot with one metric legible, such as “$412 earned” or “14 sales,” depending on what the system actually tracks.
+5. **Action template:** A single button-style graphic with a direct CTA: “See the setup” or “Open the system.”
 
-I create two versions:  
-- **Version A** uses the teal header and amber promise.  
-- **Version B** flips the colors (amber header, teal promise).  
+I duplicate each master template four times, changing only the headline and the background image. That gives me twenty pins from five design decisions. Production time for a full batch is about ninety minutes.
 
-I upload both to a private test board and monitor the click‑through rate (CTR) after 48 hours. The version with the teal header consistently yields a 12 % higher CTR, confirming that high‑contrast text on a dark background drives more clicks.  
+## Writing text that triggers action
 
-## 6. Export and schedule  
+Headlines stay under six words. Subtext stays under twelve. The call-to-action button uses first-person language: “Start my setup” performs better than “Start setup” because it shifts ownership to the viewer.
 
-After finalizing the design, I export the pin as a PNG file (under 500 KB) to preserve quality while keeping load times low. I then add the pin to the queue in Tailwind, setting a recurring schedule that repeats every 72 hours. The automation ensures continuous exposure without manual intervention.  
+I place the CTA in the lower third of the pin, inside a yellow rectangle with rounded corners. The button always contrasts against the background. If the background is navy, the button is yellow. If the background is white, the button is navy with white text.
 
-## 7. Honest limitation  
-
-The main trade‑off I accept is **reduced visual creativity**. By confining the palette to three colors and using a single headline font, the pin maintains clarity and performance, but it sacrifices the ability to showcase intricate illustrations or multiple typographic styles. This restraint is necessary to keep the message instantly understandable in a scroll‑heavy environment.  
-
-## 8. Quick checklist for replication  
-
-- [ ] Write a single, numeric promise.  
-- [ ] Set canvas to 1000 × 1500 px.  
-- [ ] Limit colors to three, choose high‑contrast pairs.  
-- [ ] Use bold, legible fonts (size ≥ 36 pt for body, ≥ 48 pt for headline).  
-- [ ] Include one simple icon that reinforces the promise.  
-- [ ] Add a concise CTA with an arrow or button shape.  
-- [ ] Test two color variations before publishing
+I never put the full URL on the pin image. Pinterest handles the link through the destination
