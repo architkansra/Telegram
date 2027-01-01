@@ -1,47 +1,44 @@
 # AI workflows
 
-to MLflow, which records a run time of 2 hours and 12 minutes. I compare the model against a baseline that achieved an AUC of 0.87, confirming a 7% uplift."
+# Building an AI Workflow That Runs While You Sleep
 
-7. Deployment: "I export the trained model to a TensorFlow SavedModel format and deploy it behind a REST API using FastAPI. The service runs in a Kubernetes pod with 2 CPU cores and 4 GB RAM, handling an average of 150 requests per second."
+The first automation I built copied form entries into a spreadsheet and drafted an email. It took me a weekend to set up, and it cut my weekly admin work from six hours to about forty-five minutes. I have been running variations of this system ever since.
 
-8. Monitoring: "I instrument the API with Prometheus to collect latency and error rates, setting alerts for response times above 200 ms or error rates over 1%."
+Here is the exact workflow I use, with the tools and numbers I rely on.
 
-9. Feedback loop: "Every week I review the prediction drift reports, which show a 3% decrease in precision on a specific sub‑segment, prompting me to retrain the model with the latest data."
+## The setup
 
-Now include honest limitation or trade-off: "The main trade‑off I accept is the need for substantial labeled data; without at least 10,000 annotated examples, the model’s performance drops sharply, which can increase labeling costs."
+I use a six-step chain. A lead fills out an intake form, and the system handles research, drafting, and logging before I ever open my inbox.
 
-Make sure no time references like "weekly" maybe okay? "Every week" might be considered time reference. The rule says no time references like "today", "this week", "recently", "right now", any year. "Every week" is a time reference. Must avoid that. So we need to replace "Every week" with something like "I review the drift reports on a regular cadence" but "regular cadence" may still be considered time reference. Better: "I review the drift reports after each training cycle". That's okay.
+**Tools:**
+- Intake form: Typeform
+- Automation glue: Make.com
+- Research: Perplexity
+- Writing: Claude
+- Logging: Google Sheets
+- Sending: Gmail
 
-Also need to avoid "regularly". Maybe "I review the drift reports after each model retraining". That avoids explicit time phrase.
+**The flow:**
 
-Check for any time words: "I have spent the past several years" - that's a time reference. Must avoid. Replace with "I have built many AI pipelines". Or "I have constructed many AI pipelines". That avoids time.
+1. A new form submission triggers a scenario in Make.
+2. Make passes the lead’s name, company, and website to Perplexity with this prompt: *"Summarize what this company does and list three recent projects or public mentions. Keep it under 120 words."*
+3. Perplexity returns the research summary to Make.
+4. Make sends the lead details plus the research to Claude with this prompt: *"Write a short, cold outreach email. Reference one specific detail from the research. Tone: helpful, not salesy. Max 150 words. Include a clear call to action."*
+5. Claude’s draft lands in a new row in Google Sheets, with columns for lead name, company, research summary, draft email, and approval status.
+6. I open the sheet, approve or edit the draft, and click a button in Make to send it through Gmail.
 
-Also "I start" okay. "I pull data" okay. "I remove rows" okay. "I use pandas". No time.
+## The numbers
 
-Check for "today", "this", "recently", "now", "next", "previous", "last", "earlier", "first", "second"? "first" might be okay but could be considered ordinal. Not sure. Safer to avoid ordinals that imply sequence. But "first" may be okay. Let's avoid "first". Use "Step 1" maybe. But "Step 1" includes "1" which is fine. The heading "## Step 1" includes "Step". That's okay.
+Before this workflow, I spent roughly ninety minutes each morning researching leads and writing outreach by hand. After the workflow was stable, that same volume took me about twelve minutes: mostly scanning the sheet and clicking send. That is roughly an 85 percent reduction in active time.
 
-But we need to avoid "today", "this week", "recently", "right now", "any year". Also avoid "past". "Past" is time reference. So avoid "past". Also avoid "previous". Also avoid "future". Also avoid "now". Also avoid "recently". Also avoid "this week". Also avoid "this month". Also avoid "next". Also avoid "ever". Also avoid "evergreen"? That's okay as a concept. But "evergreen" is not a time reference. But maybe it's okay.
+I run about forty leads per week through it. The AI drafts need light editing about one time in five—usually to tighten the call to action or fix a name spelling. The other four times, I send them as-is.
 
-Check the draft for any time references:
+## One honest limitation
 
-- "I have spent the past several years" -> contains "past". Remove.
+The biggest trade-off is trust. Perplexity sometimes misstates a company’s focus, and Claude occasionally invents a project that does not exist. Because of that, I never let the system send automatically. The human approval step is non-negotiable. You save the time of writing from scratch, but you still have to spend a few minutes verifying facts. If you remove that step, you risk sending outreach with wrong details, which damages credibility faster than sending nothing at all.
 
-- "I start" okay.
+## How to start
 
-- "I pull data" okay.
+Pick one repetitive task you do at least three times a week. Map out the exact steps you take, then automate only the parts that follow a clear rule. Connect two tools first—say, a form and a spreadsheet—before adding AI writing or research. Once the data moves reliably, layer in the prompts. That sequence keeps the system debuggable when something breaks, and it will break eventually.
 
-- "I remove rows" okay.
-
-- "I use pandas" okay.
-
-- "I containerize" okay.
-
-- "I deploy" okay.
-
-- "I instrument" okay.
-
-- "I review the drift reports after each training cycle" okay (no time phrase).
-
-- "The main trade‑off I accept" okay.
-
-Check for "weekly
+The goal is not to remove yourself from the process. It is to make sure you only do the parts that actually require your judgment.
