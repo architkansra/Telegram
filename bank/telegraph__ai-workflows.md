@@ -1,9 +1,27 @@
 # AI workflows
 
-# The Unchanging Backbone of AI Workflows
+# How I Automate My Online Income With AI Workflows
 
-I spend 15 hours weekly maintaining a reliable AI pipeline that turns raw data into actionable insights. My workflow begins with collecting 20,000 monthly customer interaction records from three internal databases and one public survey API. I clean this data using Python's pandas library, spending 6 hours removing inconsistencies like duplicate entries (averaging 3 duplicates per 1,000 records) and standardizing formats across text fields. 
+I used to spend Sunday evenings rewriting the same product description for three different marketplaces. It took ninety minutes, and by the third version I was merely swapping adjectives and calling it new. Now a workflow does it in under two minutes, and I spend that time checking the output instead of typing it.
 
-For modeling, I use Scikit-learn's pipeline feature to chain preprocessing steps like scaling and encoding. My training phase involves a single NVIDIA RTX 4090 GPU running for 8 hours to fine-tune a distilled BERT model on 5,000 labeled examples. The model achieves 89% accuracy on validation metrics, but I must manually review 200 sample predictions weekly to catch contextual errors — such as misclassifying "I love this product" as negative sentiment due to sarcasm — which adds 3 hours to my schedule. 
+The system is not complicated. It runs on four pieces: a Google Sheet as the intake, Make.com as the connector, an LLM API for the writing, and Notion as the archive. I pay roughly £22 a month across the tools, and the setup took one afternoon.
 
-The biggest trade-off is accuracy versus speed: simplifying the model to reduce inference time from 200ms to 50ms drops precision by 7%, requiring me to balance deployment needs against user experience. This workflow has remained stable for 18 months because it prioritizes reproducible steps over chasing the latest framework version.
+Here is the exact sequence.
+
+**Step 1: Trigger.**  
+I paste raw product notes into a row in Google Sheet—product name, key features, price, and the target platform. Adding the row triggers a webhook to Make.com.
+
+**Step 2: Routing.**  
+Make.com reads the platform column and sends the row to one of three prompt templates: one for a marketplace listing, one for a social caption, and one for a newsletter blurb. Each template has hard constraints—character limits, tone rules, and a banned-words list.
+
+**Step 3: Generation.**  
+The scenario calls the OpenAI API with the chosen prompt. I set temperature to 0.7 so the copy stays consistent but not robotic. The model returns the text, which Make.com captures as a variable.
+
+**Step 4: Storage and review.**  
+The finished copy is pushed to a Notion database with the original input, the platform, and a status field set to “Needs Review.” I open Notion once a day, read the drafts, make small edits, and publish.
+
+The whole chain handles about forty listings a month. What used to consume six hours now consumes forty minutes, mostly spent scanning for hallucinated features or off-brand phrasing.
+
+One honest limitation: the workflow is only as good as the prompt and the source data. If my raw notes are vague, the AI fills the gaps with plausible-sounding nonsense. I still have to verify every claim before anything goes live.
+
+For anyone starting this, I recommend beginning with a single repetition—one input, one output, one platform. Add branches only after the first version runs without errors for two weeks. The goal is not to remove yourself from the process; it is to stop retyping the same paragraph while the computer handles the structure.
