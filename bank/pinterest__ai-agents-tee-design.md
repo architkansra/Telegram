@@ -1,51 +1,61 @@
 # AI agents tee design
 
-# How I Design AI Agent T-Shirts and Pinterest Pins That Sell
+# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
 
-I build automated tee-design workflows using AI image generators, then turn those designs into Pinterest pins that drive traffic to print-on-demand products. This is the exact process I use, with the tools, file specs, and numbers I track.
+I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
 
-## Step 1: Pick a Niche Before Prompting
+## The Setup: What I Use
 
-I start with a narrow theme instead of a broad one. "AI agents" works better than "technology." I look for specific angles: autonomous workflows, prompt engineering, multi-agent collaboration, or robot assistants. I write down 5 to 10 keyword phrases before I open any design tool.
+I run everything through a combination of three tools that talk to each other via API:
 
-## Step 2: Generate the Base Art
+*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
+*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
+*   **Canva** (the free version is fine) for the final assembly and export.
 
-I use Midjourney for illustration and Ideogram when the design needs legible text. A typical prompt looks like this:
+I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
 
-```
-minimalist vector t-shirt graphic, friendly AI agent robot holding a laptop, flat design, white background, limited color palette, navy and orange, no shading, --no photorealistic, text
-```
+## The Workflow: Step by Step
 
-I generate 20 to 30 variations per theme. I keep the ones with clean lines and clear negative space around the edges. I avoid photorealistic renders because they rarely print well on fabric.
+### 1. The Niche Brainstorm
+I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
+*   "Mildly Inconvenient Facts"
+*   Vintage travel destinations
+*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
 
-## Step 3: Prep the Print File
+I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
 
-Once I select a design, I upscale it to at least 4500 x 5400 pixels at 300 DPI. That is the standard I use for direct-to-garment printing. I remove the background in Photoshop or a free background remover, then save a transparent PNG.
+### 2. The Prompt Structure
+I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
 
-If the design includes text, I check the spelling carefully. AI image generators frequently garble letters, so I either fix the typography in Illustrator or drop text from the design entirely.
+> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
 
-## Step 4: Build the Mockup
+I run this prompt three times per session to get three distinct directions.
 
-I place the PNG on a blank tee mockup. I use three colorways: white, black, and heather gray. I center the graphic 3 inches below the collar for adult unisex sizing. I save each mockup as a high-quality JPG at 2000 x 2000 pixels.
+### 3. Image Generation
+I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
 
-## Step 5: Create the Pinterest Pin
+**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
 
-Pinterest favors vertical images. I design the pin at 1000 x 1500 pixels. The layout is:
+### 4. Assembly in Canva
+Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
 
-- Top third: bold headline text in a sans-serif font
-- Middle third: the tee mockup
-- Bottom third: short call-to-action and brand name
+I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
 
-I use high contrast so the pin reads clearly on mobile screens. I save the pin as a PNG under 2 MB.
+### 5. Export and Upload
+I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
 
-## Step 6: List and Link
+## The Numbers Game
 
-I upload the design to a print-on-demand provider such as Printful or Printify. I set the retail price around $24 to $28. After the base cost and platform fees, I net roughly $6 to $9 per sale. I copy the product URL and attach it to the Pinterest pin when I publish.
+This system works because I treat it like a numbers game, not an art competition.
 
-## Step 7: Repeat and Track
+*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
+*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
+*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
 
-I publish one new pin per design. I track outbound clicks and sales per pin. If a pin gets under 50 clicks in its first month, I refresh the headline or swap the mockup color and try again.
+I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
 
-## The Trade-Off
+## One Honest Limitation
 
-The biggest limitation is consistency. AI agents can produce a brilliant design on the tenth prompt and fail on the next twenty. I spend more time curating and fixing outputs than I do actually designing, and there is no way to fully automate quality control without human review.
+The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
+
+I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
