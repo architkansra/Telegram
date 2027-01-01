@@ -1,75 +1,25 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 15 Hours a Week
+# How I Built a Repeatable AI Workflow That Runs Without Me
 
-I've been automating parts of my content operation for three years. Most "AI workflow" articles show you a diagram with five tools connected by arrows and call it a day. That's not a workflow. That's a wish list.
+I sit down at my desk with a blank Notion page and a CSV of 200 product descriptions. I do not write them by hand anymore. I built a pipeline that takes raw inputs, runs them through a large language model, cleans the output, and pushes it to a publishing queue—all while I am away from the keyboard.
 
-Here's what I actually use, where it breaks, and the one thing nobody tells you about maintenance.
+Here is the exact setup I use.
 
-## The Stack That Stuck
+**Step 1: Capture the input.**  
+I maintain a Google Sheet with three columns: product name, raw features, and target tone. When a new row is added, Make.com detects it within two minutes. I pay $20 a month for the Make plan that handles this volume.
 
-After burning through $2,400 on tools I abandoned, my production line settled on four pieces:
+**Step 2: Send it to the model.**  
+Make.com posts the row to the OpenAI API with a system prompt I wrote once and never touch. The prompt tells the model to convert bullet features into a 100-word description, avoid passive voice, and include the product name in the first sentence. The API call costs roughly $0.02 per item.
 
-**Obsidian** for capture and structuring. I use the Dataview plugin to query notes by tag, status, and word count. My "ready to draft" query pulls 12–18 articles at any moment.
+**Step 3: Route to review.**  
+The model’s response lands in a Notion database titled “AI Drafts.” I set a filter so anything with a confidence flag below 90 percent shows up in my “Needs Edit” view. Everything else moves automatically to “Ready to Publish.”
 
-**Claude (Opus)** for first drafts. I feed it a structured prompt with: target audience, angle, three required examples, word count range, and my voice guide (a 400-word sample of my previous writing). Cost: ~$0.80 per 2,000-word draft.
+**Step 4: Publish.**  
+When I change a Notion status to “Approved,” a second Make scenario pushes the text to WordPress via the REST API and schedules it for the next available slot. The entire loop takes about 45 seconds per item.
 
-**Notion** for editorial calendar and client handoff. Custom properties: stage, target keyword, internal links needed, fact-check status, publish deadline. Kanban view moves cards from "Outline" → "Draft" → "Edit" → "Approved" → "Scheduled."
+I used to spend roughly 20 minutes rewriting each description manually. Now I spend about two minutes auditing a batch of fifty, and the rest runs unattended.
 
-**Zapier** connects the gaps. When a Notion card hits "Approved," it pushes to Webflow CMS, adds internal links via API, and notifies Slack. Three zaps, 14 steps total. Runs ~$29/month on the Professional plan.
+The honest trade-off is voice drift. The model consistently nails structure and grammar, but it smooths out the idiosyncratic phrasing that makes our brand sound human. I still spend one hour every week reading a random sample of published pieces and rewriting the ones that sound generic. If I skip that audit, the output is clean but forgettable.
 
-## The Prompt Template That Works
-
-I don't improvise prompts. I use a template stored in Obsidian, duplicated per article:
-
-```
-Role: Senior B2B technology writer with 10 years covering dev tools and infrastructure
-Audience: Engineering managers at 50–500 person companies
-Angle: [One specific argument this piece makes]
-Required examples: [3 concrete scenarios with company names anonymized]
-Word count: 1,800–2,200
-Voice guide: [Paste 400-word sample]
-Constraints: No hedging language. No "in today's world." Use active verbs. One metaphor maximum.
-Output: Markdown with H2/H3 structure, bullet points where appropriate
-```
-
-This produces a usable first draft 70% of the time. The other 30% needs structural surgery—wrong angle, missing the audience, or hallucinating a statistic.
-
-## Where the Time Actually Goes
-
-People assume AI eliminates writing. It doesn't. It shifts the bottleneck.
-
-| Task | Before AI | After AI |
-|------|-----------|----------|
-| Research & outline | 3 hrs | 45 min |
-| First draft | 4 hrs | 20 min (prompt + generate) |
-| Fact-check & correction | 1 hr | 2.5 hrs |
-| Editing for voice | 2 hrs | 1.5 hrs |
-| Formatting & CMS | 1 hr | 15 min |
-| **Total** | **11 hrs** | **~5.5 hrs** |
-
-Fact-checking *increased* because Claude invents plausible-sounding API endpoints, depreciation schedules, and case study metrics. I now keep a "verified snippets" database in Notion—real numbers, real quotes, real URLs—that I paste into prompts as context. Cuts hallucination rate from ~40% to ~12%.
-
-## The Limitation Nobody Mentions
-
-**Prompt rot.**
-
-Three months ago, my voice guide produced drafts that sounded like me. Today, they sound like a generic LinkedIn thought-leadership post. The model updated. My writing evolved. The prompt didn't.
-
-I rewrite the voice guide sample every 6–8 weeks. I add new "negative constraints" when I catch new tics ("stop using 'delve'"). I version-control prompts in a Git repo with commit messages like "v3.2 — removed 'landscape' ban, added 'no rhetorical questions' rule."
-
-If you don't treat prompts like code—versioned, tested, documented—they decay. The workflow becomes a liability.
-
-## One Concrete Test Before You Build
-
-Don't start with tools. Start with one article type you write repeatedly. Run it through this cycle manually three times:
-
-1. Time every step with a stopwatch
-2. Note exactly where you hesitate, re-read, or fix the same error
-3. Ask: "Could a structured prompt + tool X handle this specific step?"
-
-If the answer is yes for 60%+ of your time, build the workflow. If not, you're automating the wrong thing.
-
----
-
-*Currently running this system for 4 clients + 2 personal sites. Total monthly tool cost: $147. Time saved vs. manual: ~60 hours. Most expensive mistake: paying for Jasper for 8 months before realizing I only needed better prompts for Claude.*
+If you are starting from zero, begin with one repetitive writing task, one spreadsheet, and one API connection. Do not try to automate your entire content operation in a single weekend. Build one leg of the pipeline, watch it fail a few times, fix the breaks, and then add the next leg.
