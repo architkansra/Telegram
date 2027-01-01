@@ -1,43 +1,49 @@
 # Agent pipelines
 
-# How I Run Agent Pipelines to Publish WordPress Posts Without Touching the Keyboard
+# My Agent Pipeline for Automated Lead Generation
 
-I used to treat content like a factory line: keyword research, outline, draft, edit, upload, schedule. It worked, but it consumed my mornings. Now I run agent pipelines instead.
+I run a pipeline that finds prospects, scores them, and drafts outreach messages while I sleep. It is not a single chatbot. It is a chain of small agents, each with one job, passing data to the next. I have used variations of this setup to send thousands of cold emails and book calls without writing each message by hand.
 
-An agent pipeline is a sequence of specialized LLM agents that hand off work to each other. Each agent has one job. The output of one becomes the input of the next. For WordPress post work tied to an automated earning system, that means I feed in a seed idea or product URL and get a published, search-optimized post on the other side without writing a sentence myself.
+## What I mean by agent pipeline
 
-## The Pipeline I Actually Use
+An agent pipeline is a sequence where an automation tool or language model handles a step, then hands off to another. Unlike one big prompt that tries to do everything, each agent has a narrow role: researcher, qualifier, writer, logger. The output of one becomes the input of the next.
 
-My pipeline runs on n8n for orchestration, connected to the WordPress REST API for publishing. I use two LLM providers—OpenAI’s API and Anthropic’s API—so no single outage kills the system. For long-term context, I store winning outlines and past high-performing posts in Pinecone so later agents can reference what actually converted.
+## The stack I use
 
-Here is the five-agent sequence:
+- **n8n** (or Make.com) for orchestration
+- **OpenAI API** for reasoning and drafting
+- **Google Sheets** as the database and queue
+- **Serper.dev** for web research
+- **Instantly.ai** for email sending and warm-up
 
-**Agent 1: Researcher**  
-Input: seed keyword or affiliate product URL.  
-Job: scrape public product details, pull competing review angles, and extract three pain points buyers mention. Output: a structured brief with facts, not fluff.
+At my volume, the combined API and tool fees run roughly $15 to $40 per month. That number scales with lead volume, but it stays far below hiring a virtual assistant for the same hours.
 
-**Agent 2: Strategist**  
-Input: Researcher brief.  
-Job: pick a content angle (comparison, tutorial, or listicle), choose a primary keyword and two secondary keywords, and outline the post with H2/H3 headings. Output: an outline with target word count per section.
+## How the pipeline is built, step by step
 
-**Agent 3: Writer**  
-Input: Strategist outline.  
-Job: draft the full post in Markdown. It writes an introduction that states the problem, body sections that address each pain point with concrete detail, and a conclusion that nudges toward the affiliate link without sounding like an ad. Output: draft Markdown.
+**Step 1: Trigger.** A new row appears in a Google Sheet. The row contains only a website domain, such as `example.com`.
 
-**Agent 4: Editor**  
-Input: draft Markdown.  
-Job: check for repetitive phrasing, verify that every claim ties back to the Researcher brief, insert internal links to existing posts on the site, and format for WordPress blocks. Output: cleaned Markdown ready for import.
+**Step 2: Research agent.** The pipeline sends the domain to a research agent. I prompt it to find the company name, the founder or marketing lead, and a public email or contact form URL. It returns structured text, not a long essay.
 
-**Agent 5: Publisher**  
-Input: cleaned Markdown.  
-Job: push the post to WordPress via REST API as a draft, assign the category and tags, set the featured image from a predefined folder, and return the post ID. Output: confirmation and URL.
+**Step 3: Qualification agent.** A second agent checks the research output against my criteria: at least ten employees, a visible blog or newsletter, and no existing partnership with my competitors. If the lead fails, the pipeline stops and logs the reason.
 
-## What a Run Looks Like
+**Step 4: Writer agent.** For qualified leads, a third agent drafts a three-line email. I give it strict constraints: no fluff, one specific observation about their site, and one clear call to action. It outputs a subject line and body.
 
-I start by dropping a product URL into a n8n trigger node. The Researcher pulls specs and user complaints. The Strategist decides on a “Product X vs. Product Y” comparison because the data shows buyers are undecided. The Writer produces about 1,800 words. The Editor cuts it to 1,500, adds three internal links, and wraps key phrases in bold. The Publisher creates the draft in WordPress.
+**Step 5: Review and send.** The draft lands in a second Google Sheet tab labeled `Pending`. I glance at it once a day and move approved rows to `Send`. From there, the sending tool dispatches the email and logs the response.
 
-I review the draft once, hit publish, and move on. A full run costs roughly $0.40 to $0.70 in API tokens depending on length, and takes about four minutes from trigger to WordPress draft.
+## Numbers I track
 
-## One Honest Limitation
+I measure three things:
 
-The pipeline is only as good as the Researcher’s inputs. If the source page changes structure or the product details are behind a login, the downstream agents hallucinate specifications or invent features. I still have to spot-check factual claims before publishing, especially for technical products where a wrong number destroys trust.
+- **Cost per lead:** roughly $0.03 to $0.08 in API and search fees.
+- **Time per lead:** under two minutes of my attention, mostly the daily review.
+- **Reply rate:** between 3 and 8 percent, depending on how tight my qualification criteria are.
+
+When I tighten the qualification rules, reply rate goes up but total volume drops. When I loosen them, volume rises but I spend more time deleting bad drafts.
+
+## One honest limitation
+
+Agents hallucinate contact details sometimes. A research agent may invent an email address or misidentify the decision-maker. I treat every agent output as a draft that needs a human pass before it reaches a prospect's inbox. If you remove that review step, you will send emails to the wrong people and damage your domain reputation.
+
+## Why I keep it running
+
+The pipeline does not replace judgment. It replaces repetition. I still choose the offer, write the system prompts, and decide which leads are worth pursuing. What the pipeline handles is the grinding work: searching, scoring, and drafting at a volume I could never manage manually.
