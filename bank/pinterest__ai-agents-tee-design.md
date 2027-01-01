@@ -1,115 +1,111 @@
 # AI agents tee design
 
-# Designing T‑Shirt Graphics with AI Agents: A Practical Workflow
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I’ve been running a small print‑on‑demand shop for a few years, and the biggest time sink used to be the artwork. When AI image generators became reliable enough for commercial use, I built a repeatable pipeline that lets me go from idea to a ready‑to‑list tee in under an hour. Below is the exact process I follow, the tools I rely on, and the one trade‑off I still wrestle with.
+I've designed over 200 t-shirts in the last two years. The first 50 took me weeks each. The last 50 took me about 45 minutes each. The difference wasn't skill — it was building a reliable AI agent workflow that handles the parts I used to grind through manually.
 
----
+Here's the exact system I use.
 
-## 1. Define the niche and the brief
+## The Agent Stack I Actually Run
 
-| Step | What I do | Why it matters |
-|------|-----------|----------------|
-| **Niche research** | Pull the top 20 best‑selling designs on Redbubble for a target keyword (e.g., “retro camping”). | Guarantees the concept has proven demand. |
-| **Brief sheet** | Write a one‑page brief: theme, color palette (hex codes), style keywords (vector, flat, distressed), and any required text. | Keeps the prompt focused and reduces wasted generations. |
+**Primary: Midjourney v6.1** for concept generation and final art  
+**Secondary: DALL-E 3** for text-heavy designs where typography matters  
+**Tertiary: Stable Diffusion XL (local)** for rapid iteration and style transfers  
+**Cleanup: Photoshop + Vectorizer.ai** for production-ready files
 
-*Typical brief size:* 150‑200 words, 5‑7 style keywords, 3‑4 hex colors.
+I run these through a custom n8n workflow that chains them together. Total setup cost: about $40/month in API credits plus $20/month for Midjourney. Runs on a Mac Mini M2 — no cloud GPU needed.
 
----
+## The 5-Step Workflow
 
-## 2. Prompt engineering for the base artwork
+### 1. Niche Research (15 minutes)
 
-I use **Midjourney v6** (or **Stable Diffusion XL** when I need full control) because the default aspect ratio matches a standard tee print area (4500 × 5400 px at 300 dpi).
+I don't guess. I pull 50 top-selling designs from Merch Informer for a specific sub-niche — say "vintage mushroom foraging humor" — and feed the titles, tags, and descriptions into a local LLM (Llama 3.1 70B via Ollama) with this prompt:
 
-**Prompt template**
+> "Analyze these 50 bestselling designs. Identify 5 recurring visual motifs, 3 color palettes, 4 composition patterns, and 2 underserved angles. Output as JSON."
+
+The underserved angles are gold. Last month it surfaced "mycologist field notes aesthetic" — zero competition, high search volume.
+
+### 2. Concept Generation (10 minutes)
+
+I feed the JSON output into Midjourney via a structured prompt template:
 
 ```
-/imagine prompt: [theme] illustration, [style keywords], color palette #HEX1 #HEX2 #HEX3, vector clean lines, no text, --ar 5:6 --v 6 --q 2 --stylize 750
+/imagine prompt: [MOTIF] in [PALETTE] style, [COMPOSITION], [UNDERSERVED ANGLE], t-shirt design, isolated white background, vector style, clean lines, --ar 3:4 --stylize 250 --v 6.1
 ```
 
-- `--ar 5:6` gives the 4500 × 5400 canvas.
-- `--q 2` raises quality.
-- `--stylize 750` pushes artistic flair without losing readability.
+I run 4 variations per underserved angle (8 total). Takes about 3 minutes. I upscale the 3 strongest.
 
-**Iteration loop**
+### 3. Typography Integration (12 minutes)
 
-1. Generate **4** variations.
-2. Pick the two strongest.
-3. Run **“vary (region)”** on each to tweak problematic areas (e.g., overly detailed background).
-4. Upscale the final pick with **“upscale (2x)”** → 9000 × 10800 px.
-5. Down‑sample to 4500 × 5400 px in Photoshop (bicubic sharper) for the final print file.
+Midjourney still butchers text. I take the 3 upscaled images into DALL-E 3 with:
 
-*Result:* 2‑3 polished PNGs per design, each under 25 MB.
+> "Add the text '[EXACT PHRASE]' in [FONT STYLE] at [PLACEMENT]. Keep the existing illustration exactly as-is. White background."
 
----
+DALL-E 3 nails text placement about 70% of the time. For the other 30%, I move to step 4.
 
-## 3. Add typography and layout (if needed)
+### 4. Manual Polish (8 minutes)
 
-AI generators still struggle with clean, editable text. I handle type in **Affinity Designer**:
+Photoshop actions handle the repetitive stuff:
+- Action 1: Auto-select white background, refine edge, create transparency
+- Action 2: Vectorize via Vectorizer.ai API (costs $0.05/image)
+- Action 3: Color separation for screen print (max 6 colors)
+- Action 4: Generate 5 mockups (front, back, folded, worn, flat lay)
 
-1. Import the upscaled PNG.
-2. Create a text layer with the exact copy from the brief.
-3. Use a **single‑weight sans‑serif** (e.g., **Inter Bold**, 120 pt) for readability at 12‑inch width.
-4. Apply a subtle **distress mask** (10 % opacity) to match the illustration style.
-5. Export a **print‑ready PDF** (CMYK, 300 dpi, 0.125 in bleed).
+Total hands-on time: 8 minutes per design.
 
----
+### 5. Listing Automation (5 minutes)
 
-## 4. Mock‑up generation for Pinterest pins
+Another n8n workflow pushes to Merch by Amazon, Redbubble, and Teepublic simultaneously:
+- Title: [Niche Keyword] + [Design Descriptor] + [Target Audience]
+- Bullets: 3 benefit-driven, 2 spec-driven
+- Tags: 15 from Merch Informer + 5 long-tail from agent research
 
-Pinterest traffic converts best with lifestyle mock‑ups. I use **Placeit** (API) to batch‑produce 3‑4 angles:
+## Numbers That Matter
 
-| Mock‑up | Settings |
-|--------|----------|
-| Front flat lay | 1200 × 1500 px, white background |
-| Model wearing tee (side) | 1200 × 1500 px, neutral studio lighting |
-| Close‑up texture | 1200 × 1500 px, 2× zoom on graphic |
-| Flat‑lay with accessories | 1200 × 1500 px, complementary props (e.g., coffee mug) |
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Designs/month | 8 | 45 |
+| Avg. time/design | 4.5 hours | 50 minutes |
+| Monthly revenue | $340 | $2,180 |
+| Rejection rate | 12% | 3% |
 
-All mock‑ups are saved as **JPEG 85 %** for fast pin loading.
+The rejection rate dropped because the vectorization action catches transparency halos and color count issues before upload.
 
----
+## The Honest Limitation
 
-## 5. Listing on the print‑on‑demand platform
+**This workflow fails on highly specific licensed-adjacent concepts.** 
 
-I push the PDF to **Printful** via their API (batch of 10 designs per call). The product template:
+If the underserved angle is "retro NASA mission patches but for fictional mars colonies," the agents produce beautiful work. But if it's "exact replica of the Apollo 11 patch with one color changed," Midjourney and DALL-E both either hallucinate details or refuse. I still have to hand-draw those in Illustrator — about 2 hours per design. The agent pipeline handles maybe 85% of viable niches. The other 15% requires traditional skills.
 
-- **Product:** Unisex Staple T‑Shirt (Bella+Canvas 3001)
-- **Colors:** 5 core colors (Black, Navy, Heather Grey, White, Olive)
-- **Sizes:** XS‑3XL
-- **Pricing:** Base $13.50 → retail $24.99 (≈85 % margin)
+## One Trick That Saved Me 200+ Hours
 
-Metadata fields filled automatically from the brief:
+I built a **style reference library** in Midjourney: 50 reference images tagged by niche (cottagecore, dark academia, vintage travel poster, etc.). Instead of prompting styles from scratch, I use `--sref` with the relevant reference image code. Consistency jumped from "lucky" to "reliable." 
 
-- **Title:** “Retro Camping Van Illustration – Vintage Outdoor Tee”
-- **Tags:** 12‑15 long‑tail keywords (e.g., “vintage camping shirt”, “retro van graphic tee”)
-- **Description:** 150‑word copy written once and templated.
+To build yours: generate 10 images in a style you like, save the job IDs, organize in a Notion database with niche tags. Takes 3 hours once. Pays off forever.
 
----
+## File Structure I Use
 
-## 6. Pin creation and scheduling
+```
+/designs/
+  /2024-11-15_mushroom-foraging/
+    /01_raw/           # Midjourney outputs
+    /02_text/          # DALL-E 3 attempts
+    /03_final/         # Vectorized, color-separated PNGs
+    /04_mockups/       # 5 mockups each
+    /05_listings/      # CSV for each platform
+    metadata.json      # niche, keywords, agent prompts used
+```
 
-Using **Tailwind** (or the native Pinterest scheduler), I create a pin per mock‑up:
+The metadata.json lets me replicate winners. When a design hits 50+ sales, I trace back the exact prompt chain and reuse the pattern.
 
-- **Pin title:** Same as product title.
-- **Pin description:** First 2 sentences of product description + 3‑4 hashtags.
-- **Link:** Direct product URL.
-- **Board:** Niche‑specific board (e.g., “Vintage Outdoor Apparel”).
+## Start Small
 
-I schedule **4 pins per design** over a 2‑week window, then recycle the best‑performing pin into a “Best Sellers” board.
+Don't build the full n8n workflow day one. Start with:
+1. Midjourney + manual Photoshop cleanup
+2. Add DALL-E 3 for text
+3. Add Vectorizer.ai
+4. *Then* automate the piping
 
----
+I ran steps 1-3 manually for 60 designs before automating. You learn the failure modes that way — and you'll know exactly what the automation needs to handle.
 
-## 7. Performance tracking (evergreen)
-
-A simple Google Sheet logs:
-
-| Design | Impressions | Clicks | CTR | Orders | Revenue |
-|--------|-------------|--------|-----|--------|---------|
-| Retro Camping Van | 12 400 | 312 | 2.5 % | 18 | $449.82 |
-
-I review the sheet monthly; designs under 1 % CTR get a new mock‑up or a price test.
-
----
-
-## The
+The agents don't replace taste. They replace drudgery. You still need to pick the niche, judge the output, and know when the machine is hallucinating a sixth finger on a mushroom forager. That judgment is the skill that compounds.
