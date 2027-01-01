@@ -2,30 +2,47 @@
 
 # How I Built a Passive Income System That Runs Without Me
 
-I run a small digital shop that sells spreadsheet templates and short video courses. The system brings in between $900 and $1,400 per month. I do not answer customer emails at midnight. I do not launch new products every week. The money arrives while I sleep because I built a machine once and set it to repeat.
+The first passive income asset I built made $47 in its first month. After I stacked three more assets on top of it, the combined system started producing between $1,200 and $2,400 a month. I spend roughly four hours a month keeping it alive. Everything else runs on automation.
 
-Here is how I put it together, and where it still breaks down.
+Here is exactly how I put it together, what tools I use, and where the system still breaks.
 
-## Step 1: Sell one asset, not ten
+## What I mean by passive income
 
-I started with a single product: a budgeting spreadsheet for freelancers. I priced it at $27. I did not build a course, a membership site, or a coaching program. One product keeps the support load low and makes the funnel easy to audit. If the asset does not sell, the problem is obvious: either the offer is wrong or the traffic is wrong.
+I do not believe in money that appears with zero effort. What I built is front-loaded work. I spend days or weeks creating an asset once, then I set up distribution and sales automation so the asset keeps earning while I sleep. Passive, in my system, means the revenue is decoupled from my hourly time. It does not mean I never touch it again.
 
-## Step 2: Host it where delivery is automatic
+## The stack I actually use
 
-I use Gumroad to host the file and handle payments. When a customer buys, Gumroad sends the download link automatically. I pay no upfront fee; the platform takes a percentage of each sale. For email capture, I connect the Gumroad product to ConvertKit. The buyer enters their email, receives the receipt, and enters a three-email welcome sequence. The sequence thanks them, explains how to use the spreadsheet, and offers a related template at a higher price point. All of this runs without me touching it.
+- **WordPress** for the content hub and evergreen articles
+- **Ahrefs** for keyword research (I look for topics with steady search volume and commercial intent, not viral spikes)
+- **ConvertKit** for email capture and automated sequences
+- **Gumroad** for digital product delivery and checkout
+- **Stripe** for processing payments
+- **Cloudflare** for DNS and basic security
+- **Google Analytics** for traffic monitoring
 
-## Step 3: Build the traffic source once
+Total monthly tool cost: roughly $90. I do not use expensive funnel builders or custom-coded platforms. Simplicity makes the system easier to repair when something breaks.
 
-I write one long-form article about freelancer taxes and link to the spreadsheet inside it. That article lives on a WordPress site I pay $15 per month to host. I do not post daily. I do not chase algorithms. The article ranks for specific search terms and brings in steady visitors. From there, roughly 3 percent of visitors join the email list, and roughly 5 percent of those subscribers buy the spreadsheet within thirty days. Those percentages are not promises; they are averages I have watched hold steady across different products.
+## The asset model
 
-## Step 4: Add a second product only after the first works
+I publish one long-form guide per niche site. Each guide targets a specific problem people search for when they are ready to spend money—for example, comparing software tools, explaining a technical setup, or reviewing a service category. The guide itself is free. Inside it, I include affiliate links to the tools I recommend and a link to a paid digital product I wrote that goes deeper.
 
-After the spreadsheet reached a consistent sales baseline, I added a $49 video course that walks through the same spreadsheet cell by cell. I recorded it once using a $60 microphone and free screen-recording software. I uploaded the videos to Teachable and connected it to the same ConvertKit list. Now buyers of the spreadsheet see an offer for the course on the thank-you page. The course does not require new traffic; it monetizes the same audience.
+The paid product is usually a short PDF or video course priced between $29 and $79. I write it once, upload it to Gumroad, and link to it from the email sequence and the article.
 
-## Step 5: Measure the right numbers
+## Step-by-step: how I build one system
 
-I track three figures weekly: traffic to the landing page, email sign-up rate, and sales per product. If traffic drops, I update the article or write one new supporting piece. If sign-ups fall, I rewrite the headline. If sales stall, I adjust the price or the offer. Everything else is ignored. This keeps the maintenance time under two hours per week.
+**Step 1: Pick a topic with lasting intent.**  
+I search for keywords where someone is evaluating a purchase or solving a recurring problem. I avoid news, trends, and anything with a date in the title. If the topic will still matter in three years, it qualifies.
 
-## The honest limitation
+**Step 2: Write the cornerstone article.**  
+I aim for 2,500 to 4,000 words. I include screenshots, step-by-step instructions, and honest pros and cons. I do not stuff keywords; I answer the question completely so the page earns backlinks and search traffic over time.
 
-It is not passive at the start. I spent roughly eighty hours building the first spreadsheet, writing the article, and configuring the email sequence before the first sale. The system only becomes passive after the upfront work is finished and the traffic source is stable. If you are not willing to work without immediate payment, this model will not work for you.
+**Step 3: Create the lead magnet.**  
+I offer a checklist, template, or short video related to the article. Visitors trade their email address for it. I place the opt-in form in three spots: the introduction, the middle of the article, and a slide-in at the end.
+
+**Step 4: Set up the email sequence.**  
+When someone subscribes, they get five automated emails over two weeks. Email one delivers the lead magnet. Emails two and three expand on the article topic. Email four introduces the paid product with a specific use case. Email five is a plain-text reminder that the product exists, with a direct link. I wrote this sequence once. It sends automatically to every new subscriber.
+
+**Step 5: Place affiliate links.**  
+I sign up for affiliate programs for the tools I genuinely use in my own workflow. I add disclosure text near the first link, as required. Links go into the article, the lead magnet, and the email sequence.
+
+**Step 6: Publish and stop
