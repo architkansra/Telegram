@@ -1,27 +1,104 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero-Cost Automation: A Self-Hosted Uptime Monitor That Runs for Free
 
-I automate repetitive tasks without spending a cent by combining free cloud scripts with simple triggers.  
+I built an uptime monitor for my side projects that checks five URLs every fifteen minutes and pings me on Discord when something goes down. It costs nothing. I run it on GitHub Actions using the free minutes included with a private repository, a Python script under forty lines, and a free Discord webhook.
 
-First, I identify a task that repeats often, such as checking a Google Sheet for new entries and sending a notification.  
+Here is exactly how I set it up, the numbers I work within, and the one trade-off I accept.
 
-Next, I create a Google Apps Script that runs on a time‑driven trigger every five minutes. The script reads the sheet, looks for rows where a status column equals “pending”, and uses the built‑in Gmail service to send an email to my address.  
+## The stack I use
 
-To keep the script free, I host it in Google’s cloud environment, which imposes no charge for the modest execution time it consumes.  
+- **GitHub Actions**: 2,000 free minutes per month on private repositories.
+- **Python 3**: already installed on the GitHub-hosted runners.
+- **Discord webhook**: free, no account tier required.
+- **Repository**: private, so the target URLs and webhook stay out of public view.
 
-I also set up an IFTTT applet that watches the same sheet for changes via the Google Sheets service. When a new row appears, the applet fires a webhook that calls a simple Node.js script on a free Heroku instance. The script posts a message to a Slack channel, giving me an instant visual cue.  
+## The math that keeps it free
 
-The steps I follow are:
+A fifteen-minute interval means ninety-six checks per day. Over a thirty-day month that is 2,880 workflow runs. Each run takes roughly thirty seconds to execute the Python script and finish.
 
-1. Open Google Sheets and add a “status” column.  
-2. Create a new Google Apps Script project, paste the code that scans the sheet and sends email, then save.  
-3. In the script editor, click “Triggers”, add a time‑driven trigger set to “Every 5 minutes”, and grant the required permissions.  
-4. In IFTTT, create an applet: “If new row in Google Sheets (status = pending) then Make a web request” to the Heroku URL.  
-5. Deploy the Node.js script on Heroku’s free tier; it listens for the webhook and posts to Slack.  
+2,880 runs × 0.5 minutes = 1,440 minutes per month.
 
-All the services I use — Google Sheets, Google Apps Script, IFTTT, and Heroku’s free tier — are free to use within their standard limits.  
+That leaves me about 560 minutes of headroom under the 2,000-minute free limit. If I ever add more sites or increase the frequency, I would hit the cap, so I keep the list short and the interval conservative.
 
-The main limitation I face is the execution ceiling of the free Google Apps Script plan: it allows only a limited number of runs per day. When I exceed that threshold, the script stops until the next day, so I must monitor the run count and occasionally adjust the trigger interval. This trade‑off means I cannot guarantee uninterrupted automation without either upgrading to a paid plan or manually re‑enabling the script after a day.  
+## The Python script
 
-By sticking to these free tools and clear steps, I keep my workflow fully automated without any ongoing cost.
+I commit this as `monitor.py` in the repository root:
+
+```python
+import os
+import requests
+
+SITES = os.environ.get("MONITOR_SITES", "").split(",")
+WEBHOOK = os.environ.get("DISCORD_WEBHOOK")
+
+def check_site(url):
+    try:
+        response = requests.get(url, timeout=10)
+        return response.status_code == 200
+    except requests.RequestException:
+        return False
+
+def send_alert(url):
+    payload = {
+        "content": f"🚨 Site down or unreachable: {url}"
+    }
+    requests.post(WEBHOOK, json=payload, timeout=10)
+
+def main():
+    down = []
+    for site in SITES:
+        site = site.strip()
+        if not site:
+            continue
+        if not check_site(site):
+            down.append(site)
+
+    for site in down:
+        send_alert(site)
+
+if __name__ == "__main__":
+    main()
+```
+
+I also keep a `sites.txt` file with one URL per line, but the script reads from an environment variable so I do not have to hardcode targets in the repository.
+
+## The GitHub Actions workflow
+
+I create `.github/workflows/uptime.yml`:
+
+```yaml
+name: Uptime Monitor
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run monitor
+        env:
+          MONITOR_SITES: ${{ secrets.MONITOR_SITES }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python monitor.py
+```
+
+I add two repository secrets under Settings > Secrets and variables > Actions:
+
+- `MONITOR_SITES`: a comma-separated list of URLs.
+- `DISCORD_WEBHOOK`: the webhook URL from a Discord channel.
+
+Once I push the workflow file, the Actions tab shows scheduled runs. If a site returns
