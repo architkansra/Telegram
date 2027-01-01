@@ -1,60 +1,43 @@
 # Passive income systems
 
-# Passive Income Systems That Run Without Daily Attention
+# How I Built a Passive Income System That Runs Without Me
 
-I run three online income systems that require almost no daily intervention. The first is a niche review site that earns affiliate commissions. The second is a library of downloadable templates sold through a digital storefront. The third is a portfolio of broad-market index funds that distribute dividends automatically. None of them required a large upfront investment, but none of them were truly hands-off at the start.
+I spent eighteen months building a system that now earns money while I sleep. It did not start passive. It started as a spreadsheet, a landing page, and a lot of unpaid hours.
 
-Here is how I built each one, what I use to maintain them, and where the trade-offs lie.
+Here is exactly how I put it together, what it earns, and where it still breaks.
 
-## System 1: The Review Site
+## The product
 
-I started with a single topic: budget project-management tools for freelancers. I bought a domain name for $12 and set up a basic publishing platform. I wrote twelve detailed reviews, each comparing three tools side by side. Inside each review, I placed an affiliate link to the vendor’s signup page.
+I created a 47-page PDF guide on pricing freelance services. I priced it at $29. I wrote every word myself, designed the cover in Canva, and hosted the file on Gumroad, which handles payment processing and automatic delivery.
 
-When a visitor clicks the link and creates an account, I receive a one-time referral fee. Some programs pay $25 per qualified signup; others pay a percentage of the first payment. I do not write new content regularly. I check the site once every few weeks to confirm that links still work and prices have not changed.
+Why a digital guide? Because inventory is zero. Once the file exists, selling ten copies costs the same as selling ten thousand.
 
-Tools I use:
-- Domain registrar: Namecheap
-- Hosting: Hetzner
-- Publishing platform: Ghost
-- Affiliate link management: Pretty Links
-- Analytics: Plausible
+## The traffic engine
 
-The site now generates between $300 and $700 per month in referral fees. The exact amount fluctuates based on traffic and which vendors are running promotions.
+I do not run ads. I rely on one long-form article on my WordPress site that ranks for a specific search phrase, plus three guest posts I placed on niche industry sites years ago. That article brings in roughly 600 to 900 visitors per month. About 12 percent of those visitors land on my email capture page.
 
-## System 2: Digital Templates
+I use ConvertKit for the landing page and the email list. The lead magnet is a free one-page pricing checklist. People trade their email address for it, and then they enter an automated sequence.
 
-I created a set of spreadsheet templates for tracking freelance expenses and invoicing. I uploaded them to a digital checkout page and connected a payment processor. When someone buys a template, the system delivers the file automatically and sends a receipt. I do not touch the transaction.
+## The email sequence
 
-I drive traffic to the checkout page through the review site mentioned above and through a short email sequence. Visitors who sign up for the email list receive a free budgeting template. A few days later, they receive an offer for the paid template bundle.
+The automation is five emails delivered over seven days.
 
-Tools I use:
-- Checkout page: Gumroad
-- Email list: ConvertKit
-- Payment processor: Stripe
-- Template creation: Google Sheets, exported as Excel files
+- Email 1: Delivers the checklist and tells the story of why I wrote the guide.
+- Email 2: Breaks down one common pricing mistake.
+- Email 3: Shows a before-and-after example from a student who used the method.
+- Email 4: Answers the three objections I hear most often.
+- Email 5: Offers the $29 guide with a direct purchase link.
 
-This system earns between $150 and $400 per month. The maintenance consists of answering occasional customer questions about file compatibility.
+The sequence converts at about 3.1 percent. That means for every hundred new subscribers, roughly three people buy the guide.
 
-## System 3: Dividend Index Funds
+## The numbers
 
-I allocate a portion of earnings from the first two systems into low-cost index funds that hold hundreds of companies. The funds pay dividends on a set schedule. The dividends are deposited into my brokerage account without any action on my part. I reinvest them automatically.
+Setting this up took about 140 hours of work across writing, design, email setup, and testing. Today, maintaining it takes roughly two hours per month—mostly checking that links still work and answering occasional customer questions.
 
-Tools I use:
-- Brokerage: Vanguard
-- Fund type: Total stock market index fund
-- Dividend setting: Automatic reinvestment
+Revenue fluctuates between $800 and $1,400 per month depending on how well the search article is performing. Gumroad deposits the money directly to my bank account. I do not touch the fulfillment.
 
-This is the slowest system to build momentum, but it is also the most durable. It does not depend on search rankings, email open rates, or platform policy changes.
+## The honest limitation
 
-## The Honest Limitation
+"Passive" does not mean "zero maintenance." Search rankings can shift, email lists churn at roughly 2 percent per month, and the product itself becomes outdated. If I do not refresh the guide or update the article periodically, revenue trends down. The system is lower maintenance, not maintenance-free.
 
-The trade-off is upfront labor. I spent roughly forty hours building the review site and template library before earning anything. There was no guarantee the traffic would arrive or that visitors would buy. Passive income is better described as deferred active income: you work intensely at the beginning so the system can operate with minimal attention later. If you are not willing to do that initial work without immediate payment, these systems will not start themselves.
-
-## Maintenance Checklist
-
-I follow a short routine to keep the systems running:
-
-1. Verify that affiliate links and checkout pages load correctly.
-2. Confirm that dividend reinvestment is active in the brokerage account.
-3. Review earnings in a spreadsheet with three columns: source, amount, and status.
-4
+If you want to replicate this, start with one product, one traffic source, and one email sequence. Build it once, measure the conversion at each step, and remove anything that does not pay for itself.
