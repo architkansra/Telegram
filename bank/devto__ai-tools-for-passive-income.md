@@ -1,49 +1,40 @@
 # AI tools for passive income
 
-# Building Passive Income Streams with AI Tools
+# How I Use AI Tools to Build Passive Income Streams
 
-I run several niche content sites that generate passive income, and AI tools handle the production work that used to consume my weekends. I do not publish raw AI output. I use these tools to draft, illustrate, and distribute content, then I edit every line before it goes live.
+I spend about six hours a week maintaining three income streams that don’t require me to trade hours for dollars. None of them started passive. Each one required upfront work, and none of them would exist without AI tools handling the repetitive production work.
 
-Here is the exact stack and workflow I use.
+## Niche content sites
 
-## 1. Choose a narrow niche with commercial intent
+I run a small content site in a specific hobby niche. I use Claude to draft outlines and first drafts, then I edit heavily for voice and accuracy before publishing. I publish twice a month. The site earns through display ads and affiliate links.
 
-Broad topics like "personal finance" or "health" are too competitive for a solo operator. I pick micro-niches where I can realistically rank for long-tail keywords. Examples I have used include apartment-friendly indoor plant care and mechanical keyboard maintenance for beginners.
+One article I wrote brought in $120 in its first month and still earns $15 to $25 monthly with no updates. I treat the AI draft as raw material, not finished copy. If I publish unedited AI text, the page ranks poorly and readers bounce.
 
-The requirement is that the niche must support affiliate products or digital downloads. If there are no physical products to recommend and no problem worth paying to solve, the traffic will not convert.
+## Digital templates
 
-I validate demand by exporting keyword lists from a standard SEO tool and pasting them into an AI writing assistant to cluster them into article topics. I look for phrases with clear buyer intent, such as "best grow lights for low-light apartments" or "how to lubricate keyboard switches."
+I design Notion templates and Canva social-media kits. I use Midjourney for cover imagery and Canva for layout. I list everything on Gumroad. I price most items between $9 and $29.
 
-## 2. Draft content with an AI writing assistant
+My best template has sold 34 copies at $19. Once a product is listed, sales come from marketplace search and occasional social shares. I do not run ads for these listings. The maintenance is occasional customer support and quarterly updates to keep the files compatible with platform changes.
 
-I use Jasper for long-form articles and Copy.ai for shorter product roundups. My process is consistent across both:
+## Faceless video
 
-*   I feed the tool a detailed outline with H2 and H3 headings based on the keyword cluster.
-*   I ask it to generate a first draft of 800 to 1,200 words per article.
-*   I rewrite the introduction and conclusion entirely.
-*   I fact-check every product claim, price mention, and statistic.
-*   I add personal examples and screenshots that the AI cannot invent.
+I make short informational videos for YouTube. I write scripts with AI, generate voiceovers with ElevenLabs, and assemble clips in a standard video editor. I publish one video every two weeks.
 
-This cuts my production time from roughly four hours per article down to about ninety minutes. I publish two to three articles per week per site.
+The channel earns through the YouTube Partner Program and affiliate mentions in descriptions. A video about a specific software tool earns roughly $40 per month in ad revenue plus affiliate commissions. The workflow takes about four hours per video now, down from ten hours when I started.
 
-## 3. Create supporting assets without a designer
+## The stack I actually use
 
-Visuals determine whether people click and stay. I generate featured images with Midjourney using prompts that specify a consistent art style so the site looks cohesive. For audio versions of articles, I use ElevenLabs to create voiceovers, which I embed at the top of the page. Some readers prefer listening, and the audio version increases time-on-page.
+- Claude: long-form writing and outlining  
+- Midjourney: thumbnail and cover art  
+- Canva: template layout and basic graphics  
+- ElevenLabs: voiceover generation  
+- Gumroad: digital product delivery and payments  
+- Zapier: moving form submissions and customer data between tools  
 
-For Pinterest and Instagram distribution, I design templates in Canva using its AI image generator for background elements. I batch-create ten to fifteen pins at once and schedule them with Buffer.
+I keep the stack small. Adding more tools increases maintenance without proportional income.
 
-## 4. Monetize with affiliate links and display ads
+## The honest limitation
 
-Once a site reaches consistent traffic, I monetize in two layers.
+Passive income from AI tools is front-loaded. The first template or article earns nothing while I build it, and income is never fully hands-off. Platforms change algorithms, payment processors hold funds, and AI output requires fact-checking. I treat these streams as low-maintenance assets, not set-and-forget money.
 
-First, I join affiliate programs relevant to the niche. For a plant-care site, that means grow lights, potting mix, and moisture meters. For keyboards, it means switches, keycaps, and lubricant kits. I place affiliate links naturally inside buying guides and comparison tables.
-
-Second, I apply to display ad networks. Mediavine and AdThrive require minimum traffic thresholds, so I start with Google AdSense or Ezoic until I qualify. Display ads are the most passive layer because they require no ongoing sales work once the ad code is installed.
-
-I also create one PDF guide per site—usually a checklist or buyer’s guide—and sell it directly for a small fee. The AI writes the first draft; I format it in Google Docs and export it as a PDF.
-
-## 5. Automate distribution
-
-I do not manually share every new article. I use Zapier to connect my site’s RSS feed to Twitter and LinkedIn. When a post publishes, the automation drafts a social update using a template I wrote. I review and schedule it in Buffer so it goes out at the same time each week.
-
-Email is handled through ConvertKit. I write a short newsletter once every two weeks that rounds up the new content and includes one affiliate recommendation. The writing takes thirty minutes because I reuse
+If you start with one asset and reinvest the earnings into the next, the compounding effect is real. It just takes longer than most marketing copy suggests.
