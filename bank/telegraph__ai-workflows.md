@@ -1,30 +1,39 @@
 # AI workflows
 
-# My AI Workflow for Client Intake
+# How I Built an AI Workflow That Runs My Online Earning System
 
-I used to spend Tuesday mornings copying client emails into a spreadsheet, drafting replies, and setting calendar reminders to follow up. Now I spend those mornings writing, and the system handles the intake.
+I used to write every email, landing page, and social post by hand. It took me twenty hours a week and left no time for the actual product. Now I run a repeatable AI workflow that handles the first draft of everything I publish, and I spend my time editing, strategy, and client calls instead of staring at a blank page.
 
-Here is the exact workflow I run, the tools I use, and where it still needs me.
+Here is the exact setup I use.
 
-## The Setup
+## The workflow in five steps
 
-The workflow lives in Make.com. It watches a shared Google Workspace inbox for new messages. When a message arrives, the scenario checks two things: the subject line must contain words like inquiry, project, or proposal, and the sender must not already be in my Airtable base.
+**Step 1: Intake.** I collect every project in a single Airtable base. Each record has a topic, target audience, word count, tone, and call-to-action. When I add a new record, it triggers the automation.
 
-If both conditions pass, the scenario does the following:
+**Step 2: Trigger and routing.** Make.com watches that Airtable base. When a new row appears, it sends the data to an LLM through an API call. I route creative work to one model and factual or technical work to another, depending on which handles the subject better.
 
-1. **Extracts data** – I send the email body to a large language model via API with a prompt that pulls out the sender’s name, company, stated budget, timeline, and project type into JSON.
-2. **Creates a record** – That JSON pushes a new row into Airtable with fields for status, owner, and next step.
-3. **Drafts a reply** – A second LLM call writes a first-draft response using a template I saved in Notion. The draft lands in Gmail as a scheduled draft, not a sent email.
-4. **Notifies me** – A Slack message drops into my channel with the Airtable link and a button to open the Gmail draft.
+**Step 3: Prompt chain.** I do not ask for a finished article in one prompt. I use a chain:
+1. Outline generator (temperature 0.5)
+2. Section-by-section draft writer (temperature 0.7)
+3. Headline and meta-description spinner (temperature 0.9)
 
-The whole scenario has 12 modules. It runs three or four times a day. I review and send each draft in about 90 seconds.
+Each step feeds into the next. The outline becomes the context for the draft. The draft becomes the context for the headlines. This keeps the output tighter than a single long prompt.
 
-## What It Costs
+**Step 4: Human review.** The finished draft lands in a Notion database with a status of "Needs Review." I spend about fifteen minutes on each piece: cutting fluff, inserting one specific client example, and checking any numbers or names the model invented. I never publish raw AI output.
 
-Make.com runs the scenario on its core plan, which costs roughly $18 per month at my volume. The LLM API usage adds about $12 per month. Airtable and Slack are on free tiers for this level of use. Total: around $30 per month to remove roughly five hours of manual admin work each week.
+**Step 5: Distribution.** Zapier moves approved drafts to WordPress, my email scheduler, and a social-media queue. The whole path from idea to scheduled post takes under an hour.
 
-## The Limitation
+## Concrete numbers from my system
 
-I never let the system send automatically. The language model sometimes misses nuance—a client writing “we’re not ready yet” can mean “never” or “in six months,” and the model cannot always tell the difference. The trade-off is that I trade full automation for accuracy. I still have to read every draft before it goes out.
+- **Time spent writing before:** 20 hours per week  
+- **Time spent writing now:** 2 hours per week  
+- **Pieces produced per week:** 12, up from 3  
+- **Average draft time:** 90 seconds per 800-word article  
+- **Monthly API cost:** roughly $40  
+- **Human editing time per piece:** 15 minutes
 
-If you build something similar, start with one trigger and one action. Add the LLM step only after the data moves reliably between apps. A broken automation costs more time than it saves.
+## One honest limitation
+
+The trade-off is voice drift. If I do not manually add personal stories, specific client names, and strong opinions, everything starts to sound the same—polished but generic. The workflow saves time, but it does not replace judgment. I still have to decide what is worth publishing and what is filler.
+
+If you are building an automated online-earning system, treat AI as the draftsman, not the architect. The system runs faster, but you still have to sign off on the blueprint.
