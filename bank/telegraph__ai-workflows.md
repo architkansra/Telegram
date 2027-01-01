@@ -1,26 +1,33 @@
 # AI workflows
 
-# Building a Reliable AI Workflow for Data Extraction
+# How I Built an AI Workflow That Runs While I Sleep
 
-I design my AI workflow to handle unstructured documents, and here's how I do it.
+I used to spend my mornings copying lead details from a web form into a spreadsheet, then drafting individual follow-up emails by hand. It took about 15 minutes per lead, and I was capping out at ten leads a day before the administrative work swallowed my actual productive time.
 
-## Ingestion
-I watch a network folder with the **Watchdog** Python library. Every new file triggers a handler that moves the file to a processing directory.
+I replaced that manual loop with a three-step AI workflow built on tools I pay for out of pocket. Here is how it is put together, what it costs, and where it still needs me.
 
-## Conversion
-For PDF files I run **Poppler**’s `pdf2image` command, converting each page to a 300 dpi PNG. The command outputs a list of image paths that I feed directly to the OCR step.
+## Step 1: Capture the trigger
 
-## OCR
-I invoke **Tesseract 5** via the `pytesseract` wrapper. I set the language to `eng` and enable the `--psm 6` page segmentation mode. The average OCR time per page is about 0.45 seconds on my setup.
+When someone submits a form on my site, the submission hits an automation platform (I use Make.com; Zapier works the same way). The platform watches for new entries and passes four fields—name, email, project type, and budget—into the next step. No code is required here, just a webhook connection and a mapping of fields.
 
-## Parsing
-The extracted text passes to a **spaCy** pipeline with the `en_core_web_sm` model. I use the `ner` component to identify dates, names, and amounts, then write the structured records to a **SQLite** database with indexes on `document_id` and `entity_type`.
+## Step 2: Let the model draft the response
 
-## Storage and Trigger
-Each record includes a timestamp, the original file name, and the extracted fields. When a document contains more than 500 entities, I fire a REST request to a summarization model hosted on **Amazon SageMaker**. The request payload contains the first 2 KB of text, and I receive a concise summary within 2 seconds.
+The automation sends those four fields to a large-language-model API with a prompt I wrote once and saved as a template. The prompt asks the model to:
 
-## Performance Numbers
-On a 16‑core AMD Ryzen 9 workstation with 64 GB RAM, the entire pipeline processes roughly **3,000 pages per hour** while staying under a 30‑second latency budget for a typical batch. Memory usage peaks at 7.8 GB, leaving headroom for other tasks.
+- Categorize the lead as low, medium, or high priority based on budget and project type.
+- Draft a short reply under 120 words that acknowledges the specific project type.
+- Flag any submission missing an email address for manual review.
 
-## Honest Limitation
-The main trade‑off is OCR accuracy versus speed: using higher DPI images improves character recognition but increases processing time by up to 35 %. To keep latency acceptable I cap the batch size at 500 pages, which means occasional documents wait longer for their turn in the queue.
+The model returns the draft and the category. I set the temperature low so the output stays consistent and does not wander into creative tangents.
+
+## Step 3: Route the output
+
+The automation drops the draft into a Google Sheet row next to the original submission. High-priority leads also trigger an email to me with the draft attached so I can approve and send it. Medium and low-priority leads stay in the sheet for a weekly batch review. I do not let the model send email directly without a human looking at it first.
+
+## The numbers
+
+I process roughly 40 submissions per week. Each one used to take 12 to 15 minutes of manual handling. Now I spend about two minutes reviewing the draft and hitting send. The stack costs roughly $18 per month in API credits plus $9 per month for the automation platform. That is less than one hour of my time at my usual billing rate, so the workflow pays for itself in the first week.
+
+## The trade-off
+
+The workflow is not fully autonomous. If a form field changes its name or the API prompt drifts, the automation can break or misclassify a lead. I still check the sheet once a day to catch errors, which means I save time but do not eliminate oversight entirely.
