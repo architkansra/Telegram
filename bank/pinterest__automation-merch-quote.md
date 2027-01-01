@@ -1,39 +1,33 @@
 # Automation merch quote
 
-# Automating Quote Merch Designs for Pinterest
+# How I Automate Quote Merchandise for Pinterest
 
-I run a print-on-demand system that turns text quotes into Pinterest-ready merch pins without designing every image by hand. The setup runs on a loop: source a quote, render a vertical design, push it to a product mockup, and schedule it as a pin. Once the pipeline is built, adding new products takes minutes instead of hours.
+I sell quote-based apparel through a print-on-demand setup, and Pinterest is my top traffic source. Instead of designing each shirt by hand, I batch-produce quote merchandise using a repeatable system that runs without daily input.
 
-## The source material
+Here is the exact workflow I use.
 
-I maintain a spreadsheet of 150 to 300 short quotes, sorted by niche. Each entry has three columns: the quote text, the attribution, and a category tag such as fitness, stoicism, or home organization. I keep the quotes under 120 characters so they remain readable on mobile Pinterest feeds. I either use public-domain material or write original copy; I never scrape copyrighted content from social media.
+## 1. Maintain a quote database
 
-## The design template
+I keep a simple spreadsheet with four columns: niche, quote, source, and design style. I aim for 30 to 50 quotes per niche—gardening, nursing, accounting, or dog ownership, for example. Each quote is short enough to read on a mobile screen in under three seconds.
 
-I built one master template in Canva at 1000 by 1500 pixels, the standard 2:3 vertical ratio for Pinterest. The layout is fixed:
+## 2. Build one master template
 
-- Quote text: Montserrat Bold, 96 points, centered, white with a subtle drop shadow
-- Attribution: Lato Regular, 36 points, centered below the quote
-- Background: a solid brand color or a soft gradient from a saved palette
-- Safe zone: no critical text within 60 pixels of the top or bottom edges so Pinterest’s interface does not cover the message
+In Canva, I create a single design file at 4500 by 5400 pixels, which fits most all-over-print apparel. I lock in two brand fonts, a three-color palette, and a transparent PNG export setting. Once the template exists, swapping in a new quote takes under five minutes.
 
-I duplicate this template for every niche and swap only the background color and font weight to match the category.
+## 3. Generate designs in batches
 
-## The automation steps
+I duplicate the master file, paste the next quote from my spreadsheet, adjust line spacing if needed, and export. A batch of twenty designs takes roughly ninety minutes. I upload the finished files directly to my print-on-demand provider and set markup prices between 20 and 40 percent above base cost.
 
-1. Pull the next unused row from the spreadsheet.
-2. Run a bulk-create tool in Canva (or a connected script via the Canva API) to populate the template with the quote and attribution.
-3. Export the finished image as a PNG at 300 DPI.
-4. Upload the image to a print-on-demand provider such as Printful or Printify and attach it to a product, typically a poster, canvas print, or tote bag.
-5. Set the retail price between $24 and $32, targeting roughly a 40 percent margin after production and platform fees.
-6. Export the product mockup and schedule it as a Pinterest pin through Tailwind or the Pinterest API, linking directly to the product page.
+## 4. Create the Pinterest design pin
 
-With this pipeline, I can render and queue about 100 quote pins in roughly 45 minutes. I schedule no more than eight to twelve pins per week per product niche so the account does not look like a spam batch.
+For every product, I make one vertical pin at 1000 by 1500 pixels. The left two-thirds show a lifestyle mockup of the shirt or mug; the right third repeats the quote in bold text over a semi-transparent band. I save the pin to a niche-specific board and write a description that includes the quote topic and product type, not generic phrases like "check this out."
 
-## The honest limitation
+## 5. Link and schedule
 
-Automation excels at volume, but it struggles with typography nuance. A long quote can break awkwardly across lines or crowd the attribution, and the script will not catch it. I still review every rendered image manually before it goes live, which adds about ten minutes per batch but prevents unprofessional pins from reaching the feed.
+Each pin links directly to the product page in my shop. I upload pins in groups of ten and space them across different boards and days so a single board does not receive twenty identical images in one hour.
 
-## Why it holds up
+## The trade-off
 
-Quote-based merch is evergreen because the advice does not expire. A stoic reminder or a fitness motivator performs the same way whether someone finds it in January or July. The system works because it separates the creative decision—what to say and how it should look—from the repetitive production work. Once the template and spreadsheet are in place, the only recurring task is feeding the sheet new copy and checking the margin math as supplier prices change.
+The honest limitation is speed to sale. A pin can sit for months before it gains traction, and quote merchandise is highly saturated. You cannot automate away the need to pick narrow niches; broad inspirational quotes rarely convert, while specific occupational or hobby quotes sell consistently.
+
+If you want this to run passively, spend your time building the spreadsheet and templates first. The automation only works after the front-end structure is in place.
