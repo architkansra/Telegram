@@ -1,43 +1,40 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell on Pinterest
+# AI Agent Tee Design: My Automated Workflow
 
-I stopped drawing every t-shirt design by hand once I built a small loop of AI agents to handle concepting, image generation, and Pinterest pin layouts. The system runs on a repeatable workflow rather than a one-time trick, so it works the same whether you read this next month or next year.
+I run a print-on-demand tee operation where AI agents handle the heavy lifting of design production. Instead of sketching every concept by hand, I use a small stack of AI tools and an automation agent to generate, upscale, and queue shirt graphics for fulfillment. Here is the exact system I use.
 
-Here is the exact process I use, with the tools and numbers I rely on.
+## Step 1: Pick a narrow niche
 
-## The Agent Loop
+I start by identifying a micro-niche with consistent search volume but limited design saturation. Examples include specific dog breeds, obscure hobby combinations, or regional pride motifs. I avoid broad categories like "funny t-shirts" because the competition drives ad costs up and organic reach down. I keep a running spreadsheet of 20 to 30 niche keywords and check monthly search volume before committing to a design batch.
 
-I run four distinct roles through the same design cycle:
+## Step 2: Generate designs with AI agents
 
-1. **Research agent** – scans Pinterest and marketplace categories for underserved micro-niches (for example, "minimalist fishing gear" or "retro coffee shop humor"). I keep a running list of 10 to 15 niche keywords at all times.
-2. **Design agent** – generates base artwork using an image generator. I write prompts that specify style, color palette, and composition, then batch-generate 20 to 30 variations per niche.
-3. **Layout agent** – drops the best outputs into a design tool, removes backgrounds, and places them on t-shirt mockups.
-4. **Pin agent** – converts the mockup into a vertical Pinterest pin with a text overlay and a link back to the product page.
+My agent workflow runs through a no-code automation platform connected to an image generation API. I feed the agent a prompt template, and it outputs four variations per concept.
 
-## Step-by-Step Workflow
+Typical prompt structure:
+- Subject: "vintage line-art illustration of a border collie herding sheep"
+- Style: "minimalist, white background, thick clean outlines, no shading"
+- Format: "centered composition, suitable for chest print, vector aesthetic"
 
-**Step 1: Lock the niche and color palette**  
-I pick one micro-niche and limit the palette to three hex codes. Too many colors make the pin look cluttered in a feed. I save the palette in my design tool so every agent uses the same swatches.
+I set the agent to generate at 4500 x 5400 pixels at 300 DPI, which meets the requirements of most print-on-demand providers. The agent saves each batch to a cloud folder and logs the prompt, seed number, and output file name in a tracking sheet.
 
-**Step 2: Generate base artwork**  
-I run 20 image prompts per niche. A typical prompt includes the subject, art style (flat vector, distressed print, or line art), and "white background" or "transparent background" so the tee mockup stays clean. I select the top four outputs.
+## Step 3: Clean up and vectorize
 
-**Step 3: Prep for print**  
-I upscale the selected images to at least 4500 x 5400 pixels at 300 DPI. This is the standard I use for print-on-demand fulfillment so the design does not look pixelated on a physical shirt. I remove the background and save the file as a transparent PNG.
+Raw AI output rarely goes straight to print. I import the best variation into a vector editor and trace the lines to ensure crisp edges at any size. I also check for common AI artifacts: extra fingers, melted shapes, or stray pixels around the edges. This cleanup takes roughly 10 to 15 minutes per design.
 
-**Step 4: Build the mockup**  
-I place the design on a unisex crew-neck mockup in a neutral color that contrasts with the ink. I check that the design sits between 2.5 and 3.5 inches wide on the chest area, which is the printable sweet spot for most POD providers.
+For text-based tees, I do not rely on the image generator for lettering. AI still struggles with consistent typography, so I set the type myself in Canva or Illustrator using a licensed font, then layer it over the AI-generated graphic.
 
-**Step 5: Create the Pinterest pin**  
-Pinterest favors vertical images. I use a 1000 x 1500 pixel canvas. I put the mockup in the top 60 percent of the pin, then add a bold headline in the bottom 40 percent using a sans-serif font at roughly 100 to 120 points. The headline states the niche and one benefit (for example, "Minimalist Fishing Tees for Early Mornings"). I export as a PNG at 72 DPI.
+## Step 4: Upload to print-on-demand
 
-**Step 6: Publish and link**  
-I upload the design to a print-on-demand service, set the product price, then create the Pinterest pin with the direct product link. I write the pin description using the same niche keywords from Step 1 so the pin stays searchable over time.
+I connect my store to a print-on-demand provider such as Printful or Printify. Each design gets its own product listing with a mockup generated from the provider’s library. I typically list the unisex cotton tee at $27.99. With a base cost around $12.50 plus fulfillment fees, the net profit per shirt lands between $7 and $9 depending on the sales channel.
 
-## Numbers I Track
+I enable automatic fulfillment so that when an order comes in, the provider prints and ships it without manual intervention.
 
-- **Designs per batch:** 20 to 30 image generations
-- **Selected designs per niche:** 4
-- **Pin dimensions:** 1000 x 1500 pixels
-- **Print resolution:** 300 DPI, 4
+## Step 5: Create the Pinterest pin
+
+For Pinterest, I design a vertical pin at 1000 x 1500 pixels. I place the tee mockup in the center third of the pin, add a short bold headline in a readable sans-serif font, and include a subtle call-to-action button graphic. I link the pin directly to the product page. I batch-create 10 to 15 pins per design set and schedule them to publish over several weeks.
+
+## One honest limitation
+
+The agent cannot reliably judge whether a design will actually sell. It can produce hundreds of graphics, but market validation still requires real data—click-through rates, add-to-cart events, and actual sales. I have run batches of 50 AI-generated designs where only two or three generated consistent revenue. Automation speeds up production, but it does not replace the need to test and iterate based on buyer behavior.
