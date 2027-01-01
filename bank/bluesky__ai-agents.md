@@ -1,17 +1,11 @@
 # AI agents
 
-# I Use AI Agents to Run Parts of My Online Earning System
+I started experimenting with agent-style systems because I needed to automate repetitive research and formatting tasks that ate up hours of my workflow. What I found is that the difference between an agent that feels like a magic trick and one that actually saves time comes down to how clearly I define the boundaries of each step.
 
-I built my first AI agent to handle lead follow-up while I was offline. It reads incoming messages from a contact form, checks them against a pricing sheet in Google Sheets, and drafts a reply in Gmail. I review and send. The whole thing runs on n8n, calls the OpenAI API, and costs roughly $0.08 per lead in API fees.
+I structure my agents around three fixed stages: input gathering, focused execution, and output formatting. For a typical research task, I give the agent a specific question, a list of acceptable source types, and a template for the final response. This keeps the execution narrow enough that the model stays on track, and wide enough to be useful. I’ve seen workflows that previously took me three hours to complete consistently delivered in under twenty minutes when I stick to this pattern.
 
-Here is the exact setup I use:
+The tool setup I use lets me chain a few specialized prompts together, each with its own clear objective. I don’t try to make one agent do everything; instead, I split the work—one handles source identification, another extracts and summarizes, a third formats the final output. This modular approach also means I can swap or update one step without breaking the whole chain.
 
-1. **Pick one narrow task.** Do not try to automate "my business." I started with lead qualification only. Later I added invoice reminders and product listing updates.
-2. **Give the agent read/write access to exactly one tool.** My agent can read a Google Sheet and draft emails. It cannot send them without my click. This prevents a bad prompt from emailing my entire list at 3 a.m.
-3. **Write a strict system prompt.** I tell the agent: "You are a sales assistant. Reply only if the lead mentions a budget over $500. Otherwise, tag them as low priority and do not draft a response." Specific constraints beat vague instructions.
-4. **Run it on a schedule.** I use a cron trigger in n8n every six hours. The agent pulls new rows, processes them, and writes results back to the sheet.
-5. **Sample the output weekly.** I open five random conversations the agent handled and check the tone. If it starts sounding pushy, I tighten the prompt.
+One honest limitation I’ve hit: context window constraints mean I still need to reset or reframe the agent’s memory for larger, multi-step projects. For those, I break the work into smaller batches and stitch the results together manually. It’s an extra step, but it’s what keeps the output reliable rather than drifting off track.
 
-Numbers from my setup: the agent processes about 40 inquiries per week. It replaced roughly two hours of manual data entry and drafting. My monthly API spend for this workflow is under $15.
-
-The honest trade-off is fragility. If the contact form adds a new required field or Google Sheets changes a column name, the workflow breaks and I spend an hour fixing selectors instead of earning. Agents save time, but they trade it for maintenance work.
+If you’re just starting out, I’d recommend picking one repeatable task, writing a prompt that specifies exactly what the agent should do, what to avoid, and how to format the result, and testing it on a small dataset before scaling up. The savings compound quickly when the agent knows exactly what “done” looks like.
