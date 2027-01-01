@@ -1,35 +1,39 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems That Run Without Me
+## Building Passive Income Streams  
 
-I spent eighteen months building systems that generate money while I sleep. The first one broke within six weeks. The second took forty hours to set up and paid $200 in its first month. The third generates between $800 and $1,200 monthly with under five hours of maintenance. Here is how each one works, what I use, and where they fall short.
+I have built several passive income streams over the years, each with its own concrete setup and measurable results. Below is the step‑by‑step process I follow, the tools I use, and the realistic numbers I see.
 
-## System One: Digital Templates
+### 1. Dividend‑stock portfolio  
 
-I sell spreadsheet templates for freelancers on a digital marketplace. I built ten templates in Google Sheets, converted them to Excel files, and listed them at $14 each. Setup took about thirty hours: writing the formulas, recording a five-minute walkthrough video, and designing cover images in Canva.
+1. **Select a stable dividend payer** – I look for companies with a payout ratio below 60 % and a history of increasing dividends for at least ten consecutive years.  
+2. **Open a low‑fee brokerage account** – I use a platform that charges $0 per trade and offers automatic dividend reinvestment (DRIP).  
+3. **Invest a lump sum** – I allocate $15,000 across three stocks, aiming for an average dividend yield of 3.5 % annually.  
+4. **Set up a spreadsheet** – I track the number of shares, dividend per share, and total cash received each quarter. This spreadsheet automatically calculates the cash‑on‑cash return.  
+5. **Reinvest or withdraw** – I let the dividends compound for the first two years, then redirect the cash to a high‑yield savings account.
 
-The marketplace handles delivery and payments. It takes a 10 percent commission on every sale. I drive traffic with three Pinterest pins per template that link directly to the product page. Once a pin is indexed, it can bring sales for years without new input.
+**Result:** At a 3.5 % yield, the portfolio generates roughly $525 in dividend cash each year, which grows as the companies raise their payouts.
 
-This system earns roughly $300 to $500 per month. The trade-off is that I do not own the customer list. If the marketplace changes its algorithm or fee structure, my income drops overnight.
+### 2. Rental property  
 
-## System Two: Newsletter Sponsorships
+1. **Identify a property with strong cash flow** – I target a median‑price home in a city with a 5 % cap rate.  
+2. **Secure financing** – I put 20 % down ($40,000) on a $200,000 property and obtain a 4.5 % mortgage.  
+3. **Purchase property‑management software** – I use Buildium to handle tenant communications, rent collection, and maintenance requests.  
+4. **Set rent at market‑aligned level** – The unit rents for $1,800 per month, delivering a gross monthly income of $21,600 annually.  
+5. **Calculate cash flow** – After mortgage, taxes, insurance, and management fees (10 % of rent), the net cash flow is about $1,200 per month, or a 6 % cash‑on‑cash return on the down‑payment.  
 
-I run a weekly newsletter with 5,000 subscribers using ConvertKit. I write one short issue every Sunday. Once the list passed 4,000 subscribers, I began selling one sponsorship slot per issue for $150. Brands pay to place a text ad at the top of the email.
+**Result:** The property produces roughly $14,400 in net cash each year, which covers the mortgage and leaves a surplus for reinvestment.
 
-The workflow is simple: I draft the newsletter in Google Docs, paste it into ConvertKit, insert the sponsor copy, and send. Writing takes ninety minutes. Scheduling takes ten minutes. I invoice the sponsor through PayPal and mark the payment as received.
+### 3. Digital product (e‑book)  
 
-This earns about $600 per month. The honest limitation is that it is not truly passive. I still have to write and send the free newsletter every week. If I stop publishing for a month, open rates fall and sponsors stop renewing.
+1. **Choose a niche with evergreen demand** – I write a guide on “budget travel hacks” after researching keyword volume and competition.  
+2. **Create the e‑book** – I use Google Docs for drafting and Canva for cover design, then export to PDF.  
+3. **Publish on a platform** – I upload the file to Gumroad, setting the price at $9.99.  
+4. **Promote via a simple email list** – I collect leads through a free newsletter sign‑up on my website, using Mailchimp’s free tier.  
+5. **Track sales** – A Google Sheet records units sold, revenue, and conversion rate.  
 
-## System Three: Software Affiliate Reviews
+**Result:** Selling 500 copies yields $4,995 in revenue, with a net profit of about $3,500 after Gumroad’s 10 % fee and payment processing costs.
 
-I maintain a WordPress site with ten long-form reviews of software tools I actually use. Each review contains an affiliate link managed through ThirstyAffiliates. When someone clicks and buys, I receive a $40 commission.
+### Honest limitation / trade‑off  
 
-I wrote the ten articles over two months. Each article took five to seven hours. I optimized them for specific search phrases like "[tool name] alternative" and "[tool name] pricing." I do not publish new content anymore. The existing articles rank in search results and earn between $200 and $350 monthly.
-
-The maintenance is minimal: I check the affiliate links once per quarter to make sure none are broken, and I update the pricing section if a tool changes its plans. That takes about two hours every three months.
-
-## What I Learned
-
-None of these systems started passive. Each required front-loaded work and a period of testing before revenue appeared. I treat "passive" as "low maintenance after setup," not "no work ever."
-
-If you are building your own system, pick one channel, set a revenue target, and measure it for ninety days before adding complexity. The systems that last are the ones you can explain in a single paragraph and fix in under an hour when something breaks.
+The primary trade‑off is **capital requirement versus active management**. Dividend stocks and digital products need less day‑to‑day effort but demand a sizable initial investment to generate meaningful cash flow. Rental properties can provide higher cash‑on‑cash returns, yet they require ongoing oversight, tenant relations, or the cost of a property manager, which can erode the passive nature of the income. Balancing these factors is essential to sustain a truly passive income system.
