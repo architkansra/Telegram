@@ -1,37 +1,50 @@
 # Creator economy tools
 
-# The Creator Tools I Actually Use to Run a Solo Media Business
+# The Three-Tool Stack I Use to Run a Creator Business Alone
 
-I run a solo creator business on a stack that costs less than $150 per month. It took me two years to settle on this combination, and I have replaced almost every tool at least once. What follows is the exact setup I use to write, publish, sell, and measure my work, with the numbers attached.
+I used to think I needed a team to sell digital products. I spent months building a website that made $40. Then I stripped everything down to three tools and started generating consistent monthly revenue without hiring anyone.
 
-## The publishing hub: Ghost
+Here is the exact stack, the numbers behind it, and the one trade-off I accept every month.
 
-I use Ghost as my website and newsletter engine. It handles both the public blog and the email delivery in one place, which means I do not have to sync a separate website with a separate mailing list.
+## The payment layer: Gumroad
 
-The setup took one afternoon. I connected a custom domain, picked a free theme, and created three membership tiers: free, $5 per month, and $50 per year. Paid members get access to a private archive and a monthly audio roundup. Ghost does not take a cut of subscriptions beyond its own hosting fee, which starts at $29 per month for the plan I use.
+I use Gumroad to host and sell my digital products. It charges 10% per transaction and has no monthly fee, which means I pay nothing until I make something.
 
-I publish one long-form piece per week. I draft it in Ghost’s editor, schedule it for Tuesday morning, and let the platform handle the email distribution automatically. If a post is behind a paywall, Ghost prompts free readers to upgrade before they finish reading.
+I sell a $27 Notion template for freelancers. Setting up the product page took twenty minutes: upload the file, write a description, add a cover image, and connect a Stripe account. When someone buys, Gumroad handles tax collection, file delivery, and payouts. I receive payments every Friday.
 
-## Email marketing: ConvertKit
+For a creator just starting, removing the monthly subscription cost matters. I kept $0 in fixed overhead for my first twelve months of selling.
 
-Even though Ghost sends newsletters, I keep a separate ConvertKit list for lead magnets and product launches. The reason is segmentation. I can tag subscribers based on what free guide they downloaded, then send a targeted sales email only to that group.
+## The email layer: ConvertKit
 
-ConvertKit costs me $29 per month for roughly 2,500 subscribers. I run a simple automation: someone signs up for a free checklist, gets a welcome sequence of three emails over five days, and then enters my regular broadcast list. I do not use complex visual builders. I stick to plain-text emails because they convert better for me and take ten minutes to write.
+I use ConvertKit to capture email addresses and send automated sequences. The free plan supports up to 10,000 subscribers, which covers most solo creators for a long time.
 
-## Payments and digital products: Stripe and Gumroad
+My setup is simple:
+- A landing page offering a free checklist in exchange for an email address
+- A five-email welcome sequence sent over fourteen days
+- A weekly broadcast every Sunday
 
-For one-off digital products—templates, ebooks, and short courses—I use Gumroad. It handles hosting, delivery, and sales tax. Gumroad takes 10 percent of each sale, which is expensive compared to Stripe, but I accept the cost because I do not want to manage infrastructure for a product I might only sell twenty copies of.
+The welcome sequence ends with a soft pitch for the $27 template. Roughly 3% of new subscribers buy from that sequence. About 80% of my total revenue comes from email, not from social media posts.
 
-For recurring membership revenue, I process payments through Stripe connected directly to Ghost. Stripe’s standard fee is 2.9 percent plus 30 cents per transaction. I reconcile payouts once a week. If I sell a $20 template, I net about $17 after Gumroad’s fee. If I sell a $5 monthly membership, I keep roughly $4.70 after processing.
+## The content layer: Loom, CapCut, and YouTube
 
-## Design and video: Canva and CapCut
+I do not film with a camera crew. I record my screen with Loom (free plan covers recordings up to five minutes), edit the footage in CapCut on my phone, and upload the finished video to YouTube as an unlisted link.
 
-I do not have a designer. I make all thumbnails, social graphics, and PDF worksheets in Canva. I pay $12.99 per month for Pro, mostly for the brand kit feature that saves my colors and fonts so I do not have to re-pick them every time.
+I embed those unlisted videos inside Notion pages, then share the Notion page URL on Twitter and LinkedIn. This keeps viewers inside my ecosystem rather than sending them away to a platform I do not control.
 
-For short-form video, I use CapCut on desktop. A 60-second video takes me about 18 minutes to edit: I import the raw recording, cut out the pauses, add auto-captions, and export in 1080p. I post the same video to three platforms, changing only the caption and aspect ratio.
+Creating one tutorial takes me about two hours total: recording, editing, and writing the accompanying notes. I publish one new piece per week.
 
-## Workflow and organization: Notion
+## My weekly workflow
 
-Notion is my second brain. I have one database for content ideas, one for the publishing calendar, and one for product tasks. Each idea gets a status: backlog, drafting, scheduled, or published. I review the database every Monday and move two items into “drafting.”
+Monday: Outline the tutorial in Notion  
+Tuesday: Record and edit the video (2 hours)  
+Wednesday: Write the Sunday email (15 minutes)  
+Thursday–Saturday: Engage with replies and comments  
+Sunday: Send the broadcast to the list
 
-I also keep a standard operating procedure page for each tool. When I forget how to set up
+That is the entire operation. Two hours of creation, fifteen minutes of writing, and a handful of minutes responding to messages.
+
+## The honest trade-off
+
+Doing everything alone means there is no one to cover customer support when I am sick or traveling. Refund requests, login issues, and payment disputes land in my inbox on Saturday mornings. I accept that trade-off because it keeps my costs low and my decisions fast, but it also means the business does not run without me.
+
+If you want to start, pick one product, one payment tool, and one email tool. Launch that combination before you build anything else.
