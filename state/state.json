@@ -82,17 +82,14 @@
   "last_commit": "198f241bcef607eb8a3f9e8b29a1078cd4830042",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0917\u094d\u0930\u093e\u092e\u0940\u0923 \u0906\u0935\u093e\u0938 \u092f\u094b\u091c\u0928\u093e",
+    "topic": "AI Accountability: Who Should Be Responsible When Artificial Intelligence Goes Wrong? - DD News",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "playstation-plus-games": 1798698120.5818639,
-    "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798699668.0288672,
-    "anthropic-replaced-the-spyware-umber-finch-with-another-glis": 1798700066.9965565,
     "how-ai-fake-news-can-shape-our-health-system-if-we-let-it-bu": 1798702216.4865954,
     "ai-in-2027-what-experts-and-investment-banks-predict-al-jaze": 1798711802.973664,
     "happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatg": 1798712191.0819657,
@@ -158,7 +155,8 @@
     "honest-errors-or-fraud-ai-audits-of-scientific-papers-raise-": 1798781452.1699216,
     "home-assistant-beyond-the-light-switch": 1798781783.5069294,
     "malabar-gold-price-january-2027": 1798782250.4548936,
-    "2027-gold-silver-outlook": 1798782961.680553
+    "2027-gold-silver-outlook": 1798782961.680553,
+    "ai-accountability-who-should-be-responsible-when-artificial-": 1798786685.318515
   },
   "warmup": {
     "last_run": "2027-01-01 06:13",

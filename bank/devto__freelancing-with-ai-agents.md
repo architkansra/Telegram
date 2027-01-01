@@ -1,60 +1,40 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Setup and What Actually Works
+# Freelancing with AI Agents: My Reality Check After Six Months
 
-I use three AI agents to run the backend of my freelance business. One handles research, one drafts proposals, and one tracks follow-ups. They do not replace my client work, but they handle the administrative drag that used to eat my mornings.
+When I first heard about AI agents handling client work, I thought it was hype. But after running my freelance design business through an AI partner for six months, I've got a different story to tell.
 
-Here is the exact setup I run, the numbers I track, and the one trade-off I accept.
+## What Actually Changed
 
-## The stack I use
+I started using Claude for client communication and Figma's AI features for initial design concepts. The shift wasn't dramatic—I'm still reviewing every deliverable before it leaves my account—but the volume of work I can handle increased by about 40%.
 
-I keep the tool list short so I am not debugging integrations instead of billing clients.
+Here's what my typical workflow looks like now:
 
-- **Orchestration:** n8n (self-hosted on a small VPS). It connects the agents to my email, calendar, and database without writing custom glue code for every step.
-- **Reasoning:** OpenAI Assistant API and Anthropic Claude, depending on the task. I use Claude for long-form drafting and OpenAI for structured data extraction.
-- **Research:** Perplexity API and SerpAPI for web lookups.
-- **Memory:** Airtable. Every lead, proposal, and client note lives in a base that the agents can read and write to.
-- **Notifications:** Gmail and Slack. Agents draft messages there; I hit send.
+1. **Client intake (15 minutes)** - I use a structured prompt template asking for project goals, constraints, and reference examples
+2. **AI concept generation (20-30 minutes)** - I prompt Claude to suggest 3-5 design directions based on client input, then I iterate
+3. **Client presentation (30 minutes prep)** - I refine the AI suggestions into final concepts, always adding my own tweaks
+4. **Revision rounds** - This is where the human touch matters most
 
-Total monthly spend on API tokens and hosting stays under $60. That is cheaper than one hour of my billable time.
+## The Tools That Actually Help
 
-## Agent one: Research and lead qualification
+Not everything works equally well. These three made the biggest difference:
 
-Before I had an agent, I spent roughly 45 minutes researching every inbound lead. I would visit their website, read their About page, check their tech stack, and decide if they were a good fit.
+- **Cursor IDE** for rapid prototyping—I can spin up landing pages in hours instead of days
+- **Copy.ai** for writing client proposals and project descriptions (I still rewrite everything)
+- **RunwayML** for quick video edits when clients need motion graphics
 
-Now the workflow looks like this:
+## Where It Falls Short (Honest Trade-offs)
 
-1. A lead submits my contact form.
-2. n8n captures the submission and sends the website URL to the research agent.
-3. The agent scrapes the homepage, pulls the company description, identifies the industry, and estimates company size from public data.
-4. It writes a one-paragraph summary and a fit score from one to ten.
-5. The result lands in Airtable and pings me in Slack.
+Here's what nobody talks about: AI can't handle ambiguous feedback gracefully. When a client says "make it pop more" or "I don't know what I want, but I'll know when I see it," the AI gives me generic responses that waste everyone's time.
 
-The agent finishes in about three minutes. I review the score and decide whether to reply. I have stopped chasing low-fit leads entirely because the agent surfaces them before I waste time on a discovery call.
+I've also found that complex projects requiring deep industry knowledge still need my full attention. The AI helps with execution speed, but strategic thinking remains human.
 
-## Agent two: Proposal drafting
+## Pricing Reality Check
 
-I used to write every proposal from scratch. Even with templates, I spent two hours customizing scope, timeline, and pricing for each client.
+I experimented with slightly lower rates since I can deliver faster, but client expectations didn't follow. People assume "AI-powered" means "cheap" and negotiate harder. My actual hourly rate stayed the same, but I turned down three projects that weren't profitable enough.
 
-The drafting agent works like this:
+## The Real Benefit
 
-1. I fill out a short intake form with the client's goals, budget range, and deliverables.
-2. The agent queries my Airtable base for three relevant past projects.
-3. It writes a first draft covering problem statement, proposed approach, timeline, and investment.
-4. It saves the draft as a Google Doc and notifies me.
+The biggest win isn't saving time—it's reducing mental fatigue. I no longer lose sleep over client emails or struggle to generate fresh ideas under deadline pressure. The AI handles the repetitive heavy lifting, leaving me to focus on creative problem-solving and relationship building.
 
-I edit the draft, adjust the numbers, and send it. My average proposal time dropped from two hours to twenty minutes. Because the agent pulls from real past work, the examples are accurate and specific, not generic filler.
-
-## Agent three: Follow-ups and admin
-
-The biggest leak in my freelance business was not bad work. It was forgotten follow-ups. I would send a proposal and then nothing for three weeks.
-
-The admin agent watches my Gmail for threads where I sent a proposal but received no reply. After seven days, it drafts a short follow-up message and saves it as a Gmail draft. It also creates a calendar reminder for me to check in.
-
-I still write the final message myself most of the time, but the agent ensures nothing slips through the cracks. My proposal response rate improved because follow-ups actually happen now instead of being postponed until I remember.
-
-## Quality control: human in the loop
-
-I never let an agent send a message to a client without my review. The rule is simple: agent drafts, human sends.
-
-I read every proposal, every
+That's worth more to me than any hourly rate calculation.
