@@ -1,42 +1,70 @@
 # Content automation
 
-# How I Automate Content for My WordPress Sites
+# How I Automate WordPress Content for Niche Sites
 
-I run four niche WordPress sites that earn through affiliate links and display ads. I do not write every post by hand. Instead, I use a content automation pipeline that moves a topic from a spreadsheet to a scheduled draft with almost no manual typing.
+I run several niche WordPress sites that earn through affiliate links and display ads. I used to write every post by hand, which meant spending most of my week in the editor instead of growing the sites. I built a content automation pipeline that handles topic queuing, first-draft generation, formatting, and publishing. I still review every piece before it goes live, but the system handles the bulk of the production work.
 
-Here is the exact setup I use, the numbers behind it, and the one trade-off I cannot ignore.
+Here is the exact setup I use.
 
-## The stack
+## 1. The Topic Queue
 
-- **Google Sheets** — holds my topic queue, target keywords, and affiliate merchant names.
-- **Make** — watches the sheet and moves data between apps.
-- **OpenAI API** — writes the first draft based on a prompt I control.
-- **WordPress** — receives the draft and schedules publication.
-- **Unsplash** — supplies a featured image via direct URL.
+I keep a master list in Airtable. Each row has these fields:
 
-## The workflow
+- Target keyword
+- Primary affiliate product or offer
+- Target word count
+- Status (Queued, Drafting, Review, Published)
+- Publish date
 
-**Step 1: Queue the topic**
-I add a row to the sheet with the working title, primary keyword, target word count, and the affiliate product I want to mention. I only add topics I have already validated for search intent.
+When I find a keyword with low competition and a product that pays a recurring commission, I add it to the queue with a status of Queued. I never start a draft without a keyword and a monetization path attached.
 
-**Step 2: Generate the draft**
-Make watches for new rows. When it sees one, it sends a prompt to the API that includes the keyword, word count, and required affiliate mention. The API returns a full article draft, including an H1, subheadings, and a short conclusion.
+## 2. Outline Generation
 
-**Step 3: Attach an image**
-Make pulls a relevant photo from Unsplash using a keyword match and attaches the image URL to the WordPress post.
+Before I generate a full article, I create an outline. I send the target keyword to a large language model via API with this instruction:
 
-**Step 4: Publish as draft**
-The automation creates a new WordPress post, sets it to draft status, and assigns the default category. It never publishes automatically.
+"Create a detailed blog outline for the keyword [KEYWORD]. Include an H1 title, an introduction hook, six to eight H2 sections, and a conclusion. For each H2, list two to three bullet points of what the section should cover. Output in Markdown."
 
-**Step 5: My human pass**
-I open each draft and spend roughly 10 to 15 minutes editing it. I add one personal example, check that internal links point to existing posts on the same site, verify the affiliate link works, and rewrite any section that sounds generic. Then I set a publish date.
+I copy the outline into the Airtable record and change the status to Drafting. This step takes about three minutes per article.
 
-## The numbers
+## 3. First Draft Production
 
-Across my four sites, I publish three posts per week per site, which is twelve posts total. Before automation, writing that much content took me about six hours a week. Now, the automation produces the first drafts in minutes, and my total editing time is about 45 minutes per week.
+Once the outline is approved, I run a second API call. I paste the full outline into the prompt and ask for a complete article. Key settings I use:
 
-The monthly cost for Make operations and API usage stays under $60, depending on volume. That is cheaper than hiring a freelance writer for even a single long-form article.
+- Temperature: 0.7
+- Maximum tokens: 4,000
+- Format: Markdown
+- Word count target: 1,200 to 1,800 words
 
-## The honest limitation
+I instruct the model to:
 
-The trade-off is voice. Automated drafts are factually correct but flat. If I skip the human edit and publish raw output, readers bounce faster and affiliate clicks drop. I cannot fully remove myself from the process; the automation handles the blank page, but I still have to supply the perspective that keeps people reading.
+- Write in a practical, first-person voice
+- Include one concrete example or step-by-step list per major section
+- Avoid generic introductions like "In today's digital world"
+- End with a summary and a natural call to action related to the affiliate product
+
+The API returns a Markdown file. Total token cost is usually under $0.50 per article.
+
+## 4. Formatting and Internal Links
+
+I paste the Markdown into a local editor and do three things:
+
+1. Add H2 and H3 tags where missing.
+2. Insert two to three internal links to older posts on the same site.
+3. Add image placeholders with descriptive alt text. I source images from Unsplash or generate them in Canva, then upload manually to the WordPress media library.
+
+I do not publish raw AI output. The draft always needs a human pass for fact-checking, tone, and link placement.
+
+## 5. Publishing to WordPress
+
+I use Make.com to move content from Airtable to WordPress. The scenario runs like this:
+
+- Trigger: Airtable record status changes to "Review"
+- Action 1: Convert Markdown to HTML
+- Action 2: Create a WordPress post via the REST API with status set to Draft
+- Action 3: Send me a Slack notification with the post preview link
+
+I log into WordPress, review the draft, set the category and tags, upload the featured image, and click Publish. The entire handoff from Airtable to live site takes under ten minutes once I am in the editor.
+
+## 6. Distribution
+
+After publishing, I use a separate automation to share the post. Make.com watches for new WordPress posts in the Publish category and sends the title and link to my social media accounts. I write the social captions manually in advance and store them in a Google Sheet, so
