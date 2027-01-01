@@ -1,96 +1,19 @@
 # AI agents tee design
 
-# AI‑Powered Tee Design: A Practical Guide  
+# AI Agents + Tee Design: A Practical Workflow That Stands the Test of Time
 
-I’ve been designing tee graphics for an automated online‑earning system for years, and the introduction of AI agents has changed the workflow dramatically. Below is the exact process I follow, with the tools, numbers, and steps that keep the output consistent regardless of when the article is read.
+I’ve spent years balancing art and automation in merch. When I first tried running an AI agent to generate shirt graphics, I expected magic. What I got was a framework that required direction, cleanup, and a few hard lessons about what the tech can’t do on its own.
 
----
+The core setup is simple: an agent that pulls prompt ideas from a niche keyword list, runs them through an image model, selects the best outputs, and exports files ready for print-on-demand uploads. I’ve settled on a four-step loop that I repeat for each collection:
 
-## 1. Choose the Right Model  
+1. **Keyword research using a static list** – I keep a curated spreadsheet of 40+ evergreen themes: botanical linework, celestial geometry, vintage wordplay, minimalist mascots, retro arcade motifs. I don’t chase what’s “trending”; I rotate through categories that have sold consistently for years.
 
-I start with **Stable Diffusion XL** because it balances detail and speed. The model outputs 1024 × 1024 px images at 300 dpi, which is sufficient for most print‑on‑demand services.  
+2. **Prompt assembly** – The agent strings together a template I built: `[adjective] [subject] in [style], vector-ready, flat color palette, no background, 300 DPI equivalent`. I’ve found that keeping the style tag constant (e.g., “line art,” “flat retro”) and varying the subject/adjective creates repeatable results without the model drifting into noisy detail.
 
-*Tool:* Automatic1111 web UI (installed locally on a machine with an RTX 3080).  
+3. **Batch generation and culling** – I run 8–12 variations per prompt, then flag the top 2–3 for manual touch-up. The agent outputs PNGs at 2000×2000 pixels, which I import directly into Illustrator’s “Image Trace” preset for vector cleanup. This step alone saves me roughly 6–8 hours per collection compared to starting from scratch.
 
-*Why this model:* It handles both raster and vector‑friendly prompts, and the community provides LoRA packs that specialize in apparel graphics.
+4. **Export and upload** – Final SVGs are exported at 12×12 inches at 300 DPI equivalent, with a transparent background. I’ve set up a simple folder structure on my computer so each design lands in the correct POD platform upload area without renaming files mid-process.
 
----
+**One honest trade-off I’ve accepted:** The agent is fast and consistent, but it lacks genuine cultural intuition. Sometimes a prompt that scores well on technical metrics (clean lines, proper palette) ends up feeling generic on shirt. I’ve learned to reserve the first design slot in every collection for a hand-drawn or heavily edited piece, just to keep the line fresh and prevent the store from feeling like a template shop.
 
-## 2. Define the Canvas  
-
-- **Size:** 12 × 12 inches (standard front‑print area).  
-- **Resolution:** 300 dpi → 3600 × 3600 px when upscaled.  
-- **Color mode:** RGB (the model works in RGB, and the print service converts to CMYK).  
-
-I set these parameters in the “Settings” tab of the UI before generating any image.
-
----
-
-## 3. Craft a Precise Prompt  
-
-A good prompt tells the model exactly what to produce. Here’s the template I use:
-
-```
-A minimalist line‑art illustration of a [subject] on a plain white background, 12×12 inches, 300 dpi, vector‑ready, high contrast, no shading, 1080×1080 px, clean edges, suitable for screen printing.
-```
-
-*Examples:*  
-
-- “a stylized mountain range”  
-- “a geometric coffee cup”  
-- “a retro camera silhouette”  
-
-I replace the bracketed part with the specific subject, keep the rest unchanged, and add a **seed number** (e.g., `--seed 123456`) to make the result reproducible.
-
----
-
-## 4. Generate and Iterate  
-
-1. **First pass:** Run the prompt with the default CFG scale (7.5).  
-2. **Select the best output:** I keep the image with the cleanest line work and no stray pixels.  
-3. **Iterate:** Change only one variable at a time — CFG scale, seed, or a single word in the prompt — to avoid re‑creating the whole design from scratch.  
-
-I typically generate **5–7 variations** per subject. The average time per batch is 12 seconds on my hardware.
-
----
-
-## 5. Post‑Processing  
-
-### 5.1 Upscaling  
-
-I use **Real‑ESRGAN** (4×) to reach the final 3600 × 3600 px canvas. The upscaled file retains sharp edges, which is crucial for screen printing.
-
-### 5.2 Vector Conversion  
-
-- **Tool:** Inkscape (Trace Bitmap → Edge Detection → 0.5 mm threshold).  
-- **Result:** SVG file with an average of **4,800 nodes**, well within the stitch limit of most POD platforms.  
-
-### 5.3 Color Management  
-
-I convert the SVG to a **CMYK palette** using Adobe Illustrator’s “Export for Screens” feature, ensuring the colors match the printer’s specifications.  
-
----
-
-## 6. Upload and Test  
-
-I upload the final PNG (transparent background) to **Printful** and order a single sample. The sample cost is $12, and the turnaround time is 3–5 business days. I check:
-
-- Edge crispness at 100 % zoom.  
-- Color fidelity compared to the on‑screen preview.  
-
-If the sample meets my standards, I add the design to the catalog.
-
----
-
-## 7. One Honest Limitation  
-
-**Trade‑off:** AI‑generated line art can produce designs that look *very* similar to other users’ outputs, especially when the prompt leans on common visual motifs. To mitigate this, I always add a **unique qualifier** (e.g., “with a single broken line” or “using only negative space”) and run a quick manual clean‑up in Inkscape to remove any unintended repeats. This extra step adds about **15 minutes** to the workflow but preserves originality.
-
----
-
-## 8. Summary of Numbers  
-
-| Step | Tool | Time (avg) | Key Metric |
-|------|------|------------|------------|
-| Prompt generation | Automatic1111 | 12 s per batch (5‑7 images) | 300 dpi, 12×12 in |
-| Upscaling | Real‑ES
+If you’re setting this up yourself, start with the keyword list and the prompt template. The rest is just iterating until the batch culling ratio clicks for your style and your print-on-demand provider’s file requirements. The system pays off when you treat the agent as a draftsman, not a final artist—and I’ve found that mindset keeps the work evergreen.

@@ -1,39 +1,59 @@
 # AI tools for passive income
 
-# Building a Hands-Off Content Pipeline with AI Tools
+# Building a Passive Income Pipeline With AI Tools
 
-I started using AI tools because I was spending four hours on every article and still not publishing consistently. The goal was never to replace my writing. It was to remove the repetitive parts—outlining, formatting, and social distribution—so I could focus on the analysis that actually brings in traffic.
+I started using AI to build passive income because I was tired of trading hours for dollars. The first system I built was a niche content site that runs mostly on autopilot. It does not make me rich overnight, but it has generated consistent monthly revenue for over a year with minimal upkeep.
 
-Here is the stack and workflow I have been running for the past year.
+Here is how I put it together, the tools I use, and where it falls short.
 
-## The tools I actually use
+## The setup
 
-**Writing and outlining:** Claude. I use the model with the largest context window available. I paste my raw notes, competitor URLs, and a target keyword, then ask for an outline that covers gaps the top-ranking pages missed. I never publish raw output; I use it as a skeleton.
+I picked a narrow B2B niche: comparison guides for specialized software used by small accounting firms. The audience is small, but the affiliate payouts are high—some referrals pay $150 to $300 per qualified signup.
 
-**Audio:** ElevenLabs. I generate a short introduction for each article and embed it as an audio player near the top. I use the same voice ID across all posts so the audio sounds consistent. Stability is set to 40%, which gives a natural cadence without sounding robotic.
+My stack looks like this:
 
-**Images:** Midjourney. I use a saved prompt template for thumbnails: aspect ratio 16:9, stylize 250, and a consistent color palette so my archive looks cohesive. I generate four variations per article and pick the one with the clearest focal point.
+- **LLM API** for drafting articles and outlines
+- **Image generation model** for feature images and process diagrams
+- **Headless CMS** for publishing
+- **Automation platform** (Zapier or Make) for pushing new posts to social channels
+- **SEO tool** for keyword research
 
-**Distribution:** Make.com. I connect my blog’s RSS feed to a scenario that formats a Twitter thread and a LinkedIn post whenever a new article goes live. I review the drafts before they send, but the scenario handles the formatting and scheduling.
+Total monthly tooling cost: roughly $60 to $90.
 
-## My workflow, step by step
+## The workflow
 
-1. **Keyword selection.** I use Ahrefs to find keywords with a difficulty score under 20 and at least 500 monthly searches. I keep a spreadsheet of targets so I am not deciding what to write on the day I sit down to work.
+I follow the same process for every piece of content.
 
-2. **Outline generation.** I paste the keyword and the top three search results into Claude. I ask it to identify what those pages are missing, then I build my own outline around those gaps. This takes about fifteen minutes.
+**Step 1: Keyword selection**
+I search for long-tail keywords with a keyword difficulty under 20 and monthly search volume above 400. I ignore high-volume head terms because established sites already own them. A good target is something like "best [software category] for sole practitioners" or "how to automate [specific accounting task]."
 
-3. **Drafting.** I write the first draft myself. I only use AI for transitions between sections and for meta descriptions. A standard article lands between 1,200 and 1,500 words.
+**Step 2: Outline generation**
+I feed the keyword into the LLM with this constraint: write an outline with an introduction, five comparison criteria, three product sections, a verdict, and a FAQ. I set temperature to 0.5 so the output stays structured and factual.
 
-4. **Media production.** While the draft is in review, I generate the featured image in Midjourney and record the audio intro in ElevenLabs. Both take under twenty minutes combined.
+**Step 3: Drafting**
+I expand each outline section into full paragraphs. I ask the model to include specific details—pricing tiers, integration options, and common limitations—rather than vague praise. A typical article lands between 1,200 and 1,800 words.
 
-5. **Publishing and distribution.** I upload the article to my site, embed the audio player, and add the image. Then I trigger the Make.com scenario to draft the social posts. I spend ten minutes editing them for tone before scheduling.
+**Step 4: Human edit**
+This is the part most people skip. I read every draft and fix hallucinated features, outdated pricing, and robotic transitions. I also add my own screenshots and a short "who this is for" box. Editing takes about 20 minutes per article.
 
-## The numbers
+**Step 5: Publish and distribute**
+I schedule the post in the CMS. The automation platform then shares the link to three social accounts and a newsletter list. I do not manually promote each post after the initial push.
 
-I publish two articles per week using this system. Each piece takes me about ninety minutes from idea to published, down from roughly four hours before I automated the outline and distribution steps. My display ads and affiliate links earn a few hundred dollars per month per 10,000 page views, though the exact rate depends on the niche and ad network.
+## Monetization
 
-## One honest limitation
+Each article contains three affiliate links placed naturally inside product comparison sections. I also run display ads through a standard ad network.
 
-AI-generated drafts flatten voice. If I publish too many articles without a heavy editing pass, my click-through rates and time-on-page drop. I learned this after a batch of six lightly edited posts performed 40% worse than my hand-written average. The time I save on production gets reinvested into editing and promotion, which means the pipeline is less passive than it looks at first glance.
+The math works out like this:
 
-If you are considering this setup, start with one tool and one repetitive task. Do not try to automate the entire writing process at once. The systems that last are the ones you can debug when something breaks.
+- Time per article: roughly 45 minutes, including research and editing
+- Publish cadence: two to three articles per week
+- Display ad RPM: $12 to $20
+- Affiliate conversion rate: 1 to 2 percent on qualified traffic
+
+After about four months, a single well-ranked article can earn between $50 and $120 per month. I currently maintain around 40 articles on the site. Combined, the passive portion brings in roughly $400 to $700 monthly. It is not a full-time salary, but it covers hosting, tools, and then some.
+
+## The honest limitation
+
+AI-generated content drifts toward generic. If I publish without heavy editing, the site sounds like every other affiliate page and Google eventually stops sending traffic. The trade-off is that I cannot fully remove myself from the process. The income is passive only after I have done the editorial work upfront, and I still spend one afternoon every quarter refreshing old articles so prices and feature lists stay accurate.
+
+If you are willing

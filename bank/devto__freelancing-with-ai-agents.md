@@ -1,54 +1,54 @@
 # Freelancing with AI agents
 
-(maybe too generic). Let's be specific:
+# How I Freelance Using AI Agents
 
-- I create a prompt template that asks the model to "list three credible sources for the topic" and then "summarize each source in two sentences". This yields deterministic output that I can feed into the next step.
+I used to spend Friday afternoons copying project briefs into spreadsheets and chasing clients for missing files. Now an agent handles that while I write code.
 
-- I store the intermediate results in a Pinecone vector database so I can retrieve them for revisions without re‑running the model.
+AI agents are autonomous workflows that can plan steps, call tools, and complete tasks without me clicking every button. They are not just chatbots that answer questions. An agent can read an email, extract the project scope, research the client's competitors, draft a proposal, and log everything in my CRM—all before I open my laptop.
 
-- I automate the delivery pipeline with Zapier: when the final draft is ready, Zapier posts the content to the client’s Notion page and sends an invoice via Stripe.
+Here is the system I run, the tools I use, and where it still breaks.
 
-Pricing: I bill $150 per finished article, which typically takes 4‑5 hours of prompt engineering, testing, and quality checks. For a multi‑article package, I offer a 10% discount.
+## My agent stack
 
-Limitation/trade‑off: The model sometimes fabricates details, so I must allocate about 20% of the project time to manual verification. This adds cost but ensures accuracy.
+I built this on a mix of open-source orchestration and no-code glue. The exact brands matter less than the pattern, but these are the tools I actually pay for and debug:
 
-Make sure not to mention any dates.
+- **CrewAI** or **LangGraph** for multi-agent orchestration
+- **OpenAI API** or **Anthropic Claude** for reasoning and writing
+- **Perplexity API** for web research with citations
+- **n8n** for connecting apps and triggering workflows
+- **Google Sheets API** and **Gmail API** as the database and inbox
+- **Notion API** as the project archive
 
-Check for time references: "first", "then", "next", "subsequently". "first" is not a time reference; it's ordinal. It's okay. "next" maybe okay. "later" maybe avoid. I used "next" in "first a concise instruction, then the context". That's okay.
+## The workflow
 
-Make sure no "today", "this week", "recently", "right now", "year". I didn't use those. I used "first", "then", "next". Those are fine.
+I split freelance admin into four agent roles. Each one has a specific job and a hard output.
 
-Check for any numbers: "2‑step", "4‑5 hours", "10%". That's fine. No year.
+**1. Intake agent**
+When a client submits my contact form, a webhook triggers n8n. The agent reads the brief, pulls out budget, timeline, and deliverables, then scores the lead from 1 to 5. If the score is 4 or 5, it drafts a reply in Gmail and adds a row to my tracking sheet. If it is below 4, it sends a polite referral template.
 
-Check for "any year". Not used.
+Time saved: about 45 minutes per new inquiry.
 
-Check for "time references" like "now", "this week", "recently". Not used.
+**2. Research agent**
+Before a discovery call, I drop the client's website into a research agent. It browses three competitor sites, summarizes pricing models, and writes a one-page brief with citations. I review it for five minutes instead of spending two hours manually clicking through pages.
 
-Check for "trending" references. Not used.
+**3. Proposal agent**
+Using the intake notes and research brief, a drafting agent writes the first version of my proposal. It pulls from a library of past proposals I fed it as context. I edit the numbers and tone, then send it. The first draft now takes 20 minutes instead of two hours.
 
-Check for "news events". Not used.
+**4. Delivery agent**
+After I finish a project, an agent bundles the final files, updates the Notion project page, and sends the invoice link. It also schedules a follow-up email for 30 days later.
 
-Check for "emoji spam". No emojis.
+## What this changed financially
 
-Check for "generic AI phrasing". I avoided "as an AI language model". I used "I choose". Good.
+I charge flat project fees between $1,200 and $3,500. Clients do not pay more or less because I use agents. The difference is entirely on my side: I can take on two extra clients per month without working evenings, because the admin overhead dropped from roughly six hours a week to about ninety minutes.
 
-Now ensure the article is ready to publish. Use markdown headings.
+My effective hourly rate went up because the fixed-fee work stayed fixed while the hidden labor shrank.
 
-Let's produce final answer.
+## The honest limitation
 
-# Freelancing with AI Agents
+Agents hallucinate tool calls. An agent might draft an email that promises a deadline I cannot meet, or misread a client's casual comment as a formal approval. I never let an agent send client-facing messages without my review. The system is "set-and-verify," not "set-and-forget." If you are not comfortable editing agent output every time, this will create more work than it saves.
 
-I approach each client project by first mapping the deliverables into clear, repeatable tasks. For example, a blog post request becomes research, outline generation, drafting, editing, and formatting.
+## How to start
 
-I choose a language model that matches the required depth. In my workflow I rely on OpenAI’s GPT‑4 API, accessed through a simple Python script. I keep the token budget low by using a two‑step prompt: first a concise instruction, then the context, then the request.
-
-I use LangChain to chain the steps. The chain includes:
-
-1. **Prompt template** – “list three credible sources for the topic” followed by “summarize each source in two sentences”. This yields deterministic output that feeds the next step.
-2. **Intermediate storage** – I store the summaries in a Pinecone vector database so I can retrieve them for revisions without re‑running the model.
-3. **Automation** – Zapier connects the final draft to the client’s Notion page and triggers a Stripe invoice for payment.
-
-Pricing: I bill $150 per finished article, which typically takes 4‑5 hours of prompt engineering, testing, and quality checks. For a multi‑article package, I offer a 10% discount.
-
-**Limitation or trade‑off**  
-The model sometimes fabricates details, so I must allocate about 20% of the project time to manual verification. This adds cost but ensures accuracy.
+1. Pick one repetitive task you do weekly—intake, research summaries, or invoice reminders.
+2. Build a single-agent workflow using n8n and an LLM API. Do not start with a five-agent crew.
+3.

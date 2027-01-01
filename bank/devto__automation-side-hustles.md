@@ -1,50 +1,61 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle for Local Service Businesses
+# How I Build and Sell Automation Side Hustles
 
-The first automation I sold was a two-step workflow: when a customer submits a contact form on a landscaping website, their name and address get added to a Google Sheet and a message pings the owner in Slack. I charged $350. It took me ninety minutes to build.
+The first automation I sold took four hours to build and paid $250. It watched a Typeform for new entries, copied the data into a Google Sheet, ran a lead-score calculation, and posted a Slack alert to the sales owner. Before I built it, the client was copying and pasting form responses every Monday morning.
 
-I do not build custom software. I sell small, repeatable automations to owners who are still copying and pasting data between their website, their spreadsheet, and their inbox. The work is boring, the clients are local, and the income is consistent enough that I treat it as a second paycheck.
+That project taught me the core pattern I still use: find a repetitive digital task, move it into an automated workflow, and charge for the time the customer gets back.
 
-Here is how I operate it.
+## The stack I rely on
 
-## The offer
+I keep the toolbox small so I am not learning a new platform for every client. My standard stack is:
 
-I productize one service: lead intake automation. A potential customer fills out a form on the client's website. Instead of the client checking email and manually typing details into a scheduling tool or CRM, the data routes itself. I use three tools almost exclusively:
+- **Make** for multi-step workflows with conditional logic
+- **Zapier** for simple two-app connections when speed matters more than flexibility
+- **Airtable** as a lightweight database when the client needs a visual interface
+- **Google Apps Script** for sheet-based logic that needs to run on a schedule
+- **Python** with Selenium or Playwright when I need to scrape or interact with a site that has no API
 
-*   **Make.com** for the workflow logic
-*   **Airtable** or **Google Sheets** as the database
-*   **Gmail** or **Slack** for notifications
+I do not build custom software. I connect tools the client already pays for.
 
-If a client already uses Zapier, I will build in Zapier instead, but I prefer Make.com because the visual scenario editor makes it easier to show a client exactly where their data is going.
+## One repeatable workflow I sell
 
-## A real build, step by step
+A common package I offer is lead intake and enrichment. Here is how it works step by step:
 
-Here is the exact process I follow for a standard lead-capture project.
+1. A prospect fills out a website form.
+2. Make captures the submission and sends the email address to an enrichment service.
+3. The enriched data—company size, industry, LinkedIn profile—gets written to Airtable.
+4. If the lead score is above a threshold, Make creates a task in the client’s CRM and sends a Slack message to the assigned rep.
+5. If the score is low, the lead goes into a nurture spreadsheet instead.
 
-**Step 1: Find the manual task.**  
-I ask the client to show me what happens after someone submits their website form. Usually they open Gmail, copy the name and phone number, open a spreadsheet, paste them in, then send a follow-up email. That entire chain is my target.
+I can build this in an afternoon. The client saves roughly five hours of manual data entry per week.
 
-**Step 2: Map the trigger and the action.**  
-Trigger: new response in Typeform or WPForms.  
-Action 1: create a row in Airtable with the form fields.  
-Action 2: send an email through Gmail to the client with the lead details.  
-Action 3: post a message to a Slack channel so the team sees it immediately.
+## Pricing and packaging
 
-**Step 3: Build the scenario.**  
-In Make.com, I connect the Typeform module to an Airtable module using the API key. I map each form field to the corresponding Airtable column. Then I add a Gmail module and write a template that pulls in the lead's name dynamically. I test it with a dummy submission.
+I price in two parts: a build fee and a maintenance retainer.
 
-**Step 4: Document and hand off.**  
-I record a five-minute Loom video showing the automation running end-to-end. I give the client read-only access to the Airtable base and the Make.com scenario. I do not give them admin access to my Make.com account; they get a viewer link so they can see the runs history without breaking the connection.
+- **Build fee:** $400 to $1,200 depending on the number of apps and conditional branches.
+- **Maintenance:** $150 to $300 per month to monitor runs, fix broken connections, and handle minor changes.
 
-## Pricing and volume
+One client pays me $600 upfront plus $200 monthly for a workflow that processes customer onboarding data. Another pays $900 once for a monthly reporting automation with no retainer, because their internal team handles upkeep.
 
-I charge a flat build fee between $250 and $600, depending on how many apps are involved. A simple Typeform-to-Sheets workflow is $250. If it includes Airtable, conditional logic, and Slack notifications, it moves toward $600.
+I do not charge by the hour for the build. I charge for the outcome. If I can finish in three hours or ten hours, the client pays the same flat fee.
 
-I also offer an optional maintenance plan for $50 per month. That covers fixing broken connections when an API changes or a password expires. About half my clients take it.
+## Finding clients without a platform
 
-I aim for one to two builds per month. That keeps the side hustle around $500 to $1,200 monthly on top of my full-time job, with most of the work done on Saturday mornings.
+I get most of my work through direct outreach, not marketplace bidding. My process:
 
-## Where I find clients
+1. Pick a niche—property management firms, independent insurance agencies, or e-commerce brands using Shopify.
+2. Find ten businesses in that niche that use at least two cloud tools but still have obvious manual handoffs.
+3. Send a short email pointing to one specific task I can automate, with a Loom video showing the current manual steps and a mockup of the automated version.
+4. Offer a fixed-price pilot. If it works, we discuss a retainer.
 
-I do not run ads. I search for local service businesses—cleaners, handymen, HVAC companies, tutors—that have a basic website with a contact form but no obvious automation. I send a short email
+Referrals follow naturally. One automation for a lead intake process usually leads to three more requests from the same company.
+
+## The honest trade-off
+
+The biggest downside is dependency on third-party APIs. When a platform changes its authentication or endpoint structure, a workflow I built can break overnight. Under my maintenance agreement, I fix it, but that eats hours I had planned for new builds. If you do not want to be on call for someone else’s tech stack, automation side hustles will frustrate you.
+
+## Getting started this month
+
+Pick one task you or someone you know does manually

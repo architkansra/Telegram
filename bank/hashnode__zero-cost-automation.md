@@ -1,79 +1,82 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation That Actually Runs
+# Zero-Cost Automation: How I Run Scheduled Workflows Without Paying for SaaS
 
-I stopped paying for automation when I realized my monthly subscription bill cost more than the time the workflows saved. That was the moment I started rebuilding everything using only free tiers, self-hosted software, and scripts that run on infrastructure I already owned.
+I automate repetitive tasks because I hate doing the same thing twice. Most automation platforms charge monthly fees the moment you exceed a handful of runs, so I built a stack that costs nothing per month. It relies on self-hosted software, free CI minutes, and hardware I already own.
 
-Here is the stack I use, the exact workflows I run, and the trade-off I accept to keep it free.
+Here is the exact setup I use, including the one trade-off I accept.
 
-## The zero-cost stack
+## The rule I follow
 
-I rely on four tools that do not require a credit card to start.
+I only automate a task if it repeats at least once a week and takes more than five minutes per occurrence. If the automation breaks, I need to know about it within an hour. That second rule is why every workflow in this stack sends an alert when it fails.
 
-**GitHub Actions** handles scheduled checks and lightweight compute. A free account includes a monthly allowance of build minutes that is more than enough for daily or hourly jobs. I use it to run a Python script that checks a public webpage for changes and sends me an email when the HTML differs from the last run.
+## My zero-cost stack
 
-**n8n self-hosted** is my workflow engine. I run it inside a Docker container on an old laptop that stays plugged in at home. The community edition is free, and I connect it to services through their APIs without paying for a cloud-hosted automation platform.
+- **n8n** self-hosted via Docker on an old laptop. It handles visual workflows: trigger, transform, send.
+- **Python 3** with `requests` and `BeautifulSoup` for custom scrapers and API glue where n8n is overkill.
+- **GitHub Actions** for scheduled execution when I cannot leave a machine running.
+- **Telegram Bot API** for notifications. It is free, requires no credit card, and works on mobile and desktop.
+- **rclone** for syncing files to free storage tiers without manual drag-and-drop.
 
-**Google Apps Script** acts as the glue inside Google Workspace. It is free with a standard Google account and can read Gmail, write to Google Drive, and call webhooks without leaving Google’s infrastructure.
+## Concrete example: page-change monitor with Telegram alert
 
-**Make** covers the remaining integrations. The free tier allows 1,000 operations per month, which is sufficient for low-volume personal workflows like logging form submissions to a spreadsheet.
+I needed to know when a specific public page changed without checking it manually every morning. Here is how I built it.
 
-## A concrete workflow: email attachments to cloud storage
+### Step 1: Create the Telegram bot
 
-I built this automation because I was manually downloading receipts and invoices from a shared inbox.
+Open Telegram, message @BotFather, and run `/newbot`. Save the bot token. Then message your new bot once so it has a chat ID. To find the chat ID, call this endpoint in your browser:
 
-1. Open Gmail and create a label named `Receipts`.
-2. Open Google Apps Script and create a new project.
-3. Paste this function:
-
-```javascript
-function saveReceipts() {
-  var label = GmailApp.getUserLabelByName('Receipts');
-  var threads = label.getThreads();
-  
-  for (var i = 0; i < threads.length; i++) {
-    var messages = threads[i].getMessages();
-    for (var j = 0; j < messages.length; j++) {
-      var attachments = messages[j].getAttachments();
-      for (var k = 0; k < attachments.length; k++) {
-        var file = attachments[k];
-        DriveApp.createFile(file).setName(messages[j].getSubject() + '_' + file.getName());
-      }
-    }
-    threads[i].removeLabel(label);
-  }
-}
+```
+https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates
 ```
 
-4. In the Apps Script editor, click the clock icon to add a trigger.
-5. Choose `saveReceipts`, set it to run every hour, and save.
+Look for the `"chat":{"id":...}` value. Save that number.
 
-The script moves every attachment from the labeled thread into Drive, then removes the label so it does not process the same email twice. I check the Drive folder once a week instead of digging through email.
+### Step 2: Write the monitor script
 
-## A second workflow: uptime checks without a monitoring service
+I named the file `monitor.py`. It fetches a target URL, hashes the visible text, and compares it to a stored hash. If the hash changed, it sends a Telegram message.
 
-I run a GitHub Action on a cron schedule that hits an endpoint I care about and exits with an error if the response is not `200 OK`.
+```python
+import hashlib
+import os
+import requests
+from bs4 import BeautifulSoup
 
-```yaml
-name: Uptime Check
-on:
-  schedule:
-    - cron: '0 */6 * * *'
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Ping endpoint
-        run: |
-          STATUS=$(curl -o /dev/null -s -w "%{http_code}" https://example.com/health)
-          if [ "$STATUS" != "200" ]; then
-            echo "Endpoint returned $STATUS"
-            exit 1
-          fi
+STATE_FILE = "state.txt"
+TARGET_URL = os.environ.get("TARGET_URL")
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
+CHAT_ID = os.environ.get("CHAT_ID")
+
+def get_page_hash():
+    response = requests.get(TARGET_URL, timeout=30)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    text = soup.get_text(separator=" ", strip=True)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def send_telegram(message):
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    payload = {"chat_id": CHAT_ID, "text": message}
+    requests.post(url, json=payload, timeout=30)
+
+def main():
+    current_hash = get_page_hash()
+
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE, "r") as f:
+            previous_hash = f.read().strip()
+    else:
+        previous_hash = ""
+
+    if current_hash != previous_hash:
+        send_telegram(f"Page changed: {TARGET_URL}")
+        with open(STATE_FILE, "w") as f:
+            f.write(current_hash)
+
+if __name__ == "__main__":
+    main()
 ```
 
-If the check fails, GitHub marks the run as failed. I configured the repository to send me an email on workflow failure, so I get an alert without paying for a dedicated uptime monitor.
+### Step 3: Schedule it with GitHub Actions
 
-## The honest limitation
-
-Free
+I created `.github/workflows/monitor.yml` in a private repository. GitHub Actions gives free minutes for private repos, which is enough for a daily
