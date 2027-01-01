@@ -1,18 +1,19 @@
 # AI agents
 
-# How I Use AI Agents to Handle Repetitive Online Tasks
+# I Let an AI Agent Draft My Cold Outreach
 
-I run a small automated earning setup, and the biggest shift came when I stopped using simple bots and started using AI agents. Unlike a static script, an agent can decide the next step based on what it finds.
+I built an agent that watches a Google Sheet for new leads, writes a personalized first email in Gmail, and logs the result. The stack is n8n for the workflow, OpenAI’s Assistant API for the writing, and a simple sheet with columns for name, company, website, and status.
 
-Here is my exact workflow:
+Here is the exact flow I use.
 
-1. I set a goal in plain language, like "find affiliate programs in the pet niche, check their commission rates, and save the top five to a spreadsheet."
-2. I use an agent framework connected to a browser tool and a search API.
-3. The agent runs through search results, opens pages, extracts numbers, and writes them to a Google Sheet via Make.
-4. I review the output before anything goes live.
+**Step 1: Trigger.** A new row appears in the sheet. n8n pulls the row data and sends the lead’s name, company, and website to the assistant.
 
-Specifics: I spend about $18 a month on API calls for this agent. It handles roughly 40 research tasks per week. The setup took me one afternoon to build and two days to tune so it stops looping on error pages.
+**Step 2: Research and draft.** The assistant browses the company site I provide, pulls two specific details (usually the pricing page and the about page), and writes a 90-word email. It references one detail from the site and one problem I help solve. It outputs a subject line and body.
 
-The trade-off: agents are not set-and-forget. They can hallucinate a URL, get stuck in a redirect loop, or misread a table, so I always spot-check the final sheet before I act on the data.
+**Step 3: Review and send.** The draft lands in a Gmail draft folder. I read it, change one sentence if needed, and hit send. The agent marks the row as “contacted” and records the timestamp.
 
-If you are already automating pieces of your online income, adding an agent layer lets you delegate the decision-making, not just the clicking.
+I run this for about 20 leads per week. The agent writes roughly four to five emails per day. My reply rate on agent-drafted emails is around 22 percent, compared to 15 percent when I write cold emails from scratch by hand. The time I spend per lead dropped from 18 minutes to about three minutes.
+
+The honest trade-off is that the agent occasionally invents details. It once claimed a company offered a free trial when their site only listed a demo, and I caught it only because I read the draft before sending. I never let it send automatically without my approval, and I would not use it for high-ticket outreach where a single wrong detail kills the deal.
+
+If you copy this, start with a small list, read every draft, and treat the agent as a junior copywriter, not an autopilot.
