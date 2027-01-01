@@ -82,15 +82,14 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tell HN: Travis CI shutting down by July 2027",
+    "topic": "Crypto Hacks Hit $9 Billion As AI Makes Small Projects Prey - Forbes",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
-    "online-earning-basics": 1798756110.2364826,
     "agent-pipelines": 1798756469.4300969,
     "how-i-turned-a-single-ai-prompt-into-a-9-200-digital-product": 1798756686.7589934,
     "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573,
@@ -206,7 +205,8 @@
     "law-firms-feared-an-ai-bust-instead-they-got-a-boom-wsj": 1798841467.3991091,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798842114.2463937,
     "ask-hn-what-career-will-you-switch-to-when-ai-replaces-devel": 1798842354.4719799,
-    "tell-hn-travis-ci-shutting-down-by-july-2027": 1798842507.5607696
+    "tell-hn-travis-ci-shutting-down-by-july-2027": 1798842507.5607696,
+    "crypto-hacks-hit-9-billion-as-ai-makes-small-projects-prey-f": 1798842578.3397114
   },
   "warmup": {
     "last_run": "2027-01-01 21:48",
