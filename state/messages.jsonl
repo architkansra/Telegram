@@ -1,14 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:49:14Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2295 -> 2271 chars)", "ts": "2027-01-01T07:49:14Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: பார்டர்-கவாஸ்கர் டிராபி) - post BLOCK", "ts": "2027-01-01T07:49:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): பார்டர்-கவாஸ்கர் டிராபி", "ts": "2027-01-01T07:49:14Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:49:26Z"}
-{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-01T07:49:26Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:49:40Z"}
-{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation tips", "ts": "2027-01-01T07:49:40Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:49:54Z"}
-{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-01T07:49:54Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:54:30Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5595 -> 3249 chars)", "ts": "2027-01-01T07:54:30Z"}
 {"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: பார்டர்-கவாஸ்கர் டிராபி) - post BLOCK", "ts": "2027-01-01T07:54:30Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): பார்டர்-கவாஸ்கர் டிராபி", "ts": "2027-01-01T07:54:30Z"}
@@ -398,3 +387,14 @@
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2027-01-01T09:35:15Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T09:35:36Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2027-01-01T09:35:36Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T09:36:02Z"}
+{"type": "survival_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2027-01-01T09:36:02Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Codex Desktop sends raw Git diffs to analytics wit - 6h window, sab content works isko use karenge", "ts": "2027-01-01T09:36:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T09:36:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T09:36:34Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3634 -> 3426 chars)", "ts": "2027-01-01T09:36:34Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Codex Desktop sends raw Git diffs to analytics with analytic) - post BLOCK", "ts": "2027-01-01T09:36:34Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Codex Desktop sends raw Git diffs to analytics wit", "ts": "2027-01-01T09:36:34Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Codex Desktop sends raw Git diffs to analytics wit", "ts": "2027-01-01T09:36:34Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T09:36:49Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-01T09:36:49Z"}

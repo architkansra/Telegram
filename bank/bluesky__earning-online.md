@@ -1,18 +1,20 @@
 # Earning online
 
-# How I Run a Small Automated Income Stream
+# My Automated Online Earning Setup
 
-I sell a single digital template for $19. I built the first version in about 40 hours over two weekends. The template solves one narrow problem: tracking freelance client payments in Notion.
+I earn money online with a system that runs without me touching it daily. It started with one digital product and a single landing page.
 
-Here is the exact setup I use:
+Here is the exact stack I use:
 
-- **Product:** A Notion template with a payment tracker, invoice log, and tax reminder database.
-- **Delivery:** Gumroad. It handles file delivery, VAT, and payouts. They take 10% per sale; I pay nothing upfront.
-- **Email list:** ConvertKit free plan. I use a simple landing page on Carrd to collect addresses in exchange for a free budgeting checklist.
-- **Traffic:** One long-form search-optimized article per month that answers a specific question, like "how do freelancers track unpaid invoices."
+- Site: Ghost
+- Payments: Stripe through Lemon Squeezy
+- Email: ConvertKit
+- Product: A $27 PDF guide and template bundle
 
-My conversion rate from email subscriber to buyer is roughly 2.3%. In a normal month, the system brings in about $840 with approximately three hours of maintenance—mostly answering support emails and updating the template when Notion changes an interface element.
+The steps are repeatable. First, I picked one narrow problem I had already solved for clients. Second, I wrote the solution as a 12-page PDF and recorded a 20-minute walkthrough video. Third, I built a landing page with one headline, one demo screenshot, and one buy button. Fourth, I connected Lemon Squeezy to handle tax, delivery, and affiliate payouts automatically. Fifth, I set up a three-email welcome sequence that delivers the product and follows up after purchase.
 
-The honest trade-off is that the income is lumpy. Some months bring in almost nothing because search traffic dips, and I cannot control when people decide to buy. It is not a reliable replacement for a steady paycheck until the catalog has several products and the email list is much larger.
+Traffic comes from one place: search-optimized articles on my site. Each article targets a specific question people type into search engines, and each article ends with a link to the product. I publish one article every two weeks. Once an article ranks, it keeps sending visitors without more work.
 
-If you are starting, pick one problem you have already solved for yourself, build the simplest version of the solution, and list it somewhere that handles automatic delivery. Do not build a course, a membership, or a software app first. Sell one thing, automate the delivery, and add the next product only after the first one sells without your direct involvement.
+Current numbers: the site brings in between $800 and $1,400 per month. I spend roughly four hours per month on maintenance—answering customer emails, updating one link, or checking analytics. Everything else is automatic.
+
+The honest trade-off: the first three months made less than $100 total. Automation only feels passive after you build the machine, and building it requires unpaid upfront time.

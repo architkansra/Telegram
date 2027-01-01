@@ -82,11 +82,11 @@
   "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "From Voluntary Guidelines to Binding Rules: The Future of AI Regulation in India - DD News",
+    "topic": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -177,7 +177,8 @@
     "notion-style-templates": 1798792386.1010306,
     "novak-djokovic-six-kings-slam": 1798795380.1636105,
     "australian-cricket-team": 1798795760.7882106,
-    "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233
+    "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233,
+    "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053
   },
   "warmup": {
     "last_run": "2027-01-01 08:07",
