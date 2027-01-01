@@ -1,59 +1,58 @@
 # AI tools for passive income
 
-# Building a Passive Income Pipeline With AI Tools
+# Building Passive Income with AI Tools: My Setup
 
-I started using AI to build passive income because I was tired of trading hours for dollars. The first system I built was a niche content site that runs mostly on autopilot. It does not make me rich overnight, but it has generated consistent monthly revenue for over a year with minimal upkeep.
+I spend about five hours a week maintaining three income streams that pay me while I sleep. None of them required venture capital or a large team. They required me to pick specific AI tools, build simple systems around them, and accept that the first month of each earned almost nothing.
 
-Here is how I put it together, the tools I use, and where it falls short.
+Here is how I have it arranged, what I use, and what it actually costs.
 
-## The setup
+## 1. Niche content sites
 
-I picked a narrow B2B niche: comparison guides for specialized software used by small accounting firms. The audience is small, but the affiliate payouts are high—some referrals pay $150 to $300 per qualified signup.
+I operate two small content sites in narrow niches. One covers outdoor gear reviews, and the other covers home organization systems. I use an AI writing assistant to draft outlines and first drafts, then I rewrite every paragraph myself before publishing. I publish two articles per week per site.
 
-My stack looks like this:
+Monetization comes from display ads and affiliate links. I do not rely on one program. I mix Amazon Associates with direct affiliate relationships from niche retailers.
 
-- **LLM API** for drafting articles and outlines
-- **Image generation model** for feature images and process diagrams
-- **Headless CMS** for publishing
-- **Automation platform** (Zapier or Make) for pushing new posts to social channels
-- **SEO tool** for keyword research
+Current monthly revenue from this stack sits between $450 and $550 across both sites. Traffic takes roughly six months to compound, so the first two quarters of each site generated under $50 total.
 
-Total monthly tooling cost: roughly $60 to $90.
+Tools in this pipeline:
+- WordPress for publishing
+- An AI writing assistant for drafts and headline variations
+- A keyword research tool for finding low-competition topics
+- Grammarly for a final readability pass
 
-## The workflow
+## 2. Digital product templates
 
-I follow the same process for every piece of content.
+I sell Notion templates and Canva-based social media kits on Gumroad and Etsy. I use AI to write the instructional copy inside the templates, generate cover image concepts, and draft sales page copy. I design the actual layouts in Canva, export as PDF or template links, and list them.
 
-**Step 1: Keyword selection**
-I search for long-tail keywords with a keyword difficulty under 20 and monthly search volume above 400. I ignore high-volume head terms because established sites already own them. A good target is something like "best [software category] for sole practitioners" or "how to automate [specific accounting task]."
+I have nine active products priced between $12 and $28. The bundle that performs best is a freelancer finance tracker with built-in invoicing templates.
 
-**Step 2: Outline generation**
-I feed the keyword into the LLM with this constraint: write an outline with an introduction, five comparison criteria, three product sections, a verdict, and a FAQ. I set temperature to 0.5 so the output stays structured and factual.
+Monthly revenue from digital products averages around $600, though it spikes when I release a new item and dips during slow sales periods. Gumroad handles delivery and tax collection automatically, so there is no manual fulfillment.
 
-**Step 3: Drafting**
-I expand each outline section into full paragraphs. I ask the model to include specific details—pricing tiers, integration options, and common limitations—rather than vague praise. A typical article lands between 1,200 and 1,800 words.
+Steps I repeat for each product:
+1. Search for a specific problem people are already paying to solve.
+2. Use AI to outline the template structure and write placeholder content.
+3. Build the visual version in Canva or Notion.
+4. Write the sales page with AI, then edit for voice and clarity.
+5. Upload to Gumroad, connect an email sequence, and list on Etsy with the same files.
 
-**Step 4: Human edit**
-This is the part most people skip. I read every draft and fix hallucinated features, outdated pricing, and robotic transitions. I also add my own screenshots and a short "who this is for" box. Editing takes about 20 minutes per article.
+## 3. Faceless short-form video
 
-**Step 5: Publish and distribute**
-I schedule the post in the CMS. The automation platform then shares the link to three social accounts and a newsletter list. I do not manually promote each post after the initial push.
+I run a channel that explains personal finance concepts using stock footage, AI-generated voiceovers, and captions. I do not appear on camera. I write the script, generate the voice with an AI text-to-speech tool, edit the video in a desktop editor, and upload.
 
-## Monetization
+Monetization is through platform partner programs and affiliate links to financial tools. Revenue per thousand views is low, so volume matters. I publish three videos per week.
 
-Each article contains three affiliate links placed naturally inside product comparison sections. I also run display ads through a standard ad network.
+This stream brings in roughly $250 to $350 per month. It took four months before the first payout threshold was met.
 
-The math works out like this:
-
-- Time per article: roughly 45 minutes, including research and editing
-- Publish cadence: two to three articles per week
-- Display ad RPM: $12 to $20
-- Affiliate conversion rate: 1 to 2 percent on qualified traffic
-
-After about four months, a single well-ranked article can earn between $50 and $120 per month. I currently maintain around 40 articles on the site. Combined, the passive portion brings in roughly $400 to $700 monthly. It is not a full-time salary, but it covers hosting, tools, and then some.
+Tools in this pipeline:
+- AI script writer for first drafts
+- ElevenLabs-style voice generation for narration
+- CapCut or similar for editing and captions
+- Pexels or Pixabay for stock footage
 
 ## The honest limitation
 
-AI-generated content drifts toward generic. If I publish without heavy editing, the site sounds like every other affiliate page and Google eventually stops sending traffic. The trade-off is that I cannot fully remove myself from the process. The income is passive only after I have done the editorial work upfront, and I still spend one afternoon every quarter refreshing old articles so prices and feature lists stay accurate.
+Passive is a relative term. These streams require maintenance. Algorithm changes can cut traffic by half overnight. Affiliate programs adjust commission rates without warning. AI-generated content needs human editing or it reads like generic filler and fails to convert. I treat these as low-maintenance businesses, not no-maintenance businesses. The upfront time investment is real, and the income is not guaranteed.
 
-If you are willing
+## What I would do if starting over
+
+I would pick one niche, build one content site, and launch one digital product before touching anything else. I would use

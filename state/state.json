@@ -83,16 +83,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
-    "until": 1798847879.9780152,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "international-day-of-education-2027-the-right-to-education-t": 1798739688.6076434,
-    "chatgpt-desktop-uploads-local-code-with-training-and-analyti": 1798739976.6026442,
-    "4chan-has-now-banned-real-pornography-site-wide": 1798742120.4362757,
     "chromium-the-open-source-web-browser-google-chrome-is-built-": 1798742391.3015072,
     "us-enacts-first-law-banning-prediction-market-contracts-tied": 1798742863.934561,
     "most-frontier-labs-are-tracking-you-and-you-cannot-stop-them": 1798743870.1627746,
@@ -200,7 +198,8 @@
     "china-proposes-law-to-curb-runaway-ai-models-raising-hope-of": 1798825166.260416,
     "how-to-speak-ai-meat-proxy-agentic-and-38-more-terms-for-sur": 1798825765.4886577,
     "silicon-valley-s-obsession-with-ai-looks-a-lot-like-religion": 1798825943.5694728,
-    "burnley-vs-sheffield-united": 1798825348.1538675
+    "burnley-vs-sheffield-united": 1798825348.1538675,
+    "a-toy-phone-sold-on-amazon-had-a-hidden-program-in-it-to-che": 1798828657.4354906
   },
   "warmup": {
     "last_run": "2027-01-01 17:58",
