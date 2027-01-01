@@ -1,50 +1,132 @@
 # AI workflows
 
-# My AI Workflow for Automated Online Income
+# Building AI Workflows That Actually Work in Production
 
-I run three niche sites using a single AI workflow that handles research, drafting, and publishing without me touching every piece. The system has been running for over two years, and it produces roughly 20 articles per month across those sites. Here is exactly how it is built, what tools I use, and where it still fails.
+I've spent the last two years stitching language models into real business processes. Not demos. Not prototypes. Systems that process thousands of documents a week, route support tickets, extract structured data from messy PDFs, and flag compliance issues before they reach legal review.
 
-## The stack
+Most writing on this topic treats workflows as prompt chains. That's not wrong, but it's incomplete. A workflow is a prompt chain plus error handling, observability, version control, and a rollback plan. The prompt is the easiest part to change. The infrastructure around it is what determines whether you're still running it in six months.
 
-I use five tools, connected by an automation platform:
+Here's what I've learned building these systems.
 
-- **Airtable**: A topic queue with columns for keyword, target word count, status, and publish date.
-- **Make.com**: The glue that watches the Airtable base and passes data between steps.
-- **Perplexity API**: Pulls current source material and citations for the topic.
-- **OpenAI API**: Generates outlines and first drafts using a saved prompt template.
-- **WordPress**: Receives the finished draft via webhook and sets it to draft status.
+---
 
-I pay for API usage directly. I do not use a middleman wrapper app that charges a monthly seat fee per writer.
+## The Mental Model: Pipes, Not Chains
 
-## The workflow, step by step
+Stop thinking in chains. Think in pipes.
 
-**Step 1: Queue the topic.**  
-I add a row to Airtable with a keyword and a target length, usually between 1,200 and 1,800 words. I set the status to "Pending." I queue about 20 topics at the start of each month.
+A chain implies linear dependency: step A feeds step B feeds step C. One failure breaks everything. A pipe implies a contract: input schema in, output schema out, side effects declared. Pipes can run in parallel. Pipes can be swapped. Pipes can be monitored independently.
 
-**Step 2: Research.**  
-When Make.com sees a new "Pending" row, it sends the keyword to the Perplexity API and asks for five relevant sources with URLs. It saves those links back into the Airtable record.
+My standard pipe structure:
 
-**Step 3: Draft.**  
-Make.com sends the keyword, word count, and source links to the OpenAI API with this instruction: write an outline first, then a first draft that cites the sources inline. The model returns the draft in roughly 90 seconds. Make.com writes the result into a "Draft" field in Airtable.
+```
+Input Validator → Classifier → Specialist Model → Output Formatter → Persistence
+```
 
-**Step 4: Human edit.**  
-I open the record, read the draft, fix the voice, and verify the citations. I change the status to "Ready." This takes me about 15 to 20 minutes per article. I never publish directly from the model output.
+Each stage is a separate deployable unit with its own prompt, its own model, its own retry logic, its own cost profile.
 
-**Step 5: Publish.**  
-When the status flips to "Ready," Make.com pushes the title, body, and meta description to WordPress as a draft post. I log in once a week, give each post a final glance, and hit publish.
+**Concrete example:** Invoice extraction. The classifier routes by vendor type (utility, SaaS, contractor, expense report). Each vendor type gets a specialist prompt tuned to that layout. The formatter normalizes to a canonical schema: `vendor_name`, `invoice_number`, `date`, `line_items[]`, `total`, `currency`, `tax_id`. Persistence writes to Postgres and emits a Kafka event for downstream accounting.
 
-## The numbers
+When the utility vendor changes their PDF layout, I update one specialist prompt. The classifier, formatter, and persistence layers don't know anything changed.
 
-- **Setup time:** One weekend to map the Airtable base and write the Make.com scenarios.
-- **Monthly output:** 20 articles across three sites.
-- **Time spent per article:** About 20 minutes of human editing.
-- **Time saved:** Roughly 3 hours per article compared to writing from scratch.
-- **Error rate:** Before I added a citation-verification step, about four out of ten drafts contained a broken link or a misattributed fact. After adding that step, it dropped to about one in ten.
+---
 
-## The honest limitation
+## Tooling That Survives Contact With Reality
 
-The trade-off is that the system still requires a human editor who knows the niche. The AI can produce a structurally sound article, but it cannot tell when a source is outdated, when a tone is off-brand, or when a claim needs more nuance. If I skip the edit step, the site’s credibility drops fast, and the automation becomes a liability instead of an asset.
+### Orchestration: Temporal or Prefect
 
-## Why this lasts
+I started with LangChain's LCEL. It's fine for notebooks. In production, you need durability. If the model API times out at 3 AM, you need automatic retry with exponential backoff. If the workflow crashes halfway through, you need to resume from the failed step, not restart from the beginning. If you need to reprocess 10,000 documents from last month because a prompt bug was fixed, you need idempotency keys.
 
-I built this workflow around APIs and spreadsheets, not around a single trending app or social platform. If one tool changes its pricing, I swap in another. The logic stays the same: queue, research, draft, edit, publish. That is the part worth automating.
+Temporal gives you all of this. The learning curve is real—expect two weeks to feel comfortable—but the operational payoff is immediate. Prefect is a lighter alternative if your team is Python-heavy and you don't need multi-language support.
+
+**What I actually run:** Temporal Cloud (self-hosted is fine too) with a Python SDK. Each pipe stage is an Activity. The workflow definition handles retries, timeouts, and compensation logic.
+
+### Model Gateway: LiteLLM or Portkey
+
+Hardcoding `openai.ChatCompletion.create()` everywhere is technical debt. You will want to:
+- Fall back from GPT-4o to Claude 3.5 Sonnet when OpenAI has an outage
+- Route simple classification to a cheaper model (Haiku, GPT-4o-mini)
+- Enforce organization-wide rate limits and budgets
+- Log every request/response for debugging and eval
+
+LiteLLM handles this with a single config file. Portkey adds a better UI and caching. Both sit between your code and the model APIs.
+
+**My config snippet:**
+```yaml
+model_list:
+  - model_name: classifier
+    litellm_params:
+      model: anthropic/claude-3-haiku-20240307
+      max_tokens: 100
+      temperature: 0
+  - model_name: extractor
+    litellm_params:
+      model: openai/gpt-4o-2024-08-06
+      max_tokens: 4000
+      temperature: 0.1
+  - model_name: fallback_extractor
+    litellm_params:
+      model: anthropic/claude-3-5-sonnet-20241022
+      max_tokens: 4000
+      temperature: 0.1
+```
+
+The workflow code references `classifier`, `extractor`, `fallback_extractor`—never raw model names.
+
+### Observability: Langfuse or Helicone
+
+You cannot debug what you cannot see. Langfuse captures traces, spans, token counts, costs, user feedback, and eval scores in one place. It integrates with Temporal via a custom propagator so a single workflow execution appears as one trace across all pipe stages.
+
+**What I track per execution:**
+- Total latency (p50, p95, p99)
+- Token usage by model and stage
+- Cost in USD
+- Structured output validation pass/fail
+- Human feedback (thumbs up/down on results)
+- Eval scores against golden set
+
+Alerting: PagerDuty fires when p95 latency exceeds 30 seconds or when validation failure rate exceeds 2% over a 15-minute window.
+
+### Evaluation: Custom Harness + Braintrust
+
+Unit tests for prompts don't exist. You need evals. I maintain a golden set of 500 representative inputs per workflow with expected outputs. Every prompt change runs against this set before merging.
+
+**Eval criteria per stage:**
+- Classifier: accuracy, confusion matrix
+- Extractor: field-level F1, exact match on critical fields (invoice_number, total)
+- Formatter: schema validation pass rate
+- End-to-end: business metric (e.g., "invoices requiring manual review" < 5%)
+
+Braintrust runs these evals in CI and comments on PRs with score deltas. If critical field F1 drops > 1%, the build fails.
+
+**Honest limitation:** Evals measure known cases. They miss novel failure modes. I still do manual error analysis on a random 50 samples weekly. Automation catches regressions; humans catch new failure classes.
+
+---
+
+## Prompt Engineering as Software Engineering
+
+### Version Control Everything
+
+Prompts live in the repo alongside code. Not in a database. Not in a SaaS dashboard. In `prompts/extractor/v2/invoice.md` with a corresponding `prompts/extractor/v2/invoice.test.yaml` for eval cases.
+
+**Directory structure:**
+```
+prompts/
+  classifier/
+    v1/
+      prompt.md
+      test.yaml
+    v2/
+      prompt.md
+      test.yaml
+  extractor/
+    utility/
+      v1/
+        prompt.md
+        test.yaml
+    saas/
+      v1/
+        prompt.md
+        test.yaml
+```
+
+Deployment: CI runs evals on changed prompts. If passes, a Git
