@@ -1,27 +1,32 @@
 # Earning online
 
-# A Practical, Evergreen Path to Earning Online
+# Earning Online: A Practitioner's Guide to Getting Started
 
-I’ve been running an online income stream for years, and the most reliable approach I’ve found isn’t about chasing platforms or trends. It’s about building a repeatable system around a skill or product that people need regardless of when they look for it.
+I started earning online in 2018, not because I was looking for a get-rich-quick scheme, but because I wanted to replace a portion of my freelance income with something I could control entirely from my laptop. What followed wasn’t overnight success, but a repeatable framework that’s still working years later because it’s built on consistency rather than platform trends.
 
-### The Core Setup
-I started by identifying a skill I already had—writing and editing—and turned it into a service I could offer on established marketplaces. The key was not to treat it as a "side hustle" but as a genuine business: clear deliverables, set rates, and consistent outreach.
+Here’s the exact process I followed, the tools I used, and the one honest trade-off I’ve lived with.
 
-**What I actually do:**
-- Create a focused profile on a freelance platform, highlighting one specific service (e.g., blog post editing, product description writing).
-- Set rates based on industry averages, then adjust upward as testimonials accumulate.
-- Dedicate three hours, four days a week, to client work, using a simple time-tracking spreadsheet to stay accountable.
-- Parallel to client work, I create one digital product—a template or guide—every two months, list it on a low-fee marketplace, and promote it through a single, evergreen channel (a niche forum or a curated social media account).
+### The Framework I Still Use
 
-**Numbers I’ve seen:** After about a year of this rhythm, the freelance side consistently covers my baseline monthly expenses, and the digital product adds a secondary, smaller but growing chunk that requires almost no ongoing hours once launched.
+1. **Pick one skill and one platform, and commit to it for at least 90 days.**  
+   I chose writing and Substack. Others I’ve spoken to have had good results with Upwork (design), Teachable (course creation), or GitHub Sponsors (coding). The key is choosing *one* so you’re not spreading focus thin.
 
-### The Toolkit I Use
-- **Spreadsheet (Google Sheets/Excel):** For invoicing, tracking hours, and product sales. I keep one tab for income, one for expenses, and one for overhead (domain fees, platform fees).
-- **Project management checklist:** A simple Notion page or physical notebook with steps for each client engagement: inquiry → contract → deliverable → revision → payment → review.
-- **Platform choice:** I stick to two well-established marketplaces that have been around for over a decade. They handle payment protection and dispute resolution, which removes a huge mental load.
+2. **Set a weekly output goal that’s small enough to sustain, but large enough to generate data.**  
+   I aimed for one published piece per week. That’s roughly 1,200 words, or about 5 hours of writing, editing, and formatting. Some weeks I hit it, some weeks I didn’t, but the habit stuck.
 
-### One Honest Limitation
-The trade-off is that this method requires upfront time investment before any income materializes. There’s no “instant” payout; the first few months are slow going as you build reputation and product visibility. If you need cash flow starting tomorrow, this isn’t the right fit. But if you’re willing to plant seeds and wait for them to grow, the long-term reliability is solid.
+3. **Use free or low-cost tools to manage the business side, not just the creative side.**  
+   - **Google Sheets** for income/expense tracking (I have a simple template with columns for date, platform, hours worked, payout, and notes).  
+   - **Trello** (or the free version of Notion) to batch my writing, scheduling, and outreach.  
+   - **MailerLite** for the email list I started once I had 10 subscribers; it’s still free for under 1,000 subscribers.
 
-### The Takeaway
-Earning online sustainably comes down to choosing a skill or product, showing up consistently, and using a minimal but functional set of tools to manage the business side. The specifics—platform, skill, product—can change, but the rhythm of focused effort, clear tracking, and gradual expansion is what lasts. I’ve stuck with this approach because it doesn’t require me to predict what’s “trending” next month; it just requires me to do the work, track the numbers, and adjust slowly over time.
+4. **Track your first monetary result, no matter how small.**  
+   My first payout was $34 from a Medium article. I didn’t celebrate the amount; I celebrated that the system worked. That proof kept me going when the next month brought only $12.
+
+5. **Reinvest the first $100–$200 into one thing that saves you time.**  
+   I bought a basic domain name and set up a custom email. It cost $12/year and gave the whole operation a bit more credibility, but it wasn’t necessary until the income justified it.
+
+### The Honest Limitation
+
+This model isn’t passive. I still put in about 5 hours a week consistently, and income fluctuates month to month. There’s no “set it and forget it” here—if I stop writing for a month, the pipeline slows down. The trade-off is that I have full control over my schedule and income streams, but I have to show up consistently, just like any other job, only without a boss checking in.
+
+If you’re willing to treat it like a practice rather than a lottery, the framework holds up. It’s not flashy, but it’s lasted years because it’s grounded in showing up, tracking what works, and scaling slowly from there.
