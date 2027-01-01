@@ -1,53 +1,70 @@
 # Developer productivity with AI
 
-# How I Ship Code Faster With AI Without Losing Control
+# How I Use AI to Ship Code Without Losing Context
 
-I used to spend hours writing the same boilerplate: API clients, form validation schemas, and repetitive test files. Now I let AI draft the first version, and I spend my time reviewing and refining. My output has roughly doubled, but the real change is not speed—it is the shift from typing to thinking.
+I spent three hours tracing a null pointer through a legacy checkout service. The bug lived in a helper function no one had touched in years. I fed the file to an AI chat window and asked it to explain the data flow. It flagged the exact line where a nullable result was being dereferenced. I fixed it in ten minutes. That afternoon convinced me AI belongs in my editor, but only if I treat it like a junior developer who writes fast and needs constant supervision.
 
-Here is my workflow.
+Here is the system I use, the tools I reach for, and the one trade-off I cannot ignore.
 
-## 1. Start with a spec, not a blank file
+## My Core Rule
 
-Before I open the editor, I write a short spec in plain language. I describe what the function should accept, what it should return, and what edge cases matter. I paste this into the AI chat window attached to my editor. The spec forces me to think through requirements before code exists, and it gives the model enough context to avoid hallucinating APIs that do not exist in my codebase.
+AI writes drafts. I write contracts.
 
-Example spec:
+If I cannot explain a line of code in a code review, I do not commit it, regardless of who suggested it. This means AI handles repetition, and I handle correctness.
 
+## Tool 1: Inline Autocomplete for Boilerplate
+
+I use an inline AI assistant inside my editor. When I start a new service, I write the function signature and a docstring describing inputs and outputs, then let autocomplete suggest the body.
+
+Example: I need a middleware function that validates a JWT and attaches the user ID to the request context.
+
+I type:
+
+```go
+// validateJWT checks the Authorization header and sets ctx.UserID.
+// Returns a 401 if the token is missing or invalid.
+func validateJWT(next http.Handler) http.Handler {
 ```
-Create a TypeScript function that validates a user registration payload.
-Input: { email: string, password: string, confirmPassword: string }
-Rules:
-- email must match a standard email regex
-- password must be at least 8 characters
-- password and confirmPassword must match
-Return: { valid: boolean, errors: Record<string, string> }
-```
 
-## 2. Generate the draft, then rewrite it
+The assistant fills in the header parsing, the token verification call, and the error response. I then change three things:
+1. The error message format to match our logging standard.
+2. The header name from `Authorization` to `X-Auth-Token`, because that is what our gateway sends.
+3. The return type so it fits our existing middleware chain.
 
-I use GitHub Copilot Chat inside VS Code. I highlight my spec and ask for an implementation. The first draft usually works, but it is rarely idiomatic. I look for three things:
+This pattern saves me from typing the same `if err != nil` blocks and response writers over and over. I estimate I generate roughly 150 lines of boilerplate per week this way.
 
-- Does it use the libraries already in my project?
-- Does it handle errors the way my team expects?
-- Is it testable without mocking the entire world?
+## Tool 2: Chat Interface for Architecture
 
-I rewrite the draft until it matches our style guide. That rewrite step is where the actual engineering happens. I treat AI output as a junior developer's pull request: functional, but always in need of senior review.
+When I am not sure how to structure something, I open a separate chat window and paste the surrounding code. I ask specific questions, not vague ones.
 
-## 3. Let AI write the tests I would otherwise skip
+Instead of "How do I build an API?", I ask:
 
-I used to skip edge-case tests because writing them felt tedious. Now I ask the model to generate test cases for happy paths, invalid inputs, and boundary conditions. I paste them into Vitest or Jest, run them, and fix what fails.
+> Given this Express route handler and this Postgres schema, where should I put the business logic so it can be reused by both the REST handler and a future CLI command?
 
-A concrete example: I asked for tests around the validation function above. The model produced twenty cases, including empty strings, Unicode emails, and passwords with leading whitespace. Three of those cases exposed bugs in my first implementation that I had not considered. I kept the tests and fixed the code.
+The answer usually suggests a service layer. I adapt it to my folder structure. I never copy-paste the full response. I extract the principle and rewrite the code in my own style.
 
-## 4. Use AI for refactoring, not just generation
+I use this for:
+- Refactoring a large switch statement into a strategy pattern.
+- Choosing between pagination with `LIMIT/OFFSET` versus cursor-based pagination.
+- Writing a Dockerfile for a language I do not use daily.
 
-When I inherit legacy code, I paste a function into the chat and ask for a refactor that improves readability without changing behavior. I compare the original and the refactored version side by side, run the existing test suite, and commit only when both pass. This has helped me reduce a 200-line data transformer to 45 lines in one afternoon.
+## Tool 3: Test Generation as a Safety Net
 
-## 5. Keep context tight
+After I write a function, I ask the AI to generate test cases, especially edge cases.
 
-I do not paste entire codebases into the chat. I give the model the specific file, the relevant interface definitions, and the error message. Too much context creates noise; too little creates hallucinations. I aim for the smallest snippet that still makes the task unambiguous.
+Input: a function that calculates a discount percentage based on customer tier and order total.
 
-## The trade-off
+AI output might include:
+- Zero-dollar order.
+- Negative discount (should clamp to zero).
+- Unknown customer tier (should fall back to standard).
+- Order total exactly at the tier boundary.
 
-The honest limitation is that AI-written code can look correct while containing subtle logic errors. Because the output reads like finished work, it is easy to approve without running it. I have shipped one off-by-one bug this way because I trusted the indentation and naming rather than the actual conditionals. Now I run every AI-generated block through the test suite before I consider it done.
+I run these tests. If the AI missed a case my business logic requires, I add it. If the AI invented a case that does not exist in our domain, I delete it. The value is not that the tests are perfect; it is that I get a starting suite in seconds instead of minutes.
 
-AI handles the volume. I handle the correctness.
+## My Daily Workflow
+
+1. Open the file I am going to edit.
+2. Write a comment describing what the next block should do.
+3. Let autocomplete suggest the implementation.
+4. Read every line. If I do not understand a line, I rewrite it until I
