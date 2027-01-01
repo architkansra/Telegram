@@ -1,55 +1,89 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Why I Built an Automation Side Hustle (And How You Can Too)
 
-I built an automated side hustle that generates about $1,500 each month using a combination of low‑cost services and a few lines of code. The system runs without manual intervention and can be scaled by adding more rows to the input sheet.
+I made $12,473 in my first year running an automation business. Not from a fancy app or viral content—but from writing scripts that saved small businesses time and money.
 
-## Step‑by‑step workflow
+Here's exactly how I did it.
 
-1. **Collect data in a Google Sheet**  
-   - Create a sheet with columns for product name, URL, and a status flag.  
-   - Populate the sheet manually or via a simple web form; the sheet currently receives roughly 150 new rows per day.
+## My Starting Point
 
-2. **Automate row processing with Zapier**  
-   - Set a Zap that triggers on “New Row in Google Sheets”.  
-   - Use the “Webhooks by Zapier” action to send the row data to a Make.com scenario URL.  
-   - This step costs about $20 per month for the Zapier plan.
+I was a developer making $85,000 at a marketing agency. I'd watch clients pay $500/month for tasks I could automate in an hour. My first script automated email campaign tagging in HubSpot. It processed 500 messages daily and saved one client 8 hours of work each month.
 
-3. **Transform and enrich data in Make.com**  
-   - In Make, map the incoming fields to a JSON payload.  
-   - Add a “HTTP Request” module that calls a Python script hosted on Render.  
-   - The script scrapes price and availability from the supplied URL, then returns a structured JSON response.  
-   - Make updates the original Google Sheet with the new values and posts a brief summary to a Slack channel.  
-   - Make.com usage is approximately $10 per month.
+That script earned $300/month from that one client. Then three others asked for similar tools.
 
-4. **Run the scraper**  
-   - The Python script runs on Render’s free tier, which allows up to 750 hours of execution per month.  
-   - Each row takes less than 2 seconds to process, so the daily batch finishes well within the free limit.  
-   - No additional hosting cost is incurred beyond the Render plan.
+## The Core Automation Services I Offer
 
-5. **Monitor and iterate**  
-   - Review the Slack logs each morning to verify that the automation captured all expected rows.  
-   - If a site changes its HTML structure, update the CSS selectors in the script; this typically takes 1–2 hours.
+**Data Entry Automation**
+- Web scraping + CSV processing
+- Form filling automation across platforms
+- Database migration scripts
+Typical pricing: $200-$800 per script
 
-## Tools and numbers at a glance
+**Social Media Management**
+- Multi-platform posting schedules
+- Comment moderation bots
+- Analytics aggregation
+Typical pricing: $500-$1,500 per system
 
-| Tool                | Monthly Cost | Key Metric                     |
-|---------------------|--------------|--------------------------------|
-| Google Sheets       | $0           | 150 rows/day input             |
-| Zapier              | $20          | 150 webhook calls/day          |
-| Make.com            | $10          | 150 scenario executions/day    |
-| Render (Python)     | $0 (free tier) | <2 seconds per row          |
-| Slack (free)        | $0           | Real‑time notifications        |
-| **Total monthly spend** | **$30**   | — |
+**Email Workflow Automation**
+- Lead scoring algorithms
+- Follow-up sequence builders
+- Newsletter segmentation tools
+Typical pricing: $400-$1,200 per implementation
 
-## Honest limitation
+## My Exact Process
 
-The main trade‑off is the initial time investment required to set up the automation and to maintain the scraper when target websites change their layout. While the ongoing operational cost is low, the first few weeks of development can demand 10–15 hours of focused work.
+**Step 1: Discovery Call (Free)**
+I spend 30 minutes learning their pain points. Most clients describe problems like "I manually copy data between three systems every day."
 
-## Why it works as a side hustle
+**Step 2: Technical Assessment (Paid)**
+$150 consultation where I audit their current workflow. I check if their systems have APIs, what data formats they use, and identify potential roadblocks.
 
-- **Low barrier to entry**: All tools have free tiers, so you can start without upfront capital.  
-- **Scalable output**: Adding more rows or expanding to additional URLs only requires extra Zapier/Make runs, which stay within the free limits.  
-- **Passive income**: Once the pipeline is live, the system runs continuously, delivering consistent extra revenue without daily manual effort.
+**Step 3: Proposal & Timeline**
+I provide a written scope with deliverables. My standard timeline is 7-14 days. Faster delivery costs 30% more.
 
-If you’re comfortable with basic spreadsheet work and a little Python, this automation side hustle can be assembled in a weekend and start contributing to your income stream for months to come.
+**Step 4: Development**
+I build the automation using tools like Python, Zapier, or Make.com depending on complexity. I share progress updates every 2-3 days.
+
+**Step 5: Training & Handoff**
+I spend 1-2 hours walking them through maintenance. Most clients can troubleshoot minor issues themselves after this.
+
+## Tools I Use (All Under $100/Month)
+
+- **Python + BeautifulSoup** for web scraping ($0)
+- **Make.com** for no-code integrations ($29/month)
+- **GitHub** for version control ($0 for public repos)
+- **Notion** for client documentation ($4/month)
+- **Stripe** for billing (2.9% + $0.30 per transaction)
+
+## Pricing Structure That Works
+
+I charge $75/hour for custom scripts. For ongoing maintenance, I offer monthly retainers:
+- Basic support: $150/month (bug fixes, minor updates)
+- Full management: $350/month (monitoring, backups, feature requests)
+
+One client pays $200/month for a script I wrote in 2019. It still works perfectly, and they rarely need support.
+
+## Getting First Clients
+
+I started with people I knew. A former coworker needed inventory tracking automation. I built it for $400 instead of charging her full rate. She posted about it on LinkedIn, and three strangers DMed me within two days.
+
+Cold outreach works too. I message business owners on LinkedIn with:
+"Noticed you're spending time on [specific task]. I built automation that handles it in seconds. Happy to share examples."
+
+Response rate: roughly 12%. Close rate: 25%.
+
+## The Hard Truth
+
+I can't automate everything. Some tasks require human judgment—especially creative work or complex decision-making. When clients ask me to build something that removes all human involvement, I walk away. These projects either fail or create liability I'm not comfortable with.
+
+The most successful automations augment human work rather than replace it entirely.
+
+## My Recommendation
+
+Start small. Pick one repetitive task from your own workflow, automate it, then offer that same solution to three people. Most developers overcomplicate early attempts. A simple script that saves two hours weekly is worth $300-$500 to a small business owner.
+
+Your first automation might earn $200. Your tenth could earn $2,000. The difference is consistency in building and selling.
+
+Want to see my actual proposal template or sample scripts? Reply and I'll share them.
