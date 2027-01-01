@@ -1,61 +1,43 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Actually Ship
+# How I Run Agent Pipelines to Publish WordPress Posts Without Touching the Keyboard
 
-I've spent the last three years wiring together LLM agents for production workloads—document extraction, code review, customer support triage, and a handful of internal tools that replaced full-time contractors. The pattern that keeps working isn't clever prompting. It's boring pipeline engineering.
+I used to treat content like a factory line: keyword research, outline, draft, edit, upload, schedule. It worked, but it consumed my mornings. Now I run agent pipelines instead.
 
-## The Architecture That Survives Contact With Reality
+An agent pipeline is a sequence of specialized LLM agents that hand off work to each other. Each agent has one job. The output of one becomes the input of the next. For WordPress post work tied to an automated earning system, that means I feed in a seed idea or product URL and get a published, search-optimized post on the other side without writing a sentence myself.
 
-Every pipeline I ship follows the same skeleton:
+## The Pipeline I Actually Use
 
-```
-Input → Classifier → Router → Specialist Agents → Aggregator → Output
-```
+My pipeline runs on n8n for orchestration, connected to the WordPress REST API for publishing. I use two LLM providers—OpenAI’s API and Anthropic’s API—so no single outage kills the system. For long-term context, I store winning outlines and past high-performing posts in Pinecone so later agents can reference what actually converted.
 
-The classifier is a tiny fine-tuned BERT (distilbert-base-uncased, 66M params) that costs $0.0002 per 1K tokens and runs in 12ms on a T4. It handles intent detection and complexity scoring. Anything above 0.7 complexity gets routed to the specialist tier. Below that, a single generalist agent handles it end-to-end.
+Here is the five-agent sequence:
 
-My specialist tier consists of four agents, each with a distinct system prompt, tool set, and temperature setting:
+**Agent 1: Researcher**  
+Input: seed keyword or affiliate product URL.  
+Job: scrape public product details, pull competing review angles, and extract three pain points buyers mention. Output: a structured brief with facts, not fluff.
 
-| Agent | Temperature | Tools | Typical Latency |
-|-------|-------------|-------|-----------------|
-| Extractor | 0.1 | PDF parser, OCR, regex library | 800ms |
-| Validator | 0.0 | Schema checker, rule engine | 200ms |
-| Synthesizer | 0.3 | Vector search, summarizer | 1.2s |
-| Formatter | 0.0 | Jinja2 templates, Markdown cleaner | 150ms |
+**Agent 2: Strategist**  
+Input: Researcher brief.  
+Job: pick a content angle (comparison, tutorial, or listicle), choose a primary keyword and two secondary keywords, and outline the post with H2/H3 headings. Output: an outline with target word count per section.
 
-The aggregator is a deterministic Python function—no LLM involved. It merges outputs, handles conflicts with a precedence rule (Validator > Extractor > Synthesizer), and emits structured JSON.
+**Agent 3: Writer**  
+Input: Strategist outline.  
+Job: draft the full post in Markdown. It writes an introduction that states the problem, body sections that address each pain point with concrete detail, and a conclusion that nudges toward the affiliate link without sounding like an ad. Output: draft Markdown.
 
-## Concrete Numbers From Production
+**Agent 4: Editor**  
+Input: draft Markdown.  
+Job: check for repetitive phrasing, verify that every claim ties back to the Researcher brief, insert internal links to existing posts on the site, and format for WordPress blocks. Output: cleaned Markdown ready for import.
 
-Last month this pipeline processed 847,000 documents. Cost breakdown:
+**Agent 5: Publisher**  
+Input: cleaned Markdown.  
+Job: push the post to WordPress via REST API as a draft, assign the category and tags, set the featured image from a predefined folder, and return the post ID. Output: confirmation and URL.
 
-- Classifier: $12.40
-- Specialist agents (GPT-4o-mini): $340
-- Embedding calls (text-embedding-3-small): $89
-- Infrastructure (ECS Fargate, 2 vCPU/4GB, 40 concurrent): $420
+## What a Run Looks Like
 
-Total: ~$861 for 847K documents. That's $1.02 per 1,000.
+I start by dropping a product URL into a n8n trigger node. The Researcher pulls specs and user complaints. The Strategist decides on a “Product X vs. Product Y” comparison because the data shows buyers are undecided. The Writer produces about 1,800 words. The Editor cuts it to 1,500, adds three internal links, and wraps key phrases in bold. The Publisher creates the draft in WordPress.
 
-Error rate: 2.3% require human review. Most are edge cases the classifier scored 0.68–0.72—right on the boundary. I added a "shadow mode" that logs these for weekly review and retrains the classifier monthly with 500 new labeled examples.
+I review the draft once, hit publish, and move on. A full run costs roughly $0.40 to $0.70 in API tokens depending on length, and takes about four minutes from trigger to WordPress draft.
 
-## The Tooling Choices That Matter
+## One Honest Limitation
 
-**LangGraph** for orchestration. Not because it's trendy—because its checkpointing lets me resume failed runs at the exact node that crashed, and the state schema forces me to define contracts between agents explicitly.
-
-**Pydantic v2** for every agent's input/output schema. The validation errors become my integration tests. If the Extractor emits a field the Validator doesn't expect, the pipeline fails fast at build time, not runtime.
-
-**Redis Streams** for the queue. I tried Kafka, SQS, and RabbitMQ. Redis gives me exactly-once semantics with `XREADGROUP` + consumer groups, sub-millisecond latency, and the stream itself becomes my audit log. One `XRANGE` call reconstructs any document's full journey.
-
-**Observability**: OpenTelemetry traces spanning every agent call, with custom attributes for `agent_name`, `token_count`, `latency_ms`, and `retry_count`. A Grafana dashboard alerts when p95 latency exceeds 3s or error rate tops 1%.
-
-## One Honest Trade-off
-
-The classifier adds 12ms and a moving part that drifts. Six months ago I tried removing it and routing everything to the generalist agent with a longer prompt. Cost dropped 18% (fewer specialist calls), but hallucination rate on complex documents jumped from 0.4% to 3.1%. The classifier pays for itself by keeping the expensive agents focused on what they're good at.
-
-I re-evaluate this quarterly. If GPT-5-mini handles complexity natively, the classifier goes away. Until then, it stays.
-
-## What I'd Build Differently Next Time
-
-I'd invest earlier in a **replay framework**. Right now, debugging a bad output means manually reconstructing the prompt chain from logs. A replay tool that feeds a stored document through the pipeline with instrumented prompts—letting me swap agent versions, temperatures, or tools interactively—would cut incident response from 45 minutes to 5.
-
-The pipeline works. It's boring, measurable, and makes money. That's the only metric that matters.
+The pipeline is only as good as the Researcher’s inputs. If the source page changes structure or the product details are behind a login, the downstream agents hallucinate specifications or invent features. I still have to spot-check factual claims before publishing, especially for technical products where a wrong number destroys trust.
