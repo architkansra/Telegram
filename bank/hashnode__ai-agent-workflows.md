@@ -1,69 +1,53 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Guide to Orchestration
+# Building Reliable AI Agent Workflows: My Step-by-Step Framework
 
-When I first started building AI agents, I treated them like magic black boxes. I’d pass a prompt to a model and hope for the best. It worked for simple chatbots, but it fell apart the moment I needed an agent to actually *do* something—like querying a database, calling an API, and then formatting the result for a user. The breakthrough came when I stopped thinking about "prompts" and started thinking about "workflows."
+I used to treat large language models like a fancy search bar. I’d type a prompt, get an answer, and copy-paste it somewhere else. The moment I tried to chain three or four of those answers together, the system fell apart. Context got lost, steps were skipped, and I spent more time fixing the pipeline than doing the actual work.
 
-An AI agent workflow is essentially a structured sequence of steps where an LLM (Large Language Model) acts as the brain, but a framework handles the logic, state, and tool execution. It’s the difference between asking a human to "look up the weather and email it to me" (which might result in them just talking about the weather) and giving them a checklist: 1. Check API, 2. Parse JSON, 3. Compose email, 4. Send.
+That changed when I stopped thinking about prompts and started thinking about workflows.
 
-Here is how I structure these workflows to ensure they are reliable, debuggable, and actually useful.
+## What an AI agent workflow actually is
 
-### 1. Define the State Machine, Not Just the Prompt
+An AI agent workflow is a directed graph. You have nodes—an LLM call, a tool execution, a database write, a human approval—and edges that decide what happens next based on the output of the previous node. The LLM is not the whole system. It is one component inside a loop that can read, act, observe, and decide whether to continue or stop.
 
-The biggest mistake beginners make is relying on the LLM to remember context across long chains of actions. LLMs have context windows, but they don’t have memory in the traditional sense. You need an external state manager.
+I run mine with three non-negotiable rules:
 
-In my workflows, I use a simple dictionary or a structured object (like a JSON schema) to hold the current state. This state includes:
-*   **Inputs:** What the user provided.
-*   **History:** A log of actions taken and their results.
-*   **Current Step:** Which part of the workflow is active.
-*   **Output:** The final result to be returned.
+1. Every agent loop has a hard iteration cap. I set mine at 10. Without this, a misconfigured tool can burn through an API budget in minutes.
+2. Every tool call has a timeout. I use 3 seconds for lightweight APIs and 15 seconds for browser-based scrapers. Anything longer gets killed and retried once.
+3. Every state change is logged. I write inputs, outputs, and token counts to a table so I can trace exactly where a run went wrong.
 
-By keeping the state external, I can pause execution, debug exactly what happened at step 3, and resume without losing context. If the LLM hallucinates a tool call, I can catch it before it corrupts the next step.
+## The stack I use
 
-### 2. Use a Framework for Orchestration
+I have settled on a small, repeatable stack:
 
-While you can build workflows from scratch using Python and `asyncio`, frameworks like **LangGraph** or **AutoGen** save significant time. I prefer LangGraph for its explicit graph-based structure. It allows me to define nodes (functions that the LLM calls) and edges (the logic that determines what happens next).
+- **Orchestration:** LangChain with LangGraph for stateful graph execution
+- **Vector memory:** Pinecone, with 512-token chunks and 50-token overlap
+- **Glue and triggers:** n8n for webhooks and scheduled jobs
+- **Models:** OpenAI API for structured extraction, Anthropic API for long-form synthesis
+- **Search:** Serper API for web lookups
+- **Storage:** PostgreSQL for structured records, Google Sheets for human-readable logs
 
-For example, a simple customer support agent might have these nodes:
-1.  **Intake:** Classify the user’s intent.
-2.  **Lookup:** Query the knowledge base.
-3.  **Draft:** Generate a response.
-4.  **Review:** Check if the response meets quality criteria.
-5.  **Send:** Deliver the response.
+Temperature settings matter more than people admit. I use `0.2` for extraction and classification tasks where I need deterministic JSON. I use `0.7` for drafting emails or summarizing research where some creativity is useful.
 
-The "Review" node is critical. It acts as a gatekeeper. If the draft is too generic or contains errors, the workflow loops back to "Draft" with feedback. This self-correction loop is what makes agents feel intelligent rather than just automated.
+## A concrete example: lead enrichment
 
-### 3. Tool Definition and Schema Validation
+Here is a workflow I run weekly. It takes a list of company domains and returns enriched profiles with a personalized opening line for outreach.
 
-Agents need tools. But not all tools are created equal. I define tools with strict JSON schemas. This isn’t just for the LLM; it’s for the code that executes the tool.
+**Step 1: Trigger.** A new row lands in a Google Sheet. n8n catches the webhook and passes the domain to the orchestrator.
 
-When an LLM decides to call a tool, it outputs a JSON object. My workflow validates this object against the schema *before* execution. If the LLM forgets a required parameter, the validation fails, and I can send a specific error back to the LLM to correct its output. This reduces the "garbage in, garbage out" problem.
+**Step 2: Search.** The agent queries a search API for the domain plus “about us” and “pricing.” It saves the top three URLs.
 
-For example, a `search_database` tool might require `query` (string) and `limit` (integer). If the LLM outputs `{"query": "shoes", "limit": "ten"}`, the validator catches the type error. The LLM then retries with `{"query": "shoes", "limit": 10}`. This small validation step dramatically increases reliability.
+**Step 3: Scrape.** A headless browser pulls the text from those pages. The text gets chunked and embedded into Pinecone.
 
-### 4. Handling Errors and Timeouts
+**Step 4: Extract.** An LLM queries the vector store and returns structured fields: industry, estimated employee count, tech stack, and recent funding stage. I force JSON output so the next step can parse it reliably.
 
-AI is non-deterministic. Sometimes the API times out. Sometimes the LLM returns malformed JSON. Sometimes the external service is down. A robust workflow must handle these failures gracefully.
+**Step 5: Draft.** A second LLM call writes a two-sentence opening line based on the extracted fields. It references one specific detail from the company’s site so it does not read like a template.
 
-I implement a retry mechanism with exponential backoff. If a tool call fails, the workflow waits a short period, retries, and if it fails again, it logs the error and moves to a fallback path. For example, if the primary knowledge base is down, the agent might fall back to a general web search.
+**Step 6: Write back.** n8n updates the original Google Sheet row and creates a draft in Gmail.
 
-I also set strict timeouts for LLM calls. If an LLM takes more than 10 seconds to generate a response, I kill the request and return a "Processing..." message to the user. This prevents the workflow from hanging indefinitely and keeps the user experience smooth.
+The full run takes about 90 seconds per domain and costs roughly $0.08 in API tokens and search calls.
 
-### 5. Observability and Logging
+## How I build a new workflow
 
-You can’t improve what you can’t measure. I log every step of the workflow: the input prompt, the LLM’s response, the tool calls, and the final output. This data is stored in a structured format (like JSON lines) and sent to a monitoring service.
-
-This allows me to:
-*   **Debug:** See exactly where the workflow broke.
-*   **Analyze:** Identify which tools are most frequently used.
-*   **Optimize:** Reduce costs by identifying redundant LLM calls.
-
-Without observability, you’re flying blind. With it, you can iterate on your workflow with confidence.
-
-### The Trade-off: Complexity vs. Flexibility
-
-The main downside of this approach is complexity. A simple prompt-based bot is easy to write. A graph-based agent workflow requires careful design of nodes, edges, and state management. You need to think about error handling, retries, and validation upfront.
-
-However, the trade-off is worth it. As your agent’s tasks become more complex, the prompt-based approach becomes unmanageable. The workflow approach scales. It allows you to build agents that can handle multi-step reasoning, tool use, and self-correction, making them truly useful in production environments.
-
-Start small. Build a single-node workflow. Then add a second node. Then add error handling. Gradually, you’ll build a system that is not just smart, but reliable.
+1. **Map the graph on paper.** I draw boxes for each action and arrows for each decision point. If I cannot draw it, I cannot code it.
+2. **Write the tools first.** I build each tool as a
