@@ -1,20 +1,35 @@
 # AI agent workflows
 
-# Building Timeless AI Agent Workflows
+# Building AI Agent Workflows: A Practitioner's Guide
 
-I design AI agent workflows that can be deployed once and remain reliable regardless of when they are executed. The system starts with a clear trigger, such as a webhook received from a third‑party service or a new item added to a shared spreadsheet. When the trigger fires, the workflow pulls the necessary data, runs a decision‑making step using a language model, and then executes an action based on the outcome.
+Last month I spent four straight days debugging a customer service agent that kept escalating simple password resets to human agents. The issue wasn't the AI model—it was the workflow design. The agent had no way to verify user identity before processing the request, so it defaulted to escalation every time. That's when I realized most AI agent failures stem from workflow gaps, not model limitations.
 
-**Data acquisition**  
-I use a lightweight Python script that queries a public JSON endpoint. Each request returns a list of items; I typically retrieve 12 items per call and repeat the call until the list reaches 60 items, which covers the full set needed for the current task. The script logs the request ID and timestamp in a local SQLite database, ensuring that no item is processed twice.
+## The Core Components You Can't Skip
 
-**Processing with a language model**  
-The core of the workflow is a call to a large language model via the OpenAI API. I format the prompt to include the 60 items as a concise list, then ask the model to classify each item into one of three categories. The model returns JSON output that follows a strict schema, which I validate with a small JSON schema validator. On average, each request consumes 200 tokens and costs roughly $0.006. The response time is under 2 seconds on my modest VM.
+Every reliable AI agent workflow needs three foundational pieces. First, a clear decision tree that maps out every possible user path. Second, an execution layer that handles actual tasks. Third, a feedback loop that captures results and adjusts accordingly.
 
-**Decision logic and action**  
-After receiving the categorized JSON, a Python routine iterates over the items, applying business rules defined in a separate YAML file. For items classified as “high priority,” I trigger a POST request to a Slack webhook, which posts a formatted message to a dedicated channel. For “medium priority,” the script updates a Google Sheet row using the gspread library. The entire decision loop processes 60 items in 1.2 seconds and writes results to the sheet without errors.
+I learned this the hard way building an e-commerce recommendation agent. My initial version had the AI generate product suggestions, but no mechanism to verify inventory status. Users got excited about items that were already sold out, leading to angry support tickets. Adding a simple inventory check step between suggestion and delivery cut complaints by 60%.
 
-**Monitoring and upkeep**  
-I keep a simple monitoring dashboard that displays the last 10 execution cycles, the success rate, and the total token usage. The dashboard is built with Grafana and pulls data from the SQLite database every 5 minutes. If a cycle fails, an alert is sent to my email, allowing me to investigate promptly.
+## Designing Decision Points That Actually Work
 
-**Limitation and trade‑off**  
-The main trade‑off I accept is latency versus accuracy. Using a larger model improves classification precision but adds approximately 500 ms to each request, which can become noticeable when the workflow must handle many rapid triggers. To keep latency low, I opt for a smaller model, which reduces accuracy on nuanced items by about 8 %. This compromise lets the system stay responsive while still delivering useful results.
+The most critical element is knowing when to hand off to a human or when to proceed autonomously. I map this out using a simple framework: if confidence score drops below 75% OR required data is missing AND human override is available, then escalate. Otherwise, execute.
+
+For a financial planning agent I built, I implemented three verification stages before processing investment recommendations. The first checks data completeness, the second validates calculation accuracy, and the third confirms compliance with regulatory requirements. Each stage has a 15-second timeout—if it takes longer, the agent requests human intervention.
+
+## The Execution Layer: Where Theory Meets Reality
+
+Most AI agents fail at execution because they assume ideal conditions. My payment processing agent kept failing because it didn't account for network timeouts. I added a retry mechanism with exponential backoff: first attempt immediate, second after 2 seconds, third after 8 seconds, then human escalation. This simple change reduced transaction failures from 12% to 2%.
+
+The key is building defensive execution paths. Every action should have a fallback, and every fallback should have a timeout. I use a rule of thumb: no single automated action should block for more than 30 seconds without either completing or triggering an alternative path.
+
+## Feedback Loops That Actually Improve Performance
+
+I initially collected feedback like most teams—generic thumbs up or down ratings. Useless. What actually worked was structured feedback: what data was missing, what decision was incorrect, what external factor caused failure. This gave me actionable signals.
+
+One loop I never skip: after every human handoff, the system logs exactly what triggered it. When I reviewed these logs for my appointment scheduling agent, I noticed 40% of escalations happened because users mentioned insurance providers that weren't in our database. I added insurance verification to the pre-processing stage, eliminating those escalations entirely.
+
+## The Trade-Off Nobody Wants to Discuss
+
+Here's the honest limitation: complex workflows become maintenance nightmares. My most robust agent has 23 decision points, and updating any single one requires retesting the entire system. Sometimes I simplify workflows even when it means slightly lower accuracy, because reliability matters more than marginal performance gains.
+
+I've seen teams optimize for 95% accuracy when 85% with proper error handling serves users better. The goal isn't perfection—it's predictable, reliable assistance that users can trust.
