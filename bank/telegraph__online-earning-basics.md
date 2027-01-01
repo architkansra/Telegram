@@ -1,62 +1,52 @@
 # Online earning basics
 
-# How I Started Earning Online: The Basics That Actually Work
+# Online Earning Basics: What Actually Worked for Me
 
-My first online payment was $12.47. It arrived in my PayPal account after I transcribed a ten-minute interview about urban gardening. I had spent ninety minutes on the audio, which meant my hourly rate was roughly $8.31. It was not much, but it proved the system worked: someone paid me for a digital task I completed from my kitchen table.
+I made my first $17 online by writing a 400-word product description for a pet supply store. I was sitting at my kitchen table, and the payment hit my PayPal account three days later. That small deposit changed how I viewed work, because it proved I could earn without a boss or a physical office.
 
-Over the next few years, I tested four baseline ways to earn online. Here is how each one works, what I charged, and where the traps are.
+Since then, I have built a mix of income streams that together replace a full-time salary. Below is the practical breakdown I wish I had when I started.
 
-## 1. Freelance Services
+## The three models I use
 
-I started on Upwork and Fiverr offering basic writing and data entry. On Fiverr, I listed gigs at $5, $15, and $25 depending on word count and turnaround. My first client paid $15 for a 500-word product description. On Upwork, I bid on fixed-price jobs ranging from $20 to $80.
+I do not rely on one source. I split my time across three models so a slow month in one area does not break the budget.
 
-The concrete steps I followed:
+**Freelance services**
+I sell writing and editing on Upwork and directly to small business owners. When I started, I charged $25 per hour. Now my baseline rate is $50 per hour, and I cap my client work at 15 hours per week so I have time for other projects.
 
-- Created a profile with three samples, even if they were unpaid practice pieces.
-- Set my initial rate 20 percent below the market average to get the first five reviews.
-- Delivered every job 24 hours before the deadline.
-- Asked every client for a review immediately after delivery.
+**Digital products**
+I write short guides and templates and sell them on Gumroad. A typical product sells for $12 to $25. I create one product every six to eight weeks and promote it through an email list.
 
-Once I had ten reviews, I raised my base rate by 30 percent and stopped accepting jobs under $40.
+**Affiliate links**
+I include affiliate links in my guides and newsletter. When someone clicks and buys, I earn a commission, usually between 10 and 30 percent of the sale. I only link to tools I actually pay for myself.
 
-## 2. User Testing
+## Tools and what they cost
 
-Companies pay people to record their screens and voices while navigating a website or app. I signed up for UserTesting and TryMyUI. A standard test pays $10 for about 20 minutes of work. Some tests pay $30 or $60 if they require a live conversation with a researcher.
+I keep my overhead low. Here is the stack I use and the monthly cost for each:
 
-My routine was simple:
+- **PayPal and Stripe:** For receiving client payments. No monthly fee; they take a percentage per transaction.
+- **Gumroad:** For hosting digital products. Free to start; they take a cut of each sale.
+- **MailerLite:** For my email newsletter. Free up to 1,000 subscribers, then about $10 per month.
+- **Canva:** For simple graphics and PDF covers. Free version works; I pay roughly $13 per month for the pro version.
+- **Google Docs:** For writing and sharing drafts with clients. Free.
 
-- Installed the screen recorder on my laptop and plugged in an external microphone.
-- Took the unpaid qualification test on each platform.
-- Checked for available tests every morning before starting other work.
-- Spoke clearly through the whole session so the audio did not get rejected.
+Total fixed costs: roughly $23 per month once I passed the free-tier limits.
 
-The catch is that tests do not appear on demand. Some weeks I qualified for six tests; other weeks I qualified for none.
+## My first 30 days, step by step
 
-## 3. Microtasks and Surveys
+If I were starting over today, this is the exact sequence I would follow.
 
-Amazon Mechanical Turk and Prolific offer small tasks: labeling images, transcribing short clips, answering academic surveys. I focused on Prolific because the studies pay a minimum hourly rate and reject fewer submissions.
+**Week 1: Pick one skill and one platform**
+Choose a skill you already use in daily life—writing, data entry, graphic design, social media scheduling, or basic bookkeeping. Create one profile on a freelance marketplace. Fill out every section, upload three samples (even if they are unpaid practice projects), and set a starting rate 20 percent below what you think you are worth.
 
-Typical earnings:
+**Week 2: Send five pitches per day**
+Do not wait for clients to find you. Search for job posts that match your skill, read them fully, and send a short message that references a specific detail from the post. Attach one relevant sample. Keep each pitch under 100 words.
 
-- Short surveys: $0.50 to $2.00, taking 5 to 15 minutes.
-- Longer studies: $6.00 to $12.00, taking 20 to 40 minutes.
+**Week 3: Deliver and ask for a review**
+When you finish a job, deliver early if possible. After the client confirms the work is good, ask them to leave a public review. One strong review makes the next five pitches much easier.
 
-I withdrew earnings to PayPal once I hit the $5 minimum. The work is repetitive, and you must pass attention checks or the researcher can reject your submission without pay.
+**Week 4: Build a simple offer outside the platform**
+Create one digital product or a fixed-price service package. For example, instead of charging by the hour for blog posts, offer a “four blog posts per month” package for a flat fee. List it on Gumroad or your own site and link to it from your freelance profile.
 
-## 4. Affiliate Links
+## The honest limitation
 
-I added Amazon Associate links to a simple blog I ran about home office equipment. When someone clicked my link and bought within the tracking window, I earned a commission between 1 and 10 percent depending on the product category.
-
-My first month generated $1.47. My best month reached $89.00. The process:
-
-- Wrote one honest review per week for products I actually owned.
-- Included the affiliate link naturally in the text.
-- Shared the post on one social platform where I already had followers.
-
-This method takes the longest to produce income because you need traffic before commissions appear.
-
-## The Tools I Use
-
-- **PayPal** and **Wise**: for receiving payments from clients and platforms.
-- **Grammarly**: free tier, to catch typos before submitting work.
-- **Toggl Track**: to time tasks so I know
+Online income is lumpy. Some months I earn $2,000, and others
