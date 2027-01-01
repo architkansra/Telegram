@@ -1,57 +1,58 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Loop I Trust
+# Building Stable AI Agent Workflows: A Step-by-Step Framework
 
-The first agent I built looped forever because I forgot to add a stop condition. It kept searching the web, summarizing results, and searching again until I killed the process. That taught me the core rule: an agent workflow is not a chatbot with extra steps. It is a deterministic harness around a non-deterministic model.
+I once built an agent that burned through $47 in API fees before I realized it was stuck in a loop. It kept calling the same search tool, rewriting the same paragraph, and ignoring every stop condition I had written. The fix was not a smarter model. It was a stricter workflow.
 
-Here is how I build them, the stack I use, and where they break.
+AI agents are powerful because they can reason, act, and correct themselves. But without guardrails, they become expensive black boxes. Over the last few projects, I have settled on a repeatable pattern for building agent workflows that stay predictable, observable, and cheap enough to run in production.
 
-## The loop I run
+Here is the framework I use.
 
-Every agent I deploy follows the same four-node cycle:
+## What I mean by an agent workflow
 
-1. **Plan** — The model outputs structured JSON describing the next action and its arguments.
-2. **Act** — A separate executor runs that action: an API call, a database query, or a shell command.
-3. **Observe** — The raw result is appended to the conversation history.
-4. **Reflect** — The model reads the result and decides whether the task is complete or requires another cycle.
+An agent workflow is a loop where a large language model decides which tool to call, executes that tool, observes the result, and repeats until a goal is met. The model is the brain. The tools are the hands. The workflow is the skeleton that keeps them from flailing.
 
-I enforce a hard cap of six iterations. If the agent has not finished by then, it returns whatever partial result it has and flags the task for human review. Without that cap, a single misjudgment can burn through dollars of API tokens in minutes.
+The components I always include:
 
-## The stack
+- **Goal schema**: A strict JSON structure defining what "done" looks like.
+- **Tool set**: Three to five specific functions the agent can call. More than five and the model starts hallucinating parameters.
+- **Memory**: Short-term context for the current turn, plus long-term storage for facts it needs to remember across runs.
+- **Guardrails**: Maximum iteration count, timeout per tool call, and a human-in-the-loop checkpoint for destructive actions.
+- **Observability**: A log of every prompt, tool call, and token spent.
 
-I keep the stack small so I can debug it at 2 a.m.
+## My default stack
 
-- **Python** for orchestration
-- **LangGraph** for state management and conditional edges between nodes
-- **OpenAI or Anthropic API** for the model layer
-- **Tavily or Serper** for web search actions
-- **SQLite** for short-term memory and run history
-- **Docker** to isolate the executor so a bad shell command cannot touch my host machine
+I build most of these in Python because the tooling is mature and the community examples are easy to adapt. My typical stack looks like this:
 
-I do not give the agent direct database write access. It can propose a write, but a separate service executes it after schema validation. That one boundary has prevented more incidents than any prompt engineering trick.
+- **Orchestration**: LangGraph or CrewAI for defining nodes and edges. LangGraph gives me explicit control over state; CrewAI is faster when I need role-based agents (researcher, writer, reviewer) without wiring every edge by hand.
+- **LLM**: A model with strong function-calling support. I usually start with GPT-4 or Claude 3 Opus for complex reasoning, then switch to a smaller, cheaper model for simple extraction tasks once the prompt is stable.
+- **Vector memory**: Pinecone or Weaviate for long-term facts. I store summarized conversation turns and user preferences there, keyed by user ID.
+- **Task queue**: Redis or RabbitMQ if the agent needs to run asynchronously. Synchronous HTTP requests time out too often when a tool calls an external API.
+- **Logging**: LangSmith or custom Structlog output. I need to replay any failed run exactly as it happened.
 
-## A concrete example
+## The workflow I follow
 
-I built a research assistant that answers questions about private documentation. The workflow looks like this:
+### Step 1: Define the output schema first
 
-- **Input:** User question
-- **Plan:** Search internal docs, search public web, or answer directly
-- **Act:** Run the selected search tool
-- **Observe:** Return top three snippets with URLs
-- **Reflect:** Are the snippets sufficient? If yes, draft the answer. If no, run one more targeted search.
+Before I write a single tool, I write the JSON schema the agent must return. If the goal is to write a research brief, the schema might look like this:
 
-A typical run costs about $0.08 to $0.15 in tokens and completes in under 20 seconds. For complex questions requiring four or five tool calls, the cost can reach $0.40. I track every run in SQLite so I can replay failed traces later.
+```json
+{
+  "topic": "string",
+  "sources": [{"url": "string", "title": "string"}],
+  "summary": "string (max 800 words)",
+  "confidence_score": "number between 0 and 1",
+  "needs_human_review": "boolean"
+}
+```
 
-## Error handling
+The agent is not allowed to finish until it produces valid JSON matching this schema. I validate it with Pydantic in Python. If the model returns invalid JSON, I retry up to two times before escalating to a human.
 
-Models hallucinate tool arguments. They pass strings where integers are expected, or they invent API endpoints that do not exist. I wrap every action in a try/except block and feed the error message back into the observe step. The agent gets one chance to self-correct. If it fails twice on the same action, the workflow aborts and returns a structured error payload instead of guessing again.
+### Step 2: Limit the tool set
 
-I also added a human-in-the-loop gate for any action that sends data outside my network. The agent proposes the request; I approve or reject it before execution. That gate slows things down by roughly 30 seconds per protected action, but it is the reason I can sleep while the agent runs overnight.
+I give the agent exactly four tools for most jobs:
 
-## The honest limitation
-
-Agent workflows are non-deterministic by design. Give the same input twice and you may get two different traces, different tool orders, and different final answers. That makes them unsuitable for tasks where exact reproducibility matters, such as financial calculations or legal compliance checks. I use agents for exploration, synthesis, and drafting. I use deterministic code for anything that must produce identical output every time.
-
-## What I would do differently next time
-
-If I were starting over, I would spend more time
+1. `search_web(query)` — returns top three results with snippets.
+2. `fetch_page(url)` — returns cleaned text, max 4000 tokens.
+3. `save_to_database(record)` — writes to Postgres.
+4. `ask
