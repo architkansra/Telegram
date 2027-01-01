@@ -2,45 +2,69 @@
 
 # Automation Side Hustles: What I Actually Build and Charge For
 
-The first automation I sold was a 20-minute Zapier flow that copied Typeform entries into a Google Sheet and sent a Slack notification. I charged $150. It took me two hours total, including the client back-and-forth.
+I sell small business automations on the side. Not courses, not an agency with employees. Just me, a laptop, and a handful of connected tools. Most clients pay me once to build the workflow and a smaller monthly fee to keep it running.
 
-That was years ago, and the math still works. Businesses pay to remove repetitive manual work, and you do not need a computer science degree to deliver it. I run these as side projects alongside full-time work, usually five to ten hours per week. Here is how I structure it, what I charge, and where it breaks down.
+## The services that actually pay
 
-## The automations I build most often
+I stick to repeatable, boring problems. The money is in the mundane.
 
-I do not invent new categories. I solve boring, high-frequency problems:
+- **Lead enrichment:** A new row appears in a Google Sheet, the automation finds a contact email, adds the lead to a CRM, and pings Slack.
+- **Invoice parsing:** A PDF arrives in Gmail, the text gets extracted, line items are pushed to accounting software, and the client gets a confirmation email.
+- **Content repurposing:** An RSS feed updates, a summary is generated, and the post goes to LinkedIn and X.
+- **Abandoned cart recovery:** A checkout is started but not completed, and after twenty-four hours the customer gets a personalized email with a discount code.
 
-- **Lead intake:** Form submission → CRM record → Slack alert → calendar invite.
-- **Invoice matching:** Email attachment → spreadsheet row → QuickBooks or Xero entry → payment reminder.
-- **Content cross-posting:** RSS feed or Notion database → LinkedIn, X, and Threads drafts (with human approval before publishing).
-- **Customer support triage:** Support email → sentiment tag → assigned Trello card → canned response draft.
-- **Data sync:** Airtable base ↔ Google Sheets ↔ Shopify order list, so inventory and pricing stay consistent without manual CSV exports.
-
-The common thread is moving data between two apps that do not talk to each other natively, or adding a rule-based step that a human was doing by hand.
+Each of these solves a task someone was doing manually for an hour a week. That hour is what they pay to get back.
 
 ## My stack
 
-I keep the toolbox small. Learning a new platform for every client is a margin killer.
+I do not code everything from scratch. I glue existing tools together.
 
-- **Make.com** for complex, multi-step workflows with filters and iterators. Cheaper than Zapier at higher task volumes.
-- **Zapier** for quick proofs of concept or when the client already pays for it and wants admin access.
-- **Google Apps Script** when I need a free, lightweight trigger inside Google Workspace.
-- **Airtable** as the lightweight database layer for clients who outgrew spreadsheets but do not want SQL.
-- **Pipedream** for code-heavy steps (Node.js or Python) inside a visual workflow.
-- **Loom** for handoff videos. I record a 3-minute walkthrough so the client can self-serve instead of emailing me questions.
+- **Make.com** or **Zapier** for the workflow logic
+- **Airtable** or **Google Sheets** as the lightweight database
+- **Gmail** and **SendGrid** for email triggers and delivery
+- **Puppeteer** or **Playwright** when I need to scrape a website that has no API
+- **Stripe** for invoicing clients
 
-## How I find work
+For a typical lead-enrichment build, the flow looks like this:
 
-I do not bid on generic automation marketplaces where race-to-the-bottom pricing is the norm. My clients come from three places:
+1. Watch a Google Sheet for new rows.
+2. Send the domain name to an email-finder API.
+3. Create a record in Airtable if an email is found.
+4. Send a Slack message to the sales channel.
 
-1. **Former coworkers and LinkedIn connections.** I post once every few months about a specific problem I solved, not a generic "I automate things" announcement. Example: "I just built a flow that saves a marketing team four hours a week syncing event registrations to Mailchimp. Open to one more client this quarter."
-2. **Niche Slack and Discord communities.** I search for keywords like "manually copy," "export CSV," and "copy-paste." When someone complains about a repetitive task, I ask if they have tried automating it.
-3. **Referrals from one happy client.** One automation usually leads to three more requests from the same company once they see what is possible.
+I can build that in an afternoon.
 
-## Pricing and scope
+## Pricing
 
-I price by outcome, not by hour, but I track hours internally so I know if a project went sideways.
+I charge a flat build fee plus a monthly maintenance retainer.
 
-- **Flat project fee:** $300 to $1,200 per automation, depending on app count and complexity. A two-app Zapier flow is on the low end. A four-app Make scenario with error handling and Airtable logic is on the high end.
-- **Optional maintenance retainer:** $150 to $400 per month. Covers monitoring, fixing broken connections when an API changes, and minor tweaks. About 40 percent of clients take this.
-- **Hourly
+- Simple two-step automation: $300 to $600 build, $40 to $80 per month
+- Multi-app workflow with scraping: $800 to $1,500 build, $100 to $200 per month
+- Custom Python script hosted on a VPS: $1,000+, $100+ per month
+
+The monthly fee covers API cost overruns, broken connections when a third-party changes its interface, and minor tweaks. Without it, I spend my weekends fixing things for free.
+
+## How I find clients
+
+I do not advertise on broad freelance marketplaces anymore. The race to the bottom there is real. Instead, I pick one niche—say, independent insurance agents or landscaping companies—and message twenty owners a week with a specific observation.
+
+Example message: "I noticed your contact form submits to a spreadsheet, but nobody gets alerted when a new lead comes in. I built a version of that for another agent last month. It takes fifteen minutes to set up."
+
+One client out of twenty usually replies. One out of five replies usually hires me.
+
+## A real build I did last month
+
+A client manually copied event registrations from Typeform into Mailchimp, then tagged people based on which event they chose. It took them forty-five minutes every Monday.
+
+I replaced that with:
+
+- Typeform webhook triggers Make.com
+- Make.com looks up the event name in an Airtable base
+- Make.com adds the subscriber to the correct Mailchimp audience with the correct tag
+- Make.com sends a Slack notification to the client
+
+Build time: three hours. Fee: $550. Retainer: $60 per month.
+
+## The honest limitation
+
+This is
