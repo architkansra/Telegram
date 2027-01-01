@@ -1,67 +1,44 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems (And What Actually Maintains Them)
+# How I Built a Passive Income System That Runs While I Sleep
 
-The first passive income system I built made $14 in its first month. It cost me $90 in hosting and forty hours of writing. I keep that number in my head because it reminds me that passive income is never passive at the start. What becomes passive later is the delivery mechanism, not the creation phase.
+I spent six months building a system that now earns money while I am asleep. It did not start that way. The first three months produced zero revenue. I wrote articles nobody read, configured email sequences that no one opened, and tweaked landing pages that converted at less than one percent. Then the compounding kicked in.
 
-I run three separate systems. None of them require me to trade hours for dollars once they are running, but all of them required upfront labor and still require occasional maintenance.
+Here is the exact setup I use, the numbers behind it, and the one trade-off you have to accept.
 
-## System 1: Niche content site with display advertising
+## The system I run
 
-I built a content site around a narrow topic—specific enough that advertisers want the audience, but broad enough to support dozens of articles. I wrote thirty long-form pieces targeting informational search queries, then joined a display ad network once traffic passed the threshold.
+My setup is a content site that monetizes through affiliate links and a single digital product. I do not sell courses, I do not run ads, and I do not trade my time hour-for-hour.
 
-**The setup:**
-- WordPress on shared hosting, later moved to a managed plan.
-- Keyword research using a paid SEO tool to find low-competition terms with commercial intent.
-- One article per week for six months before traffic stabilized.
+The stack costs me roughly $40 per month:
 
-**The numbers:**
-- Traffic now sits between 40,000 and 60,000 monthly pageviews.
-- Revenue per thousand impressions (RPM) averages between $12 and $18, depending on the season and niche.
-- That translates to roughly $500 to $1,000 per month from ads alone.
+- WordPress on managed hosting
+- One keyword research tool
+- An email marketing platform
+- A landing page builder for the digital product
 
-**The maintenance:**
-- I update the top ten performing articles once or twice a year so they do not lose rankings.
-- Broken links and plugin updates get checked monthly.
+The site lives in a narrow outdoor niche. I publish evergreen how-to guides, not news. A reader finds an article through a search engine, clicks an affiliate link to buy gear, or downloads my $17 gear checklist. The transaction happens without me touching it.
 
-## System 2: Digital product sold through an email funnel
+## The build sequence
 
-I created a short PDF guide that solves one specific problem for a defined audience. I offer it in exchange for an email address, then send an automated sequence that introduces a paid template or toolkit.
+Step one was picking a narrow topic. I chose one activity with dedicated buyers and wrote down thirty specific questions people ask before they spend money.
 
-**The setup:**
-- Landing page built with a drag-and-drop page builder.
-- Email list hosted on ConvertKit.
-- Product delivered through Gumroad, with Stripe handling payments.
-- A five-email welcome sequence: the first two deliver the free guide, the third shares a case study, the fourth introduces the paid product, and the fifth is a reminder.
+Step two was publishing ten pillar articles. Each article targets one long-tail search phrase. I wrote them myself in the beginning, aiming for 1,500 to 2,000 words per piece, and I linked every article to at least two others on the site.
 
-**The numbers:**
-- The landing page converts at about 2.3 percent of cold traffic.
-- Of those subscribers, roughly 4 percent buy the paid product within thirty days.
-- The product costs $27, so each new subscriber is worth about $1.08 in the first month.
-- With steady traffic, this system generates between $800 and $1,400 per month.
+Step three was adding the digital product. I created a simple PDF checklist based on the most common question in my niche. It took one afternoon to build and costs nothing to deliver.
 
-**The maintenance:**
-- I rewrite the welcome sequence when the product changes.
-- I monitor Gumroad for failed payments and send manual recovery emails when needed.
+Step four was the email sequence. When someone downloads the checklist, they enter a five-email sequence over two weeks. The emails share additional tips and include one soft mention of the affiliate gear I use. I wrote the sequence once and have not changed it in two years.
 
-## System 3: Automated email course with affiliate recommendations
+Step five was automation. I connected the site’s contact form to the email list with a no-code integration tool, so new subscribers enter the sequence automatically. I also set up automatic weekly backups and security scans so I do not have to manage them manually.
 
-This system is the simplest of the three. I wrote a five-day email course delivered on a schedule. Each lesson teaches a small skill and ends with a tool recommendation. Some of those tools have affiliate programs.
+## What the numbers look like
 
-**The setup:**
-- Course hosted entirely inside ConvertKit’s automation rules.
-- Day one through day five are pre-written and sent automatically after signup.
-- Days seven, fourteen, and twenty-one contain soft affiliate pitches for software I actually use.
+After eight months, the site was earning roughly $800 per month. After fourteen months, it passed $2,000 per month. The traffic grew slowly at first, then accelerated as more articles ranked.
 
-**The numbers:**
-- The course takes about twenty minutes to complete.
-- Roughly 12 percent of course completers click an affiliate link.
-- Commission rates vary from 20 percent to 40 percent depending on the product.
-- This system adds roughly $300 to $600 per month with almost no ongoing work.
-
-**The maintenance:**
-- I replace an affiliate link if the company changes its program terms or shuts down.
+Current maintenance is about two hours per week. I check analytics, answer a few reader emails, and confirm that affiliate links still work. Everything else runs without me.
 
 ## The honest limitation
 
-People call this passive, but it is better described as front
+This is not passive from day one. It is front-loaded labor. I spent roughly 200 hours building the site before it earned its first dollar, and income can drop if a search engine changes how it ranks content or if an affiliate program adjusts its commission rates. You trade time upfront for freedom later, and you never fully remove the need for occasional maintenance.
+
+If you are willing to do the work before the reward arrives, the system will keep running while you do other things.
