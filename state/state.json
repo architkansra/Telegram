@@ -82,13 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "China proposes law to curb runaway AI models, raising hope of US safety pact - The Guardian",
+    "topic": "burnley vs sheffield united",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode",
-      "devto",
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -199,7 +197,8 @@
     "officer-passing-orders-using-ai-is-responsible-for-legality-": 1798822080.6747324,
     "amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai-tech-info": 1798824569.4569361,
     "adani-group-plans-2-5-trillion-nuclear-bet-100-bn-for-ai-dat": 1798824802.8972187,
-    "china-proposes-law-to-curb-runaway-ai-models-raising-hope-of": 1798825166.260416
+    "china-proposes-law-to-curb-runaway-ai-models-raising-hope-of": 1798825166.260416,
+    "burnley-vs-sheffield-united": 1798825348.1538675
   },
   "warmup": {
     "last_run": "2027-01-01 17:10",

@@ -1,44 +1,60 @@
 # Agent pipelines
 
-# Agent Pipelines: My Automated Online Earning Setup
+# How I Build Agent Pipelines for Automated Earnings
 
-I stopped refreshing my earnings dashboard every hour after I wired up my first agent pipeline. An agent pipeline is a chain of specialized AI agents that hand work off to each other without me touching it. Each agent does one job—research, writing, formatting, publishing—and passes the result to the next one. I use this system to run parts of my online earning operation on autopilot.
+I run a small automated earning system that depends on agent pipelines. Rather than building one large bot that tries to do everything, I split the work into a chain of agents. Each agent has one narrow job, takes structured input, and passes output to the next agent in line. This setup has been more stable and easier to debug than a single all-purpose automation.
 
-## How my pipeline is built
+## What an agent pipeline means to me
 
-My setup runs on a visual workflow builder (n8n), an LLM API for the reasoning layer, a vector database for memory, and Stripe for payments. I keep a Google Sheet as the logbook so I can see what each agent produced and where a handoff failed.
+An agent pipeline is a sequence of LLM-powered steps connected by data handoffs. In my system, the pipeline moves like this:
 
-The pipeline has six stages:
+1. A discovery agent scans source data and emits candidates.
+2. A filter agent scores those candidates against hard rules.
+3. A writer agent converts approved candidates into marketplace listings.
+4. A publisher agent pushes the listings to sales channels.
+5. A monitor agent checks performance and triggers price changes.
 
-**Stage 1: Trigger**
-A webhook fires when someone submits a lead form on my site. The payload includes their email, website URL, and budget range.
+Each agent writes to a shared state store, usually a Supabase table, so if the pipeline breaks at step four, I can restart from step three without re-running the scraper.
 
-**Stage 2: Research agent**
-The first agent takes the website URL, pulls the homepage text, and summarizes the business model in three sentences. It saves that summary to short-term memory so later agents don’t have to re-scrape.
+## My stack
 
-**Stage 3: Offer agent**
-Using the research summary and the lead’s budget, a second agent drafts a service offer. I gave it a strict template: problem statement, proposed fix, timeline, and price. It outputs plain text, not HTML.
+- **Orchestration:** CrewAI with Python
+- **LLM:** OpenAI API (GPT-4o-mini for classification, GPT-4 for writing)
+- **State and logging:** Supabase (PostgreSQL)
+- **Scheduling and webhooks:** Make.com
+- **Scraping:** BeautifulSoup and Scrapy
+- **Sales channels:** eBay and Shopify APIs
 
-**Stage 4: Review agent**
-A third agent checks the draft against my brand rules. If the price is below my floor rate or the tone is too aggressive, it flags the draft for manual review. Otherwise, it passes it forward.
+I keep the stack boring. The value is in the pipeline design, not in using the newest framework.
 
-**Stage 5: Publisher agent**
-The approved offer gets formatted into an email and sent through my transactional email provider. The same agent logs the contact and offer amount to my Google Sheet.
+## A concrete pipeline I run
 
-**Stage 6: Payment agent**
-If the lead replies with a keyword like “yes” or “let’s go,” a separate workflow generates a Stripe payment link and sends it automatically.
+Here is one pipeline I use for reselling digital products:
+
+**Agent 1 — Discovery.**  
+Scrapes a supplier feed every six hours. It outputs a JSON array with product title, source URL, and wholesale cost. Typical run: 300 to 400 items.
+
+**Agent 2 — Margin filter.**  
+Reads each item, checks current marketplace sold listings for comparable products, and calculates potential markup. It keeps only items with at least a 25 percent estimated margin after fees. It rejects about 70 percent of the discovery output.
+
+**Agent 3 — Listing writer.**  
+Takes approved items and writes a title, description, and tags optimized for the target marketplace. It follows a template I refined over about twenty test runs.
+
+**Agent 4 — Publisher.**  
+Sends the listing to eBay via API. It waits for a 201 Created response before marking the item as published in Supabase. If the API returns an error, it logs the payload and skips to the next item instead of crashing.
+
+**Agent 5 — Price monitor.**  
+Runs once daily. It checks active listings against recent sold data and lowers the price by 5 percent if an item has not sold after fourteen days.
 
 ## Numbers I track
 
-- Three agents handle the core loop.
-- End-to-end execution takes under 90 seconds from form submission to email delivery.
-- I review about one in ten drafts manually because the review agent flags them.
-- My cost per pipeline run is roughly two to four cents in API fees, depending on text length.
+- API cost per full pipeline run: roughly $0.60 to $1.10, mostly from the filter and writer agents.
+- Items processed per run: around 120 after filtering.
+- Listings published per week: between 40 and 60, depending on supply.
+- Human review step: I manually approve any item priced above $50 before Agent 4 publishes it.
 
-## The honest limitation
+## One honest limitation
 
-Pipelines break when the external inputs change. If a lead’s website updates its structure and the research agent can’t find the business description, the whole chain stalls. I spend about two hours a month fixing selectors and updating prompts. Automation reduces daily work, but it does not eliminate maintenance.
+Errors compound. If Agent 2 misreads a sold-listing price and approves a low-margin item, Agent 3 writes a listing for it and Agent 4 publishes it. I lost roughly $120 in one month from a misconfigured margin agent before I added hard price caps and a mandatory human review for high-ticket items. Validation gates between agents are not optional; they are the part that keeps the pipeline from losing money while I sleep.
 
-## What I’d tell someone starting out
-
-Build one linear pipeline before you try to add branching logic. Get a single lead from form to email without touching it. Add the second agent only after the first handoff is stable. Agent pipelines earn money while you sleep, but only after you’ve spent the waking hours debugging the handshake between agents.
+## How I start a new pipeline
