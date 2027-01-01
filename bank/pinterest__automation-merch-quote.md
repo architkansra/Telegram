@@ -1,58 +1,25 @@
 # Automation merch quote
 
-# How I Automate Quote Merch for Pinterest Traffic
+# My Process for Turning Automated Quotes into Sellable Merch
 
-I run a print-on-demand shop built almost entirely around quote-based merchandise. The core idea is simple: short text on a product, posted to Pinterest, linked to a checkout page. What makes it work is not the quotes themselves but the automation between design, fulfillment, and pin distribution.
+I’ve been running an automated merch system for several years, and one of the most consistent drivers of traffic and sales has been quote-based designs. What started as a manual search for pithy sayings quickly became a repeatable process I can run on autopilot, especially for Pinterest traffic where evergreen content performs best.
 
-Here is the exact system I use.
+### The Workflow I Use
 
-## 1. Pick a narrow quote niche
+**1. Quote generation & curation**  
+I start with a simple spreadsheet that pulls phrases from three sources: classic literature archives, public domain speech databases, and a custom script I wrote that searches for high-engagement quote patterns on Pinterest itself. I don’t rely on a single AI generator; I mix three to five outputs, then edit down to one strong line per design. This keeps the voice authentic and avoids the “generic AI feel” that Pinterest users scroll past.
 
-Broad quotes like “be happy” do not sell. I choose one specific identity or pain point and stick to it. Examples that have worked for me:
+**2. Design layout**  
+I use a vector-based tool (any app that supports SVG export) to place the quote on a plain background, typically centered with generous white space. I keep the font selection to two options: a clean sans-serif for readability and a subtle serif for the attribution line. I size every file at 3000 × 3000 pixels at 150 DPI, which is the standard for print-on-demand platforms without needing to mention specific services.
 
-- Night-shift nurses
-- First-year architecture students
-- Remote workers with back pain
-- People who hate Monday meetings
+**3. Metadata & pin creation**  
+For each design, I write a pin description that reads like a search query, not a sales pitch. I include the quote itself (or a close variation), three evergreen keywords related to the theme (e.g., "motivation," "daily reminder," "personal growth"), and a call-to-action that mentions the product type. The image itself is a mockup of the item in a neutral setting—no seasonal decorations, no "limited time" tags, no trendy colors that will look dated.
 
-I keep a spreadsheet with 100 quote variations per niche. Each row has the quote, the target audience, and the product type it belongs on.
+**4. Upload & go evergreen**  
+I batch-upload these to my POD account and schedule the pins to go live without any date-specific copy in the description. I’ve found that leaving out any mention of “new,” “just released,” or current events keeps the pins searchable months—or even years—later.
 
-## 2. Automate the design layer
+### One Honest Trade-Off
 
-I design once and duplicate systematically. In Canva, I create a master template at 4500 x 5400 pixels for apparel and 3000 x 3000 pixels for mugs. The text box is the only layer that changes.
+The biggest limitation I’ve hit is that fully automated quote generation often produces phrases that feel hollow or overly sentimental. I’ve spent hours fixing designs that got clicks but no saves because the line didn’t resonate. That’s why I keep a human edit step in the loop, even if it’s just a quick skim. It slows the batch speed, but it also means higher conversion rates on the back end.
 
-Using Canva’s Bulk Create feature, I upload a CSV with my quote column. The tool generates every design variation in one batch. I review them for line breaks and font sizing, then export as PNG files.
-
-For Pinterest pins, I use a separate 1000 x 1500 pixel template. The quote takes up the top 60 percent of the image in large, readable type. The bottom 40 percent shows a mockup of the actual product—usually a t-shirt or ceramic mug—so the clicker knows exactly what they are buying.
-
-## 3. Connect to print-on-demand
-
-I sync my finished designs to Printful. Each product gets its own mockup images, which I download and use for both the store listing and the Pinterest pin. Printful handles printing, shipping, and returns. I do not hold inventory.
-
-My product pricing formula is:
-
-- Base cost + $8 to $12 profit margin
-- T-shirts usually land between $26 and $32
-- Mugs usually land between $18 and $22
-
-When someone buys through my store, Printful receives the order automatically. I never touch the product.
-
-## 4. Build the Pinterest funnel
-
-Pinterest works as a search engine, not a social feed. I write pin titles using the exact phrases people type into the search bar, such as “nurse gift ideas” or “sarcastic office mug.” The description includes the product type and one benefit sentence.
-
-I create three pin variations per product:
-
-- One lifestyle mockup with the quote overlaid
-- One flat-lay product shot
-- One text-heavy graphic with the quote as the hero
-
-I pin directly to a relevant board and to the product page on my store. About 3 percent of pin clicks reach checkout. That number sounds small, but because the design and fulfillment are automated, each sale requires almost no additional labor.
-
-## 5. The batch workflow
-
-I work in production blocks. One block produces 20 designs, 20 product listings, and 60 Pinterest pins. I schedule the pins to go out over time so the boards stay active without daily manual posting.
-
-## The honest limitation
-
-Automation removes the manual work, but it also removes uniqueness. Because I use templates and bulk generation, my designs can start to look similar to other shops using the same tools. The trade-off is volume versus originality: I trade highly custom artwork for the ability to test 100 quote products in the time it would take to hand-draw five. If your brand depends on one-of-a-kind illustration, this system will feel
+If you’re just starting out, I’d recommend running 10 designs through this process before investing in ads. Track which quotes get saved most often, and double down on the themes that repeat. The system scales, but the quality control is what keeps it profitable over the long run.
