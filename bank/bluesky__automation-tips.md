@@ -1,21 +1,19 @@
 # Automation tips
 
-# My Automation Setup for Selling Digital Products
+# My Automation Rules for Online Earnings
 
-I run a small digital-products business where the money arrives while I’m asleep. The system is built on four connected pieces: a checkout page, a spreadsheet, an automation platform, and an email sequence. I set it up over two weekends, and it has processed roughly 40 sales a month without me clicking “send” on a single invoice.
+I automate the boring parts of my online earnings, not the selling. The system handles invoices, delivery, and follow-up sequences while I handle product decisions and customer issues.
 
-Here is the exact flow.
+Here is the exact setup I use:
 
-**Step 1: Capture the sale.**  
-A customer buys a $29 template through Gumroad. Gumroad sends a webhook to Make.com (formerly Integromat). Make logs the buyer’s email, the product, and the timestamp into a Google Sheet row. I use the sheet as a backup in case the email delivery fails.
+1. **Map the manual process first.** I write down every click I make when a customer buys. If I do it more than five times a month, it gets automated. If I do it once, I leave it alone.
 
-**Step 2: Deltainstant delivery.**  
-Make triggers ConvertKit to send the download link immediately. The email is plain text, no design, subject line: “Your download.” That email has a 94 percent open rate because it arrives exactly when the buyer expects it.
+2. **Use two tools maximum.** I connect Gumroad to Google Sheets through Make.com. One scenario creates a row when a sale completes. Another scenario sends a welcome email through ConvertKit when that row appears. I do not chain five apps together. More apps means more break points.
 
-**Step 3: Follow up without being annoying.**  
-Three days later, ConvertKit sends a short note asking if they opened the file. Seven days after that, it suggests a related $79 template. I wrote those emails once. They go out automatically to every new buyer.
+3. **Set one alert per automation.** I use email notifications for failures. If a scenario stops running, I get an alert. I do not check dashboards daily. I check when the alert arrives.
 
-**Step 4: Watch the errors.**  
-Every Sunday morning I spend about twenty minutes scanning the Make scenario history. If a webhook failed, I resend the data manually. That is the only regular maintenance the system needs.
+4. **Keep a manual override.** Every automated step has a manual backup. If the email sequence fails, I copy the template and send it myself. If the delivery link breaks, I upload the file manually. Automation should never lock me out of my own business.
 
-The honest trade-off is fragility. When Gumroad or ConvertKit changes an API field, the chain breaks and customers stop receiving their downloads. I have to fix it by hand, usually while people are emailing me asking where their purchase is. Automation saves time, but it does not remove the need to pay attention.
+5. **Review the error log regularly.** I look at failed runs and fix the cause, not just the symptom. A failed payment usually means a card issue, not a broken workflow.
+
+One honest limitation: automation saves time, but it hides customer conversations. When emails send automatically, I hear fewer complaints and fewer compliments. I trade direct feedback for speed, so I schedule manual check-ins with buyers to make sure I do not lose touch with what they actually want.
