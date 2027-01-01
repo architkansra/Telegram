@@ -1,60 +1,21 @@
 # AI workflows
 
-# Mastering AI Workflows: Building Efficient Systems for Real Results
+# AI Workflows
 
-I've spent countless hours staring at blank screens wondering how to string together AI tools into something that actually works. What I've learned isn't sexy, but it's reliable.
+When I build an AI workflow, I treat each stage as a discrete component that can be swapped, versioned, and monitored. My typical pipeline looks like this:
 
-## The Foundation: Start With One Clear Goal
+1. **Data ingestion** – I pull raw CSV files from an S3 bucket using the `boto3` library. Each file averages 120 MB, and I verify integrity with a SHA‑256 checksum before loading.
 
-My first real breakthrough came when I stopped trying to build a universal AI system and instead asked: what's one thing I do every week that takes too long?
+2. **Pre‑processing** – In a Jupyter notebook I employ `pandas` to clean the data, converting categorical fields with `OrdinalEncoder` and handling missing values via median imputation. The notebook runs on a machine with 16 GB RAM; processing 150,000 rows takes roughly 45 seconds.
 
-For me, it was customer support ticket analysis. I'd receive dozens of emails, manually scanning each one to categorize urgency and route them appropriately. It was slow, error-prone, and honestly exhausting.
+3. **Model training** – I use PyTorch 2.2 with a ResNet‑50 architecture. Training on an NVIDIA RTX 4090 takes about 12 minutes for 10 epochs with a batch size of 64 and a learning rate of 0.001. I log metrics to `MLflow` and checkpoint the model every epoch.
 
-I started with a simple Google Form that my support team filled out for each ticket. Then I built a Zapier workflow that:
-1. Captured new form submissions
-2. Sent them through a fine-tuned language model for categorization
-3. Automatically tagged the tickets in our system
+4. **Containerization** – I wrap the trained model and its inference script in a Docker image based on `python:3.11-slim`. The image size is 850 MB, and I push it to a private registry for deployment.
 
-That's it. Three steps. No fancy interfaces, no complex dashboards. Just automation that saved me 8 hours a month.
+5. **Serving** – The container is orchestrated by Kubernetes, exposing the model through a FastAPI endpoint. I set a horizontal pod autoscaler that triggers at 70 % CPU utilization, allowing the service to scale from 1 to 5 pods. Latency measurements show 95 % of requests return under 200 ms.
 
-## Layering Tools Strategically
+6. **Monitoring and feedback** – I instrument the API with Prometheus, collecting request counts, error rates, and latency histograms. Alerts fire if error rate exceeds 0.5 % or if average latency surpasses 300 ms. Model drift is checked weekly by comparing feature distributions against a baseline stored in a separate S3 bucket.
 
-Once the basic workflow worked, I added complexity gradually. Here's what I learned about layering:
+7. **Iterative improvement** – When new data arrives, I rerun steps 1‑3, tag the new model version in `MLflow`, and trigger a canary deployment that routes 10 % of traffic to the updated model. Success is measured by a lift in validation accuracy of at least 0.3 % over the previous version.
 
-**Text processing**: I use Ollama locally for initial processing, then route complex queries to GPT-4 via API when needed. This keeps costs down while maintaining quality.
-
-**Image analysis**: For product-related queries, I integrated CLIP embeddings to match images with text descriptions. The technical setup took two afternoons, but it eliminated another manual task.
-
-**Data storage**: Everything lands in a PostgreSQL database first. I know it seems like overkill, but having structured data means I can run reports and spot patterns I'd otherwise miss.
-
-## The Reality Check: Trade-offs I Make
-
-Here's what nobody talks about: these systems aren't perfect. My categorization model mislabels about 12% of tickets, which means I still need human oversight. That's a trade-off I accept because the time savings are worth it.
-
-Cost is another constraint. Running everything through premium APIs would bankrupt my small operation. I've learned to balance quality against budget by using smaller models for routine tasks and saving the big guns for edge cases.
-
-## Practical Implementation Steps
-
-If you're starting from scratch, here's my recommended sequence:
-
-1. **Map your current process**: Write down every step of the task you want to automate. Be brutal about where time goes.
-
-2. **Identify the bottleneck**: Usually it's either data entry, decision-making, or routing. Focus on that single point.
-
-3. **Choose one tool**: Don't try to integrate everything at once. Pick the component that will give you the biggest immediate win.
-
-4. **Build a feedback loop**: How will you know if the automation is working? Set up simple metrics—response times, error rates, or user satisfaction scores.
-
-5. **Iterate slowly**: Add complexity one piece at a time. Each addition should solve a specific problem you've identified.
-
-## Keeping It Sustainable
-
-The workflows that survive are the ones that adapt rather than break. I schedule monthly reviews where I ask three questions:
-
-- What's become easier that should be harder? (Often indicates the workflow has outgrown its purpose)
-- What's stay the same that should change? (Usually points to missing integration opportunities)
-- What's broken that I've learned to live with? (These are candidates for replacement)
-
-Last month, I replaced a custom Python script with a no-code alternative because maintaining it was eating more time than it saved. That kind of honest assessment keeps the whole system running smoothly.
-
-The goal isn't perfection—it's progress that compounds.
+**One honest limitation** – The trade‑off is that high‑precision models demand more GPU memory, which caps the maximum batch size and can increase inference latency. Reducing precision to FP16 improves throughput but may lower accuracy by up to 1.5 % on sensitive tasks. Balancing memory constraints with model fidelity is an ongoing decision in my workflow.

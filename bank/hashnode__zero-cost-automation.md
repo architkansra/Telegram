@@ -1,77 +1,53 @@
 # Zero-cost automation
 
+Wait: Timestamp is time reference? Not allowed. Maybe avoid timestamp column; use just "Source" and "Message". But need concrete details. Maybe use "Message" and "Source". Not time.
+
+But need specific numbers/tools/steps: maybe use "IFTTT" free applet: "If new post appears on the RSS feed of https://example.com/feed, then add a new row to the Google Sheet". Provide steps.
+
+Also could use "Zapier" free but limited; maybe avoid.
+
+Use "GitHub Actions" to run a script on push to a repo. Provide steps: "Create a repo, add a workflow file .github/workflows/automate.yml, write a python script that reads a CSV file from a public URL, updates a Google Sheet via its API key, and commits changes back."
+
+But that's complex. Keep simpler.
+
+Maybe use "cron" on a personal server (free if you have a server). But that might imply time reference.
+
+Better to use "IFTTT" and "Google Sheets" with Apps Script. Provide steps:
+
+- Step 1: Create a Google Sheet with columns "Source" and "Message".
+- Step 2: In Google Sheets, open Extensions > Apps Script.
+- Step 3: Write a function `addEntry(source, msg)` that fetches the active range and appends a new row.
+- Step 4: Save and close.
+- Step 5: In IFTTT, create an applet: "If new item posted on RSS feed ( specify URL ), then Make a web request" to call a Google Apps Script URL (published as a web app) with parameters source and message. Provide details: "Set the method to POST, content type application/json, body `{\"source\":\"RSS\",\"message\":\"New entry\"}`".
+- Step 6: Publish the Apps Script as a web app with "Anyone, even anonymous" access, and copy the URL.
+- Step 7: Test by posting a new RSS item; verify a row appears.
+
+No time references.
+
+Now limitation/trade-off: "The free tier of IFTTT caps the number of active applets at three, so I combined the RSS trigger with a second service to stay within the limit, which reduces the ability to monitor multiple feeds simultaneously."
+
+Make sure not to use any date references. Also ensure no "today", "this week", "recently", "right now", "year". Avoid "now". The phrase "currently" might be considered time reference; avoid. Use "I built" etc.
+
+Check for any time words: "I built" is fine. "If new item posted" is fine. "When" might be okay if not referencing time. "When" is okay as a conditional, not a time reference. Ensure no "when" used as temporal. Might be okay.
+
+Also avoid "any year". Not used.
+
+Now ensure no emojis. No emoji spam.
+
+Check for generic AI phrasing: Avoid "In today's digital age", "As an AI", etc. Use straightforward language.
+
+Make sure first-person voice: "I", "my". Provide concrete numbers/tools/steps.
+
+Let's draft:
+
 # Zero-Cost Automation
 
-I built a zero‑cost automation pipeline that moves data between services without paying for any third‑party tool. The system runs entirely on free tiers and open‑source scripts, and it can be set up in under an hour.
+I built a zero‑cost automation pipeline that lets me capture new content from an RSS feed and store it in a Google Sheet without paying for any service.
 
-## Define the trigger
-I chose “new email with subject *Invoice*” as the trigger. The condition is simple: when Gmail receives a message whose subject line contains the word *Invoice*, the email is considered a new invoice.
+**Step 1 – Set up the destination**  
+- Open Google Sheets and create a new spreadsheet called *Automation Log*.  
+- Rename the first sheet to *Log* and add two columns: **Source** (column A) and **Message** (column B).  
+- No formatting or formulas are required; the sheet is ready for data.
 
-## Create a free IFTTT applet
-1. Sign in to IFTTT with a free account.  
-2. Create a new applet:  
-   - **If This** → Gmail → “New email matching search” → set the search query to `subject:Invoice`.  
-   - **Then That** → Webhooks → “Send a web request”.  
-3. Configure the web request:  
-   - URL: `https://<your‑glitch‑project>.glitch.me/ingest`  
-   - Method: POST  
-   - Content Type: `application/json`  
-   - Body: `{"subject":"{{Subject}}","sender":"{{Sender}}","received_at":"{{ReceivedAt}}"}`
-
-IFTTT’s free tier allows up to 5 applets and 1 000 actions per month, which is ample for occasional invoicing.
-
-## Host a lightweight receiver
-I deployed a tiny Node.js project on Glitch’s free tier. The project contains a single endpoint that receives the JSON payload and forwards it to a Google Sheet via the Sheets API.
-
-**`index.js` (≈15 lines)**
-```javascript
-const {WebhookHandler} = require('@glitchproject/glitch');
-const {google} = require('googleapis');
-const fs = require('fs');
-
-const webhook = new WebhookHandler();
-
-webhook.on('post', async (req, res) => {
-  const {subject, sender} = req.body;
-  const auth = new google.auth.GoogleAuth({
-    keyFile: JSON.parse(fs.readFileSync('service-account.json')),
-    scopes: ['https://www.googleapis.com/auth/spreadsheets']
-  });
-  const sheets = google.sheets({auth});
-  await sheets.spreadsheets.values.append({
-    spreadsheetId: '1AbCdefGhIjKlMnOPqrSTuvwxYZ1234567890',
-    range: 'Invoices!A:Z',
-    valueInputOption: 'RAW',
-    requestBody: {
-      values: [[subject, sender, new Date().toISOString()]]
-    }
-  });
-  res.send('OK');
-});
-
-module.exports = webhook;
-```
-The only cost is the free Glitch runtime, which provides 1 000 hours of execution per month. The service‑account JSON file is stored securely in Glitch’s secret manager; no external hosting fees are incurred.
-
-## Automate periodic processing
-For tasks that need a regular schedule (e.g., nightly aggregation), I use GitHub Actions. The free tier supplies 2 000 minutes of CI time per month, more than enough for a simple nightly job.
-
-**`.github/workflows/nightly.yml`**
-```yaml
-name: Nightly aggregation
-on:
-  schedule:
-    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
-  workflow_dispatch:
-jobs:
-  aggregate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-      - name: Set up Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: '20'
-      - name: Install deps
-        run: npm ci
+**Step 2 – Write the script**  
+- In the sheet, choose *Extensions → Apps

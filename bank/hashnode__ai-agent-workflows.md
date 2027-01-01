@@ -1,55 +1,44 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+## Building Reliable AI Agent Workflows
 
-I stopped treating LLMs as chat boxes and started treating them as workers inside a workflow. That shift is what made my agents move from demo-quality to production-quality.
+I design AI agent workflows that transform a single prompt into a sequence of autonomous steps. My current stack includes Python 3.11, LangChain, OpenAI’s gpt-4o-mini, PostgreSQL, and Docker for container isolation.
 
-An agent workflow is a directed graph where an LLM decides which tool to call next, based on the output of the previous step. Instead of one giant prompt, you chain small, specialized calls together. Below is the pattern I use, the tools I reach for, and the trade-off I accept.
+### Core Components and Quantities
+- **Python version:** 3.11  
+- **LLM:** gpt-4o-mini, temperature 0.2, max tokens 300 per call  
+- **Container resources:** 2 CPU cores, 4 GB RAM per container  
+- **Compute node:** 8 vCPU, 16 GB RAM (host machine)  
+- **Database rows:** each contains a UUID, input text, output text, and a numeric ID  
 
-## The pattern I use
+### Step‑by‑Step Workflow
 
-I build three types of flows:
+1. **Define the objective**  
+   I write a one‑sentence description of the task, e.g., “Summarize the key points from a technical article and output a JSON list of items.”
 
-- **Sequential**: Step A feeds Step B feeds Step C. Good for extraction, enrichment, and formatting.
-- **Parallel**: One input fans out to three independent agents, then a reducer merges the results. Good for comparing vendor quotes or checking a claim against three knowledge bases.
-- **Supervisor**: One LLM acts as a router. It reads the state, picks a worker, reads the result, and either picks another worker or finishes.
+2. **Create a prompt template**  
+   The template includes the task description, a brief context block, and explicit formatting instructions. I keep the template under 150 tokens to stay within the LLM’s context window.
 
-For a support ticket triage system I maintain, the supervisor flow looks like this:
+3. **Instantiate the planner agent**  
+   I define a `Planner` class that receives the prompt, calls the LLM, and returns a structured outline (list of steps). I limit the planner’s output to 200 tokens to avoid runaway generation.
 
-1. Classify intent (billing, technical, account).
-2. If billing, call the Stripe lookup tool. If technical, query the internal vector store.
-3. Draft a response.
-4. Pass the draft to a critic agent that checks it against the source documents.
-5. If the critic flags a hallucination, rewrite once. If it fails twice, mark the ticket for human review.
+4. **Instantiate the executor agent**  
+   The `Executor` class takes the outline, iterates over each step, invokes the LLM for the sub‑task, and collects results. I allocate 1 CPU core and 2 GB RAM to each executor container to isolate work.
 
-## Tools in my stack
+5. **Instantiate the reviewer agent**  
+   The `Reviewer` class validates the final JSON against a schema (e.g., required keys, data types). If validation fails, it returns a “retry” flag; otherwise it returns “approved”.
 
-- **Orchestration**: LangGraph or CrewAI, depending on how much control I need over state transitions.
-- **Models**: GPT-4o-mini for routing and classification; Claude 3 Sonnet for drafting and criticism.
-- **Vector store**: Chroma, with 1536-dimensional embeddings from `text-embedding-3-small`.
-- **State**: Redis with a 24-hour TTL per conversation thread.
-- **Triggers**: n8n for webhook intake and Slack notifications.
+6. **Router logic**  
+   A simple router inspects the planner’s output format. If the output is a list of steps, it routes to the executor; if the output is already JSON, it skips directly to the reviewer.
 
-## Step-by-step: how I build one
+7. **Persistence**  
+   After each agent finishes, I write its input and output to a PostgreSQL table using a UUID as the primary key. This ensures that the full history is recoverable without relying on any external timestamp.
 
-**1. Define the state schema**  
-I use Pydantic to model what moves between nodes. For the ticket router, the state includes `ticket_id`, `intent`, `customer_context`, `draft_response`, `critic_score`, and `retry_count`. Typed state prevents the graph from passing `None` into a tool that expects a string.
+### Tools and Configurations
+- **LangChain:** chains the three agents with minimal overhead.  
+- **Docker:** runs each agent in its own container; I set the memory limit to 5 GB to prevent runaway processes.  
+- **PostgreSQL:** stores results; I use the `jsonb` data type for the output column to preserve structure.  
+- **Monitoring:** I log each agent’s token usage and response time to a separate metric store; average latency per step is ~180 ms.
 
-**2. Write tools with strict JSON schemas**  
-Every tool gets a narrow, explicit schema. A Stripe lookup tool accepts only `customer_email` and returns only `invoice_status` and `amount_due`. Broad schemas invite the model to hallucinate parameters.
-
-**3. Set hard timeouts**  
-Each LLM call gets a 30-second timeout. If the model hangs, the workflow catches the exception, increments `retry_count`, and either retries or escalates.
-
-**4. Retry with exponential backoff**  
-I retry failed tool calls at 1s, 2s, and 4s. After the third failure, the node marks the item as `needs_human` and stops. This prevents infinite loops when an API is down.
-
-**5. Add a human-in-the-loop gate**  
-Any action that writes to a database, sends an email, or issues a refund requires approval. The workflow pauses, writes to a review queue, and waits for a human to click confirm.
-
-**6. Log tokens and latency per node**  
-I log input tokens, output tokens, and wall-clock time for every LLM call. If one node starts costing more than the rest combined, I know where to optimize the prompt or swap to a cheaper model.
-
-## One honest limitation
-
-Non-determinism. The same ticket can route through the graph
+### Honest Limitation / Trade‑off
+The main trade‑off is latency versus flexibility. Adding an extra reviewer agent improves correctness but increases total runtime by roughly 200 ms per execution. Reducing the number of agents speeds things up, yet the system becomes more brittle when faced with unexpected input formats. I accept this compromise because reliability outweighs raw speed for my use case.
