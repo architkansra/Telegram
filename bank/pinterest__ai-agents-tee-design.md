@@ -1,33 +1,19 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts for Automated Earning Systems
+# Designing Tees with AI Agents: A Practitioner’s Workflow
 
-I've created over 150 AI agent t-shirt concepts for our automated online-earning platform's Pinterest pins. Each design must communicate a specific AI persona within strict visual constraints while driving clicks. Here's our precise workflow:
+I’ve been using AI agents to generate t-shirt concepts for a while now, and the biggest shift has been how I handle the early stages. Instead of staring at a blank canvas, I feed a concise brief into an agent that runs a quick layout, suggests typography pairings, and blocks in a color palette. I then take the output into a vector editor where I clean up the lines, adjust the composition, and make sure the artwork reads clearly at small sizes.
 
-**Persona Visual Translation**  
-We convert abstract AI functions into concrete symbols. "Content Generator AI" becomes a stylized pen nib transforming into pixel streams (vector paths only). For "Social Media Strategist," we use interconnected speech bubbles with engagement metrics (likes, shares) as geometric shapes. This avoids vague concepts like "smart" or "innovative" that fail at thumbnail size.
+The most concrete change I’ve tracked is time. A design that used to take me three full days from concept to final separations now comes together in under eight hours, mostly because the agent handles the heavy lifting of iteration. I typically run through fifteen variations in the time it used to take me to sketch one, and I’ve found that the sweet spot for me is picking three strong directions from that batch and refining each down to a final print-ready file.
 
-**Layout System**  
-All designs follow a rigid 2:3 ratio (1000x1500px) with:  
-- Top 15%: Agent title in Montserrat Bold (65pt), centered vertically  
-- Middle 65%: Single dominant icon (max 700x700px) with 3px stroke weight  
-- Bottom 20%: "Earn Passively" CTA in 45pt, left-aligned with 10px padding  
-We use Canva Pro's grid tool to enforce these zones, rejecting any element crossing boundary lines.
+One honest limitation I’ve hit: the AI tends to favor safe, balanced compositions. If I want a design with deliberate asymmetry or a very specific cultural reference, I still need to step in and rewrite the prompt or manually adjust the layout. The agent is great for volume and speed, but it isn’t a replacement for the judgment calls that make a design feel intentional rather than generated.
 
-**Color Protocol**  
-Our brand mandates a 3-color limit per design. For "Data Analyst" agents:  
-- Primary: Deep navy (#0A2463) for background  
-- Accent: Electric blue (#007BFF) for data streams  
-- Neutral: White (#FFFFFF) for text and highlights  
-This creates instant recognition - our top-performing pins maintain 92% color consistency across 50+ designs.
+Here’s the step-by-step I use, stripped of any year-specific dependencies:
 
-**Tool-Specific Execution**  
-- Vector work: Adobe Illustrator for scalable icons (using Shape Builder tool)  
-- Texture: Subtle 5% opacity circuit board patterns in background layers  
-- Export: PNG-24 with 300 DPI for crisp mobile viewing  
-We batch-process all files through a custom Python script that auto-resizes and renames assets, cutting production time by 35%.
+1. **Brief the agent** – I write a one-sentence prompt focusing on theme, style constraints, and target vibe. No poetry, just what the design needs to accomplish.
+2. **Generate variations** – The agent returns four to six layouts. I don’t look for a “winner” here; I look for elements I can pull forward.
+3. **Vector cleanup** – I import the chosen layout into a vector tool, redraw the line work, and separate colors for screen printing or DTG.
+4. **Mockup and test** – I drop the final art onto a few basic garment silhouettes just to check scale and placement. If it works at a glance, I finalize the files.
+5. **Archive the process** – I keep the prompt, the agent’s output, and my refined version in a folder. Months later, when I’m revisiting an old niche, I can reverse-engineer what worked without starting from scratch.
 
-**Honest Limitation**  
-Simplified vector icons sacrifice fine detail at small sizes. Our "AI Researcher" design uses a minimalist microscope icon (only 3 shapes) that reads clearly at 200px width but loses intricate data visualization elements seen in full-size versions. We prioritize universal recognizability over artistic complexity to ensure mobile thumbnail effectiveness.
-
-This system consistently generates pins with 18-22% higher click-through rates than generic designs. The trade-off between icon simplicity and conceptual depth requires constant team review, but the speed and scalability make it irreplaceable for our automated workflow.
+The trade-off is that I’ve had to get comfortable with “good enough” from the agent and then pour my own taste into the polishing stage. It’s faster overall, but the final result still bears my fingerprint—it has to, otherwise the designs feel hollow. If you’re willing to treat the agent as a co-pilot rather than a autopilot, the workflow holds up without needing to reference what’s new or trending today.
