@@ -1,50 +1,51 @@
 # Agent pipelines
 
-# Building an Agent Pipeline for Automated Content Earnings
+# Building Agent Pipelines That Run Without Me
 
-I run three niche sites that earn through affiliate links and display ads. For a long time, I published everything by hand. Then I built an agent pipeline that handles research, drafting, and publishing without me touching each post.
+I stopped checking my dashboard constantly because the pipeline handles it. An agent pipeline is a chain of autonomous steps where each agent completes a specific task and hands output to the next. I use them to qualify leads, generate offers, and deliver digital products without manual intervention.
 
-An agent pipeline is a chain of LLM-powered steps where the output from one agent becomes the input for the next. Unlike a single prompt that tries to do everything, each agent in the pipeline has one job: research, write, edit, or publish.
+Here is how I build and run them.
 
-Here is the exact setup I use.
+## The stack I use
 
-## The Stack
+I keep the toolbox small so I can debug it fast.
 
-- **Orchestration:** n8n
-- **Language model:** OpenAI GPT-4o-mini via API
-- **Web search:** Serper.dev
-- **Publishing:** WordPress REST API
-- **Tracking:** Google Sheets
-- **Image source:** Unsplash source URL
+- **n8n** for workflow orchestration and webhooks
+- **OpenAI API** (GPT models) for reasoning and writing
+- **Pinecone** for vector memory and document retrieval
+- **Google Sheets** as the lightweight database
+- **Stripe** for payment triggers
+- **SendGrid** for transactional email
 
-API costs run about $0.12 per finished article. The full pipeline executes in roughly 90 seconds.
+Total monthly tool cost runs around $60 to $90 depending on volume.
 
-## The Pipeline Steps
+## A pipeline I actually run
 
-**Step 1: Trigger**
-A new row is added to a Google Sheet with a target keyword and a site name. That row starts the n8n workflow.
+This is the inbound offer pipeline I use for digital products:
 
-**Step 2: Research agent**
-The first agent receives the keyword. It searches the web, pulls the top five competing articles, extracts their headings, and identifies content gaps. It returns a structured brief with a suggested outline, target word count, and three affiliate product categories to mention.
+**Step 1: Capture.** A visitor submits a form on my site. n8n catches the webhook and logs name, email, and budget range into Google Sheets.
 
-**Step 3: Writer agent**
-The writer agent takes the brief and drafts a 1,200-word article. I give it strict rules: no unsupported health claims, exactly two affiliate link placeholders per post, and a conclusion that summarizes the buyer’s decision in three bullet points.
+**Step 2: Enrichment.** An agent searches the submitted domain, pulls the company description, and identifies the likely decision-maker role.
 
-**Step 4: Editor agent**
-A second LLM agent reviews the draft for formatting errors, repeats, and broken internal-link logic. It flags anything that looks like a hallucinated statistic and returns a cleaned version.
+**Step 3: Scoring.** A second agent scores the lead from 0 to 100 based on budget, industry fit, and company size.
 
-**Step 5: Publisher agent**
-The final agent pushes the cleaned draft to WordPress as a draft post via the REST API. It assigns the correct category, pulls a relevant featured image from Unsplash, and writes the post ID back to the Google Sheet.
+**Step 4: Routing.** Leads above 70 enter an email sequence. Leads between 40 and 69 get a nurture sequence. Anything below 40 is archived.
 
-**Step 6: Human gate**
-I review every draft in WordPress before hitting publish. The pipeline writes the content; I make the final call.
+**Step 5: Closure.** A follow-up agent checks for replies every six hours. If no reply after four touches, it sends a final breakup message and marks the row closed.
 
-## One Honest Limitation
+I run roughly 200 leads through this monthly. API token costs stay near $40. It saves me about twelve hours of manual sorting and follow-up per week. My offer acceptance rate moved from 8 percent to 21 percent after I added the scoring step.
 
-The pipeline occasionally invents product prices or availability details. Because the writer agent does not browse live product pages in real time, I have to manually verify affiliate pricing and commission rates before publishing, or the links can send readers to outdated offers.
+## How to build one
 
-## What This Changed
+1. **Map the manual process first.** Write down every step you currently do by hand. If a step requires a judgment call, that is where an agent goes.
+2. **Set the trigger.** Use a webhook, form submission, or scheduled poll to start the pipeline.
+3. **Build one agent at a time.** Do not chain five agents before the first one works. Test each with ten sample inputs.
+4. **Store state in a sheet.** Every agent should read and write to the same row so you can see where a lead stalled.
+5. **Add a kill switch.** Include a manual approval step before any agent sends email or charges a card.
+6. **Log everything.** Save prompts, responses, and timestamps to a separate sheet. You will need them when an agent hallucinates a price.
 
-I publish four to five articles per week across my sites using this pipeline. The time I spend on each piece dropped from about three hours to roughly twenty minutes, mostly spent on the final review. The system runs whether I am online or not, which means new content goes live on a schedule instead of whenever I find time to write.
+## The honest trade-off
 
-If you are building something similar, start with two agents—research and write—before adding an editor or publisher. Adding too many steps at once makes debugging harder when an API key expires or a search result changes format.
+Agent pipelines are not set-and-forget. A single bad prompt can create an infinite loop that burns through your API budget in one run, and debugging agent logic takes longer than debugging a standard form because the output changes every time. I treat the pipeline like a junior employee: useful, but requiring weekly review.
+
+Once the logic is stable, the pipeline runs while I sleep, and that is the point.

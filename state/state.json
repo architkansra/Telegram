@@ -82,11 +82,11 @@
   "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "kamal yojana online registration form check status",
+    "topic": "U.P. CM forms panel to probe use of AI in teacher exam papers - The Hindu",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -193,7 +193,8 @@
     "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362,
     "why-2027-could-be-the-year-consumers-delegate-to-ai-forbes": 1798818045.5053313,
     "southampton-vs-cardiff-city": 1798818208.152005,
-    "kamal-yojana-online-registration-form-check-status": 1798818545.2740018
+    "kamal-yojana-online-registration-form-check-status": 1798818545.2740018,
+    "u-p-cm-forms-panel-to-probe-use-of-ai-in-teacher-exam-papers": 1798818781.1346414
   },
   "warmup": {
     "last_run": "2027-01-01 15:11",
