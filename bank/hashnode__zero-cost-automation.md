@@ -1,60 +1,98 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Free-Tier Stack That Runs Itself
+# Zero-Cost Automation for Online Earnings
 
-I used to spend forty minutes every weekend copying numbers from one dashboard into a spreadsheet, then emailing the file to three people. I wrote a Python script that does the same job in thirty seconds, and I have not paid a cent to run it. The trick is not finding one magic tool. It is layering free tiers and open-source software so that if one service changes its pricing, the whole pipeline does not collapse.
+I run a small affiliate monitoring system that checks partner pages for new promo codes and posts them to a Telegram channel. The whole stack costs exactly zero dollars per month. I built it using free-tier services and open-source tools, and it has been running without a credit card on file.
 
-## The rules I follow
+Here is the exact setup I use.
 
-Before I automate anything, I check three conditions. First, the tool must have a permanent free tier or a self-hostable open-source version. Second, I should not need a credit card to sign up. Third, if the automation breaks at 2 a.m., I must be able to read the logs and fix it myself without opening a support ticket.
+## The stack
 
-If a service fails any of those tests, I do not use it for core logic. I might use it for a convenience feature, but never for the part that moves money or data.
+- **GitHub Actions**: runs the automation on a schedule.
+- **Python**: handles the HTTP requests and page parsing.
+- **Telegram Bot API**: delivers the alerts.
+- **GitHub Secrets**: stores API tokens securely.
 
-## The stack I actually use
+I chose these because none of them require a paid plan for this volume of work, and none of them are likely to disappear overnight.
 
-Here is the specific combination that has kept my personal automations running at zero cost.
+## The workflow
 
-**GitHub Actions** — I host small scripts in private repositories and trigger them on a schedule. My account includes 2,000 free minutes per month, which is enough for a daily job that runs for under two minutes. I use it for backups, report generation, and API polling.
+My automation checks a specific deals page once every six hours. If it finds a promo code that has not been posted before, it sends a message to a private Telegram channel where subscribers can use it.
 
-**Google Apps Script** — For anything touching Google Sheets, Gmail, or Drive, I write a serverless script inside the Google ecosystem. It is free for standard use, and the daily trigger runs on Google's infrastructure, not mine.
+Here are the steps I followed.
 
-**n8n (self-hosted)** — When I need a visual workflow with conditional logic, I run n8n in a Docker container on a Raspberry Pi I already own. The community version is free. I only pay the electricity cost of the device, which was already running for other tasks.
+### Step 1: Create the Telegram bot
 
-**Python + cron** — On a small VPS or even an old laptop, a simple Python script plus a cron entry handles file conversion, CSV merging, and folder cleanup. This costs nothing beyond the hardware I already maintain.
+I opened a chat with BotFather in Telegram and created a new bot. BotFather gave me an API token. I also created a private channel, added the bot as an administrator, and noted the channel ID. You need both the token and the channel ID to send messages programmatically.
 
-**Telegram Bot API** — I use a free Telegram bot to receive alerts when an automation fails. Sending messages through the Bot API is free, and I can route critical errors to my phone without building a custom notification service.
+### Step 2: Set up the GitHub repository
 
-## A concrete example: daily website monitor
+I created a private repository on GitHub. In the repository settings, under Secrets and variables, I added two repository secrets:
 
-Here is a step-by-step automation I built and still run. It checks whether a page is online and sends me a Telegram message if it goes down.
+- `BOT_TOKEN`: the Telegram bot token.
+- `CHAT_ID`: the destination channel ID.
 
-**Step 1: Create the bot.**  
-I messaged the BotFather on Telegram, created a new bot, and copied the API token. I then started a chat with my bot and used the `getUpdates` endpoint once to find my chat ID.
+Storing them as secrets keeps them out of the source code.
 
-**Step 2: Write the checker script.**  
-I saved this as `monitor.py` in a GitHub repository:
+### Step 3: Write the Python script
+
+I added a file called `check_deals.py` to the repository. The script does three things:
+
+1. Sends an HTTP GET request to the partner deals page with a standard browser user-agent header.
+2. Parses the HTML for a specific pattern that indicates a new promo code.
+3. Compares the found code against a small local state file to avoid duplicate posts. If the code is new, it calls the Telegram `sendMessage` endpoint and updates the state file.
+
+A simplified version of the request logic looks like this:
 
 ```python
 import requests
-import os
 
-URL = os.environ.get("TARGET_URL")
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
-CHAT_ID = os.environ.get("CHAT_ID")
-
-try:
-    response = requests.get(URL, timeout=10)
-    if response.status_code != 200:
-        raise Exception(f"Status code {response.status_code}")
-except Exception as error:
-    message = f"⚠️ {URL} is down: {error}"
-    requests.post(
-        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-        data={"chat_id": CHAT_ID, "text": message}
-    )
+url = "https://partner-example.com/deals"
+headers = {"User-Agent": "Mozilla/5.0"}
+response = requests.get(url, headers=headers, timeout=15)
+response.raise_for_status()
 ```
 
-**Step 3: Add the GitHub Actions workflow.**  
-I created `.github/workflows/monitor.yml`:
+The Telegram message is sent with a POST request to:
+
+```
+https://api.telegram.org/bot{BOT_TOKEN}/sendMessage
+```
+
+with a JSON body containing `chat_id` and `text`.
+
+### Step 4: Schedule it with GitHub Actions
+
+I added a workflow file at `.github/workflows/deals.yml`:
 
 ```yaml
+name: Check Deals
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Run check
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python check_deals.py
+```
+
+The cron expression `0 */6 * * *` means the action runs at the start of every sixth hour. I can also trigger it manually with the `workflow_dispatch` event if I want to force a check outside the schedule.
+
+### Step 5: Commit and enable Actions
+
+After pushing the code, I went to the Actions tab in GitHub and enabled
