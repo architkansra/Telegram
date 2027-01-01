@@ -53,8 +53,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798797355.4397337,
-    "article": 1798798333.7190428,
+    "social": 1798813621.6273263,
+    "article": 1798813736.8560593,
     "devto": 1798810720.8460858,
     "bluesky": 1798811973.0625832,
     "hashnode": 1798797540.7870152,
@@ -79,7 +79,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
+  "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Why China is worried about AI\u2019s encryption threat - Financial Times",
@@ -304,8 +304,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "05a03092bb4f2e19",
-      "aae5ce763fb1d17a",
       "93b9f093c53ea2e0",
       "0d9858c28b6bb7df",
       "39c2a2383f7d1c1b",
@@ -323,7 +321,9 @@
       "3404367e8bbafda5",
       "be4b9a3dd17944ad",
       "440c9bf9709271bd",
-      "3367b8ef710d25e0"
+      "3367b8ef710d25e0",
+      "df1076a1aa22a7c2",
+      "5c9c1529503f5d60"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -489,8 +489,8 @@
   "today": {
     "date": "2027-01-01",
     "counts": {
-      "social": 3,
-      "article": 3,
+      "social": 4,
+      "article": 4,
       "pinterest": 1,
       "medium": 1,
       "telegraph": 1,
@@ -501,7 +501,7 @@
       "affiliate_deals": 1
     },
     "posted": {
-      "article": 2,
+      "article": 3,
       "telegraph": 1
     },
     "failed": {
@@ -514,13 +514,13 @@
       "telegraph": "https://telegra.ph/RSS-is-the-modern-web-at-a-more-sensible-pace-01-01"
     },
     "last_result_ts": {
-      "article": "2027-01-01T10:12:13Z",
+      "article": "2027-01-01T14:28:56Z",
       "telegraph": "2027-01-01T05:57:25Z",
       "wordpress": "2027-01-01T08:26:22Z",
       "hashnode": "2027-01-01T09:59:00Z"
     }
   },
-  "heartbeat": 1798800859.1844556,
+  "heartbeat": 1798813248.4489844,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
