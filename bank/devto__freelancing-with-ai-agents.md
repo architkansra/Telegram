@@ -1,53 +1,55 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Setup and What I Charge
+# How I Freelance Using AI Agents
 
-The first client project I billed for using an AI agent was a lead qualification workflow. A consulting firm needed someone to read incoming contact-form submissions, research each company’s website, score the lead based on firmographic fit, and route high-scoring prospects to the right salesperson. Doing it manually took their operations person about ten hours a week. I built an agent that handled the research and scoring, and the human only reviewed the final routing decision.
+The first client paid me $400 to clean and categorize 2,000 product listings. I did not open a spreadsheet and edit rows by hand. I wrote a short script that read each row, asked a language model to decide the correct category, and wrote the result back. That was my first freelance job delivered by an agent.
 
-Here is how I approach freelance work with AI agents, the stack I use, and what I charge.
+Since then, I have built a small practice around this model. I do not sell hours. I sell completed work, and I use agents to do the repetitive parts.
 
 ## What I mean by an agent
 
-I distinguish between an AI assistant and an AI agent. An assistant answers questions in a chat window. An agent takes actions: it can read a spreadsheet, call an API, write to a database, send an email, and loop until a condition is met. For freelance clients, that distinction is where the billable value lives.
+An agent, in my workflow, is a program that loops through a task without me clicking buttons for every item. It takes an input, uses a language model to decide what to do next, executes an action—fetching a page, calling an API, writing a file—and then repeats or stops based on the result. The human part is setting the rules, checking the first few outputs, and handling exceptions.
 
-## My current stack
+## The stack I use
 
-I keep the stack boring and replaceable. If a client wants to take over maintenance, they should be able to hire another developer without learning a proprietary platform.
+I keep the stack boring so it does not break under me.
 
-- **Orchestration:** CrewAI or LangChain, depending on how much control I need over task delegation
-- **LLM:** OpenAI API (GPT-4o for reasoning, GPT-4o-mini for classification and extraction)
-- **State and storage:** Supabase (PostgreSQL) for memory and job queues
-- **Glue:** n8n for webhook triggers and scheduled cron jobs
-- **Authentication and billing:** Stripe for invoices, OAuth for client accounts
+- Python or Node.js for the glue code
+- A headless browser controlled through a standard automation library when I need to interact with websites
+- An LLM API for classification, extraction, and drafting
+- A simple database or even Google Sheets for input and output
+- Git for version control
 
-I write most of the agent logic in Python. I avoid no-code-only agent builders because I need to debug token usage, retry logic, and API rate limits directly.
+I do not chase new agent frameworks every month. Stability matters more than novelty when a client is waiting on a deliverable.
 
-## A concrete project example
+## How I find work suited to agents
 
-One client runs a price-monitoring service for e-commerce brands. They needed to scrape competitor product pages, detect price changes, extract the new price and SKU, and update their internal dashboard.
+Not every freelance project fits. I look for work that meets three conditions:
 
-The agent I built does the following:
+1. The input is structured or semi-structured (CSV, JSON, URLs, text files).
+2. The rule set can be written down ("if price is missing, mark as incomplete"; "if the email contains 'unsubscribe', skip it").
+3. The volume is high enough that manual work is painful but low enough that a script can finish it in minutes.
 
-1. Reads a list of target URLs from a PostgreSQL table
-2. Fetches the HTML with a headless browser
-3. Uses an LLM to extract price, currency, and availability from the page
-4. Compares the extracted data to the previous row in the database
-5. If a change is detected, writes a new record and sends a webhook to the client’s dashboard
+Typical projects include lead enrichment, product categorization, SEO metadata generation, and turning long-form articles into social media posts.
 
-I spent about 14 hours building and testing it. I charged a flat project fee of $2,100, plus $250 per month for monitoring, error handling, and LLM token overages. The client’s manual data entry dropped from roughly eight hours per week to about forty minutes of exception review.
+## My delivery workflow
 
-## How I price agent work
+Step one: I scope the project as a deliverable, not an hourly engagement. If a client wants 500 company profiles researched, I quote a flat price for 500 profiles.
 
-I use a three-part model:
+Step two: I build a pilot. I run the agent on 10 to 20 items and manually verify every result. If the language model misclassifies two out of twenty, I tighten the prompt before running the full batch.
 
-- **Build fee:** $1,200 to $3,500, depending on the number of tools the agent needs to access and whether I need to write custom scrapers or API wrappers
-- **Monthly maintenance:** $150 to $600, covering uptime monitoring, prompt tuning, and API cost overages
-- **Token overage:** Billed at cost plus 20 percent if monthly API spend exceeds $50
+Step three: I run the full job. I log errors to a separate file so I can review failures instead of letting silent bad data reach the client.
 
-I do not charge per hour for the agent’s runtime. I charge for the outcome and the reliability of the pipeline.
+Step four: I deliver the output in the format the client requested—usually CSV, JSON, or a direct import into their CRM—and I include a short note about any rows that needed manual review.
 
-## My standard workflow for new clients
+Step five: I invoice for the completed batch. My rates have ranged from $0.50 to $3.00 per item depending on complexity, which usually works out to a much higher effective hourly rate than if I did the work manually.
 
-1. **Pick a repetitive task** with structured inputs and outputs. Lead research, invoice parsing, content repurposing, and support-ticket triage work well. Open-ended creative work does not.
-2. **Map the manual process** step by step. I record myself doing the task once and write down every decision point.
-3. **Build the manual
+## One honest limitation
+
+Agents are brittle when the underlying source changes. If a website updates its layout or an API changes its response format, the agent can break mid-job. I have had to refund or redo work because a scraper started returning empty fields after a site redesign. I now build in validation checks and budget time for maintenance, but I cannot fully automate away the need to monitor what the agent is doing.
+
+## What I would do differently if I started over
+
+I would spend less time trying to make the agent fully autonomous and more time making the human review step fast. A good interface for approving or rejecting batches saves more time than a marginally smarter prompt.
+
+Freelancing with agents is
