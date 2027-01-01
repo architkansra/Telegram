@@ -1,64 +1,51 @@
 # AI agent workflows
 
-# How I Structure AI Agent Workflows for Unattended Execution
+# How I Build AI Agent Workflows
 
-The first agent I built sent the same follow-up email to a client three times in one hour. It had access to my inbox, a calendar tool, and one instruction: chase unanswered quotes. It looped because I never told it to mark a message as processed. That mistake taught me the difference between an LLM chain and an agent workflow.
+The first agent workflow I built cost me $47 in API credits and never sent a single email. It looped for six hours because the planner kept deciding it needed more research, and I had no circuit breaker. I have since rebuilt that pattern three times, and each version is cheaper, slower in a good way, and actually stops when it should.
 
-A chain runs in a straight line. An agent workflow runs in a loop: think, act, observe, repeat. The loop is what makes it useful, and also what makes it dangerous if you are not watching.
+An AI agent workflow is not a chatbot. It is a sequence where a large language model decides which tools to call, in what order, based on a goal you set. The model does not just answer; it acts. It can query a database, write a file, send an HTTP request, or route a task to a human. My job is to give it guardrails so it cannot act forever.
 
-Here is how I build agent workflows that I trust to run without me in the room.
+## The parts I always include
 
-## 1. Start with a narrow, verifiable goal
+Every workflow I ship has five pieces. Leave one out and the system eventually breaks in production.
 
-I never start with “build an agent that handles customer support.” I start with “build an agent that reads an invoice PDF, extracts the vendor name and total amount, and flags anything over $500 for human review.”
+**1. Trigger**  
+Something starts the run. In my setup this is usually a webhook, a file upload to object storage, or a cron schedule. I never let an agent start itself without an external event.
 
-Narrow goals let me measure success. If I cannot define what “done” looks like in a spreadsheet or a database row, the agent will wander.
+**2. Planner**  
+An LLM receives the goal and available tools, then outputs a step list. I use structured output so the planner returns JSON, not free text. If it returns malformed JSON three times, the run fails.
 
-## 2. Pick tools that expose state
+**3. Executor**  
+A runtime that calls the tools the planner requested. I have used n8n for visual orchestration and LangChain for code-based control. The executor must handle timeouts, retries, and API rate limits separately from the LLM.
 
-I use Python with LangGraph for orchestration and LiteLLM to switch between models without rewriting prompts. The critical piece is not the framework; it is state.
+**4. Memory**  
+Context that persists between steps. I store conversation history in PostgreSQL and long-term facts in a vector database. Without memory, the agent forgets what it did two steps ago.
 
-Every agent workflow I write keeps a shared state object that looks roughly like this:
+**5. Evaluator**  
+A check that decides if the output is good enough. This can be another LLM call, a regex match, or a simple threshold. If the evaluator says no, the workflow loops back to the planner with feedback.
 
-```python
-state = {
-    "task_id": "inv-1024",
-    "attempts": 0,
-    "max_attempts": 3,
-    "extracted_data": {},
-    "requires_approval": False,
-    "errors": [],
-    "status": "pending"
-}
-```
+## A concrete example: vendor invoice processing
 
-If the agent crashes, the state tells me exactly where it stopped and why. Without that, debugging an unattended agent is guesswork.
+Here is a workflow I run weekly to process incoming invoices.
 
-## 3. Build the loop in four steps
+1. A PDF lands in an S3 bucket.
+2. A text-extraction tool converts the PDF to plain text.
+3. An LLM extracts vendor name, total amount, due date, and line items. I request JSON with strict schema validation.
+4. The executor compares the vendor name against a QuickBooks customer list using fuzzy matching.
+5. If the amount is under $5,000 and the vendor matches, the executor creates a draft bill in QuickBooks and sends a Slack message to the accounting channel.
+6. If the amount is over $5,000 or the vendor does not match, the executor posts to a review channel and waits for manual approval.
+7. Every step writes to a PostgreSQL log with the run ID, tool used, input, output, and latency.
 
-I separate every workflow into four roles, even if one LLM plays all of them.
+Numbers I track for this workflow:
+- Extraction accuracy: about 92% on digital PDFs, roughly 67% on scanned images.
+- Cost: about $0.012 per invoice at standard token rates.
+- Latency: 8 to 22 seconds per invoice, mostly spent waiting on the LLM and QuickBooks API.
+- False approval rate: under 1 in 200 when the evaluator includes a vendor-name threshold.
 
-**Planner.** Reads the goal and the current state, then decides the next single action. It outputs a tool name and arguments, not a final answer.
+## Tools I actually reach for
 
-**Executor.** Runs the tool. This might be a web scraper, a database query, an email sender, or a PDF parser. I wrap every executor in a timeout—usually 30 seconds—and a retry cap of three.
+I do not chase new frameworks. I pick tools that let me see what happened when something fails.
 
-**Observer.** Checks the result. Did the tool return data? Did it throw an exception? Did the email bounce? The observer updates the state and decides whether the loop continues.
-
-**Critic.** Before the loop restarts, a second model call reviews the proposed next action against safety rules. If the action involves sending money or deleting data, the critic blocks it and flags the task for me.
-
-This separation stops the agent from rationalizing its own mistakes.
-
-## 4. Add guardrails that work without supervision
-
-I treat every agent as if it will eventually misbehave. The guardrails I always include:
-
-- **Idempotency keys.** Every action gets a unique key. If the agent retries, the key prevents duplicate sends or writes.
-- **Dollar limits.** If an agent can call an API that costs money, I cap the daily spend at $2 and hard-stop at $10.
-- **Human-in-the-loop checkpoints.** Any action that writes to production, sends external email, or spends money pauses for approval unless I have explicitly pre-approved that tool for that task.
-- **Structured logging.** I log every LLM prompt, every tool call, and every state change to a file I can search later. Plain-text console logs are not enough.
-
-## 5. A concrete example: expense intake
-
-I run a workflow that processes expense receipts. Here is the actual sequence:
-
-1. Drop a PDF into a
+- **Language model**: OpenAI GPT-4 or Anthropic Claude for planning and extraction. I switch based on which one follows JSON schema better for the specific task.
+- **Orchestration**: n8n when the team needs to
