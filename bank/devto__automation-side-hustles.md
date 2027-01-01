@@ -1,65 +1,46 @@
 # Automation side hustles
 
-# Three Automation Side Hustles I Run Using Make and Airtable
+# How I Built a Side Hustle Selling Small Automations
 
-I charge $500 to move data between two apps that should have been connected years ago. Most small business owners do not need an enterprise integration. They need a spreadsheet to stop being a database, an inbox to stop being a task list, and a form submission to trigger a welcome email without someone copying and pasting by hand. That gap is where the side hustle lives.
+I started selling small automations after I built one for my own invoicing and realized other freelancers had the same problem. The version I sell now takes a form submission, checks if the client exists in a spreadsheet, generates a PDF invoice, emails it, and logs the payment status. I charge a flat fee to build it and a smaller monthly fee to keep it running.
 
-I run three repeatable automations on the side. None of them require custom software development. All of them use tools I can explain in one meeting.
+Here is how the work actually looks.
 
-## My stack
+## The stack I use
 
-- **Make** (formerly Integromat) for workflow logic
-- **Airtable** as the lightweight database
-- **Gmail** and **Google Sheets** for inputs and logs
-- **Slack** for internal notifications
-- **Typeform** for client-facing intake forms
+I keep the toolbox small. Most clients do not need enterprise software.
 
-Total monthly tool cost for my own setup is under $60. Client work is billed as a flat setup fee plus a small monthly maintenance retainer.
+- **Make** (or Zapier) for the workflow logic
+- **Google Sheets** as the database
+- **Gmail** and **Slack** for notifications
+- **DocuSign** or **HelloSign** for signatures
+- **Python** with **Selenium** only when a website has no API and I need to scrape or fill forms
 
-## Hustle one: Lead intake and contract generation
+I avoid custom hosting. Everything runs in the cloud so I do not have to manage servers.
 
-A service business gets website inquiries through a Typeform. Previously, the owner opened the response, copied the details into a Google Doc contract, saved it as a PDF, and emailed it manually.
+## What I actually sell
 
-I built this flow:
+The most common request is lead intake. A service business gets inquiries through a website form. They want the lead added to a spreadsheet, a welcome email sent, and a task created in their project board. I build that once and hand it off.
 
-1. Typeform submission lands in Make.
-2. Make creates a record in Airtable with the client name, service, and date.
-3. Make populates a Google Doc template with those fields.
-4. Make converts the doc to PDF and emails it from the owner’s Gmail with a standard message.
-5. Make posts a notification to a Slack channel so the owner knows the contract went out.
+Pricing:
 
-Setup fee: $800. Maintenance: $100 per month. Time to build: about six hours. Ongoing time: roughly one hour per month to fix field mapping when the client adds a new form question.
+- Simple 3-step workflow: $150 to $250
+- Multi-step workflow with conditional logic: $300 to $500
+- Workflow that calls a private API or scrapes a site: $600 and up
+- Ongoing maintenance: $50 to $100 per month
 
-## Hustle two: Content repurposing for consultants
+I usually cap my active client load at two so I have time to fix broken connections without missing deadlines.
 
-A consultant publishes one long-form article per week and wants it shared on LinkedIn and Twitter without spending an hour rewriting it each time.
+## A typical build, step by step
 
-Flow:
+1. **Record the manual process.** I ask the client to show me exactly what they do when a new lead arrives. I write down every click, every copy-paste, and every decision point.
+2. **Map it in a spreadsheet.** I list the trigger, the actions, and the data that moves between them. If the client cannot explain it in a sheet, I do not build it yet.
+3. **Build in Make.** I connect the trigger module to the action modules, add filters for edge cases, and set up error handling so one failed email does not stop the whole scenario.
+4. **Test with dummy data.** I run ten fake submissions through the workflow before the client sees it. I check for missing fields, duplicate records, and wrong email addresses.
+5. **Record a handoff video.** I walk the client through the scenario, show them where to find logs, and explain what to do if an automation turns red.
 
-1. An RSS feed triggers when a new post goes live.
-2. Make sends the article text to an AI summary tool to draft a short social post.
-3. The draft lands in an Airtable base for human review.
-4. Once approved, Make posts it to LinkedIn and Twitter.
-5. The original URL and post status are logged in Google Sheets.
+## One honest limitation
 
-Setup fee: $600. Maintenance: $75 per month. Time to build: four hours. Ongoing time: thirty minutes per week to review drafts.
+Automations break when APIs change or when a client adds a column to their source sheet without telling me. I spend roughly one day every two weeks fixing broken connections instead of building new ones. That maintenance time is baked into my monthly fee, but it means I cannot treat the work as purely passive income.
 
-## Hustle three: Client onboarding for agencies
-
-An agency onboards new clients through a Typeform. The owner manually created a Trello board, sent a welcome email, scheduled a kickoff call, and added the client to a billing spreadsheet.
-
-Flow:
-
-1. Typeform submission creates an Airtable record.
-2. Make sends a templated welcome email from Gmail.
-3. Make creates a Trello board from a template and adds the client contact.
-4. Make adds a row to the billing spreadsheet.
-5. Make sends a Slack message to the operations channel.
-
-Setup fee: $1,200. Maintenance: $150 per month. Time to build: eight hours. Ongoing time: two hours per month.
-
-## How I find the work
-
-I do not advertise on freelance marketplaces. I look for businesses with ten to fifty employees that use at least five cloud apps and still ask employees to “check the sheet” before doing anything. I record a five-minute Loom showing their current manual process and one version where the data moves itself. I send it to the owner with a fixed price, not an hourly rate.
-
-The
+If you want to start, pick one repetitive task you already do, document it in a spreadsheet, and build the smallest version that works. Everything else comes after that first scenario runs without errors.
