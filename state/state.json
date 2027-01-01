@@ -82,12 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Altman says AI 'models now smarter than people in important ways,' calls for regulation - Mashable",
-    "until": 0,
+    "topic": "U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws - WSJ",
+    "until": 1798864997.5373898,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
