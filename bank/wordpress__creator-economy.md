@@ -1,25 +1,48 @@
 # Creator economy
 
-# Building a Creator Economy Business That Doesn't Rely on Virality
+# How I Built a Creator Economy Business Without Depending on Algorithms
 
-I built my creator business on one rule: own the relationship, not the audience. Platforms change their recommendation algorithms. Email lists do not.
+I remember the first time I got paid directly by someone in my audience. It wasn’t from an ad network, a brand deal, or a platform creator fund. It was a $5 monthly subscription from a reader who found my newsletter through a single article. That payment taught me something that platforms rarely emphasize: the creator economy works best when you own the relationship, not when you rent it.
 
-My setup is simple. I run a self-hosted WordPress site where I publish long-form guides. I capture email addresses with ConvertKit using a free checklist as the lead magnet. I sell digital templates and small courses through Gumroad. I run a private Discord server for paying members. I process payments through Stripe.
+Here is the system I run, the tools I use, and the numbers behind it.
 
-Here are the actual numbers from my operation. My email list sits at 2,400 subscribers. My welcome sequence converts at 4.2 percent to a $49 template. My average order value is $87. Roughly 60 percent of my monthly revenue comes from email sends. The other 40 percent comes from search traffic landing on WordPress articles. I spend Tuesday and Thursday mornings writing. I spend Friday afternoons answering customer support emails.
+## The Shift From Attention to Ownership
 
-This is the process I follow:
+For years, I chased followers on social platforms. At one point I had 12,000 followers on a visual platform and made exactly zero dollars from them. The algorithm decided who saw my posts, and it changed its mind constantly.
 
-First, pick a narrow topic where you have at least 18 months of documented experience. Broad advice competes with everyone. Specific advice competes with no one.
+I moved my energy to channels I control: email, a self-hosted website, and direct payments. I now maintain a list of 2,300 email subscribers. That is smaller than my old follower count, but it generates consistent monthly revenue because I can reach those people without bidding for their attention.
 
-Second, publish one detailed guide per week on your WordPress site. Each guide solves one problem completely. I aim for 1,500 to 2,000 words and include at least three screenshots or embedded examples.
+## The Stack I Use
 
-Third, offer a free checklist or template in exchange for an email address. The lead magnet must be directly related to the guide they just read. If the article is about pricing freelance projects, the lead magnet is a pricing calculator spreadsheet.
+I keep the technical stack simple. More tools do not mean more revenue.
 
-Fourth, send one email per week. I link to the new WordPress post, include one short personal note, and make a soft pitch for the paid product. No hype. No countdown timers.
+- **Publishing:** Ghost. I run it on my own domain so the content lives where I point the DNS.
+- **Email:** ConvertKit. I use it for sequences, broadcasts, and tagging subscribers based on what they buy.
+- **Payments:** Stripe. It handles subscriptions and one-time purchases directly on my site.
+- **Digital products:** Gumroad for low-friction downloads, and Teachable for the longer course.
+- **Analytics:** Plausible. I track page views and referral sources without invasive tracking.
 
-Fifth, sell a single paid product priced between $29 and $79 before you build anything bigger. I sold my first template 100 times before I created a course. That sequence matters. You validate demand with a low-cost item before investing months into a course platform like Teachable or Thinkific.
+Monthly software costs run about $80 to $110 depending on subscriber volume. Everything else is profit after taxes.
 
-Sixth, add a community layer only after the product sells consistently. My Discord launched after six months of steady template sales. It costs $15 per month. It is not the main revenue driver, but it improves retention.
+## Revenue Streams That Actually Work
 
-The honest trade-off is speed. Direct creator revenue takes longer to build than ad revenue or brand sponsorships. I went eight months without making more than $200 in a single month because I refused to accept brand deals that did not match my audience. The upside is that when a platform changes its rules, my income does not disappear. My email list and my WordPress site remain mine.
+I rely on four streams, in this order of priority:
+
+1. **Paid newsletter subscriptions:** $12 per month or $120 per year. This is the base layer.
+2. **Digital products:** A $49 guide and a $199 course. These are evergreen assets I created once and sell repeatedly.
+3. **Sponsorships:** I accept only one sponsor per quarter, and only if I genuinely use their product. I charge a flat fee, not a CPM rate, because I sell access to a specific audience, not impressions.
+4. **Affiliate links:** Only for tools I already pay for myself. I disclose every link.
+
+A single email broadcast to my list, promoting a product launch, has generated $840 in sales within 48 hours. That number is not a promise; it is one data point from my own account.
+
+## The Math of a Small Audience
+
+You do not need millions of followers. You need a small group of people willing to pay.
+
+If you have 5,000 subscribers and 1 percent of them pay $10 per month, that is $500 per month. To reach $1,000 per month at a $12 membership price, you need 83 paying members. Those numbers are easier to reach than viral fame, and they are more predictable.
+
+I track churn carefully. If I lose 5 percent of members in a month, I need to replace roughly four members just to stay flat. Retention matters more than acquisition.
+
+## One Honest Limitation
+
+The trade-off is speed versus ownership. Ad networks and brand deals can deposit money quickly with little setup. Running your own creator business means you handle customer support, refunds, email deliverability, and platform maintenance. You are the publisher, the support agent, and the finance department. The income is more stable over time, but the early months are slower and more labor
