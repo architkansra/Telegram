@@ -1,131 +1,137 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: Turning Repetitive Work into Effortless Flow
+# Zero-Cost Automation: Building Workflows Without Spending a Dime
 
-I’ve spent the last decade turning mundane, time‑consuming tasks into automated workflows. The goal? Save hours each week without spending a dime on software or subscriptions. Below is a practical playbook that you can copy, paste, and run immediately. Everything I’ll reference is free at the point of use; if you decide to upgrade later, you’ll still have the core logic in place.
+I've automated roughly 40 hours of repetitive work per month across my projects without paying for a single SaaS subscription. The trick isn't finding free tiers — it's stitching together tools that are genuinely free forever, not just free for 14 days.
 
----
+## The Stack That Costs $0
 
-## 1. Identify the Repetitive Task
+**n8n (self-hosted)** — The workflow engine. I run it on a $5/month DigitalOcean droplet, but you can run it locally on a Raspberry Pi or an old laptop. The community edition has no node limits, no execution caps, no user limits. Compare that to Zapier's free tier: 100 tasks/month, 5 zaps, no multi-step workflows.
 
-Before you write a single line of code, map the task:
+**PostgreSQL** — Same droplet. Stores webhook payloads, transformation results, state between runs. One database, schemas per project.
 
-| Task | Frequency | Time per Occurrence |
-|------|-----------|---------------------|
-| Exporting daily sales from Shopify | Daily | 5 min |
-| Sending a “thank you” email after checkout | Per order | 30 s |
-| Backing up WordPress media to Google Drive | Weekly | 10 min |
+**Caddy** — Reverse proxy with automatic HTTPS via Let's Encrypt. One config file, zero maintenance.
 
-Pick one that repeats at least **three** times per week and consumes **≥ 15 minutes** total. That’s the sweet spot for a free automation that still delivers real value.
+**GitHub Actions** — CI/CD for the n8n instance itself, plus standalone scripts. 2,000 free minutes/month on private repos.
 
----
+**Uptime Kuma** — Self-hosted monitoring. Pings endpoints, checks SSL expiry, sends alerts to Telegram/email/Slack webhook. Runs in Docker alongside n8n.
 
-## 2. Gather the Tools
+Total infrastructure: ~$5/month for the VPS. If you already have a server, it's literally zero.
 
-| Tool | Why It’s Free | Core Feature |
-|------|---------------|--------------|
-| **Google Sheets** | Built into Google Drive; unlimited sheets | Spreadsheet logic, built‑in scripting (Apps Script) |
-| **Zapier (Free Tier)** | 100 tasks/month, 5 Zaps | Connects apps via webhooks |
-| **Integromat (now Make)** | 1,000 operations/month, 100 GB data | Visual workflow builder |
-| **IFTTT** | 5 applets | Simple trigger‑action pairs |
-| **Python (Anaconda)** | Open‑source, local | Scripted automation, schedule via cron |
+## A Real Workflow: Invoice → Notion → Telegram
 
-I’ll use **Google Sheets + Apps Script** for the core example because it requires no external service and is always online.
+Every Friday I used to manually copy invoice data from Stripe into Notion, then message my accountant on Telegram. Now:
 
----
+1. **Stripe webhook** → n8n catches `invoice.payment_succeeded`
+2. **Function node** extracts: customer email, amount, invoice URL, metadata (project ID)
+3. **Notion node** creates page in "Invoices" database with those properties
+4. **HTTP Request node** posts formatted message to Telegram bot webhook
+5. **Error workflow** catches failures, retries 3x with exponential backoff, then alerts me via Telegram
 
-## 3. Build a Zero‑Cost “Thank‑You” Email Workflow
+Setup time: 45 minutes. Runs every Friday since March. Zero failures.
 
-### Step 1 – Create a Google Sheet
+The Notion node uses the official API — no community wrapper. n8n's built-in nodes handle auth, pagination, rate limiting. I've never hit Notion's rate limits because n8n batches automatically.
 
-| Column | Purpose |
-|--------|---------|
-| `Order ID` | Unique identifier |
-| `Customer Email` | Target email |
-| `Order Date` | Trigger date |
-| `Sent` | Boolean flag |
+## The "Free Tier" Trap
 
-Populate the sheet manually or via a webhook from your e‑commerce platform. If you’re using Shopify, you can export a CSV and paste it into the sheet.
+I wasted three weeks on Make (formerly Integromat). Their free tier: 1,000 operations/month, 2 scenarios. Sounds fine until you realize one "operation" = one module execution. A 5-step workflow run = 5 operations. My invoice flow alone burns 150 operations/month. Add a few more flows and you're upgrading.
 
-### Step 2 – Write the Apps Script
+n8n self-hosted: unlimited executions. The only cost is the server.
 
-```javascript
-function sendThankYou() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName('Orders');
-  const data = sheet.getDataRange().getValues();
+Same story with Pipedream — generous free tier, but workflow state disappears after 30 days unless you pay. n8n keeps execution history forever (or until you prune it).
 
-  // Skip header
-  for (let i = 1; i < data.length; i++) {
-    const [orderId, email, date, sent] = data[i];
-    if (sent === true) continue; // Skip already sent
+## Where It Breaks
 
-    const subject = `Thanks for your purchase, ${orderId}!`;
-    const body = `Hello,\n\nThank you for your recent order. We appreciate your business.\n\nBest,\nYour Company`;
+**Self-hosting is a tax.** You own uptime, backups, updates, SSL renewal (Caddy handles this), log rotation, disk space. Last month the droplet hit 95% disk because n8n's execution logs weren't rotating. I added a cron job:
 
-    MailApp.sendEmail(email, subject, body);
-
-    // Mark as sent
-    sheet.getRange(i + 1, 4).setValue(true);
-  }
-}
+```bash
+0 3 * * * docker exec n8n n8n execute:command --command="prune --max-age=30d"
 ```
 
-### Step 3 – Trigger the Script
+Now it keeps 30 days. Problem solved, but I had to know to look.
 
-1. Open **Extensions → Apps Script**.
-2. Paste the function above.
-3. Click **Triggers → Add Trigger**.
-4. Set:
-   - **Choose which function to run**: `sendThankYou`
-   - **Deployment**: Head
-   - **Event source**: Time‑driven
-   - **Type**: Minutes timer
-   - **Frequency**: Every 30 minutes
+**No managed support.** When n8n 1.0 dropped breaking changes, my webhook URLs changed. I caught it because Uptime Kuma alerted me. If you can't debug a Docker container at 11 PM, this stack isn't for you.
 
-Now, every 30 minutes the script scans the sheet and emails anyone who hasn’t been thanked yet.
+**Node gaps.** n8n has 400+ nodes, but obscure APIs (looking at you, obscure CRM) need custom HTTP Request nodes. You're writing raw JSON, handling auth manually, parsing responses. It works — I've done it for 12 APIs — but it's slower than a pre-built node.
 
-### Step 4 – Automate Sheet Population
+## The Migration Path
 
-If you prefer not to hand‑enter orders:
+If you're on Zapier/Make/Pipedream now:
 
-- Use **Zapier** (free tier) to trigger on a new Shopify order.
-- Action: “Create Spreadsheet Row” in the same Google Sheet.
+1. **Export** your workflow logic (not the platform config — the actual steps)
+2. **Recreate one flow** in n8n locally. Test with real data.
+3. **Run parallel** for two weeks. Compare outputs.
+4. **Cut over** when confidence is high.
 
-No code, no cost, and you only pay for the Zapier task count (100 per month). For most small stores, that’s plenty.
+Don't migrate everything at once. I moved 3 flows, kept 2 on Zapier for a month. The mental switch cost is real.
 
----
+## What I'd Do Differently
 
-## 4. Generalizing the Pattern
+Start with **docker-compose** from day one. My first attempt was a bare-metal install — updating n8n meant downtime, config drift, "works on my machine" syndrome. The compose file:
 
-The same pattern works for other tasks:
+```yaml
+version: '3.8'
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=automation.mydomain.com
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=https://automation.mydomain.com/
+      - GENERIC_TIMEZONE=America/New_York
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
 
-| Task | Trigger | Action |
-|------|---------|--------|
-| Weekly backup of Google Docs to Dropbox | Time‑driven | Copy file |
-| Daily newsletter digest | New RSS item | Append to Gmail draft |
-| Auto‑label GitHub issues | New issue | Apply label via API |
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=n8n
+      - POSTGRES_USER=n8n
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    secrets:
+      - postgres_password
 
-Replace the Apps Script body with the relevant API call (e.g., `UrlFetchApp.fetch(...)` for external services). Google Apps Script can hit any HTTPS endpoint, so you’re limited only by the target service’s API.
+  caddy:
+    image: caddy:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - n8n
 
----
+volumes:
+  n8n_data:
+  postgres_data:
+  caddy_data:
+  caddy_config:
 
-## 5. One Honest Limitation
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+```
 
-**Rate limits and quotas**. Google Apps Script imposes a daily quota of 6,000 email sends, 90 min of script runtime, and 1 GB of storage. If your workflow scales to thousands of orders per day, you’ll hit these limits and need to split the job across multiple sheets or upgrade to a paid Google Workspace plan. The trade‑off is that the free tier is *perfectly adequate* for most small‑to‑medium operations.
+One `docker-compose up -d` and the stack is reproducible. Moving servers takes 10 minutes.
 
----
+## The Honest Calculation
 
-## 6. Checklist Before You Deploy
+| Approach | Monthly Cost | Time to Maintain | Vendor Lock-in |
+|----------|-------------|------------------|----------------|
+| Zapier Professional | $49 | 0 hrs | High |
+| Make Core | $29 | 0 hrs | High |
+| n8n Cloud | $20 | 0 hrs | Medium |
+| **Self-hosted n8n** | **$5** | **~2 hrs** | **None** |
 
-1. **Test on a small subset** (5 orders) to confirm emails fire correctly.
-2. **Verify email formatting** – Gmail’s plain‑text rendering can be quirky.
-3. **Back up the sheet** – a simple “File → Make a copy” protects against accidental deletions.
-4. **Document the trigger schedule** in a readme so future you or a teammate knows when it runs.
-5. **Monitor the first week** for failures; add error logging (`Logger.log`) if needed.
-
----
-
-## 7. Wrap‑Up
-
-Zero‑cost automation is all about pairing a low‑barrier tool (Google Sheets, free app integrators) with a clear, repeatable task. By following the steps above, you’ll spend less time on routine emails and more on strategic growth. The only thing you’ll need to pay for is your curiosity—and perhaps a few extra hours when you decide to scale beyond the free tier. Happy automating!
+Two hours a month for updates
