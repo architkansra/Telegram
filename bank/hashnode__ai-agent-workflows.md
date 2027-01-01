@@ -1,64 +1,48 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows Without the Hype
+# How I Structure AI Agent Workflows
 
-I started building AI agent workflows because I was tired of copying outputs between chat windows and spreadsheets. A single research task used to mean ten manual steps: open a browser, find a competitor page, copy pricing, paste into a sheet, repeat. I wanted a system that could plan its own steps, call the tools it needed, and stop when the job was done.
+The first agent I built to process vendor invoices ran for six hours and cost $47 before I killed it. It kept re-reading the same PDF, hallucinating a missing tax ID, and spawning new sub-tasks to find it. I had given it a goal but no guardrails.
 
-Here is how I build them, what stack I use, and where they still break.
+Since then, I have rebuilt that workflow three times. Each version replaced open-ended autonomy with a tighter loop: plan, act, observe, and stop. Here is the pattern I use now, with the exact tools, numbers, and trade-offs.
 
-## What I mean by an agent workflow
+## The Core Loop
 
-An agent workflow is not just a prompt sent to a model. It is a loop where a language model decides which tool to call, reads the result, and decides what to do next. The loop ends when a condition is met—usually a structured output, a human approval, or a hard step limit.
+I treat every agent as a state machine, not a free-form chat. The cycle has four steps:
 
-I treat the model as the controller, not the worker. The worker is the code: scrapers, APIs, database writes, and validation functions.
+1. **Plan** — The LLM decides the next single action based on the current state.
+2. **Act** — A deterministic tool executes that action (query a database, call an API, read a file).
+3. **Observe** — The result is written back into state as structured text.
+4. **Decide** — A router checks whether the goal is met, or whether to loop again.
 
-## The stack I actually use
+If the router does not see progress after three cycles, the workflow halts and flags a human.
 
-- **Language model access:** OpenAI API and Anthropic API, depending on the task. I use GPT-4-class models for planning and smaller models for extraction.
-- **Orchestration:** LangGraph for stateful graphs. It lets me define nodes and edges explicitly instead of hoping the model figures out the order.
-- **Search:** Serper API for web search results returned as JSON.
-- **Storage:** Supabase for saving intermediate state and final outputs.
-- **Human gate:** A simple Notion database or Airtable base where I review outputs before they go live.
+## Tools I Actually Use
 
-Typical settings I start with:
-- Temperature `0.1` for extraction and validation steps.
-- Temperature `0.7` for drafting and summarization.
-- Maximum `5` iterations per agent run to prevent infinite loops.
-- `30` second timeout per tool call.
+- **Orchestration:** Python with LangGraph. I prefer explicit graph nodes over magic auto-agent loops because I can trace exactly which node failed.
+- **State:** PostgreSQL. Each run gets a `run_id`, and every tool output is inserted as a row before the next LLM call. This makes replaying a failed run trivial.
+- **LLM calls:** A single model endpoint with a 10-second timeout and temperature set to 0.1. Creativity is the enemy of reliable workflows.
+- **Scheduling:** n8n or cron triggers the entry point; the agent itself never decides when to start.
 
-## A concrete workflow: competitor pricing monitor
+## A Concrete Example: Invoice Intake
 
-This is a workflow I run on a schedule. It takes a list of competitor domains and returns a clean pricing table.
+Here is the step sequence for an invoice-processing agent:
 
-**Step 1: URL discovery**
-The agent receives a domain. It calls a search tool with the query `"[domain] pricing"`. It parses the top three results and picks the most likely pricing page URL.
+1. Receive PDF via webhook.
+2. Extract text with a fixed OCR tool (not an LLM).
+3. Agent parses vendor name, invoice number, and total amount.
+4. Tool checks the vendor against an internal allow-list.
+5. If matched, tool writes a draft record to the accounting system.
+6. Agent summarizes the result and emails a stakeholder.
 
-**Step 2: Extraction**
-A scraper node fetches the page HTML. A second model call extracts pricing tiers, features, and limits into a fixed JSON schema:
-```json
-{
-  "tier": "string",
-  "price_monthly": "number",
-  "features": ["string"],
-  "limit": "string or null"
-}
-```
+Constraints I hard-code into every run:
 
-**Step 3: Validation**
-A validation node checks that `price_monthly` is a number and that at least one feature exists. If validation fails, the agent retries the extraction once with a corrected prompt. If it fails again, the node flags the domain for manual review.
+- **Max 5 LLM steps** per workflow. If the agent cannot finish in five decisions, it stops.
+- **Max $2 cost** per run. I track token usage in state and abort if the limit is approached.
+- **No write actions without confirmation.** The agent can draft records, but a separate endpoint requires a human click to commit.
 
-**Step 4: Storage**
-Valid records are inserted into Supabase. Invalid records are logged with the raw HTML so I can debug later.
+## One Honest Limitation
 
-**Step 5: Human gate**
-A row is added to a Notion table with status `pending_review`. I look at it once a week and flip it to `approved`. Only approved rows are exposed to the rest of the business.
+Agents are non-deterministic. Give the same input twice, and you may get two different execution paths. That flexibility is the reason to use an agent instead of a script, but it means you cannot guarantee identical output or identical latency. I mitigate this by capping steps, logging every transition, and reserving irreversible actions for human approval.
 
-## How I structure the code
-
-I separate the workflow into three layers so I can test them independently.
-
-**Tool layer:** Pure functions with no LLM involvement. `search_web(query)`, `fetch_page(url)`, `extract_json(text, schema)`, `write_to_db(record)`. Each function returns a success or error object.
-
-**Agent layer:** LangGraph nodes that call the model with a system prompt describing available tools. The model outputs a tool choice and arguments. The graph executes the tool, feeds the result back, and repeats.
-
-**Control layer:** Step counters, timeouts, and circuit
+If you need a task to produce the exact same result every time, write a script. Use an agent only when the task requires judgment between steps and you can afford the variance.
