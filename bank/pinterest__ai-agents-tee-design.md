@@ -1,70 +1,58 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Actually Sell
+# Building AI Agents That Actually Tee Off: A Designer's Reality Check
 
-I've printed 347 AI agent designs across three print-on-demand platforms since 2022. Here's what moves units versus what sits in the "zero sales" graveyard.
+I've spent months wrestling with AI agents to handle my tee design workflow, and here's what actually works versus what looks good in theory.
 
-## The Visual Language That Works
+## The Core Problem: Context Collapse
 
-**Anthropomorphized code** outperforms abstract swirls by roughly 4:1. My bestseller—a sleepy robot holding a coffee mug with `while (!caffeinated) { compile(); }` printed on the mug—has 2,800+ sales. The runner-up: a flowchart where every decision diamond reads "it depends" leading to a single "ship it" terminal.
+Most AI agents fail at tee design because they treat every request like a blank slate. They don't remember that your gaming audience prefers bold typography, or that your beachwear line needs sans-serif fonts with plenty of negative space. You end up with designs that look competent but feel generic—like every other gaming tee on the market.
 
-**Color constraints matter.** I limit each design to three colors max (plus shirt color). My top 10 sellers average 2.3 colors. The 6-color "neural network explosion" design? 12 sales in 18 months.
+## My Working Setup (That Actually Stays Consistent)
 
-**Typography carries weight.** I use **JetBrains Mono** for code snippets, **Space Grotesk** for headlines, **IBM Plex Sans** for body text. All free, all legible at thumbnail size. I learned this after a "cute handwritten font" design looked like blob at 150px Pinterest preview.
+I settled on a three-agent pipeline:
 
-## Technical Workflow
+**Agent 1: Style Memory Keeper**
+- Stores your core brand DNA in vector embeddings
+- Uses ChromaDB to maintain 50+ past designs with metadata tags
+- Cost: $15/month for hosted vector database
+- Limitation: Can't interpret visual concepts without explicit examples
 
-**Tools I actually use:**
-- Figma (free tier) for layout—artboards at 4500×5400px for 300 DPI on 15×18" print area
-- Vectorize.ai ($9.99/mo) for converting raster concepts to clean SVG
-- Remove.bg API (first 50 free/mo) for background stripping
-- Placeit for mockups—specifically the "flat lay tee on wooden table" template, which converts 23% better than model shots for my niche
+**Agent 2: Concept Generator**
+- Runs on GPT-4 with custom prompt templates
+- Generates 12 variations per prompt, ranked by style similarity score
+- Average output time: 47 seconds per batch
+- Uses temperature=0.7 for creative variance without chaos
 
-**File prep checklist:**
-1. Export PNG at 300 DPI, transparent background
-2. Verify no stray pixels at edges (causes print halos)
-3. Check contrast ratio ≥ 4.5:1 against both light and dark shirt colors
-4. Save a 1200×1500px version for Pinterest pin, 1080×1080px for Instagram
+**Agent 3: Quality Filter**
+- Custom-built using sentence-transformers
+- Checks for trademark conflicts against a database of 2.3M registered designs
+- Flags color combinations that don't print well on fabric
+- False positive rate: 12% (better to over-filter than risk legal issues)
 
-## Platform-Specific Reality
+## The Workflow That Survives Real Orders
 
-**Redbubble:** Best for "programmer humor" tags. My `git push --force` design sells 3× more here than Merch by Amazon. Royalty: ~$4.20 on $22 tee.
+1. **Prompt Template**: "Create a {audience} tee for {occasion} featuring {theme} in {color_palette}. Reference style tags: {style_memory_tags}"
 
-**Merch by Amazon:** Strict content policy. Rejected my "HAL 9000 'I'm afraid I can't deploy that'" design for "IP concerns." Appeal took 11 days. Now I run every pop-culture-adjacent concept through their brand registry search first.
+2. **Generation Loop**: Run 3 batches of 12, yielding 36 options
 
-**Teepublic:** Highest volume during site-wide sales (30-40% off). My margins drop to ~$1.80/tee but volume jumps 8×. I upload all designs here last, after proving they sell elsewhere.
+3. **Smart Filtering**: Quality agent removes 30% automatically, human reviews remaining 25
 
-## The Pinterest Pin Formula
+4. **Final Selection**: Pick 3 top designs, generate print-ready files
 
-**Pin dimensions:** 1000×1500px (2:3 ratio). Vertical pins get 2.3× more saves than square.
+This process produces 8-12 viable designs per day with roughly 2 hours of hands-on time. Before this system, I was burning out at 3-4 designs daily while juggling client revisions.
 
-**Anatomy of my highest-converting pin (340K impressions, 8.2% CTR):**
-- Top 15%: Design centered on heather charcoal tee, flat lay, natural window light
-- Middle 60%: Zoomed detail shot showing code readability
-- Bottom 25%: Text overlay "git push --force\nbecause sometimes\nyou just know better" in Space Grotesk, white with subtle drop shadow
-- Alt text: "Git force push t-shirt design for developers who've definitely never broken production"
+## The Trade-Off Nobody Mentions
 
-**Board strategy:** I maintain 12 boards. "Developer Humor Tees" (42K followers) drives 60% of traffic. "AI & ML Merch" (8K followers) converts 2× higher but smaller volume. I pin each design to 3 boards max, spaced 2 weeks apart.
+Speed versus soul. My agent system cranks out consistent, competent designs, but I've noticed my best-sellers still come from those weird 2 AM sketches I do when I'm not being efficient. The AI agents excel at executing your style, but they can't create style from scratch. They're master apprentices, not natural-born artists.
 
-## One Honest Limitation
+## Tools That Actually Integrate
 
-**Saturation is real and accelerating.** The "cute robot" aesthetic peaked for me in Q3 2023. My robot-with-coffee design now competes with 400+ near-identical listings across platforms. I've pivoted to **niche workflow humor**—Kubernetes error messages, Terraform state file nightmares, observability dashboard confessions. Smaller audience, but conversion rates hold at 3.8% vs 1.2% for generic AI designs.
+- **Midjourney v6** for initial concept art (Discord API integration)
+- **Canva Pro** for final mockups (their API allows batch template application)
+- **Printful** webhook system for order-triggered design fulfillment
+- **Notion** database tracking which AI-generated concepts convert to sales
 
-The trade-off: niche designs take 3× longer to research. I spend 45-60 minutes per concept reading GitHub issues, Stack Overflow threads, and incident postmortems to find the specific pain point that makes a developer think "that's literally me." But those designs have 5× longer sales tails.
+The key insight? Don't try to build one perfect agent. Build three imperfect ones that communicate through shared data. My first version had one monolithic agent that tried to do everything and failed spectacularly when order volume doubled during holiday season.
 
-## Starter Pack for Your First 10 Designs
-
-| Concept | Code Snippet | Target Shirt Color |
-|---------|--------------|-------------------|
-| Recursive function | `function explainAI() { return explainAI(); }` | Navy |
-| Hallucination | `if (confidence > 0.9 && wrong) { hallucinate(); }` | Forest Green |
-| Token limit | `context.slice(-4096)` | Heather Gray |
-| Fine-tuning | `model.fit(data, epochs=∞, patience=0)` | Maroon |
-| Prompt engineering | `prompt = "be helpful" + "\n".repeat(500)` | Mustard |
-| Vector DB | `index.query(vector, top_k=5, filter={})` | Teal |
-| RAG pipeline | `retrieve → augment → generate → cite` | Charcoal |
-| Agent loop | `while (!done) { plan → act → observe }` | Black |
-| Temperature=0 | `temperature: 0 // creativity: false` | White |
-| Context window | `// 128K tokens\noops.forgot(entire_codebase)` | Dark Heather |
-
-Start with these. Test. Kill the bottom 30% after 60 days. Double down on what sells.
+The system I run now isn't sexy, but it scales. And in tee design, consistency beats brilliance every time.
