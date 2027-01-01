@@ -1,33 +1,45 @@
 # Earning motivation design
 
-# Designing Motivation Into Pinterest Pins for Automated Earning
+# My Pinterest Pin Design System for Steady Earning Motivation
 
-I design Pinterest pins that sell automated online-earning systems. Most people treat motivation as a quote slapped over a stock photo. I treat it as a conversion variable.
+I design Pinterest pins in batches of twenty. When I started, I made one pin at a time, waited for inspiration, and earned nothing for three months. The fix was not more willpower. It was a design system that separates the creative work from the earning work.
 
-## Start with the math, not the mood board
+Here is the exact setup I use.
 
-Every pin I build starts at 1000 x 1500 pixels. That is the standard vertical ratio that performs in the Pinterest feed, and I do not deviate from it. My stack is Figma for vector layout, Canva for rapid template swaps, and Photoshop when I need to cut a subject out of a background and place them against a solid color.
+## 1. Three master templates, nothing else
 
-Color is not decoration here; it is pattern interruption. I use high-contrast pairs—navy with yellow, black with neon green, white with deep red—because the average Pinterest feed is saturated with pastels and lifestyle photography. If the pin blends in, the motivation never gets read.
+I keep exactly three Canva templates in a folder labeled "Pin Masters":
 
-Typography is limited to two fonts per pin: one bold headline face like Montserrat Bold or Bebas Neue, and one clean sans-serif like Open Sans for the supporting line. More than two fonts creates visual noise, and noise kills click-through rate.
+- **Quote-style text overlay:** white background, bold sans-serif, 2:3 ratio, 1000 × 1500 px.
+- **Product screenshot with border:** muted brand color, one benefit line underneath, 2:3 ratio.
+- **Minimal list:** five short bullets on a gradient, no faces, 2:3 ratio.
 
-## The motivation formula I use
+Every new pin is a duplicate of one of these three. I change the headline, the image, and the destination URL. That is it. Limiting the choices removes the decision fatigue that used to kill my output.
 
-I write headlines using a fixed pattern: dollar amount, action, system.
+## 2. The batch workflow
 
-Example: "$47 per lead through automated funnels."
+I work on a fixed loop:
 
-That line does three things at once. It names a concrete outcome, it describes a repeatable action, and it signals that a system—not manual labor—does the work. Beneath it, I add one friction-removing sub-headline: "No product creation. No inventory." That second line answers the objection before the user scrolls past.
+- **Design day:** Create twenty pins in one session. I use the same font pair (Montserrat and Lora), the same hex codes, and the same logo placement in the bottom right.
+- **Schedule day:** Upload the twenty pins to Tailwind and space them across two weeks. I never schedule more than three pins to the same board in a single day.
+- **Review day:** Check outbound clicks and saves in Pinterest Analytics. I archive the bottom five performers and keep the top five as the next batch's reference points.
 
-The image beneath the text shows the result, not the process. I use clean screenshots of dashboards, simplified funnel diagrams, or a single hand holding a phone with a notification visible. I avoid pictures of laptops on beaches or stacks of cash. Those images trigger skepticism. A dashboard screenshot triggers curiosity.
+Twenty pins per cycle gives me enough volume to test what clicks without burning out on design.
 
-## How the pin connects to automation
+## 3. The numbers I track
 
-The pin is not the product. It is the top of a funnel. I link each pin to a landing page that repeats the same headline and dollar figure in the first sentence. Consistency between pin and landing page keeps the motivation intact after the click. From there, the visitor enters an email sequence that delivers the automated system in pieces over several days.
+I only watch three metrics:
 
-I track three numbers per pin: outbound click rate, landing page conversion, and email sign-up rate. A pin is worth scaling when it maintains at least a 0.5 percent outbound click rate and the landing page converts above 15 percent. Below those thresholds, I change the headline or the color pair and retest.
+- **Outbound clicks:** tells me if the design actually sends traffic.
+- **Saves:** tells me if the visual is worth bookmarking.
+- **Close rate:** how many of those clicks turn into a signup or sale on the landing page.
 
-## One honest limitation
+If a pin gets saves but zero clicks, the headline is too vague. If it gets clicks but no signups, the design promised something the offer does not deliver. I adjust the template based on that signal, not on how I feel about the colors.
 
-Motivation design can attract attention from people who want the outcome without the setup work. High-earning figures and automated language sometimes draw low-quality leads who unsubscribe quickly or request refunds. I accept that trade-off because the volume of qualified sign-ups still covers the cost, but I do not pretend every click becomes a long-term user.
+## 4. Where motivation fits in
+
+Motivation comes after the system runs, not before. When I see a spreadsheet with twenty scheduled pins and a handful of outbound clicks from last week's batch, I have proof the machine is moving. That proof is what makes me sit down and design the next twenty.
+
+## The honest limitation
+
+Designing in batches means my pins can start to look similar. If I do not rotate the three templates every few cycles, the feed starts to feel repetitive and click-through rates drop. I trade some visual variety for speed and consistency.
