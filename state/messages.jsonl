@@ -1,12 +1,3 @@
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-01T12:39:07Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: జింబాబ్వే జాతీయ క్రికెట్ జట్టు - 6h window, sab content works isko use karenge", "ts": "2027-01-01T12:39:15Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2027-01-01T12:39:40Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T12:39:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2829 -> 1521 chars)", "ts": "2027-01-01T12:39:47Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: జింబాబ్వే జాతీయ క్రికెట్ జట్టు) - post BLOCK", "ts": "2027-01-01T12:39:59Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: జింబాబ్వే జాతీయ క్రికెట్ జట్టు", "ts": "2027-01-01T12:39:59Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): జింబాబ్వే జాతీయ క్రికెట్ జట్టు", "ts": "2027-01-01T12:39:59Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T12:40:14Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2027-01-01T12:40:14Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T12:40:34Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2027-01-01T12:40:34Z"}
@@ -398,3 +389,12 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2027-01-01T13:50:15Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:50:34Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2027-01-01T13:50:34Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: My best AI trick? Making two AIs check each other’ - 6h window, sab content works isko use karenge", "ts": "2027-01-01T13:50:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:50:53Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:51:07Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3281 -> 3146 chars)", "ts": "2027-01-01T13:51:07Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: My best AI trick? Making two AIs check each other’s work - P) - post BLOCK", "ts": "2027-01-01T13:51:07Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: My best AI trick? Making two AIs check each other’", "ts": "2027-01-01T13:51:07Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): My best AI trick? Making two AIs check each other’", "ts": "2027-01-01T13:51:07Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:51:23Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2027-01-01T13:51:23Z"}

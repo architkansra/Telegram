@@ -1,57 +1,58 @@
 # Passive income systems
 
-# How I Built a Passive Income System That Runs While I Sleep
+# How I Built Three Passive Income Systems (And What Actually Broke)
 
-I remember checking my bank account on a Tuesday morning and seeing three sales come in while I was asleep. That was the moment I understood the difference between trading hours for dollars and building a system. I did not start with a large audience, a technical background, or advertising budget. I started with one digital product, a landing page, and an email sequence.
+The first $47 I made while asleep came from a PDF I wrote years ago. It was a 14-page guide on organizing freelance expenses, listed for $9 on a digital checkout platform. I did not touch that file for six months, yet it kept selling. That experience taught me what passive income actually means: it is not money for nothing. It is money earned after the initial work is finished, while maintenance stays minimal.
 
-Here is the exact setup I use, with the tools, numbers, and steps involved.
+Here are the three systems I built, the exact numbers behind them, and the one trade-off no one mentions.
 
-## The product
+## System 1: A Digital Product on a Marketplace
 
-I sell a 42-page PDF guide that solves one narrow problem for freelancers: how to organize quarterly tax estimates without hiring an accountant. I wrote it in Google Docs, exported it as a PDF, and priced it at $27.
+I wrote a short guide, designed a cover in a free image editor, and uploaded it to a digital marketplace that handles payments and file delivery. The listing fee was zero; the platform took a percentage of each sale.
 
-Narrowness matters. A general “finance guide” competes with everything. A specific tax checklist for self-employed graphic designers ranks in search and converts because the visitor feels the page was written for them.
+First month metrics:
+- Price: $9
+- Visitors to the page: 300
+- Sales: 4
+- Revenue: $36
+- Time spent building: two weekends
 
-## The tools and stack
+The traffic came from a blog post I had already written. I added a link at the bottom and forgot about it. For the next year, that single product averaged one sale every ten days. The checkout platform sent the payouts to my bank account automatically.
 
-I keep the stack cheap and replaceable:
+Key step: I priced it low enough that a visitor could buy without thinking, but high enough that one sale covered the cost of a domain name for a month.
 
-- **Landing page:** Carrd, one page, about $19 per year
-- **Product delivery and payments:** Gumroad, which handles file delivery and takes a percentage of each sale
-- **Email automation:** ConvertKit free tier, which supports up to 1,000 subscribers and visual automation flows
-- **Payouts:** Stripe, connected through Gumroad, deposits to my bank account on a rolling schedule
+## System 2: Affiliate Content on a Niche Site
 
-I do not use a custom membership platform or a complex funnel. Fewer moving parts means fewer things break.
+I built a simple WordPress site reviewing tools for a specific hobby. I joined an affiliate program for a $120 software subscription and wrote one detailed comparison article. The commission was 20 percent of the first payment.
 
-## The setup steps
+Over twelve months:
+- Article traffic: 800 visits
+- Signups: 6
+- Commission per signup: $24
+- Total earned: $144
+- Time spent writing: one afternoon
 
-1. **Pick the problem.** I chose a task people search for at 11 p.m. when they are stressed: “quarterly taxes freelancer.” If people are already searching for it, you do not have to invent demand.
-2. **Create the asset.** I wrote the guide in two weekends. It contains templates, a calendar, and three worked examples. No video, no software, just a PDF.
-3. **Build the page.** The Carrd page has a headline, four bullet points about what is inside, one testimonial, and a buy button. I kept it under 400 words.
-4. **Connect delivery.** When someone buys through Gumroad, the PDF is emailed automatically. I also added the buyer to my ConvertKit list.
-5. **Write the welcome sequence.** I set up five emails:
-   - Email 1: Deliver the PDF and set expectations
-   - Email 2: A common tax mistake and how to avoid it
-   - Email 3: A short case study of another freelancer
-   - Email 4: An invitation to reply with questions
-   - Email 5: A soft offer for a related spreadsheet template at $12
+The article still ranks in search results. I do not update it. The affiliate dashboard pays out once I hit a $50 threshold, and the money arrives by direct deposit.
 
-The sequence runs automatically. New buyers enter at step one regardless of when they purchase.
+Key step: I linked to the tool inside a "best of" list, not in a hard-sell pitch. Readers who clicked were already looking to buy.
 
-## Traffic and numbers
+## System 3: Automatic Index Fund Investing
 
-I drive traffic with one search-optimized article per month on a simple WordPress site. The article answers the same problem the PDF solves, then links to the landing page as the “done-for-you” version.
+I set up an automatic transfer of $200 every month into a broad stock market index fund through a low-fee brokerage. The fund pays dividends quarterly. I chose to reinvest those dividends automatically.
 
-Current performance:
+After two years:
+- Total contributions: $4,800
+- Average quarterly dividend deposit: between $18 and $26
+- Time spent managing: ten minutes to set up the transfer
 
-- Setup time: roughly 40 hours over two weeks
-- Ongoing maintenance: about two hours per month, mostly checking that links work and answering subscriber replies
-- Monthly revenue: between $800 and $1,400, depending on search traffic
-- Landing page conversion: about 2.5 percent of visitors buy
-- Email list growth: roughly 40 new subscribers per month from the article
+This is the slowest system. It does not pay rent in the first year. But it is the only one that runs without me writing, promoting, or answering customer emails.
 
-I do not run ads. I do not post daily on social media. The system relies on evergreen search traffic and an email sequence that does not expire.
+Key step: I automated the transfer so I never see the money hit my checking account. If I do not see it, I do not spend it.
 
-## The honest limitation
+## The Honest Limitation
 
-It is not passive at the start. The first three months required writing, debugging
+None of these systems stayed passive forever. The digital product needed a new cover after the marketplace changed its image dimensions. The affiliate article stopped earning when the software company changed its commission structure. The index fund balance drops during market downturns, and watching that happen tests your patience.
+
+Passive income requires upfront labor and occasional maintenance. The trade-off is simple: you trade time now for smaller, recurring payments later, but you cannot ignore the systems entirely or they will break.
+
+If you want to start, pick one system, spend one weekend building it, and measure the result for ninety days before adding a second.

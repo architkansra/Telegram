@@ -82,12 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Internet Will Never Be The Same Again: Ashwini Vaishnaw's AI Warning - NDTV",
+    "topic": "My best AI trick? Making two AIs check each other\u2019s work - PCWorld",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -185,7 +184,8 @@
     "apos": 1798805559.2662933,
     "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798810888.9647787,
-    "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798811058.724705
+    "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798811058.724705,
+    "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432
   },
   "warmup": {
     "last_run": "2027-01-01 12:14",
