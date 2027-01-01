@@ -1,101 +1,66 @@
 # Automation side hustles
 
-# How I Built a Quiet Income Stream With Automated Side Hustles (And The One Trap That Almost Killed It)
+# Three Automation Side Hustles I Actually Ran From My Laptop
 
-I didn’t start automating to get rich quick. I started because I was tired of trading hours for dollars in a job that demanded my full attention but paid me for half of it. The goal was simple: build systems that worked while I slept, so I could focus on living.
+I didn’t get into automation because I loved productivity frameworks. I got into it because I was spending roughly twelve hours a week copying leads out of a web form, pasting them into a CRM, and then emailing the same follow-up message to each one.
 
-After two years of testing, failing, and refining, I’ve settled on a specific stack of tools and workflows that generate consistent, low-maintenance income. It’s not a "get rich quick" scheme. It’s a "get rich slowly while you live your life" strategy.
+Once I automated that sequence, I realized the same pattern existed in almost every small business I talked to: a human was acting as glue between two tools that already had APIs.
 
-Here is exactly how I do it, the specific tools I use, and the one major trade-off that most people overlook.
+These are the three automation side hustles that produced real income for me, with the tools, pricing, and failure modes included.
 
-## The Core Strategy: Content Repurposing at Scale
+## 1. Workflow audits for small businesses
 
-The most reliable automation side hustle I’ve found is **content repurposing**. The idea is simple: take one piece of long-form content (like a YouTube video or a blog post) and automatically break it down into smaller pieces for other platforms.
+This is the easiest service to sell because the client can usually name the pain immediately.
 
-Why this works:
-- **Low effort:** You create the core asset once.
-- **High reach:** You distribute it across multiple channels.
-- **Automatable:** The distribution process can be fully automated.
+A typical engagement starts with a 45-minute call. I ask them to screen-share the exact process they hate most. Then I map it into four buckets:
 
-### Step 1: Create the Core Asset
+- Input: where the data starts
+- Decision: what rule determines the next step
+- Action: what gets sent, created, or updated
+- Exception: what happens when something is missing or wrong
 
-I start with a single, high-quality YouTube video. It doesn’t have to be viral. It just needs to be valuable. For example, a 10-minute tutorial on "How to Use Python for Data Analysis."
+Most “complex” processes are only complex because nobody wrote down the exceptions.
 
-**Tool:** OBS Studio (free) for recording, and DaVinci Resolve (free) for editing.
+After the map, I build the automation in Make or Zapier. A common stack is:
 
-**Concrete Detail:** I spend about 3 hours creating each video. This is my only active time investment.
+- Typeform or Jotform for intake
+- Google Sheets or Airtable as the temporary source of truth
+- HubSpot, Pipedrive, or a niche CRM as the final destination
+- Gmail, Slack, or SMS for notifications
+- Make for branching logic, retries, and formatting
 
-### Step 2: Transcribe and Summarize
+I price this as a fixed project, usually $400 to $1,200 for the first workflow, depending on the number of branches and external systems involved. If the client wants ongoing maintenance, I charge $75 to $150 per month for monitoring, small changes, and fixing broken connections when a vendor changes a field name.
 
-Once the video is uploaded to YouTube, I use an AI tool to transcribe it and generate a summary.
+The deliverable I always include is a one-page runbook. It lists every module, every credential owner, and what to check when an alert fires. Clients rarely read it, but when a key employee leaves, it becomes the reason they keep paying.
 
-**Tool:** **Notion AI** or **Otter.ai** for transcription, followed by **ChatGPT** or **Claude** for summarization.
+The limitation: clients will ask you to automate a broken process. If the sales team enters garbage data into a form, the automation will politely move garbage faster. I now require one week of clean manual data before I touch anything.
 
-**Specific Step:**
-1. Export the transcript from YouTube.
-2. Paste it into ChatGPT with this prompt: *"Summarize this transcript into 5 key takeaways. Then, convert each takeaway into a short Twitter thread of 3 tweets."*
-3. Review the output for accuracy and tone.
+## 2. Lead research and enrichment pipelines
 
-**Honest Limitation:** AI summaries can sometimes miss nuance. I always spend 5 minutes manually reviewing the generated tweets to ensure they sound like *me*, not a robot.
+This one looks like “data scraping” from the outside, but the value is not in collecting data. The value is in turning messy public information into a list a sales rep can actually use.
 
-### Step 3: Automate Distribution
+I’ve built pipelines that pull public business listings, remove duplicates, normalize phone numbers, verify email addresses, and export a clean CSV. The tools change by project, but a representative stack is:
 
-This is where the automation kicks in. I use a tool to schedule the tweets and posts across platforms.
+- Python with requests and BeautifulSoup for collection
+- pandas for deduplication and normalization
+- Hunter.io or a similar email verification API
+- Google Sheets API for delivery
+- A small logging layer so failed rows are visible instead of silently dropped
 
-**Tool:** **Buffer** or **Hootsuite** for social media scheduling. For more advanced automation, I use **Zapier** or **Make.com**.
+I charge per verified lead, usually $0.15 to $0.40 depending on volume and difficulty. A 2,000-lead job at $0.25 is $500 of revenue, but the real work is in the edge cases: businesses with no website, listings with stale phone numbers, and duplicate entries across directories.
 
-**Specific Workflow:**
-1. Create a Zapier automation that triggers when a new YouTube video is published.
-2. The Zap extracts the transcript.
-3. It sends the transcript to an AI API (like OpenAI) to generate tweets.
-4. It posts the tweets to Twitter, LinkedIn, and Facebook at scheduled intervals.
+The workflow I use is boring on purpose:
 
-**Concrete Detail:** I set up 3 different posting times for each platform to maximize reach. This means one video can generate 15+ posts across 3 platforms without me lifting a finger.
+1. Collect raw records into a staging table.
+2. Normalize names, domains, and phone numbers.
+3. Deduplicate by domain first, then by normalized phone number.
+4. Verify emails only after deduplication, so I don’t pay for checks I don’t need.
+5. Export valid rows and send a separate “rejected rows” file with reasons.
 
-## The One Trap: Quality vs. Quantity
+That rejected-rows file is the part clients remember. It tells them why 300 records were excluded instead of making them wonder where the leads went.
 
-The biggest trap in automation side hustles is **losing your voice**. When you automate everything, your content can start to feel generic.
+The honest trade-off: this work sits close to spam territory if the client uses it badly. I now ask how the list will be used before I quote the job. If the answer is “we’re going to blast 10,000 cold emails,” I pass. If the answer is “our reps will research each account and personalize outreach,” I’m interested.
 
-**My Solution:** I manually curate the first post of each day. This ensures that my brand voice is strong and consistent, even if the rest of the day’s posts are automated.
+## 3. Scheduled reporting and internal dashboards
 
-## Alternative Automation: Digital Products
-
-Another reliable automation side hustle is selling **digital products**. Unlike physical products, you create the product once and sell it infinitely.
-
-**Tools:**
-- **Gumroad** or **Etsy** for selling digital downloads.
-- **Canva** for creating the product (e.g., templates, guides, printables).
-- **Mailchimp** for email marketing automation.
-
-**Specific Example:**
-I created a simple Notion template for project management. I listed it on Gumroad for $10. I set up an automated email sequence that sends a free sample of the template to anyone who signs up for my newsletter. If they like it, they buy the full version.
-
-**Concrete Detail:** This setup generates about $200–$500 per month with minimal ongoing effort.
-
-## The Trade-Off: Initial Setup Time
-
-The one trade-off in automation side hustles is the **initial setup time**. You have to spend hours building the systems before you see any returns.
-
-**My Experience:**
-- I spent about 20 hours setting up my content repurposing workflow.
-- I spent about 10 hours setting up my digital product sales funnel.
-
-But once these systems are running, they require very little maintenance. I check them once a week to ensure everything is working correctly.
-
-## Final Thoughts
-
-Automation side hustles are not about working less; they are about working smarter. By automating repetitive tasks, you free up time to focus on creating high-value content and building relationships with your audience.
-
-If you’re just starting out, I recommend beginning with content repurposing. It’s low-risk, easy to set up, and can generate consistent income over time. Just remember to keep your human touch in the process so your audience stays engaged.
-
-**Tools I Use:**
-- OBS Studio (recording)
-- DaVinci Resolve (editing)
-- ChatGPT (summarization)
-- Buffer (scheduling)
-- Zapier (automation)
-- Gumroad (selling digital products)
-
-**One Honest Limitation:** Automation can sometimes lead to "set it and forget it" syndrome. You still need to monitor your accounts regularly to ensure your automation isn’t posting something inappropriate or missing important interactions.
-
-Start small, automate one task at a time, and scale up as you become more comfortable. The key is consistency, not perfection.
+This is less
