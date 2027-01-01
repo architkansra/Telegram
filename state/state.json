@@ -88,7 +88,8 @@
     "used_by": [
       "hashnode",
       "devto",
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -448,7 +449,13 @@
         "slug": "what-do-people-do-all-day"
       }
     ],
-    "wordpress": [],
+    "wordpress": [
+      {
+        "topic": "What Do People Do All Day?",
+        "content": "# What Do People Do All Day? Inside the 2027 Workday\n\nIt\u2019s 9:47 a.m. on a Tuesday in 2027, and Maya is arguing with an AI about the tone of a client email. Across town, Raj is reviewing code that an assistant drafted in seconds, while Elena tries to figure out why a vendor\u2019s automation tool keeps misreading inventory data. The tools have changed, but the question hasn\u2019t: what do people actually do all day?\n\nTo find out, I asked six knowledge workers\u2014a product designer, a full-stack developer, a small agency owner, an applied researcher, an e-commerce operations manager, and a software contractor based in Bangalore\u2014to log their workdays in fifteen-minute increments. They recorded every app they opened, every decision they made, and exactly where the machines stepped in.\n\nThe picture that emerged isn\u2019t one of humans being replaced. It\u2019s one of humans being promoted to editor-in-chief. Automation has taken over the repetition, but the cognitive load of judgment, verification, and coordination has only gotten heavier.\n\n## A Typical Day, Block by Block\n\nThe schedule below reflects the aggregated patterns from those six workdays. It\u2019s not a rigid template; it\u2019s a map of where attention actually goes.\n\n| Time Block | Activity | Primary Tools | What the Human Is Actually Doing |\n|------------|----------|---------------|----------------------------------|\n| 07:30 \u2013 08:00 | Morning context | Local AI model, Slack, email, repository interfaces | Reviewing AI-generated priorities and drafts; fixing tone and catching inaccuracies before anyone else sees them |\n| 08:00 \u2013 10:30 | Focused production | AI summarization, document editors, IDEs | Writing long-form briefs; reviewing code; exercising final editorial and technical judgment |\n| 10:30 \u2013 11:00 | Administrative coordination | Research tools, citation databases, email | Verifying AI-sourced references; manually checking critical data points that can\u2019t be trusted to automation |\n| 11:00 \u2013 12:30 | Client engagement | Video conferencing, Slack, calendar tools | Leading calls; editing AI-drafted follow-up notes so they don\u2019t sound robotic |\n| 12:30 \u2013 13:30 | Midday disengagement | None (offline) | Mandatory screen-free interval to protect afternoon focus |\n| 13:30 \u2013 15:30 | Development and quality assurance | GitHub Copilot, pull-request interfaces, testing suites | Writing core logic and tests; auditing AI-generated boilerplate for defects |\n| 15:30 \u2013 16:30 | Industry monitoring | Long-form reports, technology news aggregators | Scanning for vendor viability signals; assessing which AI projects are actually failing |\n| 16:30 \u2013 18:00 | Asynchronous closure | Slack, email, asynchronous video recording | Recording short video updates in place of live meetings; final inbox triage |\n\n## What Ties These Roles Together\n\nAcross all six participants, monthly software costs clustered between $80 and $220 per user. The specific apps varied\u2014a designer lives in Figma, a developer in GitHub, an operations manager in inventory dashboards\u2014but the rhythm was the same. Everyone started the day by triaging AI output, spent the middle hours verifying what the machines had produced, and ended by translating technical work into human language for clients and colleagues.\n\nA few patterns stood out:\n\n- **Verification is the new production.** Very little of the workday was spent creating from scratch. Most of it was spent checking, correcting, and contextualizing what AI had already generated.\n- **The screen break is non-negotiable.** Every participant blocked",
+        "slug": "what-do-people-do-all-day"
+      }
+    ],
     "bluesky": [],
     "buttondown": [],
     "telegram_channel": []
