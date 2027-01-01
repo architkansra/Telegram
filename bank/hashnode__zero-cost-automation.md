@@ -1,128 +1,125 @@
 # Zero-cost automation
 
-# Building Production Automation Without Spending a Dollar on Tools
+# Zero-Cost Automation: Building Workflows Without Spending a Dime
 
-I've run a solo consulting practice for six years. For the first three, I paid for Zapier, Make, and a handful of SaaS subscriptions that added up to $400/month. Then a client project forced me to build the same workflows on infrastructure I already controlled. The monthly bill dropped to zero. The reliability went up.
+I've automated dozens of repetitive tasks across my projects without paying for Zapier, Make, or n8n cloud plans. The trick isn't finding free tiers—it's stitching together tools that are genuinely free forever, not just free for 100 runs a month.
 
-Here's what I actually use and how it fits together.
+Here's the stack I actually use in production.
 
-## The Stack That Costs Nothing
+## The Core Engine: GitHub Actions
 
-**GitHub Actions** — 2,000 free minutes/month on private repos. That's roughly 66 hours of compute. I've never hit the limit.
+Most developers overlook GitHub Actions as a general-purpose automation platform. It's not just for CI/CD. You get 2,000 free minutes per month on private repos (unlimited on public), and the workflow syntax handles conditional logic, loops, and HTTP requests natively.
 
-**Cloudflare Workers** — 100,000 free requests/day. The KV store gives 1 GB free. Durable Objects are included. This handles all my webhook endpoints and scheduled jobs.
-
-**Supabase** — Free tier includes 500 MB database, 1 GB file storage, 2 GB bandwidth. Postgres with real-time subscriptions and edge functions.
-
-**Resend** — 3,000 emails/month free. Transactional only, but that's what automation needs.
-
-**UptimeRobot** — 50 monitors free, 5-minute intervals. Good enough for alerting on critical endpoints.
-
-**Healthchecks.io** — 20 cron monitors free. Pings me when a scheduled job doesn't run.
-
-That's the entire control plane. No credit card required on any of them.
-
-## A Real Workflow: Client Invoice Processing
-
-Every month I receive 15-20 PDF invoices from subcontractors. They land in a dedicated Gmail label. Here's the pipeline:
-
-### 1. Email → Webhook (GitHub Actions)
-
-A scheduled workflow runs every 15 minutes:
+A real example: I monitor a competitor's pricing page for changes. Every 6 hours, a workflow runs a Python script that fetches the page, extracts the pricing table with BeautifulSoup, compares it against a stored JSON file, and posts to a private Discord webhook if anything shifted. Total cost: $0. Runs: ~120/month. Minutes used: ~40.
 
 ```yaml
-# .github/workflows/check-invoices.yml
+name: Price Monitor
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 */6 * * *'
 jobs:
-  fetch:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch unread invoices
-        run: python scripts/fetch_invoices.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - run: python check_prices.py
         env:
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          WEBHOOK_URL: ${{ secrets.CLOUDFLARE_WEBHOOK_URL }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
 ```
 
-The Python script uses `imaplib` — standard library, no dependencies. It searches for unread messages with PDF attachments in the "Invoices" label, downloads them, and POSTs each to a Cloudflare Worker endpoint. Marks messages read on success.
+The `check_prices.py` script is 60 lines. It handles retries, parses the HTML defensively, and only alerts on meaningful changes (ignoring whitespace or timestamp updates).
 
-### 2. PDF → Structured Data (Cloudflare Worker)
+## Data Storage: GitHub Gists as a Free Database
 
-The Worker receives the PDF, extracts text with `pdf-parse` (bundled), and runs a regex pipeline:
+Need to persist state between runs? Don't spin up a database. Use a secret Gist as a key-value store. The GitHub API lets you read and update a single file in a Gist with a PAT token.
 
-```javascript
-// workers/invoice-parser/index.js
-import { parse } from 'pdf-parse';
+```python
+import os
+import requests
+import json
 
-export default {
-  async fetch(request, env) {
-    const formData = await request.formData();
-    const pdf = formData.get('file');
-    const buffer = await pdf.arrayBuffer();
-    
-    const data = await parse(Buffer.from(buffer));
-    const text = data.text;
-    
-    // Vendor-specific extraction
-    const vendor = detectVendor(text);
-    const extracted = extractors[vendor](text);
-    
-    // Validate required fields
-    if (!extracted.amount || !extracted.invoiceNumber || !extracted.date) {
-      return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });
-    }
-    
-    // Store in Supabase
-    await env.SUPABASE.from('invoices').insert(extracted);
-    
-    return new Response(JSON.stringify({ ok: true }));
-  }
-}
+GIST_ID = os.environ['GIST_ID']
+TOKEN = os.environ['GH_TOKEN']
+
+def read_state():
+    headers = {'Authorization': f'token {TOKEN}'}
+    r = requests.get(f'https://api.github.com/gists/{GIST_ID}', headers=headers)
+    files = r.json()['files']
+    return json.loads(files['state.json']['content'])
+
+def write_state(data):
+    headers = {'Authorization': f'token {TOKEN}'}
+    payload = {'files': {'state.json': {'content': json.dumps(data)}}}
+    requests.patch(f'https://api.github.com/gists/{GIST_ID}', headers=headers, json=payload)
 ```
 
-Each vendor has a small extraction function. Adding a new one takes ~20 lines. I have 12 vendors mapped.
+This handles my "last seen" timestamps, processed ID sets, and configuration flags. One Gist per workflow. No schema migrations, no connection pooling, no bills.
 
-### 3. Validation → Human Review (Supabase + Email)
+## Notifications: Discord Webhooks > Email
 
-A database trigger flags anything with confidence < 0.85 or amount > $5,000. A daily GitHub Action queries flagged rows and sends a summary email via Resend:
+Email deliverability is a headache. Discord webhooks are instant, free, support markdown, embeds, and threading. I create a private server with channels per workflow: `#price-alerts`, `#deploy-status`, `#cron-failures`. The webhook URLs live in GitHub Secrets.
 
-```
-Subject: 3 invoices need review (2024-01-15)
+For mobile push without an app: Discord's mobile notifications work reliably. If you need SMS, Twilio's free tier gives $15 credit—enough for ~1,000 messages—but I've never needed it.
 
-1. ACME Corp #INV-2241 — $12,500 — Low confidence on line items
-2. Beta LLC #7892 — $800 — Missing PO number
-3. Delta Inc #4451 — $3,200 — Date parsing ambiguous
+## Scheduled Triggers Beyond Cron
 
-Review: https://my-admin.example.com/invoices?status=flagged
-```
+GitHub Actions cron only runs on the hour/half-hour. Need 15-minute precision? Use a self-hosted runner on a Raspberry Pi or an old laptop. The runner picks up workflow runs just like GitHub's hosted runners, but you control the schedule with systemd timers or cron on the machine itself.
 
-I click through, fix the two or three fields that need human eyes, mark approved. Another Action picks up approved rows and pushes to QuickBooks via their API.
+I run a Pi 4 in my closet handling:
+- Certificate expiry checks every 15 minutes (certbot + custom script)
+- DNS record validation every 30 minutes
+- Local network device presence detection every 5 minutes
 
-### 4. Observability
+The Pi costs ~$5/year in electricity. That's as close to zero as it gets.
 
-Every step logs to a `pipeline_logs` table in Supabase with `step`, `status`, `duration_ms`, `error`. A Cloudflare Worker cron runs nightly and alerts via Healthchecks.io if any step failed more than 3 times in 24 hours.
+## Scraping Without Getting Blocked
 
-Total monthly cost: $0. Total maintenance: ~2 hours/year updating vendor regexes.
+Free automation often means scraping. Two rules keep me unblocked:
 
-## Where This Breaks Down
+1. **Cache aggressively**. If I need the same page multiple times per run, I fetch once and reuse. `requests-cache` with a SQLite backend expires after 4 hours.
+2. **Respect robots.txt and rate limits**. I add `time.sleep(random.uniform(2, 5))` between requests to the same domain. Most sites tolerate this.
 
-**File size limits.** GitHub Actions runners have 14 GB RAM but Cloudflare Workers cap request bodies at 100 MB. One client sends 200 MB PDFs. I work around it by having the Actions script split large PDFs page-by-page before sending, but it's fragile. If you regularly process files > 50 MB, you need a different ingress path — maybe direct upload to R2 (Cloudflare object storage, 10 GB free) and pass the key to the Worker.
+For JavaScript-heavy sites, Playwright in headless mode runs fine in GitHub Actions. The `mcr.microsoft.com/playwright/python` Docker image has everything preinstalled. A typical scrape job uses 30-60 seconds of runner time.
 
-**Cold starts.** Cloudflare Workers are fast (~0ms cold start), but Supabase edge functions can take 500-2000ms on first invocation after idle. For user-facing flows this matters. For batch automation it doesn't.
+## The Honest Limitation: Debugging Is Painful
 
-**No visual debugger.** You're reading logs, not clicking through a flowchart. When a regex fails on a weird PDF layout, you add logging, re-run, adjust. It's slower than Zapier's step-by-step replay for the first week. After that it's faster because you own the code.
+Here's the trade-off nobody mentions: **you lose observability**.
 
-## The Migration Path
+No dashboard showing run history with timestamps, durations, and error traces. No "replay from step 3" button. When a workflow fails at 3 AM, you read the raw log in the Actions tab, guess the cause, push a fix, and wait for the next scheduled run—or manually trigger it and watch the live log.
 
-If you're on Zapier/Make today, don't rewrite everything at once. Pick one workflow that:
+I've spent 45 minutes debugging a selector change on a pricing table because the failure only happened in the headless browser, not locally. The fix was two lines. The iteration cycle was slow.
 
-- Runs frequently (high ROI)
-- Has stable inputs (same vendors, same formats)
-- Doesn't need complex branching
+If you need reliable debugging, replay, and alerting on failure patterns, pay for a real platform. The free stack works when you can tolerate "check logs tomorrow" as your incident response.
 
-Build it in this stack. Run both in parallel for two weeks. Compare logs. Switch when the new one has zero failures for 10 consecutive runs.
+## What This Stack Handles Well
 
-I moved 12 workflows this way over four months. The only one I kept on Zapier triggers on Stripe webhooks and updates Notion — the Notion API rate limits are painful to handle manually, and Zapier's built-in retry logic handles it cleanly. That's the honest trade-off: some SaaS integrations are
+- Scheduled API polling and change detection
+- File transformation pipelines (CSV → JSON → DB)
+- Static site deployment with custom build steps
+- Cross-repo synchronization (labels, issues, wiki pages)
+- Certificate monitoring and DNS validation
+- Simple ETL: fetch → transform → commit to another repo
+
+## What It Handles Poorly
+
+- Event-driven triggers (webhook → action) without a public endpoint
+- Long-running processes (>6 hours timeout)
+- Workflows requiring human approval gates
+- Complex branching logic with visual debugging
+- High-frequency needs (>1,000 runs/day)
+
+## Getting Started This Weekend
+
+1. Create a private repo called `automation`
+2. Add a `.github/workflows` directory
+3. Create one workflow file per task
+4. Store secrets in Settings → Secrets → Actions
+5. Push. Watch the Actions tab.
+
+Start with something low-stakes: a daily commit that updates a "last alive" timestamp in a README. Verify the cron fires. Then layer on complexity.
+
+The first workflow takes an hour. The tenth takes ten minutes. The compounding value is real—my `automation` repo now saves me roughly 15 hours a week of manual checking, copying, and posting. All for the cost of a Raspberry Pi's electricity bill.
