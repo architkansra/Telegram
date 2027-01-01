@@ -82,12 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
+    "topic": "Microsoft AI CEO's predictions for 2027 are straight out of science fiction (and that should frighten you) - Mashable",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -199,7 +198,8 @@
     "how-to-speak-ai-meat-proxy-agentic-and-38-more-terms-for-sur": 1798825765.4886577,
     "silicon-valley-s-obsession-with-ai-looks-a-lot-like-religion": 1798825943.5694728,
     "burnley-vs-sheffield-united": 1798825348.1538675,
-    "a-toy-phone-sold-on-amazon-had-a-hidden-program-in-it-to-che": 1798828657.4354906
+    "a-toy-phone-sold-on-amazon-had-a-hidden-program-in-it-to-che": 1798828657.4354906,
+    "microsoft-ai-ceo-s-predictions-for-2027-are-straight-out-of-": 1798828785.6883695
   },
   "warmup": {
     "last_run": "2027-01-01 17:58",
