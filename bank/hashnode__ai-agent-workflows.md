@@ -1,64 +1,53 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Run Unattended
+# Building AI Agent Workflows: A Practitioner’s Setup
 
-I stopped treating AI agents like chatbots and started treating them like scheduled jobs. The difference is that a chatbot waits for a person to type, while a workflow needs to start on its own, handle errors without supervision, and stop when it is done. I have been running these in production for internal operations, and the pattern below is what I use to keep them reliable.
+The first time I turned an AI agent loose on a research task, it searched the same URL four times, cited a page that returned a 404, and still marked the job complete. I learned quickly that an agent is not a magic button. It is a loop: the model picks a tool, runs it, reads the output, and decides what to do next. My job is to build guardrails around that loop so it produces useful work instead of spinning in circles.
 
-## The pattern I use
+Here is the workflow I run, the tools I use, the numbers I track, and the one trade-off I accept.
 
-Every agent workflow I build follows five stages:
+## The core loop I use
 
-1. **Trigger** – An event starts the run. This can be a webhook, a cron schedule, or a new row in a database.
-2. **Planner** – The model looks at the input and writes a short list of steps. It does not execute anything yet.
-3. **Executor** – A separate process carries out each step using tools: API calls, database queries, file reads, or emails.
-4. **Verifier** – Another model or a rule-based check confirms the result matches expectations before moving on.
-5. **Memory** – The run writes its state to a database so it can resume if interrupted.
+I treat every agent workflow as a state machine with four repeating stages:
 
-I keep the planner and executor in different functions. The planner never touches production systems, and the executor never makes strategic decisions. That separation prevents the agent from inventing actions on the fly.
+1. **Plan** – The agent breaks a goal into ordered subtasks.
+2. **Act** – It calls a tool: search, database query, API request, or code execution.
+3. **Observe** – It reads the tool output and updates its internal state.
+4. **Decide** – It either acts again, hands off to another agent, or stops.
 
-## Tools and numbers I use
+I run this in Python using LangGraph for state management and the OpenAI API for the model layer. For search I use Tavily. For long-term memory I use PostgreSQL with the pgvector extension. Notifications go through a Slack webhook.
 
-- **Language:** Python
-- **Orchestration:** LangGraph or a lightweight state machine built on top of PostgreSQL
-- **Model API:** OpenAI or Anthropic, depending on which model is cheaper for the task
-- **State store:** PostgreSQL with JSONB columns for run history
-- **Isolation:** Docker containers with no network access to internal services unless explicitly allow-listed
-- **Timeout:** 60 seconds per tool call, 10 minutes per full run
-- **Retries:** Maximum of three attempts per step, with exponential backoff starting at two seconds
-- **Tool-call limit:** Five calls per run. If the agent needs more, it hands off to a human.
+## A concrete workflow: research-to-draft pipeline
 
-These numbers are not arbitrary. I set them after runs that looped forever or burned through API credits because the model kept retrying the same failed call.
+I built one pipeline that takes a topic string and returns a fact-checked draft. Here is how it executes:
 
-## Concrete example: invoice intake
+**Step 1: Input and planning**  
+I pass a topic to a planner agent. It outputs three to five sub-queries in JSON. Example input: `"explain how vector databases store embeddings"`. Example output: `["what is an embedding", "how does HNSW indexing work", "cosine similarity vs dot product", "pgvector implementation limits"]`.
 
-Here is a simplified workflow I use for processing vendor invoices sent by email.
+**Step 2: Parallel research**  
+A researcher agent runs the sub-queries through Tavily search. It saves each result’s title, URL, and snippet into PostgreSQL. I cap this at eight total search calls per run to control cost.
 
-1. A new email arrives with a PDF attachment.
-2. The trigger saves the PDF to object storage and inserts a row into the `runs` table with status `pending`.
-3. The planner reads the email subject and body, then decides whether the document looks like an invoice, a receipt, or spam.
-4. If it is an invoice, the executor extracts text using a PDF parser, then calls a validation tool that checks the vendor name and total amount against the purchase-order table.
-5. The verifier compares the extracted total to the PO total. If they match within a two-percent tolerance, the run marks the invoice as `approved`. If not, it sets status to `flagged` and creates a ticket in the accounting queue.
-6. The run writes the final status and all extracted fields back to PostgreSQL.
+**Step 3: Drafting**  
+A writer agent pulls the saved snippets from the database and writes a draft. It must include inline citations pointing to the stored URLs. I give it a strict word ceiling—usually 800 words—so it does not ramble.
 
-Pseudocode for the executor step:
+**Step 4: Review**  
+A review agent reads the draft and checks every claim against the saved snippets. If it finds a claim with no source, it flags the sentence and asks for a rewrite. It can request up to two revision loops.
 
-```python
-def execute_step(step, context):
-    if step.name == "extract_text":
-        return pdf_parser.extract(context["file_url"])
-    
-    if step.name == "validate_po":
-        po = db.query(
-            "SELECT * FROM purchase_orders WHERE vendor = %s",
-            [context["vendor"]]
-        )
-        if not po:
-            raise ValidationError("No matching purchase order")
-        return po
-    
-    raise UnknownStepError(step.name)
-```
+**Step 5: Human gate**  
+Before anything publishes, the draft lands in a Slack channel with Approve and Reject buttons. I click one. If I reject, the workflow ends and I edit manually. If I approve, a publisher agent pushes the draft to my CMS through its REST API.
 
-The executor does not decide what to do next. It returns data or raises an error, and the orchestrator routes to the verifier or to an error handler.
+## Numbers I track
 
-## Guardrails I set
+I log every run in a simple spreadsheet. Across roughly fifty runs, here is what I see:
+
+- **Tool calls per run:** 8 to 12
+- **API cost per run:** $0.45 to $0.90, mostly from the model and search calls
+- **End-to-end time:** 3 to 6 minutes
+- **First-pass approval rate:** about 70 percent
+- **Common failure:** the researcher agent returns irrelevant results because the sub-queries were too broad
+
+I set two hard limits in code: a maximum of five agent iterations per subtask, and a maximum spend of $2.00 per workflow run. If either limit is hit, the agent stops and sends me an alert.
+
+## The honest limitation
+
+The biggest trade-off is debug
