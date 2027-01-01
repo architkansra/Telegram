@@ -1,5 +1,3 @@
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: பார்டர் கவாஸ்கர் டிராபி) - post BLOCK", "ts": "2027-01-01T10:11:32Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): பார்டர் கவாஸ்கர் டிராபி", "ts": "2027-01-01T10:11:32Z"}
 {"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2027-01-01T10:11:32Z"}
 {"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Codex Desktop sends raw Git diffs to analytics with analytics disabled", "ts": "2027-01-01T10:12:12Z"}
 {"type": "message", "id": "270101-101213-e1a0", "target": "6168543054", "title": "✅ Posted: Publish article: Codex Desktop sends raw Git diffs to analytics with analytics disabled", "ok": true, "detail": "", "ts": "2027-01-01T10:12:13Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2027-01-01T12:04:27Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T12:04:44Z"}
 {"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents tee design", "ts": "2027-01-01T12:04:44Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T12:05:00Z"}
+{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation merch quote", "ts": "2027-01-01T12:05:00Z"}
