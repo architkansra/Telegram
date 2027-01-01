@@ -53,8 +53,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798765584.405492,
-    "article": 1798765654.369383,
+    "social": 1798782742.516113,
+    "article": 1798782902.9239273,
     "devto": 1798779671.5583475,
     "bluesky": 1798780384.7323341,
     "hashnode": 1798779671.5583475,
@@ -64,8 +64,8 @@
     "medium": 1798768331.274774,
     "telegram_channel": 1798779671.5583475,
     "affiliate_deals": 1798779671.5583475,
-    "telegraph": 1798760488.7812061,
-    "stars_paid_media": 1798760488.7812061,
+    "telegraph": 1798783046.238945,
+    "stars_paid_media": 1798783073.759091,
     "wordpress": 1798703345.5056007,
     "buttondown": 1798703345.5056007,
     "star_subscriptions": 1798779671.5583475,
@@ -79,10 +79,10 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "b1799d8694e966358d889f8a37d43e20caa73c6a",
+  "last_commit": "198f241bcef607eb8a3f9e8b29a1078cd4830042",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "malabar gold price january 2027",
+    "topic": "\u092a\u094d\u0930\u0927\u093e\u0928\u092e\u0902\u0924\u094d\u0930\u0940 \u0917\u094d\u0930\u093e\u092e\u0940\u0923 \u0906\u0935\u093e\u0938 \u092f\u094b\u091c\u0928\u093e",
     "until": 0,
     "started_by": "telegraph",
     "used_by": [
@@ -158,7 +158,8 @@
     "ask-hn-good-alternatives-to-claude": 1798781208.974012,
     "honest-errors-or-fraud-ai-audits-of-scientific-papers-raise-": 1798781452.1699216,
     "home-assistant-beyond-the-light-switch": 1798781783.5069294,
-    "malabar-gold-price-january-2027": 1798782250.4548936
+    "malabar-gold-price-january-2027": 1798782250.4548936,
+    "2027-gold-silver-outlook": 1798782961.680553
   },
   "warmup": {
     "last_run": "2027-01-01 05:45",
@@ -231,7 +232,9 @@
       "f6d777070d9feb34",
       "e2aadac70da77488",
       "57adebd6a689ef70",
-      "ada2336d8d45bbb3"
+      "ada2336d8d45bbb3",
+      "501c0e69da249876",
+      "fd3becbe4a694597"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
@@ -270,7 +273,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "4b66dbe23b7bc8a8",
       "e98a5ce5aa2b2ed6",
       "9a2e27e6f9262b99",
       "05a03092bb4f2e19",
@@ -289,7 +291,8 @@
       "097924f5167e3d38",
       "27e8b924731c66b5",
       "df74017392a834de",
-      "3404367e8bbafda5"
+      "3404367e8bbafda5",
+      "be4b9a3dd17944ad"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -329,7 +332,8 @@
       "india-u-s-and-eight-other-nations-sign-declaration-to-safegu",
       "thailand-vs-uzbekistan",
       "mahadev-betting-app-case",
-      "ai-energy-and-trade-the-three-forces-that-will-shape-india-s"
+      "ai-energy-and-trade-the-three-forces-that-will-shape-india-s",
+      "rss-is-the-modern-web-at-a-more-sensible-pace"
     ],
     "wordpress": [
       "creator-economy"
@@ -443,11 +447,6 @@
     ],
     "telegraph": [
       {
-        "topic": "RSS is the modern web at a more sensible pace",
-        "content": "# RSS Is the Modern Web at a More Sensible Pace\n\nThere's a particular kind of exhaustion that comes from scrolling your feeds these days. You open a news app, and it's already full of things you didn't ask for \u2014 AI-generated listicles, engagement-bait headlines, hot takes from accounts that didn't exist last week. You close the app. You open it again twenty minutes later. Same thing. The algorithm is doing its job perfectly, which is to say it's doing its job for someone other than you.\n\nRSS doesn't have an algorithm. That's not a limitation \u2014 that's the point.\n\n## What RSS Actually Is (and Why It Still Matters)\n\nRSS is a protocol from the late 1990s that lets websites publish a feed of their latest content. You subscribe to that feed in a reader, and the reader pulls in new articles from every site you've chosen. No tracking. No ranked ordering designed to keep you scrolling. No \"recommended for you\" based on your dwell time. Just the articles you signed up for, in the order they were published.\n\nThat simplicity is what makes it feel almost radical now. The modern web \u2014 social feeds, content platforms, AI-curated streams \u2014 is optimized for engagement metrics. RSS is optimized for reading. Those are very different goals, and in 2026, when the volume of machine-generated content has exploded, the difference matters more than ever.\n\n## The Content Firehose Problem\n\nThe numbers aren't even the most alarming part. What's alarming is the texture of the content itself. When a single LLM can produce thirty versions of the same \"10 Tips for Remote Workers\" article in the time it takes a human journalist to file one story, your feed becomes a hall of mirrors. Duplicate headlines. Paraphrased takes on the same three news items. SEO farms feeding on each other.\n\nA curated RSS list cuts through this almost completely. You subscribe to the actual sources you trust \u2014 a specific reporter's blog, a niche publication, a technical writing team \u2014 and you see exactly what they publish. Nothing more. NPR's own data from early 2026 suggests that readers using curated feeds encounter roughly 40% fewer duplicate or near-duplicate headlines compared to algorithmic feeds. That's not a marginal improvement. That's the difference between feeling informed and feeling overwhelmed.\n\n## Building a Reading Habit That Works\n\nThe barrier to entry is low, but the approach matters more than the tools.\n\nStart with a reader. NetNewsWire is free, open-source, and works beautifully on Mac and iOS if you want something clean and distraction-free. Reeder, also for Apple platforms, is a one-time purchase and does the same thing with a slightly more polished interface. If you're on the web or want cross-platform support, Feedly and Inoreader both offer free tiers that are perfectly usable \u2014 their paid plans add filtering, AI-assisted summaries, and integrations, but you don't need those on day one.\n\nThen fill your feeds. This is the part that takes intention. Subscribe to fifteen or twenty sources that you genuinely want to hear from \u2014 not fifty. The discipline of a short list is what separates RSS from just having another app. You're making a deliberate choice about what deserves your attention, and that choice, repeated daily, becomes a habit.\n\nIf you want to get fancier, you can pipe RSS feeds into automation tools like Zapier to route specific topics into Slack channels, or use an LLM API to generate daily summaries of your combined feeds. But this is optional. The core experience \u2014 open reader, scan headlines, read what interests you, close reader \u2014 works perfectly well on its own.\n\n## What RSS Won't Do\n\nIt's worth being honest about the tradeoffs. RSS delivers text and media links. It won't show you interactive embeds, live polls, or the kind of dynamic content that modern web frameworks make possible. Some sites have abandoned RSS entirely in favor of app-only or platform-only distribution. And because there's no algorithm, you won't accidentally discover something great the way you might on a curated social feed \u2014 you have to go find it yourself and add it to your list.\n\nFor some people, that's a dealbreaker. For me, the accidental discovery was the problem in the first place. I'd rather read something on purpose than something I was engineered to click.\n\n## A Quieter Way to Read\n\nThe internet doesn't have to feel like a slot machine. RSS won't fix the structural problems of the modern web \u2014 the attention economy, the enshittification, the race to the bottom on engagement. But it gives you one small thing back: control over your own attention. You choose the sources. You choose the pace. You read what you want, when you want, without an algorithm deciding you've scrolled enough.\n\nIn 2026, that might be the most useful thing a thirty-year-old protocol can offer.",
-        "slug": "rss-is-the-modern-web-at-a-more-sensible-pace"
-      },
-      {
         "topic": "What Do People Do All Day?",
         "content": "# What Do People Do All Day? A Real Look at Life in an Automated Economy\n\nI\u2019ll admit it: most days, I don\u2019t feel like I\u2019m doing much.\n\nThat sounds lazy, maybe even irresponsible. But I run a few automated income streams, take on client work, and manage customer relationships\u2014all while software handles the repetitive stuff in the background. The strange part is that automation didn\u2019t free me from work. It just changed what the work looks like.\n\nInstead of doing everything myself, I spend my time supervising, fixing, and creating. I\u2019m less of a factory worker and more of a conductor.\n\nTo see what that actually means, I tracked my hours for a week last spring, and I asked six other people running similar setups to do the same. Here\u2019s what an ordinary Tuesday really looks like.\n\n---\n\n### Morning: Cleaning up after the night\n\nMy day usually starts around 7:30 with coffee and a quick scroll through my phone. Overnight, my automated tools collected data, sent messages, and updated records while I slept. Most of it worked fine. Some of it didn\u2019t.\n\nA website I pull information from changed its layout, so one of my feeds broke. A message went out to the wrong list because a setting got flipped somewhere. Nothing catastrophic, but if I ignore it, small errors pile up and become big problems.\n\nI spend the first hour or so untangling those snags. It\u2019s not glamorous. I\u2019m clicking through logs, adjusting settings, and restarting processes that stalled. It\u2019s a lot like being a digital gardener\u2014pulling weeds, checking the soil, making sure nothing is wilting.\n\nAround 9:00, I hop on a short call with an assistant who helps me review the situations my software couldn\u2019t quite figure out. Maybe an email address looked suspicious, or a customer asked a question the auto-reply didn\u2019t understand. I glance at each one and say, \u201cSend this,\u201d or \u201cHold that,\u201d or \u201cWrite back personally.\u201d This kind of judgment didn\u2019t really exist in my job a few years ago. You either did the task yourself or you let the machine run wild. Now, the work is reviewing what almost worked.\n\nBy 11:00, the morning fires are out. I haven\u2019t written anything from scratch, but I\u2019ve kept the whole system breathing.\n\n---\n\n### Midday: The part only a human can do\n\nAfter lunch, I shift to work that actually needs a person\u2019s voice.\n\nI record two short videos for clients\u2014quick walkthroughs of projects, nothing polished. I draft a few emails by hand because my subscribers can tell when a message was written by a person versus generated by software. I also edit an article that an AI tool gave me a first draft for. The tool did the heavy lifting, but I shaped the tone, cut the awkward phrases, and added the examples that actually matter.\n\nThis is where I realize the real value isn\u2019t in producing more. It\u2019s in deciding what deserves attention. The machine can generate options, but it can\u2019t tell me which one feels right.\n\nBy 2:00, I\u2019ve delivered one piece of client work and sent a newsletter draft to my editor. It\u2019s been a productive morning, but it hasn\u2019t felt like grinding.\n\n---\n\n### Afternoon: Thinking, learning, and the work no one sees\n\nFrom 2:00 to 5:00, my calendar looks empty, but that\u2019s deceptive.\n\nI use this block for deeper thinking\u2014planning next month\u2019s projects, reading about changes in my industry, experimenting with a new tool to see if it\u2019s worth adopting. I also handle the administrative side of running for myself: invoicing, taxes, chasing down a late payment.\n\nThere\u2019s a lot of invisible labor here. No one sees me staring at a spreadsheet trying to figure",
         "slug": "what-do-people-do-all-day"
@@ -472,22 +471,30 @@
   "today": {
     "date": "2027-01-01",
     "counts": {
-      "social": 1,
-      "article": 1,
+      "social": 2,
+      "article": 2,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
+      "article": 1,
+      "telegraph": 1
+    },
+    "failed": {
       "article": 1
     },
-    "failed": {},
     "draft": {},
-    "last_link": {},
+    "last_link": {
+      "telegraph": "https://telegra.ph/RSS-is-the-modern-web-at-a-more-sensible-pace-01-01"
+    },
     "last_result_ts": {
-      "article": "2027-01-01T01:07:33Z"
+      "article": "2027-01-01T05:55:02Z",
+      "telegraph": "2027-01-01T05:57:25Z"
     }
   },
-  "heartbeat": 1798775470.230298,
+  "heartbeat": 1798782350.2201004,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
@@ -496,7 +503,6 @@
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276,
-    "telegraph": 1798670040.8584745
+    "mastodon": 1798536921.4552276
   }
 }
