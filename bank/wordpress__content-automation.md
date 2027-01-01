@@ -1,39 +1,61 @@
 # Content automation
 
-# How I Automate Content Publishing Without Losing Quality
+# How I Automate 80% of My Content Pipeline Without Losing the Human Element
 
-I used to spend six hours every week formatting posts, finding images, and scheduling them before publication. That changed when I built a content automation system that moves a topic from idea to WordPress draft in under ten minutes. I still write the final edits, but the mechanical work is gone.
+I used to spend 15 hours a week just on content operations. Now it's closer to three. The difference isn't AI writing my posts—it's a system that handles everything *around* the writing.
 
-Here is the exact stack I use and how it fits together.
+Here's the actual setup.
 
-## The tools in my stack
+## The Stack That Runs Itself
 
-- **Airtable**: My content calendar and brief database. Each record holds a topic, target keyword, word count goal, and status.
-- **Make**: The automation platform that watches Airtable and moves data between apps. I pay $29 per month for the core plan.
-- **OpenAI API**: Generates outlines and first drafts based on my prompts. I budget roughly $0.02 per 1,000 tokens.
-- **WordPress REST API**: Receives the finished draft and creates a post directly in my WordPress admin as "Pending Review."
+**Airtable** is the backbone. Every content idea, assignment, draft, review, and publish date lives in one base. I have 12 views filtered by status, platform, assignee, and due date. No spreadsheets, no Notion databases that drift out of sync.
 
-## The workflow, step by step
+**Make (formerly Integromat)** connects Airtable to everything else. When a record moves to "Approved," Make:
+- Creates the WordPress draft with categories, tags, and featured image placeholder
+- Pushes the meta description to Yoast via API
+- Schedules the social variants in Buffer
+- Notifies the designer in Slack with the exact specs
+- Logs the publish date in a separate analytics base
 
-**Step 1: Log the brief**  
-I create a new record in Airtable with the topic, primary keyword, desired length (usually 1,200 words), and a one-sentence angle. I set the status to "Ready."
+Cost: $29/month for the Make plan. Saves roughly 6 hours weekly.
 
-**Step 2: Trigger the scenario**  
-Make monitors that Airtable view. When a record hits "Ready," it pulls the brief data and sends it to the OpenAI API with a prompt I wrote once and saved as a template. The prompt asks for an H1, five H2 sections, and an 800- to 1,200-word draft in a conversational practitioner voice.
+**Zapier** handles the lighter lifts—new Google Doc → Airtable record, form submissions → content briefs, webhook pings from the CMS. Another $19/month.
 
-**Step 3: Generate the draft**  
-The API returns the text. Make parses the response, strips markdown formatting that WordPress doesn't need, and packages the title and body into a REST API call.
+**Custom GPTs** (not ChatGPT proper) do the heavy lifting on repetitive writing tasks. I've trained three:
+1. *Brief Expander* — turns a 50-word topic into a 400-word structured brief with H2s, target keywords, internal link opportunities, and a suggested CTA
+2. *Meta Writer* — generates titles, descriptions, and social copy that actually match our voice guidelines
+3. *Repurposer* — takes a published URL and outputs a LinkedIn carousel outline, a Twitter thread, and a newsletter blurb
 
-**Step 4: Publish to WordPress as a draft**  
-Make sends a POST request to my WordPress `/wp-json/wp/v2/posts` endpoint using an application password. The post lands in WordPress with the status set to "Draft," not "Publish."
+These run via Make webhooks. Zero manual prompting after setup.
 
-**Step 5: My human review**  
-I open the WordPress editor, read the draft, add original examples, fix any factual slips, insert my own images, and hit Publish. The whole review usually takes 20 to 30 minutes.
+## The Workflow in Numbers
 
-## The honest limitation
+| Stage | Before Automation | After Automation |
+|-------|-------------------|------------------|
+| Brief creation | 45 min | 8 min (Brief Expander + human polish) |
+| CMS entry | 12 min | 0 min (auto-created) |
+| Social scheduling | 25 min | 3 min (review only) |
+| Image requests | 15 min back-and-forth | 2 min (auto-specs to designer) |
+| **Total per piece** | **~97 min** | **~13 min** |
 
-The automation cannot verify facts or contribute lived experience. It writes plausible-sounding sentences that may be wrong, so I treat every output as a rough draft that requires fact-checking and personal storytelling before it goes live. If I skip that step, the content reads generic and erodes trust.
+We publish 22 pieces monthly across blog, LinkedIn, and newsletter. That's roughly 31 hours saved per month.
 
-## Why this works long-term
+## Where the Human Stays
 
-The system separates production from judgment. Make handles the copy-paste, formatting, and API plumbing. I handle the voice, accuracy, and final decision. Because none of the steps rely on a specific date, platform trend, or news cycle, the same setup runs whether I publish one post a month or twelve.
+The system stops at "draft ready for review." Every piece gets read by me or my editor before it goes live. The Brief Expander misses nuance about 30% of the time—it'll suggest a beginner angle for an advanced audience, or miss a critical objection we need to address. The Meta Writer occasionally writes clickbait. The Repurposer hallucinates quotes.
+
+I tried letting AI publish directly once. Lost two subscribers and got a reply calling out "generic AI fluff." Not worth it.
+
+## The Honest Trade-off
+
+**Setup took 40 hours over two weeks.** Debugging Make scenarios, training the GPTs on 50+ examples of our actual content, building the Airtable schema with 47 fields. If you publish four posts a month, this ROI doesn't exist. The break-even is roughly 12 pieces monthly.
+
+Also: when Make breaks (happens maybe once a quarter), I lose half a day tracing webhook failures. No vendor support for custom scenarios.
+
+## What I'd Build Next
+
+A feedback loop. Published piece → GA4 data → Airtable → Brief Expander learns which structures actually convert. Currently that's a manual quarterly review. Automating it would close the system.
+
+---
+
+*Want the Airtable base template and Make blueprints? I've packaged them with setup videos at [link] — $147, one-time. Includes the exact GPT instructions I use.*
