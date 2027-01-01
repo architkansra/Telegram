@@ -98,11 +98,11 @@
   "last_commit": "9c871773ee5466b09734b73ab767d7581c9a376d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The frustrations of Show HN in the AI age",
+    "topic": "Newer Claude seems more willing to implement user tracking",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -221,7 +221,8 @@
     "how-a-i-coaxes-us-to-turn-our-brains-off-the-new-york-times": 1798844478.2019966,
     "ask-hn-what-career-will-you-switch-to-when-ai-replaces-devel": 1798844970.1817026,
     "tell-hn-travis-ci-shutting-down-by-july-2027": 1798845182.6080923,
-    "the-frustrations-of-show-hn-in-the-ai-age": 1798845851.4493132
+    "the-frustrations-of-show-hn-in-the-ai-age": 1798845851.4493132,
+    "newer-claude-seems-more-willing-to-implement-user-tracking": 1798846046.3925033
   },
   "warmup": {
     "last_run": "2027-01-01 23:15",

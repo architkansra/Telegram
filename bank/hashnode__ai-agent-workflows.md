@@ -2,44 +2,43 @@
 
 # How I Build AI Agent Workflows That Run Unattended
 
-I stopped building chatbots and started building agents when I realized a conversation is not a workflow. A workflow has inputs, defined steps, decision points, and outputs. An agent simply decides which step comes next. That distinction changed how I automate repetitive work.
+The first agent workflow I deployed to production cost me a weekend of debugging because it forgot its own context halfway through a task. It had read a CSV file, summarized three rows, then stopped mid-loop with no error message and no way to resume. Since then, I have rebuilt my approach around state, retries, and hard boundaries between planning and execution.
 
-Here is the system I use, the specific tools I rely on, and the one trade-off I accept every time.
+An AI agent workflow, in my setup, is a sequence of deterministic steps orchestrated around one or more language model calls. The model does not run the business logic; it decides which step to take next, formats inputs for tools, and interprets outputs. Everything else—scheduling, state storage, logging, and error handling—is handled by code I wrote.
 
-## The core loop
+Here is the pattern I use now, with the specific tools and numbers I work with.
 
-Every agent workflow I build follows the same six-step skeleton:
+## The stack I standardize on
 
-1. **Trigger** – A webhook, cron job, or new row in a database starts the run.
-2. **Parse** – An LLM extracts structured data from unstructured input using JSON mode. I set temperature to 0.2 here so the output is predictable.
-3. **Retrieve** – The system queries a vector database for relevant context. I use pgvector when the data already lives in Postgres, and Pinecone when I need a standalone index.
-4. **Decide** – A router agent reads the parsed input and retrieved context, then picks one of three paths: resolve automatically, draft for review, or escalate to a human.
-5. **Act** – The chosen path executes. This might mean sending an email, updating a CRM record, or posting to Slack.
-6. **Log** – Every input, decision, and output writes to a database table so I can audit failures later.
+- **Language:** Python 3.11+
+- **Orchestration:** LangGraph or a lightweight custom state machine built on SQLite. I prefer SQLite because it is serverless, survives restarts, and lets me query workflow history with SQL.
+- **Models:** I route tasks between two providers. Cheap, fast calls go to one model; complex reasoning goes to another. I do not hardcode model names in the workflow logic. Instead, I use a config file that maps task types to model endpoints.
+- **Queue:** Redis for scheduling and retries. If a step fails, it gets three automatic retries with exponential backoff before moving to a dead-letter queue.
+- **Observability:** Structured JSON logs written to a file, plus a simple dashboard that reads from the SQLite state table. I track step duration, token count, and whether a human had to intervene.
 
-## A concrete example
+## A concrete workflow example
 
-I run a workflow that processes inbound support tickets. It handles about 400 tickets per week without human intervention.
+I run a pipeline that ingests vendor invoices, extracts line items, flags anomalies, and drafts approval emails. It runs without human intervention for about 90 percent of invoices. The other 10 percent go to a review queue.
 
-- **Step 1:** A new ticket hits the helpdesk API.
-- **Step 2:** The parser extracts the customer name, product tier, and issue category. It returns JSON like `{"tier": "enterprise", "category": "billing", "urgency": "high"}`.
-- **Step 3:** It searches the knowledge base for past billing resolutions and pulls the top three matches.
-- **Step 4:** The router checks urgency. If the tier is enterprise and urgency is high, it escalates immediately. Otherwise, it attempts a draft.
-- **Step 5:** If drafting, it writes a reply using temperature 0.7 and saves it as a draft in the helpdesk, not a sent message.
-- **Step 6:** A human reviews drafts during business hours. Anything untouched for four hours gets sent automatically.
+The workflow has five steps:
 
-## Tools I actually use
+1. **Ingest** — Pull a PDF from a secure folder. Verify it is under 10 MB and under five pages. Reject anything else immediately.
+2. **Extract** — Send the PDF text to a model with a strict JSON schema. The model returns vendor name, invoice number, line items, total, and due date. I validate the JSON against the schema before proceeding. If validation fails, the step retries once with a corrected prompt.
+3. **Cross-check** — Compare the extracted total against the purchase order stored in my database. Flag any difference greater than 2 percent.
+4. **Draft** — Generate a plain-text approval email. The model sees the invoice data, the PO match result, and a list of flagged items. It outputs a subject line and body.
+5. **Route** — If no anomalies were found, send the draft to my outbox folder. If anomalies exist, write the draft and the flag to a review table and notify me.
 
-For orchestration, I write the control flow in Python with LangGraph. It gives me explicit nodes and edges, which makes debugging easier than a black-box agent framework. When I need to hand a workflow to someone who does not code, I prototype the same logic in n8n and export the webhook URLs.
+Average run time: 45 seconds per invoice. Average cost: roughly $0.08 to $0.14 per invoice, depending on document length and which model handles extraction.
 
-For models, I use the Anthropic API for reasoning steps and OpenAI’s API for structured extraction. I do not tie myself to one provider because rate limits and outages happen, and switching the model endpoint is a one-line change when the prompts are stable.
+## State management is the part that breaks most
 
-For state and memory, I keep short-term context in Redis with a 24-hour TTL. Long-term knowledge goes into the vector database. I do not let the agent maintain a running conversation history across unrelated tickets; each run starts clean unless a ticket ID links it to a previous case.
+Early versions of my workflows treated each model call as independent. That fails the moment a task spans more than one message. I now store a workflow state object after every step. The object contains:
 
-## Error handling and guardrails
+- `workflow_id`: UUID
+- `step`: current step name
+- `status`: pending, running, completed, failed
+- `context`: a dictionary of extracted data so far
+- `attempts`: integer counter for retries
+- `last_error`: string, null if successful
 
-Agents fail in ways that scripts do not. A script crashes; an agent hallucinates a tool call or enters a loop. I use three guardrails:
-
-- **Max retries:** Three attempts per tool call, then fail closed.
-- **Confidence threshold:** If the router’s confidence score is below 0.85, the ticket goes to a human queue instead of executing automatically.
-- **Timeout:** Each agent step has a 30-second hard stop. If the model does
+Before starting step N, the orchestrator loads the state
