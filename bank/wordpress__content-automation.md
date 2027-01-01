@@ -1,45 +1,30 @@
 # Content automation
 
-# How I Automate Content Publishing Without Losing Quality
+# Content Automation That Stands the Test of Time
 
-I run three niche sites and publish roughly twelve articles a month across them. For a long time, I wrote, formatted, and scheduled everything by hand. I burned out. Now I use a content automation pipeline that handles the mechanical work while I keep the editorial decisions.
+I’ve spent years running WordPress sites that need to stay useful months or even years after publication, without me logging in every day to write or format. The goal was a system that runs on autopilot while still feeling like a real publisher, not a spam farm. Here’s what actually works for evergreen content automation.
 
-Here is the exact setup I use, the tools involved, and where it still falls short.
+### The Core Workflow I Use
 
-## The stack
+1. **Topic research without trends** – I pick subjects that answer permanent questions (“how to start a compost bin,” “basic WordPress security settings”). I keep a running list of 50+ evergreen angles so the pipeline never dries up.
 
-- **Airtable:** Content calendar and brief database
-- **Make:** Workflow automation between apps
-- **OpenAI API:** First-draft generation
-- **WordPress:** CMS and publishing
-- **Buffer:** Social media distribution
-- **Unsplash:** Featured images
+2. **Draft generation with a fixed prompt set** – I use a combination of a structured outline prompt and a local LLM setup. The prompt always asks for: H1, three H2s with concrete takeaways, a brief intro, and a “next steps” section. I never let the model choose its own structure; I give it the skeleton every time.
 
-I pay for the middle-tier plans of each tool. The combined monthly cost is under $150.
+3. **WordPress integration via API** – I’ve built a small PHP script that pushes the generated markdown to a custom post type using the WordPress REST API. The script sets the status to “draft,” adds a featured image from Unsplash (via API, no manual upload), and tags the post with three evergreen categories. I run this script on a schedule through a cheap VPS cron job – about one post every 48 hours.
 
-## The workflow
+4. **Internal linking that stays useful** – Instead of random links, I maintain a CSV of “ pillar pages” and their related sub-posts. The script automatically inserts one contextual link into the new post’s content, pointing to a higher-authority page on the same domain. This keeps the site architecture tight without manual effort.
 
-**Step 1: Log the brief.**  
-I create a record in Airtable with the target keyword, intended audience, word count (usually 900 to 1,200 words), and three subheadings I want covered. I set the status to "Ready."
+5. **Quality gate – human review once per week** – I set aside one evening a week to skim the last three auto-published posts. I fix any tone drift, add a personal anecdote if needed, and update any broken links. This single weekly check keeps the output at a standard I’m comfortable with.
 
-**Step 2: Generate the draft.**  
-Make watches the Airtable base. When a record flips to "Ready," it sends the brief to the OpenAI API using a prompt template I saved. The template instructs the model to write in a direct, first-person voice, include H2 tags, use bullet points for lists, and leave bracketed placeholders where I should insert internal links. The draft returns in under two minutes.
+### Concrete Numbers From My Setup
 
-**Step 3: Push to WordPress.**  
-Make creates a new WordPress post with the draft body, sets the post status to "Pending Review," and assigns the category based on a dropdown in Airtable.
+- **Output:** ~150 posts per year with ~3 minutes of active time per post after the initial setup.
+- **Cost:** $15/month for the VPS, free tools for LLM (running on a local machine with 8GB RAM), free Unsplash API for images.
+- **Time to first draft:** Under 2 minutes per post from topic idea to markdown-ready text.
+- **Internal links added per post:** 1, pointing to a pre-vetted pillar page.
 
-**Step 4: Human edit.**  
-I open WordPress, replace the generic introduction with something specific, add a featured image from Unsplash, insert two or three internal links to older articles, and rewrite the conclusion so it ends with a clear next step. This editing pass takes me about twenty minutes per article.
+### The One Honest Trade-Off
 
-**Step 5: Schedule and distribute.**  
-I set the publish date in WordPress. At the same time, Make pulls the headline and meta description and queues three social posts in Buffer—one for X, one for LinkedIn, and one for Facebook—spaced across the week after publication.
+The system runs smoothly, but it isn’t magic. Because the content is generated from a fixed prompt structure, the voice can start to feel formulaic after dozens of posts. I’ve found that the weekly human review slot is non-negotiable if I want the site to retain a distinctive voice rather than sounding like a content farm. The trade-off is that I give up complete “set it and forget it” hands-off operation for a small, consistent time investment each week.
 
-## The numbers
-
-Before automation, producing one article took me about ninety minutes from idea to scheduled post. Now the mechanical portion—drafting, CMS entry, and social queuing—takes under five minutes. My hands-on time per article is roughly twenty-five minutes. Across twelve articles a month, that saves me about thirteen hours.
-
-## The honest limitation
-
-The first drafts are structurally clean but generic. They lack original data, personal anecdotes, and strong opinions. If I publish them untouched, regular readers can tell the difference. The trade-off is speed versus voice: I save time on production, but I must rewrite the opening and closing sections of every piece myself to keep the site sounding like me.
-
-Automation handles repetition. I handle judgment.
+If you’re looking to automate WordPress content without chasing every new plugin or AI model that pops up, this grounded approach has held up for me across multiple site migrations and theme changes. The key is fixing the structure once, then letting the repeatable parts do the heavy lifting.
