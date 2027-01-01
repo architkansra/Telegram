@@ -1,48 +1,52 @@
 # AI tools for passive income
 
-# Building Passive Income with AI Tools: My Setup and the Numbers
+# Building a Hands-Off Content Asset with AI Tools
 
-I manage three niche content sites and two digital product shops. My goal was not to replace active work entirely, but to build assets that earn while I sleep. Here is the stack I use, the steps I follow, and what actually returns money.
+I run a small digital product that sells a downloadable guide and template bundle. I built it using a mix of AI writing tools, image generation, and no-code automation. It now brings in between $300 and $800 per month, depending on traffic, and requires about two hours of maintenance each month. It is not passive from day one, but once the system is running, the day-to-day work is minimal.
 
-## 1. Niche Content Sites with AI Writing
+Here is the exact setup I use, the tools I pay for, and the trade-off you should expect.
 
-I publish informational articles in low-competition niches. I use an AI writing assistant to draft outlines and first drafts, then I edit every piece before publishing.
+## The stack I use
 
-My workflow:
-- Keyword research with Ahrefs or Ubersuggest. I target keywords with under 200 monthly searches and low domain-authority competition.
-- I feed the keyword into the AI tool with a prompt that asks for a 1,200-word article structure, including H2 headings and FAQ schema.
-- I write the introduction and conclusion myself, then expand the AI outline with personal examples and checked facts.
-- I publish one article per week per site.
+I keep the tool list short. Adding more services means more things to break and more monthly bills to track.
 
-After six months, one site reached approximately 15,000 monthly page views and earns between $300 and $600 per month from display ads and affiliate links. The AI cuts drafting time from four hours to about forty-five minutes per article.
+- **AI writing:** A large language model for drafting long-form content, outlines, and email sequences. I use it to write the first draft of every guide and landing page.
+- **Image generation:** Midjourney for cover art, social media thumbnails, and template preview images.
+- **Automation:** Make (formerly Integromat) to connect the storefront to email delivery. Zapier works as an alternative if you prefer a simpler interface.
+- **Storefront:** Gumroad for hosting the file and processing payments. Lemon Squeezy is a viable alternative if you need VAT handling built in.
+- **Traffic:** A simple blog on a subdomain where I publish AI-assisted, human-edited articles that rank for specific long-tail searches.
 
-## 2. Digital Product Templates
+Total monthly tool cost: roughly $60 to $90, depending on image generation volume.
 
-I sell Notion templates and spreadsheet bundles on Gumroad. I use AI to generate the starter content inside the templates—habit-tracker logic, budget categories, and project-board structures—then I design the layout myself.
+## The build process, step by step
 
-Process:
-- I identify a recurring problem in a community I already participate in.
-- I ask the AI to generate the text content, formulas, and database properties for a template that solves that problem.
-- I build the template in Notion or Google Sheets, record a two-minute walkthrough video with Loom, and list it for $12 to $28.
+### 1. Pick a narrow problem
+I do not try to teach “productivity” or “marketing.” I target one specific workflow, such as “Notion setup for freelance writers” or “spreadsheet system for rental property tracking.” Narrow topics have less competition and higher purchase intent.
 
-One budgeting template earns roughly $200 to $350 per month with almost no maintenance after the initial build. The AI handles the copy and formula scaffolding; I handle the design and customer support.
+### 2. Draft the product with AI
+I prompt the writing tool to create an outline, then generate each section one at a time. I never publish raw AI output. I rewrite every paragraph, add my own screenshots, and insert concrete examples from my own work. A 20-page guide usually takes me about four to six hours of writing and editing after the AI draft is done.
 
-## 3. Faceless Video Content
+### 3. Generate visual assets
+I use Midjourney to create a cover image and three to five preview images for the product page. I keep the style consistent so the listing looks professional. This step takes about one hour.
 
-I run a faceless channel that explains software tutorials. I write the script, generate the voiceover with ElevenLabs, create visuals with Midjourney, and assemble everything in CapCut.
+### 4. Set up the store and automation
+I upload the PDF and template files to Gumroad, set the price, and connect it to Make. When someone buys, Make triggers an email with the download link and adds the buyer to a simple email list. The entire automation takes about 30 minutes to configure and test.
 
-Steps:
-- Script: I write the script in a Google Doc, keeping it under 600 words for a six-minute video.
-- Voiceover: I paste the script into ElevenLabs and select a neutral narration voice. I generate the audio in one pass and do light noise reduction in Audacity.
-- Visuals: I generate five to eight Midjourney images per video and animate them with simple pans and zooms.
-- Publish: I upload to YouTube and enable monetization once I hit the threshold.
+### 5. Publish supporting content
+I write two or three blog posts per month that address the same problem the product solves. I use AI to draft the structure and first pass, then I edit for accuracy and voice. Each post links naturally to the product. This is the primary traffic source.
 
-This channel currently earns between $100 and $250 per month from ad revenue and affiliate links. The bulk of the work is front-loaded; a video that takes six hours to produce can earn for years.
+## What the numbers actually look like
 
-## 4. Automation Glue
+After the initial build, which took roughly 40 hours spread over two weeks, the product settled into a pattern:
 
-I connect these pieces with Make.com and Zapier. When someone buys a template, an automation sends the download link, adds the customer to a MailerLite sequence, and logs the sale in a Google Sheet. I use AI to write the email sequence—three onboarding emails over seven days—then I personalize the subject lines.
+- **Setup time:** 40 hours
+- **Monthly maintenance:** 1.5 to 2 hours
+- **Monthly revenue:** $300 to $800
+- **Conversion rate:** roughly 2 to 3 percent of blog visitors who reach the product page
+- **Refund rate:** under 1 percent
 
-## The Limitation
+These numbers are not guaranteed. They depend on the niche, the quality of the asset, and whether the content keeps ranking in search results.
 
-The honest trade-off is maintenance. AI speeds up creation, but it does not remove the need for quality control. If I publish unedited AI articles or upload unchecked templates, refunds and negative reviews appear quickly. Passive income from AI tools is passive only after the initial build and ongoing upkeep; it is not a set-and-forget system.
+## The honest limitation
+
+It is not passive income at the start.
