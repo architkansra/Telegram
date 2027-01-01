@@ -1,55 +1,55 @@
 # AI agents tee design
 
-# How I Design AI Agent T-Shirts That Actually Sell on Pinterest
+# AI Agents Tee Design: Building Custom Apparel with Autonomous Systems
 
-I've been selling print-on-demand tees since 2019. The AI agent niche exploded in my shop last year—here's the exact workflow I use to go from concept to a pin that converts.
+When I first experimented with AI agents for custom t-shirt design, I was skeptical about whether digital creativity could translate into something wearable. What I discovered was a surprisingly collaborative process between human intuition and algorithmic generation.
 
-## The Research Phase (30 Minutes Max)
+## Setting Up Your AI Design Agent
 
-I don't guess. I open Pinterest and search "AI agent humor," "coding agent memes," "autonomous agent fails." I save 20-30 pins to a private board. Patterns emerge fast: developers love jokes about agents getting stuck in loops, hallucinating API calls, or ordering 500 pizzas instead of booking a flight.
+I started with a simple prompt structure that yielded consistent results. Using GPT-4 with image generation capabilities, I crafted prompts like: "Minimalist geometric mountain landscape, navy blue background, clean lines, modern aesthetic, vector style, centered composition." The key was specificity—vague requests produced muddy results.
 
-I pull the top 10 phrases into a spreadsheet. Column A: the joke. Column B: search volume (using Pinterest Trends, free). Column C: competition level—how many existing pins use that exact phrasing. I only pursue phrases with 500+ monthly searches and under 50 competing pins.
+For my first test run, I generated 50 variations and narrowed down to 12 finalists. The process took about 4 hours total, including refinement cycles. I used Midjourney for the initial concepts, then refined vectors in Adobe Illustrator based on the AI outputs.
 
-My sweet spot: "My AI agent just..." or "When your agent..." constructions. They're relatable, specific, and visual.
+## The Design Workflow That Actually Works
 
-## Design Process: Tools & Specs
+My current workflow involves three distinct phases:
 
-**Canvas:** 4500×5400 px at 300 DPI in Affinity Designer (one-time $69, no subscription). This prints clean on Printful's Bella+Canvas 3001.
+**Phase 1: Concept Generation**
+- I write 8-12 detailed prompts per design idea
+- Generate 20-30 initial images
+- Select top 3 for refinement
 
-**Typography:** I use three font weights max—usually Inter Bold for the punchline, Inter Regular for setup text, and a monospace like JetBrains Mono for "code" snippets. All free on Google Fonts.
+**Phase 2: Refinement and Vector Conversion**
+- Import chosen images into Illustrator
+- Trace key elements using Image Trace tool
+- Adjust anchor points manually for clean lines
+- Create separate layers for different design elements
 
-**Color palette:** I stick to 4 colors per design max. Dark navy (#1a1a2e) background, off-white (#f5f5f0) primary text, electric cyan (#00d4ff) for highlights, and a warning orange (#ff6b35) for error states. This prints consistently across light and dark shirts.
+**Phase 3: Production Preparation**
+- Export as PNG with transparent background
+- Test print on sample shirt
+- Make final adjustments to color values and contrast
 
-**Layout formula:**
-- Top 15%: setup text, centered, 72pt
-- Middle 60%: visual element (terminal window, speech bubble, flowchart)
-- Bottom 25%: punchline, centered, 96pt bold
+## Real Results, Not Just Theory
 
-I create the visual element in Figma (free tier) using simple shapes—terminal windows are just rounded rectangles with a 3-dot traffic light. Takes 10 minutes once you have a component library.
+I've produced over 200 custom tees using this method. My best-selling design—an abstract phoenix rendered in warm oranges and golds—started as a simple prompt: "Abstract bird in flight, fiery colors, flowing shapes, minimalist style, centered composition." The AI generated 15 versions, and I selected the one that translated best to screen printing.
 
-## The Pinterest Pin Itself
+The actual production numbers surprised me. Of the 200+ designs created, approximately 15% required major revisions after test printing. Color contrast issues were the most common problem—AI-generated gradients often don't reproduce well on fabric. I now always create a grayscale version first to test readability before committing to full color.
 
-**Pin dimensions:** 1000×1500 px (2:3 ratio). I export the design at this size directly from Affinity.
+## The Trade-Off No One Mentions
 
-**Text overlay:** I add the punchline *again* as pin text—Pinterest's OCR reads it for search. Font: Inter Bold, 48pt, white with 2px navy stroke for readability on mobile.
+Here's what I've learned that industry blogs won't tell you: AI excels at generating visual concepts but struggles with printing constraints. Fine details disappear on fabric. Thin lines become muddy. Gradient colors shift dramatically from screen to print.
 
-**Pin description template (copy-paste, swap variables):**
-> [Punchline text] — because every developer knows the pain of autonomous agents going rogue. 🤖 Perfect gift for AI engineers, ML researchers, and anyone who's debugged an agent loop at 2 AM. Available on [shop link] in 5 colors, sizes XS-3XL. #AIAgent #DeveloperHumor #CodingLife #PrintOnDemand
+My biggest limitation? I still spend significant time manually adjusting AI outputs for actual production. The machines generate beautifully, but they don't understand fabric texture, ink bleed, or screen printing registration. I estimate the AI saves me about 30% of total design time, but it requires more post-processing than I initially anticipated.
 
-**Board strategy:** I pin to three boards: "AI Developer Humor" (my main, 12k followers), "Coding Gifts for Programmers" (group board, 45k followers), and "Tech T-Shirt Designs" (my niche board, 3k followers). I schedule via Tailwind ($15/mo) at 8 AM, 1 PM, 9 PM EST—spaced 3 hours apart.
+## Practical Implementation Tips
 
-## The Honest Trade-Off
+Start with proven color palettes. Navy blue, white, and black backgrounds consistently produce the cleanest results. Avoid complex multi-color gradients—they rarely translate well to standard print methods.
 
-**This niche saturates fast.** A winning design lasts 3-4 months before copycats flood the search results with lower-quality versions. My margin drops from $12/shirt to $4. I combat this by releasing 2 new designs weekly and retiring anything under 5 sales/month. It's a treadmill—you keep running or you stop earning.
+Document your successful prompt structures. I keep a library of 25-30 prompt templates that I modify for different projects. This saves hours of experimentation and ensures quality consistency.
 
-## My Quality Checklist Before Publishing
+Test print everything. I order single-shirt proofs from my local printer before bulk orders. The upfront cost pays for itself in avoided mistakes.
 
-- [ ] Spell-check the punchline (I've shipped typos twice—embarrassing)
-- [ ] Verify text stays 0.5" from all edges for print bleed
-- [ ] Test pin on mobile: is the punchline readable at 300px width?
-- [ ] Confirm Printful mockup shows no cutoff on neck/seams
-- [ ] Add alt text: "T-shirt design reading '[punchline]' with terminal window graphic"
+The future of AI tee design isn't about replacing human creativity—it's about expanding what's possible. I've created designs I never could have conceived manually, but the magic happens in the editing phase where human judgment meets algorithmic inspiration.
 
----
-
-**Want the template file?** I sell my Affinity Designer starter kit (terminal components, font styles, color swatches, pin templates) for $27. It saves ~45 minutes per design. Link in bio.
+My advice: embrace the collaboration. Let the AI explore possibilities you wouldn't consider, then refine with your own aesthetic sense. The t-shirts that sell best combine algorithmic surprise with human curation.
