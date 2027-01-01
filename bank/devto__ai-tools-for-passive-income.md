@@ -1,60 +1,48 @@
 # AI tools for passive income
 
-# Building a Passive Income System with AI Tools
+# Building a Passive Income System With AI Tools
 
-I sell digital templates and short guides that I draft with AI tools. The products live on a marketplace, delivery is automated, and I do not touch individual orders after a listing goes live. This is how I built it, what I use, and where it falls short.
+My first attempt at passive income with AI was a PDF I sold for $9. I made $18 in the first month and spent twenty hours answering customer emails about broken download links. The product itself was fine; the system around it was not. I learned that AI can help you create assets quickly, but it does not remove the need for a real distribution and delivery mechanism.
 
-## The products I actually sell
+Here is how I currently run a small, AI-assisted passive income stack, and where the limits are.
 
-I do not sell "AI courses" or vague ebooks about making money online. I sell narrow, practical assets:
+## Start With One Narrow Asset
 
-- Notion templates for freelancer tracking
-- PDF checklists for small-business onboarding
-- Canva social-media kits for real-estate agents
+I do not try to build an empire. I build one digital product at a time: a Notion template, a short checklist, a spreadsheet calculator, or a twenty-page guide. The narrower the problem, the easier it is to market.
 
-Each product solves one specific problem for one specific buyer. I choose niches where I already understand the pain point, so I can tell when AI output is wrong.
+My rule is that the product must solve a single, specific frustration. For example, instead of "productivity templates," I build "a weekly content planning template for freelance writers." Instead of "finance spreadsheets," I build "a freelance tax estimator for US-based designers."
 
-## The AI stack I use
+I use AI to outline the structure, but I write the actual examples and edge cases myself. If the product does not work without AI, it will not work with AI either.
 
-I keep the tool list short. Adding more tools means more maintenance, which breaks the "passive" part.
+## The Tool Stack I Actually Use
 
-- **OpenAI GPT:** Drafting product copy, FAQ sections, and email sequences
-- **Midjourney:** Cover images and mockups for product listings
-- **Canva Magic Write:** Short-form text inside templates and PDFs
-- **Zapier:** Moving a purchase notification to a delivery email
-- **Gumroad:** Hosting files and handling checkout
+I keep the stack small. Adding more tools means more maintenance, which kills the "passive" part.
 
-I pay for the paid tiers of the tools I use daily. Free tiers usually add watermarks or limit file size, which looks unprofessional on a paid product.
+- **Drafting and editing:** Claude for long-form drafts, Hemingway for readability, and Grammarly for a final pass.
+- **Visuals:** Midjourney for cover images and simple illustrations; Canva for layout.
+- **Voice:** ElevenLabs when I need audio versions of short guides.
+- **Automation:** Make (formerly Integromat) to connect forms, email, and delivery. I avoid Zapier for high-volume tasks because the task pricing adds up quickly.
+- **Sales and delivery:** Gumroad or Lemon Squeezy for checkout and file hosting. Stripe for direct invoicing when I sell custom setups.
 
-## Step-by-step workflow
+The exact names matter less than the principle: one tool for creation, one for delivery, one for payments.
 
-**Step 1: Pick a narrow problem**  
-I search for a task people repeat weekly. Example: "freelancer invoice tracker" instead of "business planner." Narrower products convert better because the buyer knows exactly what they are getting.
+## A Repeatable Workflow
 
-**Step 2: Draft the content with AI**  
-I prompt the AI to write the structure first, not the final text.  
-Prompt pattern: "Create an outline for a 10-page PDF checklist about [topic]. Include sections, headers, and bullet points. Keep tone practical and avoid fluff."
+I follow the same steps for every product:
 
-Once I approve the outline, I have it draft each section. I never publish AI text without reading it.
+1. **Research:** I search for the problem on Reddit, indie hacker forums, and Amazon book reviews. I copy the exact language people use to describe the pain.
+2. **Outline:** I paste that language into an AI tool and ask for a product outline. I reject the first three suggestions and keep only what matches real customer complaints.
+3. **Draft:** I write the first version in a plain text editor. AI gets the draft to 70 percent; I spend the rest of the time making it specific and correct.
+4. **Design:** I build the cover and internal layout in Canva using a reusable template. I do not redesign from scratch each time.
+5. **Delivery:** I set up a Make scenario: when someone completes checkout, they receive an email with a download link and a short onboarding sequence.
+6. **Traffic:** I write one evergreen article or record one short video about the problem the product solves. I link to the product in the resource section. I do not rely on social media algorithms.
 
-**Step 3: Edit manually**  
-AI writing tends to be generic. I rewrite every introduction, add one concrete example from my own experience, and remove passive voice. This editing step takes roughly the same time as writing from scratch, but it gives me a defensible product instead of something that looks like every other AI listing.
+I publish one new asset every six to eight weeks. Between launches, I only touch the system to fix broken links or answer rare support questions.
 
-**Step 4: Build visual assets**  
-I generate cover images in Midjourney using a consistent style prompt so the product line looks cohesive. Then I lay out the PDF or Notion template in Canva. I export PDFs as print-ready files and duplicate Notion pages as shareable templates.
+## Numbers I Track
 
-**Step 5: List and automate delivery**  
-I upload the file to Gumroad, write the sales page using the AI-drafted copy, and set the price. Gumroad handles payment and email delivery automatically. I connect Zapier to send me a Slack notification when a sale happens, but the customer gets their file instantly without my involvement.
+I keep three metrics visible on a simple dashboard:
 
-## Concrete numbers
-
-- Time to build one product from idea to live listing: 6 to 10 hours
-- Price range for my products: $12 to $49
-- Average time spent per week on maintenance after launch: under 2 hours
-- One product has sold every month for more than a year with zero updates
-
-I do not promise passive income from day one. The first sale usually takes weeks. The passivity arrives only after the product exists and the delivery pipeline is tested.
-
-## The honest limitation
-
-AI tools speed up production, but they do not remove the need for judgment. If I publish unedited AI output, customers can tell, refund rates rise, and the marketplace buries
+- **Time to create:** I want each product under twenty total hours, including AI drafting. If it takes longer, the scope is too big.
+- **Price point:** I price digital products between $19 and $49. Below $19, support emails cost more than the sale is worth. Above $49, I need more trust than a passive system can easily build.
+-
