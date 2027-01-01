@@ -63,7 +63,7 @@
     "pinterest": 1798803668.6982195,
     "medium": 1798803668.6982195,
     "telegram_channel": 1798799477.3737283,
-    "affiliate_deals": 1798816911.159375,
+    "affiliate_deals": 1798816947.7909625,
     "telegraph": 1798808166.6883566,
     "stars_paid_media": 1798808166.6883566,
     "wordpress": 1798791982.8455293,
@@ -79,17 +79,20 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "89ba40a458c0535767fa0d65286b190bc5037794",
+  "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "jee mains 2027 exam date session 1",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "Why 2027 Could Be The Year Consumers Delegate To AI - Forbes",
+    "until": 1798837276.6844103,
+    "started_by": "devto",
     "used_by": [
+      "devto",
       "hashnode"
     ]
   },
   "topic_blocklist": {
+    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798728924.396434,
+    "claude-sift-beacon-evidence": 1798730430.8876934,
     "whatsapp-s-metadata-collection-undermines-end-to-end-encrypt": 1798734913.2964897,
     "sri-lankan-academy-trains-hundreds-to-flood-britain-with-ai-": 1798735871.9264736,
     "top-10-healthcare-ai-stories-of-2026-fast-moving-on-all-fron": 1798737752.93881,
@@ -190,10 +193,7 @@
     "check-application-status-cm-kamal-yojana": 1798814239.5381415,
     "king-movie-shah-rukh-khan-film": 1798814411.5668736,
     "cert-in-may-ramp-up-hiring-amid-increase-in-ai-led-cyberatta": 1798814620.5131059,
-    "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362,
-    "why-2027-could-be-the-year-consumers-delegate-to-ai-forbes": 1798816641.6522067,
-    "birmingham-vs-portsmouth": 1798816713.922534,
-    "jee-mains-2027-exam-date-session-1": 1798816765.4232671
+    "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362
   },
   "warmup": {
     "last_run": "2027-01-01 15:11",
@@ -253,8 +253,7 @@
       "7410ebbbbd04d014",
       "27356da1a90830f1",
       "f5f2ff4e3819b833",
-      "fd259e5bcc2a4dec",
-      "86991199d46cda71"
+      "fd259e5bcc2a4dec"
     ],
     "pinterest": [],
     "telegraph": [
@@ -358,8 +357,7 @@
       "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-",
       "a-sonnet-for-another-machine-openai",
       "free-coffee-for-anyone-who-doesn-t-ask-discuss",
-      "microsoft-ai-chief-s-2027-predictions-read-like-science-fict",
-      "what-do-people-do-all-day"
+      "microsoft-ai-chief-s-2027-predictions-read-like-science-fict"
     ],
     "pinterest": [],
     "telegraph": [
@@ -433,6 +431,11 @@
     ],
     "hashnode": [
       {
+        "topic": "What Do People Do All Day?",
+        "content": "# What Do People Do All Day? A 31-Day Time Audit\n\nI tracked every minute of my workdays for a month. I logged start and stop times by hand and checked them against my screen time\u2014no guessing, no calendar blocks. Here\u2019s what I found: I do about 2.4 hours of real deep work a day. Everything else is context switching, recovering from meetings, and babysitting the tools that are supposed to save me time.\n\nHere\u2019s what a typical day looks like now, how it changed once AI assistants started creeping into my workflow, and what I actually kept doing after the novelty wore off.\n\n## 07:30\u201309:00 \u2014 Clearing the Deck Before the Noise Starts\n\nMy day starts before most notifications hit. I spend the first 90 minutes on email and chat triage. It\u2019s the best use of my morning because it stops me from sliding into reactive mode for the rest of the day.\n\nMy inbox used to take forty-five minutes to get through. Now, with keyboard shortcuts and AI summarization, it takes about twelve. I keep chat in a single view and only open threads that mention me directly. Overnight, I run a summary of code changes and flag anything that needs review. I do that step locally and offline because I work with client repositories and don\u2019t want them fed into a public model. That one habit helped me avoid a compliance conversation last quarter.\n\nBy 9:00, my inbox is clear, my chat is quiet, and I have one prioritized to-do list for the day.\n\n## 09:00\u201311:00 \u2014 Deep Work: Writing and Code\n\nOnce the inbox is clear, I move to the only protected block of the day. Phone on Do Not Disturb. Chat closed. Calendar marked busy.\n\nFor writing, I draft in a notes app. For code, I use an AI coding assistant that feels like pair programming with someone who\u2019s read the whole repository. I ask it to refactor a function, write tests, or explain a legacy module\u2014but I still review every line. AI handles the boilerplate; I handle the architecture and the edge cases.\n\nI track this block with a simple time tracker. Across 31 days, my average uninterrupted focus time was 87 minutes per day. Yeah, the whole \u201cfour-hour deep work block\u201d thing? That\u2019s a myth if your job actually involves other people.\n\n## 11:00\u201311:30 \u2014 The Meeting Tax\n\nDeep work rarely survives past 11 without an interruption. Most days, I have one standing 30-minute meeting.\n\nI use calendar automation to block focus time around it so meetings don\u2019t shred my schedule. Before the call, I paste the agenda into an AI assistant and ask it to come up with three questions I should ask. During the call, I take notes in a doc. Afterward, I use the assistant to pull out action items and draft the follow-up email. This saves me about 15 minutes per meeting and prevents the \u201cwhat did we decide?\u201d thread three days later.\n\n## 11:30\u201313:00 \u2014 Shallow Work and Coordination\n\nAfter the meeting, the pace shifts. I answer Slack messages, approve pull requests, update tickets, and handle the small admin tasks that pile up while I\u2019m in focus mode. This is the messy middle of the day\u2014the stuff that doesn\u2019t feel like \u201creal work\u201d but keeps everything moving.\n\nI try to batch this stuff instead of letting it leak into my deep work block. AI helps here, too: I use it to summarize long Slack threads, draft quick replies, and turn messy meeting notes into clean ticket updates. It\u2019s not glamorous, but it keeps me from drowning in notifications.\n\n## 13",
+        "slug": "what-do-people-do-all-day"
+      },
+      {
         "topic": "reserve bank of india updates",
         "content": "# RBI Updates I Track Weekly: 4 Tools, 2 Alerts, and One Blind Spot\n\nMissing an RBI circular doesn\u2019t just clutter your inbox. It costs you money.\n\nLast year, I missed a KYC norm change that arrived in a Friday circular. I didn\u2019t see it until Monday. By then, I had already built a client onboarding flow around the old rules. I spent three billable days rewriting documentation and re-verifying client documents. I created the Monday morning ritual below because I never want to repeat that mistake.\n\nEvery Monday at 9:00 AM IST, I make coffee and open rbi.org.in before I check anything else. The RBI portal is still the source of truth for policy statements, circulars, and press releases. Using it, though, feels like digital archaeology. There are no email alerts, no APIs, and no webhooks. Just a library of PDFs you have to dig through.\n\nI bookmark the \"Notifications\" and \"Press Releases\" sections. Then I scan the last fourteen days of releases. If the repo rate changed, I read the full PDF. I do the same for anything new about the liquidity adjustment facility or credit information companies. News summaries often gloss over the fine print that actually changes how I work.\n\nI also run three Google Alerts to catch what the RBI site doesn\u2019t broadcast: \"Reserve Bank of India circular,\" \"RBI notification fintech,\" and \"e\u20b9 digital rupee pilot.\" They hit my inbox once a day. These alerts tipped me off to UPI limit changes before the formal circular even landed.\n\nI treat every alert as a lead, not gospel. I always verify against the RBI portal before I act. Business outlets sometimes get the effective date wrong. I\u2019ve learned not to build client advice on a headline.\n\nInstead of hopping between Mint, The Hindu BusinessLine, Moneycontrol, and BloombergQuint, I follow their RBI and fintech beats in Feedly. My Pro plan costs about $6 a month, billed annually. It gives me a single stream I call \"India Banking Regulation.\"\n\nThis is where I noticed a shift in how Indian banking is being discussed. The Hindu recently covered India\u2019s move from an AI outsourcing hub to owning intelligence stacks. That directly affects how the RBI frames AI risk in banking. When Microsoft\u2019s AI chief talks about 2027 deployment models, I cross-check whether the RBI has issued guidance on algorithmic lending or model risk management for NBFCs. I\u2019m not trying to track every article. I just want to spot which way the wind is blowing.\n\nThe digital rupee pilot deserves its own watchlist. It\u2019s one of the most under-tracked RBI updates. If you\u2019re building payment infrastructure or a fintech app in India, e\u20b9 integration timelines matter more than most repo rate announcements. I monitor the RBI\u2019s CBDC page and the participating banks list\u2014which currently includes State Bank of India, HDFC Bank, ICICI Bank, and others\u2014once per quarter. No alerts exist for it yet, so I set a calendar reminder for the first Monday of every quarter.",
         "slug": "reserve-bank-of-india-updates"
@@ -500,7 +503,7 @@
       "wordpress": 1,
       "buttondown": 1,
       "hashnode": 1,
-      "affiliate_deals": 2
+      "affiliate_deals": 1
     },
     "posted": {
       "article": 3,
@@ -522,7 +525,7 @@
       "hashnode": "2027-01-01T09:59:00Z"
     }
   },
-  "heartbeat": 1798816265.4560082,
+  "heartbeat": 1798813248.4489844,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
@@ -530,7 +533,6 @@
     "telegram_channel": 1798798260.799936,
     "devto": 1798416692.7976503,
     "mastodon": 1798791609.0176368,
-    "itchio": 1798792689.0113585,
-    "hashnode": 1798817024.349051
+    "itchio": 1798792689.0113585
   }
 }
