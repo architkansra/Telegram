@@ -1,54 +1,49 @@
 # Content automation
 
-# My Content Automation Workflow for Niche Sites
+# How I Run Content Automation on WordPress Without Touching the Dashboard
 
-I used to write every article by hand. A single 1,500-word post took me six hours of research, drafting, and formatting. At that speed, I could not run more than one site without burning out, and I could not test new niches fast enough to find what actually earned.
+I used to spend my evenings copying drafts into WordPress, formatting headings, and scheduling posts one by one. It was slow, repetitive, and the part of online publishing I liked least. I built a system that handles the mechanical work now. It publishes 20 to 40 articles a month across three WordPress sites, and I only log in to review and hit publish.
 
-I built a content automation system instead. It does not write and publish on its own while I sleep. It handles the repetitive parts so I spend my time on editing, positioning, and monetization.
+Here is the exact setup.
 
-## The setup
+## The stack I use
 
-I run the workflow inside three tools:
+- **Google Sheets**: A simple list with columns for topic, target keyword, status, and post URL.
+- **Make**: The automation platform that watches the sheet and moves data between tools. Costs about $9 per month at the tier I use.
+- **OpenAI API**: Writes the article draft based on a prompt I control. Roughly $0.02 to $0.05 per article depending on length.
+- **WordPress REST API**: Receives the finished draft and creates a post directly in the WordPress dashboard.
+- **Gmail**: Sends me a notification when a new draft is ready for review.
 
-- **Airtable** for the content calendar and keyword tracking
-- **Make** (or Zapier) to move rows from Airtable into WordPress drafts
-- **WordPress** with the PublishPress plugin for scheduling
-- A large language model for outlines and first drafts
-- **Grammarly** and **Copyscape** for cleanup and originality checks
+Total monthly tool cost stays under $20, not including the OpenAI usage, which scales with how much I publish.
 
-I do not pay for a specialized "content automation" platform. The stack costs a few standard monthly subscriptions, and everything connects through native integrations.
+## The workflow, step by step
 
-## The step-by-step process
+**Step 1: Queue the topics**
+I add a row to the Google Sheet. The row contains a working title, a primary keyword, and a short brief describing the angle I want. I set the status column to "Pending."
 
-**Step 1: Keyword capture**
-I drop target keywords into an Airtable base with columns for search volume, keyword difficulty, and target word count. I only add keywords where I can realistically rank on page one. Each row represents one future article.
+**Step 2: Trigger the automation**
+Make checks the sheet every 15 minutes. When it finds a row marked "Pending," it grabs the title, keyword, and brief.
 
-**Step 2: Outline generation**
-I feed the primary keyword and the top three ranking articles into the language model and ask it to produce an outline with H2 and H3 headings. I manually delete headings that are redundant or off-topic. A good outline takes about five minutes to build.
+**Step 3: Generate the draft**
+Make sends the data to the OpenAI API with a prompt I wrote once and saved as a template. The prompt asks for a 800- to 1,200-word article, H2 headings, short paragraphs, and a conclusion. It returns the text in HTML format so it pastes cleanly into WordPress.
 
-**Step 3: Section-by-section drafting**
-I never ask the model to write a full article in one prompt. Long outputs get repetitive and lose the thread. Instead, I prompt it one section at a time:
+**Step 4: Create the WordPress post**
+Make sends an authenticated POST request to the WordPress REST API endpoint `/wp/v2/posts`. It sets the post status to "draft," not "publish," so nothing goes live without my approval. The response includes the post ID and edit URL.
 
-> "Write the section titled '[H2 heading]' for an article about [topic]. Target 250–300 words. Use short sentences. Include one specific example. Do not use a conclusion paragraph."
+**Step 5: Update the sheet and notify me**
+Make writes the WordPress post URL back into the sheet, changes the status to "Ready for review," and emails me the link.
 
-I repeat this for every heading. A 1,200-word post usually takes six to eight prompts.
+**Step 6: My review**
+I open the draft in WordPress, read it once, fix any awkward phrasing, add internal links to older posts, and set a featured image. Then I publish or schedule it.
 
-**Step 4: Human editing**
-This is the non-negotiable step. I rewrite the introduction and conclusion myself. I add at least one concrete detail, personal observation, or case study that the model could not know. I fact-check every statistic and replace generic phrases like "in today's world" with plain language.
+## What this actually produces
 
-**Step 5: Publish and schedule**
-Once the draft is clean, I copy it into WordPress, set the category and tags, add a featured image, and schedule it. Make watches the Airtable base and can create the draft automatically when I mark a row as "Ready," but I still do a final review inside WordPress before hitting schedule.
+A single batch run takes about three minutes of setup time on my end and produces a draft that needs 10 to 15 minutes of editing. Without automation, writing and uploading that same article would take me 60 to 90 minutes. Over a month, that saves roughly 15 to 20 hours of mechanical work.
 
-## The numbers
+I use this mostly for informational content and list-style posts. I do not use it for personal stories, opinion pieces, or anything requiring original reporting, because the model cannot do those things.
 
-With this system, I publish three to four articles per week per site. My hands-on time per post is about 90 minutes, including research and editing. Without automation, the same volume would take 20-plus hours weekly. That difference is what lets me operate multiple sites without hiring a team.
+## The honest limitation
 
-## The honest trade-off
+The biggest trade-off is that automation removes the typing, not the judgment. Every draft still needs a human pass for tone, accuracy, and formatting. If you skip the review and publish raw AI output directly to your site, you risk thin content, factual errors, and a voice that sounds identical to every other automated site. I treat the machine as a first-draft writer, not a publisher.
 
-The limitation is voice. Automated drafts sound acceptable but generic. If I publish them untouched, readers can tell, and engagement drops. The time I save in drafting gets spent rewriting enough to make the piece sound human. Automation handles volume; it does not replace judgment.
-
-## What I would do differently if starting over
-
-I would start with one site and one keyword list instead of trying to automate three niches at once. The system breaks when the keyword research is weak, no matter how fast the publishing pipeline is. Get the topic selection right first, then automate the production.
-
-Content automation works best when it
+If you want to replicate this, start with one WordPress site and one
