@@ -1,5 +1,3 @@
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:30:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3555 -> 3400 chars)", "ts": "2027-01-01T13:30:26Z"}
 {"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: China calls on AI developers to ‘control extreme risks’ - Fi) - post BLOCK", "ts": "2027-01-01T13:30:26Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): China calls on AI developers to ‘control extreme r", "ts": "2027-01-01T13:30:26Z"}
 {"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2027-01-01T13:30:26Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2027-01-01T14:40:57Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T14:41:22Z"}
 {"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2027-01-01T14:41:22Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T14:41:42Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Agent pipelines", "ts": "2027-01-01T14:41:42Z"}

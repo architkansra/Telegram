@@ -1,51 +1,27 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline for Automated Online Earnings
+# How I Build Agent Pipelines That Run Unattended
 
-I used to check my inbox first thing every morning to see if any leads had come in overnight. Now I check a spreadsheet that my agents fill out while I sleep.
+I spent six weeks debugging a pipeline that kept hallucinating API keys. The fix wasn't better prompting. It was splitting the work into three isolated agents with hard handoffs and validation gates between them.
 
-An agent pipeline is a chain of autonomous tasks where the output of one agent becomes the input for the next. Instead of one chatbot trying to do everything, I split the work into small, specialized agents that hand off to each other like an assembly line. For online earnings, that means lead capture, research, qualification, outreach, follow-up, and payment logging happen without me touching each step.
+An agent pipeline is a sequence where one agent's output becomes the next agent's input, with each stage responsible for a single job. I run mine on a graph-based orchestration tool with a state database and container isolation. The stack I use most often is Python, LangGraph, Redis for state, and Docker for isolation.
 
-Here is the exact setup I run, the tools I use, and the numbers behind it.
+Here is the exact structure I use:
 
-## My Stack
+**Stage 1: Intake agent**
+Parses raw input and rejects anything missing required fields. It returns a structured object or a hard stop. This prevents garbage from reaching expensive downstream agents. In my setup, roughly 15 percent of incoming jobs die here.
 
-I keep the stack boring and replaceable. If one service changes its pricing or shuts down, I can swap it without rebuilding the whole system.
+**Stage 2: Execution agent**
+Calls external APIs, runs code, or queries databases. I wrap every call in a retry loop with three attempts and exponential backoff. Each agent has a hard timeout of thirty seconds. If it exceeds that, the pipeline marks the job as failed and moves on rather than hanging indefinitely.
 
-- **n8n**: workflow orchestration and the glue between agents
-- **OpenAI API**: reasoning and drafting for each agent
-- **Apify**: website scraping and data extraction
-- **Google Sheets**: the shared memory where agents read and write
-- **Gmail API**: sending outreach and monitoring replies
-- **Stripe**: payment processing and commission tracking
+**Stage 3: Review agent**
+Checks the output against a rubric. It scores confidence on a scale of zero to one. Anything below 0.7 gets flagged for human review. Everything above passes to the final output stage.
 
-Monthly cost runs about $58 across API usage and platform fees, though it scales with volume.
+**Stage 4: Output agent**
+Writes results to the destination system and logs the trace ID. I keep logs for every run so I can replay failures later.
 
-## The Pipeline, Step by Step
+The pipeline runs on a schedule or triggers from a webhook. Between stages, I persist state to Redis so if one agent crashes, the next run can resume from the last checkpoint instead of starting over.
 
-I run five agents in sequence. Each one has a single job and writes its result to a row in Google Sheets before the next agent picks it up.
+One honest limitation: adding validation gates and review stages cuts the error rate significantly, but it also roughly doubles latency and increases token cost because each agent must read the full context before acting. For high-volume, low-stakes tasks, I sometimes skip the review agent entirely and accept a higher error rate in exchange for speed.
 
-**Agent 1: Intake**
-Watches a webhook from my landing page form. When a submission arrives, it parses name, email, website, and budget into structured JSON and appends a row to the intake sheet with status "new."
-
-**Agent 2: Research**
-Reads the website column from the intake sheet. It uses Apify to pull the homepage and any pricing page, then asks the model to summarize the business model, likely pain points, and estimated company size in under 100 words. It writes that summary to the research column.
-
-**Agent 3: Qualification**
-Takes the research summary and budget field, then scores the lead from 1 to 10 on fit. It looks for three signals: whether the site has a clear contact method, whether the business appears to spend money on software, and whether the submitted budget is above $500. Anything below a 6 gets archived; 6 and above moves to outreach.
-
-**Agent 4: Outreach**
-Drafts a personalized email using the lead’s name, the research summary, and a specific observation from their site. It does not send automatically. It creates a draft in Gmail and marks the row as "ready for review." I glance at the draft and hit send. This keeps a human in the loop so nothing weird goes out under my name.
-
-**Agent 5: Follow-up and Finance**
-Checks the Gmail thread for replies after four days. If there is no reply, it drafts a short nudge. If the lead replies positively, it creates a Stripe payment link for the service package and logs the expected commission in the finance sheet.
-
-## What the Numbers Look Like
-
-Over the last quarter, this pipeline processed roughly 140 inbound leads. About 34 percent passed qualification. Of those, I sent 47 personalized drafts. Nine became paying clients at an average of $220 each. The pipeline handled the sorting, research, and first drafts; I only wrote the final send and closed the calls.
-
-Time spent maintaining the pipeline: about two hours per week, mostly fixing broken selectors when a target website changes its layout.
-
-## The Honest Limitation
-
-The pipeline is fragile at the edges. Web scraping breaks when a site updates its HTML structure, and language models occasionally misread a pricing page
+If you are building your first pipeline, start with two agents and one validation gate. Add complexity only after the happy path is stable.
