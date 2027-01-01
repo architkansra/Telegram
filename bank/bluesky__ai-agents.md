@@ -1,32 +1,17 @@
 # AI agents
 
-# AI Agents for Sustainable Online Earnings
+# AI Agents Handle My Lead Follow-Up While I Sleep
 
-I have built a system of autonomous AI agents that generate revenue through a variety of online channels. The setup runs on a modest cloud VM, uses Python 3.11, and leverages the OpenAI API for language tasks, LangChain for orchestration, and a PostgreSQL database to store task queues.
+I run a small service business online, and I use AI agents to handle the boring part: following up with leads after they fill out my contact form.
 
-**Step 1 – Define the revenue goal**  
-I set a concrete target: $500 per month from three distinct streams – micro‑task completion, content generation for niche blogs, and automated customer support replies. Each stream is assigned its own agent.
+Here is the exact setup:
 
-**Step 2 – Choose the toolset**  
-- Language model: OpenAI GPT‑4 (paid per token)  
-- Orchestration framework: LangChain with a custom Python wrapper  
-- Database: PostgreSQL 15, managed on a digital‑ocean droplet  
-- Scheduler: A simple cron‑style script that triggers agents every hour
+1. A lead submits my website form.
+2. Make.com captures the submission and sends it to an OpenAI assistant.
+3. The agent checks my Notion database to see if this lead already exists.
+4. If new, it writes a three-sentence follow-up email based on the lead’s industry and saves it as a draft in Gmail.
+5. I review the draft each morning and hit send. It takes me about eight minutes total.
 
-**Step 3 – Build the agents**  
-Each agent follows a three‑stage pipeline:
+I pay roughly $45 per month in API and automation fees. The agent has helped me close three extra projects per quarter, adding about $2,100 to my revenue.
 
-1. **Task intake** – The scheduler pushes a JSON payload (e.g., “write a 500‑word blog post on sustainable gardening”) into a PostgreSQL table.  
-2. **Processing** – The agent pulls the payload, calls the language model via the OpenAI API, and receives a response in under 3 seconds on average.  
-3. **Delivery** – The final text is posted to a WordPress site using the REST API, or sent to a micro‑task platform via their webhook.
-
-I run five agents in parallel, each dedicated to a specific niche (e.g., “vegan recipes”, “remote work tools”). The total monthly token consumption is approximately 1.2 million tokens, costing about $24 in API fees.
-
-**Step 4 – Monitor and iterate**  
-I track three metrics in a Grafana dashboard:  
-- Tokens used per agent (average 240 k)  
-- Success rate of task completion (currently 96 %)  
-- Net profit after API and hosting costs (averaging $515)
-
-**Limitation**  
-The main trade‑off is latency versus cost: speeding up the pipeline by reducing the number of API calls lowers revenue per hour, while minimizing latency increases token usage and pushes the system toward the $24 monthly API ceiling. Balancing these factors requires constant tweaking of prompt length and batching strategy.
+The trade-off: the agent occasionally invents details about my pricing, so I never let it send automatically. Every message gets a human read before it leaves my inbox.

@@ -82,11 +82,11 @@
   "last_commit": "4a2dc4b45179c0ad8ad599e77498677d62c70238",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "bodoland lottery result",
+    "topic": "Gautam Adani lays out five big bets for 2027 to strengthen India's AI, energy and manufacturing capabilities - ET Enterprise AI",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -177,7 +177,8 @@
     "samsung-galaxy-s27-ultra-price": 1798801047.9861808,
     "100": 1798801214.5770662,
     "kerala-lottery-result": 1798801635.3260334,
-    "bodoland-lottery-result": 1798801719.9432716
+    "bodoland-lottery-result": 1798801719.9432716,
+    "gautam-adani-lays-out-five-big-bets-for-2027-to-strengthen-i": 1798801796.5959105
   },
   "warmup": {
     "last_run": "2027-01-01 10:54",
