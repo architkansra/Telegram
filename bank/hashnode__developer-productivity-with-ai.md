@@ -2,66 +2,60 @@
 
 # How I Use AI to Ship Code Faster Without Losing Control
 
-I used to spend the first hour of every coding session writing the same boilerplate: API clients, form validation schemas, and basic test stubs. It was necessary work, but it left me tired before I reached the actual logic. I started integrating AI into my editor about two years ago, and it changed the ratio. I now write less glue code and spend more time deciding what the code should do.
+I start most projects the same way: I open an empty file, type a comment describing what I want to build, and let an autocomplete engine suggest the first block of code. I am not talking about letting an agent build a product while I sleep. I am talking about a daily workflow where AI handles the repetitive parts of development so I can spend more time on decisions that actually require judgment.
 
-Here is the workflow I use, the tools I rely on, and the one trade-off I still watch closely.
+Here is the system I use, the tools I reach for, and the one trade-off I have learned to watch for.
 
-## My setup
+## 1. Boilerplate and scaffolding
 
-I work primarily in VS Code and Cursor. I keep GitHub Copilot enabled for inline suggestions, and I use a separate chat window—either Claude or ChatGPT—for architecture decisions and refactoring prompts. My stack is usually TypeScript, React, and Node, but the principles apply to any language.
+The first thirty minutes of any feature are usually the least interesting: setting up folder structures, writing interface definitions, and connecting standard library imports. I use inline autocomplete for this.
 
-I do not let AI write production code autonomously. I treat it as a pair programmer who types fast but needs constant supervision.
+In my editor, I write a comment like this:
 
-## Step 1: Write the spec before the code
-
-Before I open a new file, I write a short specification in plain language. I describe the inputs, outputs, error cases, and any third-party dependencies. I paste this into the AI chat and ask it to generate a project skeleton or a list of files I need to create.
-
-Example prompt:
-
-```
-I am building a REST endpoint that accepts a CSV upload, validates each row against a schema, and inserts valid rows into a PostgreSQL table. Invalid rows should be logged to a separate error table. List the files I need, the libraries I should install, and the function signatures.
+```ts
+// Create an Express route that validates a JSON body,
+// returns a 400 error for missing fields, and saves
+// the record to a PostgreSQL database using Prisma.
+app.post('/records', async (req, res) => { ... })
 ```
 
-This takes two minutes and saves me from discovering halfway through that I forgot error handling or the wrong database driver.
+The suggestion usually covers 70 to 80 percent of the implementation. I accept the block, then immediately do three things:
 
-## Step 2: Generate boilerplate, then edit aggressively
+1. Check that the imported packages match my project's versions.
+2. Replace generic variable names like `data` or `res` with domain-specific names.
+3. Remove any error handling that swallows exceptions silently.
 
-I ask Copilot to autocomplete repetitive structures while I type. For example, when I start writing a React form, I type the first field and let the tool suggest the rest of the form state, change handlers, and validation rules.
+This step saves me roughly fifteen to twenty minutes per feature. Across a week, that is about two hours I can spend on edge cases instead of typing `npm install` and writing the same `try/catch` block for the tenth time.
 
-I never accept the suggestion wholesale. I read every line, rename variables to match my conventions, and remove imports I do not use. AI-generated code tends to be generic; my job is to make it specific to the domain.
+## 2. Refactoring legacy functions
 
-## Step 3: Write tests first, let AI draft them
+I keep a chat window open alongside my editor for bigger structural changes. When I find a function that has grown past two hundred lines, I paste it into the chat with a single instruction: "Break this into smaller, named functions. Keep the public API identical."
 
-I write the test cases myself because I know the edge cases that matter. Then I paste the test file into the AI chat and ask it to generate the implementation that makes those tests pass.
+The model returns a refactored version. I do not copy-paste it directly. Instead, I use it as a diff against my original. I look for:
 
-Example:
+- Logic that changed behavior subtly (off-by-one errors in loops are common).
+- New dependencies that were not in my original imports.
+- Error handling that was removed or weakened.
 
-```
-Here are my Jest tests for a password strength validator. Write the validator function so all tests pass. Include checks for length, uppercase, lowercase, numbers, and special characters.
-```
+Last month, I refactored a data-processing function from 210 lines down to 48 lines across four helper functions. The review took twelve minutes. Writing that refactor by hand would have taken me close to an hour, and I likely would have missed the opportunity to extract the validation logic into its own module.
 
-This flips the usual loop. Instead of writing code and then struggling to test it, I define correctness first and use AI to fill in the implementation.
+## 3. Writing tests from existing code
 
-## Step 4: Refactor with context
+I write tests after the feature works, not before. AI helps here by generating the initial test cases from a working function.
 
-When a function grows beyond fifty lines, I paste it into the chat with a specific constraint:
+I paste a function and ask for unit tests in the framework my project uses. For a Python module, that might look like:
 
-```
-Refactor this function to reduce nesting. Extract the validation logic into a separate pure function. Do not change the public API. Keep error messages identical.
-```
-
-I include the surrounding file or module when the refactor touches imports or shared types. Without that context, AI tends to invent variables or break the module boundary.
-
-## Step 5: Debug with stack traces
-
-When I hit an error I do not recognize, I copy the full stack trace and the relevant source files into the chat. I ask:
-
-```
-Explain what this error means in the context of this code. Suggest three likely causes, ordered from most to least probable.
+```python
+def calculate_discount(price: float, tier: str) -> float:
+    ...
 ```
 
-I do not ask it to "fix the bug" directly. I want the hypotheses first. Once I pick a cause, I write the fix myself and verify it against the tests.
+I request pytest cases covering happy paths, boundary values, and invalid inputs. The model typically produces ten to fifteen test functions. I run them, fix the ones that fail because my assumptions were wrong, and then add two or three tests of my own that the model did not think of.
 
-## A concrete example
+In one service, this process pushed test coverage from roughly 40 percent to 78 percent in under an hour. The coverage number matters less to me than the fact that I now have a safety net before I refactor again.
 
-Last month I needed
+## 4. Debugging stack traces
+
+When an error appears in production logs, I copy the stack trace and the surrounding code block into a chat window. I ask: "What are the most likely causes of this error, and what should I check first?"
+
+The model usually returns a ranked
