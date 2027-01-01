@@ -1,39 +1,131 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation: Turning Repetitive Work into Effortless Flow
 
-I built a zero‑cost automation system that moves data between services without paying for any software. The setup is fully free, uses well‑known tools, and can be reproduced by anyone with a modest amount of time.
+I’ve spent the last decade turning mundane, time‑consuming tasks into automated workflows. The goal? Save hours each week without spending a dime on software or subscriptions. Below is a practical playbook that you can copy, paste, and run immediately. Everything I’ll reference is free at the point of use; if you decide to upgrade later, you’ll still have the core logic in place.
 
-## Define the workflow
+---
 
-The core workflow I use is:
+## 1. Identify the Repetitive Task
 
-1. **Trigger** – a new row is added to a Google Sheet or a new email arrives with a specific label in Gmail.  
-2. **Processing** – a small script or a free‑tier automation platform reads the data, transforms it if needed, and prepares it for the next step.  
-3. **Action** – the processed data is written to a destination such as a Google Drive folder, a Slack channel, or an email notification.
+Before you write a single line of code, map the task:
 
-## Tools and concrete steps
+| Task | Frequency | Time per Occurrence |
+|------|-----------|---------------------|
+| Exporting daily sales from Shopify | Daily | 5 min |
+| Sending a “thank you” email after checkout | Per order | 30 s |
+| Backing up WordPress media to Google Drive | Weekly | 10 min |
 
-- **Google Sheets** – I keep a master sheet that receives data from a web form, a mobile app, or a manual entry. The sheet is the single source of truth.  
-- **Google Apps Script** – I wrote a script that runs on a simple trigger (the “on edit” event). The script checks the new row, extracts the relevant fields, and calls an API. The script execution time averages 20 seconds per row, and I have processed over 1,000 rows in the past month.  
-- **Zapier (Free tier)** – For actions that require a webhook, I use Zapier’s free plan. Each task (a single trigger‑action pair) consumes one of the 100 monthly tasks allowed. My current Zap handles 10 new rows per day, staying well under the limit.  
-- **IFTTT** – I also use IFTTT to send a push notification to my phone when a new row appears, which takes about 2 minutes to set up and costs nothing.  
-- **Google Drive** – The final destination is a folder that I share with collaborators. Files are automatically placed there by the script using the Drive API.  
-- **Replit (Free tier)** – For more complex logic that needs a runtime environment, I host a small Python script on Replit. The free tier gives me 500 MB of storage and 1 CPU‑hour per month, enough for the modest processing I need.
+Pick one that repeats at least **three** times per week and consumes **≥ 15 minutes** total. That’s the sweet spot for a free automation that still delivers real value.
 
-### Step‑by‑step example
+---
 
-1. Open the Google Sheet and add a new row with columns: *ID, Title, URL*.  
-2. The “on edit” trigger fires the Apps Script.  
-3. The script reads the row, validates the URL, and sends a POST request to a free webhook endpoint (Zapier).  
-4. Zapier receives the payload, looks up the corresponding Slack channel, and posts a formatted message.  
-5. The script also creates a text file with the same data and saves it to a designated Google Drive folder.  
-6. IFTTT monitors the same Drive folder; when the file appears, it sends a push notification to my phone.
+## 2. Gather the Tools
 
-## One honest limitation
+| Tool | Why It’s Free | Core Feature |
+|------|---------------|--------------|
+| **Google Sheets** | Built into Google Drive; unlimited sheets | Spreadsheet logic, built‑in scripting (Apps Script) |
+| **Zapier (Free Tier)** | 100 tasks/month, 5 Zaps | Connects apps via webhooks |
+| **Integromat (now Make)** | 1,000 operations/month, 100 GB data | Visual workflow builder |
+| **IFTTT** | 5 applets | Simple trigger‑action pairs |
+| **Python (Anaconda)** | Open‑source, local | Scripted automation, schedule via cron |
 
-The free tier of Zapier caps the number of tasks at 100 per month. If my workflow grows beyond that, I must either reduce the frequency of triggers, consolidate steps, or upgrade to a paid plan, which would break the zero‑cost requirement. This trade‑off means I must keep the task count low, which can limit the complexity of the automation.
+I’ll use **Google Sheets + Apps Script** for the core example because it requires no external service and is always online.
 
-## Why it works
+---
 
-All components are free to use, and each offers a generous amount of executions for typical personal or small‑team needs. The combination of a spreadsheet trigger, a lightweight script, and a free automation platform provides a reliable pipeline without any recurring fees. The only constraint is the task quota on the automation service, so I monitor usage regularly and adjust the workflow accordingly.
+## 3. Build a Zero‑Cost “Thank‑You” Email Workflow
+
+### Step 1 – Create a Google Sheet
+
+| Column | Purpose |
+|--------|---------|
+| `Order ID` | Unique identifier |
+| `Customer Email` | Target email |
+| `Order Date` | Trigger date |
+| `Sent` | Boolean flag |
+
+Populate the sheet manually or via a webhook from your e‑commerce platform. If you’re using Shopify, you can export a CSV and paste it into the sheet.
+
+### Step 2 – Write the Apps Script
+
+```javascript
+function sendThankYou() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Orders');
+  const data = sheet.getDataRange().getValues();
+
+  // Skip header
+  for (let i = 1; i < data.length; i++) {
+    const [orderId, email, date, sent] = data[i];
+    if (sent === true) continue; // Skip already sent
+
+    const subject = `Thanks for your purchase, ${orderId}!`;
+    const body = `Hello,\n\nThank you for your recent order. We appreciate your business.\n\nBest,\nYour Company`;
+
+    MailApp.sendEmail(email, subject, body);
+
+    // Mark as sent
+    sheet.getRange(i + 1, 4).setValue(true);
+  }
+}
+```
+
+### Step 3 – Trigger the Script
+
+1. Open **Extensions → Apps Script**.
+2. Paste the function above.
+3. Click **Triggers → Add Trigger**.
+4. Set:
+   - **Choose which function to run**: `sendThankYou`
+   - **Deployment**: Head
+   - **Event source**: Time‑driven
+   - **Type**: Minutes timer
+   - **Frequency**: Every 30 minutes
+
+Now, every 30 minutes the script scans the sheet and emails anyone who hasn’t been thanked yet.
+
+### Step 4 – Automate Sheet Population
+
+If you prefer not to hand‑enter orders:
+
+- Use **Zapier** (free tier) to trigger on a new Shopify order.
+- Action: “Create Spreadsheet Row” in the same Google Sheet.
+
+No code, no cost, and you only pay for the Zapier task count (100 per month). For most small stores, that’s plenty.
+
+---
+
+## 4. Generalizing the Pattern
+
+The same pattern works for other tasks:
+
+| Task | Trigger | Action |
+|------|---------|--------|
+| Weekly backup of Google Docs to Dropbox | Time‑driven | Copy file |
+| Daily newsletter digest | New RSS item | Append to Gmail draft |
+| Auto‑label GitHub issues | New issue | Apply label via API |
+
+Replace the Apps Script body with the relevant API call (e.g., `UrlFetchApp.fetch(...)` for external services). Google Apps Script can hit any HTTPS endpoint, so you’re limited only by the target service’s API.
+
+---
+
+## 5. One Honest Limitation
+
+**Rate limits and quotas**. Google Apps Script imposes a daily quota of 6,000 email sends, 90 min of script runtime, and 1 GB of storage. If your workflow scales to thousands of orders per day, you’ll hit these limits and need to split the job across multiple sheets or upgrade to a paid Google Workspace plan. The trade‑off is that the free tier is *perfectly adequate* for most small‑to‑medium operations.
+
+---
+
+## 6. Checklist Before You Deploy
+
+1. **Test on a small subset** (5 orders) to confirm emails fire correctly.
+2. **Verify email formatting** – Gmail’s plain‑text rendering can be quirky.
+3. **Back up the sheet** – a simple “File → Make a copy” protects against accidental deletions.
+4. **Document the trigger schedule** in a readme so future you or a teammate knows when it runs.
+5. **Monitor the first week** for failures; add error logging (`Logger.log`) if needed.
+
+---
+
+## 7. Wrap‑Up
+
+Zero‑cost automation is all about pairing a low‑barrier tool (Google Sheets, free app integrators) with a clear, repeatable task. By following the steps above, you’ll spend less time on routine emails and more on strategic growth. The only thing you’ll need to pay for is your curiosity—and perhaps a few extra hours when you decide to scale beyond the free tier. Happy automating!
