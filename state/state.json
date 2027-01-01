@@ -82,11 +82,11 @@
   "last_commit": "b1799d8694e966358d889f8a37d43e20caa73c6a",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Home Assistant, beyond the light switch",
+    "topic": "malabar gold price january 2027",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -157,7 +157,8 @@
     "india-needs-its-own-ai-law-here-are-five-ways-to-make-it-wor": 1798780625.0169525,
     "ask-hn-good-alternatives-to-claude": 1798781208.974012,
     "honest-errors-or-fraud-ai-audits-of-scientific-papers-raise-": 1798781452.1699216,
-    "home-assistant-beyond-the-light-switch": 1798781783.5069294
+    "home-assistant-beyond-the-light-switch": 1798781783.5069294,
+    "malabar-gold-price-january-2027": 1798782250.4548936
   },
   "warmup": {
     "last_run": "2027-01-01 05:33",
