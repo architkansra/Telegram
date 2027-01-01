@@ -1,56 +1,39 @@
 # Creator economy tools
 
-# The Creator’s Stack: How I Built a Sustainable Income Without Burning Out
+# My Creator Stack: Seven Tools and the Trade-Offs I Accept
 
-For years, I thought being a creator meant being always on. I was the editor, the marketer, the customer support agent, and the product designer, all rolled into one exhausted person. My workflow was a chaotic mess of open tabs, missed DMs, and content that felt reactive rather than strategic. I wasn’t just creating; I was reacting.
+I run a one-person media business on a stack that costs me $112 per month. I do not have a team, a virtual assistant, or a developer on retainer. What I have is a set of connected tools and a rule: if a tool cannot show me exactly where the money comes from, I do not use it.
 
-The turning point came when I stopped trying to do everything manually and started treating my creative business like a small tech startup. I didn’t need to hire a full team, but I did need the right tools to automate the boring stuff so I could focus on the art.
+## The email engine
 
-Here is the exact stack I use to manage my creator economy business, along with the one trade-off I had to accept to make it work.
+I use ConvertKit for the list and Ghost for the publishing. The email list holds 4,100 subscribers, and I send one broadcast every Tuesday. Over the last twelve months, email has driven $14,400 in direct sales, which means each subscriber is worth roughly $3.50 per year to me. I pay $59 per month for the email plan.
 
-## 1. The Brain: Notion for Content Mapping
+The setup is simple: a landing page on Carrd collects the address, Zapier moves it into ConvertKit, and a three-email welcome sequence delivers the lead magnet. I do not use complicated tagging. I have two tags—"customer" and "prospect"—and that is enough.
 
-I used to plan my content in a physical notebook. It was charming, but terrible for searchability and repurposing. Now, I use **Notion** as my single source of truth.
+## The payment layer
 
-I don’t just use it for notes; I use it for a relational database. I have a "Content Bank" database where every idea, draft, and published piece lives. Each entry has properties for:
-*   **Platform** (YouTube, Twitter, Newsletter)
-*   **Status** (Idea, Draft, Scheduled, Published)
-*   **Repurposing Potential** (Can this become a thread? A video? A blog post?)
+I sell digital templates and paid newsletters through Gumroad. Gumroad handles checkout, tax collection, and file delivery. I keep 90 percent of each sale after their fee. My highest-priced product is $49, and the checkout page converts at 4.2 percent. Traffic comes from the newsletter and a pinned link in my social bios.
 
-This allows me to look at a single long-form article and immediately see how it can be broken down into five social media posts. It turns content creation from a daily grind into a pipeline management problem.
+For custom coaching or consulting, I use Stripe directly. I send an invoice link, the client pays, and the money hits my bank account in two business days. I do not use PayPal because the holds create cash-flow problems I do not have time to manage.
 
-## 2. The Engine: Buffer for Scheduling
+## The content pipeline
 
-Consistency is the hardest part of building an audience. I used to post manually, which meant I was either posting at odd hours or forgetting to post entirely.
+I write in Notion, where I keep a database of every article, video, and product idea. Each entry has a status: "idea," "draft," "scheduled," or "published." I publish to Ghost, which handles the website and the RSS feed. The site runs on a custom domain that costs $14 per year.
 
-I switched to **Buffer** because it’s clean, reliable, and handles multiple platforms without the bloat of larger enterprise tools. I spend one Sunday a month scheduling my posts for the entire month. I write the captions, attach the media, and set the times.
+I record video on a $79 USB microphone and edit in DaVinci Resolve, which is free. Finished videos go to YouTube, and I embed them in Ghost posts so the traffic stays on my domain rather than living entirely on a rented platform.
 
-The result? I wake up to a fully scheduled week. I can still engage with comments in real-time, but I’m not wasting mental energy deciding *when* to post.
+## The automation glue
 
-## 3. The Design: Canva for Speed
+Zapier connects the tools. When someone buys on Gumroad, Zapier adds them to a ConvertKit tag and sends a Slack notification to my phone. When someone fills out the Carrd form, Zapier creates a row in a Google Sheet that I use as a backup list. I have seven active zaps, and they cost $29 per month combined.
 
-I’m not a graphic designer. I don’t have time to learn Photoshop. **Canva** is my lifeline. I created a few custom templates for my brand colors and fonts. Whether I’m making a YouTube thumbnail, an Instagram carousel, or a newsletter header, I drag and drop my content into these templates.
+I do not automate social posting. I schedule manually one week ahead because I have found that auto-posted content performs worse than content I write specifically for each platform.
 
-This ensures brand consistency without requiring design expertise. It takes me 10 minutes to create a professional-looking graphic that used to take me two hours.
+## The honest limitation
 
-## 4. The Analytics: Google Analytics 4 (GA4)
+The trade-off is that I am the system administrator. When Zapier breaks, Stripe holds a payment, or Ghost pushes an update that changes the theme, there is no support team to fix it in ten minutes. I spend roughly four hours a week on maintenance, debugging, and tool management. That is time I am not writing or creating. The stack saves me from hiring employees, but it does not save me from being the IT department.
 
-Many creators ignore analytics until it’s too late. I use GA4 to track where my traffic comes from. I don’t look at every metric. I focus on two:
-1.  **Acquisition:** Which platform drives the most traffic to my site?
-2.  **Engagement:** Which content types keep people on the page the longest?
+## What I would change if I started over
 
-This data tells me whether I should invest more time in video or writing. If my blog posts have a high bounce rate but high time-on-page, I know I need to improve my headlines, not my content.
+I would buy the custom domain on day one. I would not build an audience on a platform I do not own and then try to migrate it later. I would also pick one payment processor and stick with it instead of splitting revenue between Gumroad and Stripe, which makes tax reporting more complicated than it needs to be.
 
-## The One Honest Trade-Off
-
-The biggest trade-off with this automated stack is **loss of spontaneity**.
-
-When you schedule content for a month, you miss the chance to jump on a trending topic that breaks out on a Tuesday. You can’t react to a viral meme in real-time because your Buffer queue is full.
-
-To mitigate this, I leave 20% of my content slots "open" for spontaneous posts. But for the most part, I’ve traded the thrill of the immediate moment for the stability of a consistent presence. And in the creator economy, consistency beats virality every time.
-
-## Why This Works
-
-This stack works because it removes decision fatigue. I don’t have to wonder what to post or when to post it. The tools handle the logistics, so I can handle the creativity.
-
-If you’re struggling to grow, it’s rarely because you don’t have good ideas. It’s usually because you’re spending too much time managing the distribution. Automate the boring stuff. Protect your creative energy. That’s how you build a career that lasts.
+The tools matter less than the habit of checking the numbers. I review the dashboard every Sunday: subscribers
