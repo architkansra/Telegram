@@ -1,44 +1,37 @@
 # AI agent workflows
 
-# How I Build AI Agent Workflows That Run Unattended
+# How I Structure Reliable AI Agent Workflows (Without the Hype)
 
-The first agent workflow I deployed to production cost me a weekend of debugging because it forgot its own context halfway through a task. It had read a CSV file, summarized three rows, then stopped mid-loop with no error message and no way to resume. Since then, I have rebuilt my approach around state, retries, and hard boundaries between planning and execution.
+I used to think an AI agent was just a prompt with a fancy name. After a couple of production hiccups—timeouts during data lookups, response loops that chewed through my API credits, and a debugging session that lasted longer than the actual build—I started framing them as state machines with a few well-defined handoffs. What follows is the workflow pattern I keep coming back to, the tools that actually stick, and one hard truth I've learned about keeping them manageable.
 
-An AI agent workflow, in my setup, is a sequence of deterministic steps orchestrated around one or more language model calls. The model does not run the business logic; it decides which step to take next, formats inputs for tools, and interprets outputs. Everything else—scheduling, state storage, logging, and error handling—is handled by code I wrote.
+## The Three-Layer Pattern That Actually Holds Up
 
-Here is the pattern I use now, with the specific tools and numbers I work with.
+Every workflow I trust separates concerns into three distinct layers. This isn't a rigid rule, but it’s the structure that keeps me from writing 200-line monolithic prompts that are impossible to troubleshoot.
 
-## The stack I standardize on
+1. **Input normalization** – Whatever enters the system gets mapped to a consistent schema first. I use a lightweight validator (JSON Schema or Pydantic, depending on the stack) so downstream agents aren't guessing what "user intent" looks like. This step rarely changes, and when it does, it's a clear, isolated edit.
 
-- **Language:** Python 3.11+
-- **Orchestration:** LangGraph or a lightweight custom state machine built on SQLite. I prefer SQLite because it is serverless, survives restarts, and lets me query workflow history with SQL.
-- **Models:** I route tasks between two providers. Cheap, fast calls go to one model; complex reasoning goes to another. I do not hardcode model names in the workflow logic. Instead, I use a config file that maps task types to model endpoints.
-- **Queue:** Redis for scheduling and retries. If a step fails, it gets three automatic retries with exponential backoff before moving to a dead-letter queue.
-- **Observability:** Structured JSON logs written to a file, plus a simple dashboard that reads from the SQLite state table. I track step duration, token count, and whether a human had to intervene.
+2. **Orchestration** – This is where the actual decision-making happens. I keep the orchestrator thin: it routes to specialized sub‑agents, handles retries, and enforces timeouts. I've found that giving each sub‑agent a single, well-scoped task (e.g., "extract shipping address from this PDF" vs. "process the whole order") prevents the classic "jack of all trades, master of none" collapse.
 
-## A concrete workflow example
+3. **Output synthesis & hand-off** – The final layer assembles the response, validates it against the original schema, and either returns it to the user or passes it to the next system (a database update, a Slack notification, etc.). I also include a small "confidence score" or flag if any step fell back to a default, just so I know when to intervene.
 
-I run a pipeline that ingests vendor invoices, extracts line items, flags anomalies, and drafts approval emails. It runs without human intervention for about 90 percent of invoices. The other 10 percent go to a review queue.
+## Tools I Keep Coming Back to
 
-The workflow has five steps:
+- **LangChain/LangGraph** – For the graph-based state management. I like that I can visualize the flow as nodes and edges, which makes spotting infinite loops trivial.
+- **Tavily or Serper** – When the agent needs fresh web context, I hook in a search tool but cap the results to 3–5 items. This keeps costs predictable and prevents the model from drifting into irrelevant territory.
+- **Redis or in‑memory store** – For short‑term conversation state. I don’t try to boil the ocean with long‑term memory yet; a simple key‑value cache per session works well for most interactive flows.
+- **Cost tracking** – I wrap every call with a tiny middleware that logs token usage and estimated cost. Seeing a spreadsheet grow helps me decide when a more expensive model is actually worth it, and when a cheaper one suffices.
 
-1. **Ingest** — Pull a PDF from a secure folder. Verify it is under 10 MB and under five pages. Reject anything else immediately.
-2. **Extract** — Send the PDF text to a model with a strict JSON schema. The model returns vendor name, invoice number, line items, total, and due date. I validate the JSON against the schema before proceeding. If validation fails, the step retries once with a corrected prompt.
-3. **Cross-check** — Compare the extracted total against the purchase order stored in my database. Flag any difference greater than 2 percent.
-4. **Draft** — Generate a plain-text approval email. The model sees the invoice data, the PO match result, and a list of flagged items. It outputs a subject line and body.
-5. **Route** — If no anomalies were found, send the draft to my outbox folder. If anomalies exist, write the draft and the flag to a review table and notify me.
+## One Honest Limitation I’ve Accepted
 
-Average run time: 45 seconds per invoice. Average cost: roughly $0.08 to $0.14 per invoice, depending on document length and which model handles extraction.
+Long‑term memory is still the biggest bottleneck. I can stitch together session-level context, but if I need the agent to remember a preference from three months ago, I’m back to building my own storage layer or accepting that the context window will have to do the heavy lifting. I’ve stopped trying to force a single framework to handle both real‑time decision making and historical recall—it usually ends up being neither well.
 
-## State management is the part that breaks most
+## A Quick, Reproducible Setup
 
-Early versions of my workflows treated each model call as independent. That fails the moment a task spans more than one message. I now store a workflow state object after every step. The object contains:
+If you're just starting out and want something you can run locally without a hosted service, here’s the minimal stack I’d recommend:
 
-- `workflow_id`: UUID
-- `step`: current step name
-- `status`: pending, running, completed, failed
-- `context`: a dictionary of extracted data so far
-- `attempts`: integer counter for retries
-- `last_error`: string, null if successful
-
-Before starting step N, the orchestrator loads the state
+1. Define a Pydantic model for your input/output.
+2. Write a single orchestrator function that:
+   - Validates the input.
+   - Routes to one specialized tool (search, calculation, data fetch).
+   - Returns a structured result.
+3. Add a one‑liner that logs token usage and
