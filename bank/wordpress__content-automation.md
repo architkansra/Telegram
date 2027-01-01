@@ -1,52 +1,47 @@
 # Content automation
 
-# My Content Automation Stack for Passive Online Income
+# How I Automate Content Publishing Without Losing Quality
 
-I used to write every article by hand. That lasted three months before I burned out. Now I run a content pipeline that publishes on a schedule without me touching the keyboard on publication day.
+I publish between 12 and 18 pieces of content a month across three niche sites while spending roughly four hours a week in my dashboard. The rest happens through a pipeline I built once and rarely touch. This is not a set-it-and-forget-it money machine. It is a repeatable production line that moves a topic from keyword to published post with as little manual typing as possible.
 
-Here is the exact setup I use, what it costs, and where it still needs me.
+## The stack I use
 
-## The Stack
+I keep the tool count low so the system does not break when one service changes its API.
 
-I keep the tool list small. More tools mean more break points.
+- **Airtable**: My content database. Each record holds a target keyword, proposed title, target word count, status, and final URL.
+- **Make.com**: The automation layer that watches Airtable and moves data between apps.
+- **OpenAI API**: Generates outlines and first drafts based on strict prompts I control. I do not use it to publish unedited output.
+- **WordPress REST API**: Receives the finished draft and creates a post in draft status.
+- **Hemingway Editor**: My quick readability check before anything goes live.
 
-- **Airtable:** Holds the backlog. One base with columns for keyword, target word count, status, and publish date.
-- **Make.com:** Glues everything together. Watches Airtable, sends prompts, and pushes finished drafts to WordPress.
-- **OpenAI API:** Writes the first draft. I use the API, not the chat interface, so the cost stays under a dollar per article.
-- **WordPress:** Self-hosted. Receives posts via the REST API and schedules them.
-- **Grammarly:** Runs a final check before anything goes live.
+Monthly tool costs run between $60 and $90, depending on API usage and Airtable record volume.
 
-Total monthly cost sits under $100, not including hosting.
+## The workflow, step by step
 
-## The Process, Step by Step
+**Step 1: Queue the topic**
+I add a row to Airtable with a seed keyword, a target word count (usually 1,200 to 1,800 words), and set the status to "Queued." I never let the automation pick keywords on its own. Keyword selection still requires human judgment about search intent and commercial value.
 
-**Step 1: Fill the backlog.**  
-I drop keywords into Airtable with a status of “Ready.” I do not write titles or outlines here. Just the keyword and a rough word count target, usually 1,200 to 1,800 words.
+**Step 2: Generate the outline**
+A Make scenario watches for "Queued" records. When it finds one, it sends the keyword and word count to the OpenAI API with a prompt that demands an H1, five to seven H2 headings, and a short note under each heading explaining what to cover. The outline returns to Airtable, and I mark the record "Outline Ready."
 
-**Step 2: Trigger the build.**  
-In Make, a scenario watches for records where status equals “Ready.” When it finds one, it grabs the keyword and sends it to the OpenAI API with a prompt that looks like this:
+**Step 3: Draft the article**
+The same scenario sends the approved outline back to the API with instructions to write the full draft. I set temperature to 0.7 and ask for plain, active language. The draft lands in an Airtable long-text field.
 
-> Write a 1,500-word informational article about [keyword]. Use H2 headings. Include the keyword in the first paragraph. Do not use a conclusion that says “in conclusion.” Keep paragraphs under three sentences.
+**Step 4: Human edit**
+This is the non-negotiable step. I open the draft, rewrite the introduction, replace generic examples with specific ones from my own experience, and cut any repetitive transitions. I spend 15 to 20 minutes per article here. Without this pass, the content reads like every other automated post on the internet.
 
-**Step 3: Review the draft.**  
-Make drops the output into a Google Doc. I open it, read it once, and make three specific changes:
-- Rewrite the first two paragraphs so they sound like me.
-- Insert one real example or number from my own experience.
-- Check that the H2 headers actually match the content below them.
+**Step 5: Publish to WordPress**
+Once I change the Airtable status to "Approved," Make pushes the title, body, meta description, and featured image URL to WordPress via the REST API. The post is created as a draft. I log into WordPress, set the category and tags, and hit publish or schedule.
 
-This editing step takes 15 to 20 minutes per article.
+**Step 6: Log the result**
+I record the publication date and target keyword in the same Airtable row so I can track which topics actually earn traffic later.
 
-**Step 4: Publish.**  
-I change the Airtable status to “Publish.” Make pushes the text to WordPress via the REST API, sets the category, and schedules it for 9:00 AM on the next available Tuesday or Thursday.
+## What the numbers look like
 
-## Why This Fits an Online-Earning System
+Over a typical month, I produce 12 to 18 articles. Writing them from scratch would take me 20 to 30 hours. With the pipeline, my active time is about four hours per week, mostly editing and quality control. The cost per article, including tools and API calls, comes out to roughly $4 to $6.
 
-I run this mainly for informational sites that earn through ads and affiliate links. The math works because volume matters in those models. Publishing three articles a week means 156 articles a year. At even a modest traffic rate per article, that adds up to a baseline income that does not depend on me writing every morning.
+I do not claim this replaces a full-time writer. It replaces the blank-page problem and the mechanical work of formatting and uploading.
 
-Automation also removes the decision fatigue. I do not wake up wondering what to write. I look at the Airtable queue, pick the next keyword, and let the scenario build the skeleton.
+## The honest limitation
 
-## The Honest Limitation
-
-The drafts are grammatically clean but often generic. If I publish them exactly as the AI writes them, bounce rates climb and affiliate clicks drop. Automation handles volume; it does not replace judgment. I still spend about 20 minutes per article rewriting the intro and adding a personal detail. Skip that step, and the content reads like filler.
-
-That trade-off is worth it for me. Writing 156 articles by hand would take months. Building the pipeline took one weekend, and now the system runs while I sleep.
+Automation handles structure and first drafts well, but it cannot produce original experience. If I rely on it too heavily, the content becomes technically correct but emotionally flat, and readers

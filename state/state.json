@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "dare nijaat drama episode 43",
+    "topic": "I sold 87 AI-generated Notion templates in 14 days using only Reddit and Gumroad",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -203,7 +203,8 @@
     "ai-action-plan-for-2027-shift-to-war-footing-the-new-indian-": 1798835109.267595,
     "robinio-vaz-hull-city": 1798836644.6878824,
     "selling-idle-gpu-time-from-home-servers-to-small-llm-inferen": 1798836697.4811578,
-    "dare-nijaat-drama-episode-43": 1798836908.654797
+    "dare-nijaat-drama-episode-43": 1798836908.654797,
+    "i-sold-87-ai-generated-notion-templates-in-14-days-using-onl": 1798837083.9431741
   },
   "warmup": {
     "last_run": "2027-01-01 19:51",
