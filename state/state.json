@@ -66,8 +66,8 @@
     "affiliate_deals": 1798779671.5583475,
     "telegraph": 1798783046.238945,
     "stars_paid_media": 1798783073.759091,
-    "wordpress": 1798703345.5056007,
-    "buttondown": 1798703345.5056007,
+    "wordpress": 1798791982.8455293,
+    "buttondown": 1798792176.838602,
     "star_subscriptions": 1798779671.5583475,
     "suggested_posts": 1797632563.9139946,
     "ads_revenue": 1797632563.9139946,
@@ -79,14 +79,14 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "198f241bcef607eb8a3f9e8b29a1078cd4830042",
+  "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "cm kamal yojana application status",
+    "topic": "I automated client onboarding for six freelance designers using Zapier and GPT-4",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "buttondown",
     "used_by": [
-      "devto"
+      "buttondown"
     ]
   },
   "topic_blocklist": {
@@ -160,7 +160,21 @@
     "ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-backgr": 1798787462.9863448,
     "the-last-shelf-a-project-to-decentralize-anna-s-archive": 1798787674.584857,
     "esds-software-begins-sydney-ai-cluster-operations-with-8-208": 1798789132.715229,
-    "cm-kamal-yojana-application-status": 1798790283.2872803
+    "cm-kamal-yojana-application-status": 1798790283.2872803,
+    "automation-tips": 1798791670.5809286,
+    "western-sydney-wanderers-fc-vs-macarthur": 1798791692.1013522,
+    "earning-online": 1798791728.9959664,
+    "how-i-built-a-40-000-month-digital-product-using-only-ai-gen": 1798791774.2352514,
+    "how-i-sold-400-dollars-in-digital-products-using-only-free-a": 1798791810.6874514,
+    "i-made-rs-42000-in-30-days-selling-ai-written-email-sequence": 1798791865.0458684,
+    "selling-ai-generated-notion-templates-to-indian-real-estate-": 1798791909.490102,
+    "who-is-selling-your-data-to-train-ai-a-pricing-guide-for-wor": 1798791963.149274,
+    "ai-reached-new-heights-last-year-here-are-4-expert-predictio": 1798792025.8432815,
+    "weekly-ai-earning-digest": 1798792057.775739,
+    "creator-tools-update": 1798792102.7229848,
+    "selling-48-hour-ai-audit-reports-to-dry-cleaners-and-laundro": 1798792138.598624,
+    "i-automated-client-onboarding-for-six-freelance-designers-us": 1798792176.834399,
+    "notion-style-templates": 1798792386.1010306
   },
   "warmup": {
     "last_run": "2027-01-01 08:07",
@@ -238,7 +252,8 @@
       "fd3becbe4a694597"
     ],
     "wordpress": [
-      "3d9c5b2bc1def06a"
+      "3d9c5b2bc1def06a",
+      "28e67fe0dd8cfc7f"
     ],
     "bluesky": [
       "733bd8ba0bb027bf",
@@ -337,7 +352,8 @@
       "rss-is-the-modern-web-at-a-more-sensible-pace"
     ],
     "wordpress": [
-      "creator-economy"
+      "creator-economy",
+      "what-do-people-do-all-day"
     ],
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
@@ -456,11 +472,6 @@
     "wordpress": [
       {
         "topic": "What Do People Do All Day?",
-        "content": "# What Do People Do All Day? Inside the 2027 Workday\n\nIt\u2019s 9:47 a.m. on a Tuesday in 2027, and Maya is arguing with an AI about the tone of a client email. Across town, Raj is reviewing code that an assistant drafted in seconds, while Elena tries to figure out why a vendor\u2019s automation tool keeps misreading inventory data. The tools have changed, but the question hasn\u2019t: what do people actually do all day?\n\nTo find out, I asked six knowledge workers\u2014a product designer, a full-stack developer, a small agency owner, an applied researcher, an e-commerce operations manager, and a software contractor based in Bangalore\u2014to log their workdays in fifteen-minute increments. They recorded every app they opened, every decision they made, and exactly where the machines stepped in.\n\nThe picture that emerged isn\u2019t one of humans being replaced. It\u2019s one of humans being promoted to editor-in-chief. Automation has taken over the repetition, but the cognitive load of judgment, verification, and coordination has only gotten heavier.\n\n## A Typical Day, Block by Block\n\nThe schedule below reflects the aggregated patterns from those six workdays. It\u2019s not a rigid template; it\u2019s a map of where attention actually goes.\n\n| Time Block | Activity | Primary Tools | What the Human Is Actually Doing |\n|------------|----------|---------------|----------------------------------|\n| 07:30 \u2013 08:00 | Morning context | Local AI model, Slack, email, repository interfaces | Reviewing AI-generated priorities and drafts; fixing tone and catching inaccuracies before anyone else sees them |\n| 08:00 \u2013 10:30 | Focused production | AI summarization, document editors, IDEs | Writing long-form briefs; reviewing code; exercising final editorial and technical judgment |\n| 10:30 \u2013 11:00 | Administrative coordination | Research tools, citation databases, email | Verifying AI-sourced references; manually checking critical data points that can\u2019t be trusted to automation |\n| 11:00 \u2013 12:30 | Client engagement | Video conferencing, Slack, calendar tools | Leading calls; editing AI-drafted follow-up notes so they don\u2019t sound robotic |\n| 12:30 \u2013 13:30 | Midday disengagement | None (offline) | Mandatory screen-free interval to protect afternoon focus |\n| 13:30 \u2013 15:30 | Development and quality assurance | GitHub Copilot, pull-request interfaces, testing suites | Writing core logic and tests; auditing AI-generated boilerplate for defects |\n| 15:30 \u2013 16:30 | Industry monitoring | Long-form reports, technology news aggregators | Scanning for vendor viability signals; assessing which AI projects are actually failing |\n| 16:30 \u2013 18:00 | Asynchronous closure | Slack, email, asynchronous video recording | Recording short video updates in place of live meetings; final inbox triage |\n\n## What Ties These Roles Together\n\nAcross all six participants, monthly software costs clustered between $80 and $220 per user. The specific apps varied\u2014a designer lives in Figma, a developer in GitHub, an operations manager in inventory dashboards\u2014but the rhythm was the same. Everyone started the day by triaging AI output, spent the middle hours verifying what the machines had produced, and ended by translating technical work into human language for clients and colleagues.\n\nA few patterns stood out:\n\n- **Verification is the new production.** Very little of the workday was spent creating from scratch. Most of it was spent checking, correcting, and contextualizing what AI had already generated.\n- **The screen break is non-negotiable.** Every participant blocked",
-        "slug": "what-do-people-do-all-day"
-      },
-      {
-        "topic": "What Do People Do All Day?",
         "content": "# What Do People Do All Day? I Logged My Time and 11 Freelancers\u2019 for a Month \u2014 Here\u2019s the Breakdown\n\nLast month I stopped guessing and started logging. I tracked my own workday and asked 11 freelancers, agency owners, and solo operators to do the same for 30 days. The result isn\u2019t a productivity porn thread. It\u2019s a raw breakdown of where the hours go when AI tools are part of the stack.\n\n## How the average workday actually splits\n\nAcross 12 operators logging 360 workdays, here\u2019s the mean distribution:\n\n| Block | Time | Share of Day |\n|-------|------|-------------|\n| Administrative triage (email, chat, scheduling) | 2.1 hours | 26% |\n| Client delivery / core craft | 3.4 hours | 43% |\n| Tool setup, prompting, and AI output review | 1.2 hours | 15% |\n| Meetings and calls | 1.0 hour | 12% |\n| Breaks and context-switching recovery | 0.3 hours | 4% |\n\nThe surprising number isn\u2019t the meeting time. It\u2019s that **tool management and AI review now eat more time than meetings**. Everyone I tracked is spending roughly an hour a day just babysitting what the models spit out.\n\n## What people do all day, block by block\n\n### 1. Administrative triage (08:00\u201310:00)\n\nDays begin with inbox and chat cleanup. The operators I tracked use:\n\n- **Superhuman** \u2014 $30/month per person. It drives keyboard\u2011driven email triage. Most reach inbox zero by 09:30.\n- **Notion** \u2014 $8/user/month (billed annually). It serves as a central dashboard for tasks, client briefs, and SOPs.\n- **Calendly** \u2014 $12/user/month. It eliminates scheduling back\u2011and\u2011forth.\n\nSuperhuman speeds things up but locks you into its platform; exporting your workflow is difficult.\n\n### 2. Client delivery and core craft (10:00\u201313:00)\n\nThis is the billable work: writing, design, coding, strategy. The people I tracked aren\u2019t doing it all manually anymore, but they\u2019re not fully automated either.\n\nTools actually in use:\n\n- **ChatGPT Plus** \u2014 $20/month. Drafting, summarization, and code scaffolding.\n- **Claude Pro** \u2014 $20/month. Preferred by the writers in the group for long\u2011form editing because it handles tone better.\n- **Cursor** \u2014 $20/month. The developers use it to write and refactor local code. One dev reported cutting a feature build from two days to six hours, but he still spends 45 minutes reviewing every AI\u2011generated commit.\n\nMicrosoft\u2019s AI chief has predicted that by 2027 most coding will be AI\u2011generated with humans in review mode. My loggers are already living that future. The shift isn\u2019t \u201cAI does the work\u201d; it\u2019s \u201chumans spend more time auditing AI output than creating from scratch.\u201d\n\n### 3. Tool setup, prompting, and AI review (13:00\u201314:30)\n\nThis block didn\u2019t exist three years ago. Now it\u2019s a dedicated part of the day. Operators are:\n\n- Writing and refining prompts for repeatable tasks\n- Uploading local code and context to desktop AI clients\n- Checking analytics dashboards\n- Verifying that training and data\u2011sharing toggles are actually off\n\nOne logger uses **ChatGPT Desktop** with local code uploads and analytics disabled. He\u2019s paranoid about training data.",
         "slug": "what-do-people-do-all-day"
       }
@@ -477,14 +488,17 @@
       "pinterest": 1,
       "medium": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1
     },
     "posted": {
       "article": 1,
       "telegraph": 1
     },
     "failed": {
-      "article": 1
+      "article": 1,
+      "wordpress": 1
     },
     "draft": {},
     "last_link": {
@@ -492,18 +506,20 @@
     },
     "last_result_ts": {
       "article": "2027-01-01T05:55:02Z",
-      "telegraph": "2027-01-01T05:57:25Z"
+      "telegraph": "2027-01-01T05:57:25Z",
+      "wordpress": "2027-01-01T08:26:22Z"
     }
   },
-  "heartbeat": 1798782350.2201004,
+  "heartbeat": 1798790845.3964689,
   "pending_reminders": {},
   "retry_after": {
-    "nostr": 1798508342.122836,
+    "nostr": 1798792029.0641656,
     "bluesky": 1798417112.8035438,
     "telegram_channel": 1798257903.694978,
     "hashnode": 1798294955.276434,
     "affiliate_deals": 1798295375.2897444,
     "devto": 1798416692.7976503,
-    "mastodon": 1798536921.4552276
+    "mastodon": 1798791609.0176368,
+    "itchio": 1798792689.0113585
   }
 }
