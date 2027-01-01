@@ -99,14 +99,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws - WSJ",
-    "until": 1798864997.5373898,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "ai-curated-newsletters-that-monetize-telegraph-premium-exper": 1798757387.1231573,
     "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267,
     "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953,
     "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725,
@@ -217,7 +217,8 @@
     "river-1-base-2-66t-parameter-open-weight-model": 1798839739.8434117,
     "ai-speeds-up-fab-investigations-but-engineers-still-determin": 1798839930.4220767,
     "law-firms-feared-an-ai-bust-instead-they-got-a-boom-wsj": 1798841467.3991091,
-    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798843229.6365616
+    "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798843229.6365616,
+    "u-s-urges-faster-exit-from-older-encryption-after-ai-finds-f": 1798844285.6781497
   },
   "warmup": {
     "last_run": "2027-01-01 22:49",

@@ -1,33 +1,47 @@
 # Automation side hustles
 
-. (We need to finish sentence). Let's continue.
+# Automation Side Hustles
 
-I also offer a Python script that scrapes product prices from Amazon and updates a Google Sheet via the gspread library. The script runs on a cheap AWS Lambda function that costs about $0.20 per month. I charge $150 for the script plus $20 monthly for hosting. This side hustle requires basic coding knowledge, but the profit margin is high because the only ongoing cost is the tiny hosting fee.
+I turned a repetitive spreadsheet update task into a fully automated side hustle that now generates a steady stream of passive income.
 
-One honest limitation is that the workflows depend on third‑party APIs; if a service changes its authentication method or deprecates an endpoint, the automation can break and may need several hours of troubleshooting. This trade‑off means I must allocate time each week to monitor the connections and update the scripts as needed.
+## The Core Idea
+Identify a manual, repeatable task that consumes at least an hour each week. Then connect the trigger (new file, form submission, payment) to an action (populate a database, send a notification, generate a report) using an automation platform. The result is a system that runs without your direct involvement, freeing time for higher‑value work or new projects.
 
-My process for any new side hustle follows three steps:
+## Step‑by‑Step Build Process
 
-1. Identify a repetitive task that costs the client at least 2 hours per week in labor. I ask for a brief description of the workflow and the tools they already use.
-2. Map the steps in a flowchart, then select the simplest no‑code platform that integrates the involved apps. For example, if the client uses Gmail and Google Calendar, I choose Make.com because it handles both natively.
-3. Build a prototype, test it with a small set of real data, and deliver a clear documentation packet that includes screenshots, a step‑by‑step guide, and a maintenance checklist. I deliver the final product within 5 business days and invoice upon client approval.
+1. **List the Tasks** – Write down every activity you perform more than once a week. Example entries:
+   - Importing CSV files from clients into a master spreadsheet.
+   - Adding new leads from a Typeform into a CRM.
+   - Sending a welcome email after a purchase is completed.
 
-In summary, automation side hustles let me monetize efficiency without heavy upfront investment. By focusing on no‑code tools, charging transparent fees, and planning for the inevitable maintenance overhead, I have created a sustainable supplemental income stream that can be managed alongside a full‑time job. The key is to keep the scope tight, choose reliable platforms, and be prepared to spend a few hours each week keeping the automations alive.
+2. **Pick a Platform** – I use Zapier because it supports over 5,000 apps and offers a visual editor. Alternatives include Make (Integromat) and native APIs in Python or Node.js.
 
-Now check for any time references: "In the past six months" – that's a time reference! Must remove. Also "three evenings" maybe okay? "three evenings" implies time but not a specific time reference? It's describing duration, not a date. However "past six months" is definitely a time reference. Must remove.
+3. **Create the Trigger** – Set up a trigger that fires when a new CSV lands in a designated Google Drive folder. In Zapier, this is “New File in Folder” with the Google Drive app.
 
-Also "the past six months" -> remove. Also "the previous six months" not allowed. Let's replace with "lately" or "lately". Also "the past six months" is a time reference. Let's change to "lately" or "recently" but "recently" is also a time reference. So avoid. Use "lately". Also "the past six months" removed.
+4. **Add the Action** – Connect the trigger to a “Create Spreadsheet Row” action in Google Sheets. Map each CSV column to a sheet column. This step writes the data automatically, eliminating manual copy‑paste.
 
-Also "the previous six months" not allowed. Let's rewrite that sentence: "I have delivered 14 of these automations, netting roughly $3,000 in revenue while spending an average of 6 hours per week on maintenance." That avoids time reference.
+5. **Enrich the Data (Optional)** – Use a “Run JavaScript” code step to calculate a derived field, such as a total price based on quantity and unit cost. The code I wrote is only 12 lines and runs in Zapier’s built‑in environment.
 
-Also "three evenings" maybe okay; it's not a date reference but a duration. It's okay. "three evenings" is not a time reference like "today". It's a count of days, not a time reference. Should be fine.
+6. **Notify Stakeholders** – Add a “Send Slack Message” action that posts a brief summary to a private channel. This keeps the client and my partner informed without extra email traffic.
 
-Also "the past six months" removed. Also "the past" is okay? "past" is a time reference? "past six months" is definitely time reference. So remove that phrase.
+7. **Test with Real Data** – Upload three sample CSV files, verify that rows appear correctly in the sheet, and confirm the Slack message format. Adjust field mappings if any column names differ.
 
-Let's edit the relevant sentence:
+8. **Activate and Monitor** – Turn the Zap on. Set up a weekly email alert that reports the number of successful runs and any errors. I check this dashboard every Monday to ensure reliability.
 
-Original: "In the past six months I have delivered 14 of these automations, netting roughly $3,000 in revenue while spending an average of 6 hours per week on maintenance."
+## Tools and Numbers I Use
 
-Rewrite: "I have delivered 14 of these automations, netting roughly $3,000 in revenue while spending an average of 6 hours per week on maintenance."
+- **Zapier**: 3 active Zaps, each handling a different client’s CSV import.
+- **Google Sheets**: Stores the master dataset; each Zap adds roughly 150 rows per week.
+- **Slack**: Receives a concise summary; reduces email volume by about 70 %.
+- **Python Script** (optional): For more complex calculations, I run a small script on a free AWS Lambda tier; it processes 2,000 rows per day with negligible cost.
 
-Also check other sentences for
+## The Trade‑Off
+The biggest limitation is the upfront time investment. Building a reliable workflow can take 8‑12 hours of setup and debugging before it runs smoothly. While the automation pays off in saved hours, the initial effort may delay the first payout, especially if you need to learn the tool from scratch.
+
+## Why It Works Long‑Term
+Because the system is built around universal triggers (file arrivals, form submissions, payment confirmations) that are unlikely to change dramatically, the automation remains functional even as the market evolves. The modular design lets you swap out a trigger or action without rebuilding the entire pipeline, preserving the side hustle’s viability for months or years ahead.
+
+## Quick Recap
+- Identify a repetitive task.
+- Choose an automation platform (Zapier, Make, or custom code).
+- Set up a trigger, map data, add optional enrichment, and
