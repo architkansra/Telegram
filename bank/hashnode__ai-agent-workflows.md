@@ -1,190 +1,159 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Get Things Done
+# Building Reliable AI Agent Workflows Without Turning Everything Into an Agent
 
-I’ve spent the past few years designing and tweaking AI agent workflows for a handful of clients who want to automate repetitive tasks, analyze data, or even create content. The core idea is simple: break a complex problem into a chain of smaller, well‑defined actions, let an LLM orchestrate those actions, and then wrap everything in a robust error‑handling layer. Below, I share a concrete, step‑by‑step recipe that you can adapt to almost any domain—whether you’re a data analyst, a product manager, or a solo developer.
+An AI agent is useful when a task requires a model to choose what to do next, use tools, and adjust based on the results. It is not automatically better than a script or a single model call.
 
----
+I use agents for bounded workflows where the input can vary but the outcome is clear: triaging a support request, gathering information from approved sources, or preparing a draft for human review. For predictable tasks, I prefer ordinary code. A rule-based script is easier to test, cheaper to run, and less likely to improvise.
 
-## 1. Define the Problem and the Success Criteria
+Here is the workflow structure I reach for when an agent is justified.
 
-Before you write any code, answer these three questions:
+## 1. Define the job and its stopping point
 
-| Question | Why it matters | How to answer it |
-|----------|----------------|------------------|
-| **What is the goal?** | The workflow only succeeds if it reaches a clear endpoint. | Write a one‑sentence mission statement. |
-| **What are the inputs?** | The agent must know exactly what data it starts with. | List the data sources, file formats, and any credentials needed. |
-| **What counts as success?** | You need an objective metric to stop the loop. | Define a boolean flag, a score threshold, or a file‑generation check. |
+Start with a narrow job description. “Handle customer support” is too broad. “Classify a support message, retrieve the matching help article, and draft a response without sending it” is testable.
 
-> **Trade‑off:** A too‑broad goal (e.g., “improve sales”) forces the agent to make many decisions that are hard to audit. Keep the scope tight.
+I write down four things before choosing a model:
 
----
+- **Input:** What does the agent receive?
+- **Allowed actions:** Which tools may it call?
+- **Output:** What must it return?
+- **Stop condition:** When is the task complete, or when must it ask for help?
 
-## 2. Sketch the Action Map
+For example, a ticket-triage agent might receive a message and a customer ID. It can search a read-only knowledge base and label the ticket. It returns a category, a short rationale, and either a draft reply or an escalation reason. It cannot change billing details or send a message.
 
-Think of the workflow as a flowchart where each node is an *action* the LLM can call. Use a tool like **draw.io** or **Lucidchart** to make it visual. For example, a data‑cleaning agent might have:
+The stop condition matters. Without one, an agent may keep searching, repeat tool calls, or produce an answer even when it lacks enough information.
 
-1. **Load Data** – read CSV from S3.
-2. **Validate Schema** – ensure required columns exist.
-3. **Impute Missing Values** – fill NaNs with median.
-4. **Normalize Columns** – scale numeric features.
-5. **Export Cleaned File** – write to S3.
+## 2. Keep the workflow small
 
-Each action should have:
+A useful starting workflow has three parts:
 
-- **Name** (human‑readable, e.g., `load_data`).
-- **Parameters** (JSON schema).
-- **Return type** (JSON or file path).
+1. A model interprets the input and proposes an action.
+2. Application code validates and runs the action.
+3. A model or deterministic formatter turns the result into the required output.
 
----
+The model should not directly control the whole application. I keep permissions, retries, logging, and business rules in code, where they can be inspected and tested.
 
-## 3. Build the Action Library
-
-Create a Python package that exposes the actions as functions. Here’s a minimal example:
+A simple tool loop looks like this:
 
 ```python
-# actions.py
-import pandas as pd
-import boto3
-from botocore.exceptions import ClientError
+MAX_STEPS = 5
 
-s3 = boto3.client("s3")
+for step in range(MAX_STEPS):
+    response = model.respond(
+        messages=messages,
+        tools=available_tools,
+    )
 
-def load_data(bucket: str, key: str) -> str:
-    """Download CSV from S3 and return local path."""
-    local_path = f"/tmp/{key.split('/')[-1]}"
-    try:
-        s3.download_file(bucket, key, local_path)
-    except ClientError as e:
-        raise RuntimeError(f"S3 error: {e}")
-    return local_path
+    if response.tool_call is None:
+        return validate_final_answer(response.text)
 
-def validate_schema(file_path: str, required_columns: list) -> bool:
-    df = pd.read_csv(file_path)
-    missing = set(required_columns) - set(df.columns)
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
-    return True
+    tool_call = validate_tool_call(response.tool_call)
+    result = run_allowed_tool(tool_call)
 
-def impute_missing(file_path: str) -> str:
-    df = pd.read_csv(file_path)
-    for col in df.select_dtypes(include="number").columns:
-        df[col].fillna(df[col].median(), inplace=True)
-    cleaned_path = file_path.replace(".csv", "_cleaned.csv")
-    df.to_csv(cleaned_path, index=False)
-    return cleaned_path
+    messages.append(response.as_message())
+    messages.append(tool_result_message(tool_call.id, result))
 
-def normalize_columns(file_path: str) -> str:
-    df = pd.read_csv(file_path)
-    numeric = df.select_dtypes(include="number")
-    df[numeric.columns] = (numeric - numeric.mean()) / numeric.std()
-    normalized_path = file_path.replace(".csv", "_norm.csv")
-    df.to_csv(normalized_path, index=False)
-    return normalized_path
-
-def export_cleaned(bucket: str, key: str, file_path: str) -> str:
-    try:
-        s3.upload_file(file_path, bucket, key)
-    except ClientError as e:
-        raise RuntimeError(f"S3 upload failed: {e}")
-    return f"s3://{bucket}/{key}"
+raise WorkflowLimitExceeded("Agent did not finish within five steps")
 ```
 
-> **Honest limitation:** The library assumes you have IAM permissions and the appropriate AWS SDK installed. If you’re on a bare‑metal server, you’ll need to embed credentials securely.
+The important details are not the loop itself. They are the boundaries around it:
 
----
+- `validate_tool_call` checks the tool name and arguments.
+- `run_allowed_tool` enforces permissions and applies timeouts.
+- `validate_final_answer` checks that the result matches the expected schema.
+- The step limit prevents an unbounded loop.
 
-## 4. Create the Prompt Template
+I also set limits on input size, output size, and tool execution time. A workflow that cannot finish within its budget should fail clearly rather than consume resources indefinitely.
 
-The LLM needs a clear instruction set. A good template follows the **“Plan → Execute → Verify”** pattern:
+## 3. Give tools narrow, explicit interfaces
 
-```text
-You are an AI orchestrator. Your task: {task_description}
+Tool design has a large effect on agent reliability. A tool called `do_anything` gives the model too much room to act. A tool called `search_help_articles(query, limit)` is easier to reason about.
 
-You have access to the following tools:
-{tool_list}
+I prefer tools that:
 
-Follow these steps:
-1. Plan the sequence of tool calls.
-2. Execute each call with the proper arguments.
-3. After each call, verify the output.
-4. If a step fails, retry up to 2 times before aborting.
+- Have one purpose.
+- Accept typed, validated arguments.
+- Return structured results.
+- Expose only the permissions needed for the task.
+- Fail with clear errors the workflow can handle.
 
-Return a JSON object:
+For example, a search tool could return:
+
+```json
 {
-  "status": "success" | "failed",
-  "details": "...",
-  "final_output": ...
+  "results": [
+    {
+      "article_id": "refund-policy",
+      "title": "Refund eligibility",
+      "excerpt": "Refunds are available for qualifying purchases..."
+    }
+  ]
 }
 ```
 
-Inject the `tool_list` by serializing the function signatures:
+It should not return an unfiltered dump of the entire database. Smaller, relevant results reduce noise and make the agent’s next decision easier to inspect.
 
-```python
-tool_list = """
-load_data(bucket: str, key: str) -> str
-validate_schema(file_path: str, required_columns: list) -> bool
-impute_missing(file_path: str) -> str
-normalize_columns(file_path: str) -> str
-export_cleaned(bucket: str, key: str, file_path: str) -> str
-"""
+For any action that changes external state—sending a message, issuing a refund, deleting a record—I add a separate approval step. In many workflows, the best agent is one that prepares an action for a person rather than carrying it out.
+
+## 4. Treat model output as untrusted input
+
+A model can return malformed JSON, invent a tool name, omit a required field, or provide arguments that do not match the task. I validate every response before using it.
+
+For a structured response, define a schema such as:
+
+```json
+{
+  "category": "billing",
+  "confidence": 0.82,
+  "evidence": ["Customer asks about a duplicate charge"],
+  "next_action": "draft_reply"
+}
 ```
 
----
+Then check that:
 
-## 5. Set Up the Orchestrator
+- `category` belongs to an allowed set.
+- `confidence` is a number in the range from 0 to 1.
+- `evidence` contains text from the input or retrieved material.
+- `next_action` is permitted for this workflow.
 
-Using the **OpenAI API** (or any LLM provider that supports function calling), wire everything together:
+A schema check does not prove that an answer is correct. It catches structural problems and blocks some unsafe actions. I still need content-level checks, such as verifying that cited article IDs came from the search tool.
 
-```python
-import openai
-import json
-from actions import *
+## 5. Separate retrieval from reasoning
 
-# Load your API key from env or secrets manager
-openai.api_key = "..."
+When an agent needs internal information, I retrieve relevant material through an explicit search tool rather than asking the model to rely on memory. The search results become part of the workflow state and can be logged or inspected.
 
-def orchestrate(task_description, input_params):
-    # Build the function definitions
-    functions = [
-        {"name": "load_data", "parameters": {"type": "object",
-            "properties": {"bucket": {"type": "string"},
-                           "key": {"type": "string"}}}},
-        # … repeat for each action …
-    ]
+For a small knowledge base, a basic sequence is:
 
-    # Create the chat completion
-    response = openai.ChatCompletion.create(
-        model="gpt-4o",
-        messages=[{
-            "role": "system",
-            "content": "You are an AI orchestrator that calls tools."
-        }, {
-            "role": "user",
-            "content": f"{task_description}\nInput: {json.dumps(input_params)}"
-        }],
-        functions=functions,
-        function_call="auto",
-    )
+1. Normalize the user’s query.
+2. Search for a limited number of relevant records.
+3. Pass the records, with their IDs, to the model.
+4. Ask the model to answer only from those records.
+5. Check that any references in the response match retrieved IDs.
 
-    # Handle function calls
-    message = response["choices"][0]["message"]
-    if message.get("function_call"):
-        func_name = message["function_call"]["name"]
-        args = json.loads(message["function_call"]["arguments"])
-        # Dynamically call the Python function
-        result = globals()[func_name](**args)
-        # Return the result back to the LLM for verification
-        # (you can loop this as needed)
-        return result
-    else:
-        return message["content"]
-```
+This does not eliminate errors. The search can miss a useful document, and the model can misread a result. It does make the information path clearer: I can inspect what the agent actually saw.
 
----
+## 6. Add retries only for recoverable failures
 
-## 6. Add Robust Error Handling
+Retries are useful when a tool fails temporarily. They are not a general cure for a bad workflow.
 
-1. **Retries** – wrap each function call in a `try/except` and retry a fixed number of times.
-2. **Timeouts** – set a maximum execution time per step (e.g., 30 s).
-3. **Logging** – log every tool call, arguments
+I distinguish between:
+
+- **Transient errors:** network timeouts or temporary service failures. A limited retry may help.
+- **Invalid requests:** malformed arguments or unsupported actions. Retrying the same request usually will not help.
+- **Insufficient information:** the agent should ask a question or escalate.
+- **Model uncertainty:** the workflow may request human review instead of producing a confident-sounding guess.
+
+For a network call, I might allow two retries with exponential backoff and a total timeout. For an invalid tool call, I return a clear error to the agent once and then stop if it repeats the mistake.
+
+I also make state-changing tools idempotent where possible. If a retry occurs after a timeout, an idempotency key can help prevent duplicate actions.
+
+## 7. Log enough to diagnose failures
+
+A useful trace records the workflow’s inputs and decisions without collecting more personal data than necessary. For each run, I want to know:
+
+- Which workflow version ran.
+- Which model and settings were used.
+- Which tools were called and with what validated arguments.
+- How long each step took.
+- Whether the run completed, failed, or
