@@ -209,10 +209,10 @@
     "crypto-hacks-hit-9-billion-as-ai-makes-small-projects-prey-f": 1798842578.3397114
   },
   "warmup": {
-    "last_run": "2027-01-01 21:48",
-    "spent": 40,
+    "last_run": "2027-01-01 22:29",
+    "spent": 31,
     "queue_posts": 13,
-    "bank_posts": 5
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
