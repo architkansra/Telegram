@@ -1,50 +1,54 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks: Three Systems I Run for $0
+# Zero-Cost Automation Playbooks: Three Workflows I Run for Free
 
-I stopped paying for automation software. I rebuilt my core workflows using free tiers and self-hosted tools, and I now run roughly 1,200 automated tasks a month across client onboarding, content distribution, and invoice follow-ups. My monthly spend for automation is zero dollars.
+The first automation I built copied rows from a Google Sheet to a Trello card every time a status changed to "Ready." It cost nothing, ran for two years without me touching it, and saved me about four hours of manual copying each month. I have since replaced manual repetition with a handful of free-tier workflows. Here are the three playbooks I actually use, with the exact tools, limits, and steps.
 
-Here are the exact playbooks I use, the tools I connect, and the numbers behind them.
+## Playbook 1: Sheet-to-Task with Google Apps Script
 
-## Playbook 1: Form submission to client onboarding folder
+**Tool:** Google Sheets + Google Apps Script (free with any Google account)
 
-This is the first automation I built, and it is still the one that saves me the most time. When someone fills out my intake form, I need their data in a spreadsheet, a folder in cloud storage, and a notification in my chat app so I can reply quickly.
-
-**Tools used:** A free form tool, Google Sheets, Google Drive, and a free chat app with a webhook.
+**What it does:** Watches a spreadsheet for new rows and sends them to a task manager as checklist items.
 
 **Steps:**
 
-1. Create an intake form with fields for name, email, project type, and budget.
-2. Connect the form to a Google Sheet so every submission appends a new row. I use the native integration where available, or a free-tier middleware connector if the form tool does not offer direct Sheets export.
-3. Add a second step that creates a folder in Google Drive named after the client and the submission timestamp.
-4. Add a third step that sends a message to a private chat channel: "New lead: [Name] — [Project type] — Budget: [Amount]." The message includes a direct link to the folder.
+1. Open your Google Sheet. Click Extensions > Apps Script.
+2. Delete the default code and paste a bound script that listens for `onEdit` or runs on a time-driven trigger.
+3. In the script, reference the sheet by ID, grab the last row, and use the `UrlFetchApp` service to POST the row data to your task manager’s webhook endpoint.
+4. Click the clock icon in the Apps Script editor to add a trigger. Set it to run every hour or on form submit.
+5. Authorize the script when prompted. Google will show an unverified app warning; click Advanced > Go to [project name] (unsafe) because you wrote the code yourself.
 
-**Numbers:** I process about 40 form submissions per month with this flow. Before automation, I spent roughly 10 minutes per submission copying data and creating folders. That is about 6.5 hours of manual work eliminated every month.
+**Concrete numbers:** I use this to move 30 to 50 new leads per week from a intake sheet into a task board. It removes roughly 90 minutes of manual data entry monthly.
 
-## Playbook 2: Blog post to social preview without manual copying
+**Honest limitation:** Google Apps Script has a daily execution quota and a maximum runtime of six minutes per trigger. If your dataset grows past a few thousand rows, the script will time out or hit quota, and you will need to batch the logic or move to a different platform.
 
-I publish long-form articles and want a short preview posted to a social channel the moment the post goes live. I do not want to log in, copy the headline, shorten the link, and write a caption by hand.
+## Playbook 2: Email-to-Spreadsheet with Make.com
 
-**Tools used:** An RSS feed from my blog, a free automation platform with a webhook trigger, and a social media API or a free scheduling tool that accepts email-to-post.
+**Tool:** Make.com (formerly Integromat), free tier
 
-**Steps:**
-
-1. Point the automation platform at my blog’s RSS feed.
-2. Set the trigger to fire when a new item appears in the feed.
-3. Extract the title, excerpt, and URL from the RSS item.
-4. Send a formatted message to a social channel or draft it in a free scheduling tool. I include the headline, a one-sentence hook, and the link.
-
-**Numbers:** I publish four posts per month. This playbook cuts the distribution time from roughly 20 minutes per post to under two minutes. That is about 1.2 hours saved monthly, but more importantly, the post goes out immediately instead of sitting in my drafts for three days.
-
-## Playbook 3: Unpaid invoice reminder sequence
-
-Late payments disrupt cash flow, but I do not want to manually track due dates and send reminder emails.
-
-**Tools used:** Google Sheets for tracking invoices, Gmail, and a free automation platform that runs on a schedule.
+**What it does:** Scans a Gmail inbox for specific messages and logs them into a Google Sheet.
 
 **Steps:**
 
-1. Maintain a spreadsheet with columns for client name, invoice number, amount, due date, status, and reminder count.
-2. Set a scheduled automation to run every morning. It scans the sheet for rows where status is "Unpaid" and the due date is within three days or has passed.
-3. If the reminder count is zero, send a polite first reminder. If the count is one and the invoice is overdue, send a second reminder with a late-fee notice. If the count is two, flag the row for my personal follow-up.
-4. After each email is sent, increment the reminder count
+1. Create a Make account and start a new scenario.
+2. Add the Gmail module > Watch Emails. Connect your Gmail account. Set the filter to only look at unread messages with a subject line containing a keyword you control, such as "INVOICE."
+3. Add a Google Sheets module > Add a Row. Map the sender, subject, received date, and body text to specific columns.
+4. Add a Router after the Gmail module. One route goes to Google Sheets. The other route goes to an Email module that sends a confirmation reply to the sender.
+5. Set the scenario to run every 15 minutes. Turn it on.
+
+**Concrete numbers:** The free tier gives you 1,000 operations per month. My scenario uses roughly 400 operations monthly to log about 200 invoices. I have not paid for Make in 18 months.
+
+**Trade-off:** The free tier limits you to two active scenarios at a time. If you need more, you must disable one or upgrade.
+
+## Playbook 3: Scheduled Report with GitHub Actions
+
+**Tool:** GitHub Actions, free tier
+
+**What it does:** Runs a small script on a schedule and emails or messages the output.
+
+**Steps:**
+
+1. Create a private or public repository on GitHub.
+2. Add a Python script (or bash script) to the repo that pulls data from an API you already use and formats it into plain text.
+3. Create a folder at `.github/workflows/` and add a YAML file named `report.yml`.
+4. In the YAML, set `schedule:` with a
