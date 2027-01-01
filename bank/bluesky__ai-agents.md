@@ -1,13 +1,13 @@
 # AI agents
 
-# I Stopped Calling Them "Agents"
+# AI agents: the boring parts that actually matter
 
-I built workflows where a model picked its own tools, chained its own steps, and reported back. LangChain at first, then a custom loop, then function-calling. The demos always looked magical. Production never matched.
+I've built a handful of AI agents that do real work — invoice chasing, lead triage, document drafting. The ones that survived share three traits:
 
-What actually worked: I stopped letting the model decide the sequence. One job at a time, a strict JSON schema for the output, and a retry count of 3 with the error fed back into the prompt. Success rate went from roughly 60% to 94% on the same tasks. Latency dropped too — from 45 seconds average to about 8 seconds, because planning loops stopped burning tokens.
+1. **Narrow scope.** One job, one tool set. "Do everything" agents fall apart around step four.
+2. **Explicit stop conditions.** Cap tool calls (I use five), retry once, then escalate to a human. Without this they loop and burn tokens.
+3. **A dry-run log.** Every planned action written to a file before execution. Reviewing that log regularly caught six bad automations for me.
 
-The tools I kept: a web fetcher with a 10-second timeout and a 4KB response cap, a calculator, and a file writer. That's it. Every tool that did "two things" got split into two tools. The model picks wrong less when the choice is obvious.
+Stack I actually use: LangGraph for state, Pydantic for structured outputs, a plain SQLite queue. No framework-of-the-week.
 
-The trade-off I accepted: this is barely an agent anymore. It's a pipeline with a language model at each node. I gave up the elegance of "it figures it out" for reliability. If a use case truly needs autonomous planning — open-ended research, novel problem solving — expect more retries, more cost, and more surprises. For most business tasks, the pipeline wins.
-
-Autonomy and reliability pull in opposite directions. Most production systems I've worked on land closer to the pipeline end than the demo suggests.
+The honest trade-off: agents save me roughly six hours a week, but they need regular babysitting. They are not fire-and-forget. If you won't review the logs, don't ship one.
