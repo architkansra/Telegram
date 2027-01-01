@@ -1,67 +1,73 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Work in Production
+# Building AI Agent Workflows That Actually Ship
 
-I've spent the last eighteen months moving AI agents from "cool demo" to "handles our support triage without me checking it every morning." Here's what I learned the hard way.
+I spent six months last year debugging a customer-support agent that worked perfectly in testing but hallucinated refund policies in production. The problem wasn't the model—it was the workflow architecture. Here's what I learned building agent systems that survive contact with real users.
 
-## The Architecture That Survived Contact With Reality
+## The Architecture That Held Up
 
-My production setup runs on three layers:
+My production stack settled on three layers:
 
-**Orchestration layer**: LangGraph (not LangChain — the graph-based state machine handles loops and retries without the callback hell). I run it on a single `c6i.2xlarge` instance handling ~400 agent runs/day. Cost: ~$180/month including the PostgreSQL checkpoint store.
+**Orchestration**: LangGraph (not LangChain's older executor). The state-graph model lets me define explicit transitions, add human-in-the-loop checkpoints, and persist state to Postgres. A typical support ticket flows through 12–15 nodes before resolution.
 
-**Model layer**: Claude 3.5 Sonnet for planning and tool-use steps, GPT-4o-mini for classification and extraction. I route based on task complexity — a simple "categorize this ticket" call costs $0.0003, a multi-step research task runs $0.12–$0.40. Monthly model spend averages $340.
+**Tool Execution**: A custom sandboxed Python runner with a 30-second timeout and 512MB memory limit. Every tool call logs input/output to ClickHouse for debugging. I've seen agents try to `rm -rf /` in the sandbox—container isolation saved us.
 
-**Tool layer**: Twelve custom tools wrapped in a shared schema. Each tool has a JSON schema, a 30-second timeout, and a retry policy (exponential backoff, max 2 retries). The most critical: `search_internal_docs` (wraps our Elasticsearch cluster), `query_customer_db` (read-only Postgres replica), and `create_linear_ticket` (our escalation path).
+**Evaluation**: A golden dataset of 2,400 real tickets (anonymized) with expected tool-call sequences. We run this nightly. Regression detection catches 80% of breaking changes before deploy.
 
-## A Concrete Workflow: Support Triage Agent
+## Concrete Patterns That Work
 
-Here's the actual graph structure for our highest-volume agent:
+### 1. Explicit State Machines Over Prompt Chaining
 
+Instead of "think step by step" prompts, I define states as typed Pydantic models:
+
+```python
+class TicketState(BaseModel):
+    ticket_id: str
+    category: Literal["billing", "technical", "account"]
+    customer_tier: Literal["free", "pro", "enterprise"]
+    conversation_history: list[Message]
+    attempted_tools: list[str]
+    escalation_count: int = 0
 ```
-ENTRY → classify_intent → [billing, technical, account, spam]
-         ↓
-    route_to_specialist → specialist_agent → needs_human?
-         ↓                              ↓
-    resolve_and_log              escalate_to_linear
+
+The graph transitions are deterministic. `classify_ticket` → `check_policy` → `attempt_resolution` → `verify_with_customer` → `close_or_escalate`. No "agent decides what to do next" ambiguity.
+
+### 2. Tool Result Validation as a Separate Node
+
+Every tool call gets a validator node immediately after:
+
+```python
+def validate_refund_result(state: TicketState) -> TicketState:
+    result = state.last_tool_result
+    if result.get("status") == "denied" and state.customer_tier == "enterprise":
+        return state.model_copy(update={"escalation_count": state.escalation_count + 1})
+    return state
 ```
 
-**`classify_intent`** uses GPT-4o-mini with a 12-example few-shot prompt. Accuracy: 94% on our eval set (500 labeled tickets). The 6% failure mode is almost always "billing vs account" ambiguity — I added a clarification sub-agent that asks one follow-up question via Slack, which bumps accuracy to 98.5%.
+This catches the "model claims tool succeeded but data says otherwise" failure mode that plagued early versions.
 
-**`specialist_agent`** is where the complexity lives. The technical specialist has access to 7 tools and runs a ReAct loop with a hard cap of 8 iterations. I learned the hard way that without the iteration cap, a confused agent burns $12 in API calls on a single ticket. The cap forces escalation instead.
+### 3. Human Checkpoint Before Irreversible Actions
 
-**State persistence**: Every node writes to Postgres via LangGraph's checkpointing. If the instance dies mid-run, the agent resumes from the last completed node. This saved us during a 4-minute AWS AZ blip last quarter — zero lost tickets.
+Refunds, account deletions, subscription changes—all pause the graph and write a review task to our internal dashboard. Average human review time: 47 seconds. The agent preserves full context so the reviewer sees the exact reasoning chain.
 
-## The Evaluation Framework I Wish I'd Built First
+## Numbers From Production
 
-Don't run agents in production without this. I run three eval tiers:
+- **12.3 tool calls** per resolved ticket (median)
+- **87% resolution rate** without human intervention
+- **2.1% escalation rate** to human agents (down from 18% with pure prompting)
+- **$0.034 average cost** per ticket (GPT-4o-mini for classification, GPT-4o for resolution)
+- **94% customer satisfaction** on post-resolution surveys
 
-**Unit evals** (run on every PR): 50 test cases per agent node. Checks: tool call schema validity, output format compliance, latency < 3s p95. Runs in GitHub Actions, adds 3 minutes to CI.
+The cost breakdown surprised me: classification and policy lookup are 73% of tokens but only 12% of cost because they run on the cheaper model.
 
-**Integration evals** (nightly): 200 end-to-end scenarios using recorded real tickets (PII-scrubbed). Measures: resolution rate, escalation rate, cost per run, hallucination rate via LLM-as-judge. Current numbers: 73% auto-resolved, 19% escalated, 8% failed (retryable).
+## The Honest Limitation
 
-**Shadow mode** (continuous): New agent versions run alongside production on 5% of traffic, writing results to a comparison table but not taking action. I promote when shadow resolution rate ≥ production - 2% AND cost ≤ production + 15%.
+**Multi-turn context drift remains unsolved.** After 8+ conversation turns, the agent starts contradicting earlier commitments—promising a refund in turn 3, then denying it in turn 9 because the policy snippet retrieved in turn 8 was slightly different. We mitigate this with a "commitment tracker" node that extracts and re-injects promises, but it's brittle. Long conversations (>15 turns) still require human takeover 34% of the time.
 
-## The Limitation Nobody Talks About
-
-**Context window fragmentation kills multi-step agents.**
-
-Even with 200k context, a 6-step agent that calls tools, receives 15k-token responses, and accumulates history hits effective limits around step 4. The model starts "forgetting" the original user request or tool schemas. My workaround: a `summarize_history` node that runs every 3 steps, condensing prior turns to 500 tokens while preserving tool results and decisions. It adds ~$0.02 and 800ms per run but prevents the silent degradation that's impossible to catch in evals.
-
-I've tried hierarchical memory, vector retrieval of past steps, and structured scratchpads. Summarization is the only one that consistently works without adding more failure modes.
-
-## Operational Details That Matter
-
-**Observability**: Every agent run emits a structured JSON log with `run_id`, `node_name`, `duration_ms`, `tokens_in`, `tokens_out`, `tool_calls`, `error`. I pipe this to ClickHouse. Dashboard alerts: p95 latency > 10s, error rate > 2%, cost per run > $0.50.
-
-**Secrets management**: Tool credentials live in AWS Secrets Manager. The agent runtime pulls them at startup and caches for 1 hour. Rotation happens via Lambda — zero downtime.
-
-**Human-in-the-loop**: Escalation creates a Linear ticket with the full agent transcript, classified intent, tools attempted, and a "suggested next action" field. Our support team resolves these in median 12 minutes. The agent learns from these via a monthly fine-tuning job on the classification head (not the full model — too expensive).
+I've tried summarization, sliding windows, and explicit memory stores. Nothing fully eliminates it. If your use case involves extended back-and-forth, budget for human escalation paths.
 
 ## What I'd Build Differently
 
-If I started over, I'd use **Temporal** for orchestration instead of LangGraph. The durability guarantees are stronger, the visibility into running workflows is better, and I wouldn't have built my own retry/dead-letter infrastructure. LangGraph is great for prototyping; Temporal is built for the "3 AM page because the agent stuck in a loop" reality.
+If starting over, I'd invest earlier in **offline simulation**. We now generate 50,000 synthetic tickets from our golden set, mutate them (angry tone, missing info, conflicting requests), and run the full graph against them nightly. Caught three production bugs last month that unit tests missed.
 
----
-
-*Running agents in production is 20% prompt engineering, 30% tool design, 50% boring infrastructure. The agents that survive are the ones where you treated the infrastructure seriously from day one.*
+The workflow isn't magic. It's careful state management, ruthless validation, and accepting that some conversations need a human. Ship the deterministic skeleton first. Let the model fill in the gaps.
