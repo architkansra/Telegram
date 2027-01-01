@@ -1,46 +1,66 @@
 # Automation side hustles
 
-# I Sell Lead-Enrichment Automations to Local Service Businesses
+# Automation Side Hustles: Selling Workflows That Run Without You
 
-The first automation I sold was for a residential painting company. They were manually copying contact form submissions from their website into a spreadsheet, then searching each email address on LinkedIn to guess the homeowner's budget. It took them about twenty minutes per lead. I built a system that does the same work in under thirty seconds, and they pay me a monthly fee to keep it running.
+I build small automations for local service businesses and sell them as side projects. The first one I sold was a lead-capture workflow for a residential cleaning company. It took me six hours to build, and I charged $600. It still runs without me touching it.
 
-Here is the exact stack I use and how I price it.
+Here is how I do it, what I charge, and where it breaks.
 
-## The offer
+## What I actually sell
 
-I sell "lead enrichment" to local service businesses: painters, HVAC companies, cleaners, and landscapers. When a potential customer fills out a contact form, the automation looks up the email domain, pulls company details, and drops everything into a spreadsheet the business owner already uses. The owner sees who submitted the form, what kind of company they work for, and whether they are likely to be a large or small job—without opening a new tab.
+I do not sell "AI" or vague digital transformation. I sell specific workflows that move data from one place to another so a business owner stops doing it by hand.
 
-## The tools
+Common deliverables:
+- New website form submission creates a row in a spreadsheet, sends a Slack message to the owner, and emails the customer an invoice.
+- Completed job in a scheduling app triggers a review request email and adds the client to a monthly newsletter list.
+- Supplier price list uploaded to Google Drive updates a product catalog and flags items with price changes above 10 percent.
 
-- **Tally** or **Typeform** for the website contact form
-- **Make** (formerly Integromat) as the automation engine
-- **Hunter.io** for domain and company enrichment
-- **Google Sheets** as the database
-- **Gmail** for instant notification to the business owner
+Each one is a standalone system. I build it once, hand it over, and the client pays a monthly fee to keep it running.
 
-All of these have free tiers that work for low-volume lead flow. I only upgrade when a client outgrows the limits.
+## My stack and what it costs
 
-## How I build it
+I use the same tools for almost every project:
 
-1. I create a Tally form with fields for name, email, phone, service type, and message.
-2. I connect Tally to Make using the webhook module so every submission triggers a scenario.
-3. I add the Hunter.io "Domain Search" module using the email address from the form. It returns the company name, industry, size, and estimated revenue.
-4. I add a Google Sheets module that appends a new row with the lead details and the enrichment data.
-5. I add a Gmail module that sends the business owner a one-line alert: "New lead from [email] at [company]."
-6. I test it with five fake submissions, then hand over a screen recording showing exactly where the data lands.
+- **Make.com** ($9/month for the core plan) to connect apps and run the logic.
+- **Airtable** ($20/month) as the lightweight database when a spreadsheet is not enough.
+- **Google Sheets** (free) for simple client-facing dashboards.
+- **Gmail** and **Slack** for notifications.
+- **Stripe** for payment links when the workflow includes invoicing.
 
-A build takes me four to six hours, including debugging.
+Total monthly tooling cost for a basic client setup is usually under $50. I absorb that into my retainer or pass it through at cost.
 
-## Pricing
+## A concrete example
 
-I charge $350 as a one-time setup fee and $75 per month for maintenance. The maintenance covers Make operations, handling API changes, and fixing broken connections if the client edits their form. At that price, one new job per month usually pays for the service for a residential contractor.
+A landscaping client wanted to stop copying leads from their website contact form into a spreadsheet and texting them manually.
 
-## How I get clients
+The workflow I built:
 
-I do not cold-email a generic list. I find a business with a public contact form, record a two-minute Loom video showing their form and what happens after someone submits it, then send the video with a short note explaining what is missing. I offer to build a free demo using one of their past submissions so they can see the output before paying.
+1. Website form submission hits a webhook in Make.
+2. Make creates a record in Airtable with the lead name, address, service type, and date.
+3. Make sends a Slack message to the owner with the lead details and a link to the Airtable record.
+4. Make sends an automated Gmail reply to the customer with a booking calendar link.
+5. If the lead is not marked as contacted in Airtable within 24 hours, Make sends a reminder email to the owner.
 
-## The limitation
+Build time: four hours. Setup fee: $550. Monthly maintenance: $90.
 
-The enrichment only works when the lead uses a business email address. If a homeowner submits the form from a Gmail or Yahoo account, Hunter.io returns almost nothing, and the spreadsheet row stays mostly empty. For B2C businesses with mostly personal email leads, the value is lower, and I tell clients that upfront instead of overselling it.
+## How I price it
 
-Automation side hustles work best when you sell the outcome—fewer hours spent copying data—not the tool itself. The tools change, but businesses will always pay to stop doing manual data entry.
+I use two models depending on the client:
+
+**Project build:** $400 to $1,200 based on complexity. This covers setup, testing, and a one-week handover period.
+
+**Monthly retainer:** $75 to $200 per month. This covers monitoring, fixing broken connections, and minor changes like adding a new field or email template.
+
+Most of my side income comes from the retainers. Five clients at $100 per month is $500 recurring, which covers my time to check the dashboards once a week.
+
+## Finding clients
+
+I look for businesses that still handle intake by email or paper. My usual targets are cleaning services, landscaping, HVAC, pet grooming, and local boutiques.
+
+My outreach is simple: I find their website, fill out their contact form, and see how long it takes to get a response. If it takes more than a day, or if the reply looks manual and disorganized, I send a short email pointing out the gap and offering a demo video of a lead-capture workflow built for their exact form.
+
+I do not run ads. I rely on cold email, referrals, and one case study I can show in a screen recording.
+
+## The honest limitation
+
+Automation is not passive
