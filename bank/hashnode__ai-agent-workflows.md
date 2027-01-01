@@ -1,45 +1,46 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Field Guide to Building Systems That Actually Finish Work
+# Building Reliable AI Agent Workflows
 
-I stopped treating AI agents as “smarter chat” after the third time a demo-perfect assistant fell apart on a boring edge case: a PDF with two invoice numbers, a missing purchase order, and a customer who swears the amount is wrong. The model was fluent. The system was not. What fixed it was not a cleverer prompt; it was a workflow.
+My first attempt at chaining LLMs together felt like watching a relay race without batons. The model would generate a response, pass it to the next step, and often lose context or hit a dead end. What made the difference was treating the workflow as a series of deterministic steps with clear handoffs, not as a free-form conversation.
 
-An AI agent workflow is a repeatable process where one or more model-driven steps are wrapped by deterministic software: queues, state machines, validators, retries, permissions, logs, and handoffs. The agent handles judgment inside a bounded step. The workflow handles everything that must be reliable.
+If you’re looking to move beyond one-off prompts and build something that actually runs reliably, here’s the framework I’ve landed on after repeated trial and error.
 
-This article is the pattern I use when turning an agent from a convincing improviser into a dependable worker.
+### Start with a clear “agent loop” structure
+Every sustainable workflow I’ve built follows the same four-phase cycle:
 
-## The core idea: autonomy inside rails
+1. **Goal definition** – Write a one-sentence objective the agent can reference. I keep this in a constant variable so every step can read it without re‑asking the LLM.
+2. **Task decomposition** – Break the goal into sub‑tasks that fit within a single prompt window. If a sub‑task needs more than ~1,500 tokens, I split it further or introduce a tool.
+3. **Tool selection & wiring** – Decide which step needs a function call, a database query, or a web request. I use a simple mapping table: if the step requires structured data, I reach for a schema‑validated tool; if it needs creative generation, I stay in‑prompt.
+4. **State checkpoint** – After each phase, I write the intermediate result to a lightweight JSON file or key‑value store. This is the single most effective habit I’ve adopted: if the agent crashes or loops, I can resume from the last checkpoint instead of starting over.
 
-A chat interface asks a model to produce an answer from a blank context. A workflow asks a narrower question with tighter constraints:
+### Concrete tools that have stayed useful
+I don’t chase every new framework, but a few categories have proven their worth over time:
 
-- What is the input?
-- Which step owns it?
-- What tools may this step call?
-- What does “done” mean?
-- What happens on failure, ambiguity, or low confidence?
-- Who is allowed to approve the risky part?
+- **Prompt templating** – I keep prompt logic separate from business logic. Using a basic template engine (Jinja2 or a simple string formatter) means I can swap models or adjust instructions without rewriting the whole chain.
+- **Function calling** – When the agent needs to calculate, filter, or transform data, I define small, single‑purpose functions and let the model decide when to call them. This keeps prompts focused and results deterministic.
+- **State management** – A minimal KV store (even just a local `dict` persisted to disk) lets me track what’s been done, what’s pending, and what errors occurred. It’s the difference between a workflow that “just works” one day and “breaks randomly” the next.
 
-The mistake I see most often is giving an agent a goal like “process these support tickets” and expecting it to invent the operating procedure. That is not delegation; that is outsourcing your process design to a stochastic system.
+### A step‑by‑step example I actually use
+Let’s say I want an agent that research a topic, summarizes it, and exports a markdown file.
 
-A better framing: the model is a component, not the architecture.
+```python
+# 1. Define the objective
+objective = "Research {topic}, produce a 300-word summary, and save as markdown"
 
-## A reference architecture that holds up
+# 2. Research step (function call)
+research_result = call_search_tool(topic, max_results=5)
 
-For most practical systems, I use this shape:
+# 3. Summarization step
+summary = generate_summary(research_result, objective)
 
-1. **Intake** — email, webhook, form, file drop, database poll, or manual queue.
-2. **Normalize** — convert input into a typed record: JSON schema, Pydantic model, Zod schema, or database row.
-3. **Classify** — route to the right workflow branch.
-4. **Enrich** — fetch only the context needed: CRM record, knowledge-base snippets, prior tickets, account tier, policy excerpt.
-5. **Decide** — agent proposes an action with reasons and confidence.
-6. **Validate** — deterministic checks: schema, policy rules, amount limits, duplicate detection, required fields.
-7. **Act** — call tools through narrow APIs: create ticket, draft email, update CRM, open pull request, generate report.
-8. **Approve** — human gate for irreversible or high-impact actions.
-9. **Log** — store input, tool calls, decision, validation result, latency, token cost, and outcome.
-10. **Learn** — sample outputs for review and feed corrections back into tests.
+# 4. Checkpoint & export
+save_to_file("output.md", summary)
+```
 
-A useful rule: if the action changes money, access, legal commitments, customer-visible communication, or production infrastructure, it needs either a deterministic validator, human approval, or both.
+Each of those steps is a distinct, testable unit. If the summarization step fails, I can re‑run just that step from the checkpoint without re‑doing the research.
 
-## Tools that fit the job
+### One honest limitation
+The trade‑off I’ve accepted is **complexity cost**. Every added checkpoint, tool, and state variable increases the number of moving parts. Debugging a six‑step workflow takes longer than debugging a single prompt. I’ve found that the sweet spot for most practical use cases is three to five well‑defined steps with clear entry and exit conditions. Beyond that, the maintenance burden starts to outweigh the reliability gains.
 
-You do not need a
+If you’re just starting out, I’d recommend building one loop, testing it end‑to
