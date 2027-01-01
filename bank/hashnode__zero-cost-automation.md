@@ -1,29 +1,59 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: A Practitioner's Guide
+# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
 
-I’ve spent years squeezing productivity out of free tools, and automation is where the real leverage lives. Not the "press a button and it’s done" hype, but the gritty, script-and-config work that actually scales.
+When I first stumbled into automation, I was working a freelance gig and burning midnight oil to meet deadlines. I couldn't afford expensive tools, so I taught myself to work smarter, not harder. What I built wasn't flashy, but it saved me hours every week—and cost me absolutely nothing.
 
-### Tools I Actually Use
+Automation doesn't require a budget. It requires curiosity and a willingness to dig into the tools you're already using.
 
-- **n8n**: I self-host it on a cheap VPS or use the free cloud tier. It handles API calls, file moves, email triggers—all without a subscription fee. The workflow editor is visual enough to get started, but you can drop into JavaScript when the logic gets tricky.
-- **Python + open-source libraries**: For file renaming, data scraping, or spreadsheet updates, I reach for `pandas`, `openpyxl`, or `beautifulsoup`. A typical script I wrote last year processed 3,000 rows in under a minute, pulling data from a public API and writing it to a Google Sheet via Apps Script.
-- **Google Apps Script**: Zero cost, native integration with Sheets, Docs, and Gmail. I have a daily runner that cleans up old draft emails and archives completed tasks. It runs on Google’s infrastructure, so I don’t pay for compute time.
-- **Zapier’s free tier**: Good for simple “if this then that” scenarios. I use it to star new GitHub issues to a Readwise reading list. The 100-task monthly limit is tight, but for occasional triggers it’s enough.
+## Start With the Pain Points
 
-### A Concrete Workflow I Run
+The best automation begins with frustration. I noticed I was constantly switching between my email client, a spreadsheet, and a web dashboard to manage client projects. Each time a client sent an update, I'd manually copy information across three different places.
 
-1. **Trigger**: A new file appears in a monitored Dropbox folder (free tier).  
-2. **Parse**: n8n extracts the filename, checks a regex pattern, and routes the file.  
-3. **Transform**: A Python script renames the file, strips metadata, and generates a summary text file.  
-4. **Load**: Google Apps Script pushes the summary into a master Sheet, which feeds a public-facing dashboard.
+That's when I realized: if I'm doing the same sequence of actions repeatedly, a bot could handle it.
 
-The whole chain takes about 15 minutes to set up, and once it’s running, it requires maybe an hour of maintenance a month. I’ve had the same n8n workflow running for over two years without upgrading a plan.
+## Free Tools That Actually Work
 
-### The Honest Trade-Off
+Here's what I use for zero-cost automation:
 
-The biggest limitation isn’t cost—it’s reliability at scale. Free tiers impose rate limits, storage caps, or execution timeouts. If a workflow depends on a public API that changes its response format, the script breaks and I’m the one who has to fix it. There’s also the time investment upfront: writing, testing, and debugging a zero-cost automation often takes longer than simply doing the task manually for the first few weeks. The savings compound over months, but the entry barrier is labor, not money.
+**Zapier (Free Tier):** I run three zaps on the free plan—enough to cover most small automations. It connects Gmail to Google Sheets, Discord to Trello, and Twitter to Notion. The 100-task monthly limit keeps me honest about what's worth automating.
 
-### Takeaway
+**Make (Free Tier):** My go-to for multi-step workflows. I built a system that takes a new customer inquiry, creates a CRM entry in Notion, sends a Slack notification, and generates a follow-up email draft—all without me lifting a finger. The 1,000 operations monthly limit gives me room to experiment.
 
-Zero-cost automation isn’t magic. It’s a series of small, replaceable scripts and workflows that you maintain on your own infrastructure. If you’re comfortable opening a terminal, reading docs, and iterating on failure, the return is substantial. Start small: pick one repetitive task, find a free tool that touches it, and build from there. The goal isn’t to automate everything—it’s to reclaim the hours that routine work steals, without paying a subscription for the privilege.
+**Google Apps Script:** I write JavaScript snippets that run directly in Google Sheets. When I add a row of expenses, it automatically categorizes them and sends a weekly summary to my email. No external service needed.
+
+**Keyboard Maestro (Mac) / AutoHotkey (Windows):** These desktop automation tools are free and powerful. I mapped a single hotkey to open my project dashboard, pull up the client email, and launch my design tool. It cuts setup time from two minutes to two seconds.
+
+**IFTTT:** For simple triggers, like saving email attachments to Dropbox or posting Instagram photos to Twitter automatically.
+
+## Real Workflows I Use Daily
+
+### Client Onboarding Automation
+When a new client signs up through my contact form, here's what happens automatically:
+
+1. Their info flows into a Notion database
+2. A welcome email gets sent via Gmail
+3. A Trello card gets created with their project details
+4. A Discord notification alerts my team
+
+All of this required about two hours of setup and runs completely hands-off.
+
+### Data Backup System
+I set up a Google Apps Script that runs nightly. It pulls data from my active projects, formats it, and saves it to a timestamped Google Doc. If something happens to my main workspace, I have a clean backup without needing to remember to export anything manually.
+
+### Social Media Scheduling
+Using Make, I created a system that queues social posts based on a Google Sheet schedule. When I add a row with a date, time, and message, it automatically posts to LinkedIn, Twitter, and Mastodon at the right moments.
+
+## The One Trade-Off You Should Know
+
+Free automation tools have hard limits. Zapier's free tier caps at 100 tasks per month—that's roughly 3-4 complex automations running daily. Make's free tier is more generous but still requires monitoring.
+
+The trade-off is planning. You can't just automate everything; you have to be selective about what delivers the most value for your time.
+
+## Getting Started This Week
+
+Pick one repetitive task you do at least three times per week. Map out the exact steps. Then choose the simplest free tool that can handle it.
+
+I started with a three-step email filter in Gmail. It took ten minutes to set up and saved me fifteen minutes every single day. That's 90 hours over a year—time I reinvested in actually building things instead of managing them.
+
+Automation compounds. Each small system you build makes the next one easier to create. And when you're not paying for tools, you're not limited by budget—you're limited only by imagination.
