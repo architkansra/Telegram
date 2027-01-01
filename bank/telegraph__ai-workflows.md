@@ -1,41 +1,35 @@
 # AI workflows
 
-# How I Built an AI Workflow That Pays My Bills
+# How I Built an AI Workflow That Runs My Content Pipeline
 
-I used to spend four hours every morning rewriting product descriptions for a niche e-commerce store. By noon I was exhausted, and by the end of the month I had made barely enough to cover the software subscriptions. I needed a system that could handle volume without burning me out, so I built an AI workflow around three rules: capture everything in one place, let the machine do the first draft, and reserve my human energy for the final 20 percent that actually converts readers into buyers.
+I run a small niche publishing site, and for a long time I was the bottleneck. I did the research, the outlining, the drafting, and the formatting myself. It took four hours to produce one article, and I could only manage two pieces a week. I built an AI workflow to handle the mechanical parts so I could focus on editing and publishing.
 
-Here is the exact workflow I run, the tools I use, and the numbers behind it.
+Here is the exact stack I use and the steps that run every time.
 
-## The workflow in five steps
+**Tools**
+- Notion: topic database and editorial calendar
+- Make.com: automation glue between apps
+- Perplexity: research and source gathering
+- Claude: outlining and drafting
+- WordPress: final publishing destination
 
-**Step 1: Idea intake**  
-I keep a single Google Sheet titled "Content Pipeline." Columns include topic, target keyword, intended platform, status, and publish date. When I find a topic worth covering—usually from customer questions, competitor gaps, or search autocomplete—I drop it in the sheet with a priority score from one to five. Nothing enters production without a score of four or five.
+**The workflow, step by step**
 
-**Step 2: Automated outline generation**  
-I use Make to watch that sheet. When a row moves to "Ready," Make sends the topic and keyword to a large-language-model API with a strict prompt: generate an H1, three to five H2 sections, and a bullet-point list of what each section must cover. The prompt forbids fluff introductions and demands at least one specific example per section. The API returns the outline, and Make writes it back into the same Google Sheet row.
+1. I drop a topic keyword into a Notion database. I include a category tag and a target word count. That row is the trigger for everything else.
+2. Make.com watches the Notion database. When a new row appears, it sends the keyword to Perplexity with a saved prompt asking for statistics, quotes, and source URLs.
+3. Perplexity returns the research bundle. Make.com passes that bundle to Claude along with my outline template prompt. Claude generates a structured outline with H2 headings, bullet points, and suggested source placement.
+4. I open the outline in Notion. I spend about fifteen minutes cutting weak sections, adding one personal example, and reordering points. I do not let AI decide the narrative arc.
+5. I feed the edited outline back to Claude section by section. I ask for a first draft of each H2 separately, with a strict instruction to avoid corporate phrasing like "in today's digital landscape" or "it is important to note."
+6. Once all sections are drafted, I paste the full text into a WordPress draft via Make.com. The post status is set to pending review.
+7. I do a final read-through in WordPress, add internal links to older posts, set the featured image, and publish.
 
-**Step 3: First draft**  
-I open the outline in a separate document and feed it back to the same LLM API with a second prompt: "Write a 900-word article based on this outline. Use short paragraphs. Include one data point or statistic in the body. End with a clear call to action." The draft lands in Google Docs within sixty seconds.
+**Numbers I track**
+- Articles per month: 8
+- Human time per article: 45 minutes, down from roughly four hours
+- Monthly tool cost: approximately $60 across Notion, Make.com, Perplexity, and Claude
+- Prompt templates saved: 12, stored in a plain text file so I can swap them in without rebuilding the automation
 
-**Step 4: Human edit**  
-This is the only manual block in the chain. I read the draft aloud and check three things: factual accuracy, voice consistency, and whether the call to action matches the product I am actually promoting. I cut any sentence that sounds like it was written by a committee. I typically spend fifteen minutes on this stage. If the draft needs more than a rewrite, I kill it and move on.
+**The honest limitation**
+AI drafts tend to sound generic unless I spend time injecting specific examples and personal case studies. If I skip that step, engagement drops and the content blends in with everything else. I now budget twenty minutes per piece just for original examples, which means the workflow saves time but does not eliminate the need for a human voice.
 
-**Step 5: Publish and distribute**  
-Once the draft is marked "Approved" in the sheet, Make pushes it to WordPress as a draft post, creates a social-media caption in Notion, and adds the URL to my email newsletter queue. I review the WordPress draft, hit publish, and the piece is live.
-
-## The tools I actually use
-
-- **Google Sheets:** the database and trigger point for everything.
-- **Make:** the automation layer that moves data between apps without me clicking buttons.
-- **A large-language-model API:** for outlines and first drafts. I connect via API rather than a chat window so the process stays programmable.
-- **Google Docs:** where the human edit happens.
-- **WordPress:** the publishing endpoint.
-- **Notion:** where I store the final social captions and newsletter copy before they go out.
-
-I do not use a dozen different AI tools. I use two prompts, one automation scenario, and one spreadsheet. Adding more tools only adds more places for things to break.
-
-## The numbers
-
-Before this workflow, I published three pieces per week and spent roughly thirty hours on research, writing, and formatting. Now I publish ten pieces per week in about six hours of total human time. At my average client rate, that shift moved my monthly output from roughly $1,200 to $4,000 without increasing my hours. The cost of the API calls and automation stays under $40 per month.
-
-## The honest
+If you are building something similar, start with one trigger and one destination. Do not try to automate the entire publishing stack on day one. Connect Notion to one AI tool, get that stable, then add the next step.
