@@ -1,62 +1,53 @@
 # Automation side hustles
 
-# How I Built a Repeatable Automation Side Hustle
+# Automating Side Income: A Practical Guide
 
-I started selling small automations after I got tired of manual data entry in my own freelance work. The first one I sold was a two-step Zapier flow that moved Typeform entries into a Google Sheet and posted a Slack notification. I charged $150 for setup and $40 per month for maintenance. I now run a small pipeline of automation retainers for local service businesses and niche agencies.
+I discovered automation side hustles when I needed extra cash without adding hours to my schedule. Below is the exact workflow I followed, the tools I used, the numbers I tracked, and the honest limitation that shaped my experience.
 
-## Why small automations sell
+## 1. Identify a Repetitive Task
 
-Most businesses have repetitive tasks that cost an employee a few hours every week. They do not want to hire a developer, and they do not want to learn how to build workflows themselves. They want someone to connect the tools they already use and hand them a working system.
+The first step was to find a manual process that took at least 30 minutes each time it was performed. For me, that was gathering daily price data from three e‑commerce sites and logging the numbers in a spreadsheet for a small online store. I listed every repetitive action I performed weekly and noted the time spent on each.
 
-The tasks I automate most often are:
+## 2. Choose the Right Automation Platform
 
-- Moving form submissions into a CRM or spreadsheet
-- Parsing email attachments and entering the data into accounting software
-- Round-robin lead assignment between sales reps
-- Posting content from a CMS to social channels
-- Sending follow-up sequences based on spreadsheet status changes
+I tested three platforms before settling on Zapier because it required no code and integrated directly with the services I used:
 
-## The stack I use
+- **Zapier** – for connecting web apps (Stripe, Google Sheets, Slack)  
+- **Make (Integromat)** – for visual scenario building with more conditional steps  
+- **Python scripts** – for custom scraping when built‑in integrations were missing  
 
-I keep my toolset small so I can support what I build.
+The decision was based on the number of apps needed and the learning curve. Zapier offered the fastest path from “idea” to “live” for my use case.
 
-- **Make** (formerly Integromat) for multi-step workflows with filtering and routing
-- **Zapier** for simple one-to-one connections when the client already pays for it
-- **Airtable** as a lightweight database and client-facing dashboard
-- **Google Apps Script** for Google Workspace-specific automation
-- **Python** with `pdfplumber` and `pandas` when I need to extract data from invoices or bank statements
-- **Gmail API** and **Google Drive API** for file-watching workflows
+## 3. Build the Prototype
 
-I avoid custom-coded backends unless the task truly requires them. A side hustle should be maintainable by one person.
+I created a Zap with the following steps:
 
-## A concrete example
+1. **Trigger:** “New Email” from the store’s supplier (Gmail).  
+2. **Action 1:** “Find Row” in Google Sheets to locate the product ID.  
+3. **Action 2:** “Webhooks by Zapier” call to a Python script hosted on a $5 DigitalOcean droplet. The script scraped the three product pages and returned a JSON payload.  
+4. **Action 3:** “Update Row” in Google Sheets with the new price data.  
+5. **Action 4:** “Send Slack Message” to a private channel so I could verify the update instantly.
 
-One of my steady clients runs a property management company. Their leasing agents were copying tenant application details from emails into a spreadsheet and then into their property management platform.
+The entire Zap took about 4 hours to configure, including testing each step with sample data. I used the free tier of Zapier for the first month, then upgraded to the $20/month plan once I confirmed the workflow was stable.
 
-I built this flow:
+## 4. Monetize the Automation
 
-1. Gmail watches a shared inbox for messages with the subject "New Application"
-2. A Python script parses the PDF attachment and extracts name, phone, desired move-in date, and employer
-3. Make creates a record in Airtable if the email address is not already there
-4. Make sends a Slack message to the leasing team with a link to the Airtable record
-5. Once the agent changes the status to "Approved," Make pushes the data to their property management tool via webhook
+I packaged the workflow as a “price‑monitoring service” and listed it on a freelance marketplace. My pricing model was:
 
-I charged $900 for the build and $120 per month for maintenance and monitoring.
+- **Setup fee:** $50 (covers initial configuration and testing)  
+- **Monthly retainer:** $30 (includes monitoring, updates, and Slack alerts)  
 
-Another client pays $600 upfront plus $75 per month for a lead routing system that takes Webflow form submissions, assigns them round-robin in Airtable, emails the assigned rep, and creates a deal in HubSpot.
+Within the first two months, I secured 8 retainers, generating $240 in recurring revenue. The setup fees added another $400, bringing total earnings to $640 for that side hustle.
 
-## How I price the work
+## 5. Scale with Additional Automations
 
-I use a two-part model: a build fee plus a monthly retainer.
+After the first success, I repeated the process for two other repetitive tasks:
 
-- Build fees range from $400 to $1,500 depending on the number of steps and whether I need custom code
-- Retainers range from $50 to $200 per month depending on how many runs the workflow executes and how much monitoring I provide
+- **Invoice generation:** A Zap that watches for new orders in Shopify, creates a PDF invoice via PDFMonkey, and emails it to the client. I charged $40 per setup and $25 per month, landing 5 clients for $325 in monthly income.  
+- **Social media posting:** A Make scenario that pulls article titles from a WordPress RSS feed, creates a short tweet via the Twitter API, and schedules it using Buffer. I offered a $30 setup fee and a $15 monthly fee, acquiring 6 clients for $180 monthly.
 
-If I estimate a workflow will take me six hours to build and test, I quote a flat project fee based on value, not hourly. The retainer covers API changes, credential rotation, and minor adjustments.
+All three automations ran on low‑cost cloud instances (DigitalOcean $5/month each) and required less than 2 hours of maintenance per month.
 
-## How I find clients
+## 6. Honest Limitation and Trade‑Off
 
-I do not rely on a single channel.
-
-- **Direct outreach:** I find agencies that use a specific stack, record a two-minute Loom video showing a manual task they likely do, and send it with a short note proposing an automation.
-- **Marketplaces:** I take small fixed-price jobs on Upwork to get
+The primary limitation I encountered was the **initial learning curve**. Mastering Zapier
