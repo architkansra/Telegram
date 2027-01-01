@@ -1,56 +1,39 @@
 # Online earning basics
 
-# Online Earning Basics: A Practical Start
+# The Basics of Earning Online: What I Actually Do
 
-I made my first dollar online writing a 500-word product review for a niche blog. They paid $15 via PayPal, and it took me three hours. That was not much money, but it proved the mechanism: someone paid me for a digital output without ever meeting me in person.
+I earn money online by selling small digital services and writing short content for clients. I do not have a marketing degree, and I do not run ads. My setup is a laptop, an internet connection, and a few accounts on freelance platforms.
 
-If you are starting from zero, here is the framework I used, with the specific tools and numbers I actually worked with.
+## Pick one method and repeat it
 
-## 1. Sell a service first
+I started by writing short product descriptions. I charged $8 per description. Once I had a template, each one took about 20 minutes. I picked that one task and did it repeatedly instead of jumping between ten different ideas.
 
-The fastest way to earn online is to sell a skill you already have. Writing, graphic design, data entry, and basic video editing all have marketplaces.
+If you are choosing your own starting point, look for something you can deliver in under an hour. Common options include data entry, basic graphic design, short-form writing, and virtual assistant tasks. The specific skill matters less than your ability to finish the work quickly and consistently.
 
-- **Platforms:** Upwork, Fiverr, and PeoplePerHour.
-- **Payment setup:** Create a PayPal or Stripe account before you bid on anything. Clients expect to pay immediately, and you do not want to lose a job because your account is unverified.
-- **Pricing:** I started at $20 per hour for writing. After five completed jobs, I raised it to $35. On fixed-price marketplaces, I listed a 500-word article at $25.
+## Set up the mechanics before you need them
 
-**Concrete steps:**
-1. List one skill you can deliver remotely.
-2. Create three samples. If you do not have clients yet, make the samples yourself—write three articles, design three logos, or edit three short videos.
-3. Sign up on one marketplace, not three. Fill out the profile completely and upload your samples.
-4. Send five personalized proposals per day. Mention the client’s specific problem, not your own needs.
+I created accounts on two freelance marketplaces. One platform keeps 20% of every project; the other lets me keep the full amount, but I have to find my own clients. I use both because relying on a single platform is risky.
 
-## 2. Sell a digital product
+For payments, I linked a Wise account to my PayPal. This lets me move money to my bank without losing too much to conversion fees. I also keep a separate email address just for client work so my personal inbox does not get cluttered.
 
-Once you have a small audience or a repeatable skill, packaging it as a digital product separates your income from your time.
+## A simple daily workflow
 
-- **Tools:** Gumroad or Lemon Squeezy for delivery; Canva for design; Google Docs for writing.
-- **Example:** I wrote a 20-page guide on freelance writing, priced it at $9, and listed it on Gumroad. Gumroad took a small percentage per sale and handled the file delivery automatically.
-- **Traffic:** I posted the link in relevant forum threads and in my social media bio. No ads, just direct placement where people were already asking questions.
+I check messages first thing in the morning. When a client sends a brief, I reply within a few hours with a fixed price and a delivery date. I do not negotiate hourly rates. I quote a flat fee for the finished piece.
 
-**Concrete steps:**
-1. Choose one problem you can solve in a short document or template.
-2. Create the file and upload it to a delivery platform.
-3. Set a price between $5 and $49 for your first product. Lower prices reduce friction for first-time buyers.
-4. Share the link in one place where your potential customers already gather.
+I work in 90-minute blocks. In one block, I can usually finish two short articles or five product listings. After each block, I take a 15-minute break.
 
-## 3. Use affiliate links carefully
+I track everything in a spreadsheet: client name, project type, amount earned, and whether the invoice is paid. If a client does not pay within the platform’s standard window, I follow up once and then move on.
 
-Affiliate means you earn a commission when someone buys through your unique link. It works best when you recommend tools you already use.
+## Getting paid and keeping records
 
-- **Programs:** Amazon Associates, ShareASale, and individual software affiliate pages (often found in a website footer).
-- **Numbers:** Commission rates vary from 1% to 30% depending on the product. A $100 software subscription with a 20% recurring affiliate pays $20 every month as long as the customer stays subscribed.
-- **Requirement:** Most programs ask for a website or an established social profile before they approve you.
+Most platforms hold funds for a set period before releasing them to you. I treat that hold period as part of the business cycle, not a problem. Once the money arrives in my account, I transfer it to my bank and record the transaction.
 
-**Concrete steps:**
-1. List three tools you pay for yourself.
-2. Check if they have an affiliate program.
-3. Write one honest review or tutorial showing how you use the tool.
-4. Disclose the affiliate relationship clearly. Readers trust transparency more than hidden promotions.
+I save copies of every completed project in a folder labeled by client. If a past client returns months later, I can send a sample immediately without starting from scratch.
 
-## 4. Keep overhead low in the beginning
+## The honest limitation
 
-You do not need a fancy setup to start.
+The trade-off is that you trade time for money at the beginning. There is no passive income in the first few months. If you stop working, the earnings stop too. The work only becomes easier after you have repeat clients and a library of templates you can reuse.
 
-- **Domain name:** About $12 per year if you eventually want a custom website. Before that, a free profile on a marketplace is enough.
-- **Email:** Use a free email provider
+## What to do this week
+
+Create one account on a freelance platform. List one service you can deliver in under an hour. Set a flat price. When your first client messages you, reply with a quote and start the work. Everything else comes after that first completed project.
