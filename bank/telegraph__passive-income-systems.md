@@ -1,43 +1,74 @@
 # Passive income systems
 
-# How I Run Three Passive Income Systems Without a Full-Time Job
+# The Passive Income System That Actually Paid My Mortgage (And The Part Nobody Talks About)
 
-I remember the first time I woke up to money I had not actively earned that day. It was a $12 deposit from a spreadsheet template I had listed on a marketplace. I had built the template in a single afternoon, written a 300-word description, and set up automatic delivery. The deposit arrived while I was asleep. That moment changed how I view work.
+I built my first genuine passive income stream in 2019. It was a $29 PDF guide on Notion workspace setup for freelance designers. Took me three weekends to write, design, and set up the delivery automation. First month: $47. Second month: $231. By month six it was doing $1,800 monthly with zero additional work.
 
-Since then, I have built three systems that generate income with minimal weekly oversight. None of them require a large audience, venture capital, or technical expertise beyond basic computer literacy.
+That product still sells today. I haven't touched the file since 2020.
 
-## System 1: Digital Templates on Marketplaces
+Here's the system that got me there, the numbers behind each piece, and the trade-off that almost made me quit.
 
-I create Notion templates, Excel budgeting sheets, and Canva social media kits. I list them on Gumroad and Etsy. Each product takes between four and eight hours to build. I price most items between $12 and $28. Once a product is live, the marketplace handles payment processing and file delivery.
+## The Architecture: Three Layers, No Magic
 
-My workflow for a new template:
+**Layer 1: The Asset**
+Something you build once that delivers value repeatedly without your presence. My Notion guide. A friend's Figma component library. Another's email course on cold outreach for agencies. The common thread: each solves a specific, painful problem for a defined buyer who has money.
 
-1. Pick one specific problem, such as freelance expense tracking or content calendar planning.
-2. Build the tool in Notion or Excel using only native features.
-3. Record a two-minute Loom video showing exactly how to use it.
-4. Write a description that leads with the outcome, not the features.
-5. Upload the file and set up an automated email sequence for new buyers.
+**Layer 2: The Distribution Engine**
+How the right people find the asset. I used SEO-optimized landing pages + Pinterest pins + a weekly newsletter. My agency friend runs TikTok ads to a free Notion template that upsells his $97 component library. The designer with the email course partners with coding bootcamps for affiliate distribution.
 
-The strongest performers bring in $200 to $600 per month with almost no maintenance. The weakest ones earn nothing for months. I treat each listing as a small experiment and delete anything that has not sold in 90 days.
+**Layer 3: The Fulfillment Automation**
+Payment → delivery → onboarding → support → upsell. All hands-off. I use Gumroad for checkout/delivery, ConvertKit for email sequences, and a Notion database that tags buyers for future segmentation. Total monthly tool cost: $79.
 
-## System 2: Affiliate Links in Evergreen Guides
+## The Numbers That Matter
 
-I write detailed how-to guides on topics I already use, such as project management software and email marketing platforms. I publish them on a simple WordPress site and include affiliate links to the tools I recommend.
+| Metric | My Notion Guide | Agency Friend's Library | Designer's Email Course |
+|--------|-----------------|------------------------|------------------------|
+| Build time | 48 hours | 120 hours | 200 hours |
+| Tool costs/month | $79 | $142 | $89 |
+| Month 1 revenue | $47 | $0 (ads testing) | $12 (affiliate only) |
+| Month 6 revenue | $1,800 | $4,200 | $3,100 |
+| Month 24 revenue | $2,100 | $8,700 | $5,400 |
+| Hours maintenance/month | 0.5 | 2 | 1 |
 
-The key is writing for search intent that does not expire. A guide titled "How to Set Up a Client Onboarding Workflow" remains useful regardless of the month or year. I update screenshots once a year if the interface changes, but the core steps stay the same.
+The agency friend spent $3,400 on ads before his first profitable month. That's the number nobody posts on Twitter.
 
-A single guide that ranks for a specific long-tail phrase can generate $50 to $300 per month in affiliate commissions. I do not write product reviews; I write tutorials where the tool is a necessary step in the process.
+## The Build Process (What I'd Do Again)
 
-## System 3: Licensed Photography on Stock Sites
+**Week 1: Problem Validation**
+- Interview 8-12 people in target niche (I used LinkedIn DMs, 40% response rate)
+- Document exact language they use for the problem
+- Confirm they've paid for solutions before (courses, tools, consultants)
+- Build a waitlist landing page with ConvertKit — 100 emails = green light
 
-I upload photos to Adobe Stock and Shutterstock. I shoot with a used mirrorless camera and a 50mm lens. My best-selling images are plain: home office setups, hands typing on laptops, and anonymous city street scenes with copy space for text overlays.
+**Week 2-3: Asset Creation**
+- Outline in Notion using their language, not yours
+- Create in the format they already use (Notion template, Figma file, PDF, video series)
+- Price at 10x the hourly rate of the problem's cost (designers lose $500/project on messy handoffs → $49 guide)
 
-I edit in Lightroom, export at the required resolution, and add 10 to 15 keywords per image. I do not chase trends. I upload batches of 20 to 30 images every few months.
+**Week 4: Distribution Setup**
+- One primary channel (SEO, paid ads, partnerships, organic social)
+- One backup channel
+- Email sequence: 5 emails delivering value, then pitch
+- Analytics: UTM parameters on everything, conversion tracking in Gumroad + ConvertKit
 
-Individual photo sales range from $0.25 to $10, with extended licenses occasionally reaching $50. The portfolio now produces $150 to $400 per month. The income is entirely dependent on the platforms' search algorithms, which I cannot control.
+**Week 5+: Iterate Only What's Broken**
+- If traffic < 50 visits/week → fix distribution
+- If conversion < 2% → fix offer/landing page
+- If refund rate > 5% → fix product
+- Everything else is noise
 
 ## The Honest Limitation
 
-These systems are not truly passive at the start. The first 100 hours of setup typically produce less than $50 in total revenue. I treat the early phase as unpaid product development. There is also no guaranteed floor; a platform can change its commission structure or search ranking at any time, and a product that sold well last year can stop selling without warning.
+**Passive income systems require active maintenance when the platform changes.**
 
-If you want to begin, pick one system and build a single product this weekend. Do not launch a store, design a logo, or incorporate a business. List one template, write
+Gumroad changed their fee structure in 2021 — cost me $200/month until I migrated to Lemon Squeezy. Pinterest killed my traffic source in 2022 when they deprioritized external links. ConvertKit's deliverability dropped for three weeks last year and my sequence stopped converting.
+
+Each time: 15-40 hours of unplanned work. Revenue dipped 30-60% during fixes.
+
+The "passive" part is real — but it's punctuated by acute, unpredictable active periods. I budget 10% of revenue and 5 hours/month for platform risk. Most creators don't, and that's why their "passive" income vanishes.
+
+## What I'd Tell My 2019 Self
+
+Start smaller. Charge more. Build the email list before the product. Expect platform breakage. And never, ever believe the "set it and forget it" stories — the people telling them either haven't been doing it long enough or they're selling you the course on how to do it.
+
+The system works. It's paid my mortgage for four years. But it's not magic. It's a machine — and machines need oil, parts replacement, and someone who knows how to fix them when they break.
