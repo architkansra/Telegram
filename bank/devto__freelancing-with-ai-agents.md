@@ -1,66 +1,35 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Workflow
+# How I Freelance with AI Agents
 
-I started outsourcing parts of my freelance work to AI agents because I hit a ceiling on how many client projects I could handle alone. The turning point was a competitor research project that took me twenty hours of manual searching, copying, and formatting. I rebuilt that same process with agents, and now I deliver similar reports in under three hours while keeping my margins intact.
+I started using AI agents for client work after a lead-generation project ate two weekends. The client wanted 500 qualified contacts from a specific industry. I copied company names from a directory, visited each website, found the decision-maker’s email, and pasted everything into a spreadsheet. By Sunday night I was cross-eyed and halfway through. I billed for 16 hours and felt like I had been robbed by my own process.
 
-Here is the system I use, the tools I rely on, and the one trade-off I accept.
+That was the last time I did that manually.
 
-## What I mean by AI agents
+Now I treat AI agents as junior subcontractors. I do not use them to write my proposals or talk to clients. I use them to execute deterministic, repetitive sequences: scrape a directory, enrich records with public data, format a CSV, draft a first version of a boilerplate contract, or move items between project boards. The client pays for the outcome. I keep the margin between what I quote and what the agent costs me to run.
 
-I do not mean a chatbot that answers questions in a sidebar. I mean autonomous loops that can plan subtasks, call external tools, write files, and hand work back to me for review. An agent for my freelance business looks like this:
+## My standard workflow
 
-- It receives a project brief from a client.
-- It decomposes the brief into research tasks.
-- It searches the web, scrapes public pages, and saves structured notes.
-- It drafts a deliverable document.
-- It pauses and waits for me to approve or edit before anything goes to the client.
+Step one is task selection. I only hand off work that follows a fixed set of rules. If a task requires judgment calls, taste, or client negotiation, I keep it. Good candidates include data enrichment, list building, content repurposing across formats, and status updates across disconnected tools.
 
-## My current stack
+Step two is mapping the manual path. I record myself doing the task once, click by click, and write down every decision point. If I cannot explain the steps to a smart intern in five minutes, the agent will not handle it either.
 
-I keep the stack small so I do not spend more time maintaining tools than doing billable work.
+Step three is choosing the stack. For browser-based work I use Browserbase with Playwright to control sessions. For orchestration I use CrewAI or LangChain, depending on whether I need role-based agents (researcher, writer, reviewer) or a single chain of prompts. I glue everything together with Make or Zapier when I need to move data into Google Sheets, Airtable, or Slack. I keep API keys in a .env file and never commit them to GitHub.
 
-- **Orchestration:** LangGraph or CrewAI. Either works for chaining agents together; I picked one and stuck with it to avoid context-switching.
-- **Language models:** I route simple tasks to a cheaper model and complex reasoning to a more expensive one. This keeps API costs under control.
-- **Search and data:** A web search API plus a lightweight scraper. I only pull from public sources to avoid legal gray areas.
-- **Storage:** Airtable or Notion for raw research notes; Google Docs for final deliverables.
-- **Client intake:** A simple form that captures domain, target competitors, and required output format.
-- **Payments:** Stripe invoices sent after delivery.
+Step four is the sandbox test. I run the agent on ten records while watching the screen. I correct missteps, tighten prompts, and add fallback logic. If the agent hits a login wall or a CAPTCHA, I stop and build a manual checkpoint instead of trying to brute-force it.
 
-## The workflow I follow for every project
+Step five is the human gate. Every agent output goes through my review before it reaches a client. I check a random sample against the source, verify email formats, and make sure no private data was logged where it should not be.
 
-### Step 1: Define the scope before building anything
+Step six is delivery and documentation. I record a short Loom video showing the agent in action and hand the client a one-page SOP. If they want to run it themselves, I sell them the setup. If they want me to keep running it, I charge a monthly retainer.
 
-I write down exactly what the client receives. For a competitor research report, that means:
+## Pricing and numbers
 
-- Three to five competitor names
-- Pricing tiers for each competitor
-- Top three customer complaints from public reviews
-- A one-page summary with my recommendation
+I quote flat fees for agent-built deliverables rather than hourly rates, because the agent does not bill by the hour. A lead-list agent that outputs 500 qualified contacts costs the client $600. It takes me about two hours to build and test, and roughly thirty minutes per week to supervise. My effective rate on that project is north of $200 per hour.
 
-If the client cannot articulate this, I do not start the agent build. I charge a fixed fee per report rather than hourly, so scope creep kills profitability.
+For custom integrations—say, syncing a CRM with an invoicing tool through an agent—I charge $900 to $1,400 upfront plus a $150 monthly maintenance fee. The maintenance covers API changes, prompt tuning, and the occasional broken selector on a target website.
 
-### Step 2: Build the agent team
+My agent costs are low but real. I spend roughly $30 to $80 per month on LLM tokens and browser sessions across active clients. I bake that into my pricing so it never comes out of profit.
 
-I use three agents in sequence.
+## The honest limitation
 
-**Agent 1: The Planner**
-It reads the client brief and outputs a JSON task list. Example tasks: find competitor URLs, locate pricing pages, locate review sites, extract feature lists.
-
-**Agent 2: The Researcher**
-It executes each task using the search tool. It saves raw snippets and source URLs into my database. I set a hard limit of ten searches per project so costs do not spiral.
-
-**Agent 3: The Writer**
-It pulls the saved notes and drafts the report in my house style. It includes citations to source URLs so I can verify claims quickly.
-
-### Step 3: Human-in-the-loop review
-
-I never send agent output directly to a client. I read every draft, check the math on pricing tables, and rewrite at least one paragraph per section. This takes thirty to forty minutes. It is the difference between a deliverable that looks professional and one that contains hallucinated pricing or broken links.
-
-### Step 4: Delivery and feedback
-
-I export the document as a PDF, send it through Stripe with an invoice, and ask the client for one round of revisions. If they want changes, I feed the feedback back into the planner agent and rerun the relevant section rather than rebuilding from scratch.
-
-## Numbers that matter
-
-- **Time per report:** Down from twenty hours to about three hours, including review.
+Agents are brittle. A small change to a website’s HTML, a rate-limit error
