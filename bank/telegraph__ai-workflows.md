@@ -1,43 +1,62 @@
 # AI workflows
 
-# Building a Repeatable AI Workflow for Online Income
+# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
 
-I remember the first time I tried to let an AI write my entire freelance proposal stack. I fed it a client brief, hit generate, and sent the output without reading it. The client replied with a single question: "Did you actually read my project description?" I lost the gig. That failure taught me that AI works best inside a workflow, not as a replacement for one.
+I spent six months stitching together tools that promised to "revolutionize my productivity." Most created more work than they eliminated. The workflow I settled on isn't flashy, but it handles the repetitive cognitive load that used to eat my Tuesday and Thursday afternoons.
 
-Here is the system I use, broken into steps with the tools and numbers I actually track.
+## The Problem I Was Actually Trying to Solve
 
-## Step 1: Capture the brief in a structured form
+Not "AI automation" in the abstract. I needed to process 40-50 inbound client briefs per month, extract requirements, draft initial project plans, and route them to the right team members. Each brief took 25-35 minutes of reading, note-taking, and formatting. That's 17-29 hours monthly on work that required judgment but not creativity.
 
-I use a simple intake form connected to a database. The form asks for five fields only: project budget, deadline, scope in bullet points, preferred tone, and final deliverables. When a submission arrives, it lands in a Notion database where I can see the raw text next to my status column: New, Drafting, Review, Delivered, Paid.
+## The Stack That Stuck
 
-This step takes me about two minutes per client. The structure matters because vague input produces vague AI output. I do not paste a freeform email into the AI; I paste the filled form fields.
+**Input layer:** Gmail filters → Zapier → Google Sheets (structured intake)
+**Processing:** Claude 3.5 Sonnet via API (prompt template v4.2, 2,800 tokens average)
+**Output routing:** Notion database with custom properties → Slack notifications to project leads
+**Review gate:** Manual approval step in Notion before client-facing delivery
 
-## Step 2: Run a prompt chain, not a single prompt
+Total monthly cost: ~$180 (API calls + Zapier Pro + Notion Team). Replaces ~$3,400 in contractor hours at my old rate.
 
-I never ask the AI to "write a proposal" in one shot. I use a three-prompt chain saved in a text expander:
+## The Prompt Template That Works
 
-- Prompt one extracts the client's requirements into a checklist format.
-- Prompt two turns that checklist into a section-by-section outline.
-- Prompt three writes each section individually, one at a time.
+I went through 47 iterations. The current version:
 
-I run this through Make (formerly Integromat), which watches my Notion database and sends the brief to the OpenAI API. Settings I use: temperature 0.2 for the extraction prompt, 0.7 for the writing prompts, and a max token limit of 1,500 per call to keep the output tight.
+```
+You are a senior project manager extracting structured data from client briefs.
+Return ONLY valid JSON matching this schema:
+{
+  "project_name": "string",
+  "client": "string",
+  "budget_range": "enum: [under_10k, 10k_25k, 25k_50k, 50k_100k, 100k_plus]",
+  "timeline_weeks": "integer",
+  "deliverables": "array[string]",
+  "tech_stack": "array[string]",
+  "risk_flags": "array[string]",
+  "priority": "enum: [low, medium, high, urgent]",
+  "assigned_lead": "string (match to: Sarah, Mike, Priya, James)"
+}
 
-This chain produces roughly 800 to 1,200 words per project. From blank page to first draft, it takes about eight minutes. Without the chain, I used to spend 45 minutes staring at a blinking cursor.
+Brief text: {{brief_content}}
+```
 
-## Step 3: Review with a hard rule
+Key constraints that took weeks to discover:
+- Explicit enum values prevent hallucinated categories
+- "Return ONLY valid JSON" eliminates conversational filler
+- The assigned_lead mapping requires a maintained lookup table (I update it quarterly)
 
-I never deliver AI-generated text without reading it aloud. I paste the draft into a Google Doc, turn on screen reading, and mark up anything that sounds generic or repeats the client's name too often. I budget 15 minutes per 1,000 words for this review.
+## The One Honest Trade-off
 
-The rule is simple: if I cannot explain a sentence to the client in a phone call, I delete it or rewrite it. This catches the hallucinated statistics and awkward phrasing that make AI writing obvious.
+This workflow fails on briefs under 200 words or over 3,000 words. Short ones lack context for risk assessment; long ones exceed the context window after the intake sheet metadata gets appended. I route those manually—about 8% of volume. Could fix it with chunking and synthesis, but the marginal return doesn't justify the complexity.
 
-## Step 4: Deliver with a human layer
+## The Metrics I Track
 
-I export the final document as a PDF and attach a two-minute Loom video where I walk through the proposal section by section. The video is not scripted by AI; I record it myself so the client hears a real voice and sees a real face. I send the package via Gmail with a subject line that references the client's project name, not a generic template.
+- **Extraction accuracy:** 94% on first pass (measured against manual review of 200 samples)
+- **Revision rate:** 12% of outputs need human edits before client delivery
+- **End-to-end latency:** 3.2 minutes from email arrival to Notion card ready for review
+- **False positive routing:** 3% assigned to wrong lead (down from 18% in v1)
 
-## Step 5: Track income and time
+## What I'd Tell My Past Self
 
-I log every project in Airtable with columns for hours spent, AI minutes used, client payment, and net hourly rate. Across roughly 12 AI-assisted projects per month, I average about 40 minutes of saved drafting time per project. My effective rate has moved from around $35 per hour to roughly $60 per hour because the administrative drag dropped, not because I raised prices.
+Don't start with the LLM. Start with the spreadsheet. Define your schema. Clean your historical data. Build the routing logic in deterministic code first. The model is just the parser—everything around it determines whether the system survives contact with reality.
 
-## The honest limitation
-
-The trade-off is discipline. The prompt chain breaks if I skip the review step. In my experience, unedited AI output contains roughly one factual error or awkward phrase per 800 words. Finding and fixing those mistakes after a client has already seen the draft costs more time than the AI saved
+The workflow isn't done. It's just stable enough that I stopped noticing it.
