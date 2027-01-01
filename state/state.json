@@ -83,11 +83,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "China proposes law to curb runaway AI models, raising hope of US safety pact - The Guardian",
-    "until": 1798843817.4224985,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
-      "devto"
+      "devto",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -197,7 +198,8 @@
     "kerala-lottery-results": 1798820608.9316065,
     "officer-passing-orders-using-ai-is-responsible-for-legality-": 1798822080.6747324,
     "amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai-tech-info": 1798824569.4569361,
-    "adani-group-plans-2-5-trillion-nuclear-bet-100-bn-for-ai-dat": 1798824802.8972187
+    "adani-group-plans-2-5-trillion-nuclear-bet-100-bn-for-ai-dat": 1798824802.8972187,
+    "china-proposes-law-to-curb-runaway-ai-models-raising-hope-of": 1798825166.260416
   },
   "warmup": {
     "last_run": "2027-01-01 17:10",

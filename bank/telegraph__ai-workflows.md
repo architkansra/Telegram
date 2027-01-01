@@ -1,54 +1,34 @@
 # AI workflows
 
-# My AI Workflow for Client Intake and Drafting
+# How I Built an AI Workflow That Handles My Client Intake
 
-I used to spend Tuesday mornings copying form entries into a spreadsheet, then drafting the same three emails by hand. It was repeatable, boring, and easy to mess up when I was tired. I built an AI workflow to take over the mechanical parts, and I still use the same setup whenever a new project comes in.
+I used to spend the first hour of every workday copying form responses into a Notion database, Googling each new client’s company, and drafting a short summary for my notes. It was repetitive, and I kept forgetting one detail or another. I built an automated workflow to take over that intake work, and it now runs without me touching it.
 
-Here is how it works, step by step.
+Here is the exact setup I use.
 
-## Step 1: Capture the intake
+## The trigger
 
-Clients fill out a short form with seven fields: name, company, project type, budget range, deadline, goals, and any reference materials. When the form is submitted, it triggers an automation scenario in Make.com. I pay about $10 a month for the plan that handles this volume.
+A potential client fills out a short form on my website. I use Tally for the form because it sends data instantly to the next step. The form asks for name, email, company website, budget range, and one open-ended question: “What are you trying to fix?”
 
-## Step 2: Log and enrich
+## The automation
 
-The automation creates a new record in Airtable. All seven fields land in their own columns. I added a formula field that flags any submission missing a required answer, so incomplete briefs never reach the AI.
+I run the workflow through Make.com. When a new form submission arrives, Make triggers a scenario with four modules:
 
-## Step 3: Draft with an LLM
+1. **Parse the response.** I send the open-ended answer to an AI model via API with a prompt that extracts three fields: the client’s primary goal, their urgency level, and whether they mentioned a competitor. I save those as separate variables.
+2. **Research the domain.** I pass the company website to Perplexity with a prompt asking for a one-paragraph summary of what the business does and who their customers are.
+3. **Write the summary.** I combine the parsed fields and the Perplexity research into a second AI prompt that drafts a 150-word client brief in my voice.
+4. **Log and notify.** Make creates a new page in my Notion client database with the name, email, budget, extracted fields, AI summary, and a link to the original form. Then it sends me a Slack message: “New intake ready for review.”
 
-The automation sends the brief to an LLM API—I use OpenAI’s—through a custom prompt I wrote once and have not changed in months. The prompt asks the model to:
+The entire chain finishes in about 90 seconds. When I open Slack, the brief is already waiting.
 
-- Summarize the client’s goal in two sentences.
-- List three recommended deliverables.
-- Draft a project overview email in my voice.
+## What I actually do
 
-The model returns the text in under ten seconds. I set a hard monthly cap of $50 on API spending so a runaway loop cannot surprise me.
-
-## Step 4: Review and send
-
-The draft lands in a Google Doc inside a client-specific folder. The automation also posts a Slack message to my workspace with a link to the doc. I open it, read the model’s output, and make three kinds of edits:
-
-1. Fix any invented details (the model sometimes adds constraints that were not in the brief).
-2. Adjust the tone if the client sounds more formal or casual than the template assumes.
-3. Paste the final email into Gmail and send it manually.
-
-I never let the automation send email on its own.
-
-## Step 5: Archive
-
-Once I mark the Airtable record as “Contacted,” the automation moves the row to a separate base for closed intake. That base is my searchable history if a client comes back six months later.
+I do not send the AI draft straight to a client. I read it once, tweak two or three sentences, and move the Notion page from “Incoming” to “Reviewed.” That manual step takes me roughly two minutes per client.
 
 ## The trade-off
 
-The workflow saves me roughly 40 minutes per client, but it is not hands-off. I still review every draft because the model can sound plausible while getting a detail wrong. If you are not willing to read the output before it reaches a client, this setup will create more work than it removes.
+The honest limitation is accuracy. The AI extracts the structured facts correctly about four out of five times, but it sometimes misreads tone in the open-ended answer or hallucinates a detail from the company website. I treat every output as a first draft, not a final document. If I skipped my review pass, I would send the wrong context to a client once every few weeks.
 
-## What you need to replicate it
+## Why this shape works
 
-- A form tool (Typeform, Tally, or Google Forms)
-- An automation platform (Make.com, Zapier, or n8n)
-- A database (Airtable or Google Sheets)
-- An LLM API account with a spending limit
-- A document tool (Google Docs or Notion)
-- A chat tool for notifications (Slack or Discord)
-
-Start with one repeatable task. Build the workflow for that task only. Add the next piece once the first one runs without errors for a month.
+The workflow only handles intake. It does not write proposals, schedule calls, or follow up. Keeping the scope small means the automation breaks rarely, and when it does break, I notice immediately because a Slack message never arrives. I add new clients to Notion, I just no longer type their details by hand.
