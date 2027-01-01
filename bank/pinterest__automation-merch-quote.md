@@ -1,57 +1,35 @@
 # Automation merch quote
 
-# How I Automate Quote-Based Merch Designs Without Losing My Mind
+# Automating Quote Merchandise with Pinterest Design Pins
 
-I used to spend three hours hand-placing text on a single mug design. Last month I produced 47 sellable designs in one afternoon. The difference wasn't talent—it was a repeatable pipeline I built from free and cheap tools.
+I run a print-on-demand shop that sells quote-based merchandise. I do not design every product by hand. Instead, I built a batch system that turns a list of short phrases into Pinterest-ready product pins, then routes those designs into a print-on-demand storefront. The entire loop runs on repeatable steps rather than one-off creative bursts.
 
-## The Core Insight
+Here is how I set it up.
 
-Quote merch sells because people buy identity, not typography. A "I pause my game for this" mug speaks to a specific person. A generic "Good Vibes Only" mug speaks to nobody. The automation goal isn't mass production—it's rapid testing of specific niches.
+## Step 1: Build the quote spreadsheet
 
-## My Actual Stack (Total Cost: $29/month)
+I start with a Google Sheet containing three columns: niche, quote, and source. I only use quotes that are either original or confirmed public domain, and I keep each phrase under ten words so it remains legible on a small thumbnail. A typical batch holds fifty quotes across five niches—ten quotes per niche.
 
-**Text generation:** ChatGPT Plus ($20/mo) with a custom prompt template I refined over 200 iterations. I feed it a niche + audience pain point + tone, get 50 quote variations in 30 seconds.
+Specific numbers matter here. I aim for a 2:3 aspect ratio for every design, which matches Pinterest’s preferred pin dimensions. I set my canvas to 1000 by 1500 pixels at 300 DPI. That single resolution works for both the Pinterest pin and the product mockup, so I do not have to resize later.
 
-**Design assembly:** Canva Pro ($12.99/mo) with a master template file. One 1080x1080 canvas, 12 pre-set text boxes with font pairings locked, color palette saved as brand kit. I duplicate the file, paste quotes, batch-export PNGs.
+## Step 2: Bulk-generate the designs
 
-**Mockups:** Placeit ($14.95/mo but I use the free tier with watermarks for testing, only pay when a design hits 5 sales). Smartmockups free tier works too.
+I use Canva’s Bulk Create feature. I upload the spreadsheet, connect the quote column to a text element in a base template, and generate twenty designs at once. The base template stays simple: one readable font, high-contrast color pairing, and plenty of negative space around the text. I export the batch as PNG files with transparent backgrounds.
 
-**Upload:** Merch Informer's bulk uploader ($9.99/mo) for Amazon Merch. Redbubble/Teepublic get manual uploads—volume doesn't justify automation there yet.
+If I need more variation, I duplicate the base template and swap the background color or font pairing before running the bulk generator again. This produces a library of designs without designing each one individually.
 
-## The 47-Design Afternoon Breakdown
+## Step 3: Connect to print-on-demand
 
-| Step | Time | Output |
-|------|------|--------|
-| Niche research (Etsy search + Merch Informer keyword tool) | 25 min | 6 validated micro-niches |
-| Quote generation (6 niches × 8 prompts) | 12 min | 480 raw quotes |
-| Curation (me, coffee, delete button) | 18 min | 96 usable quotes |
-| Canva batch (duplicate template → paste → export) | 41 min | 96 design files |
-| Mockup generation (Placeit batch) | 22 min | 96 lifestyle images |
-| Keyword/title/description (Merch Informer + my swipe file) | 35 min | 96 listings ready |
-| Upload to Amazon Merch (bulk) | 8 min | 47 live (12 rejected for trademark) |
+I upload the finished designs to Printify and pair each one with a base product—usually a unisex cotton tee, a ceramic mug, or a poster. I set retail prices so that the base cost plus shipping leaves roughly a 30 percent margin after the platform fee. Once the products are published, I push them to an Etsy shop and a Shopify store. Orders flow to Printify automatically; I do not handle inventory or shipping.
 
-**Net result:** 47 live designs, 3 sales in week one, 1 design at 14 sales/month after 60 days.
+## Step 4: Create Pinterest pins
 
-## The Prompt Template That Actually Works
+For every product, I make a vertical pin using the same 1000 by 1500 pixel design file. I add the product title as a short overlay text at the bottom, write a description that includes the niche keyword, and link the pin directly to the product page. I schedule pins in batches rather than pinning one at a time, spacing them across different boards that match each niche.
 
-```
-Generate 50 quote variations for [NICHE] audience who [PAIN POINT/DESIRE].
-Tone: [SARCASTIC/WHIMSICAL/GRITTY/MINIMALIST]
-Format: Under 8 words. No clichés. Each quote must pass the "would I buy this" test.
-Avoid: "Keep calm," "Good vibes," "Hustle harder," any trademarked phrases.
-Output as plain text list, one per line.
-```
+I do not rely on viral moments. The goal is a steady stream of evergreen pins that continue sending traffic months after they are published.
 
-Example that produced a winner: `NICHE: night shift nurses | PAIN POINT: surviving 3am chaos | TONE: dark humor`
+## The honest limitation
 
-Output included: "I.V. fluids run faster than my patience at 3am" — that design hit $340 in month two.
+This system trades upfront setup time for hands-off fulfillment. The first batch takes several hours to build, and profit per sale is slim because print-on-demand base costs are high. You need volume to make meaningful income, and you must verify quote copyright yourself—using a phrase that is not actually public domain can get a listing removed.
 
-## The Honest Limitation
-
-**Trademark rejection rate stays at 15-20% no matter how careful I am.** Automated quote generation inevitably brushes against protected phrases. I've had "May the odds be ever in your favor" rejected (Hunger Games), "Winter is coming" rejected (GoT), even "Just do it" variations flagged. The bulk uploader doesn't catch these—Amazon's bot does, after upload.
-
-My workaround: I run every quote through a trademark check spreadsheet I built (USPTO TESS search + common phrase database) before design stage. Adds 8 minutes per batch. Catches maybe 60% of issues. The rest I eat as cost of speed.
-
-## What I'd Tell My Past Self
-
-Don't automate the creativity. Automate the *plumbing*. The quotes still need human curation. The niches still need human validation. The template still needs human taste. But the file duplication, the mockup generation, the CSV upload—that's all plumbing. Let the machines carry the water. You pick the well.
+If you are willing to do the spreadsheet work once and accept modest margins per item, the automation handles the repetition after that.
