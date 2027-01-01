@@ -1,49 +1,48 @@
 # AI tools for passive income
 
-# Building a Hands-Off Content Pipeline with AI Tools
+# Building a Small Passive Income Stream with AI Tools
 
-I run a small digital products business that earns between $400 and $900 a month with less than five hours of active work per week. The system is not fully autonomous, but it is close enough that I can step away for a week and still see sales come in. Here is the stack I use, the exact steps I follow, and the one trade-off I accept.
+I spent about twenty hours over three weekends building a system that now earns between $400 and $700 a month with almost no ongoing work. It is not life-changing money, but it covers a few bills and runs while I sleep. Here is exactly what I built, which tools I used, and where it still falls short.
 
-## The Stack
+## The product
 
-I use six tools, none of which require me to train a model or manage infrastructure.
+I sell a single digital product: a set of Notion templates and a short written guide for freelance bookkeepers who want to organize client onboarding. The entire package costs $19 and delivers automatically through Gumroad. I did not write every word from scratch, and I did not draw a single icon by hand. AI handled the volume; I handled the quality control.
 
-- **Claude** for long-form writing and product documentation
-- **Copy.ai** for short-form sales copy and email subject lines
-- **Midjourney** for product cover images and social thumbnails
-- **ElevenLabs** for voiceovers when I turn written guides into audio products
-- **Gumroad** for payment processing and automatic file delivery
-- **Make.com** for connecting the content pipeline to email and distribution
+## The stack
 
-Monthly subscription cost runs about $110 across these services. Gumroad takes a percentage of each sale, but I do not pay for hosting or customer support infrastructure.
+- **Claude** for drafting the guide, writing FAQ answers, and generating the Notion database structure descriptions.
+- **Midjourney** for cover images and spot illustrations inside the PDF guide.
+- **Canva** for laying out the PDF and the Gumroad product images.
+- **Gumroad** for hosting, payment processing, and automatic file delivery.
+- **Zapier** for sending a welcome email sequence after purchase.
+- **Google Search Console** and **Pinterest** for traffic.
 
-## The Product
+That is the complete stack. I do not use a dozen different AI tools. More tools would mean more subscriptions to manage, which eats into the passive part.
 
-I sell Notion templates and short PDF guides targeted at freelance developers. The niche is small, which means lower competition and higher intent from buyers.
+## The workflow
 
-My process for a new product looks like this:
+**Step 1: Pick a narrow niche.**  
+I chose freelance bookkeepers because they have money to spend, they buy digital tools, and the search volume is specific enough that I can rank for long-tail phrases without competing with huge media sites.
 
-1. **Research:** I search developer forums and GitHub issues for a recurring pain point. Example: "tracking client payments across multiple freelance platforms."
-2. **Drafting:** I prompt Claude to write a 12-page guide covering setup, templates, and common edge cases. I give it the exact structure I want, not a vague topic.
-3. **Visuals:** I generate three Midjourney variations for the cover image and select the cleanest one.
-4. **Audio version:** I feed the PDF text into ElevenLabs to produce a 25-minute audiobook. This becomes a second product tier at a higher price point.
-5. **Listing:** I upload the PDF, the Notion template duplicate link, and the MP3 to Gumroad. I write the sales page using Copy.ai for the headline and bullet points, then rewrite the first paragraph myself.
+**Step 2: Draft the content with AI.**  
+I prompted Claude to write an outline for a forty-page guide, then generated each section one at a time. I asked it to include checklists, email scripts, and a Notion setup checklist. The raw output was about 60 percent usable. The rest was repetitive or too generic, so I rewrote it.
 
-## Distribution Automation
+**Step 3: Generate visuals.**  
+Midjourney created the cover art and a few section dividers. I used consistent style references so the images did not look like a random collage. Canva pulled everything into a branded PDF.
 
-I do not manually post to social media. Instead, I built a Make.com scenario that triggers when I publish a new article on my personal blog.
+**Step 4: Build the delivery mechanism.**  
+I uploaded the PDF to Gumroad, set the price to $19, and connected Gumroad to Zapier. When someone buys, Zapier adds them to a MailerLite sequence that delivers the download link and sends two follow-up tips over the next week.
 
-- The scenario reads the blog RSS feed.
-- It summarizes the article using Claude.
-- It posts the summary with a link to my Gumroad product on X and LinkedIn.
-- It adds new Gumroad customers to a ConvertKit sequence.
+**Step 5: Drive traffic without ads.**  
+I write short, AI-assisted blog posts targeting phrases like "bookkeeping client onboarding template" and publish them on a simple site. I also create Pinterest pins using the Canva templates and link them to the Gumroad page. Google brings about 40 percent of my traffic; Pinterest brings another 35 percent. The rest is direct.
 
-The email sequence is four messages over seven days. The first delivers the receipt and download link. The second asks a single question about how they are using the template. The third offers a 20% discount on the audio version. The fourth is a plain-text check-in. I wrote all four messages once; they run automatically.
+## What the numbers actually look like
 
-## Honest Limitation
+- **Setup time:** roughly 20 hours for the first product.
+- **First month revenue:** $120.
+- **Revenue after six months:** roughly $600 per month.
+- **Landing page conversion:** between 2 and 3 percent.
+- **Ongoing maintenance:** about one to two hours per month, mostly answering customer emails and updating the Notion template when Notion changes its interface.
+- **Fees:** Gumroad takes 10 percent plus payment processing, so I keep about $16.50 per sale.
 
-The biggest trade-off is quality control. AI-generated drafts convert poorly if I publish them without editing. I spend roughly 30 minutes polishing every article and sales page the AI produces. If I skip that step, my landing page bounce rate climbs and refund requests increase. Passive income from AI tools still requires a human editing pass before anything goes live.
-
-## What I Would Do Again
-
-If I were starting from zero today, I would pick one narrow developer problem, build one AI-assisted product around it, and automate only the delivery and email follow-up. I would not try to automate content creation, design, and customer support all at once. The income is real, but it scales only after the first product is solid enough to sell without daily intervention.
+I have not run paid ads. I do not post daily on social media. The income comes from search traffic and a few evergreen pins that keep
