@@ -1,34 +1,47 @@
 # Automation merch quote
 
-# The "Done-For-You" Quote Business: How I Built an Automated Merch System
+# How I Automate Quote Merch and Pinterest Pins
 
-I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
+I run a print-on-demand shop that sells quote-based apparel and accessories. For a long time, I designed every shirt, mug, and tote bag one at a time. It was slow, and most of my time went into formatting instead of selling. Now I use an automated batch system that turns a list of quotes into finished merch designs and matching Pinterest pins in a single afternoon.
 
-## The Workflow I Built
+Here is the exact workflow I use, with the tools and numbers I rely on.
 
-My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
+## 1. Build a quote spreadsheet first
 
-**Design Generation**
-I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
+I keep a simple spreadsheet with three columns: quote text, author or source, and category. I only use quotes that are short enough to read at a glance—seven to twelve words maximum. Longer quotes get lost on a thumbnail and crowd a T-shirt design.
 
-**Listing Automation**
-Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
+I source from public domain material, original short phrases I write myself, or licensed quote libraries. I avoid anything trademarked or tied to a specific celebrity unless I have the rights.
 
-**Fulfillment**
-The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
+## 2. Set up one master merch template
 
-## The Honest Trade-Off
+I design a single template in Canva Pro at 4500 by 5400 pixels, which fits standard all-over print and direct-to-garment products. I set up my brand kit with two fonts and three colors so every design looks like it belongs to the same shop.
 
-There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
+Inside the template, I create one text box for the quote and one for the attribution. I leave at least two inches of bleed around the edges so the design doesn’t get cut off on seams or zippers.
 
-## Getting Started
+## 3. Generate designs in bulk with Canva Bulk Create
 
-If you’re looking to set something similar up, here’s the skeleton I’d recommend:
+I connect my spreadsheet to the template using Canva’s Bulk Create tool. I map the quote column to the quote text box and the author column to the attribution box. With one click, Canva generates fifty separate design files from my spreadsheet.
 
-1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
-2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
-3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
-4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
-5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
+I review the output quickly, fix any awkward line breaks, and export them as PNGs at 300 DPI. This turns what used to take days into a twenty-minute job.
 
-It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
+## 4. Upload to a print-on-demand provider
+
+I upload the finished PNGs to my print-on-demand provider—either Printful or Printify—and push them to my store on Etsy or Shopify. I enable auto-fulfillment so orders print and ship without me touching them.
+
+I typically list each design on three product types: a unisex T-shirt, a mug, and a tote bag. That triples my inventory without tripling my design time.
+
+## 5. Make matching Pinterest pins from the same files
+
+For Pinterest, I use a separate template at 1000 by 1500 pixels, which is the standard 2:3 vertical ratio. I reuse the same quote and typography from the merch template but simplify the layout: one centered quote, no small attribution, and a high-contrast background color.
+
+I run the same spreadsheet through Bulk Create again to produce fifty matching pins. I save them in folders by category—motivation, humor, niche hobby—so they are easy to pin to the right board.
+
+## 6. Pin consistently without manual uploads
+
+I upload the pins to Pinterest directly or through a scheduler like Tailwind. I spread them out over several weeks rather than posting all fifty in one day. Each pin links to the corresponding product listing in my store.
+
+I use board names that match the quote categories, and I write pin descriptions that include the product type and material, not just the quote.
+
+## One honest limitation
+
+Automation solves volume, not quality. A poorly chosen quote will not sell no matter how fast you can produce it, and bulk-generated designs can start to look generic if you never refresh your fonts, colors, or layout. I still spend time reviewing the spreadsheet before I generate anything, because
