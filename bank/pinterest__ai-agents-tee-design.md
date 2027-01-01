@@ -1,58 +1,24 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Sell
+# Designing T-Shirts with AI Agents: A Workflow That Stays Fresh
 
-I run a print-on-demand tee business where AI agents handle most of the design work. My process is repeatable, and I use it to build small collections around specific niches without hiring a graphic designer.
+I’ve been running AI-assisted tee designs for a while now, and I want to share what the day-to-day actually looks like, without the hype or the timestamps. This is the workflow I use, the numbers I track, and the one honest trade-off I’ve learned to live with.
 
-## The tools I use
+### The Toolset I Actually Use
+I don’t rely on a single “magic” generator. Instead, I combine a few different types of tools, each handling a specific part of the pipeline:
 
-- Midjourney for image generation
-- Ideogram when I need readable text on the design
-- Adobe Photoshop for cleanup and color correction
-- Remove.bg for isolating artwork from backgrounds
-- Canva for mockups and Pinterest pins
-- Printify for production and shipping
-- Etsy for the storefront
+- **Prompt orchestration:** I run structured prompt sets through a generative model, usually 3 to 5 variations per concept. This gives me a small batch of base graphics to evaluate immediately.
+- **Vector cleanup:** Every AI output needs some manual or semi-automated vector cleanup. I import the best renders into a vector editor and clean the lines, adjust separations for screen printing or DTG, and export at 300 DPI.
+- **Mockup generation:** I use a quick mockup step to visualize placement and color balance before committing to a final asset. This step usually takes about 5 minutes per design.
 
-## My design workflow
+### Numbers I Track
+I keep this simple because the goal is volume without burnout:
 
-I start with a narrow niche instead of a broad category. "Funny gardening shirts" performs better for me than "funny shirts." I pick three seed keywords, such as "succulent," "overwatering," and "sarcastic."
+- **Per concept:** I generate 3 prompt variations, spend about 20 minutes from first prompt to final vector-ready file.
+- **Per week:** I aim for 10 viable concepts. From those, roughly 3 typically meet the quality threshold for print-on-demand platforms (color separations clean, no unintended transparencies, resolution solid).
+- **Hit rate:** Roughly 30% of the concepts I start with make it to the final product list. The rest are either prompt-tweaked or shelved.
 
-Next, I prompt an AI agent to generate ten variations of a central graphic. I use a prompt structure like this:
+### The Honest Limitation
+The trade-off I’ve accepted is this: the faster I push the AI generation, the more cleanup time I spend later. AI outputs are rarely print-ready straight out of the box. If I rush the prompt phase to save time upfront, I end up spending double the time on vector correction later. I’ve found a rhythm where I invest about 5 to 7 minutes refining each prompt before it goes into the generator, and that upfront discipline cuts my post-processing time significantly.
 
-```
-A centered vector-style illustration of a wilted succulent in a terracotta pot, thick outlines, flat colors, isolated on white background, no text, no shading, minimalist, suitable for screen printing on a black cotton t-shirt
-```
-
-I generate images at 1024x1024 pixels, then upscale the best ones to 4500x5400 pixels at 300 DPI using Photoshop’s Super Resolution or an external upscaler. Print providers require high resolution, and I keep final files under 20 megabytes to avoid upload errors.
-
-If the design includes text, I use Ideogram because it renders letters more reliably than other image models. I still proofread every character before uploading.
-
-## Preparing files for print
-
-I open the upscaled image in Photoshop and:
-
-1. Convert to sRGB color profile.
-2. Remove the background with Remove.bg, then refine edges manually.
-3. Place the artwork on a black, white, and heather gray template to check contrast.
-4. Save as a transparent PNG.
-
-I aim for the design to fill about 80 percent of the print area. For a standard adult tee, that means the artwork is roughly 11 inches wide by 11 inches tall.
-
-## Mockups and Pinterest pins
-
-Before listing, I create three product images: a flat lay, a model shot, and a close-up detail. I use Canva’s mockup templates or place my PNG on blank apparel photos I license.
-
-For Pinterest, I design vertical pins at 1000x1500 pixels. Each pin shows the tee on a model, the niche keyword in large text at the top, and my shop name at the bottom. I write the pin description using the same keywords I used in the Etsy title, such as "gardener gift shirt" or "succulent lover tee." The pin links directly to the product listing.
-
-## Listing and pricing
-
-I upload the PNG to Printify, select a unisex cotton tee, and set the retail price between $22 and $28 depending on the base cost. My target profit after platform fees and production is roughly $7 to $9 per shirt.
-
-I write titles like "Sarcastic Succulent Gardener T-Shirt" and fill all thirteen Etsy tags with niche-specific phrases. I add the same keywords to the Pinterest board description.
-
-## The limitation
-
-AI image generators struggle with consistent character anatomy and complex text layouts. I spend about twenty minutes fixing hands, fingers, or misspelled words for every final design, and I still reject roughly half of what the agent produces. If you need a perfectly matching collection with identical art style across fifty shirts, you will spend more time editing than you save in generation.
-
-This workflow works best
+If you’re just starting out, I’d recommend picking one part of the pipeline to automate first—either the prompt batching or the vector import—and building from there. The workflow scales, but it’s the disciplined middle steps that keep the output production-ready without eating up the whole day.
