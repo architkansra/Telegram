@@ -1,70 +1,95 @@
 # Automation side hustles
 
-# Automation Side Hustles: What I Actually Build and Charge For
+# Building Automation Side Hustles That Actually Pay the Bills
 
-I sell small business automations on the side. Not courses, not an agency with employees. Just me, a laptop, and a handful of connected tools. Most clients pay me once to build the workflow and a smaller monthly fee to keep it running.
+I started my first automation side hustle three years ago with a Python script that scraped job boards and reformatted listings for a niche recruiting newsletter. It made $400 the first month. Last month that same system—now with email automation, Stripe billing, and a small content team—cleared $3,200.
 
-## The services that actually pay
+The gap between those numbers wasn't luck. It was learning which automation problems people actually pay for, and which ones just look cool on GitHub.
 
-I stick to repeatable, boring problems. The money is in the mundane.
+## The Market Reality
 
-- **Lead enrichment:** A new row appears in a Google Sheet, the automation finds a contact email, adds the lead to a CRM, and pings Slack.
-- **Invoice parsing:** A PDF arrives in Gmail, the text gets extracted, line items are pushed to accounting software, and the client gets a confirmation email.
-- **Content repurposing:** An RSS feed updates, a summary is generated, and the post goes to LinkedIn and X.
-- **Abandoned cart recovery:** A checkout is started but not completed, and after twenty-four hours the customer gets a personalized email with a discount code.
+Most developers approach this backwards. They build a clever tool, then hunt for buyers. I did this twice. Both failed.
 
-Each of these solves a task someone was doing manually for an hour a week. That hour is what they pay to get back.
+What works: find a repetitive, high-value workflow in a specific industry, then automate the painful middle part.
 
-## My stack
+Three categories that consistently convert:
 
-I do not code everything from scratch. I glue existing tools together.
+**Data extraction and normalization** — Real estate agents pulling MLS data into their CRM. E-commerce sellers syncing supplier catalogs across Shopify, Amazon, and WooCommerce. Insurance brokers standardizing carrier quotes. These aren't sexy problems. They're expensive ones.
 
-- **Make.com** or **Zapier** for the workflow logic
-- **Airtable** or **Google Sheets** as the lightweight database
-- **Gmail** and **SendGrid** for email triggers and delivery
-- **Puppeteer** or **Playwright** when I need to scrape a website that has no API
-- **Stripe** for invoicing clients
+**Report generation** — Marketing agencies spending 15 hours a week copying GA4, Search Console, and Meta Ads data into client decks. Property managers compiling maintenance logs, vacancy rates, and rent rolls for owners. One client paid me $2,800 to automate a report that took their analyst two full days every month.
 
-For a typical lead-enrichment build, the flow looks like this:
+**Workflow bridges** — Connecting tools that don't talk to each other. A landscaping company using Jobber for scheduling, QuickBooks for invoicing, and Google Sheets for crew tracking. They paid $1,500 setup plus $300/month to eliminate double-entry.
 
-1. Watch a Google Sheet for new rows.
-2. Send the domain name to an email-finder API.
-3. Create a record in Airtable if an email is found.
-4. Send a Slack message to the sales channel.
+## My Current Stack
 
-I can build that in an afternoon.
+After testing dozens of combinations, this is what I actually ship:
 
-## Pricing
+**Core automation:** n8n self-hosted on a $6 DigitalOcean droplet. Handles complex logic, retries, webhooks, and costs pennies compared to Zapier's per-task pricing. I've run workflows with 50+ steps processing 10,000+ executions monthly without hitting limits.
 
-I charge a flat build fee plus a monthly maintenance retainer.
+**Browser automation:** Playwright with Python. More reliable than Selenium, handles modern SPAs, and the debugging tools actually help. I use it for sites without APIs—government portals, legacy CRMs, supplier dashboards.
 
-- Simple two-step automation: $300 to $600 build, $40 to $80 per month
-- Multi-app workflow with scraping: $800 to $1,500 build, $100 to $200 per month
-- Custom Python script hosted on a VPS: $1,000+, $100+ per month
+**Scheduling and monitoring:** Cronicle (free, self-hosted) for job orchestration. Healthchecks.io ($16/month for 100 checks) for alerting when workflows go silent. UptimeRobot for the public-facing endpoints.
 
-The monthly fee covers API cost overruns, broken connections when a third-party changes its interface, and minor tweaks. Without it, I spend my weekends fixing things for free.
+**Billing:** Stripe Billing with metered pricing for usage-based automations. One client processes ~40,000 records monthly; they pay $0.008 per record plus a $200 base. Predictable for them, scales for me.
 
-## How I find clients
+**Delivery:** Most clients want a Google Sheet, Airtable base, or daily email. I build a simple admin panel with Streamlit so they can re-run, adjust parameters, and see logs without bugging me.
 
-I do not advertise on broad freelance marketplaces anymore. The race to the bottom there is real. Instead, I pick one niche—say, independent insurance agents or landscaping companies—and message twenty owners a week with a specific observation.
+## A Real Project Breakdown
 
-Example message: "I noticed your contact form submits to a spreadsheet, but nobody gets alerted when a new lead comes in. I built a version of that for another agent last month. It takes fifteen minutes to set up."
+Last quarter I built a system for a wholesale distributor receiving 200+ supplier price lists monthly—PDFs, Excel, CSVs, all different formats.
 
-One client out of twenty usually replies. One out of five replies usually hires me.
+**The manual process:** Two people, three days each month, copying SKUs and prices into their ERP. Errors meant wrong quotes, lost margin.
 
-## A real build I did last month
+**The automation:**
+1. Suppliers upload to a shared Google Drive folder (trigger)
+2. n8n detects new files, routes by supplier name
+3. Playwright scripts handle the three suppliers with portal-only pricing
+4. Python parsers normalize columns: SKU, description, unit, price, effective_date
+5. Validation rules flag missing SKUs, price jumps >15%, duplicate entries
+6. Clean data pushes to their ERP via REST API
+7. Exceptions route to a human review queue in Airtable
+8. Summary email to purchasing manager with variance report
 
-A client manually copied event registrations from Typeform into Mailchimp, then tagged people based on which event they chose. It took them forty-five minutes every Monday.
+**Build time:** 11 days spread over three weeks.
+**My charge:** $4,500 setup + $600/month maintenance.
+**Their savings:** ~120 hours/month labor, plus fewer pricing errors.
 
-I replaced that with:
+The maintenance fee covers selector updates when supplier portals change, API version bumps, and the occasional new supplier onboarding.
 
-- Typeform webhook triggers Make.com
-- Make.com looks up the event name in an Airtable base
-- Make.com adds the subscriber to the correct Mailchimp audience with the correct tag
-- Make.com sends a Slack notification to the client
+## Finding Clients Without Cold Email
 
-Build time: three hours. Fee: $550. Retainer: $60 per month.
+I've never sent a cold email that converted. What works:
 
-## The honest limitation
+**Upwork, but specific.** Search for "manual data entry," "copy paste," "Excel automation," "report generation." Filter for jobs posted by agencies or established businesses, not one-off tasks. My first three clients came from $50-100 test projects that expanded.
 
-This is
+**Industry forums and Facebook groups.** Landscapers talk in LawnSite. Property managers in BiggerPockets. Insurance agents in private Slack communities. I join, answer questions for months, then mention "I built a tool that handles X" when someone complains about the exact problem I solve.
+
+**Referrals from accountants and bookkeepers.** They see every client's messy processes. A $200 referral fee gets me warm introductions to businesses already paying for professional services.
+
+## The Honest Limitation
+
+**Maintenance is the real product.**
+
+Clients don't pay for the initial build. They pay for the thing to keep working when a supplier changes their CSV column order, when an API deprecates an endpoint, when Chrome updates break a Playwright selector.
+
+I spend roughly 40% of my billable hours on maintenance across all clients. If I stop, the automations rot. This isn't passive income—it's a service business with software leverage.
+
+The trade-off: I can't just "build once, sell forever." But the recurring revenue is stickier than SaaS because switching costs are high. Clients who've integrated my workflows into their operations don't churn over price.
+
+## Pricing Framework That Works
+
+**Setup fee:** 2-3x estimated build hours at $150/hour. Covers discovery, edge cases, testing, documentation.
+
+**Monthly fee:** Base + usage. Base covers monitoring, alerting, infrastructure, availability for questions. Usage scales with their volume.
+
+**Annual review:** Every 12 months we renegotiate. Usually volume increases, so revenue grows without new sales effort.
+
+**Exit clause:** Either party cancels with 30 days notice. I export all workflows, credentials, documentation. No lock-in builds trust.
+
+## What I'd Tell My Past Self
+
+Don't build platforms. Build solutions for one client, then template the pattern for the next similar one.
+
+My job board scraper became a real estate listing monitor, then a government contract tracker, then a supplier price watcher. Same core architecture, different parsers and outputs. Each new client took 40% less time than the previous.
+
+The automation itself is a commodity. The domain knowledge—knowing which fields matter, what "clean" looks like, where the exceptions hide—that
