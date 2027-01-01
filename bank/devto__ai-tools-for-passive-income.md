@@ -1,99 +1,42 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# Building a Small Passive-Income Stream with AI Tools
 
-I've been testing AI tools for income generation for about two years. Most of what gets sold as "passive income with AI" is either a scam or requires way more work than advertised. Here's what actually worked for me, the numbers behind each stream, and where I'm still losing time.
+I sell digital products—Notion templates, printable planners, and short PDF guides—through Gumroad. I don’t write every word by hand anymore. I use AI to draft the copy, generate cover images, and format files, then I handle the final edit and upload myself.
 
----
+Here is the exact stack I use and how it fits together.
 
-## The Three Streams
+## Tools I use
 
-### 1. Micro-SaaS Tools Built with Cursor + Vercel
+- **Writing:** Claude for drafting product descriptions, email sequences, and guide content.
+- **Images:** Midjourney for cover art and mockups; Canva for final layout and PDF export.
+- **Storefront:** Gumroad for product delivery and payment processing.
+- **Automation:** Make.com to add new customers to a Notion database and trigger a welcome email.
+- **Payments:** Stripe, connected through Gumroad.
 
-**Monthly revenue:** $340–$520 (varies by season)  
-**Time to first dollar:** 6 weeks  
-**Current maintenance:** 3–4 hours/month
+## The workflow
 
-I build tiny tools that solve one specific problem for a niche audience. Not "AI content generator" — that market is saturated. Instead:
+**1. Pick a narrow product.**  
+I do not sell “productivity templates.” I sell “a weekly content planner for freelance writers.” A specific buyer is easier to reach than a general one.
 
-- **Schema Markup Generator for Local Businesses** — $12/month, 47 paying users. Built in a weekend with Cursor. Handles the 15 most common local business schema types. Charges via Stripe, deployed on Vercel's hobby plan ($0).
-- **CSV-to-JSON Converter with Field Mapping** — $9/month, 31 users. Targets non-technical marketers who get data dumps from clients. The "field mapping" feature is the only reason people pay instead of using free online converters.
-- **UTM Link Builder with Campaign Templates** — $7/month, 58 users. Agencies buy seats for their junior staff.
+**2. Draft with AI, then edit.**  
+I prompt Claude to write the product description, the FAQ section, and a short onboarding email. I paste the output into a Google Doc, cut the fluff, and rewrite anything that sounds generic. If the AI suggests a feature I have not tested, I delete it.
 
-**Stack:** Next.js + Supabase (auth + database) + Stripe + Vercel. Total infrastructure cost: $23/month.
+**3. Build the asset.**  
+For a Notion template, I build the actual workspace in Notion first. For a PDF guide, I write the content in Canva, export it, and check that all links work.
 
-**The part nobody mentions:** Cursor writes 80% of the code, but I still spend 60% of my time on *distribution*. Cold emailing directory owners, writing comparison articles, answering support tickets. The code is the easy part.
+**4. Create visuals.**  
+I generate three to five cover variations in Midjourney, pick one, and refine it in Canva. I add the product title, a mockup of the template, and a price tag. The whole image process takes about 45 minutes.
 
----
+**5. List and automate.**  
+I upload the file to Gumroad, write the sales page using the edited AI draft, and set the price. I connect Gumroad to Make.com so that every purchase creates a row in Notion and sends the customer a welcome email with their download link.
 
-### 2. Digital Asset Packs Sold on Gumroad
+## What the numbers look like
 
-**Monthly revenue:** $180–$290  
-**Time to first dollar:** 11 days  
-**Current maintenance:** 2 hours/month (mostly customer emails)
+A single product usually takes me six to ten hours to build from idea to listing. Once it is live, maintenance is minimal: I answer occasional support emails and refresh the cover image every few quarters. My lower-priced items sell for $12 to $25; my most expensive template is $89. Gumroad takes a percentage of each sale plus a small transaction fee, which I factor into my pricing.
 
-I create prompt libraries and Notion templates for specific professional use cases. Not "1000 ChatGPT prompts" — that sells for $7 and gets refunded. Instead:
+## The honest limitation
 
-- **Technical SEO Audit Prompt Pack** — $29, 142 sales lifetime. 47 prompts covering crawl budget, indexation, Core Web Vitals, international SEO. Each prompt includes example output and "when to use this" notes.
-- **Freelance Proposal System (Notion + Prompts)** — $39, 89 sales. Template database + 12 prompts for discovery calls, scope definition, pricing, contract clauses.
-- **Local SEO Client Onboarding Kit** — $24, 67 sales. Checklist template, email sequences, questionnaire prompts, reporting dashboard template.
+This is not passive from day one. The upfront work—building the product, writing the sales page, setting up automation—is real labor. AI speeds up drafting, but it does not remove the need for quality control. If you publish low-effort AI output without editing it, customers will refund and your store reputation will suffer. I treat AI as a production assistant, not a replacement for my own judgment.
 
-**Creation process:** I solve the problem for a real client first, then productize the deliverables. The Technical SEO pack came from auditing 12 client sites. The Freelance system came from my own proposal process refined over 3 years.
-
-**Tools:** Notion for templates, ChatGPT/Claude for prompt refinement, Gumroad for delivery. No custom code.
-
-**Honest limitation:** Gumroad takes 10% + $0.30 per sale. On a $29 product, that's $3.20 gone per transaction. I've considered moving to Lemon Squeezy (5% + $0.50) or self-hosting with Stripe, but the migration effort hasn't been worth it yet.
-
----
-
-### 3. Affiliate Commissions from AI Tool Reviews
-
-**Monthly revenue:** $90–$210 (highly variable)  
-**Time to first dollar:** 4 months  
-**Current maintenance:** 5–6 hours/month
-
-I write deep-dive comparisons of AI tools for specific workflows. Not "best AI writers" — that's SEO suicide. Instead:
-
-- **"Cursor vs. Copilot vs. Codeium for React Development"** — 3,400 words, screenshots of actual outputs, pricing breakdown per team size. Ranks #3 for "cursor vs copilot react." Drives ~$40/month in Cursor Pro referrals.
-- **"Notion AI vs. Custom GPT for Client Reporting"** — 2,800 words. Real example reports from both. Ranks #1 for the long-tail query. $25–$60/month from Notion affiliate program.
-- **"Supabase vs. Firebase for AI App Backends"** — Technical comparison with load test numbers. $15–$30/month.
-
-**Content strategy:** I only review tools I use in the other two income streams. The screenshots are real. The complaints are real (Cursor's tab completion still hallucinates imports; Notion AI can't reference database properties).
-
-**Traffic source:** 90% organic search. Zero social media promotion. I target keywords with 50–200 monthly searches where the top results are listicles from sites that clearly never used the tools.
-
----
-
-## The Tools I Actually Pay For
-
-| Tool | Monthly Cost | Use Case |
-|------|-------------|----------|
-| Cursor Pro | $20 | Writing all SaaS code |
-| Claude Pro | $20 | Prompt engineering, content outlines |
-| Supabase Pro | $25 | Database + auth for 3 micro-SaaS |
-| Vercel Pro | $20 | Deployments, edge functions |
-| Gumroad | $0 (rev share) | Digital product delivery |
-| Ahrefs Lite | $99 | Keyword research for affiliate content |
-| ConvertKit | $29 | Email list for product launches |
-
-**Total monthly tool spend:** $213  
-**Combined monthly revenue:** $610–$1,020  
-**Net:** $397–$807
-
----
-
-## Where This Model Breaks
-
-**1. Platform risk is real.** Gumroad could change fees. Vercel could kill the hobby tier. Cursor could get acquired and change pricing. I mitigate by owning the customer relationship (email list, 1,200 subscribers) and keeping code portable.
-
-**2. The "passive" label is misleading.** Month 1: 40 hours/week. Month 6: 15 hours/week. Month 18: 8–10 hours/week. It compounds, but the front-loaded work is intense. If you need money *this month*, this isn't it.
-
-**3. Affiliate income is the least stable.** Algorithm updates, program terminations, cookie duration changes. I treat it as bonus, not foundation.
-
-**4. Support doesn't scale linearly.** The Schema Markup Generator gets 2–3 support emails/week. Most are "how do I add this to WordPress?" — not bugs, just implementation questions. I've started recording Loom walkthroughs, but it's still time.
-
----
-
-## If You're Starting From Zero
-
-**Week 1–2:** Pick one problem you
+If you want to start, pick one product type, build it once, and list it. The system runs while you sleep only after you have done the work to set it up.
