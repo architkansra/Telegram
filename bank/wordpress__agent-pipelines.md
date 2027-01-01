@@ -1,26 +1,53 @@
 # Agent pipelines
 
-# How I Built a Three-Agent Pipeline for Automated Content Earnings
+# Building Agent Pipelines That Run My Online Earning System
 
-I stopped manually writing product comparison posts after I realized I was spending four hours on research for every one hour of actual writing. I built an agent pipeline that handles the research, drafting, and publishing stages without me touching the keyboard for each post.
+I used to write every outreach email, research every niche, and format every landing page by hand. It worked, but it did not scale. I moved that work into agent pipelines—chained LLM calls with tools between them—and now the system handles the repetitive production while I handle strategy and exceptions.
 
-An agent pipeline is a sequence of autonomous steps where each agent completes a specific task and hands its output to the next agent. I run three agents in sequence: a Researcher, a Writer, and a Publisher.
+## What an agent pipeline is
 
-Here is the exact stack I use:
-- n8n for workflow orchestration
-- SerpAPI for search results
-- OpenAI GPT-4 for language generation
-- Google Sheets for the input queue and output log
-- WordPress REST API for publishing
+An agent pipeline is a sequence where one autonomous agent passes structured output to the next. Each agent has a role, a toolset, and a success condition. Unlike a single prompt, a pipeline splits a complex job into verifiable steps. If step three fails, the pipeline stops instead of publishing garbage.
 
-The pipeline starts when I add a row to a Google Sheet. The row contains a target keyword, a product category, and my affiliate ID. That row triggers the first agent.
+## My stack
 
-Agent one is the Researcher. It takes the keyword, runs a SerpAPI search, scrapes the top five results, and extracts product specifications, pricing, and customer complaints. It outputs a structured research brief in JSON format. This step usually takes about 45 seconds and costs roughly $0.12 in API fees.
+- **n8n** for orchestration (self-hosted on a $10 VPS)
+- **OpenAI API** (GPT-4o mini for classification and routing, GPT-4 for drafting)
+- **Serper.dev** for search results
+- **Google Sheets** as the database and queue
+- **SMTP2go** for email delivery
 
-Agent two is the Writer. It receives the research brief and writes a 1,200-word comparison post. I gave it strict instructions: use H2 headings for each product, include a pros and cons table, insert my affiliate link in the first product mention, and end with a verdict section. The Writer produces a draft in about 90 seconds at a cost of roughly $0.45.
+Monthly cost sits around $40 to $60 depending on volume, not including the VPS.
 
-Agent three is the Publisher. It formats the draft into WordPress-compatible JSON, sets the post status to draft, assigns the category, and pushes it through the WordPress REST API. I review every draft before publishing, but the pipeline handles formatting, metadata, and affiliate link insertion automatically.
+## A concrete pipeline: affiliate content factory
 
-A full pipeline run costs about $0.80 in API fees and produces a publish-ready draft in under three minutes. I keep a running log in Google Sheets so I can see which keywords generate the most traffic and adjust the Writer’s instructions accordingly.
+I run a pipeline that turns a keyword into a publish-ready affiliate article.
 
-The honest limitation is that the Writer occasionally hallucinates product specifications or pricing that changed after the research agent scraped the page. I have to fact-check the draft before publishing, which means the pipeline is semi-automated rather than fully hands-off. If you need zero human oversight, this setup will not work without adding a fourth verification agent, which increases cost and complexity.
+**Step 1: Intake agent.**  
+Reads a keyword list from Google Sheets. Output: five long-tail keywords with intent tags (informational, commercial, transactional).
+
+**Step 2: Research agent.**  
+Uses Serper.dev to pull the top five search results for each keyword, extracts H2 and H3 headings, and identifies angles the competitors missed. Output: a content brief with eight headings and three gap opportunities.
+
+**Step 3: Draft agent.**  
+Writes a 1,200-word article following the brief, inserts affiliate link placeholders, and places an FTC-style disclosure in the first paragraph. Output: markdown draft.
+
+**Step 4: Review agent.**  
+Checks for broken link formats, keyword density (target range 1 to 2 percent), and readability (target grade 8). Output: pass or fail plus specific notes.
+
+**Step 5: Publish agent.**  
+If review passes, pushes the markdown to WordPress via API, sets the category, and schedules the post. If it fails, sends the draft and notes back to Google Sheets for manual revision.
+
+The full pipeline takes about four minutes per article. Doing the same work manually took me roughly ninety minutes.
+
+## How I set up my first pipeline
+
+1. Pick one repeatable task that takes more than thirty minutes per instance.
+2. Write down the exact steps you take, including where you copy-paste between tools.
+3. Replace each manual step with an agent node. Give each node one job only.
+4. Pass data between nodes as JSON, not free text, so the next agent knows exactly what to expect.
+5. Add a hard stop: a review node that can kill the pipeline before anything reaches the public.
+6. Run it on ten test cases before connecting it to live traffic or spending.
+
+## One honest limitation
+
+Agent pipelines are brittle when the underlying tools change their output format. If Serper.dev changes its JSON structure or WordPress updates its API, the pipeline breaks silently until I notice and fix the node. I check the logs once a week, and I keep a manual fallback process for every automated path so a broken node never stops income completely.
