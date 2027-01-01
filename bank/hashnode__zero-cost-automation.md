@@ -1,43 +1,115 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Powerful Systems Without Spending a Dime
+# Zero-Cost Automation: How I Monitor Web Pages for Changes Without Spending Money
 
-When I first stumbled into the world of automation, I was shocked by how much I could accomplish with nothing but free tools and a bit of curiosity. What started as a desperate attempt to stop manually copying data between spreadsheets became one of the most valuable skills I've developed.
+I run a script that checks a specific product page every six hours and sends me a Telegram message when the price changes. It has been running for months, and I have not paid a cent for it. The stack is Python, GitHub Actions, and the Telegram Bot API.
 
-## The Core Philosophy
+Here is the exact setup I use.
 
-The key insight I learned early on: automation isn't about having the perfect tool—it's about identifying repetitive tasks and finding creative ways to eliminate them. I've automated everything from social media posting to customer email responses using only free-tier services and built-in platform features.
+## The tools
 
-## My Essential Free Toolkit
+- Python 3 with `requests` and `beautifulsoup4`
+- A GitHub repository (private or public)
+- GitHub Actions free minutes (2,000 minutes per month for private repositories, unlimited for public)
+- A Telegram bot created through @BotFather (free)
+- A chat ID to receive messages
 
-Over time, I've settled on a reliable stack that covers 90% of automation needs:
+None of these require a credit card.
 
-**Zapier (Free Tier):** Still my go-to for connecting web apps. The 100-task monthly limit forces me to be selective about what I automate, which actually improves my systems.
+## The script
 
-**Google Apps Script:** I write JavaScript functions that run directly in Google Sheets and Docs. For example, I have a script that automatically formats and sends invoices every month—no human intervention needed.
+I save this as `monitor.py` in the repository root:
 
-**Python Scripts with Cron:** For more complex workflows, I set up simple Python scripts on a free Heroku account that run on schedule. I automate data scraping, file processing, and API calls this way.
+```python
+import os
+import hashlib
+import requests
+from bs4 import BeautifulSoup
 
-**IFTTT (If This Then That):** Perfect for consumer-level automations like backing up photos or cross-posting between social platforms.
+URL = os.environ.get("TARGET_URL")
+SELECTOR = os.environ.get("CSS_SELECTOR")
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
+STATE_FILE = "last_state.txt"
 
-**Browser Extensions:** Tools like uBlock Origin and Tampermonkey let me automate browser tasks without writing code.
+def fetch_current_state():
+    response = requests.get(URL, timeout=30)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    element = soup.select_one(SELECTOR)
+    if element is None:
+        raise ValueError(f"Selector {SELECTOR} not found on page")
+    return element.get_text(strip=True)
 
-## Real-World Examples I Use Daily
+def load_last_state():
+    if not os.path.exists(STATE_FILE):
+        return None
+    with open(STATE_FILE, "r", encoding="utf-8") as f:
+        return f.read()
 
-**Email Management:** I set up filters and templates in Gmail that categorize incoming messages automatically. Support emails get tagged and routed to the right folders within seconds of arrival.
+def save_state(content):
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        f.write(content)
 
-**Content Scheduling:** Using Zapier, I connect my RSS feed to Buffer, so every new blog post automatically queues for social media sharing across multiple platforms.
+def send_telegram(message):
+    api_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": message,
+        "parse_mode": "HTML"
+    }
+    requests.post(api_url, json=payload, timeout=30)
 
-**Data Collection:** A Google Form feeds into a Sheet that automatically calculates metrics and generates charts. My team fills out the form, and reports update without manual entry.
+def main():
+    current = fetch_current_state()
+    last = load_last_state()
 
-**Social Media Cross-Posting:** IFTTT automatically shares my Twitter posts to Facebook and LinkedIn, saving me from duplicate effort.
+    if last is None:
+        save_state(current)
+        return
 
-## The One Limitation I've Had to Accept
+    if current != last:
+        save_state(current)
+        message = f"<b>Change detected</b>\n{URL}\n\nNew value: {current}"
+        send_telegram(message)
 
-Here's the honest trade-off: free tiers often come with restrictions that force creative problem-solving. Zapier's 100-task limit means I can't automate every tiny action. Sometimes I need to combine multiple small automations into one larger workflow. Other times, I accept that certain tasks need occasional manual attention rather than trying to automate everything.
+if __name__ == "__main__":
+    main()
+```
 
-This limitation has actually made me a better automator—I focus on high-impact tasks first and build systems that compound over time.
+The script pulls the page, extracts the text matched by a CSS selector, compares it to the last saved value, and messages me only when something actually changes. On the first run, it establishes a baseline and stays silent.
 
-## Getting Started This Week
+## The GitHub Actions workflow
 
-Pick one repetitive task you do at least twice a week. Look for a free tool that can handle it. Start simple: maybe it's auto-sorting emails into folders or scheduling calendar invites. Once you see the time savings, you'll understand why automation is one of the most valuable skills you can develop—even on zero budget.
+I create `.github/workflows/monitor.yml`:
+
+```yaml
+name: Page Monitor
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
+
+      - name: Run monitor
+        env:
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+          CSS_SELECTOR: ${{ secrets.CSS_SELECTOR }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CH
