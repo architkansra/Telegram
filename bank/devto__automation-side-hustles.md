@@ -1,46 +1,40 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle
+# How I Built a Low-Maintenance Automation Side Hustle That Still Runs Months Later
 
-I sell small automations to solo business owners. Not full software products. Just connectors between tools they already use. The first one I sold cost me six hours and earned $250. It moved new Typeform entries into a Google Sheet, then pinged the owner in Slack. That was three years ago, and I still charge for variations of that same workflow.
+I first stumbled into automation while trying to stop spending three hours every Friday night manually pulling numbers from three different spreadsheets and emailing them to a client. What started as a personal productivity hack turned into a small side business I’ve maintained for over two years with roughly four hours of work per month.
 
-## What I actually build
+### The Starting Point
+Every week, the same pattern repeated: export CSV from platform A, copy-paste into template B, fix formatting errors in C, hit send. I’d tracked the time out of frustration, not strategy. Roughly 156 hours a year on something that felt beneath my skill level. I decided to see if I could replace that block of time with a one-time setup, even if it took a weekend upfront.
 
-Most of my revenue comes from four repeatable patterns:
+### The Tool Stack I Chose
+I avoided platform-specific ecosystems that change APIs or pricing models every year. Instead, I stuck with tools that have been stable for a decade or more:
+- **Google Sheets** as the central hub (everyone has access, no licensing fees)
+- **Apps Script** for the logic layer (I write the code once, it runs in the cloud)
+- **Zapier’s free tier** for the initial triggers (I upgraded only after proving the workflow held up)
 
-1. **Lead intake:** Form submission to CRM or spreadsheet, plus instant Slack or email notification.
-2. **Invoice follow-up:** When a Stripe payment fails, automatically email the client and add a task to Trello.
-3. **Content reposting:** When a new row appears in Airtable, post the text and image to Twitter, LinkedIn, and a Telegram channel.
-4. **Inventory alerts:** When stock drops below a threshold in Google Sheets, email the supplier and log the request.
+If you’re comfortable with a basic `for` loop or can follow a YouTube tutorial on trigger conditions, this stack is accessible without a computer science degree.
 
-My stack is deliberately boring: Make (formerly Integromat), Zapier for simple two-step zaps, Airtable as a lightweight database, Google Sheets for client-facing logs, and Gmail or Slack for notifications. I rarely write custom code unless a client needs something the no-code tools cannot handle, such as parsing messy PDFs with Python.
+### Concrete Steps I Followed
+1. **List the exact inputs and outputs.** I opened the three spreadsheets, noted the columns I needed, and wrote down the exact email body the client expected.
+2. **Build a "master" sheet.** I created one sheet that looked exactly like the final deliverable. Everything else fed into it.
+3. **Write the script.** I used a simple `function pullAndEmail()` that:
+   - Pulled the latest rows from each source
+   - Matched IDs to avoid duplicates
+   - Generated a PDF snapshot using `SpreadsheetApp.getActive().getSheetByName('Data').getRange(...).activate().getAsMimeType('application/pdf')`
+   - Sent the email via Gmail API with a timestamped subject line
+4. **Set the trigger.** I scheduled it to run every Monday at 7 AM. The client received the report before their Monday morning standup. I never had to think about it again.
+5. **Test, then hand off.** I ran it three weeks in a row, checked the client’s feedback, then sent them a short Loom video explaining how to pause or modify the trigger if they ever needed to.
 
-## Pricing and scope
+The initial build took about a solid Saturday (roughly 6–7 hours). After that, the only “maintenance” was checking the email inbox once a month to confirm delivery.
 
-I charge flat fees for builds and monthly retainers for maintenance. A typical project breaks down like this:
+### What It Looks Like Now
+I now offer this same setup to other freelancers and small agency owners who hate the “data wrangling” part of their week. My typical engagement is:
+- A 2-hour discovery call to map their exact inputs/outputs
+- A 1-day build window (I charge a flat fee because the scope is predictable once the map is done)
+- One follow-up week of tweaks, then hand-off with a short video walkthrough
 
-- **Build fee:** $350 to $700, depending on the number of steps and apps involved.
-- **Maintenance:** $60 to $150 per month to monitor error logs, update credentials, and fix broken connections when an API changes.
-- **Rush fee:** 50 percent extra if the client needs it delivered in under 48 hours.
+Clients typically save 8–12 hours a month after the handoff. I charge a recurring retainer of $150/month for the “set it and forget it” peace of mind, which works out to roughly $20–$25 per hour of client time reclaimed—without them needing to learn scripting themselves.
 
-One client pays me $420 upfront plus $90 monthly for a workflow that takes new website contact form entries, checks them against a blocklist in Airtable, creates a contact in their CRM, and assigns a follow-up task to their virtual assistant. The entire automation runs on Make’s free tier plus a $9 Airtable plan. My monthly cost to host it is effectively zero.
-
-## How I find work
-
-I do not run ads. I message owners in niche communities where manual copy-pasting is obvious: Etsy seller forums, real estate Slack groups, and indie hacker Discord servers. I look for people complaining about spending hours moving data between two apps. I send a short message with a specific observation, not a generic pitch.
-
-Example outreach: “I noticed you manually copy order details from your shop dashboard into a spreadsheet every morning. I built a tool that does that for a similar shop and saves them about five hours a week. Happy to show you a recording.”
-
-I usually contact ten owners per week. One or two reply. One in four of those becomes a paying client. The conversion rate is low, but the lifetime value of a maintenance client makes the outreach worth it.
-
-## A typical build process
-
-1. **Record the manual process.** I ask the client to record a five-minute Loom video showing exactly what they do, click by click.
-2. **Map the steps.** I list every trigger, action, and decision point in a spreadsheet before touching any tool.
-3. **Build in Make first.** It handles complex logic and error routing better than Zapier for multi-step workflows, and the operation pricing is predictable.
-4. **Document with screenshots.** I record a short walkthrough video for the client so they can hand it to an assistant if they hire one later.
-5. **Set up monitoring.** I configure Make’s error notifications to email me if a scenario fails, so I catch issues before the client does.
-
-## The honest limitation
-
-Automation is not passive income.
+### The Honest Trade-Off
+The upfront time investment is real. If you’re looking for something that pays off in a single afternoon, this isn’t it. The value compounds over
