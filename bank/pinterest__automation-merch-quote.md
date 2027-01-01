@@ -1,35 +1,132 @@
 # Automation merch quote
 
-# How I Automate Quote-Based Merch Designs Without Losing the Human Touch
+# How I Automate Quote-Based Merch Designs Without Losing Quality
 
-I used to spend three hours hand-lettering a single quote for a t-shirt design. Now I batch fifty in forty-five minutes. The difference isn't magic—it's a specific pipeline I built after wasting six months on tools that promised "one-click designs" and delivered generic garbage.
+I've been running a side business selling quote-based merchandise on Etsy and Redbubble for three years. The first six months, I designed every single listing manually in Canva. That capped me at roughly 15 new designs per week. Now I publish 200+ per week using a semi-automated pipeline I built myself. Here's exactly how it works.
 
-## The Pipeline That Actually Works
+## The Core Problem
 
-**Step 1: Quote sourcing (15 minutes)**
-I pull from three places: public domain literature (Project Gutenberg), my own journal highlights, and a private Notion database of 2,400+ quotes I've collected since 2019. I tag each by theme—resilience, humor, niche-specific (woodworking, nursing, vintage motorcycles)—and audience temperature (cold/warm/hot). Cold audience gets universal truths. Warm gets community inside jokes. Hot gets "buy now" urgency phrasing.
+Quote merch lives or dies on two things: typography hierarchy and niche relevance. A generic "hustle hard" quote on a black tee converts at 0.3%. The same quote targeted at "third-shift nurses who crochet" converts at 4.2%. The difference isn't the quote—it's the context wrapper.
 
-**Step 2: Typography automation (20 minutes)**
-I use a Figma template with 12 pre-tested font pairings. Each pairing has locked line-height, letter-spacing, and text-wrap constraints. I paste the quote, hit a plugin (Batch Styler), and it applies the correct pairing based on character count and theme tag. Short punchy quotes get bold condensed sans. Long literary lines get airy serif with generous leading. The plugin handles 50 quotes in two minutes.
+Manual design forces you to choose: volume or specificity. Automation lets you do both if you structure the data correctly.
 
-**Step 3: Layout variation (5 minutes)**
-Another plugin duplicates each artboard into four ratios: 4:5 (Pinterest), 1:1 (Instagram), 16:9 (YouTube thumbnail), and 3:4 (Printful mockup). I don't resize manually. The constraints keep text centered and readable across all formats.
+## My Data Structure
 
-**Step 4: Mockup injection (5 minutes)**
-I run a Photoshop droplet that places each design onto my approved blank catalog—Bella+Canvas 3001, Gildan 18000, Stanley/Stella Creator. The droplet applies my standard displacement map so fabric texture shows through the lettering. Output: 200 production-ready PNGs in a dated folder structure.
+I maintain a Google Sheet with five tabs:
 
-## The Numbers That Matter
+**Quotes** (2,847 rows): Column A = quote text, B = author (or "Anonymous"), C = theme tags (comma-separated), D = character count, E = sentiment score (1-5, manual), F = commercial use verified (Y/N).
 
-- **Time per batch:** 45 minutes for 50 designs
-- **Upload rate:** 92% pass Printful/Printify quality checks first try
-- **Pinterest CTR:** 1.8% average on quote pins (industry avg ~0.6%)
-- **Conversion:** 3.4% of pin clicks become orders within 30 days
-- **Revenue per design:** $12–$47 first 90 days, long tail averages $8/month after month 6
+**Niches** (312 rows): Column A = niche name, B = audience size estimate (from Google Keyword Planner), C = competition score (1-10), D = top 5 visual motifs, E = color palette hex codes (3 per niche), F = example search terms.
 
-## The Honest Trade-off
+**Products** (47 rows): Column A = product type (tee, mug, tote, etc.), B = print area dimensions (px at 300 DPI), C = safe zone margins, D = provider (Printful, Printify, Gooten), E = base cost, F = my retail price.
 
-The automation strips nuance. A quote about grief needs different weight than a quote about deadlifts. My pipeline treats them identically unless I manually intervene. I still hand-finish the top 10% of designs—the ones targeting high-competition niches where typography personality determines whether someone scrolls past or saves. The other 90%? Good enough ships. Perfect stays in drafts forever.
+**Templates** (23 rows): Column A = template ID, B = layout name, C = font stack (primary/secondary/accent), D = text alignment rules, E = max lines per text block, F = background treatment (solid/gradient/texture/photo).
 
-## What I'd Tell My Past Self
+**Rules** (187 rows): This is the engine. Each row maps a niche + product + quote length combination to a specific template ID, with override values for font size, line height, letter spacing, and vertical positioning.
 
-Stop hunting the "perfect quote font." Build the constraint system first. Test 20 pairings against real traffic data. Lock the winners. Then automate everything else. The quotes don't matter if the system can't scale.
+## The Generation Pipeline
+
+### Step 1: Quote Filtering (Python)
+
+```python
+import pandas as pd
+
+quotes = pd.read_csv('quotes.csv')
+niches = pd.read_csv('niches.csv')
+
+# Filter: verified commercial use, 40-180 chars, sentiment >= 3
+candidates = quotes[
+    (quotes['commercial_use'] == 'Y') & 
+    (quotes['char_count'].between(40, 180)) & 
+    (quotes['sentiment'] >= 3)
+]
+
+# Cross with niches scoring > 6 on audience/competition ratio
+viable_niches = niches[niches['audience_estimate'] / niches['competition'] > 6]
+
+# Output every valid combination
+pairs = candidates.merge(viable_niches, how='cross')
+pairs.to_csv('generation_queue.csv', index=False)
+```
+
+This produces ~45,000 viable combinations per run. I don't generate all of them.
+
+### Step 2: Scoring & Selection
+
+Each combination gets a score:
+
+```
+score = (niche_audience / niche_competition) * quote_sentiment * 
+        (1 - abs(quote_length - template_ideal_length) / template_ideal_length) *
+        seasonal_multiplier
+```
+
+Seasonal multiplier comes from a static lookup table (Q4 = 1.3, Q1 = 1.1, etc.). I take the top 2,000 scored combinations per batch.
+
+### Step 3: Rendering (Node.js + Canvas)
+
+```javascript
+const { createCanvas, loadImage, registerFont } = require('canvas');
+const fs = require('fs');
+const csv = require('csv-parser');
+
+registerFont('fonts/Montserrat-Bold.ttf', { family: 'Montserrat' });
+registerFont('fonts/PlayfairDisplay-Regular.ttf', { family: 'Playfair' });
+
+async function renderDesign(row) {
+  const template = templates[row.template_id];
+  const niche = niches[row.niche];
+  
+  const canvas = createCanvas(template.width, template.height);
+  const ctx = canvas.getContext('2d');
+  
+  // Background
+  if (template.bg_type === 'gradient') {
+    const grad = ctx.createLinearGradient(0, 0, template.width, template.height);
+    grad.addColorStop(0, niche.colors[0]);
+    grad.addColorStop(1, niche.colors[1]);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, template.width, template.height);
+  }
+  
+  // Quote text - primary font
+  ctx.font = `${template.primary_size}px ${template.primary_font}`;
+  ctx.fillStyle = template.primary_color;
+  ctx.textAlign = template.alignment;
+  ctx.textBaseline = 'middle';
+  
+  const lines = wrapText(ctx, row.quote, template.max_width, template.max_lines);
+  lines.forEach((line, i) => {
+    const y = template.text_start_y + (i * template.line_height);
+    ctx.fillText(line, template.text_x, y);
+  });
+  
+  // Author - secondary font
+  if (row.author !== 'Anonymous') {
+    ctx.font = `${template.secondary_size}px ${template.secondary_font}`;
+    ctx.fillStyle = template.secondary_color;
+    ctx.fillText(`— ${row.author}`, template.text_x, template.author_y);
+  }
+  
+  // Niche identifier - accent font (small, bottom)
+  ctx.font = `${template.accent_size}px ${template.accent_font}`;
+  ctx.fillStyle = template.accent_color;
+  ctx.fillText(niche.display_name, template.width / 2, template.height - 40);
+  
+  // Save
+  const filename = `output/${row.niche}_${row.product}_${row.quote_id}.png`;
+  const buffer = canvas.toBuffer('image/png');
+  fs.writeFileSync(filename, buffer);
+}
+```
+
+Key detail: `wrapText` is a custom function that handles hyphenation, widow/orphan prevention, and forces minimum 1.4 line-height ratio. Took me three weekends to get right.
+
+### Step 4: Mockup Generation (Printful API)
+
+```bash
+# Batch process through Printful's mockup generator
+for file in output/*.png; do
+  curl -X POST "https://api.printful.com/mockup-generator/create-task/42" \
+    -H "Authorization: Bearer $PRINTFUL_KEY" \
+    -d "{\"variant_ids
