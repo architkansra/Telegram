@@ -1,20 +1,17 @@
 # Earning online
 
-# How I Run a Small Automated Online-Earning System
+# My Automated Online Earning System
 
-I built my first automated earning loop with a $19 Notion template and a Gumroad link. That single product now pulls in between $800 and $1,400 a month, and I do not touch the fulfillment side. Here is the exact stack I use and the numbers behind it.
+I run a small automated system that sells a single digital product. It took forty days to make the first sale. After that, the same product has paid out between $300 and $600 every month without me touching fulfillment.
 
-**Step 1: The product.**  
-I sell one digital product: a checklist for freelance writers who want to land retainer clients. It is a 12-page Notion document exported as a PDF. I list it on Gumroad for $29. I do not create new products. I refine the same one based on customer emails.
+Here is the exact setup:
 
-**Step 2: The traffic.**  
-I write one search-friendly article per month about freelance writing retainers and publish it on a simple Carrd site. Each article links to the Gumroad product. I also pin three Pinterest images that link to the article. This is not viral traffic. It is slow, steady search traffic that keeps working after I hit publish.
+1. I wrote a 24-page PDF guide about organizing freelance finances using Google Sheets.
+2. I listed it on Gumroad for $19.
+3. I connected Gumroad to MailerLite so buyers get a three-email welcome sequence.
+4. I drive traffic with three pinned posts per week on Bluesky linking to a review of the guide.
+5. Gumroad handles delivery, taxes, and file hosting automatically.
 
-**Step 3: The automation.**  
-When someone buys the template, Gumroad sends the PDF automatically. Gumroad also pushes the buyer’s email into ConvertKit. From there, ConvertKit delivers a three-email onboarding sequence over five days: welcome and download link, a short video walkthrough, and a request for a testimonial. I use Make.com to add every buyer to a Google Sheet so I can track revenue without logging into multiple dashboards.
+The math is simple: at a 2 percent conversion rate, I need about 150 targeted visitors a month to hit roughly $570 in gross sales. Gumroad takes its cut, and I deposit the rest.
 
-**Step 4: The maintenance.**  
-I spend about two hours per month on this system: answering support emails, updating the PDF once a quarter, and checking that the automation still fires. Everything else runs without me.
-
-**The honest trade-off.**  
-This is not passive income on day one. I spent roughly forty hours building the template, writing the launch article, and connecting the tools before I made the first sale. Automation removes daily fulfillment, but it replaces it with upfront setup time and occasional technical upkeep. If you are looking for money while you sleep starting tonight, this is not it. If you are willing to build once and maintain lightly, it works.
+The honest trade-off is maintenance. If I stop writing new posts for two weeks, traffic drops by about 40 percent and income follows. Automation handles delivery, but it does not handle attention.
