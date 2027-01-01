@@ -195,10 +195,10 @@
     "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362
   },
   "warmup": {
-    "last_run": "2027-01-01 14:20",
-    "spent": 8,
-    "queue_posts": 6,
-    "bank_posts": 0
+    "last_run": "2027-01-01 14:48",
+    "spent": 40,
+    "queue_posts": 13,
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
