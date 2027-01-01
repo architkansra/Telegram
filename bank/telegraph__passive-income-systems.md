@@ -1,50 +1,50 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems That Run Without Me
+# Building Passive Income Systems That Run Without Daily Attention
 
-The first check I earned while asleep was $47. I woke up to the notification before my alarm. That moment changed how I think about work, because it proved the math could work: a piece of content I created once could sell again while I did nothing.
+I built my first passive income system because I was tired of trading hours for dollars. It was a spreadsheet template sold for $19 on Gumroad. I made $84 in the first month and $310 in the second. That small number proved the model worked, but it also showed me that “passive” does not mean “no work.” It means front-loading the effort so the asset pays you while you sleep.
 
-I have spent several years building and refining automated income systems. Below are the three that have lasted, with the exact tools, numbers, and steps I used. None of them require you to be online at a specific hour, and none of them depend on a trending topic.
+Here are the three systems I actually run, with the tools, numbers, and steps I use.
 
-## System 1: A Single Digital Product on a Marketplace
+## 1. Digital Product Funnel
 
-I started with one problem I had already solved for myself: organizing freelance client contracts. I wrote a 14-page PDF guide, recorded a 20-minute walkthrough video, and bundled them into a downloadable package.
+I create one narrow digital asset—usually a template, checklist, or short guide—and list it on Gumroad or Lemon Squeezy. Both handle payment processing and file delivery automatically.
 
-**Tools used:** Gumroad for delivery and payments, Notion for drafting, and Google Docs for the final PDF.
+**The steps:**
+1. Pick one specific problem people search for, such as “freelance invoice tracker” or “notion habit tracker.”
+2. Build the asset once in Google Sheets, Notion, or Canva.
+3. Upload it to Gumroad and set the price between $12 and $49.
+4. Connect a free email capture form (ConvertKit or MailerLite) to a landing page.
+5. Drive traffic with one evergreen article or video that solves a piece of the problem and links to the product.
 
-**The setup:**
-1. Wrote the guide in 8 hours over one weekend.
-2. Designed a cover in Canva using a free template.
-3. Uploaded the files to Gumroad and set the price at $19.
-4. Wrote three evergreen blog posts that rank for search terms related to freelance contracts and linked to the product page.
+**What the numbers look like:** If 1,000 people visit the landing page and 3 percent buy a $25 template, that is $750 from a single piece of traffic. I do not touch the delivery; the platform emails the file instantly.
 
-**The numbers:** The product took roughly 20 hours to build from idea to first sale. It now earns between $300 and $600 per month, depending on search traffic. My only maintenance is answering customer emails, which takes about 30 minutes per month.
+## 2. Evergreen Content with Affiliate Links
 
-## System 2: An Automated Newsletter with Affiliate Links
+I write detailed guides that answer questions people type into search engines. Instead of chasing trends, I target topics that do not change: how to choose a bank account, how to set up a home office, or how to compare software for small business.
 
-I run a simple email newsletter that goes out on a fixed schedule. Every issue contains one practical tip and one recommendation for a tool I actually use. When a reader clicks my link and subscribes to that tool, I receive a referral fee.
+**The workflow:**
+1. Find a question with steady search volume using a free tool like Google Keyword Planner or Ubersuggest.
+2. Write a 1,200- to 1,800-word guide that includes step-by-step instructions and screenshots.
+3. Insert affiliate links to tools I actually use. When someone signs up, I earn a flat fee or a percentage of the first sale.
+4. Publish on WordPress or Substack. I do not republish or rewrite unless a tool changes its interface.
 
-**Tools used:** ConvertKit for email automation, WordPress for the archive pages, and Unsplash for free images.
+**Typical returns:** A single article might earn $40 to $200 per month in affiliate commissions after it ranks. The work happens once; the payouts arrive monthly.
 
-**The setup:**
-1. Created a landing page offering a free checklist in exchange for an email address.
-2. Wrote a 12-email welcome sequence that delivers value and introduces affiliate tools gradually.
-3. Set the emails to send automatically after someone joins the list.
-4. Publish one new article per month to keep the archive fresh, but the core revenue comes from the automated sequence, not new issues.
+## 3. Dividend-Paying Index Funds
 
-**The numbers:** With 3,000 subscribers and an average open rate of 8 percent, the newsletter generates roughly $800 per month across three affiliate programs. The upfront writing took about 40 hours. Maintenance is one new article per month, roughly 3 hours.
-
-## System 3: An Evergreen Online Course
-
-I recorded a short course teaching a specific technical skill: setting up automated backups for small websites. I did not aim for a massive production. I used a USB microphone, a screen recorder, and a slide deck.
-
-**Tools used:** OBS Studio for recording, Audacity for audio cleanup, Teachable for hosting, and Stripe for payouts.
+I automate contributions into broad-market index funds that distribute dividends quarterly. I use a low-fee brokerage such as Vanguard or Fidelity and set up an automatic monthly transfer from my checking account.
 
 **The setup:**
-1. Outlined six modules, each under 15 minutes.
-2. Recorded and edited all videos in about 15 hours.
-3. Uploaded the videos to Teachable and organized them into a curriculum.
-4. Set the price at $99 and connected a sales page with a payment gateway.
-5. Connected the sales page to an email sequence that reminds interested visitors about the course over five days.
+1. Open a brokerage account.
+2. Select one or two total-market index funds with expense ratios under 0.10 percent.
+3. Schedule an automatic deposit, even if it is only $100 per month.
+4. Reinvest dividends automatically so the position compounds.
 
-**The numbers:** Total upfront cost was about $1,200 for software licenses, a microphone, and a course platform subscription. The course sells an average of four copies per month, producing roughly $400 in
+This is the slowest system to start paying meaningful cash, but it requires zero content creation and zero customer support.
+
+## The Honest Limitation
+
+None of these systems are truly hands-off forever. Digital products need occasional updates when software changes. Evergreen articles lose search position if competitors publish better guides. Index funds fluctuate with the market. The trade-off is that you trade upfront time and occasional maintenance for income that is not tied to your hourly presence. If you stop maintaining the assets, the income eventually decays.
+
+Start with one system. Build it, automate the delivery, and let it run while you build the next.

@@ -82,11 +82,11 @@
   "last_commit": "16c9e2853ba6221a979bf95c865d9f5bbca5fb91",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "What if the bottleneck is software demand, not supply?",
+    "topic": "6 months in: thank you, DEV, and the over 10,000 of you [community]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -202,7 +202,8 @@
     "i-turned-102-dev-posts-into-an-interactive-chinese-handscrol": 1798832835.0438902,
     "6-new-year-s-resolutions-for-a-developer-who-can-t-slow-down": 1798833023.4506922,
     "opinion-ai-vs-science-wsj": 1798834444.7928727,
-    "what-if-the-bottleneck-is-software-demand-not-supply": 1798834554.320534
+    "what-if-the-bottleneck-is-software-demand-not-supply": 1798834554.320534,
+    "6-months-in-thank-you-dev-and-the-over-10-000-of-you-communi": 1798834970.1478958
   },
   "warmup": {
     "last_run": "2027-01-01 19:51",
