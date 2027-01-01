@@ -1,115 +1,58 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows
 
-I spent six months last year debugging agent loops that ran for hours and produced nothing useful. The breakthrough wasn't a better model—it was treating agents like unreliable contractors who need tight contracts, not smart employees who need autonomy.
+I spent six weeks debugging an agent that kept rewriting its own instructions until it crashed. The fix was not a smarter model. It was a stricter workflow.
 
-Here's what works in production.
+An AI agent workflow is a loop where a model chooses a tool, runs it, reads the output, and decides what to do next. Without guardrails, that loop can run forever. I learned this by watching an agent burn through $80 in API calls in one afternoon because it never recognized that the task was finished.
 
-## The Architecture That Survives Contact With Reality
+Here is the system I use now, and the exact boundaries I set around it.
 
-**Single agent, single responsibility.** Every agent in my pipeline does exactly one thing: research, plan, write, review, or publish. No "research and write" agents. No "plan and execute" agents. When something breaks, I know exactly which contractor failed.
+## The stack I run
 
-My current stack:
-- **Orchestrator**: LangGraph (state machine, not chain)
-- **Research agent**: Perplexity API + custom search tools
-- **Planning agent**: GPT-4o with structured output (JSON schema)
-- **Writing agent**: Claude 3.5 Sonnet with few-shot examples
-- **Review agent**: GPT-4o-mini with rubric-based scoring
-- **Human gate**: Slack approval before publish
+- **Language:** Python
+- **Orchestration:** LangGraph for state management and conditional edges
+- **Memory:** PostgreSQL with pgvector for conversation history
+- **Queue:** Redis for job scheduling and retry tracking
+- **Models:** A large reasoning model for planning, a smaller model for classification and extraction
+- **Notifications:** Slack webhook for alerts and manual overrides
 
-Total latency for a 2,000-word article: ~4 minutes. Cost: ~$0.85.
+I keep the stack boring so the only unpredictable part is the model output.
 
-## The Contract System
+## A concrete workflow: inbound lead research
 
-Each agent receives and returns typed data structures. No free-form text between agents.
+This is the workflow I run for qualifying new business inquiries.
 
-```python
-# Research output schema
-class ResearchBrief(BaseModel):
-    key_points: List[str]
-    sources: List[Source]
-    gaps: List[str]
-    confidence: float  # 0-1
+**Step 1: Trigger and intake**
+A webhook receives an email. A classifier model reads the subject and body and labels it as `sales`, `support`, or `spam`. If the label is `spam`, the workflow ends. This costs less than one cent per message.
 
-# Planning output schema  
-class ArticlePlan(BaseModel):
-    headline: str
-    angle: str
-    sections: List[Section]
-    word_count_target: int
-    tone: Literal["analytical", "conversational", "authoritative"]
-```
+**Step 2: Entity extraction**
+An extraction model pulls the company name, domain, and contact name from the email. I validate the domain with a DNS check. If the domain does not resolve, the workflow pauses and flags the record for manual review.
 
-The confidence score on research output is the circuit breaker. Below 0.7, the workflow pauses for human intervention. This single threshold eliminated 80% of hallucinated articles.
+**Step 3: Research**
+A research agent uses a search API to find the company homepage and LinkedIn page. It scrapes the homepage and summarizes the value proposition in under 200 words. I set a 30-second timeout per scrape. If the site does not respond, the agent moves on without that data rather than hanging.
 
-## The Review Rubric That Catches What Tests Miss
+**Step 4: Scoring**
+A scoring model rates the lead from 1 to 10 based on four rules I hard-coded: industry match, company size, presence of a decision-maker title, and whether the email contains a specific pain point. Each rule is weighted. The model must output a JSON object with a score and a one-sentence justification.
 
-Unit tests verify syntax. The review agent verifies *substance*.
+**Step 5: Routing**
+- Score 8 to 10: Slack notification to the sales channel with the full summary.
+- Score 5 to 7: Draft email saved to a review folder. No automatic send.
+- Score 1 to 4: Auto-reply with a calendar link. No human involvement.
 
-```python
-REVIEW_RUBRIC = {
-    "accuracy": "All claims backed by cited sources from research brief",
-    "structure": "Follows plan sections exactly, no additions/deletions",
-    "tone": "Matches specified tone consistently",
-    "completeness": "Addresses all key_points from research brief",
-    "readability": "Flesch-Kincaid grade level 8-10",
-    "self_contained": "No references to 'above/below' or 'this article'"
-}
-```
+**Step 6: Logging**
+Every step writes to PostgreSQL: input, output, model used, token count, and latency. I review this table weekly to find where agents hallucinate or repeat themselves.
 
-Each criterion gets a 1-5 score. Weighted average below 3.5 triggers rewrite. The "self_contained" rule caught a bug where the writing agent kept referencing "as mentioned earlier" in sections that got reordered.
+## Guardrails that prevent runaway costs
 
-## The Loop That Doesn't Spiral
+I enforce three hard limits on every agent run:
 
-Agents retry. But unbounded retries burn budget and time.
+1. **Maximum iterations:** 10 steps per workflow. If the agent does not reach a terminal state, it stops and returns an incomplete status.
+2. **Tool timeout:** 60 seconds for any external API call. Longer calls fail fast and trigger a retry.
+3. **Budget alert:** A daily spending cap per workflow. When the cap is hit, new runs are queued for manual approval instead of executing automatically.
 
-```python
-MAX_RETRIES = 2
-RETRY_BACKOFF = 30  # seconds
+I also use a smaller, cheaper model for classification and extraction, reserving the larger model for the final scoring and summary. This cut my per-run cost by roughly 60 percent compared to sending every step through the most expensive model.
 
-async def run_with_retry(agent, input_data, validator):
-    for attempt in range(MAX_RETRIES + 1):
-        result = await agent.execute(input_data)
-        validation = validator(result)
-        if validation.passed:
-            return result
-        if attempt < MAX_RETRIES:
-            input_data = inject_feedback(input_data, validation.errors)
-            await asyncio.sleep(RETRY_BACKOFF)
-    raise WorkflowError(f"Agent failed after {MAX_RETRIES} retries")
-```
+## Error handling
 
-The `inject_feedback` function adds the validator's specific errors to the next prompt. Not "try again"—exactly what failed and why.
-
-Two retries. That's it. After that, human takes over. My logs show 94% succeed on first pass, 5% on second, 1% on third. The 0.06% that need human review are the weird edge cases no prompt engineering fixes.
-
-## State Management That Doesn't Leak
-
-LangGraph's checkpointing saves every node's input/output. I added a `run_id` that propagates through the entire workflow. When something breaks at 2 AM, I query:
-
-```sql
-SELECT * FROM workflow_runs 
-WHERE run_id = 'abc-123' 
-ORDER BY step_order;
-```
-
-I see every agent's raw input, raw output, validation result, and latency. Debugging a failed publish takes 30 seconds instead of 30 minutes.
-
-## The Honest Limitation
-
-**This architecture fails on open-ended creative work.**
-
-If you need "write something interesting about AI," the planner produces generic outlines, the writer produces competent but soulless prose, and the reviewer passes it because nothing is *wrong*. The system optimizes for *correct execution of a spec*, not *creative surprise*.
-
-For newsletters, documentation, case studies, SEO content—anything with a clear brief—it ships. For thought leadership, opinion pieces, or anything requiring a genuine point of view, I still write the first draft myself.
-
-## What I'd Build Next
-
-A "critic" agent that runs *before* the planner. Feed it the topic and target audience. Have it generate three distinct angles with reasoning. Human picks one. Then the planner executes that specific angle.
-
-Currently the planner generates its own angle. Sometimes it picks the obvious one. A separate critic step would force divergence before convergence.
-
----
-
-**The stack in one line**: LangGraph orchestrating specialized agents with typed contracts, rubric-based review, bounded retries, and full observability. Ships reliable content at $0.85/article. Doesn't do creativity.
+Agents fail in ways traditional code does not. A tool might return valid JSON but factually wrong
