@@ -1,37 +1,52 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practitioner's Guide
+# Building Agent Pipelines That Run Without Supervision
 
-Last month, I spent three sleepless nights debugging an agent pipeline that was supposed to handle customer support tickets automatically. What I learned wasn't glamorous—it was about building systems that survive real-world complexity, not just theoretical perfection.
+I started building agent pipelines after a manual data entry task ate six hours of my week. I needed a system that could take raw input, pass it through specialized agents, and spit out a finished result without me checking every step. What follows is the exact architecture I use, the tools I rely on, and the one trade-off I still live with.
 
-## The Core Architecture I Use
+## What an agent pipeline actually is
 
-My pipeline starts with a simple three-stage flow:
+An agent pipeline is a sequence of LLM-powered agents where the output of one agent becomes the input of the next, with state carried between steps. Unlike a single chatbot that tries to answer everything, each agent in the pipeline has one narrow job: validate, research, score, draft, or route. I treat them like stations on an assembly line.
 
-1. **Ingestion Layer**: I use n8n to pull data from multiple sources (webhooks, APIs, file uploads). This runs on a small DigitalOcean droplet with 2GB RAM. The key is keeping this layer lightweight—I've seen teams waste weeks trying to make it perfect when it just needs to move data reliably.
+## My stack
 
-2. **Processing Stage**: Here's where I route data based on type. Support tickets go to one agent chain, sales inquiries to another. I use LangChain's runtimable pipelines with explicit error handling. Each pipeline has a 15-second timeout hard-coded in. This prevents one slow request from choking the entire system.
+I run these pipelines on a stack I have used for over a year:
 
-3. **Output Layer**: Results get written to a PostgreSQL database with proper indexing. I also push important decisions to Slack channels for human oversight. The human-in-the-loop check happens 8% of the time in production—not zero, not 100% automation.
+- **Orchestration:** LangChain and CrewAI for agent definition
+- **State and caching:** Redis
+- **API layer:** FastAPI
+- **Scheduling and triggers:** n8n
+- **LLM providers:** OpenAI and Anthropic, switched per agent based on cost and speed
 
-## The One Trade-Off Everyone Ignores
+A full pipeline run costs me between $0.03 and $0.08 in API tokens, depending on how much research each agent performs.
 
-Here's what my architecture doesn't do well: it assumes relatively stable input formats. When a client suddenly starts sending nested JSON with 50 layers of objects, the pipeline breaks. I've built retry mechanisms and format detection, but there's always a lag while I update the ingestion rules. The trade-off is speed and simplicity versus handling completely unpredictable input structures.
+## The pipeline I run weekly
 
-I've seen teams try to solve this with complex schema validation upfront, but that just slows everything down. My approach accepts some manual intervention in exchange for faster iteration.
+Here is the concrete flow I use for processing inbound leads. It has five stages.
 
-## Tools That Actually Work
+**Stage 1: Intake agent**  
+Receives a JSON webhook payload. Validates that name, email, and company are present. Rejects about 12 percent of submissions immediately for missing fields. Returns a normalized object or an error code.
 
-- **n8n** for workflow orchestration (free, self-hosted)
-- **LangChain** for agent chains (specifically `RunnableParallel` and `RunnableBranch`)
-- **PostgreSQL** with JSONB columns for flexible storage
-- **Redis** for caching expensive LLM responses
-- **Sentry** for error tracking (non-negotiable for me)
+**Stage 2: Research agent**  
+Queries three public data sources using the company domain. Caches results in Redis so repeated lookups for the same domain do not cost extra tokens. Outputs a structured summary with industry, size, and tech stack signals.
 
-## The Debugging Setup That Saves Me
+**Stage 3: Scoring agent**  
+Assigns a score from 0 to 100 based on five hardcoded rules. Leads below 70 are archived. Leads above 70 move forward. I tuned these weights manually over two months of trial and error.
 
-I log every decision point with structured JSON to a separate table. When something goes wrong, I can replay the exact path an agent took by looking at 50 lines of log data. This takes five minutes instead of five hours.
+**Stage 4: Draft agent**  
+Writes three email variants using a 400-word prompt template that includes the research summary and score. Each variant targets a different pain point. Output is plain text, not HTML.
 
-The pipeline runs at about 120 requests per minute with 99.2% success rate. The failures? Usually malformed input or API timeouts—both handled by the retry logic I built after that three-night debugging marathon.
+**Stage 5: Router**  
+Sends high-scoring leads to a Slack channel and medium-scoring leads to an email queue. Low-scoring leads go to a spreadsheet for later review.
 
-What I tell every team: start simple, add complexity only when you need it, and always plan for human intervention. Perfect automation is a myth; reliable automation with clear failure paths is what keeps systems running.
+## Error handling and retries
+
+Every agent wraps its call in a retry block. If an LLM call times out or returns malformed JSON, the system retries twice with exponential backoff. After three failures, the item drops into a dead-letter queue that I review once a week. Without this, one bad API response would stall the entire pipeline.
+
+## The honest limitation
+
+The biggest trade-off is observability. When a chain of four agents produces a weird output, tracing exactly which agent introduced the error takes time. I once spent an afternoon debugging a scoring agent that was penalizing valid leads because a research agent returned empty JSON, and the pipeline treated null as zero instead of halting. Debugging distributed agent logic is harder than debugging a single script.
+
+## How to start
+
+Pick one repetitive task with clear inputs and outputs. Build a pipeline with two agents first: one to validate the input, and one to transform it. Add a third agent only after the first two run cleanly for a week. Give each agent a strict schema for what it accepts and what it returns. Do not try to make one agent do everything. That is how pipelines
