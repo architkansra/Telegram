@@ -1,5 +1,3 @@
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2027-01-01T05:46:07Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: redirected to /accounts/login/", "ts": "2027-01-01T05:46:13Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "28 sources, 0 naye videos ready, kind={'youtube': 3, 'kick': 0, 'manual': 18, 'twitch': 1, 'instagram': 2}, searches=1", "ts": "2027-01-01T05:46:18Z"}
 {"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 4 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2027-01-01T05:46:35Z"}
 {"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; yt-dlp-troubleshooting https://skills.sh/franciscobm", "ts": "2027-01-01T05:46:36Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2027-01-01T07:43:49Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:44:44Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI workflows", "ts": "2027-01-01T07:44:44Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:45:00Z"}
+{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2027-01-01T07:45:00Z"}
