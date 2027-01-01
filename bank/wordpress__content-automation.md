@@ -1,52 +1,49 @@
 # Content automation
 
-# My Content Automation Setup for Niche Sites
+# How I Automate Content Production Without Losing Quality
 
-I used to write every article by hand. That lasted three months before the backlog killed my momentum. I now run four niche sites and publish eight to twelve articles per month across them without writing every word myself. Here is the exact system I use, what it costs, and where it still breaks down.
+I used to spend Sunday nights copying drafts from Google Docs into WordPress, formatting headlines, and scheduling posts one by one. It was tedious, and it meant I was editing when I should have been planning. I built a content automation system to remove the manual labor while keeping a human editor in the loop.
 
-## The stack
+Here is the exact setup I use, the tools I rely on, and the trade-off I accept.
 
-I keep the tool list short. Adding more software means more things to fix when something breaks.
+## The stack I run
 
-- **Airtable** for the content calendar and idea backlog
-- **Make** to move data between Airtable and WordPress
-- **An API-based AI writing tool** for first drafts
-- **Grammarly** for a first-pass grammar check
-- **Copyscape** to verify originality before publishing
-- **WordPress** as the publishing platform
+I use five core pieces of software:
 
-Total monthly software cost runs about $60 to $90 depending on API usage.
+1. **Google Sheets** as the content database. Each row is one article. Columns track the topic, target keyword, outline status, draft status, and final review status.
+2. **Make** (a no-code automation platform) as the connector between apps. You can use Zapier if you prefer; the logic is the same.
+3. **An AI writing assistant** for first drafts. I paste the outline into the tool, set a tone constraint, and generate a rough draft of roughly 800 to 1,200 words.
+4. **Grammarly** for a first-pass grammar and readability check.
+5. **WordPress** as the publishing endpoint, using the REST API to push posts directly from Make.
 
-## The workflow
+## My weekly workflow
 
-**Step 1: Capture ideas in Airtable**
-I maintain a base with four columns: topic, target keyword, intended audience, and status. I add ideas whenever I see a search gap or a product worth reviewing. I never write from a blank screen.
+I produce eight articles per month across three sites. The entire system runs on a repeatable loop.
 
-**Step 2: Build a brief**
-Before any automation runs, I fill out a one-page brief: working title, target word count (usually 1,200 to 1,800 words), three subheadings I want included, and one personal example or data point I will insert manually later. The brief takes ten minutes.
+**Step 1: Log the idea**
+I add a row to the Google Sheet with the topic and target keyword. I do not write the full article yet. I only capture the working title and the primary search intent.
+
+**Step 2: Build the outline**
+I open the row and write a five-point outline in a notes column. Each point is a subheading I want the draft to cover. I include one internal link target and one external source URL per article.
 
 **Step 3: Generate the draft**
-Make watches Airtable. When I flip a record’s status to “Draft,” it sends the brief to the AI writing tool via API and pulls the output back into a WordPress post as a draft. I set the temperature low so the writing stays predictable.
+I send the outline to the AI writing assistant with this instruction: "Write a 1,000-word article based on this outline. Use a direct, practitioner tone. Include the internal link and external source where they fit naturally." I copy the output into a Google Doc.
 
 **Step 4: Human edit**
-This is the non-negotiable part. I open the draft and:
-- Add the personal example from the brief
-- Rewrite the introduction and conclusion in my own voice
-- Cut any sentence that sounds like it was written by a committee
-- Check every product claim or statistic against the source
-- Run it through Grammarly and Copyscape
+I read the draft aloud and make three specific checks:
+- Does the introduction state the problem in the first two sentences?
+- Are there at least two short paragraphs under each subheading?
+- Did the AI invent any statistics or links? I delete anything I cannot verify.
 
-Editing takes twenty to forty minutes per article.
+This edit takes me twenty minutes per article.
 
-**Step 5: Schedule**
-I set the post to publish and move the Airtable record to “Scheduled.” I batch this on Monday mornings for the whole week.
+**Step 5: Push to WordPress**
+When the status in Google Sheets changes to "Ready," Make triggers. It pulls the title, body text, and featured image URL from the sheet and creates a new post in WordPress as a draft. I log into WordPress, set the category and tags, and hit publish.
 
-## The numbers
+## What this saves me
 
-Before automation, one article took me three to four hours. Now, end-to-end, it takes me about forty-five minutes, and most of that is the human edit. My cost per published article is roughly $0.20 to $0.50 in API fees, not counting my time.
-
-I aim for two articles per site per week. At that volume, I can keep four sites active without hiring a full-time writer.
+Before automation, producing eight articles took me roughly six hours of copying, pasting, and formatting. Now I spend about ninety minutes on oversight and editing for the same volume. The writing still takes time, but the mechanical work is gone.
 
 ## The honest limitation
 
-Automation flattens voice. If I publish the raw AI output without heavy editing, the content reads fine but earns poorly because readers cannot tell who wrote it or why they should trust it. I treat automation as a way to produce a rough draft, not a finished article. Sites that rely entirely on unedited automated output eventually lose traffic because the content offers nothing a reader cannot get elsewhere.
+Automation amplifies whatever you feed it. If my outline is weak or my keyword research is off, the system publishes mediocre articles faster than I could by hand. I still have to do the thinking up front; the tools only handle the execution.
