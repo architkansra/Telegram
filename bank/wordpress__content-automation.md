@@ -1,60 +1,54 @@
 # Content automation
 
-# Automating Content Production for Niche Sites
+# How I Automate Content Production Without Losing Quality
 
-I publish twelve articles a week across three niche sites and spend less than five hours on production. The rest happens through an automation pipeline I built and still run weekly. It does not write and publish on full autopilot without oversight, but it removes the blank-page problem and the manual copy-paste work that used to eat my mornings.
+I used to spend six hours writing and formatting blog posts. Now I spend forty-five minutes reviewing drafts and hitting publish. The difference is a content automation pipeline I built two years ago and have run continuously since.
 
-Here is the exact stack and workflow I use, with the numbers attached.
+Here is the exact system I use, the tools involved, and where it still requires human judgment.
 
-## The stack
+## The Database Layer
 
-- **Google Sheets**: Acts as the content buffer and editorial calendar. One row per article, with columns for keyword, target URL, draft status, and publish date.
-- **Make.com**: Orchestrates the movement between apps. I could use Zapier, but Make gives me more control over HTTP modules and costs less at my volume.
-- **Large language model API**: I send prompts to a model via API, not through a chat interface. This keeps each draft under a few cents in token costs.
-- **WordPress REST API**: Pushes the finished draft directly to the site as a pending post.
-- **Grammarly and Copyscape**: Manual checks before anything goes live.
+Everything starts in Airtable. I maintain a base with four columns:
 
-## The weekly workflow
+1. **Topic** — a one-sentence article idea
+2. **Target keyword** — the primary search phrase
+3. **Status** — a single-select field with options: Idea, Ready, In Review, Published
+4. **Draft** — a long-text field where the automation drops the machine-generated article
 
-**Sunday morning: populate the sheet**
-I dump a list of target keywords into the sheet. For each keyword I note the search intent (informational, comparison, or buyer intent) and the monetization method—usually affiliate links or display ads. I aim for twelve rows, one per article.
+When I change a record’s status to Ready, the automation triggers. I typically queue ten to fifteen articles at a time.
 
-**Sunday afternoon: generate drafts**
-Make watches the sheet. When a row is marked "Ready," it sends a prompt to the API. The prompt includes:
-- The keyword
-- The intended word count (800 to 1,200 words)
-- The outline structure (H2s and H3s)
-- A instruction to avoid listicle clichés and keep paragraphs under four lines
+## The Automation Workflow
 
-The API returns a draft in markdown. Make writes that draft into a second sheet column labeled "AI Draft."
+I use Make.com to orchestrate the pipeline. The scenario runs on this sequence:
 
-**Monday through Thursday: human editing**
-I open each draft and do three things:
-1. Replace generic claims with specific numbers or examples from my own testing.
-2. Insert affiliate links and internal links to older posts on the same site.
-3. Run it through Grammarly and Copyscape.
+1. **Watch Airtable** — triggers when a record moves to Ready status.
+2. **Generate draft** — sends the topic and keyword to the OpenAI API with a prompt that requests an 800-word article, H2 subheadings, and a concluding summary. I set temperature to 0.7 and max tokens to 1,600.
+3. **Fetch image** — queries the Unsplash API for a photo matching the target keyword and downloads the URL.
+4. **Create WordPress post** — uses the WordPress REST API to create a new post as a draft, assigns it to the correct category, sets the featured image from Unsplash, and populates the post content with the AI draft.
+5. **Notify me** — sends a Slack message with the WordPress edit URL so I can review it.
 
-This editing takes fifteen to twenty minutes per article.
+The entire technical setup took one weekend. Monthly tool costs run about $89 across Airtable, Make, and API usage.
 
-**Friday: publish**
-I change the WordPress status from pending to published. Make can handle this automatically, but I keep a manual publish step so I can preview the formatting on mobile before it goes live.
+## My Review Step
 
-## What the numbers look like
+The automation writes the first draft. I do not publish it untouched.
 
-At twelve articles per week, my API spend runs roughly $0.04 to $0.08 per article depending on length. The human editing time is about three hours total. Without the pipeline, producing the same volume would take me fifteen to twenty hours of writing and formatting.
+When the Slack notification arrives, I open the WordPress editor and spend ten to fifteen minutes on each post:
 
-The sites monetize through affiliate commissions and ad revenue. Automation does not create the income by itself; it increases output volume so each site has enough indexed pages to capture long-tail search traffic over time.
+- Rewrite the introduction to match my voice
+- Add two or three internal links to older articles on the site
+- Verify any statistics or product claims
+- Replace generic AI transitions with tighter phrasing
+- Set the publish date or schedule it
 
-## The honest limitation
+After review, I change the Airtable status to Published. The whole batch of ten articles usually takes me about two hours from notification to schedule.
 
-Automated drafts are structurally sound but thin on lived experience. The model can summarize a product category, but it cannot tell you that a specific tool broke after six months of daily use, or that a settings menu moved after an update. Every monetized page—especially reviews and comparisons—needs a manual fact-check and a personal anecdote before publishing, or the content reads like generic filler and fails to convert.
+## Honest Limitation
 
-## Quick-start checklist
+Automation handles volume and structure, but it does not handle original insight. The AI drafts are grammatically correct and topically relevant, yet they consistently lack personal anecdotes, specific case studies, and nuanced opinion. If I publish without editing, the content reads like generic web filler. The trade-off is that I save roughly twelve hours of production time per month, but I must still invest editorial time in every piece, or the site loses its distinct voice.
 
-If you want to replicate this, start here:
+## What This Looks Like at Scale
 
-1. Create a Google Sheet with columns for keyword, intent, draft, and status.
-2. Connect the sheet to Make.com using the Google Sheets module.
-3. Add an HTTP module that calls your chosen language model API with a templated prompt.
-4. Map the API response back to the sheet.
-5. Add a
+I run this pipeline for three niche sites. Combined, they publish thirty articles per month. Without automation, that output would require a part-time writer or my full attention for several days each month. With it, I manage the editorial calendar in an afternoon and spend the rest of my time on promotion and product work.
+
+If you are considering a similar setup, start with one site and five articles. Map the manual steps you repeat every time, then automate them one at a time. The tools change, but the principle stays the same: let the machine handle the repeatable production work, and reserve your time for the judgment that machines cannot provide.
