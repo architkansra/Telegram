@@ -1,92 +1,77 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Scheduled Tasks Without Paying for a Service
+# Zero-Cost Automation: My Setup for Hands-Off Repetitive Tasks
 
-I stopped paying for automation when I realized my server was already idle eight hours a day. Instead of subscribing to a workflow platform, I wrote a shell script, scheduled it with cron, and routed alerts through a free SMTP relay. It has run without interruption for three years.
+I used to manually move downloaded files into folders, rename them, and log the results in a spreadsheet. It took twenty minutes each time, and I kept forgetting to do it until the pile became unmanageable. I decided to stop doing that work by hand, but I refused to pay a monthly subscription for a no-code automation platform. Instead, I built a zero-cost system using tools already on my computer and free tier accounts I already had.
 
-Here is the exact setup I use, with the tools, commands, and trade-offs.
+Here is exactly how I set it up, what I run, and where it falls short.
 
-## The core stack
+## The Core Rule
 
-Everything below costs zero dollars. It assumes you have access to a Linux machine—either a VPS you already pay for, a Raspberry Pi, or a GitHub Actions runner.
+Automation should cost time up front, not money forever. If a task repeats more than once a month and follows predictable rules, I script it. If it requires human judgment, I leave it alone.
 
-- **Bash** for glue logic
-- **cron** for scheduling
-- **Python 3** for anything Bash cannot handle cleanly
-- **curl** and **jq** for API calls
-- **msmtp** or **Postfix** for email relay
-- **GitHub Actions** as a free cloud scheduler if you do not want to leave a machine on
+## Tool 1: Python for File Handling
 
-## Step 1: Write the script
+My most-used automation is a Python script that watches my downloads folder, identifies PDFs and CSVs by extension, and moves them into dated archive folders on my external drive. It also appends a row to a local CSV log with the filename and destination.
 
-I automate database backups. The script dumps a SQLite database, compresses it, uploads it to an S3-compatible bucket, and emails me if anything fails.
-
-```bash
-#!/bin/bash
-set -euo pipefail
-
-DB="/var/lib/myapp/data.sqlite"
-BACKUP_DIR="/tmp/backups"
-BUCKET="s3://my-zero-cost-backups"
-DATE=$(date +%Y-%m-%d_%H-%M-%S)
-ARCHIVE="$BACKUP_DIR/db_$DATE.sqlite.gz"
-
-mkdir -p "$BACKUP_DIR"
-
-sqlite3 "$DB" ".backup '$DB.tmp'" 2>/dev/null || true
-gzip -c "$DB.tmp" > "$ARCHIVE"
-rm -f "$DB.tmp"
-
-aws s3 cp "$ARCHIVE" "$BUCKET/" --quiet
-
-echo "Backup completed: $ARCHIVE" | msmtp -t -a default alerts@example.com
-
-rm -f "$ARCHIVE"
-```
-
-Key details:
-- `set -euo pipefail` makes the script exit immediately on any error, which is how cron knows something broke.
-- `sqlite3 .backup` creates a consistent snapshot without locking the application.
-- `msmtp` is a lightweight SMTP client. I configure it once in `~/.msmtprc` with credentials for a free email relay (many providers offer a free tier for transactional mail).
-
-## Step 2: Schedule it with cron
-
-On the server, I run:
-
-```bash
-crontab -e
-```
-
-Then I add this line:
-
-```cron
-0 3 * * * /home/user/scripts/db_backup.sh >> /home/user/logs/backup.log 2>&1
-```
-
-This runs every day at 3:00 AM. Standard output and errors append to a log file so I can inspect failures later without receiving an email every morning.
-
-To test the schedule immediately, I run the script manually first:
-
-```bash
-/home/user/scripts/db_backup.sh
-```
-
-If it returns exit code `0` and the file appears in the bucket, the cron entry is safe to enable.
-
-## Step 3: Handle APIs without a paid connector
-
-When I need to pull data from a web API instead of a local database, I use Python with only the standard library plus `requests` (installable via `pip install requests`).
-
-Example: check a price endpoint and send a Telegram alert if it drops below a threshold.
+The script uses only the standard library: `os`, `shutil`, `pathlib`, and `csv`. No `pip install` required.
 
 ```python
-import json
 import os
-import requests
+import shutil
+from pathlib import Path
+from datetime import datetime
 
-URL = "https://api.example.com/price"
-THRESHOLD = 42.00
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+downloads = Path.home() / "Downloads"
+archive = Path("/Volumes/Backup/Downloads")
+log_file = Path("/Users/me/scripts/automation_log.csv")
 
-response = requests.get(URL, timeout
+extensions = {".pdf", ".csv"}
+
+for file in downloads.iterdir():
+    if file.suffix.lower() in extensions:
+        dest_folder = archive / datetime.now().strftime("%Y-%m")
+        dest_folder.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(file), str(dest_folder / file.name))
+        with open(log_file, "a", newline="") as log:
+            writer = csv.writer(log)
+            writer.writerow([file.name, str(dest_folder / file.name)])
+```
+
+I run this manually when I need it, but the real automation happens when I pair it with a scheduler.
+
+## Tool 2: Cron and Task Scheduler
+
+On macOS and Linux, I use `cron` to trigger the script without thinking about it. I open the crontab with `crontab -e` and add a line that runs the script on a schedule I define.
+
+```
+0 3 * * * /usr/bin/python3 /Users/me/scripts/archive_downloads.py >> /Users/me/scripts/cron.log 2>&1
+```
+
+On Windows, I use Task Scheduler. I create a basic task, set the trigger to run when I want, and point the action to `python.exe` with the full path to my script. The trade-off with local scheduling is simple: if the computer is asleep or turned off, the task does not run.
+
+## Tool 3: GitHub Actions for Cloud Tasks
+
+For jobs that need to run even when my laptop is closed, I use GitHub Actions. It is free for public repositories, and the free minutes are enough for light personal automation.
+
+I created a private repository (free on GitHub) and added a workflow file at `.github/workflows/auto_label.yml`. The workflow checks for new issues in one of my projects and applies a label based on keywords in the title.
+
+```yaml
+name: Auto-label issues
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.issue;
+            const title = github.context.payload.issue.title.toLowerCase();
+            let label = "triage";
+            if (title.includes("bug")) {
+              label = "bug

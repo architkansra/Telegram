@@ -79,7 +79,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "8740b2c5d4476719640bb80d444b088b038e960f",
+  "last_commit": "a126c1e838cbc67d874c4c3a7bed201f41353270",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "China proposes law to curb runaway AI models, raising hope of US safety pact - The Guardian",
@@ -200,10 +200,10 @@
     "officer-passing-orders-using-ai-is-responsible-for-legality-": 1798822080.6747324
   },
   "warmup": {
-    "last_run": "2027-01-01 15:57",
-    "spent": 40,
-    "queue_posts": 13,
-    "bank_posts": 8
+    "last_run": "2027-01-01 16:57",
+    "spent": 15,
+    "queue_posts": 11,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
@@ -529,7 +529,7 @@
       "hashnode": "2027-01-01T09:59:00Z"
     }
   },
-  "heartbeat": 1798813248.4489844,
+  "heartbeat": 1798822645.972127,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
