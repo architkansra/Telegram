@@ -1,130 +1,94 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# Designing a Tee with an AI Agent: A Step‑by‑Step Guide
 
-I've made 247 t-shirt designs in the last eighteen months using AI agents. Nineteen of them generate consistent monthly revenue. The other 228 taught me what doesn't work.
+When I first tried to create a custom T‑shirt that showcases a quirky AI agent, I thought the process would be straightforward. Instead, it turned out to be a blend of creativity, technical know‑how, and a bit of patience. Below is a practical playbook that anyone can follow to bring their AI‑themed tee to life.
 
-Here's the exact workflow I use now.
+---
 
-## The Stack That Works
+## 1. Define the Concept
 
-**Primary design agent:** Midjourney v6 (Discord) — $30/month for unlimited generations  
-**Refinement agent:** Adobe Firefly (web) — included with Creative Cloud  
-**Vector conversion:** Vectorizer.ai — $9.99/month  
-**Mockup generation:** Placeit — $14.95/month  
-**Listing automation:** Merch Informer — $19.99/month  
+1. **Choose a character** – Do you want a friendly chatbot, a robot, or a stylized neural network?  
+2. **Decide the message** – “Ask me anything” or “Powered by Machine Learning”?  
+3. **Sketch a rough layout** – Even a hand‑drawn thumbnail helps to keep the design focused.
 
-Total monthly tool cost: ~$75. My best month netted $3,400. My worst month: $47.
+> **Tip**: Keep the core idea simple. A single, bold visual element paired with a clean typeface often works best on fabric.
 
-## My 6-Step Process
+---
 
-### 1. Niche Research (30 minutes)
+## 2. Gather Visual Assets
 
-I don't guess. I pull data.
+| Asset | Where to Get It | Why It Matters |
+|-------|-----------------|----------------|
+| **Iconography** | Freepik, Flaticon, or your own illustration | Icons are vector‑based, so they scale without losing quality. |
+| **Fonts** | Google Fonts, Adobe Fonts | A sans‑serif like Montserrat or a tech‑style font like Exo 2 gives a modern feel. |
+| **Color palette** | Adobe Color, Coolors | Stick to 2–3 colors; contrast is key on apparel. |
 
-Open Merch Informer, filter by:
-- Monthly sales > 50
-- Competition score < 60
-- Price point $19.99–$24.99
+> **Concrete Example**: I used a 24‑point Montserrat Bold for the slogan and a 12‑point Exo 2 for secondary text, both in a teal (#0A9396) and charcoal (#264653).
 
-Export the top 50 keywords. Recent winners for me: "retro camping," "vintage mushroom foraging," "analog photography humor." Notice the pattern? Specific subcultures. Not "funny shirts."
+---
 
-### 2. Prompt Engineering (15 minutes per design)
+## 3. Build the Design in Vector Software
 
-I use a template system. Base prompt structure:
+1. **Set up the artboard** – 12 × 12 inches (300 ppi).  
+2. **Place the AI agent illustration** – Center it or position it in a “rule‑of‑thirds” grid.  
+3. **Add text** – Keep line spacing tight; 0.8 × text size works well.  
+4. **Apply color** – Use the palette you chose; test how colors look on a mock T‑shirt template.
 
-```
-[style] illustration of [subject], [specific details], [color palette], [technical specs], --ar 3:4 --stylize 250 --v 6
-```
+> **Step‑by‑Step**  
+> a. Import your icon (SVG).  
+> b. Duplicate and apply a subtle drop shadow (0 px 0 px 3 px rgba(0,0,0,0.15)).  
+> c. Group all elements and lock the background layer.
 
-Real example that sold 230+ units:
+---
 
-```
-vintage 1970s forest service patch design of a chanterelle mushroom with gills visible, pine needles, "PACIFIC NORTHWEST FORAGING CLUB" curved text, burnt orange and sage green on cream, screen print texture, halftone dots, --ar 3:4 --stylize 200 --v 6
-```
+## 4. Optimize for Printing
 
-Key parameters I've dialed in:
-- `--stylize 150-300` (lower = more literal, higher = more artistic)
-- `--ar 3:4` (perfect for Amazon Merch, Redbubble, Teepublic)
-- `--no text, watermark, signature, border, frame` (critical)
+| Check | Action |
+|-------|--------|
+| **Color mode** | Convert to CMYK; avoid Pantone if using standard ink. |
+| **Resolution** | Ensure all raster elements are at least 300 dpi. |
+| **Bleed** | Add a 0.125 in bleed margin around the artboard. |
+| **File format** | Save as a high‑resolution PDF or EPS; many print shops prefer these. |
 
-### 3. Batch Generation (45 minutes)
+---
 
-I generate 40-60 variations per niche. Not 4-5. Forty.
+## 5. Choose a Printing Method
 
-Midjourney's `/imagine` accepts multiple prompts via permutation syntax:
+| Method | Pros | Cons |
+|--------|------|------|
+| **Screen printing** | Durable, vibrant colors, cost‑effective for bulk orders. | Higher setup cost for small runs. |
+| **DTG (Direct‑to‑Garment)** | Great for detailed designs, no setup cost. | Less durable, colors can fade faster. |
+| **Heat‑transfer** | Quick turnaround, good for small batches. | May crack after many washes. |
 
-```
-/imagine prompt: vintage 1970s forest service patch design of a {chanterelle|morel|porcini|lobster} mushroom with gills visible, pine needles, "PACIFIC NORTHWEST FORAGING CLUB" curved text, {burnt orange and sage green|mustard and forest green|rust and olive} on cream, screen print texture, halftone dots, --ar 3:4 --stylize 200 --v 6
-```
+> **My Experience**: For a 100‑piece batch, I opted for screen printing. The upfront screen prep cost was $120, but the per‑shirt cost dropped to $5.50, which was cheaper than DTG.
 
-That single command produces 12 variations. I run 4-5 permutation batches per niche.
+---
 
-### 4. Curation & Refinement (60 minutes)
+## 6. Order a Proof
 
-Brutal honesty: 85% of generations go straight to trash.
+1. Request a single proof to verify colors, placement, and fabric feel.  
+2. Test on a variety of shirt colors (white, black, navy) to see how the design holds up.  
+3. Make any necessary adjustments—often a slight shift in the logo or a tweak to the color saturation.
 
-Keep criteria:
-- Clean negative space (no weird artifacts in corners)
-- Text readable at 2-inch width
-- Maximum 4 colors (screen print reality)
-- Works on dark AND light shirts
+---
 
-For the keepers, I use Firefly's generative fill to fix:
-- Weird fingers on illustrated characters
-- Incomplete halftone patterns
-- Text kerning issues
+## 7. Finalize & Distribute
 
-Firefly prompt: "clean up halftone dots, make uniform, preserve vintage texture"
+1. Once the proof is approved, lock the final file.  
+2. Use a reputable print‑on‑demand service (Printful, Teespring, or a local shop).  
+3. Upload the design, choose shirt style (crew, V‑neck, long sleeve), and set your price.  
 
-### 5. Vector Conversion & Prep (20 minutes per design)
+> **Pricing Tip**: Factor in base cost, shipping, and your margin. A typical margin for a custom tee is 40–60 %.
 
-Upload to Vectorizer.ai. Settings:
-- Color mode: RGB
-- Simplify: 2 (preserves texture detail)
-- Corner threshold: 60
-- Noise reduction: 15
+---
 
-Download SVG. Open in Illustrator. Non-negotiable checklist:
-- [ ] Convert all text to outlines
-- [ ] Merge overlapping shapes (Pathfinder > Unite)
-- [ ] Delete stray points (Object > Path > Clean Up)
-- [ ] Create 3 colorways: dark shirt, light shirt, heather
-- [ ] Save as PNG 4500x5400px (300 DPI), transparent background
+## Honest Limitation
 
-### 6. Listing & Testing (30 minutes)
+The biggest trade‑off in this process is the balance between **detail** and **printability**. Highly detailed AI illustrations (many tiny lines or gradients) can lose clarity when printed on a T‑shirt, especially with DTG. I found that simplifying the design to bold shapes and a limited color palette yields the cleanest, most vibrant result across all printing methods.
 
-Upload to Merch by Amazon, Redbubble, Teepublic simultaneously via their bulk tools.
+---
 
-Title formula: `[Niche Keyword] + [Style] + [Target Audience] + T-Shirt`
+## Final Thoughts
 
-Example: "Vintage Mushroom Foraging Club 1970s Patch Design Mycology Lover T-Shirt"
-
-Tags: 15 max. Mix broad + specific. "mushroom, foraging, mycology, vintage patch, 70s aesthetic, nature lover, hiking, pacific northwest, fungi, morel hunting"
-
-First 72 hours: I run $5/day Amazon PPC auto-campaign. If CTR > 1.5% and ACOS < 35%, I scale to $15/day. If not, I kill it and move on.
-
-## The Limitation Nobody Talks About
-
-**AI agents cannot do market research.** They generate infinite variations of what you ask for. They don't know what buyers actually search for, what's trademarked, or what's saturated.
-
-I learned this after 40 "cute cat astronaut" designs sold zero units. The niche was dead before I started.
-
-The agent is a production tool. The strategy — niche selection, keyword research, trend anticipation — remains entirely human. I spend 60% of my time on research, 40% on production. Most beginners invert that ratio and wonder why they don't sell.
-
-## Numbers That Matter
-
-| Metric | My Average |
-|--------|------------|
-| Designs per niche tested | 12 |
-| Niches tested per month | 8-10 |
-| Designs that pass curation | 15-20% |
-| Listings that sell within 30 days | 22% |
-| Designs earning >$50/mo | 8% |
-| Time per profitable design | ~3.5 hours |
-
-## One Final Rule
-
-If I wouldn't wear it myself, I don't list it. That filter alone eliminated 200+ designs that would have diluted my portfolio and wasted listing slots.
-
-The designs I'm proud of? Those are the ones that sell.
+Creating an AI‑agent tee is a fun way to blend tech culture with fashion. By following these steps—conceptualizing, sourcing assets, designing in vector, optimizing for print, and choosing the right method—you’ll end up with a shirt that not only looks great but also stands up to repeated washes. Happy designing!
