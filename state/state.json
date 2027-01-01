@@ -209,10 +209,10 @@
     "ai-speeds-up-fab-investigations-but-engineers-still-determin": 1798839930.4220767
   },
   "warmup": {
-    "last_run": "2027-01-01 21:09",
+    "last_run": "2027-01-01 21:48",
     "spent": 40,
     "queue_posts": 13,
-    "bank_posts": 11
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
