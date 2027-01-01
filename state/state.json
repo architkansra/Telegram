@@ -82,11 +82,11 @@
   "last_commit": "c5a7c41ec087f43ae964467a2eedd95f4a4a0c77",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How to use Semalt to automate your backlink profile and save hours on manual out",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "AI agents",
+    "until": 1798787967.0580542,
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
