@@ -1,82 +1,37 @@
 # Creator economy
 
-# The Creator Economy Isn't What You Think It Is
+# How I Built a Creator Income System That Doesn’t Depend on One Algorithm
 
-I've been making money online since 2012. Back then it was called "being a blogger" or "internet marketing." The term "creator economy" didn't exist. The mechanics haven't changed much — attention converts to trust converts to revenue — but the tooling has gotten dramatically better.
+I stopped trying to go viral. Instead, I built a creator income stack that treats platforms as traffic sources, not landlords.
 
-Here's what I've learned building multiple six-figure income streams across newsletters, courses, consulting, and digital products.
+Here is what I use and what it actually costs to run.
 
-## The Revenue Stack That Actually Works
+## The stack
 
-Most creators try to monetize too early with the wrong vehicle. Here's the progression that works:
+- WordPress (self-hosted) as the central hub
+- ConvertKit for email capture and automation
+- Gumroad for digital product delivery
+- Stripe for payment processing
+- Make to move data between tools without manual entry
 
-**Level 1: Trust Building (0–$1K/month)**
-- Free newsletter (I use ConvertKit, $29/month for up to 1,000 subscribers)
-- Weekly long-form content on one platform (I chose LinkedIn for B2B, Instagram for visual niches)
-- Zero paid ads. Organic only.
+## The numbers behind the system
 
-**Level 2: First Product ($1K–$10K/month)**
-- A $47–$97 self-paced course solving one specific problem
-- Built in Notion, delivered via Gumroad (10% + processing fees) or ThriveCart (one-time $495, no transaction fees)
-- Email sequence: 5-day nurture → pitch → FAQ → last call → down-sell to $27 template pack
+My email list holds roughly 2,100 subscribers. A typical free-to-paid conversion rate sits between 3 and 5 percent. I sell three digital products priced at $29, $79, and $249. The $29 product carries the volume, while the $249 product contributes most of the revenue.
 
-**Level 3: Recurring Revenue ($10K+/month)**
-- Paid newsletter tier ($10–$20/month) using Ghost or Substack
-- Community access (Circle.so at $39/month for up to 1,000 members)
-- High-ticket consulting ($2K–$5K/day) for implementation help
+Platform fees take about 10 percent across Gumroad and Stripe combined. Hosting and software subscriptions run around $85 per month. Everything above that is profit.
 
-My current split: 40% courses, 30% consulting, 20% recurring subscriptions, 10% affiliate/other.
+## The workflow
 
-## The Tools I Actually Pay For
+1. Publish a guide or tutorial on WordPress.
+2. Offer a free checklist or template in exchange for an email address.
+3. Send a five-email welcome sequence that introduces the $29 product.
+4. Tag buyers in ConvertKit and move them into a separate sequence for the $79 offer.
+5. Invite customers who complete the lower-tier products to a waitlist for the $249 offer.
 
-After wasting thousands on "creator stacks," here's what stays:
+I do not rely on a single social platform for discovery. Search traffic, email forwards, and direct links bring in the majority of new subscribers.
 
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| ConvertKit | $79 | Email automation, sequences, tagging |
-| ThriveCart | $0 (lifetime) | Checkout, upsells, affiliate management |
-| Notion | $10 | Course content, SOPs, content calendar |
-| Circle | $89 | Paid community, cohorts, events |
-| Descript | $24 | Video/audio editing, transcripts |
-| Canva Pro | $12 | Thumbnails, slide decks, lead magnets |
-| Zapier | $29 | Automations between tools |
+## The honest trade-off
 
-Total: ~$243/month. Everything else I've tried (Kajabi, Teachable, Mighty Networks, Patreon) added complexity without proportional revenue.
+You are responsible for everything. When the checkout page breaks, the email sequence misfires, or a refund request arrives, there is no platform support team to handle it. The upside is ownership; the downside is that you are the customer service department, the developer, and the marketer all at once.
 
-## The Content System
-
-I publish one long-form piece weekly. That piece becomes:
-- Newsletter issue (Tuesday)
-- LinkedIn article (Wednesday)
-- 3–5 short-form clips for Reels/TikTok/Shorts (batched Sunday)
-- Thread version for X (Thursday)
-- Podcast episode (bi-weekly, same topic deeper)
-
-Time investment: 6–8 hours/week total. I batch record video/audio monthly.
-
-## The Honest Trade-Off
-
-**You don't own the audience on rented land.**
-
-My email list of 12,400 subscribers is the only asset I truly own. When LinkedIn changed their algorithm in 2023, my reach dropped 60% overnight. My newsletter open rates stayed at 42%. Same audience, different pipe.
-
-The trade-off: building an email list is slower than viral social growth. It took me 18 months to hit 1,000 subscribers. A single viral Reel can do that in 48 hours. But the viral audience doesn't buy. My list converts at 3.2% on $97 products. Cold social traffic converts at 0.4%.
-
-## What I'd Do Differently Starting Today
-
-1. **Start the newsletter Day 1.** Not "when I have content." The list compounds. Social doesn't.
-2. **Pick one platform and go deep.** I split between LinkedIn and Instagram for two years. Mediocre on both. Going all-in on LinkedIn 3x'd revenue in 6 months.
-3. **Charge earlier.** I gave away a year of content before selling. The first paid product validated the business more than 50 free posts.
-4. **Hire an editor sooner.** $500/month for a part-time editor freed 10 hours/week. That time went into product development.
-
-## The Metric That Matters
-
-Not followers. Not views. Not even open rates.
-
-**Revenue per email subscriber per month.**
-
-Mine hovers around $2.80. Industry average is $1–$3. If you're under $1, fix the funnel before growing the list. If you're over $5, pour gasoline on list growth.
-
----
-
-*The creator economy rewards systems, not inspiration. Build the machine. Feed it weekly. Ignore the hype cycles.*
+If you want a system that survives algorithm changes, start with the email list. Everything else is secondary.
