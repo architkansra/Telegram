@@ -1,42 +1,58 @@
 # Freelancing with AI agents
 
-3,500 tokens, costing roughly $0.07, while my hourly rate for client work remains $75."
+# Freelancing with AI Agents: My Client Workflow
 
-Include limitation/trade-off: "The trade‑off is the latency introduced by the retrieval step; sometimes the agent spends additional seconds querying the vector store, which can extend the delivery timeline."
+I used to spend entire Fridays on admin: writing proposals, chasing briefs, formatting invoices, and updating spreadsheets. Now I run most of that through a small fleet of AI agents, and I only intervene at the approval gates. Here is exactly how I set it up, what it costs, and where it still breaks.
 
-Make sure not to use any date references. No "today". Avoid "recently". Ensure no "the past". Use present tense for steps.
+## What I mean by an agent
 
-Check for any time words: "first" might be problematic. Use "Initially" maybe also time. Safer: "In my setup, I define..." That's okay.
+I am not talking about a chatbot that answers questions in a sidebar. I mean an autonomous system that receives a goal, plans a sequence of steps, calls external tools, and delivers an output without me clicking through every turn. For freelancing, that looks like an agent that reads a client brief, researches the client’s public website, drafts a proposal, generates an invoice, and waits for my sign-off before sending anything.
 
-Let's write the article, ensuring no generic AI phrasing. Avoid "In this article". Use direct statements.
+## My stack
 
-Check for any hidden time words: "average" is okay. "initial" maybe time, but it's describing a step, not a date. Might be okay. But "initial" could be considered time reference. Safer: "In my configuration". Use "In my configuration" instead.
+I built this on tools that treat APIs as first-class citizens:
 
-Let's craft final answer.
+- **n8n** for workflow orchestration and webhook handling
+- **CrewAI** for defining agent roles and delegating tasks between them
+- **OpenAI API** and **Anthropic API** as the underlying models
+- **Airtable** as the client database and project tracker
+- **Stripe** for invoicing and payment links
+- **Slack** for agent-to-human notifications and approvals
 
-# Leveraging AI Agents for Freelance Development
+The whole thing costs me roughly $120 to $180 per month in API and platform fees, depending on how many proposals I am generating. That is less than what I used to lose in unbilled admin hours.
 
-I have structured my freelance practice around AI agents, using a combination of prompt engineering, retrieval‑augmented generation, and automated testing to deliver client projects faster and with higher consistency.
+## The workflow, step by step
 
-## Defining the Agent’s Role  
-I create a dedicated agent for code generation. The system prompt specifies the programming language, required libraries, and testing expectations, ensuring the output aligns with client standards from the start.
+Here is the exact path a new inquiry takes through my system.
 
-## Selecting a Model  
-I connect the agent to OpenAI’s GPT‑4 via the API, setting a temperature of 0.2 to balance creativity with determinism. This configuration typically consumes about 3,500 tokens per feature, costing roughly $0.07 per request.
+### Step 1: Intake capture
+A potential client fills out a Typeform. The submission hits an n8n webhook, which creates a new record in Airtable with status “New Lead.”
 
-## Adding Retrieval‑Augmented Generation  
-I store project documentation in a vector index on Pinecone. When the agent needs context, it retrieves relevant snippets using a similarity threshold of 0.78, which reduces hallucinations and keeps the generated code grounded in the existing codebase.
+### Step 2: Research agent
+One agent in CrewAI is assigned the role of Researcher. It receives the client’s company name and website URL. It scrapes the public homepage, the About page, and any visible pricing page, then summarizes:
+- What the company does
+- Who the likely decision-maker is
+- What services they might need based on their site copy
 
-## Automating Testing  
-After the agent produces code, I run unit tests with pytest. If the test suite fails, I feed the error messages back to the agent for iterative refinement. This loop typically adds 1–2 minutes of runtime but improves reliability.
+### Step 3: Proposal agent
+A second agent, assigned the role of Writer, takes the research summary and my standard service menu. It drafts a project proposal with:
+- A one-paragraph project understanding
+- Three scoped deliverables
+- A timeline in weeks
+- A fixed price based on my rate card
 
-## Deploying with CI/CD  
-I wrap the agent in a Docker container and trigger builds through GitHub Actions. The pipeline runs linting, security scans, and integration tests before pushing to a staging environment, ensuring each release meets quality benchmarks.
+The agent pulls my current rates from an Airtable base so pricing stays consistent without me editing templates.
 
-## Pricing and Rate Considerations  
-My average token consumption per feature (≈3,500 tokens) translates to a cost of $0.07. With an hourly rate of $75 for client work, the added AI expense remains a small fraction of the overall project budget, allowing competitive pricing.
+### Step 4: Invoice agent
+Once I mark the proposal as “Approved” in Airtable, a third agent generates a Stripe payment link and a contract draft. It populates the client name, project title, and amount automatically.
 
-## Honest Limitation  
-The primary trade‑off is the latency introduced by the retrieval step; sometimes the agent spends additional seconds querying the vector store, which can extend the delivery timeline. Balancing speed against accuracy requires careful tuning of the similarity threshold and token budget.
+### Step 5: Human gate
+All outputs land in a private Slack channel. I see the research summary, the proposal draft, and the invoice preview side by side. I click one button to approve or reject. If I approve, n8n sends the email and moves the Airtable record to “Active.” If I reject, the Writer agent gets my feedback and rewrites the proposal.
 
-By integrating these concrete tools and steps, I have been able to offer AI‑augmented development services that consistently meet client expectations while maintaining a clear view of cost and performance trade‑offs.
+## Numbers from my practice
+
+Before this setup, I spent about four hours per week on proposal writing, invoicing, and follow-up scheduling. After three months of running the agent workflow, that dropped to roughly forty-five minutes per week, almost all of it spent reviewing Slack notifications.
+
+I also noticed my proposal-to-call conversion rate stayed flat, which told me the agents were not making my pitches worse, but they were making them faster. I now take on one additional small project per month because the admin overhead no longer blocks me.
+
+## The honest
