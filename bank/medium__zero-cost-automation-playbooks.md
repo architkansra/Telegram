@@ -1,54 +1,61 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks: Three Workflows I Run for Free
+# How I Run My Service Business on $0 Automation Tools
 
-The first automation I built copied rows from a Google Sheet to a Trello card every time a status changed to "Ready." It cost nothing, ran for two years without me touching it, and saved me about four hours of manual copying each month. I have since replaced manual repetition with a handful of free-tier workflows. Here are the three playbooks I actually use, with the exact tools, limits, and steps.
+I started automating my work because I was tired of copying the same client details from an email into a spreadsheet, then into an invoice, then into a follow-up reminder. I had no budget for software, so I built everything using free tiers and open tools. It has been running for over a year without me entering a credit card number.
 
-## Playbook 1: Sheet-to-Task with Google Apps Script
+Here is the exact stack and the three playbooks I use.
 
-**Tool:** Google Sheets + Google Apps Script (free with any Google account)
+## The rule I followed
 
-**What it does:** Watches a spreadsheet for new rows and sends them to a task manager as checklist items.
+Only free tiers. No paid upgrades. No "free trial that converts automatically." If a tool required payment to unlock the core automation, I skipped it.
 
-**Steps:**
+My current monthly cost is $0. The trade-off is that every tool has a hard ceiling on tasks, subscribers, or operations, so I keep each workflow small and intentional.
 
-1. Open your Google Sheet. Click Extensions > Apps Script.
-2. Delete the default code and paste a bound script that listens for `onEdit` or runs on a time-driven trigger.
-3. In the script, reference the sheet by ID, grab the last row, and use the `UrlFetchApp` service to POST the row data to your task manager’s webhook endpoint.
-4. Click the clock icon in the Apps Script editor to add a trigger. Set it to run every hour or on form submit.
-5. Authorize the script when prompted. Google will show an unverified app warning; click Advanced > Go to [project name] (unsafe) because you wrote the code yourself.
+## Playbook 1: Client intake to invoice draft
 
-**Concrete numbers:** I use this to move 30 to 50 new leads per week from a intake sheet into a task board. It removes roughly 90 minutes of manual data entry monthly.
+This is the workflow that saved me the most time. When someone fills out my intake form, I want their details in a spreadsheet and an invoice draft waiting in my document folder.
 
-**Honest limitation:** Google Apps Script has a daily execution quota and a maximum runtime of six minutes per trigger. If your dataset grows past a few thousand rows, the script will time out or hit quota, and you will need to batch the logic or move to a different platform.
-
-## Playbook 2: Email-to-Spreadsheet with Make.com
-
-**Tool:** Make.com (formerly Integromat), free tier
-
-**What it does:** Scans a Gmail inbox for specific messages and logs them into a Google Sheet.
+**Tools:** Google Forms, Google Sheets, Make.com (free tier), Gmail, Google Docs.
 
 **Steps:**
+1. Create a Google Form with fields for name, email, service type, and project date.
+2. Connect the form to a Google Sheet so every submission lands in a row.
+3. In Make, create a scenario that watches the sheet for new rows.
+4. Map the row data into a Google Docs invoice template.
+5. Have Make email me a link to the generated draft so I can review and send it.
 
-1. Create a Make account and start a new scenario.
-2. Add the Gmail module > Watch Emails. Connect your Gmail account. Set the filter to only look at unread messages with a subject line containing a keyword you control, such as "INVOICE."
-3. Add a Google Sheets module > Add a Row. Map the sender, subject, received date, and body text to specific columns.
-4. Add a Router after the Gmail module. One route goes to Google Sheets. The other route goes to an Email module that sends a confirmation reply to the sender.
-5. Set the scenario to run every 15 minutes. Turn it on.
+**Time spent:** About 45 minutes to set up.  
+**Time saved:** Roughly 20 minutes per new client.
 
-**Concrete numbers:** The free tier gives you 1,000 operations per month. My scenario uses roughly 400 operations monthly to log about 200 invoices. I have not paid for Make in 18 months.
+## Playbook 2: Content distribution without logging in five times
 
-**Trade-off:** The free tier limits you to two active scenarios at a time. If you need more, you must disable one or upgrade.
+I write one piece of long-form content and want it shared across my social channels without manually posting to each one.
 
-## Playbook 3: Scheduled Report with GitHub Actions
-
-**Tool:** GitHub Actions, free tier
-
-**What it does:** Runs a small script on a schedule and emails or messages the output.
+**Tools:** An RSS feed from my blog, Zapier (free tier), Buffer (free tier).
 
 **Steps:**
+1. Set up a Zapier trigger that watches my blog's RSS feed for new items.
+2. Add an action that creates a Buffer post with the article title and link.
+3. Connect Buffer to Twitter and LinkedIn.
+4. Schedule the posts to go out at the same time each week.
 
-1. Create a private or public repository on GitHub.
-2. Add a Python script (or bash script) to the repo that pulls data from an API you already use and formats it into plain text.
-3. Create a folder at `.github/workflows/` and add a YAML file named `report.yml`.
-4. In the YAML, set `schedule:` with a
+**Limits to know:** Zapier's free plan allows 100 tasks per month. Buffer's free plan allows three social channels and ten scheduled posts at a time. I stay under both by only automating my primary blog feed.
+
+## Playbook 3: Follow-up sequence for new leads
+
+When a lead enters my spreadsheet, I want to send a welcome email immediately, then a check-in email three days later.
+
+**Tools:** Google Sheets, Make.com, MailerLite (free tier).
+
+**Steps:**
+1. Add new leads to a Google Sheet with columns for email address, name, and date added.
+2. Make watches the sheet and adds the lead to a MailerLite group.
+3. MailerLite sends the first email immediately upon group entry.
+4. A second Make scenario checks the sheet for leads older than three days who have not replied, then triggers the second email.
+
+**Numbers:** My free MailerLite account supports up to 1,000 subscribers and 12,000 emails per month, which covers my current lead volume.
+
+## The honest limitation
+
+Free tiers force simplicity. You cannot build complex branching logic—like "if the client selected Option A, send this contract; if Option B, send that one"—without hitting operation limits quickly. I have had to simplify several workflows into linear steps because the free plans do not support advanced conditional routing. I also spend about one hour every quarter checking that the free API connections still work, since free-tier integrations are sometimes the first to break when a platform updates its terms.
