@@ -1,25 +1,62 @@
 # Automation side hustles
 
-# The Quiet Power of Automation Side Hustles
+# How I Built a Repeatable Automation Side Hustle
 
-When I built my first script to scrape product prices from e-commerce sites, it wasn't some flashy startup idea—it was pure frustration. I was manually checking competitor pricing every morning before work, wasting 45 minutes daily on repetitive clicks. That annoyance became my entry point into automation side hustles, a path where small technical efforts compound into steady income without demanding constant attention. Here’s how I turned a weekend project into $180 monthly revenue, with concrete details you can replicate.
+I started selling small automations after I got tired of manual data entry in my own freelance work. The first one I sold was a two-step Zapier flow that moved Typeform entries into a Google Sheet and posted a Slack notification. I charged $150 for setup and $40 per month for maintenance. I now run a small pipeline of automation retainers for local service businesses and niche agencies.
 
-**The Hustle: Price Monitoring for Local Retailers**  
-I targeted small businesses struggling to keep up with Amazon’s dynamic pricing. Using Python, I created a scraper with BeautifulSoup that extracted product prices from three local competitor sites daily. Instead of selling raw data, I packaged it as a simple dashboard hosted on a $5/month DigitalOcean droplet. The workflow was:  
-1. **Setup**: Wrote the scraper (12 hours over two weekends), handling login sessions and CAPTCHA bypasses with rotating proxies ($2/month via BrightData).  
-2. **Delivery**: Used Google Sheets API to push updated prices to retailers’ spreadsheets via email triggers (no app installs needed).  
-3. **Pricing**: Charged $60/month per client—local butchers, coffee shops, and bookstores paid without hesitation once they saw inventory mismatches.  
+## Why small automations sell
 
-**Why It Worked (and Still Works)**  
-This model requires near-zero maintenance. The script runs nightly via cron jobs, and updates happen automatically. My oldest client has been with me for 14 months—renewing without prompts because their stock accuracy improved by 30%. Crucially, I never needed to handle support tickets; a single Slack message ("Price for X changed") meant I’d tweak the selector and rerun the script in 20 minutes. The scalability is undeniable: adding a fourth client took 3 hours total, just copying the existing script structure.
+Most businesses have repetitive tasks that cost an employee a few hours every week. They do not want to hire a developer, and they do not want to learn how to build workflows themselves. They want someone to connect the tools they already use and hand them a working system.
 
-**The Honest Trade-Off**  
-The limitation? Site structure changes break the scraper. When a major retailer updated their HTML layout last quarter, my script failed for two days until I diagnosed the issue. That meant:  
-- **Time cost**: 3 hours debugging (eating into my evening)  
-- **Revenue risk**: $60 in paused payments until fixed  
-- **Technical debt**: Now I allocate 5% of monthly revenue to maintain a test environment that catches these breaks early.  
+The tasks I automate most often are:
 
-But here’s the reality: this isn’t passive income—it’s *managed* income. You’re trading predictable, small bursts of technical work for recurring cash flow. Unlike content creation or freelancing, there’s no audience-building lag. The barrier to entry is low (Python + basic API knowledge), but the trade-off is that you’ll occasionally fix broken scripts instead of "doing nothing."  
+- Moving form submissions into a CRM or spreadsheet
+- Parsing email attachments and entering the data into accounting software
+- Round-robin lead assignment between sales reps
+- Posting content from a CMS to social channels
+- Sending follow-up sequences based on spreadsheet status changes
 
-**The Real Value**  
-What stuck with me isn’t the $180/month—it’s how this automation reshaped my workflow. I now batch similar tasks (like setting up new clients) into 2-hour blocks, freeing up 8+ hours weekly for higher-value work. The lesson? Start tiny: automate one painful task in your existing job (e.g., auto-filing expense reports with Google Apps Script), validate demand with a $20 test offer, then scale. The best side hustles vanish into your routine—they’re not another job, but a silent lever multiplying your existing effort. That’s the quiet power no trend can touch.
+## The stack I use
+
+I keep my toolset small so I can support what I build.
+
+- **Make** (formerly Integromat) for multi-step workflows with filtering and routing
+- **Zapier** for simple one-to-one connections when the client already pays for it
+- **Airtable** as a lightweight database and client-facing dashboard
+- **Google Apps Script** for Google Workspace-specific automation
+- **Python** with `pdfplumber` and `pandas` when I need to extract data from invoices or bank statements
+- **Gmail API** and **Google Drive API** for file-watching workflows
+
+I avoid custom-coded backends unless the task truly requires them. A side hustle should be maintainable by one person.
+
+## A concrete example
+
+One of my steady clients runs a property management company. Their leasing agents were copying tenant application details from emails into a spreadsheet and then into their property management platform.
+
+I built this flow:
+
+1. Gmail watches a shared inbox for messages with the subject "New Application"
+2. A Python script parses the PDF attachment and extracts name, phone, desired move-in date, and employer
+3. Make creates a record in Airtable if the email address is not already there
+4. Make sends a Slack message to the leasing team with a link to the Airtable record
+5. Once the agent changes the status to "Approved," Make pushes the data to their property management tool via webhook
+
+I charged $900 for the build and $120 per month for maintenance and monitoring.
+
+Another client pays $600 upfront plus $75 per month for a lead routing system that takes Webflow form submissions, assigns them round-robin in Airtable, emails the assigned rep, and creates a deal in HubSpot.
+
+## How I price the work
+
+I use a two-part model: a build fee plus a monthly retainer.
+
+- Build fees range from $400 to $1,500 depending on the number of steps and whether I need custom code
+- Retainers range from $50 to $200 per month depending on how many runs the workflow executes and how much monitoring I provide
+
+If I estimate a workflow will take me six hours to build and test, I quote a flat project fee based on value, not hourly. The retainer covers API changes, credential rotation, and minor adjustments.
+
+## How I find clients
+
+I do not rely on a single channel.
+
+- **Direct outreach:** I find agencies that use a specific stack, record a two-minute Loom video showing a manual task they likely do, and send it with a short note proposing an automation.
+- **Marketplaces:** I take small fixed-price jobs on Upwork to get
