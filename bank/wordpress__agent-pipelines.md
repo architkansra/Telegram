@@ -1,93 +1,88 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines for Automated Workflows  
+# Building Agent Pipelines That Actually Work in Production
 
-I’ve spent the last few years wiring together language‑model agents into repeatable pipelines that handle everything from data enrichment to customer‑support triage. Below is the exact structure I use, the tools I depend on, and the trade‑off I still wrestle with.
+I've spent the last eighteen months wiring up agent pipelines for a document-processing system that handles about 40,000 PDFs a month. The architecture has changed three times. Here's what stuck.
 
----
+## The Shape of the Problem
 
-## Why a pipeline instead of a single agent?  
+Most tutorials show you a single agent doing one thing: "summarize this text" or "extract these fields." Real workloads don't look like that. They look like: ingest → classify → route → extract → validate → enrich → store → notify. Each step has different latency requirements, different failure modes, and different retry logic.
 
-A single agent can answer a prompt, but real‑world tasks usually need **validation, enrichment, and fallback** steps. A pipeline lets me:
+My first attempt was a single LangChain chain with six tools. It worked fine for demos. In production it failed three ways: context window overflow on large documents, no visibility into which step broke, and retries re-running expensive upstream steps unnecessarily.
 
-1. **Isolate failure domains** – a bad classification doesn’t corrupt the downstream summarizer.  
-2. **Reuse components** – the same extractor serves three different workflows.  
-3. **Observe each stage** – latency, token usage, and error rates become first‑class metrics.
+## The Pipeline Architecture That Survived
 
----
+### Stage 1: Ingest and Normalize
 
-## Design principles I follow  
-
-| Principle | How I enforce it |
-|-----------|------------------|
-| **Idempotent steps** | Every agent writes to a deterministic key in a Redis hash; re‑running the step overwrites cleanly. |
-| **Explicit contracts** | JSON Schema (draft‑07) defines input/output for each agent; a CI job validates the schemas on every push. |
-| **Bounded retries** | Each stage gets a max‑retry count of **3** with exponential back‑off (2 s, 4 s, 8 s). |
-| **Circuit breaker** | If a stage fails > 5 times in a minute, the pipeline pauses that branch and alerts via PagerDuty. |
-
----
-
-## Step‑by‑step implementation (my current stack)
-
-1. **Orchestrator** – **Temporal 1.22** (self‑hosted on Kubernetes).  
-   *Workflow definition* lives in `workflows/agent_pipeline.py`.  
-2. **Agent runtime** – **LangChain 0.1.12** wrapped in a thin FastAPI service (Python 3.11).  
-   Each agent is a separate container image (`myorg/extractor:v3.4`, `myorg/classifier:v2.1`, `myorg/summarizer:v1.7`).  
-3. **Message bus** – **Redis Streams** (max‑len 10 000) for inter‑stage handoff.  
-4. **Observability** – **Prometheus 2.48** + **Grafana 10.2** dashboards; custom metrics: `pipeline_stage_latency_seconds`, `pipeline_stage_tokens_total`.  
-5. **Secrets** – **HashiCorp Vault** (KV v2) for API keys; injected at container start via the Vault Agent sidecar.  
-6. **Testing harness** – **pytest‑temporal** + **hypothesis** for property‑based input generation; runs on every PR in GitHub Actions (Ubuntu‑latest, 4 CPU, 8 GB RAM).  
-
-**Concrete example** – a “support‑ticket enrichment” pipeline:
+Every document hits a FastAPI endpoint that writes to S3 and publishes a message to RabbitMQ. The message contains only the S3 key and a correlation ID. Nothing else. This keeps the queue lightweight and lets me replay any document by re-publishing its message.
 
 ```python
-# workflows/agent_pipeline.py
-@workflow.defn
-class EnrichTicket:
-    @workflow.run
-    async def run(self, ticket_id: str) -> dict:
-        # 1️⃣ Extract raw text
-        raw = await workflow.execute_activity(
-            extract_text, ticket_id, start_to_close_timeout=timedelta(seconds=5)
-        )
-        # 2️⃣ Classify intent
-        intent = await workflow.execute_activity(
-            classify_intent, raw, start_to_close_timeout=timedelta(seconds=4)
-        )
-        # 3️⃣ Pull KB articles
-        kb = await workflow.execute_activity(
-            fetch_kb, intent, start_to_close_timeout=timedelta(seconds=6)
-        )
-        # 4️⃣ Summarize for agent
-        summary = await workflow.execute_activity(
-            summarize, {"raw": raw, "kb": kb}, start_to_close_timeout=timedelta(seconds=8)
-        )
-        return {"ticket_id": ticket_id, "intent": intent, "summary": summary}
+# producer side
+async def ingest(file: UploadFile, correlation_id: str):
+    key = f"raw/{correlation_id}/{file.filename}"
+    await s3.put_object(Bucket=BUCKET, Key=key, Body=await file.read())
+    await rabbit.publish("ingest", {"key": key, "correlation_id": correlation_id})
 ```
 
-Each activity (`extract_text`, `classify_intent`, …) is a thin wrapper that calls the corresponding FastAPI endpoint, validates the JSON Schema response, and pushes the payload onto the next Redis stream.
+### Stage 2: Classification Router
+
+A lightweight classifier (DistilBERT, 66MB, runs in 120ms on CPU) reads the first 2,000 characters from S3 and emits a document type: `invoice`, `contract`, `medical_record`, `other`. This determines the downstream extraction pipeline.
+
+The classifier lives in its own container with a `/predict` endpoint. The pipeline worker calls it via HTTP with a 5-second timeout and 3 retries. If classification fails, the message goes to a dead-letter queue with the error logged. I don't retry classification failures automatically—they usually mean a corrupted PDF or a new document type we haven't trained for.
+
+### Stage 3: Type-Specific Extraction
+
+Each document type has its own extraction agent. They share a common interface:
+
+```python
+class ExtractionAgent:
+    async def extract(self, s3_key: str) -> ExtractionResult:
+        ...
+```
+
+**Invoice agent**: Uses LayoutLMv3 fine-tuned on 3,400 annotated invoices. Runs on a single T4 GPU. Average latency 2.3 seconds per page. Extracts 47 fields including line items.
+
+**Contract agent**: Two-step. First, a clause segmenter (LegalBERT, CPU, 800ms) splits the document into sections. Second, a field extractor (Flair NER + regex post-processing) pulls parties, dates, governing law, termination clauses. Total ~3.1 seconds for a 15-page contract.
+
+**Medical record agent**: This one's messy. OCR via Tesseract 5.3 (configured with `--psm 6 --oem 1` for dense tables), then a custom rule engine for lab values, medication tables, and diagnosis codes. No ML model performed better than the rule engine on our test set of 1,200 records. Latency: 8-12 seconds per record because of OCR.
+
+Each agent writes structured JSON to S3 at `extracted/{correlation_id}/{doc_type}.json` and publishes a completion message.
+
+### Stage 4: Validation and Enrichment
+
+A validation worker picks up extraction results. It runs:
+- Schema validation (Pydantic models, strict mode)
+- Business rule checks (invoice totals match line items, contract dates are chronological)
+- External lookups (vendor master data via internal API, ICD-10 code validation)
+
+Failed validations go to a review queue with specific error messages. Passed results get enriched—vendor names normalized, currency converted to USD using a daily rate table, medical codes mapped to internal taxonomies—and written to `validated/{correlation_id}.json`.
+
+### Stage 5: Persistence and Notification
+
+Final writer upserts into PostgreSQL (one table per document type, partitioned by month). Then publishes to a notification topic that downstream systems consume: accounting gets invoices, legal gets contracts, clinical gets medical records.
+
+## Observability That Saved Me
+
+Every stage emits structured logs with the correlation ID. I use Loki for log aggregation and Grafana for dashboards. Key metrics:
+- **End-to-end latency** (p50: 4.2s, p95: 18s, p99: 45s)
+- **Stage-level latency** so I know if OCR or the LLM call is the bottleneck
+- **Retry rate per stage** (target < 2%)
+- **Dead-letter queue depth** (alert if > 50)
+
+I also sample 1% of successful extractions for human review weekly. Catches drift that metrics miss.
+
+## The Honest Trade-off
+
+This architecture costs about $2,300/month in GPU time (T4 × 2 for invoice extraction, CPU for everything else) plus $400 for managed RabbitMQ and S3. A monolithic LLM call with a 128k context window would cost roughly $1,100/month at current API prices for the same volume—but it would fail on 40-page contracts, give me no stage-level visibility, and retry the whole thing on any error.
+
+The pipeline approach is more operational overhead: six services to deploy, monitor, and version. But when the medical record OCR starts hallucinating drug dosages because a new scanner produces different noise patterns, I can fix just that agent without touching invoice extraction.
+
+## What I'd Change Next
+
+The contract agent's two-step design adds latency. I'm experimenting with a single Longformer model (4,096 tokens) that does segmentation and extraction in one forward pass. Early tests show 1.8s total vs 3.1s, but F1 on termination clauses dropped from 0.91 to 0.84. Not worth it yet.
+
+Also: the validation worker does external API calls synchronously. Should move those to async with a callback pattern, but that adds complexity to the retry logic. Still weighing it.
 
 ---
 
-## Monitoring & debugging checklist  
-
-| Metric | Alert threshold | Typical value |
-|--------|----------------|---------------|
-| `pipeline_stage_latency_seconds` (p95) | > 12 s | 3.2 s |
-| `pipeline_stage_tokens_total` (per run) | > 4 000 | 1 850 |
-| `circuit_breaker_open_total` | > 0 | 0 |
-| `activity_failure_total` | > 2 per minute | 0.1 |
-
-When an alert fires, I open the Temporal Web UI, locate the workflow ID, and replay the failing activity with the exact input payload (stored in the Redis stream). Because every stage is idempotent, a replay never creates duplicate side effects.
-
----
-
-## One honest limitation  
-
-**Non‑deterministic LLM output still forces retries.** Even with a temperature of 0.0, the classifier occasionally flips between “billing” and “account‑management” for borderline tickets. My current mitigation is a **confidence threshold (≥ 0.78)**; if the model falls below, the pipeline routes the ticket to a human‑in‑the‑loop queue. This adds ~ 15 % manual volume, but it prevents downstream summarizer hallucinations. I have not yet found a fully automated way to eliminate that gray zone without sacrificing recall.
-
----
-
-## Closing thoughts  
-
-Treating agents as **versioned, contract‑bound services** and stitching them together with a durable orchestrator gives me a system that survives
+**Tools mentioned**: FastAPI, RabbitMQ, S3, LangChain (abandoned), DistilBERT, LayoutLMv3, LegalBERT, Flair, Tesseract 5.3, Pydantic, Loki, Grafana, PostgreSQL, Longformer.
