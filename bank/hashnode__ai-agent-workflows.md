@@ -1,46 +1,26 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Framework
+# AI Agent Workflows: A Practitioner's Blueprint
 
-I debugged a single agent loop for weeks before realizing the model was not the problem. The problem was state. Every time the agent called a tool, it forgot what happened two steps earlier, so it repeated the same search, hallucinated a ticket number, and crashed. Once I treated the workflow as a state machine rather than a chat session, the failure rate dropped from roughly 40 percent to under 5 percent.
+I first built an agent workflow because I needed to automate a repetitive research task that would otherwise eat up several hours each week. What started as a curiosity project became a reliable part of my daily toolkit. In this post, I’ll walk through the actual structure I use, the tools that showed up most often, and the one trade-off I’ve learned to live with.
 
-Here is the framework I use, with the exact tools, numbers, and failure points I have encountered.
+### What an agent workflow actually is
+At its core, an agent workflow is a loop: the model decides what to do, executes an action, observes the result, and repeats until the goal is met or a stop condition is hit. I’ve found this structure works best when each step is explicit and the “decision point” is left to the model rather than hard-coded.
 
-## What an agent workflow actually is
+### The actual steps I follow
+1. **Define the outcome** – I write a one-sentence goal the agent can measure. Instead of “analyze market trends,” I’d phrase it “list the top three competitors by revenue for the given quarter.”
+2. **Set up the toolset** – I keep it minimal. A Python environment, an OpenAI API key, a simple vector store for memory, and a task queue (I use `rq` or `celery` for anything longer than a single run). Each tool has a single responsibility; the model never has to guess which one to reach for.
+3. **Write the loop** – The agent calls a function, gets a result, and either finishes or asks for another action. I cap the loop at five iterations. Beyond that, I step in manually rather than letting the model spin.
+4. **Add memory (sparingly)** – If the task spans multiple runs, I store the last three outputs in a small SQLite table. This keeps the context window from filling up and prevents the agent from repeating itself.
+5. **Test, capture, repeat** – I run the workflow once manually, inspect the logs, and adjust the prompt or tool boundaries before automating.
 
-An agent workflow is not just a prompt with a function call. It is a loop of four parts:
+### Concrete numbers and tools that have stuck
+- **Model**: `gpt-4o-mini` for most classification and generation tasks; `gpt-4o` when the task requires multi-step reasoning.
+- **Cost**: A full run (including embedding lookups and three loop iterations) averages around `$0.08` in my setup. If I increase the iteration cap to seven, the cost roughly doubles.
+- **Codebase**: Roughly 180 lines of Python glue code, plus prompts stored as `.txt` files so I can version-control them alongside the logic.
+- **Environment**: Runs on my local machine or a cheap `t3.small` EC2 instance. I’ve never found a need for a dedicated orchestration platform like LangChain or CrewAI for the types of tasks I handle.
 
-1. **Reasoning:** The LLM decides the next action.
-2. **Action:** The agent calls a tool, queries a database, or sends an API request.
-3. **Observation:** The result comes back as structured data.
-4. **Update:** The workflow writes that result into shared state before the next reasoning step.
+### The honest limitation I’ve accepted
+The biggest trade-off is state management. Agents are stateless by design, and every time I add memory—whether it’s a vector DB, a JSON file, or a database row—I’m adding latency and cost. I’ve also seen agents drift off track when the prompt isn’t tightly scoped; a five-line system prompt works better than a paragraph of “rules” that the model ignores or interprets differently halfway through a run. I accept that some tasks just aren’t a good fit for autonomous execution, and I keep a manual fallback ready.
 
-Without shared state, each step is stateless and the agent cannot recover from mistakes. With it, you can build retry loops, approval gates, and multi-agent handoffs.
-
-## The stack I use
-
-I keep the stack small so I can debug it at 2 a.m.
-
-- **Orchestration:** LangGraph. It lets me define nodes and edges explicitly, including conditional edges for retry logic.
-- **LLM:** OpenAI GPT-4 for reasoning tasks; a smaller, cheaper model for classification and formatting.
-- **Vector memory:** Pinecone, with a 0.75 cosine similarity threshold for knowledge-base retrieval.
-- **State store:** Redis, keyed by workflow ID, with a 24-hour TTL.
-- **Glue and triggers:** n8n for webhooks and scheduled jobs; Slack for alerts when a workflow hits a human approval gate.
-
-If I need pure multi-agent conversation without a graph, I use CrewAI. If I need code execution inside the loop, I add AutoGen’s code executor as a tool node.
-
-## A concrete workflow: support ticket routing
-
-This is the workflow I run in production. It processes inbound support tickets and either drafts a reply or escalates to a human.
-
-**Step 1 — Ingest.** n8n receives a webhook from the help desk. It extracts the ticket ID, customer email, subject, and body, then writes them to Redis under `workflow:{ticket_id}`.
-
-**Step 2 — Classify.** A classifier agent reads the ticket and assigns a priority: P1 (outage), P2 (bug), or P3 (question). I set temperature to 0.2 and limit output to 10 tokens. If the classifier returns anything outside P1–P3, the workflow defaults to P3 and logs a warning.
-
-**Step 3 — Retrieve.** A research agent queries Pinecone for the five most relevant knowledge-base articles. It filters results to chunks scored above 0.75. If fewer than two chunks pass, the agent marks the ticket as “low confidence” and skips drafting.
-
-**Step 4 — Draft.** A drafting agent writes a response under 400 tokens, using only the retrieved chunks as source material. Temperature is 0.7. It must cite at least one article ID in the output.
-
-**Step 5 — Review.** A review agent scans the draft for PII (email addresses, phone numbers, internal server names). If PII is found, it loops back to Step 4 with a “remove PII” instruction. The loop runs a maximum of three times. On the fourth failure, the ticket is flagged for manual review.
-
-**Step 6 — Approve or send.** P1 tickets require a human approval click in Slack. P2
+If you’re just starting out, I’d recommend picking one repetitive task, wiring a single API call to a model, and looping it twice. From there, the structure reveals itself naturally, and the tools you actually need will show up before you go hunting for them.
