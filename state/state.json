@@ -53,8 +53,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798744394.3203013,
-    "article": 1798744500.8173099,
+    "social": 1798765584.405492,
+    "article": 1798765654.369383,
     "devto": 1798763114.8314066,
     "bluesky": 1798763114.8314066,
     "hashnode": 1798759793.1276045,
@@ -79,7 +79,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798747152.2735252
   },
-  "last_commit": "eb22e4aef460a8d35ba1ae26093e0759a2478696",
+  "last_commit": "c5a7c41ec087f43ae964467a2eedd95f4a4a0c77",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "2026: The Year I Found My Identity. The Year That Changed Everything. \u2764\ufe0f [yearinreview]",
@@ -262,8 +262,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "c55218ef7d2b7a58",
-      "7374f751ef79af30",
       "4b66dbe23b7bc8a8",
       "e98a5ce5aa2b2ed6",
       "9a2e27e6f9262b99",
@@ -281,7 +279,9 @@
       "642e19798d848926",
       "46c9c31ffe4bbf61",
       "097924f5167e3d38",
-      "27e8b924731c66b5"
+      "27e8b924731c66b5",
+      "df74017392a834de",
+      "3404367e8bbafda5"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -431,25 +431,22 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "counts": {
-      "article": 2,
-      "social": 2,
-      "decepticon": 1,
-      "pinterest": 1,
-      "medium": 1
+      "social": 1,
+      "article": 1
     },
     "posted": {
-      "article": 2
+      "article": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2026-12-31T19:15:00Z"
+      "article": "2027-01-01T01:07:33Z"
     }
   },
-  "heartbeat": 1798755056.724193,
+  "heartbeat": 1798765374.2373917,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798508342.122836,
