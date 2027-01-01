@@ -1,124 +1,45 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practitioner's Guide
+# Building AI Agent Workflows That Don't Loop Forever
 
-Last month I spent four weeks automating my client onboarding process with a team of specialized AI agents. What started as a simple email triage system evolved into a full workflow orchestration that handles everything from initial contact to contract signing. Here's how I built it, what worked, and where I hit walls.
+I spent a month debugging an agent that kept rewriting the same SQL query. It had access to a database, a web search tool, and a code interpreter. The goal was simple: pull revenue data and flag anomalies. Instead, it generated three variations of the same join, hit a token limit, and restarted. That loop taught me the difference between an LLM call and an agent workflow.
 
-## The Core Architecture
+An LLM call is stateless. You send a prompt, you get a completion, and the conversation ends. An agent workflow is a loop. The model proposes an action, a tool executes it, the result comes back, and the model decides what to do next. That loop is where the value lives, and it is also where most agent projects break.
 
-My workflow relies on three distinct agent types working in sequence:
+## The loop I use
 
-**1. The Classifier Agent**
-I built this using OpenAI's function calling with a custom prompt that routes incoming messages based on tone, urgency, and content type. For emails, it uses regex patterns combined with sentiment analysis to identify keywords like "urgent," "contract," or "question." The agent outputs a JSON structure that downstream agents consume.
+Every agent workflow I build follows four steps:
 
-**2. The Data Extraction Agent**
-This agent uses structured prompt engineering to pull specific information from unstructured text. I trained it on 200 sample client emails to recognize common patterns around company names, project scopes, and budget ranges. It writes extracted data to a Google Sheet via the Sheets API using pre-configured credentials.
+1. **Plan**: The model decides which tool to call and what arguments to use.
+2. **Execute**: A tool runs outside the model—querying a database, calling an API, running code.
+3. **Observe**: The tool result is fed back into the model as context.
+4. **Reflect**: The model decides whether the task is complete, needs correction, or requires another tool call.
 
-**3. The Action Coordinator Agent**
-This agent reads from the sheet every hour and triggers appropriate actions—sending welcome emails, creating Trello cards for follow-up tasks, or escalating to human review when confidence scores drop below 80%.
+I cap this loop at eight iterations. If the agent has not produced a final answer by then, it stops and returns a structured error. Without that cap, a bad tool definition can cause the agent to cycle forever, burning tokens and time.
 
-## Setting Up the Orchestration Layer
+## Tools and stack
 
-I orchestrate these agents using n8n, an open-source workflow automation tool that runs locally on my server. I chose n8n over Zapier because it gives me direct control over webhook endpoints and allows custom JavaScript execution between steps.
+For orchestration, I use LangGraph. It lets me define the workflow as a state machine where each node is either an LLM call or a tool execution, and edges carry the conversation history between them. For memory, I connect a vector database so the agent can retrieve relevant documents from previous runs. For the model itself, I route planning steps to a larger model and execution steps to a smaller, cheaper one.
 
-The workflow runs like this:
-- Incoming email triggers a webhook in n8n
-- n8n passes the email body to the classifier agent via HTTP POST
-- Classifier returns a routing decision
-- Based on that decision, n8n calls the appropriate extraction functions
-- Extracted data gets written to persistent storage
-- Coordinator agent checks storage and triggers next actions
+The specific providers matter less than the boundaries between them. I keep the system prompt under 1,500 tokens. I set temperature to 0.1 for tool-calling steps so the arguments are deterministic, and 0.7 for planning steps so the agent can explore alternatives. Each tool execution has a 45-second timeout. If a tool fails, the agent gets two retries before the workflow escalates to a human reviewer.
 
-Here's a simplified version of the n8n JSON workflow configuration:
+## A concrete example
 
-```json
-{
-  "name": "Client Onboarding Pipeline",
-  "nodes": [
-    {
-      "type": "webhook",
-      "parameters": {
-        "path": "client-email"
-      }
-    },
-    {
-      "type": "httpRequest",
-      "parameters": {
-        "url": "https://api.openai.com/v1/chat/completions",
-        "method": "POST",
-        "headers": {
-          "Authorization": "Bearer {{ $env.OPENAI_API_KEY }}"
-        },
-        "body": {
-          "model": "gpt-4",
-          "messages": [
-            {
-              "role": "system",
-              "content": "Classify this client email..."
-            },
-            {
-              "role": "user",
-              "content": "{{ $json.email_body }}"
-            }
-          ]
-        }
-      }
-    }
-  ]
-}
-```
+Here is how a research assistant workflow looks in practice:
 
-## Real-World Implementation Details
+- **Input**: "Find competitors of Acme Corp and summarize their pricing models."
+- **Step 1**: Planner calls a web search tool with the query "Acme Corp competitors pricing."
+- **Step 2**: Search returns five URLs. The workflow stores them in state.
+- **Step 3**: Planner calls a scraper tool on the first two URLs.
+- **Step 4**: Scraper returns HTML. The workflow extracts text and compresses it to under 4,000 tokens.
+- **Step 5**: Planner calls a summarizer tool on the compressed text.
+- **Step 6**: Summarizer returns a draft. The reflector checks whether all competitors are covered.
+- **Step 7**: If gaps remain, the planner calls the scraper on the remaining URLs. Otherwise, it returns the final summary.
 
-The classifier agent uses temperature=0 for deterministic responses when routing is clear, but bumps to 0.3 when confidence is low to allow for creative problem-solving. I log every classification decision with a timestamp and confidence score to a separate analytics sheet.
+State is saved after every step in Postgres. If the workflow crashes at step 4, I can resume from step 4 instead of restarting from the beginning.
 
-For the extraction agent, I implemented a two-pass system. The first pass attempts standard extraction. If required fields are missing, it triggers a second prompt asking for clarification on specific points. This reduces manual intervention from roughly 30% to 8% of cases.
+## Guardrails that matter
 
-The coordinator agent maintains a state machine in Notion using their API. Each client record has a status property that tracks progression through the funnel. When status changes to "Contract Sent," the agent automatically schedules follow-up reminders at 3 and 7 days.
+Tool definitions are the most common failure point. I write them as strict JSON schemas with required fields and enum values where possible. A vague tool like `search_web(query: string)` causes more errors than `search_web(query: string, max_results: int, date_range: enum)`.
 
-## Integration Points and APIs
-
-Key integrations I rely on:
-- Gmail API for reading and sending emails
-- Google Sheets API for data persistence
-- Trello API for task management
-- Notion API for CRM tracking
-- Twilio for SMS notifications when urgent matters arise
-- Calendly API to schedule initial calls based on availability
-
-Authentication uses service accounts for Google services and OAuth2 for others. I store all API keys in n8n's environment variables rather than hardcoding them.
-
-## Common Pitfalls and Solutions
-
-**Rate Limiting**: OpenAI's default rate limits nearly broke my workflow during launch week. The fix was implementing exponential backoff in n8n's HTTP request node and queuing requests through Redis.
-
-**Agent Hallucination**: Early versions of my extraction agent would invent project details not present in emails. I solved this by requiring the agent to cite specific sentence locations in its output and rejecting extractions without clear source references.
-
-**Workflow Drift**: As I added features, the workflow became harder to debug. I now version-control my n8n exports and maintain a separate testing environment that mirrors production but uses dummy data.
-
-## Monitoring and Maintenance
-
-I built a dashboard that pulls metrics from each agent's activity logs. Key indicators include:
-- Classification accuracy (measured against manual reviews)
-- Average processing time per email
-- Human intervention rate
-- API error frequencies
-
-The dashboard lives in Metabase and refreshes every 15 minutes. I get email alerts when accuracy drops below 90% or when processing times exceed 30 seconds.
-
-## Limitations and Trade-offs
-
-My biggest limitation is handling edge cases. Complex email threads with multiple participants or unusual formatting still require human review. I estimate these workflows handle about 85% of incoming client communications automatically, which means I'm still reviewing roughly 15% manually—that's better than the 100% I was handling before, but it's not full automation.
-
-Another trade-off is cost. Running GPT-4 for classification and extraction burns through tokens quickly. I'm spending about $200/month on API calls, which pays for itself in saved time but isn't free.
-
-## Getting Started Checklist
-
-1. Map your manual process into discrete decision points
-2. Identify where human judgment is actually required vs. where rules suffice
-3. Start with one agent handling a single task end-to-end
-4. Add monitoring before scaling to multiple agents
-5. Version control all workflow configurations
-6. Build rollback procedures for when automation fails
-
-The key insight from building this system: start simple and add complexity only when you need it. My first version used just the classifier agent to sort emails into folders. The full pipeline emerged gradually as I identified bottlenecks in my actual work.
+I also separate the model's reasoning channel from its action channel. The model writes its internal
