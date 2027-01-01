@@ -1,70 +1,124 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows Without Over-Engineering
+# Building AI Agent Workflows: A Practitioner's Guide
 
-I spent three months automating a competitor-research task with an AI agent before I realized the workflow was failing because of one missing step: a hard stop condition. The agent would keep searching, summarizing, and searching again until it hit the token limit, producing a decent report but costing four times what I budgeted.
+Last month I spent four weeks automating my client onboarding process with a team of specialized AI agents. What started as a simple email triage system evolved into a full workflow orchestration that handles everything from initial contact to contract signing. Here's how I built it, what worked, and where I hit walls.
 
-That taught me the difference between an LLM call and an agent workflow. A single prompt is stateless. A workflow is a loop with memory, tools, and decision points. Here is how I build them now.
+## The Core Architecture
 
-## What I mean by an AI agent workflow
+My workflow relies on three distinct agent types working in sequence:
 
-An AI agent workflow is a sequence where an LLM decides which tool to call, executes that tool, observes the result, and decides whether to continue or finish. I separate the logic into four parts:
+**1. The Classifier Agent**
+I built this using OpenAI's function calling with a custom prompt that routes incoming messages based on tone, urgency, and content type. For emails, it uses regex patterns combined with sentiment analysis to identify keywords like "urgent," "contract," or "question." The agent outputs a JSON structure that downstream agents consume.
 
-1. **Trigger** – an event that starts the run (a webhook, a scheduled cron, or a new row in a database).
-2. **Planner** – the LLM that reads the goal and picks the next tool.
-3. **Executor** – the code that runs the tool and returns raw output.
-4. **Router** – logic that checks the output and either loops back to the planner or ends the workflow.
+**2. The Data Extraction Agent**
+This agent uses structured prompt engineering to pull specific information from unstructured text. I trained it on 200 sample client emails to recognize common patterns around company names, project scopes, and budget ranges. It writes extracted data to a Google Sheet via the Sheets API using pre-configured credentials.
 
-Without a router, you have a chatbot. With one, you have a workflow.
+**3. The Action Coordinator Agent**
+This agent reads from the sheet every hour and triggers appropriate actions—sending welcome emails, creating Trello cards for follow-up tasks, or escalating to human review when confidence scores drop below 80%.
 
-## A concrete workflow I run
+## Setting Up the Orchestration Layer
 
-I use this setup to monitor competitor pricing pages and send a summary to Slack.
+I orchestrate these agents using n8n, an open-source workflow automation tool that runs locally on my server. I chose n8n over Zapier because it gives me direct control over webhook endpoints and allows custom JavaScript execution between steps.
 
-**Tools and stack**
-- **Orchestration:** LangGraph (Python)
-- **LLM:** GPT-4o via the OpenAI API
-- **Search:** Serper.dev API
-- **Scraping:** Playwright headless browser
-- **Memory:** Postgres with pgvector for storing past snapshots
-- **Notifications:** Slack incoming webhook
-- **Scheduling:** n8n cron trigger
+The workflow runs like this:
+- Incoming email triggers a webhook in n8n
+- n8n passes the email body to the classifier agent via HTTP POST
+- Classifier returns a routing decision
+- Based on that decision, n8n calls the appropriate extraction functions
+- Extracted data gets written to persistent storage
+- Coordinator agent checks storage and triggers next actions
 
-**The flow**
-1. n8n fires every Monday at 09:00 UTC with a list of five competitor URLs.
-2. LangGraph receives the list and initializes a state object with `urls`, `findings`, and `iteration_count`.
-3. The planner LLM picks the first URL and chooses a tool: `scrape_page` or `search_pricing`.
-4. Playwright scrapes the page. The LLM extracts pricing tiers and stores them in Postgres.
-5. The router compares the new price to the stored snapshot. If it changed, the planner drafts a Slack message. If not, it moves to the next URL.
-6. After all URLs are processed, the workflow sends one Slack message and sets `iteration_count` to zero.
+Here's a simplified version of the n8n JSON workflow configuration:
 
-**Numbers I track**
-- Average runtime: 45 seconds per full run
-- Tool calls per run: 12
-- Average cost: $0.18 per run
-- First-pass success rate: 80% (the rest need one retry)
-- Max retries before human alert: 3
-
-## How I implement it step by step
-
-**Step 1: Define the state schema**
-I use a TypedDict in Python that holds everything the workflow needs between steps.
-
-```python
-class AgentState(TypedDict):
-    urls: list[str]
-    current_index: int
-    findings: list[dict]
-    iteration_count: int
-    error: str | None
+```json
+{
+  "name": "Client Onboarding Pipeline",
+  "nodes": [
+    {
+      "type": "webhook",
+      "parameters": {
+        "path": "client-email"
+      }
+    },
+    {
+      "type": "httpRequest",
+      "parameters": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{ $env.OPENAI_API_KEY }}"
+        },
+        "body": {
+          "model": "gpt-4",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Classify this client email..."
+            },
+            {
+              "role": "user",
+              "content": "{{ $json.email_body }}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
 ```
 
-**Step 2: Build the planner node**
-The planner receives the state and returns the next tool name and arguments. I constrain it with a JSON schema so it cannot invent tools.
+## Real-World Implementation Details
 
-```python
-def planner(state: AgentState) -> dict:
-    prompt = f"""
-    Goal: Extract pricing from {state['urls'][state['current_index']]}
-    Available tools: scrape_page, search_pricing, send_slack
-    Current iteration: {state['iteration_count
+The classifier agent uses temperature=0 for deterministic responses when routing is clear, but bumps to 0.3 when confidence is low to allow for creative problem-solving. I log every classification decision with a timestamp and confidence score to a separate analytics sheet.
+
+For the extraction agent, I implemented a two-pass system. The first pass attempts standard extraction. If required fields are missing, it triggers a second prompt asking for clarification on specific points. This reduces manual intervention from roughly 30% to 8% of cases.
+
+The coordinator agent maintains a state machine in Notion using their API. Each client record has a status property that tracks progression through the funnel. When status changes to "Contract Sent," the agent automatically schedules follow-up reminders at 3 and 7 days.
+
+## Integration Points and APIs
+
+Key integrations I rely on:
+- Gmail API for reading and sending emails
+- Google Sheets API for data persistence
+- Trello API for task management
+- Notion API for CRM tracking
+- Twilio for SMS notifications when urgent matters arise
+- Calendly API to schedule initial calls based on availability
+
+Authentication uses service accounts for Google services and OAuth2 for others. I store all API keys in n8n's environment variables rather than hardcoding them.
+
+## Common Pitfalls and Solutions
+
+**Rate Limiting**: OpenAI's default rate limits nearly broke my workflow during launch week. The fix was implementing exponential backoff in n8n's HTTP request node and queuing requests through Redis.
+
+**Agent Hallucination**: Early versions of my extraction agent would invent project details not present in emails. I solved this by requiring the agent to cite specific sentence locations in its output and rejecting extractions without clear source references.
+
+**Workflow Drift**: As I added features, the workflow became harder to debug. I now version-control my n8n exports and maintain a separate testing environment that mirrors production but uses dummy data.
+
+## Monitoring and Maintenance
+
+I built a dashboard that pulls metrics from each agent's activity logs. Key indicators include:
+- Classification accuracy (measured against manual reviews)
+- Average processing time per email
+- Human intervention rate
+- API error frequencies
+
+The dashboard lives in Metabase and refreshes every 15 minutes. I get email alerts when accuracy drops below 90% or when processing times exceed 30 seconds.
+
+## Limitations and Trade-offs
+
+My biggest limitation is handling edge cases. Complex email threads with multiple participants or unusual formatting still require human review. I estimate these workflows handle about 85% of incoming client communications automatically, which means I'm still reviewing roughly 15% manually—that's better than the 100% I was handling before, but it's not full automation.
+
+Another trade-off is cost. Running GPT-4 for classification and extraction burns through tokens quickly. I'm spending about $200/month on API calls, which pays for itself in saved time but isn't free.
+
+## Getting Started Checklist
+
+1. Map your manual process into discrete decision points
+2. Identify where human judgment is actually required vs. where rules suffice
+3. Start with one agent handling a single task end-to-end
+4. Add monitoring before scaling to multiple agents
+5. Version control all workflow configurations
+6. Build rollback procedures for when automation fails
+
+The key insight from building this system: start simple and add complexity only when you need it. My first version used just the classifier agent to sort emails into folders. The full pipeline emerged gradually as I identified bottlenecks in my actual work.
