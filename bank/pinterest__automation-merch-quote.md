@@ -1,48 +1,48 @@
 # Automation merch quote
 
-# Automating Quote Merch with Pinterest Design Pins
+# How I Automate Merch Quote Pins for Pinterest
 
-I started with one quote on a black mug and a spreadsheet of two hundred design ideas. The goal was simple: turn short text into sellable merchandise, then use Pinterest design pins to send traffic to a print-on-demand store without redesigning every image by hand.
+I run a print-on-demand merch operation where Pinterest pins do the selling. I don’t design every pin by hand. I built a repeatable system that turns quote-based merchandise into scheduled Pinterest traffic, and I quote each project based on volume, not hours.
 
-Here is the system I run, with the specific tools and numbers I use.
+## The setup I use
 
-## 1. Pick quote categories that do not expire
+- **Canva Pro** for the master template and bulk image generation
+- **Printful** for fulfillment and mockups
+- **Etsy** as the storefront where pins land
+- **Tailwind** for scheduling pins to Pinterest boards
+- **Google Sheets** to track quotes, product SKUs, and pin URLs
 
-I avoid trending phrases or event-based humor. Instead, I stick to evergreen buckets: short stoic reminders, three-word workout motivation, dry office observations, and minimalist plant-care sayings. I validate demand by typing a seed phrase into the Pinterest search bar and noting the auto-suggest dropdown, then checking whether similar pins have repins in the thousands.
+## Step-by-step workflow
 
-## 2. Design at Pinterest dimensions
+**1. Pick one narrow niche.**  
+I do not design generic “inspirational quote” merch. I pick a specific audience—veterinary techs, night-shift nurses, plant collectors—and collect 20 to 30 quotes that speak directly to that group. Each quote goes into a spreadsheet with columns for text, author attribution, and product type (mug, tote, tee).
 
-Every pin is built at 1000 by 1500 pixels, 72 dpi, RGB color. That 2:3 ratio performs best in the Pinterest feed. I use one master template in Canva or Photoshop with two font pairings maximum—one bold display font for the quote and one clean sans-serif for attribution or a small brand mark.
+**2. Build a single master template.**  
+I create one Canva template at 1000 × 1500 pixels, which is the 2:3 vertical ratio Pinterest prefers. I lock the layout, set two font pairings, and define three colorways. The template has one text box for the quote and one image frame for the product mockup.
 
-For each quote, I produce three pin variations:
-- White background, centered text
-- Dark background, light text
-- Text offset to one side with a subtle texture layer
+**3. Bulk-generate the designs.**  
+Using Canva’s Bulk Create feature, I upload the spreadsheet and connect the quote column to the text box. Canva spits out 20 to 30 finished pin images in minutes. I then swap in the corresponding Printful mockup for each product so the pin shows the actual merch, not just text on a blank background.
 
-This gives me A/B options without starting from scratch.
+**4. List and connect the product.**  
+I push each design to Printful, set a retail price, and draft the Etsy listing. I copy the product URL.
 
-## 3. Connect designs to print-on-demand
+**5. Schedule pins in batches.**  
+In Tailwind, I upload the batch of pin images, write one title and one description template per niche, and insert the Etsy URL. I schedule pins across relevant boards at intervals—usually four to six pins per design spread over two to three weeks. I do not pin all at once; Pinterest rewards consistent, spaced-out activity.
 
-I sync the finished designs to a print-on-demand provider such as Printful or Printify, then connect that account to a Shopify or Etsy store. Each product—usually a mug, a tote bag, or an unisex tee—gets its own product page with the quote in the title and the first pin variation as the featured image.
+## How I quote this work
 
-I price merchandise at roughly 2.5 to 3 times the base cost plus shipping, which typically leaves a 20 to 35 percent margin after platform fees.
+When a client asks me to set up this system, I quote per project tier:
 
-## 4. Build the pin automation loop
+- **Starter:** 25 designs, one niche, five product types — $350
+- **Standard:** 50 designs, two niches, ten product types — $650
+- **Advanced:** 100 designs, three niches, full board setup and 90-day pin schedule — $1,200
 
-Instead of uploading pins one by one, I batch the process:
-
-1. Export the three design variations as PNG files.
-2. Create a Pinterest board per niche, not per product.
-3. Write one keyword-rich title and description per board, then append the specific quote to each pin title.
-4. Set the destination URL to the matching product page.
-5. Schedule or publish the pins in batches of ten to twenty per design set.
-
-I use a scheduling tool such as Tailwind or a direct CSV upload where available, but the core automation is the repeatable template: quote goes in, three pins come out, one product page receives the traffic.
-
-## 5. Track what actually converts
-
-I watch two numbers in Pinterest Analytics: outbound clicks and saves. A pin that saves frequently but rarely clicks usually means the design is attractive but the offer is unclear. A pin with high clicks and low saves often means the quote resonates but the product price or shipping cost is a barrier. I adjust the product price or the pin description based on those ratios, not on gut feeling.
+These prices include template creation, bulk image generation, mockup integration, and pin scheduling. They do not include ongoing ad spend or monthly platform subscriptions.
 
 ## The honest limitation
 
-The biggest trade-off is upfront creative volume. Automation only works after you have built a library of templates and tested enough quote niches to find the ones that convert. You cannot automate a winning design before you know what the winning design looks like, so the first few months require manual experimentation before the system runs on its own.
+The biggest trade-off is that bulk-generated quote pins can start to look similar across niches. If you do not invest in strong copy and tight audience targeting, the pins blend into the rest of Pinterest and click-through rates stay low. Automation handles the production; it does not replace the need for a distinct point of view.
+
+## What makes it sustainable
+
+Once the template and spreadsheet exist, adding a new niche takes hours, not days. I can rerun the same system with different quotes and mockups indefinitely. The pins keep working after they are published, which means the front-loaded effort pays off over months rather than days.
