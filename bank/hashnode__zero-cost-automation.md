@@ -1,77 +1,79 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Setup for Hands-Off Repetitive Tasks
+# Building Zero-Cost Automation That Actually Runs
 
-I used to manually move downloaded files into folders, rename them, and log the results in a spreadsheet. It took twenty minutes each time, and I kept forgetting to do it until the pile became unmanageable. I decided to stop doing that work by hand, but I refused to pay a monthly subscription for a no-code automation platform. Instead, I built a zero-cost system using tools already on my computer and free tier accounts I already had.
+I stopped paying for automation when I realized my monthly subscription bill cost more than the time the workflows saved. That was the moment I started rebuilding everything using only free tiers, self-hosted software, and scripts that run on infrastructure I already owned.
 
-Here is exactly how I set it up, what I run, and where it falls short.
+Here is the stack I use, the exact workflows I run, and the trade-off I accept to keep it free.
 
-## The Core Rule
+## The zero-cost stack
 
-Automation should cost time up front, not money forever. If a task repeats more than once a month and follows predictable rules, I script it. If it requires human judgment, I leave it alone.
+I rely on four tools that do not require a credit card to start.
 
-## Tool 1: Python for File Handling
+**GitHub Actions** handles scheduled checks and lightweight compute. A free account includes a monthly allowance of build minutes that is more than enough for daily or hourly jobs. I use it to run a Python script that checks a public webpage for changes and sends me an email when the HTML differs from the last run.
 
-My most-used automation is a Python script that watches my downloads folder, identifies PDFs and CSVs by extension, and moves them into dated archive folders on my external drive. It also appends a row to a local CSV log with the filename and destination.
+**n8n self-hosted** is my workflow engine. I run it inside a Docker container on an old laptop that stays plugged in at home. The community edition is free, and I connect it to services through their APIs without paying for a cloud-hosted automation platform.
 
-The script uses only the standard library: `os`, `shutil`, `pathlib`, and `csv`. No `pip install` required.
+**Google Apps Script** acts as the glue inside Google Workspace. It is free with a standard Google account and can read Gmail, write to Google Drive, and call webhooks without leaving Google’s infrastructure.
 
-```python
-import os
-import shutil
-from pathlib import Path
-from datetime import datetime
+**Make** covers the remaining integrations. The free tier allows 1,000 operations per month, which is sufficient for low-volume personal workflows like logging form submissions to a spreadsheet.
 
-downloads = Path.home() / "Downloads"
-archive = Path("/Volumes/Backup/Downloads")
-log_file = Path("/Users/me/scripts/automation_log.csv")
+## A concrete workflow: email attachments to cloud storage
 
-extensions = {".pdf", ".csv"}
+I built this automation because I was manually downloading receipts and invoices from a shared inbox.
 
-for file in downloads.iterdir():
-    if file.suffix.lower() in extensions:
-        dest_folder = archive / datetime.now().strftime("%Y-%m")
-        dest_folder.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(file), str(dest_folder / file.name))
-        with open(log_file, "a", newline="") as log:
-            writer = csv.writer(log)
-            writer.writerow([file.name, str(dest_folder / file.name)])
+1. Open Gmail and create a label named `Receipts`.
+2. Open Google Apps Script and create a new project.
+3. Paste this function:
+
+```javascript
+function saveReceipts() {
+  var label = GmailApp.getUserLabelByName('Receipts');
+  var threads = label.getThreads();
+  
+  for (var i = 0; i < threads.length; i++) {
+    var messages = threads[i].getMessages();
+    for (var j = 0; j < messages.length; j++) {
+      var attachments = messages[j].getAttachments();
+      for (var k = 0; k < attachments.length; k++) {
+        var file = attachments[k];
+        DriveApp.createFile(file).setName(messages[j].getSubject() + '_' + file.getName());
+      }
+    }
+    threads[i].removeLabel(label);
+  }
+}
 ```
 
-I run this manually when I need it, but the real automation happens when I pair it with a scheduler.
+4. In the Apps Script editor, click the clock icon to add a trigger.
+5. Choose `saveReceipts`, set it to run every hour, and save.
 
-## Tool 2: Cron and Task Scheduler
+The script moves every attachment from the labeled thread into Drive, then removes the label so it does not process the same email twice. I check the Drive folder once a week instead of digging through email.
 
-On macOS and Linux, I use `cron` to trigger the script without thinking about it. I open the crontab with `crontab -e` and add a line that runs the script on a schedule I define.
+## A second workflow: uptime checks without a monitoring service
 
-```
-0 3 * * * /usr/bin/python3 /Users/me/scripts/archive_downloads.py >> /Users/me/scripts/cron.log 2>&1
-```
-
-On Windows, I use Task Scheduler. I create a basic task, set the trigger to run when I want, and point the action to `python.exe` with the full path to my script. The trade-off with local scheduling is simple: if the computer is asleep or turned off, the task does not run.
-
-## Tool 3: GitHub Actions for Cloud Tasks
-
-For jobs that need to run even when my laptop is closed, I use GitHub Actions. It is free for public repositories, and the free minutes are enough for light personal automation.
-
-I created a private repository (free on GitHub) and added a workflow file at `.github/workflows/auto_label.yml`. The workflow checks for new issues in one of my projects and applies a label based on keywords in the title.
+I run a GitHub Action on a cron schedule that hits an endpoint I care about and exits with an error if the response is not `200 OK`.
 
 ```yaml
-name: Auto-label issues
-
+name: Uptime Check
 on:
-  issues:
-    types: [opened]
-
+  schedule:
+    - cron: '0 */6 * * *'
 jobs:
-  label:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
-        with:
-          script: |
-            const issue = context.issue;
-            const title = github.context.payload.issue.title.toLowerCase();
-            let label = "triage";
-            if (title.includes("bug")) {
-              label = "bug
+      - name: Ping endpoint
+        run: |
+          STATUS=$(curl -o /dev/null -s -w "%{http_code}" https://example.com/health)
+          if [ "$STATUS" != "200" ]; then
+            echo "Endpoint returned $STATUS"
+            exit 1
+          fi
+```
+
+If the check fails, GitHub marks the run as failed. I configured the repository to send me an email on workflow failure, so I get an alert without paying for a dedicated uptime monitor.
+
+## The honest limitation
+
+Free
