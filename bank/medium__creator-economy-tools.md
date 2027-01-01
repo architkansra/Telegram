@@ -1,39 +1,37 @@
 # Creator economy tools
 
-# My Creator Stack: Seven Tools and the Trade-Offs I Accept
+# The Creator Tools I Actually Use to Run a Solo Media Business
 
-I run a one-person media business on a stack that costs me $112 per month. I do not have a team, a virtual assistant, or a developer on retainer. What I have is a set of connected tools and a rule: if a tool cannot show me exactly where the money comes from, I do not use it.
+I run a solo creator business on a stack that costs less than $150 per month. It took me two years to settle on this combination, and I have replaced almost every tool at least once. What follows is the exact setup I use to write, publish, sell, and measure my work, with the numbers attached.
 
-## The email engine
+## The publishing hub: Ghost
 
-I use ConvertKit for the list and Ghost for the publishing. The email list holds 4,100 subscribers, and I send one broadcast every Tuesday. Over the last twelve months, email has driven $14,400 in direct sales, which means each subscriber is worth roughly $3.50 per year to me. I pay $59 per month for the email plan.
+I use Ghost as my website and newsletter engine. It handles both the public blog and the email delivery in one place, which means I do not have to sync a separate website with a separate mailing list.
 
-The setup is simple: a landing page on Carrd collects the address, Zapier moves it into ConvertKit, and a three-email welcome sequence delivers the lead magnet. I do not use complicated tagging. I have two tags—"customer" and "prospect"—and that is enough.
+The setup took one afternoon. I connected a custom domain, picked a free theme, and created three membership tiers: free, $5 per month, and $50 per year. Paid members get access to a private archive and a monthly audio roundup. Ghost does not take a cut of subscriptions beyond its own hosting fee, which starts at $29 per month for the plan I use.
 
-## The payment layer
+I publish one long-form piece per week. I draft it in Ghost’s editor, schedule it for Tuesday morning, and let the platform handle the email distribution automatically. If a post is behind a paywall, Ghost prompts free readers to upgrade before they finish reading.
 
-I sell digital templates and paid newsletters through Gumroad. Gumroad handles checkout, tax collection, and file delivery. I keep 90 percent of each sale after their fee. My highest-priced product is $49, and the checkout page converts at 4.2 percent. Traffic comes from the newsletter and a pinned link in my social bios.
+## Email marketing: ConvertKit
 
-For custom coaching or consulting, I use Stripe directly. I send an invoice link, the client pays, and the money hits my bank account in two business days. I do not use PayPal because the holds create cash-flow problems I do not have time to manage.
+Even though Ghost sends newsletters, I keep a separate ConvertKit list for lead magnets and product launches. The reason is segmentation. I can tag subscribers based on what free guide they downloaded, then send a targeted sales email only to that group.
 
-## The content pipeline
+ConvertKit costs me $29 per month for roughly 2,500 subscribers. I run a simple automation: someone signs up for a free checklist, gets a welcome sequence of three emails over five days, and then enters my regular broadcast list. I do not use complex visual builders. I stick to plain-text emails because they convert better for me and take ten minutes to write.
 
-I write in Notion, where I keep a database of every article, video, and product idea. Each entry has a status: "idea," "draft," "scheduled," or "published." I publish to Ghost, which handles the website and the RSS feed. The site runs on a custom domain that costs $14 per year.
+## Payments and digital products: Stripe and Gumroad
 
-I record video on a $79 USB microphone and edit in DaVinci Resolve, which is free. Finished videos go to YouTube, and I embed them in Ghost posts so the traffic stays on my domain rather than living entirely on a rented platform.
+For one-off digital products—templates, ebooks, and short courses—I use Gumroad. It handles hosting, delivery, and sales tax. Gumroad takes 10 percent of each sale, which is expensive compared to Stripe, but I accept the cost because I do not want to manage infrastructure for a product I might only sell twenty copies of.
 
-## The automation glue
+For recurring membership revenue, I process payments through Stripe connected directly to Ghost. Stripe’s standard fee is 2.9 percent plus 30 cents per transaction. I reconcile payouts once a week. If I sell a $20 template, I net about $17 after Gumroad’s fee. If I sell a $5 monthly membership, I keep roughly $4.70 after processing.
 
-Zapier connects the tools. When someone buys on Gumroad, Zapier adds them to a ConvertKit tag and sends a Slack notification to my phone. When someone fills out the Carrd form, Zapier creates a row in a Google Sheet that I use as a backup list. I have seven active zaps, and they cost $29 per month combined.
+## Design and video: Canva and CapCut
 
-I do not automate social posting. I schedule manually one week ahead because I have found that auto-posted content performs worse than content I write specifically for each platform.
+I do not have a designer. I make all thumbnails, social graphics, and PDF worksheets in Canva. I pay $12.99 per month for Pro, mostly for the brand kit feature that saves my colors and fonts so I do not have to re-pick them every time.
 
-## The honest limitation
+For short-form video, I use CapCut on desktop. A 60-second video takes me about 18 minutes to edit: I import the raw recording, cut out the pauses, add auto-captions, and export in 1080p. I post the same video to three platforms, changing only the caption and aspect ratio.
 
-The trade-off is that I am the system administrator. When Zapier breaks, Stripe holds a payment, or Ghost pushes an update that changes the theme, there is no support team to fix it in ten minutes. I spend roughly four hours a week on maintenance, debugging, and tool management. That is time I am not writing or creating. The stack saves me from hiring employees, but it does not save me from being the IT department.
+## Workflow and organization: Notion
 
-## What I would change if I started over
+Notion is my second brain. I have one database for content ideas, one for the publishing calendar, and one for product tasks. Each idea gets a status: backlog, drafting, scheduled, or published. I review the database every Monday and move two items into “drafting.”
 
-I would buy the custom domain on day one. I would not build an audience on a platform I do not own and then try to migrate it later. I would also pick one payment processor and stick with it instead of splitting revenue between Gumroad and Stripe, which makes tax reporting more complicated than it needs to be.
-
-The tools matter less than the habit of checking the numbers. I review the dashboard every Sunday: subscribers
+I also keep a standard operating procedure page for each tool. When I forget how to set up

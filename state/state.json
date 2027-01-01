@@ -82,11 +82,11 @@
   "last_commit": "92d9449b220a56736f1f1543637ba90b8b90320b",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+    "topic": "\u0baa\u0bbe\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd \u0b95\u0bb5\u0bbe\u0bb8\u0bcd\u0b95\u0bb0\u0bcd \u0b9f\u0bbf\u0bb0\u0bbe\u0baa\u0bbf",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "medium",
     "used_by": [
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
