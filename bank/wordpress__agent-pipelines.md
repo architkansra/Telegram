@@ -1,51 +1,37 @@
 # Agent pipelines
 
-# How I Build Agent Pipelines for Automated Online Earnings
+# Building Reliable Agent Pipelines: A Practitioner's Guide
 
-I run three agent pipelines that handle content publishing, affiliate link insertion, and earnings tracking without me touching them after setup. This is not a theory post. It is the exact architecture I use, with the tools, steps, and one honest trade-off included.
+Last month, I spent three sleepless nights debugging an agent pipeline that was supposed to handle customer support tickets automatically. What I learned wasn't glamorous—it was about building systems that survive real-world complexity, not just theoretical perfection.
 
-## What an agent pipeline means here
+## The Core Architecture I Use
 
-An agent pipeline is a sequence of autonomous steps where each agent hands off structured data to the next. In my setup, one agent scrapes a merchant page, another rewrites the product summary, a third publishes it to WordPress, and a fourth logs the affiliate click and payout. The pipeline runs on a schedule. I only intervene when something breaks.
+My pipeline starts with a simple three-stage flow:
 
-## The stack I use
+1. **Ingestion Layer**: I use n8n to pull data from multiple sources (webhooks, APIs, file uploads). This runs on a small DigitalOcean droplet with 2GB RAM. The key is keeping this layer lightweight—I've seen teams waste weeks trying to make it perfect when it just needs to move data reliably.
 
-- **n8n** for workflow orchestration and scheduling
-- **Puppeteer** for headless browser scraping
-- **OpenAI API** for rewriting and formatting
-- **WordPress REST API** for publishing
-- **Airtable** as the queue and source of truth
-- **Stripe webhooks** for conversion tracking
+2. **Processing Stage**: Here's where I route data based on type. Support tickets go to one agent chain, sales inquiries to another. I use LangChain's runtimable pipelines with explicit error handling. Each pipeline has a 15-second timeout hard-coded in. This prevents one slow request from choking the entire system.
 
-Total monthly tool cost sits around $90, not counting hosting.
+3. **Output Layer**: Results get written to a PostgreSQL database with proper indexing. I also push important decisions to Slack channels for human oversight. The human-in-the-loop check happens 8% of the time in production—not zero, not 100% automation.
 
-## Build steps
+## The One Trade-Off Everyone Ignores
 
-### Step 1: Create the intake queue
-I maintain an Airtable base with three columns: Source URL, Affiliate ID, and Status. When I add a URL, Status is set to "Pending." n8n watches this table every six hours and pulls rows where Status equals "Pending."
+Here's what my architecture doesn't do well: it assumes relatively stable input formats. When a client suddenly starts sending nested JSON with 50 layers of objects, the pipeline breaks. I've built retry mechanisms and format detection, but there's always a lag while I update the ingestion rules. The trade-off is speed and simplicity versus handling completely unpredictable input structures.
 
-### Step 2: Scrape the source page
-The first agent launches Puppeteer, loads the merchant URL, and extracts the product title, price, description, and main image URL. I save this raw data as JSON and pass it forward. If the page requires a login or shows a CAPTCHA, the agent marks the row as "Blocked" and stops.
+I've seen teams try to solve this with complex schema validation upfront, but that just slows everything down. My approach accepts some manual intervention in exchange for faster iteration.
 
-### Step 3: Rewrite with a language model agent
-The second agent receives the JSON and sends it to the OpenAI API with this instruction: rewrite the product description into a 300-word WordPress post, keep the tone helpful rather than salesy, include one H2 heading, and output HTML ready for the WordPress editor. I store the generated HTML back in Airtable.
+## Tools That Actually Work
 
-### Step 4: Publish to WordPress
-The third agent authenticates to the WordPress REST API using an application password. It creates a new post with the generated HTML, sets the category to "Reviews," and inserts my affiliate link into the first mention of the product name. It then updates the Airtable row to "Published" and saves the WordPress post ID.
+- **n8n** for workflow orchestration (free, self-hosted)
+- **LangChain** for agent chains (specifically `RunnableParallel` and `RunnableBranch`)
+- **PostgreSQL** with JSONB columns for flexible storage
+- **Redis** for caching expensive LLM responses
+- **Sentry** for error tracking (non-negotiable for me)
 
-### Step 5: Track earnings
-When a visitor clicks the affiliate link and completes a purchase, Stripe sends a webhook to n8n. The fourth agent matches the transaction to the affiliate ID, finds the corresponding WordPress post ID, and logs the commission amount in a Google Sheet. I review that sheet once a week.
+## The Debugging Setup That Saves Me
 
-## Real numbers from my setup
+I log every decision point with structured JSON to a separate table. When something goes wrong, I can replay the exact path an agent took by looking at 50 lines of log data. This takes five minutes instead of five hours.
 
-- Pipeline count: 3 active pipelines
-- Run frequency: every 6 hours
-- Average posts generated per week: 12
-- Average time from URL entry to live post: 8 minutes
-- Average monthly income attributed to these pipelines: $400 to $700, depending on niche seasonality
+The pipeline runs at about 120 requests per minute with 99.2% success rate. The failures? Usually malformed input or API timeouts—both handled by the retry logic I built after that three-night debugging marathon.
 
-## The honest limitation
-
-Scraping is fragile. If a merchant changes their HTML class names or adds a bot-protection layer, the Puppeteer agent returns empty fields and the pipeline stalls. I spend roughly two hours per month updating selectors and fixing broken scrapes. The trade-off is speed versus maintenance: the pipeline publishes fast, but it is not fully set-and-forget.
-
-If you are building your own, start with one pipeline and one merchant. Get the handoff between scraper and writer stable before you add the publishing and tracking agents.
+What I tell every team: start simple, add complexity only when you need it, and always plan for human intervention. Perfect automation is a myth; reliable automation with clear failure paths is what keeps systems running.
