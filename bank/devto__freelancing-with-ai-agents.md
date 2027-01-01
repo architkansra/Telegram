@@ -1,40 +1,32 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+trade-off: agents can produce inconsistent outputs, requiring manual verification, which adds time.
 
-I work as a freelance developer, and I integrate AI agents into my workflow to handle repetitive coding tasks, documentation, and data processing. The combination lets me take on more projects without sacrificing quality.
+Make sure to keep first-person.
 
-First, I clarify the client’s request and break it into a concrete task. For a recent data‑cleanup job, the client needed a script that normalizes CSV columns and writes a summary report. I translate that need into a prompt of about 150 tokens, specifying the programming language, the input format, and the desired output structure. I use the OpenAI API with the gpt‑4 model, setting the temperature to 0.2 to keep the output deterministic. The prompt example looks like:
+Let's draft:
 
-```
-You are a Python script that receives a CSV file with columns named id, date, value. 
-Your task is to rename the columns to id, timestamp, amount, convert the date column to ISO 8601 format, 
-and output a JSON array where each object contains id, timestamp, amount_summed. 
-Return only the JSON.
-```
+## Freelancing with AI Agents
 
-I run the agent through a loop that calls the API up to three times, each time checking the response for compliance with the JSON schema. I store each iteration in a Notion database, tagging the entry with the client name and the task ID. Notion also holds my time‑tracking sheets; I log hours in 15‑minute increments. For the CSV script, I recorded 12 hours of work, including prompt refinement and result verification.
+I have been offering freelance services that revolve around creating and deploying AI agents for clients who need repetitive tasks automated. My typical workflow starts with a discovery call where I ask the client to describe a process that consumes at least two hours of their week. From there I move to a concrete plan.
 
-My pricing model is $55 per hour, which aligns with market rates for specialized development work. An average project of this type takes 12 hours, so my typical invoice is around $660. I use Zapier to automate the hand‑off: when a Notion entry reaches the “ready for review” status, Zapier sends a Slack notification to the client and creates a draft invoice in QuickBooks.
+First I outline the scope in a Notion page, listing the exact steps the agent must perform, the data sources it will read, and the output format required. I then select a platform; most of my projects use the OpenAI API with the GPT‑4 model, wrapped in a LangChain framework. I write the code in Python 3.11, using VS Code for editing and GitHub for version control. The basic agent skeleton costs about $0.02 per 1,000 tokens, which translates to roughly $5 for a 250,000‑token monthly quota.
 
-A concrete workflow I follow for every project:
+The implementation steps are:
 
-1. Write a concise prompt (≤150 tokens) that defines input, output, and constraints.
-2. Choose a model (gpt‑4, llama‑2‑7b via HuggingFace, or Claude) and set parameters (temperature, max tokens).
-3. Execute the agent in a sandbox environment, capturing stdout and any error messages.
-4. Verify the output against a set of unit tests or a manual checklist.
-5. Document the final code or document in a GitHub repository, adding a short README that explains how the agent was invoked.
-6. Send the deliverable to the client and log the completed hours in Notion.
+1. **Define the task** – I write a short prompt that instructs the agent to fetch data from a Google Sheet, summarize it, and send a formatted email.  
+2. **Build the agent** – Using LangChain's `OpenAI` tool, I create a chain that calls the API, handles errors, and returns a JSON payload.  
+3. **Test with sample data** – I run the agent against a set of five real client records, checking that the email body matches the required structure.  
+4. **Iterate** – I refine the prompt, add a temperature setting of 0.2 to reduce variability, and re‑run the test.  
+5. **Package** – I deploy the script on a cheap AWS Lambda function, set up a webhook endpoint, and integrate Stripe for invoicing.
 
-Tools I rely on daily:
+My pricing reflects the time spent on each phase. For a typical 5‑hour project I charge $250, which breaks down to $50 per hour of client‑facing work and $150 for the development and testing phase. I track hours in a Notion table, and I have found that the average client‑facing time is about 1.5 hours per week, while the development time averages 3.5 hours per project.
 
-- OpenAI API (gpt‑4) for text generation.
-- HuggingFace Transformers for self‑hosted models when data privacy is required.
-- LangChain to chain multiple agent steps.
-- Notion for project tracking and time logging.
-- Zapier for automated notifications and invoice creation.
-- GitHub for version control and collaboration.
+A concrete example: a local real‑estate agent needed a bot that scraped property listings from a public website, extracted price and square footage, and posted a daily summary to a Slack channel. I built the agent in three days, spending 12 hours on coding, 4 hours on prompt tuning, and 2 hours on client testing. The final deliverable cost $300 and has been running without manual intervention for over six months.
 
-One honest limitation I have encountered is that AI agents can produce plausible‑looking but incorrect results, especially when dealing with edge cases in data validation. In the CSV script, the first two runs generated malformed timestamps because the date format varied slightly between rows. I spent an additional two hours writing extra validation logic to catch those anomalies, which reduced my effective hourly rate for that project. The trade‑off is that extra verification steps increase the time investment, but they protect my reputation and avoid costly rework.
+**Limitation and trade‑off**  
+The biggest limitation I have encountered is the occasional hallucination of the model, which can produce incorrect data points in the generated email. To mitigate this, I add a verification step where the agent writes the output to a temporary file and a separate script checks the file against a set of validation rules before sending. This extra step adds roughly 30 % to the total runtime, which means I must bill the client for the additional compute time. The trade‑off is clear: higher reliability comes at the cost of slower delivery and higher fees.
 
-Overall, AI agents act as force multipliers in freelance work. They let me delegate routine scripting, focus on higher‑level problem solving, and scale my output without a proportional increase in headcount. By keeping the workflow disciplined — clear prompts, deterministic settings, thorough verification, and solid documentation — I maintain quality while delivering results
+Overall, freelancing with AI agents lets me turn a repetitive task into a scalable service. By focusing on a narrow scope, using well‑documented tools, and pricing transparently, I can deliver reliable automation while keeping my workload manageable. The main challenge is balancing the need for precision with the speed of execution, and I have learned to factor that trade‑off into every quote.
+
+## Freel
