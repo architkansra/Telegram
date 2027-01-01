@@ -1,64 +1,51 @@
 # Agent pipelines
 
-# Building an Agent Pipeline for Automated Online Earnings
+# Building Agent Pipelines for Automated WordPress Income
 
-I run a small network of niche content sites. For two years I wrote every article by hand. Then I built an agent pipeline that handles research, drafting, and publishing while I sleep.
+I run agent pipelines that take a keyword and turn it into a monetized WordPress draft without me writing a single paragraph. The setup is boring by design: a sequence of small, specialized agents passing structured data to each other until a post lands in my WordPress dashboard.
 
-An agent pipeline is a chain of autonomous steps where one agent's output becomes the next agent's input. Instead of asking one AI to "write a blog post," I split the work into specialist agents. Each one has a narrow job, a strict output format, and a fallback if it fails.
+Here is how I built it, what it costs, and where it breaks.
 
-Here is the exact pipeline I use, the tools I connect, and the numbers I track.
+## What an agent pipeline is
 
-## The Stack
+An agent pipeline is not one chatbot asked to "write a blog post." It is an assembly line. Agent A does research. Agent B builds an outline. Agent C drafts. Agent D edits. Agent E pushes the result to WordPress. Each agent gets a narrow job, a strict output format, and the context it needs—nothing more.
 
-- **n8n**: workflow orchestration and API glue
-- **OpenAI GPT-4o**: reasoning and drafting
-- **Serper**: Google search results API
-- **WordPress REST API**: publishing and media upload
-- **Google Sheets**: job queue and status tracking
-- **Airtable**: cost and performance logging
+I orchestrate mine with n8n. The language models are called through the OpenAI API. For search I use Serper. State lives in a Google Sheet. Publishing goes through the WordPress REST API.
 
-## The Pipeline Steps
+## The pipeline I use for affiliate content
+
+This is the exact flow I run for informational affiliate posts.
 
 **Step 1: Trigger**
-A new row appears in Google Sheets with a target keyword, a niche site label, and a monetization goal (affiliate link, display ad, or lead capture). The sheet is the only manual input I touch.
+A row gets added to a Google Sheet with a target keyword and a target affiliate program. n8n watches that sheet and starts the pipeline.
 
-**Step 2: Research Agent**
-The first agent receives the keyword. It runs three to five search queries through Serper, scrapes the top five competing pages, and extracts:
-- The main headings competitors use
-- Questions asked in "People also ask" boxes
-- Missing subtopics I can cover better
+**Step 2: Research agent**
+Prompt: "Find the top five search results for [keyword]. Extract the main pain points, the common objections, and the products people mention. Output JSON with keys: pain_points, objections, products, sources."
 
-Output: a 300- to 500-word research brief saved as a text file.
+This agent costs about $0.06 per run and takes roughly 45 seconds.
 
-**Step 3: Drafting Agent**
-The second agent takes the brief and writes a 1,200- to 1,500-word article. It follows these rules:
-- Use H2 and H3 tags only
-- Include a "Quick Answer" box in the first 200 words
-- Place one internal link suggestion per 500 words
-- End with a CTA block matched to the monetization goal
+**Step 3: Outline agent**
+Prompt: "Using the research below, build a blog outline optimized for search intent. Include an H1, five H2s, and two H3s under each H2. Flag where an affiliate link fits naturally. Output JSON."
 
-Output: markdown content.
+**Step 4: Draft agent**
+Prompt: "Write the full article based on the outline. Target 1,200 to 1,500 words. Use short paragraphs. Insert the affiliate link under the H2 where it solves the reader's problem. Do not invent statistics. Output Markdown."
 
-**Step 4: Editing Agent**
-The third agent reviews the draft for:
-- Factual claims without sources
-- Repetitive phrases
-- WordPress-ready HTML conversion
+**Step 5: Editor agent**
+Prompt: "Review the draft for hallucinations, broken affiliate link placement, and readability. Rewrite any paragraph longer than three sentences. Return clean Markdown only."
 
-If its confidence score falls below 80 percent, it flags the article for my manual review. Otherwise, it converts the markdown to clean HTML.
+**Step 6: Publisher**
+n8n sends a POST request to `https://mysite.com/wp-json/wp/v2/posts` with the title, content, status set to `draft`, and relevant categories. The post appears in my WordPress dashboard for review.
 
-**Step 5: Publisher**
-The pipeline sends the HTML to WordPress via the REST API. It creates the post as a draft, assigns the correct category, and pulls a featured image from an Unsplash source URL based on the keyword.
+## Numbers I actually track
 
-**Step 6: Logger**
-Every run logs to Airtable: keyword, site, tokens used, total cost, and time from trigger to draft. My average run takes 8 to 12 minutes and costs between $0.18 and $0.34 in API fees.
+- Volume: 12 to 18 pipelines per day.
+- Cost per run: roughly $0.40 to $0.60 in API calls, mostly from the draft and editor agents.
+- Time from keyword to WordPress draft: under four minutes.
+- My time per post: about eight minutes to spot-check and hit publish.
+- Published rate: about 70 percent of drafts make it to live without rewriting.
 
-## What I Publish
+## One honest limitation
 
-I run this pipeline 4 to 6 times per week across three sites. Most articles need a 10-minute human pass before I hit publish—usually to add a personal example or replace a generic internal link. I never publish raw agent output directly to live.
+The weak link is the editor agent. It catches obvious nonsense, but it misses subtle tone problems and occasionally removes affiliate links it decides look "too promotional." I cannot fully automate the publish button if I want the site to stay trustworthy, so human review stays in the loop. That trade-off means the system is semi-automated, not hands-off.
 
-## The Limitation
-
-The honest trade-off is maintenance. When an API changes its response format or a search engine updates its markup, the research agent breaks and returns empty briefs. I spend roughly one hour per month fixing pipeline steps that worked fine the month before. If you are not comfortable debugging JSON payloads and API authentication, this system will cost you more time than it saves.
-
-Start with one agent doing one job. Chain them only after each step produces consistent output on its own.
+If you are building this yourself, start with two agents—research and draft—and add the editor only after you see where the drafts fail. More agents mean more failure points, not more money.
