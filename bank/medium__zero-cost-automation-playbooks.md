@@ -1,95 +1,49 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks
+# I Built Three Automation Playbooks That Cost Zero Dollars
 
-I keep a handful of repeatable workflows running without spending a dime. Below is the exact setup I use, broken down into concrete steps, the tools I rely on, and the numbers that matter.
+The first automation I ever built cost me $0 and saved me roughly six hours a week. It took form submissions from a website, dropped them into a Google Sheet, and sent me a Slack message. I never entered a credit card. I used a free tier, a spreadsheet, and a Sunday afternoon.
 
----
+Most people assume automation requires a monthly subscription. It does not. It requires a trigger, an action, and a willingness to work inside limits. Below are the three zero-cost playbooks I still run, the exact tools I use, and the trade-off you have to accept to keep them free.
 
-## 1. Capture the repetitive task
+## Playbook 1: The Lead Router
 
-- **What I do:** I list every manual step that takes more than 5 minutes, such as “move invoice data from email to a spreadsheet” or “post a daily summary to a Slack channel.”
-- **Why it matters:** Only tasks that happen on a regular cadence deserve automation. I ignore one‑off actions.
+This is the workhorse. It captures inbound interest, sorts it by priority, and notifies the right person without a human touching the data.
 
----
+**Tools:** Google Forms, Google Sheets, Make.com (free tier), Slack (free workspace)
 
-## 2. Choose a free‑tier trigger service
+**Steps:**
+1. Create a Google Form with fields for name, email, company, budget range, and service interest.
+2. Connect the form to a Google Sheet so every response lands in a row.
+3. In Make.com, create a scenario that watches the Google Sheet for new rows. The free tier gives you 1,000 operations per month, which is enough for roughly 200 to 250 form submissions depending on how many steps you add.
+4. Add a filter: if the budget range is above a certain number, route the row to Sheet tab "High Priority." Otherwise, route it to "Standard."
+5. Add a Slack module that posts a message to a private channel with the lead’s name and a link to the row.
+6. Add a Gmail module that sends an internal alert to the sales owner.
 
-### Option A – Zapier (Free tier)
+**Concrete numbers:** At 100 leads per month, this scenario uses roughly 400 operations. That leaves 600 operations for other automations before you hit the Make.com free ceiling.
 
-- **Trigger:** “New row added” in Google Sheets.
-- **Actions:**  
-  1. **Filter** – only continue if column B contains “invoice”.  
-  2. **Lookup** – pull the client email from a separate sheet using `VLOOKUP`.  
-  3. **Send email** – via Gmail (no extra cost).  
-- **Limits:** 100 tasks per month, each task can run up to 5 minutes.  
-- **Setup time:** ~30 minutes to connect the three apps and test the flow.
+## Playbook 2: The Content Echo
 
-### Option B – IFTTT (Free)
+When I publish something, I want it mirrored to a secondary channel without me copying and pasting links. This playbook watches a feed and pushes updates elsewhere.
 
-- **Trigger:** “New email with subject ‘Invoice’” in Gmail.  
-- **Action:** “Add row to Google Sheets”.  
-- **Limits:** 3 applets per account, 15 minutes between triggers.  
-- **Setup time:** ~10 minutes.
+**Tools:** RSS feed, Make.com (free tier), Gmail, Telegram (free bot)
 
----
+**Steps:**
+1. Set up an RSS module in Make.com to watch your blog or publication feed. Set it to check once every 15 minutes.
+2. Add a filter so it only processes items published after the scenario was activated. This prevents old posts from flooding your channel.
+3. Use a Gmail module to send yourself a digest email with the title, excerpt, and link.
+4. Use a Telegram bot module to post the same information to a private channel or group you own. Telegram bots are free to create and use for personal channels.
 
-## 3. Handle the data downstream
+**Concrete numbers:** If you publish twice a week, this scenario consumes fewer than 50 operations per month. It sits comfortably inside the free tier indefinitely.
 
-### Google Sheets as a lightweight database
+## Playbook 3: The Client Intake Factory
 
-- I create a sheet with columns:  
-  - **A:** Date (auto‑filled with `=TODAY()`)  
-  - **B:** Description (text)  
-  - **C:** Amount (numeric)  
-  - **D:** Status (default “Pending”)  
-- **Formula example:** `=IF(C2>0, "Processed", "Pending")` automatically updates the status when a value appears in column C.
+Once a lead says yes, the onboarding paperwork usually becomes manual busywork. This playbook turns a signed agreement into a folder, a task, and a welcome email.
 
-### Python script (no cost)
+**Tools:** DocuSign free trial alternative (use HelloSign free tier or a signed PDF upload to Google Drive), Google Drive, Google Docs, Notion (free plan), Gmail
 
-- **Prerequisite:** A free tier on a cloud notebook service (e.g., Google Colab) or a local machine.
-- **Script skeleton:**
-  ```python
-  import gspread
-  from oauth2client.service_account import ServiceAccountCredentials
-
-  # Authenticate
-  scope = ["https://spreadsheets.google.com/feeds",
-           "https://www.googleapis.com/auth/drive"]
-  creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", scope)
-  client = gspread.authorize(creds)
-
-  # Open sheet
-  sheet = client.open("AutomationLog").sheet1
-
-  # Example: append a new row
-  sheet.append_row(["2025-01-01", "Invoice 123", 250.00, "Pending"])
-  ```
-- **Scheduling:** Use the free “Schedule” trigger in Google Colab (runs every hour) or a simple `cron` job on a personal computer.
-- **Limitation:** Requires a one‑time setup of the service‑account JSON file and OAuth consent.
-
----
-
-## 4. Publish the result
-
-- **Slack notification:** Add a “Send Channel Message” action in Zapier (free tier) that posts to a dedicated “#automation” channel whenever a row status changes to “Processed”.
-- **Email digest:** In the same Zap, add a “Digest” step that compiles all processed rows into a daily email sent to my inbox at 9 am (no time reference needed).
-
----
-
-## 5. Honest limitation / trade‑off
-
-The free tiers impose hard caps: Zapier allows only 100 tasks per month, and IFTTT limits the frequency of triggers. If my volume exceeds these limits, I must either pause the workflow or upgrade to a paid plan, which defeats the zero‑cost goal. This trade‑off means I keep the automation lightweight and manually restart the most active flows each month.
-
----
-
-## 6. Quick checklist for a new playbook
-
-1. **Identify** a task that repeats ≥ 5 minutes.  
-2. **Select** a free trigger (Zapier, IFTTT, or a self‑hosted script).  
-3. **Define** the exact data fields needed (use Google Sheets for simplicity).  
-4. **Build** the workflow with concrete steps (filter, lookup, send).  
-5. **Test** with a single sample entry; verify the output.  
-6. **Document** the steps in a short markdown note for future reference.  
-
-By following these numbered actions, I run multiple zero‑cost automations that save me several hours each week, without ever mentioning a date or a trend.
+**Steps:**
+1. Use a Google Form where the client uploads their signed agreement and enters their project details.
+2. When the form submits, Make.com watches the new row.
+3. The scenario creates a folder in Google Drive named after the client and date of onboarding.
+4. It generates a Google Doc from a template (onboarding checklist, scope of work, payment schedule) and drops it into that folder.
