@@ -1,67 +1,57 @@
 # AI agent workflows
 
-# Building AI Agent Workflows for Automated Online Income
+# AI Agent Workflows: A Loop I Trust
 
-I built my first AI agent workflow to handle lead qualification for a niche affiliate site. It took three evenings and cost me $14 in API credits. The workflow now runs without me touching it, filtering incoming inquiries and routing high-intent prospects to a booking calendar.
+The first agent I built looped forever because I forgot to add a stop condition. It kept searching the web, summarizing results, and searching again until I killed the process. That taught me the core rule: an agent workflow is not a chatbot with extra steps. It is a deterministic harness around a non-deterministic model.
 
-Here is exactly how I structured it, the tools I use, and the trade-off you should know before starting.
+Here is how I build them, the stack I use, and where they break.
 
-## What an AI agent workflow means here
+## The loop I run
 
-An AI agent workflow is a chain of automated steps where a large language model makes decisions instead of following rigid if-then rules. In my setup, the agent reads a raw lead message, decides if the person fits my target audience, checks their budget against my minimum project size, and either books a call or sends a polite decline.
+Every agent I deploy follows the same four-node cycle:
 
-The difference from a standard automation is that the agent handles ambiguity. A form field either has a number or it does not. An agent can read a sentence like "I am looking to spend a few thousand, maybe five" and extract the intent.
+1. **Plan** — The model outputs structured JSON describing the next action and its arguments.
+2. **Act** — A separate executor runs that action: an API call, a database query, or a shell command.
+3. **Observe** — The raw result is appended to the conversation history.
+4. **Reflect** — The model reads the result and decides whether the task is complete or requires another cycle.
 
-## My current stack
+I enforce a hard cap of six iterations. If the agent has not finished by then, it returns whatever partial result it has and flags the task for human review. Without that cap, a single misjudgment can burn through dollars of API tokens in minutes.
 
-- **n8n** for workflow orchestration and visual logic
-- **OpenAI API** (GPT-4o) as the reasoning engine
-- **Google Sheets** as the lead database and state log
-- **Gmail** via OAuth for outbound messages
-- **Calendly** for booking handoffs
-- **JSON** for passing structured data between steps
+## The stack
 
-Total monthly cost stays under $30 for my volume. I process roughly 150 leads per month through this system.
+I keep the stack small so I can debug it at 2 a.m.
 
-## The workflow, step by step
+- **Python** for orchestration
+- **LangGraph** for state management and conditional edges between nodes
+- **OpenAI or Anthropic API** for the model layer
+- **Tavily or Serper** for web search actions
+- **SQLite** for short-term memory and run history
+- **Docker** to isolate the executor so a bad shell command cannot touch my host machine
 
-**Step 1: Trigger**
-A new row appears in a Google Sheet when someone submits my intake form. n8n watches that sheet and pulls the name, email, website URL, and message text.
+I do not give the agent direct database write access. It can propose a write, but a separate service executes it after schema validation. That one boundary has prevented more incidents than any prompt engineering trick.
 
-**Step 2: Enrichment**
-Before the agent decides, I append public data. I send the website URL to a scraping tool that returns the site title, meta description, and estimated traffic tier. I pass this context into the agent prompt so it is not deciding based only on what the lead wrote.
+## A concrete example
 
-**Step 3: Agent reasoning**
-I use a system prompt that looks like this:
+I built a research assistant that answers questions about private documentation. The workflow looks like this:
 
-```
-You are a lead qualification agent. 
-Input: lead message, website context, budget signal.
-Task: Decide if this lead is qualified.
-Rules:
-- Qualified if they mention a budget over $2,000.
-- Qualified if their website is in the B2B SaaS niche.
-- Not qualified if they ask for free work or have no website.
-Output JSON: { "qualified": true/false, "reason": "short string", "next_action": "book_call" or "decline" }
-```
+- **Input:** User question
+- **Plan:** Search internal docs, search public web, or answer directly
+- **Act:** Run the selected search tool
+- **Observe:** Return top three snippets with URLs
+- **Reflect:** Are the snippets sufficient? If yes, draft the answer. If no, run one more targeted search.
 
-The model returns JSON, which n8n parses into separate branches.
+A typical run costs about $0.08 to $0.15 in tokens and completes in under 20 seconds. For complex questions requiring four or five tool calls, the cost can reach $0.40. I track every run in SQLite so I can replay failed traces later.
 
-**Step 4: Routing**
-If qualified, the workflow creates a Calendly event link and sends a Gmail draft for my review. I click send. If not qualified, it sends an automated decline email with a link to my free resources.
+## Error handling
 
-**Step 5: Logging**
-Every decision writes back to Google Sheets: timestamp, lead email, agent decision, reason, and whether I followed up. I review this log once a month to tune the prompt.
+Models hallucinate tool arguments. They pass strings where integers are expected, or they invent API endpoints that do not exist. I wrap every action in a try/except block and feed the error message back into the observe step. The agent gets one chance to self-correct. If it fails twice on the same action, the workflow aborts and returns a structured error payload instead of guessing again.
 
-## Numbers that matter
-
-- Cost per qualified lead: about $0.18 in API credits
-- Time spent managing the workflow per month: under 90 minutes
-- False positive rate: roughly 12 percent (leads marked qualified that I still reject after a call)
-- False negative rate: roughly 6 percent (leads marked unqualified that I would have taken)
-
-I track these in the same Google Sheet. If the false positive rate climbs above 20 percent, I rewrite the system prompt.
+I also added a human-in-the-loop gate for any action that sends data outside my network. The agent proposes the request; I approve or reject it before execution. That gate slows things down by roughly 30 seconds per protected action, but it is the reason I can sleep while the agent runs overnight.
 
 ## The honest limitation
 
-The biggest trade-off is maintenance
+Agent workflows are non-deterministic by design. Give the same input twice and you may get two different traces, different tool orders, and different final answers. That makes them unsuitable for tasks where exact reproducibility matters, such as financial calculations or legal compliance checks. I use agents for exploration, synthesis, and drafting. I use deterministic code for anything that must produce identical output every time.
+
+## What I would do differently next time
+
+If I were starting over, I would spend more time
