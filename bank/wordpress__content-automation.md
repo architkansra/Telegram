@@ -1,53 +1,60 @@
 # Content automation
 
-# My Content Automation System for Niche Sites
+# Automating Content Production for Niche Sites
 
-I used to write every article by hand. That worked until I needed to publish more than four pieces a week while keeping up with client work. The bottleneck was always the blank page.
+I publish twelve articles a week across three niche sites and spend less than five hours on production. The rest happens through an automation pipeline I built and still run weekly. It does not write and publish on full autopilot without oversight, but it removes the blank-page problem and the manual copy-paste work that used to eat my mornings.
 
-I built a content automation system that handles research, drafting, and publishing. It does not write and publish on its own without supervision, but it removes the slowest parts of production. Here is exactly how it works, what it costs, and where it falls short.
+Here is the exact stack and workflow I use, with the numbers attached.
 
-## The stack I use
+## The stack
 
-I keep the tool stack small so nothing breaks when one service changes its pricing.
+- **Google Sheets**: Acts as the content buffer and editorial calendar. One row per article, with columns for keyword, target URL, draft status, and publish date.
+- **Make.com**: Orchestrates the movement between apps. I could use Zapier, but Make gives me more control over HTTP modules and costs less at my volume.
+- **Large language model API**: I send prompts to a model via API, not through a chat interface. This keeps each draft under a few cents in token costs.
+- **WordPress REST API**: Pushes the finished draft directly to the site as a pending post.
+- **Grammarly and Copyscape**: Manual checks before anything goes live.
 
-- **Airtable**: keyword queue and content calendar
-- **Make.com**: automation glue between Airtable, the AI writer, and WordPress
-- **Claude**: article drafts
-- **Surfer SEO**: content briefs and optimization scoring
-- **WordPress**: final publishing platform
+## The weekly workflow
 
-The monthly cost runs about $78 across these tools. I treat that as a fixed production expense, not an experiment.
+**Sunday morning: populate the sheet**
+I dump a list of target keywords into the sheet. For each keyword I note the search intent (informational, comparison, or buyer intent) and the monetization method—usually affiliate links or display ads. I aim for twelve rows, one per article.
 
-## The workflow, step by step
+**Sunday afternoon: generate drafts**
+Make watches the sheet. When a row is marked "Ready," it sends a prompt to the API. The prompt includes:
+- The keyword
+- The intended word count (800 to 1,200 words)
+- The outline structure (H2s and H3s)
+- A instruction to avoid listicle clichés and keep paragraphs under four lines
 
-**Step 1: Batch keyword research**
+The API returns a draft in markdown. Make writes that draft into a second sheet column labeled "AI Draft."
 
-I spend one block of time pulling 20 keywords at once. I look for terms with search volume above 500 and competition I can realistically rank for. Each row in Airtable gets the keyword, target word count, and primary intent. I do not add keywords one at a time as I think of them. Batching keeps the automation fed for weeks.
+**Monday through Thursday: human editing**
+I open each draft and do three things:
+1. Replace generic claims with specific numbers or examples from my own testing.
+2. Insert affiliate links and internal links to older posts on the same site.
+3. Run it through Grammarly and Copyscape.
 
-**Step 2: Generate briefs automatically**
+This editing takes fifteen to twenty minutes per article.
 
-When a row moves to "Ready to brief," Make.com sends the keyword to Surfer SEO and pulls back the outline structure, suggested headings, and NLP terms to include. The brief lands back in Airtable. I glance at it to make sure the outline makes sense for a human reader, then flip the status to "Drafting."
+**Friday: publish**
+I change the WordPress status from pending to published. Make can handle this automatically, but I keep a manual publish step so I can preview the formatting on mobile before it goes live.
 
-**Step 3: AI draft generation**
+## What the numbers look like
 
-Make.com sends the brief to Claude with a prompt that specifies tone, word count, and formatting requirements. The model returns a first draft of roughly 1,000 to 1,400 words. I do not publish this draft. I read it once, fix any factual errors, add a personal example or two, and rewrite the introduction so it does not sound like a generic encyclopedia entry.
+At twelve articles per week, my API spend runs roughly $0.04 to $0.08 per article depending on length. The human editing time is about three hours total. Without the pipeline, producing the same volume would take me fifteen to twenty hours of writing and formatting.
 
-Editing takes me about 12 to 18 minutes per article. That is the only manual writing step left in the process.
-
-**Step 4: Auto-publish to WordPress**
-
-Once I mark an article as "Edited," Make.com pushes the title, body text, headings, and meta description directly to WordPress as a draft post. I log into WordPress, add a featured image, set the category, and hit schedule. From keyword to scheduled post, the active work is under 20 minutes per piece.
-
-## What this produces
-
-At steady state, I publish 12 to 16 articles per month across three niche sites. Before automation, I was lucky to publish six. The extra volume means more indexed pages, more long-tail traffic, and more affiliate clicks without hiring a writer.
-
-The math works out to roughly $5 to $6 in tool costs per published article, not counting my editing time. At my freelance rate, that editing time is expensive, but it is still cheaper than paying a subject-matter expert to write from scratch.
+The sites monetize through affiliate commissions and ad revenue. Automation does not create the income by itself; it increases output volume so each site has enough indexed pages to capture long-tail search traffic over time.
 
 ## The honest limitation
 
-Automation flattens voice. If every article is built from the same brief template and edited by the same person, the site starts to sound consistent but generic. Readers can tell when there is no strong opinion behind the words. I trade some personality for volume, and I have to manually rewrite the introduction and conclusion of almost every piece to keep the site from feeling like a content farm.
+Automated drafts are structurally sound but thin on lived experience. The model can summarize a product category, but it cannot tell you that a specific tool broke after six months of daily use, or that a settings menu moved after an update. Every monetized page—especially reviews and comparisons—needs a manual fact-check and a personal anecdote before publishing, or the content reads like generic filler and fails to convert.
 
-## Bottom line
+## Quick-start checklist
 
-Content automation is a force multiplier, not a replacement for judgment. The system
+If you want to replicate this, start here:
+
+1. Create a Google Sheet with columns for keyword, intent, draft, and status.
+2. Connect the sheet to Make.com using the Google Sheets module.
+3. Add an HTTP module that calls your chosen language model API with a templated prompt.
+4. Map the API response back to the sheet.
+5. Add a
