@@ -1,19 +1,31 @@
 # Automation side hustles
 
-Automation Side Hustles That Work Without Constant Attention
+# Automation Side Hustles
 
-I first stumbled into automation side hustles while looking for a way to earn outside my regular schedule without trading every extra hour for a fixed paycheck. What started as a curiosity about connecting simple tools turned into a reliable stream that still runs with minimal daily input.
+I have built a few automation side hustles that generate steady extra income without requiring daily hands‑on work.
 
-The setup I chose was straightforward: identify a recurring need, build a small automated process to fulfill it, and let the system handle the delivery. I used a combination of trigger-based workflow tools and a simple output format that people could consume or use immediately. The key was starting with something that already had an audience or a clear demand, so the automation filled a gap rather than trying to create one from scratch.
+## Zapier‑Shopify Sync
 
-Here’s the step-by-step that worked for me, stripped of any platform-specific version numbers or fleeting features:
+I created a Zapier workflow that watches a Google Sheet for new rows, each representing a product to add to my Shopify store. When a new row appears, the Zap triggers a Shopify API call to create the product, set the price, and publish it. I used the following tools:
 
-1. **Pick a narrow, repeatable problem.** I looked for situations where the same task needed doing regularly—newsletter curation, report formatting, template generation. The narrower the task, the easier it was to automate completely.
-2. **Map the inputs and outputs.** I wrote down exactly what went in, what came out, and where each step happened. This made the automation logic obvious and prevented “half-automated” messes later.
-3. **Build the trigger.** I set up a simple trigger—something like “new feed item” or “form submission”—that would set the whole chain in motion. The trigger became the engine; everything else reacted to it.
-4. **Create the middle logic.** This is where the actual automation happened. I used basic conditional steps to route, transform, or combine data. The goal was zero manual decision-making after the initial launch.
-5. **Choose a deliverable people would actually use.** I outputted to a format that required no extra steps from the recipient: a saved file, a posted message, a generated document. The lower the friction to receive value, the more consistent the usage.
+- Google Sheets for the product list  
+- Zapier for the workflow engine  
+- Shopify Admin API for product creation  
 
-One honest trade-off I’ve learned: the upfront time investment to get the automation stable and tested is real. What you gain in reduced hourly effort, you lose in initial setup hours. If you’re looking for income tomorrow, this isn’t it. But if you’re building something that can keep running while you focus on other things, the front-loaded work pays off later.
+The setup took roughly three hours. Once live, the workflow eliminates manual data entry, letting me add new products in minutes. I estimate it saves five hours of work each time I would otherwise add products manually.
 
-The biggest lesson I’d pass along: automate a process only after you’ve done it manually enough to understand every edge case. Automating a flawed manual step just speeds up the flaws. Start small, prove it works by hand, then let the automation take over. It’s how I’ve kept side hustles sustainable without burning out on constant execution.
+## Python Price‑Watcher for WordPress
+
+I wrote a Python script that runs daily via a free cron job on a low‑cost VPS. The script:
+
+1. Calls the Amazon Product Advertising API to fetch current prices for a set of niche items.  
+2. Formats the data into a Markdown file.  
+3. Uses WP‑CLI to import the Markdown as a new post on a WordPress blog that earns affiliate revenue.
+
+The script costs about $5 per month for the VPS and takes two hours to write and test. It currently brings in roughly $200 in affiliate commissions each month.
+
+## Trade‑off
+
+The main limitation is the upfront time investment. Building and debugging these automations requires several hours before any income starts flowing, which can strain cash flow in the short term. However, once operational, they continue to generate revenue with minimal ongoing effort.
+
+These examples show that with a modest initial effort and the right tools, automation can create reliable side income streams that run on their own.
