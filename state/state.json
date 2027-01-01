@@ -82,11 +82,11 @@
   "last_commit": "ee7f66aa5e2e12dee2bbf183a1ef907f42b4beb7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0baa\u0bbe\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd \u0b95\u0bb5\u0bbe\u0bb8\u0bcd\u0b95\u0bb0\u0bcd \u0b9f\u0bbf\u0bb0\u0bbe\u0baa\u0bbf",
+    "topic": "icici bank holidays 2027",
     "until": 0,
-    "started_by": "medium",
+    "started_by": "devto",
     "used_by": [
-      "medium"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -177,7 +177,8 @@
     "novak-djokovic-six-kings-slam": 1798795380.1636105,
     "australian-cricket-team": 1798795760.7882106,
     "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233,
-    "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053
+    "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053,
+    "icici-bank-holidays-2027": 1798798403.6349194
   },
   "warmup": {
     "last_run": "2027-01-01 09:55",
