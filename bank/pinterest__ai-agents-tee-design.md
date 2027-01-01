@@ -1,45 +1,52 @@
 # AI agents tee design
 
-# AI Agents for Tee Design: My Pinterest-to-Print Workflow
+# AI Agent T-Shirt Design
 
-I use AI agents to generate t-shirt artwork, turn those files into print-ready listings, and drive traffic to them with Pinterest design pins. The system runs without me creating every illustration by hand, but it is not fully automatic. Here is the exact process I follow, the tools I use, and the numbers I track.
+I design AI‑generated tee graphics for an automated online‑earning platform. Below is the exact workflow I follow, the tools I use, and the trade‑off I accept.
 
-## 1. How I Set Up the Agent Workflow
+## 1. Define the concept  
+I start with a short, concrete brief. For example: “minimalist mountain silhouette with a bold sans‑serif quote about perseverance.” The brief includes the exact color palette (e.g., deep navy #0A1F44, accent gold #D4AF37) and the intended print size (8 × 8 inches).
 
-I treat the AI agent as a junior designer, not a hands-off manager. My stack looks like this:
+## 2. Choose the generation tool  
+I use **Stable Diffusion 2.1** with the “anime‑v5” checkpoint because it balances detail and line clarity. I set the resolution to **1024 × 1024 px** to give enough pixel density for a 300 DPI print file.
 
-- **Image generation:** Midjourney or DALL-E 3 for the base artwork
-- **Vector cleanup:** Adobe Illustrator or Inkscape to convert rasters to vectors
-- **Background removal:** Remove.bg or Photoshop’s select-and-mask tool
-- **Mockups:** Placeit or Canva Smart Mockups to place the design on a tee
-- **Print fulfillment:** Printful or Printify connected to an Etsy or Shopify store
-- **Pinterest distribution:** I design vertical pins in Canva and publish them to niche boards linked to the product page
+## 3. Prompt engineering  
+I craft a prompt that includes:  
+- Subject (“mountain silhouette”)  
+- Style (“minimalist line art”)  
+- Color constraints (“navy background, gold text”)  
+- Composition (“centered, 30% negative space”)  
 
-I keep a spreadsheet with columns for niche, prompt, image URL, mockup link, listing URL, and Pinterest pin URL. That sheet is the backbone of the system. Without it, I lose track of which design is earning and which is dead weight.
+The final prompt looks like:  
 
-## 2. The Design Process, Step by Step
+```
+minimalist line art of a mountain silhouette, navy background, gold bold sans-serif quote about perseverance, centered composition, 30% negative space, high contrast, 1024x1024
+```
 
-**Step 1: Pick a narrow niche.**  
-I do not design “funny t-shirts.” I design “vintage-style hiking tee for Pacific Northwest trail runners” or “minimalist line-art tee for home baristas.” Narrow niches perform better on Pinterest because pinners search for specific aesthetics, not generic categories.
+I run **5 variations** in a single batch, which gives me a quick spread of options without extra time.
 
-**Step 2: Generate the base image.**  
-I write prompts that specify style, composition, and absence of text. Example structure:  
-`[subject], [style], [color palette], white background, flat vector, no text, no watermark, high contrast --ar 4:5 --v 6`
+## 4. Select the best candidate  
+I open the five PNG outputs in **Affinity Photo** and rate each on two criteria:  
+1. **Line clarity** (0–10)  
+2. **Color fidelity** (0–10)  
 
-I generate 20 to 30 variations per niche. I keep the ones with clean edges and balanced negative space. I discard anything with messy linework or unintended text artifacts.
+The highest combined score (usually 16–18) becomes the base design. I note the exact seed number (e.g., “seed 421739”) so I can reproduce the exact image later.
 
-**Step 3: Vectorize and clean.**  
-I import the chosen raster into Illustrator and run Image Trace, then manually delete stray anchor points. A clean vector scales to any tee size without pixelation. If the design has fine gradients that do not vectorize well, I save a 300 DPI PNG with a transparent background instead.
+## 5. Refine in Photoshop  
+I import the chosen PNG into **Adobe Photoshop**. Steps:  
 
-**Step 4: Build the mockup.**  
-I place the vector on a blank tee mockup in Canva. I use a front-view unisex tee and one lifestyle shot (tee folded or worn). I export the mockup as a JPG at 2000 x 2000 pixels for the product listing.
+1. **Resize** to 2400 × 2400 px (300 DPI for 8 × 8 in).  
+2. **Adjust levels** to sharpen the black lines (increase contrast by 15%).  
+3. **Add a subtle texture** (5% grain) to avoid a flat digital look.  
+4. **Export** as PNG with a transparent background and embed the ICC profile for sRGB.
 
-**Step 5: Create the Pinterest pin.**  
-Pinterest favors vertical images. I design pins at 1000 x 1500 pixels (2:3 aspect ratio). The pin shows the mockup on the left and a short benefit line on the right, such as “Lightweight cotton for trail mornings.” I add the product URL as the destination link.
+## 6. Prepare for print  
+The final file is saved as **“design_v421739.png”** and uploaded to the print‑on‑demand system. I double‑check that the file size is under 5 MB and that the transparent background aligns with the product’s template.
 
-**Step 6: Publish and board-organize.**  
-I save the pin to a topic-specific board (for example, “Minimalist Tee Ideas” or “Coffee Lover Apparel”) and write a description using search phrases a pinner might type, not hashtags. I avoid stuffing the description with unrelated keywords.
+## 7. Publish and monitor  
+I publish the listing with the exact product description and let the platform handle the rest. Occasionally I revisit the design after a week to see if any customer feedback suggests a tweak (e.g., adjusting text size).
 
-## 3. Numbers I Track
+---
 
-- **Time per finished design:** About 25 minutes from prompt to
+### Honest limitation / trade‑off  
+The biggest trade‑off is **post‑generation cleanup**. Even with a high‑scoring seed, the AI may produce subtle artifacts — stray pixels or uneven line weight — that require manual touch‑ups in Photoshop. This adds roughly **30 minutes** of work per design, which can slow the overall throughput of the automated system. I accept this because the time saved on concept ideation and rapid iteration outweighs the occasional manual refinement.
