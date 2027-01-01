@@ -1,52 +1,60 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Ship Client Work Without Replacing Myself
+# Freelancing with AI Agents: My Setup and What Actually Works
 
-I was hired to fix a broken intake process for a design agency. The owner manually copied form submissions into a spreadsheet, drafted custom proposals in Notion, and followed up by email. It took her about ten hours a week. I delivered an AI agent that monitors the form, researches the lead’s website, writes a proposal draft, and logs everything back into her CRM. She now spends twenty minutes a week reviewing drafts instead of ten hours writing them.
+I use three AI agents to run the backend of my freelance business. One handles research, one drafts proposals, and one tracks follow-ups. They do not replace my client work, but they handle the administrative drag that used to eat my mornings.
 
-That is the work. I do not sell “AI” to clients. I sell the removal of repetitive manual labor, and I use AI agents as the engine.
+Here is the exact setup I run, the numbers I track, and the one trade-off I accept.
 
-## What I mean by an AI agent
+## The stack I use
 
-To me, an agent is not just a chatbot. It is a scripted workflow that uses a large language model to make decisions, call tools, and chain steps together without a human clicking “continue” between each one.
+I keep the tool list short so I am not debugging integrations instead of billing clients.
 
-A typical agent I build follows this shape:
+- **Orchestration:** n8n (self-hosted on a small VPS). It connects the agents to my email, calendar, and database without writing custom glue code for every step.
+- **Reasoning:** OpenAI Assistant API and Anthropic Claude, depending on the task. I use Claude for long-form drafting and OpenAI for structured data extraction.
+- **Research:** Perplexity API and SerpAPI for web lookups.
+- **Memory:** Airtable. Every lead, proposal, and client note lives in a base that the agents can read and write to.
+- **Notifications:** Gmail and Slack. Agents draft messages there; I hit send.
 
-1. **Trigger**: A webhook, scheduled cron job, or new row in a database.
-2. **Reasoning step**: The model reads input and decides what to do next.
-3. **Tool use**: It calls an API, scrapes a page, queries a database, or sends a message.
-4. **Memory**: It writes results back to storage so the next step has context.
-5. **Human checkpoint**: A Slack message or email waits for approval before anything goes to the client.
+Total monthly spend on API tokens and hosting stays under $60. That is cheaper than one hour of my billable time.
 
-I mostly build these with Python, CrewAI, and the OpenAI API. For clients who need no-code maintenance, I wire the same logic through n8n and Anthropic’s API. The stack matters less than the boundary: the agent handles execution, I handle architecture and quality control.
+## Agent one: Research and lead qualification
 
-## A real client workflow
+Before I had an agent, I spent roughly 45 minutes researching every inbound lead. I would visit their website, read their About page, check their tech stack, and decide if they were a good fit.
 
-Here is how a recent project actually went, with numbers.
+Now the workflow looks like this:
 
-**Client**: A solo consultant who onboards new clients through Typeform.
-**Problem**: Every new submission required manual research, a custom welcome packet, and calendar coordination. Roughly four hours per client.
-**Goal**: Cut onboarding time to under thirty minutes.
+1. A lead submits my contact form.
+2. n8n captures the submission and sends the website URL to the research agent.
+3. The agent scrapes the homepage, pulls the company description, identifies the industry, and estimates company size from public data.
+4. It writes a one-paragraph summary and a fit score from one to ten.
+5. The result lands in Airtable and pings me in Slack.
 
-### Step 1: Define the edges
-Before writing code, I mapped the manual process on paper. I wrote down every decision point (“If budget is under $5k, send tier A packet”) and every system involved (Typeform, Google Calendar, Stripe, Gmail). If a step required subjective judgment—like deciding whether a client is a good cultural fit—I marked it as a human checkpoint and did not automate it.
+The agent finishes in about three minutes. I review the score and decide whether to reply. I have stopped chasing low-fit leads entirely because the agent surfaces them before I waste time on a discovery call.
 
-### Step 2: Build the agent
-I used CrewAI with three agents:
-- **Researcher**: Takes the Typeform input, visits the lead’s website, and summarizes services, team size, and tech stack.
-- **Writer**: Drafts the welcome packet and proposal based on the research summary and a template I provided.
-- **Router**: Checks calendar availability, creates a Stripe payment link, and drafts the email.
+## Agent two: Proposal drafting
 
-The whole run costs about $0.12 in API tokens and takes ninety seconds.
+I used to write every proposal from scratch. Even with templates, I spent two hours customizing scope, timeline, and pricing for each client.
 
-### Step 3: Test edge cases
-I ran the agent against twenty past submissions. It failed on three: one lead had no website, one used a generic email domain, and one submitted a budget range that broke the conditional logic. I added fallback rules and a “needs review” flag for those cases.
+The drafting agent works like this:
 
-### Step 4: Hand off
-I delivered a GitHub repository, a README with environment variables, and a Loom video showing how to restart the worker. The client pays a monthly retainer for monitoring and prompt tuning, not for the software itself.
+1. I fill out a short intake form with the client's goals, budget range, and deliverables.
+2. The agent queries my Airtable base for three relevant past projects.
+3. It writes a first draft covering problem statement, proposed approach, timeline, and investment.
+4. It saves the draft as a Google Doc and notifies me.
 
-## How I price this work
+I edit the draft, adjust the numbers, and send it. My average proposal time dropped from two hours to twenty minutes. Because the agent pulls from real past work, the examples are accurate and specific, not generic filler.
 
-I do not charge by the hour for agent builds. If I did, faster delivery would mean less income. Instead, I use value-based pricing with three components:
+## Agent three: Follow-ups and admin
 
-- **Discovery and mapping**: Flat fee,
+The biggest leak in my freelance business was not bad work. It was forgotten follow-ups. I would send a proposal and then nothing for three weeks.
+
+The admin agent watches my Gmail for threads where I sent a proposal but received no reply. After seven days, it drafts a short follow-up message and saves it as a Gmail draft. It also creates a calendar reminder for me to check in.
+
+I still write the final message myself most of the time, but the agent ensures nothing slips through the cracks. My proposal response rate improved because follow-ups actually happen now instead of being postponed until I remember.
+
+## Quality control: human in the loop
+
+I never let an agent send a message to a client without my review. The rule is simple: agent drafts, human sends.
+
+I read every proposal, every
