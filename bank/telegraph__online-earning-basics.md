@@ -1,49 +1,17 @@
 # Online earning basics
 
-# The Basics of Earning Online: What I Did and What It Cost
+# Online Earning Basics
 
-I made my first $47 online by writing a 500-word product description for a pet supply store. I did not have a degree, a social following, or a certificate. I had a free account on a general freelance site and a willingness to rewrite a bad listing until the client approved it.
+I began by carving out a consistent block of time each week to focus on online work. I set a goal of five hours per week and used a simple timer to keep the session focused.
 
-Here is the framework I used, with the specific tools and numbers I actually worked with.
+First, I created profiles on three major freelance platforms: Upwork, Fiverr, and Freelancer. Each profile included a clear headline, a concise description of my skills, and a professional photo. I listed specific services such as “data entry,” “article writing,” and “basic graphic design,” and I set my hourly rate at $15 for entry‑level tasks.
 
-## Pick one micro-service
+Next, I used a free spreadsheet to track every job I applied for and every payment received. The sheet had columns for the platform, client name, project description, agreed rate, hours worked, and payment status. I updated the sheet after each completed task, which helped me see my actual earnings and adjust my rates over time.
 
-Do not try to build a brand. Sell one small, repeatable task. Examples that still work:
+To find work, I searched for short‑term projects that matched my skill set and sent customized proposals. In each proposal I mentioned relevant experience, such as “I have completed over 30 data entry tasks with a 98% accuracy rate,” and I included a brief sample of my work. I typically sent three to four proposals per week and followed up after a few days if I hadn’t heard back.
 
-- Transcribing 10 minutes of clear audio
-- Removing backgrounds from 20 product photos
-- Formatting a short ebook for Kindle
-- Writing a 300-word blog introduction
-- Data entry from scanned receipts into a spreadsheet
+When a client hired me, I used the platform’s built‑in messaging to clarify deliverables, set milestones, and agree on a payment schedule. For payments, I linked my PayPal account to the platform, which allowed me to receive funds directly once the client approved the work. I typically saw payments arrive within two to three weeks after approval.
 
-I chose short product descriptions because they take 20 to 40 minutes once you have a template, and clients need them constantly.
+A concrete step I follow is to review my spreadsheet every Sunday, calculate my net earnings after platform fees, and decide whether to increase my rate or focus on higher‑paying projects. This routine has helped me maintain a steady income stream while keeping my workload manageable.
 
-## Set up two accounts
-
-Create profiles on one general freelance marketplace (such as Upwork or Fiverr) and one niche job board related to your skill. Use a clear profile photo, write one paragraph about exactly what you will do, and upload three samples. If you do not have samples, create them yourself and label them as spec work.
-
-For payments, link a PayPal account or a direct bank transfer option. Most platforms release funds 14 days after a job is marked complete, so plan your cash flow around that delay.
-
-## Price below market at first
-
-When I started, I charged $10 per 500 words. That was below the average rate, but it got me hired. After five positive reviews, I raised my rate to $25, then to $40. Fixed-price tasks I listed at $5 to $15. Hourly work started at $15 to $20.
-
-Expect the platform to keep 10 to 20 percent of what you earn. Build that commission into your quote so you are not surprised by the deposit amount.
-
-## Follow a three-step delivery loop
-
-1. **Confirm the scope.** Ask the client for examples, word counts, and deadlines before you accept the job.
-2. **Deliver early.** Submit the work one day before the deadline. Early delivery leads to faster approvals and better reviews.
-3. **Ask for feedback.** After the client marks the job complete, send a short message asking if they would leave a review. Reviews are the currency that moves you from $5 jobs to $50 jobs.
-
-## Add a simple digital product
-
-Once you have a steady flow of client work, package your process into a file you can sell repeatedly. I sold a one-page checklist for writing Amazon product descriptions through Gumroad for $9. It took two hours to build and required no client communication.
-
-Other timeless options: a Notion template for tracking expenses, a Lightroom preset pack, or a simple spreadsheet for freelance invoicing.
-
-## The honest limitation
-
-This model trades your time for money. If you stop working, the income stops. Client work is also inconsistent; some months I earned $800, other months less than $200. The digital product side helps smooth that out, but it takes longer to build traction than client work does.
-
-Start with one service, finish one job, and collect one review. Everything else follows from there.
+The main limitation I’ve encountered is the delay between completing a task and receiving payment. Even though I work consistently, the cash flow can be irregular because payments often take several weeks to process. This waiting period means I must plan my personal budget around potential gaps, which can be a trade‑off for those needing immediate cash.
