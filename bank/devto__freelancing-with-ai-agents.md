@@ -1,58 +1,54 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: How I Automate Client Work Without Replacing Myself
 
-I have built a steady stream of AI‑driven freelance gigs by treating each project as a modular service that can be delivered on demand. Below is the workflow I follow, the tools I use, and the concrete numbers that keep the business running.
+I landed a $1,200 project to scrape and categorize 5,000 product listings from a directory site. In the past, that would have taken me two days of copying, pasting, and cleaning spreadsheets. This time, I instructed an agent to browse the pages, extract the fields, and write the rows to a CSV while I fixed my coffee. I reviewed the output, sent the file, and billed the full amount.
 
-## 1. Define a narrowly scoped service  
+That is the difference between freelancing with AI agents and freelancing without them. The agent does the labor; I do the scoping, the verification, and the billing.
 
-I start by picking a single, repeatable task that clients need solved, such as “extract contact information from PDF invoices” or “generate SEO‑friendly blog outlines.” The scope is kept narrow so that the underlying AI agent can be trained and evaluated quickly, reducing the time spent on revisions.
+## What I delegate to agents
 
-## 2. Choose an agent framework  
+I split freelance work into three buckets: execution, judgment, and relationship management. Agents handle execution. I handle the rest.
 
-I use **LangChain** to wire together the language model, memory, and tool calls. The library lets me:
+Specifically, I assign agents:
 
-- Load the OpenAI **GPT‑4** API (or an equivalent provider) with a single import.  
-- Attach a vector store such as **Pinecone** for retrieving relevant context from past documents.  
-- Chain prompts, output parsers, and external APIs (e.g., a PDF parsing library) into a single pipeline.
+- Browser-based data collection from public pages and directories
+- Boilerplate code generation for small scripts, scrapers, and data transforms
+- Turning rough client briefs into structured task lists and file structures
+- First-pass formatting of raw text into tables, JSON, or CSV
 
-## 3. Build and test the prompt  
+I do not let agents talk to clients, set prices, or sign off on final deliverables. Those are judgment and relationship tasks, and clients pay me for them.
 
-I write the initial prompt in a plain‑text file and iterate through at least **10** variations. Each version is tested against a small dataset of **50** sample invoices. I record the success rate and the number of API calls per request (average **12** calls). The version that yields a **>90 %** extraction accuracy and stays under **$0.02** per call is selected for production.
+## My stack
 
-## 4. Implement the agent logic  
+I run three layers in my workflow:
 
-The core script runs in a lightweight **Docker** container. I include:
+1. **A browser agent** that navigates sites, clicks through pagination, and extracts visible text into structured records.
+2. **A code agent** that writes and executes small Python or JavaScript scripts to clean, merge, or validate the data the browser agent collects.
+3. **A task orchestrator** that chains the two together so one output feeds the next step without me copying and pasting between windows.
 
-- A **Python 3.11** environment.  
-- The **LangChain** library (v0.2.12).  
-- The **pdfplumber** package for extracting raw text from PDFs.  
-- Error‑handling that retries failed calls up to **3** times before marking the job as failed.
+I do not rely on a single magic button. I treat the agent like a junior subcontractor: fast, cheap, and needing clear instructions.
 
-The container is triggered by a simple **cURL** request from the client’s webhook, keeping integration effort low.
+## A typical project, step by step
 
-## 5. Set pricing and estimate effort  
+Here is the exact flow I use for a data collection job:
 
-I price the service at **$30 per hour** of compute time, which translates to roughly **$15** per completed invoice after accounting for the average **0.5 hour** of processing per file. For a typical project of **200 invoices**, the estimated total effort is **100 hours**, yielding a projected revenue of **$3,000**.
+**Step 1: Scope the edges.**  
+I ask the client for three example URLs, the exact fields they need, and how they want the final file formatted. I write this down in a plain text brief. If the site requires login or has aggressive bot protection, I decline or quote a higher manual rate.
 
-## 6. Acquire clients  
+**Step 2: Write the agent instructions.**  
+I give the browser agent a starting URL, a list of selectors or patterns to look for, and a stop condition—for example, "stop after page 50" or "stop when no next button exists." I set a concurrency limit of two simultaneous browser sessions so I do not get rate-limited.
 
-I list the service on freelance platforms and send targeted outreach messages to small business owners who regularly handle invoices. The pitch highlights the **automation** aspect and the **per‑invoice cost** advantage, which helps differentiate me from manual transcription offers.
+**Step 3: Run a pilot on 25 records.**  
+I never run an agent on 5,000 records without testing it on 25 first. I check the output against the source pages manually. If the agent missed a field or merged two columns, I adjust the selectors and run the pilot again.
 
-## 7. Monitor performance  
+**Step 4: Execute and monitor.**  
+I launch the full job and check the logs every 30 minutes. If an agent gets stuck on a CAPTCHA or a layout change, I pause it, fix the instruction, and resume from the last successful record.
 
-After each delivery, I log:
+**Step 5: Clean with a script.**  
+I hand the raw export to the code agent with a simple instruction: remove duplicates, standardize date formats, and flag rows with missing values. I review the flagged rows myself.
 
-- The number of invoices processed.  
-- Total API cost (average **$12** for 200 invoices).  
-- Client satisfaction rating (average **4.8/5**).  
+**Step 6: Deliver and invoice.**  
+I send the cleaned file plus a one-page note explaining what was automated and where manual spot-checks happened. I invoice for the agreed project rate, not for the hours the agent saved me.
 
-These metrics allow me to adjust the pricing model or improve the prompt without guesswork.
-
-## 8. Honest limitation  
-
-The biggest trade‑off is the **upfront investment in prompt engineering and testing**. Building a reliable prompt can consume **30 %** of the total project time before the first client payment is received. While this ensures high accuracy, it delays the start of billable work, especially for short‑term gigs.
-
----
-
-By following these concrete steps, I have turned a single AI agent into a repeatable freelance product that can be launched quickly, priced transparently, and scaled across multiple clients without relying on fleeting market trends.
+## Numbers that matter
