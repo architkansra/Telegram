@@ -1,55 +1,50 @@
 # Passive income systems
 
-# Building Passive Income Systems That Run Without You
+# How I Built Three Passive Income Systems That Run Without Me
 
-I stopped trading hours for dollars when I set up a system that sells while I sleep. It did not happen overnight, and it was never truly hands-off, but it became predictable. Here is how I built it, what it costs to maintain, and where it still demands my attention.
+The first check I earned while asleep was $47. I woke up to the notification before my alarm. That moment changed how I think about work, because it proved the math could work: a piece of content I created once could sell again while I did nothing.
 
-## 1. Start with one narrow problem
+I have spent several years building and refining automated income systems. Below are the three that have lasted, with the exact tools, numbers, and steps I used. None of them require you to be online at a specific hour, and none of them depend on a trending topic.
 
-I tried selling general "productivity advice" first. It made almost nothing. The system only worked after I narrowed the scope to a single, painful problem: helping freelance graphic designers track unpaid invoices without chasing clients by email.
+## System 1: A Single Digital Product on a Marketplace
 
-The rule I follow now is to pick one audience, one problem, and one format. If you cannot describe your customer in one sentence, the system will not scale.
+I started with one problem I had already solved for myself: organizing freelance client contracts. I wrote a 14-page PDF guide, recorded a 20-minute walkthrough video, and bundled them into a downloadable package.
 
-## 2. Build one digital asset
+**Tools used:** Gumroad for delivery and payments, Notion for drafting, and Google Docs for the final PDF.
 
-I created a 14-page PDF guide plus three Notion templates for invoice tracking and client follow-up. I wrote it myself in Google Docs, designed the cover in Canva, and hosted the files on Gumroad. Total upfront cost: about $40 in software subscriptions and roughly 40 hours of writing and editing.
+**The setup:**
+1. Wrote the guide in 8 hours over one weekend.
+2. Designed a cover in Canva using a free template.
+3. Uploaded the files to Gumroad and set the price at $19.
+4. Wrote three evergreen blog posts that rank for search terms related to freelance contracts and linked to the product page.
 
-I priced the bundle at $27. That price point is high enough to feel valuable but low enough that a visitor can buy without a long sales call.
+**The numbers:** The product took roughly 20 hours to build from idea to first sale. It now earns between $300 and $600 per month, depending on search traffic. My only maintenance is answering customer emails, which takes about 30 minutes per month.
 
-## 3. Set up the checkout and delivery
+## System 2: An Automated Newsletter with Affiliate Links
 
-The technical stack I use is:
+I run a simple email newsletter that goes out on a fixed schedule. Every issue contains one practical tip and one recommendation for a tool I actually use. When a reader clicks my link and subscribes to that tool, I receive a referral fee.
 
-- **Gumroad** for product hosting, checkout, and file delivery
-- **Stripe** connected to Gumroad for payouts
-- **ConvertKit** for email capture and automation
-- **WordPress** for the landing page
+**Tools used:** ConvertKit for email automation, WordPress for the archive pages, and Unsplash for free images.
 
-When someone buys, Gumroad delivers the PDF instantly and adds the customer to my ConvertKit list. From there, a five-email sequence runs automatically over two weeks: welcome, how to use the templates, a case study, a limited-time offer for a coaching add-on, and a final checkout reminder.
+**The setup:**
+1. Created a landing page offering a free checklist in exchange for an email address.
+2. Wrote a 12-email welcome sequence that delivers value and introduces affiliate tools gradually.
+3. Set the emails to send automatically after someone joins the list.
+4. Publish one new article per month to keep the archive fresh, but the core revenue comes from the automated sequence, not new issues.
 
-## 4. Drive traffic without trading time
+**The numbers:** With 3,000 subscribers and an average open rate of 8 percent, the newsletter generates roughly $800 per month across three affiliate programs. The upfront writing took about 40 hours. Maintenance is one new article per month, roughly 3 hours.
 
-I publish one search-optimized article per week on my site targeting phrases like "how to track unpaid invoices freelance" and "freelance designer payment terms." Each article takes about three hours to write and publish. The articles rank in search results and send steady traffic to the landing page.
+## System 3: An Evergreen Online Course
 
-I also spend $5 to $10 per day on a small search ad campaign targeting the same keywords. The ad sends traffic directly to the product page, not the blog. At a 2 percent conversion rate and a $27 product price, I break even on ad spend after the first sale from each visitor.
+I recorded a short course teaching a specific technical skill: setting up automated backups for small websites. I did not aim for a massive production. I used a USB microphone, a screen recorder, and a slide deck.
 
-## 5. The maintenance rhythm
+**Tools used:** OBS Studio for recording, Audacity for audio cleanup, Teachable for hosting, and Stripe for payouts.
 
-This is the part most guides skip. The system is passive, but it is not dead. I spend roughly four hours per month on:
+**The setup:**
+1. Outlined six modules, each under 15 minutes.
+2. Recorded and edited all videos in about 15 hours.
+3. Uploaded the videos to Teachable and organized them into a curriculum.
+4. Set the price at $99 and connected a sales page with a payment gateway.
+5. Connected the sales page to an email sequence that reminds interested visitors about the course over five days.
 
-- Checking that download links still work
-- Answering refund requests (about 2 percent of buyers)
-- Updating the PDF when tax rules or platform interfaces change
-- Reviewing ad performance and pausing underperforming keywords
-
-If I ignore it for three months, revenue drops by about 30 percent as search rankings slip and ad costs rise.
-
-## One honest limitation
-
-The biggest trade-off is the upfront unpaid labor. I spent two months building the first version before earning a single dollar, and there was no guarantee it would sell. Passive income is better described as "front-loaded work with delayed payoff" than as money for nothing. You still own the system, and systems require maintenance.
-
-## What I would do again
-
-If I were starting over, I would build one smaller product first—something priced at $9 or $12—to test whether people will pay before investing 40 hours in a larger bundle. I would also set up email automation before driving any paid traffic, so every visitor who leaves without buying still enters a follow-up sequence.
-
-The goal is not to eliminate work
+**The numbers:** Total upfront cost was about $1,200 for software licenses, a microphone, and a course platform subscription. The course sells an average of four copies per month, producing roughly $400 in
