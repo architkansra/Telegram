@@ -1,39 +1,47 @@
 # AI agents tee design
 
-# The T-Shirt Design Revolution: How AI Agents Are Transforming Creative Work
+# AI Agents for Tee Design: My Print-on-Demand Workflow
 
-I've spent countless hours hunched over my drawing tablet, staring at a blank canvas waiting for inspiration to strike. That's why I was skeptical when I first experimented with AI agents for t-shirt design—another tool promising to replace human creativity with algorithmic shortcuts.
+I run a print-on-demand t-shirt business, and for a long time the bottleneck was design. I would sketch ideas, hire freelancers, or spend hours in Photoshop only to end up with files that printers rejected. Now I use AI agents to handle concept generation, file prep, and listing pushes. The system runs on autopilot, and I only step in for quality control.
 
-## What Actually Changes When You Add AI to the Design Process
+Here is the exact workflow I use.
 
-The difference isn't about replacing human input; it's about expanding what's possible within reasonable timeframes. My process transformed when I started using AI agents to handle the initial concept generation phase. Instead of sketching 15 rough ideas by hand, I now prompt an AI agent with specific parameters: "Generate 20 abstract geometric patterns that work well in a single color, suitable for center chest placement on white tees."
+## 1. Pick a micro-niche before opening any design tool
 
-The results surprise me about 60% of the time—not in a bad way, but in a way that pushes me to think beyond my usual creative boundaries. The AI produces variations I wouldn't have considered: angular sunbursts instead of traditional rays, negative space interpretations of classic symbols, color palettes that reference unexpected combinations.
+I do not design for broad categories like "funny t-shirts." I target sub-niches with low competition. I search marketplaces manually and look for terms that return fewer than 500 results. Examples might be "vintage welding humor" or "minimalist houseplant puns." Once I have a niche, I note five seed phrases that describe the visual style.
 
-## The Practical Workflow That Keeps Me Shipping Designs
+## 2. Generate design concepts with an AI agent
 
-Here's the system I use every week:
+I use Midjourney for illustration-heavy designs and Ideogram when the design needs clean typography. My standard prompt structure looks like this:
 
-1. **Concept Generation Phase**: I spend 15 minutes crafting detailed prompts for my AI agent. Specificity matters—"retro gaming controller icons in 8-bit style" beats "gaming theme."
+```
+[Subject], [style adjective], minimalist composition, white background, t-shirt graphic, no text, no shadows, flat vector --ar 4:5 --stylize 250
+```
 
-2. **Selection and Refinement**: From the 20-30 initial outputs, I choose 3-4 directions that align with current market trends I'm targeting.
+I run a batch of 20 to 30 variations per niche. From those, I usually select three to five that have clear silhouettes and high contrast. If a design includes text, I generate the text separately in Ideogram and composite it later in Canva so the spelling stays exact.
 
-3. **Human Iteration**: This is where the magic happens. I take the selected AI outputs into Illustrator, tracing vector paths, adjusting proportions, adding my own design elements that reflect my brand aesthetic.
+## 3. Prepare print-ready files
 
-4. **Testing Variations**: I run the refined designs through the AI agent again, asking for color variations and layout adjustments. This gives me 12-15 final options in under an hour instead of the 4-6 hours it used to take.
+POD printers require specific file specs. I upscale every selected design to at least 4500 x 5400 pixels at 300 DPI. I use Topaz Gigapixel AI for upscaling and Vectorizer.ai to convert raster images to SVG when the printer accepts vector uploads. I remove backgrounds using Remove.bg and check the transparent PNG on a dark shirt mockup to make sure no stray pixels remain.
 
-## Real Numbers: Time Saved Without Compromising Quality
+## 4. Build mockups without a photoshoot
 
-Before integrating AI agents into my workflow, creating a complete t-shirt collection required 12-15 hours per design. Now I can produce 5-6 high-quality designs in the same timeframe. That's a 60% increase in output without sacrificing the personal touch that makes my brand distinctive.
+I do not hire models or rent a studio. I use Placeit or Canva Smart Mockups to drop the design onto unisex tees, tank tops, and hoodies. I create one lifestyle mockup and three flat-lay variations per design. I save all mockups as JPEG files under 2 MB so they load quickly on marketplace listings.
 
-The quality metrics haven't changed either. My conversion rates on AI-assisted designs match my best traditional work—around 3-5% depending on platform and audience targeting.
+## 5. Push listings through an automation connector
 
-## The One Trade-Off You Should Know About
+I connect my store (Etsy or Shopify) to Printify or Printful. I upload the design, assign it to the garment colors I want, and set pricing. My standard formula is:
 
-Here's the honest limitation: AI agents excel at pattern generation, typography variations, and color experimentation, but they struggle with conceptual storytelling. When I need designs that communicate specific narratives or cultural references, I still reach for my sketchbook first. The AI serves as an incredibly efficient collaborator for execution-heavy tasks, not a replacement for human intuition about meaning and context.
+- Base product cost: $12.00 to $16.00
+- Desired profit: $8.00
+- Retail price: $22.00 to $24.00
 
-## Tools That Actually Deliver Results
+I use an AI agent to write the listing title and tags based on the niche keywords I collected in step one. The agent generates five title variations and twenty tags, and I choose the most readable option.
 
-My go-to setup involves combining several AI agents: one for initial concept generation, another for color palette suggestions, and a third for mockup placement testing. I layer these tools rather than relying on a single solution. The key is maintaining control over the creative direction while leveraging AI's computational power for repetitive tasks.
+## 6. Repeat on a schedule
 
-The future of t-shirt design isn't human versus machine—it's human enhanced by machine, where creativity scales without losing its essential human fingerprint.
+I run this cycle once per week. One niche produces three designs. Three designs across five garment types create fifteen listings. Over three months, that is 180 listings in the store without hiring a designer.
+
+## The honest limitation
+
+AI-generated designs can look generic if you do not edit them. The biggest trade-off is that you still need a human eye to reject low-contrast compositions, fix awkward spacing, and ensure the design actually fits a t-shirt print area. The agents handle volume; I handle standards. If you skip the review step, you will upload hundreds of listings that look identical
