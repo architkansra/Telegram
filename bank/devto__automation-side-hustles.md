@@ -1,53 +1,89 @@
 # Automation side hustles
 
-# How I Build Small Automation Side Hustles Without Quitting My Day Job
+# How I Built a $2,400/Month Automation Side Hustle Without Writing Code for Clients
 
-I started my first automation side hustle with a $19 monthly Zapier plan and a messy Google Sheet. A local marketing agency was manually copying form submissions into a spreadsheet, then emailing each lead individually. I built a two-step automation that routed submissions to Airtable and triggered personalized Gmail drafts. They paid me $600 to build it.
+Three years ago I was manually copying CSV exports from Shopify into Google Sheets for a friend's jewelry business. Every Monday. Forty-five minutes of my life I'll never get back. That's when I realized: if I'm doing this repeatedly, someone else is too—and they'll pay to stop.
 
-That project taught me the pattern: find a task someone repeats at least five times a day, move it from human hands to a tool, and charge for the time you give back.
+## The First Paid Automation
 
-## The Workflow I Use
+My first real client was a real estate agent drowning in lead follow-up. She got 15–20 new leads weekly from Zillow, Realtor.com, and her website. Each one needed: CRM entry, welcome email, task creation for day-3 follow-up, and a Slack notification to her assistant.
 
-Every automation side hustle follows the same five steps for me.
+I built it in Zapier over a Saturday. Three zaps, 12 steps total. She paid $300 setup + $97/month maintenance. That $97 covered my Zapier Professional plan ($49) with margin left over.
 
-**Step 1: Record the manual process.**  
-I ask the client to record a five-minute Loom video showing exactly how they do the work now. I watch it and write down every click, copy-paste, and decision point. If a step requires human judgment—like deciding whether a lead is qualified—I note it as a branch point rather than trying to automate it away.
+**The math:** 45 minutes setup time per new client after the first. $97/month × 12 months = $1,164 annual recurring per client. Five clients = $5,820/year for roughly two hours of monthly maintenance.
 
-**Step 2: Map the tools.**  
-I list the apps involved and check if they have APIs or native integrations. My default stack is:
-- Make.com for complex multi-step workflows ($9/month for the core plan)
-- Zapier for simple two-app connections ($29/month when I need it)
-- Airtable as the database layer ($20/month per workspace)
-- Google Sheets when the client already lives in spreadsheets
-- Gmail or Slack for notifications
+## What I Actually Sell
 
-**Step 3: Build with dummy data.**  
-I never connect a client’s live data on the first pass. I create test records in Airtable or Sheets, run the automation ten times, and watch for failures. A common failure point is a required field being blank, so I add filters that stop the workflow instead of sending broken data downstream.
+Not "automation." Business owners don't wake up wanting automation. They wake up wanting:
+- Fewer missed follow-ups
+- Faster invoice processing
+- Inventory that updates itself
+- Client onboarding that happens while they sleep
 
-**Step 4: Handoff with documentation.**  
-I record a 15-minute walkthrough video showing how to turn the automation on and off, where to find error logs, and who to email if something breaks. I charge a flat setup fee plus a monthly maintenance retainer.
+I package by outcome, not tool. "Automated lead-to-close pipeline for real estate agents" sells. "Zapier expert available" doesn't.
 
-**Step 5: Price for outcomes, not hours.**  
-For a simple lead-routing automation, I charge $400 to $800 upfront and $100 to $200 per month for maintenance. For a multi-app sync involving three or four tools, the setup fee starts at $1,500. I have found that small business owners pay more for “you never have to think about this again” than for “I built this in four hours.”
+## My Current Stack (And Why)
 
-## A Real Example
+**Zapier** — Still the fastest for prototyping. 6,000+ app connections. Professional plan at $49/month handles 2,000 tasks. I've never hit the limit on a client account.
 
-One client ran a property management business. Every new tenant application arrived as a PDF attachment. They downloaded it, renamed it, uploaded it to Dropbox, and entered the tenant’s name and move-in date into a spreadsheet.
+**Make (formerly Integromat)** — When logic gets complex: routers, iterators, error handling, data transformation. Visual scenario builder beats Zapier's linear flow for anything with branching. $29/month for 10,000 operations.
 
-I built this flow:
-1. Gmail watches for emails with “application” in the subject.
-2. Make parses the PDF attachment and extracts the name and date using a simple text parser.
-3. Make creates a row in Airtable.
-4. Make uploads the PDF to a Dropbox folder named after the tenant.
-5. Slack sends a message to the leasing agent.
+**Airtable** — The database layer. Clients can see their data, I can build interfaces. $24/user/month on Pro. I use one base per client, shared workspace.
 
-Setup fee: $1,200. Monthly maintenance: $150. The client saved about six hours per week.
+**Google Workspace** — Sheets for quick logs, Docs for generated contracts, Gmail for triggered emails. Free tier covers most client needs.
 
-## Where to Find Work
+**n8n (self-hosted)** — For the two clients who need on-premise data handling. Runs on a $5 DigitalOcean droplet. Zero monthly SaaS cost after setup.
 
-I get most of my automation clients from three sources:
-- Local business owners I already know who complain about “copying and pasting all day”
-- Upwork clients searching for “Zapier expert” or “Make.com automation”
-- Referrals from accountants and bookkeepers whose clients use messy spreadsheets
+## Pricing Model That Works
 
-When I message a prospect, I
+| Tier | What's Included | Price |
+|------|-----------------|-------|
+| Audit | 60-min loom review of their current workflow + 3 quick wins | $197 |
+| Build | 1–3 zaps/scenarios, documented, 30-day support | $500–$1,500 |
+| Maintain | Monitoring, updates when APIs change, quarterly review | $97–$297/mo |
+
+The audit pays for my discovery time. The build covers development. Maintenance is pure margin—usually 15 minutes/month per client checking logs.
+
+## Finding Clients Without Cold Outreach
+
+1. **Upwork** — Search "Zapier" or "Make automation." Filter: hourly >$50, job success >90%. Send 3–4 proposals weekly. Close rate ~15%. Not glamorous but reliable.
+
+2. **Industry Facebook groups** — "Shopify Store Owners," "Real Estate Tech Stack," "Agency Owners." Answer questions. When someone posts "how do I automatically...", reply with a 2-minute Loom showing the solution. They DM you.
+
+3. **Referral flywheel** — Every maintenance client gets: "If you know someone struggling with [specific problem], send them my way. I'll credit you one free month." Two clients came from this last quarter.
+
+## The Honest Limitation
+
+**API changes break things.** Shopify deprecated their REST Admin API in favor of GraphQL. Three client zaps stopped working overnight. Zapier updated their app in 48 hours, but I had to manually re-authenticate each client account.
+
+Now I budget 2 hours/quarter per client for "platform drift"—API updates, authentication changes, deprecated endpoints. It's invisible work clients don't see but would scream about if missing.
+
+## A Typical Tuesday
+
+- 8:30 AM: Check n8n logs on DigitalOcean (2 minutes)
+- 9:00 AM: Build new Airtable interface for client #4's inventory sync (90 minutes)
+- 11:00 AM: Loom walkthrough for client #7's new lead routing logic (15 minutes record + 10 minutes edit)
+- 1:00 PM: Upwork proposal for "automate QuickBooks invoices from Stripe" (20 minutes)
+- 2:00 PM: Quarterly review call with maintenance client #2 (45 minutes)
+- 3:30 PM: Document the Stripe→QuickBooks pattern for reuse (30 minutes)
+
+Billable: ~4 hours. The rest is business admin, learning, or walking the dog.
+
+## What I'd Tell My Day-One Self
+
+Charge more. My first maintenance client paid $47/month. Same workload as the $297 client. The difference? The $297 client had a clearer problem statement and trusted the outcome.
+
+Start with one vertical. I did real estate, then e-commerce, then agencies. Each vertical taught me patterns I could template. The third real estate client took 90 minutes instead of 6 hours.
+
+Document everything. Not for clients—for you. My Notion workspace has 47 reusable patterns: "Shopify→Airtable inventory sync," "Typeform→HubSpot→Slack lead routing," "Stripe→QuickBooks invoice creation." Copy-paste, tweak credentials, deploy.
+
+## The Numbers Today
+
+- 8 maintenance clients × $197 avg = $1,576/month recurring
+- 2–3 build projects quarterly × $1,200 avg = ~$800/month averaged
+- 4 audits/month × $197 = $788/month
+- **Total: ~$3,164/month gross**
+- Tools: $142/month (Zapier, Make, Airtable, n8n hosting)
+- **Net: ~$3,000/month for 35–40 hours**
+
+Not passive. Not "make money while you sleep." But it's mine, it's portable, and it compounds. Every pattern I
