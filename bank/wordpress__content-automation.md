@@ -1,9 +1,17 @@
 # Content automation
 
-## The Timeless Workflow for Automated WordPress Content
+# Content Automation
 
-When I automate content for WordPress, I prioritize systems that function flawlessly whether published tomorrow or five years from now. My process begins with a static spreadsheet containing 200 evergreen topic ideas, each following a strict [topic] + [audience pain point] + [solution framework] structure. I use the Import2 plugin to batch-upload posts from a CSV file with three mandatory columns: title (containing exact target keywords), body content (formatted in HTML for proper WordPress rendering), and a featured image URL from a local media library.
+I start by identifying high‑value topics that align with core audience interests. I keep a master list in a Google Sheet, numbering each idea from 1 to 50. I assign a priority score based on search volume and relevance, using the Ahrefs keyword explorer for quantitative data.
 
-For execution, I set up a recurring Zapier workflow that triggers when new CSV files land in a designated Google Drive folder. The workflow processes 300 posts monthly through the Import2 plugin, with each post taking 2 minutes 17 seconds to generate via the Jasper AI tool. Before import, I run automated checks using the Hemingway App to ensure readability stays at grade 8 or lower, which adds 8 minutes per batch. This system consistently delivers 1,200 words of structured content weekly while freeing 11 hours for strategic work.
+Next, I set up a workflow in Make (formerly Integromat). I connect the Google Sheet to the WordPress REST API. When a row reaches a “Ready” status, the scenario triggers a draft creation in the OpenAI API. I feed the title and primary keyword, and I receive a 300‑word draft within seconds. I then route the draft to a Google Doc for review.
 
-The unavoidable trade-off is that highly technical or nuanced topics require human oversight. I exclude any content needing proprietary data or subjective expertise from automation, as seen when I manually reviewed a veterinary care post about feline diabetes management after noticing inconsistent terminology in 15% of auto-generated examples. This limitation preserves accuracy but reduces the total automated output by 12%. The workflow remains valuable because it handles standardized topics like "5-step guide to [common problem]" with unwavering consistency.
+After the draft is reviewed, I use the Yoast SEO plugin to analyze readability and keyword density. I adjust the text based on the plugin’s suggestions, then schedule the post using the WordPress “Publish Later” feature. The scheduling relies on a custom field that stores a Unix timestamp; I enter the desired publish date as a number, and the platform handles the rest.
+
+I also automate internal linking. Using a Screaming Frog crawl, I export a list of existing posts. I write a short Python script that parses the list, matches the new article’s primary keyword, and inserts a contextual link to the most relevant older post. The script runs nightly, ensuring the link profile stays fresh without manual effort.
+
+One limitation I accept is the trade‑off between speed and depth. Automated drafts can generate content quickly, but they often lack the nuanced voice that a human editor provides. To mitigate this, I run each draft through a two‑step editing process: first, a grammar‑checking tool such as Grammarly, and second, a manual review where I rewrite sentences that feel generic. This adds roughly 15 % more time to the overall workflow, but it preserves authenticity.
+
+Throughout the process, I monitor key metrics such as page‑load speed, bounce rate, and average time on page. I use Google Analytics and the WordPress “Site Health” dashboard to verify that each automated post meets performance standards before it goes live.
+
+By combining structured data entry, API‑driven drafting, SEO optimization, and automated linking, I maintain a steady flow of high‑quality content while freeing time for strategic planning and creative refinement.
