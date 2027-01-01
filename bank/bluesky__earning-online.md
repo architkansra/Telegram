@@ -1,30 +1,30 @@
 # Earning online
 
-# Building a Sustainable Online Income
+# Earning Online Without the Hype
 
-I have built a reliable stream of online earnings by following a straightforward, repeatable process. Below is the exact workflow I use, with the tools, numbers, and steps that keep the income flowing regardless of when the content is read.
+I’ve built a reliable online income by treating it like a real practice, not a get-rich scheme. Here’s what has worked for me, the tools I use, and the one trade-off I’ve learned to live with.
 
-## 1. Choose a focused niche and set up a simple site  
-- **Niche selection**: I look for topics that have consistent search interest and low competition. I use the free Google Keyword Planner to identify keywords with 500–2,000 monthly searches and a competition score below 30.  
-- **Domain and hosting**: I purchase a .com domain for $12 per year and host the site on a basic shared plan ($5 per month). This keeps the initial cost low while providing enough bandwidth for steady traffic.  
-- **Platform**: I install WordPress (free) and add the Yoast SEO plugin (free version). The site structure is a single domain with a clear hierarchy: homepage, blog, resources, and contact.
+**The approach I stick with**
+I focus on offering a specific skill that businesses need consistently. For me, it’s writing and editing. I don’t chase trends or platform algorithms; I show up, deliver quality, and get paid. Here’s my routine:
 
-## 2. Create a content pipeline  
-- **Posting frequency**: I publish three articles per week, each targeting a specific long‑tail keyword identified in step 1.  
-- **Writing process**: I draft each post in Google Docs, then copy it into WordPress. I aim for 1,200–1,500 words per article, which typically generates 200–300 pageviews in the first month.  
-- **SEO optimization**: Using Yoast, I set the focus keyword, write a meta description under 160 characters, and include the keyword in the title, first paragraph, and subheadings. I also add an internal link to a related post on the same site.
+1. **Set up a minimal but professional presence.** I use a simple portfolio site built on a static site generator, plus a clear email contact. No fancy funnels, no “personal brand” noise.
+2. **Pitch directly.** I identify publications, agencies, or small businesses that regularly need content, and I send a concise, personalized pitch. I include a link to three relevant pieces I’ve already written.
+3. **Set clear rates and terms.** I charge per word or per project, and I state payment deadlines upfront. I use PayPal for invoicing because it’s widely accepted and requires no setup for clients.
+4. **Deliver and follow up.** I send the work on time, ask for feedback, and keep the conversation professional. Repeat clients become the backbone of the income.
 
-## 3. Monetize through multiple streams  
-- **Ad revenue**: I enable Google AdSense on the site. After the site reaches roughly 2,000 monthly pageviews, the average CPM (cost per thousand impressions) is about $5. This yields approximately $100 per month.  
-- **Affiliate links**: I join three reputable affiliate programs in the niche (e.g., Amazon Associates, ShareASale, and a niche‑specific partner). I embed one contextual link per article, averaging 2% conversion on clicks, which translates to $30–$40 per month.  
-- **Digital product**: I create a simple PDF guide (10 pages) on a sub‑topic, price it at $7, and sell it via Gumroad. I promote the guide in a dedicated blog post each month, generating $50–$80 in revenue.
+**Concrete numbers I work with**
+- $0.20 per word for articles over 800 words
+- $150–$300 per blog post package, depending on research depth
+- 3–5 new pitches sent each week, aiming for one accepted offer
+- I track everything in a basic spreadsheet: client, project, due date, payment status
 
-## 4. Track performance with a spreadsheet  
-- **Metrics**: I log pageviews, ad clicks, affiliate clicks, and product sales in a Google Sheet.  
-- **Key figures**: The sheet shows a steady increase of 5–10% in pageviews each month, while ad revenue climbs proportionally. Affiliate earnings fluctuate but stay within a $20–$50 range.  
-- **Adjustment loop**: If a post underperforms (fewer than 150 pageviews after two weeks), I revise the headline, add a relevant image, and re‑optimize the meta description.
+**The toolkit I rely on**
+- A text editor and Markdown for writing (no bloated software)
+- A static portfolio site hosted on a low-cost platform
+- PayPal for payments and invoicing
+- A spreadsheet (Google Sheets or Excel) for income tracking
 
-## 5. Honest limitation / trade‑off  
-The primary trade‑off is the time required to build trust and authority. It typically takes three to four months before the combined income from ads, affiliates, and digital products reaches a stable $200 per month. Until that point, the effort is high and the return is modest, so patience is essential. This slow start is the only realistic limitation of the model.
+**One honest limitation**
+The biggest trade-off is that this path doesn’t scale quickly. I can’t simply “post more content” or “run ads” to grow income linearly. Each new client requires a pitch, onboarding, and delivered work. If I want more money, I have to take on more projects, which means less free time. There’s no passive-autopilot mode without sacrificing quality or raising rates beyond what the market tolerates.
 
-By following these concrete steps — choosing a niche, setting
+If you’re looking for a method that values consistency over hype, this is the framework I’ve used to keep money coming in without the noise. It won’t make you rich overnight, but it can sustain a living if you’re willing to do the steady work.
