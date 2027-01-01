@@ -1,64 +1,41 @@
 # Freelancing with AI agents
 
-# How I Freelance Using AI Agents
+# Freelancing with AI Agents: My Setup and What Actually Bills
 
-The first client project I ran through an AI agent was a lead-qualification workflow for a consulting firm. I spent six hours building it, and it handles 40 inbound emails a week without me touching them. The client paid $1,200 for the setup and a $200 monthly retainer for monitoring. That project changed how I price freelance work.
+I sold my first AI agent project as a "lead-qualification assistant" for a boutique marketing agency. The client did not want to hear about large language models. They wanted fewer unqualified calls and a faster way to route interested prospects. I delivered a system that ingested intake form submissions, asked follow-up questions over email, and tagged responses in their CRM. I billed a flat build fee plus a monthly retainer. That project changed how I price freelance work.
 
-I stopped selling hours. I sell outcomes. An AI agent lets me deliver work that would otherwise take a junior assistant ten hours a week, but I bill for the system, not the time.
+Here is how I approach freelancing with AI agents, the tools I use, and where the work actually breaks down.
 
-Here is the workflow I use, repeated across clients.
+## What I sell
 
-## Step 1: Pick a task with clear rules
+I do not sell "AI." I sell outcomes that happen to be handled by agents. An agent, in my practice, is a program that receives a goal, selects tools, executes steps, and checks its own output before reporting back. The client pays for the result—cleaner data, faster responses, fewer manual handoffs—not for the model underneath.
 
-I only agentify tasks that have unambiguous inputs and outputs. Good candidates:
+My typical engagements fall into three patterns:
 
-- Inbound lead triage from a website form
-- Weekly competitor price scraping and summary
-- Meeting transcript cleanup and action-item extraction
-- Drafting social media posts from a blog URL
+- **Intake and qualification:** Web form leads get routed through an agent that asks clarifying questions and updates a spreadsheet or CRM.
+- **Report assembly:** An agent pulls data from two or three APIs, summarizes anomalies, and drafts a weekly brief for a client's team.
+- **Support triage:** Incoming messages are categorized, answered when confidence is high, and escalated to a human when they are not.
 
-Bad candidates: anything requiring nuanced judgment, legal sign-off, or emotional context. If I cannot write the decision logic in plain English, I do not build an agent for it.
+## My stack
 
-## Step 2: Map the agent roles
+I keep the stack boring so I can support it without rewriting everything every quarter.
 
-I use CrewAI for most builds because it lets me assign distinct roles to separate agents. For the lead-qualification project, I built three agents:
+- **Language:** Python
+- **Agent frameworks:** LangChain or CrewAI, depending on whether I need linear task chains or role-based collaboration
+- **Models:** API access to one large generalist model and one smaller, cheaper model for classification tasks
+- **Memory and retrieval:** PostgreSQL with pgvector for document lookup
+- **Deployment:** A small Linux VPS running Docker containers
+- **Payments:** Stripe invoices for the build fee and recurring retainer
+- **Client updates:** A private GitHub repository with a README that explains how to restart the agent and where to find logs
 
-1. **Researcher** – pulls the sender’s company info from a domain lookup API.
-2. **Qualifier** – scores the lead from 1 to 10 based on company size, industry, and budget signals.
-3. **Writer** – drafts a rejection or sales outreach email based on the score.
+I avoid no-code agent builders for client work. They are fine for prototypes, but I need version control, private API keys, and the ability to move the code to the client's own server if the contract ends.
 
-Each agent has a backstory, a goal, and a toolset. The Researcher gets a web search tool. The Qualifier gets no internet access, only the researcher’s output. The Writer gets a Gmail draft tool but no send permission.
+## A typical project, step by step
 
-## Step 3: Add a human checkpoint
-
-This is non-negotiable. Every agent output lands in a review queue before it reaches a client or a customer. I use a simple Slack webhook: the agent posts the draft, and I click Approve or Edit. Approved items go live; edited items get saved for fine-tuning the prompt later.
-
-The checkpoint catches hallucinations, wrong company names, and tone mismatches. It adds five minutes of my time per batch and prevents embarrassing mistakes.
-
-## Step 4: Connect the pipes
-
-I wire the agents together with n8n for scheduling and API glue. A typical flow looks like this:
-
-- Gmail trigger: new email in `leads@` inbox
-- HTTP request: extract sender domain
-- Python script: pass data to CrewAI agent crew
-- Slack message: post draft for approval
-- Gmail action: send approved reply
-
-I host the stack on a $6-per-month VPS running Docker. Total monthly infrastructure cost across three client bots is under $30.
-
-## Step 5: Price for value, not labor
-
-Before agents, I charged $75 an hour for virtual assistant work. After agents, I charge a flat project fee plus a maintenance retainer.
-
-Example pricing structure:
-
-- Discovery and process mapping: $500 flat
-- Agent build and testing: $1,000 to $2,500 depending on complexity
-- Monthly monitoring and prompt tuning: $150 to $300
-
-Clients pay less than they would for a part-time employee, and I earn more per hour than I ever did billing by time. The risk is that if the agent breaks, I owe the client a fix within the retainer window.
-
-## The honest limitation
-
-Agents drift. A prompt that worked in January can fail in March because the underlying model changed its behavior, or because a third-party API changed
+1. **Discovery call.** I ask what the manual process looks like now, who does it, and how many hours it costs per week. I also ask what "done" looks like in numbers—fewer unqualified leads, faster response time, or fewer hours spent copying data.
+2. **Specification.** I write a one-page document listing inputs, tools the agent may call (email, CRM API, web search, database), success criteria, and what happens when the agent is unsure.
+3. **Build.** I write the agent in Python, usually starting with a single task chain. I hard-code a few test inputs and run them manually before connecting any live client data.
+4. **Edge-case testing.** I feed the agent 10 to 20 real-ish examples, including messy ones: missing fields, typos, contradictory answers, and requests outside its scope. I log every failure.
+5. **Client review.** I show the client the logs, not a polished demo. They need to see where the agent hesitates so they understand it is not magic.
+6. **Deployment.** I deploy to the VPS, set up API key rotation, and connect monitoring so I get alerted if error rates spike.
+7. **Handoff and retainer.** I train the client's team on how to pause the agent, where to find transcripts, and how to request changes. The monthly retainer covers monitoring
