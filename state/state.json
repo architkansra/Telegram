@@ -98,12 +98,11 @@
   "last_commit": "9c871773ee5466b09734b73ab767d7581c9a376d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "U.S. Urges Faster Exit From Older Encryption After AI Finds Flaws - WSJ",
+    "topic": "How A.I. Coaxes Us to Turn Our Brains Off - The New York Times",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -218,7 +217,8 @@
     "ai-speeds-up-fab-investigations-but-engineers-still-determin": 1798839930.4220767,
     "law-firms-feared-an-ai-bust-instead-they-got-a-boom-wsj": 1798841467.3991091,
     "altman-says-ai-models-now-smarter-than-people-in-important-w": 1798843229.6365616,
-    "u-s-urges-faster-exit-from-older-encryption-after-ai-finds-f": 1798844285.6781497
+    "u-s-urges-faster-exit-from-older-encryption-after-ai-finds-f": 1798844285.6781497,
+    "how-a-i-coaxes-us-to-turn-our-brains-off-the-new-york-times": 1798844478.2019966
   },
   "warmup": {
     "last_run": "2027-01-01 22:49",
