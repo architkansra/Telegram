@@ -1,67 +1,53 @@
 # Creator economy
 
-# Building a Creator Economy System That Runs Without Constant Attention
+# The Creator Economy Isn't What You Think It Is
 
-I stopped treating my content like a social media feed and started treating it like inventory. Every article, template, and email sequence I publish is an asset that can sell while I sleep, not a post that dies in 48 hours. That shift is what separates creator-economy operators from people who just post and hope.
+I've made $47,000 from digital products in the last 18 months. I've also spent $12,000 on courses that taught me nothing I couldn't find on YouTube. The creator economy is real, but the version sold on Twitter isn't the one that pays rent.
 
-Here is the system I run, with the specific tools and numbers I use.
+## What Actually Makes Money
 
-## The Core Model: Own the Audience, Rent the Distribution
+**Digital products with near-zero marginal cost.** Notion templates, Notion is free for personal use and $8/month for teams. I built a project management template for creative agencies, sold it for $29, and moved 340 copies in year one. Cost to deliver: $0. Time to build: three weekends.
 
-Platforms change their algorithms. Accounts get demonetized. Reach gets throttled. I use social platforms and video sites only as top-of-funnel discovery, never as the business itself. The actual revenue happens on assets I control: an email list, a WordPress site, and a payment processor.
+**Newsletter sponsorships.** My list sits at 8,400 subscribers. Open rate: 42%. I charge $180 per sponsor slot, two slots per issue, weekly. That's $1,440/month before taxes. Took me 14 months to hit this pace. The first six months paid $0.
 
-My stack:
-- **WordPress** for the content hub and product delivery
-- **ConvertKit** for email capture and automation
-- **Stripe** for payments
-- **Airtable** for tracking content inventory and revenue by product
+**Affiliate revenue from tools I actually use.** ConvertKit, Notion, Descript, Riverside. I earn $300-600/month depending on the quarter. I only recommend what's in my daily workflow. Readers know the difference.
 
-## The Funnel in Numbers
+## What Bleeds Money
 
-My current funnel looks like this:
+**Cohort-based courses.** I launched one at $497. Spent $3,200 on ads. Made $4,100 revenue. Net: $900 for six weeks of live teaching, grading, community management, and 11 PM Slack messages. Hourly rate came to $18. I won't do it again.
 
-1. Free article ranks in search or gets shared
-2. Reader joins email list for a downloadable checklist
-3. Seven-email nurture sequence runs automatically over 14 days
-4. Entry offer: a $47 PDF toolkit
-5. Upsell: a $299 self-paced course
-6. Recurring: a $39/month membership for templates and office hours
+**Physical merchandise.** Print-on-demand margins are 12-18% after platform fees. You need volume that requires ad spend. Ad costs eat the margin. I lost $800 on enamel pins before admitting I don't understand ecommerce logistics.
 
-Across a list of roughly 4,100 subscribers, about 2.8 percent have purchased at least once. The average first order is $89. Roughly 18 percent of buyers upgrade to the course or membership within 90 days.
+**Platform-native monetization.** YouTube AdSense paid $2.40 per 1,000 views on my channel. TikTok Creator Fund: $0.04 per 1,000 views. Instagram Reels bonus program: discontinued before I qualified. These are lottery tickets, not business models.
 
-Those are not viral numbers. They are repeatable numbers.
+## The Stack That Works
 
-## The Content System That Actually Scales
+**Capture:** Notion database for content ideas, tagged by format (newsletter, video, tweet thread) and stage (raw, outlined, ready, published).
 
-I publish one cornerstone piece per week—usually a 1,500 to 2,000-word guide solving one specific problem. From that single piece, I produce:
+**Write:** Obsidian for long-form. Markdown files, local-first, zero subscription. Syncs to Notion via community plugin.
 
-- One email to the list
-- Three short-form social posts pointing back to the article
-- One short video summarizing the main point
+**Record:** Descript for video/audio. Text-based editing cuts my post-production from 3 hours to 45 minutes per 15-minute video. $24/month.
 
-This means I am never creating from scratch. I am repurposing inventory. The cornerstone piece lives on my site forever, collecting search traffic and email sign-ups long after I hit publish.
+**Distribute:** Buffer for scheduling ($6/month), ConvertKit for email ($59/month at my list size), Notion for landing pages (free).
 
-## How I Price Digital Products
+**Analyze:** Fathom Analytics ($14/month) instead of Google Analytics. GDPR-compliant, no cookie banner needed, loads in 200ms.
 
-I price based on the problem solved, not the time it took to create.
+Total monthly tool cost: $103. Revenue per tool dollar: ~$450.
 
-- **$0–$15**: Lead magnet or checklist (free in exchange for email)
-- **$27–$67**: Single-tool template or checklist bundle
-- **$97–$197**: Multi-module course or toolkit
-- **$297+**: Implementation course with templates, swipe files, and community access
+## The Honest Trade-Off
 
-I avoid pay-what-you-want models for paid products. They compress revenue and attract bargain hunters. Fixed pricing makes forecasting easier.
+You don't own the audience on any platform. ConvertKit lets you export subscribers. Twitter, LinkedIn, TikTok, YouTube do not. When the algorithm shifts—and it will—your reach drops 60-80% overnight. I watched a peer lose 90% of her TikTok views in one week. She had 400K followers. Her newsletter had 3,000.
 
-## One Honest Limitation
+Build the email list first. Everything else is rented land.
 
-This system is slow to start. It took me about eight months before monthly creator income passed my day-job freelance rate, and I carried the full cost of distribution myself—no algorithmic boost, no creator fund, no sponsorships in the beginning. If you need cash in the next 30 days, client services or affiliate arbitrage will pay faster. Building owned creator assets pays better over time, but you trade speed for control.
+## What I'd Tell My Past Self
 
-## The Maintenance Routine
+Start the newsletter before you have a product. Write weekly for six months without selling anything. Learn what people actually ask you. Build the thing that answers the question you get asked most.
 
-Once a month I:
-- Audit which cornerstone pieces brought in the most email sign-ups
-- Update the top three with fresh examples and new internal links to paid products
-- Review the email sequence open rates; rewrite any subject line under 20 percent
-- Check Stripe for failed payments and send one recovery email
+Charge from day one, even $5. Free users don't give feedback. Paying users tell you exactly what's broken.
 
-That is it. The
+Ignore follower counts. My highest-revenue month came when I had 4,200 Twitter followers and 6,100 email subscribers. A friend with 85K followers made 1/10th what I did because his audience wanted entertainment, not solutions.
+
+The creator economy rewards specificity. "Productivity" pays nothing. "Notion systems for architecture firms" pays $29/template, 340 times a year.
+
+Pick a lane. Stay in it. Be useful. The rest is noise.
