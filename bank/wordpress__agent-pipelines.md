@@ -1,47 +1,39 @@
 # Agent pipelines
 
-# How I Built an Agent Pipeline for Automated Lead Handling
+# Building Agent Pipelines That Run My Online Earnings
 
-I built my first agent pipeline because I was tired of manually copying form submissions into a spreadsheet, then emailing each person individually. The pipeline I run now has four agents chained together. When a visitor submits a request on my site, the first agent reads the message, the second agent scores the lead, the third agent drafts a reply, and the fourth agent logs everything to a database. I only step in if the score falls below a certain threshold.
-
-Here is how it works, the tools I use, and where it breaks.
-
-## What an agent pipeline actually is
-
-An agent pipeline is a sequence of autonomous steps. Each step is assigned a specific job and a strict output format. The output of one agent becomes the input for the next. Unlike a simple automation that moves data from point A to point B, an agent can make a judgment call—deciding whether a lead is serious, rewriting a message to match a specific tone, or flagging a request for manual review.
+I started using agent pipelines after I hit a ceiling doing everything manually. A pipeline is simply a sequence of autonomous agents that pass work to each other without me clicking buttons between steps. Once it is running, it handles intake, research, outreach, and logging while I focus on offers and product decisions.
 
 ## The stack I use
 
-- **Trigger:** Webform submission captured by Make.com
-- **Agent 1 (Intake):** OpenAI GPT-4o-mini via API, parsing name, email, budget, and timeline
-- **Agent 2 (Qualification):** Same model, scoring the lead from 1 to 10 based on budget and urgency
-- **Agent 3 (Drafting):** Same model, writing a short reply in my voice
-- **Storage:** Google Sheets, one row per lead
-- **Delivery:** Gmail draft created automatically, not sent without my click
+I run my pipelines with n8n for orchestration, LangChain for agent logic, OpenAI’s API for reasoning, and PostgreSQL for state management. I store long-term context in Pinecone. My monthly spend on API calls and tool subscriptions usually falls between $40 and $80, depending on volume.
 
-Total monthly cost for API credits and automation runs: roughly $18 to $30, depending on volume.
+## How the pipeline works
 
-## The pipeline, step by step
+**Step 1: Trigger**
+The pipeline starts when a webhook fires from a lead form, when an email lands in a monitored inbox, or on a scheduled cron job. I use webhooks for real-time lead capture and cron for daily list sweeps.
 
-**Step 1: Intake.**  
-When the webform fires, Make.com sends the raw text to Agent 1. The prompt instructs it to extract four fields and return clean JSON. If a field is missing, Agent 1 marks it as "not provided" rather than failing.
+**Step 2: Intake agent**
+The first agent parses the incoming data. It validates email formats, extracts the name and company, and scores intent on a scale of 0 to 10 based on keywords in the message. If the score is below 4, the lead is archived without further action.
 
-**Step 2: Qualification.**  
-Agent 2 receives the extracted JSON and applies my scoring rules: budget over $1,000 adds three points, timeline under two weeks adds two points, company email adds one point. Anything below five is tagged "low priority."
+**Step 3: Research agent**
+For leads scoring 4 or higher, a second agent queries my vector database and pulls relevant product details, pricing tiers, and case studies. It attaches the three most relevant snippets to the lead record.
 
-**Step 3: Drafting.**  
-Agent 3 writes a 75-word reply. It references the lead's specific details so the message does not look like a template. The draft lands in my Gmail as a draft message, not a sent email.
+**Step 4: Outreach agent**
+A third agent drafts a personalized message using the lead’s name, company, and the research snippets. It sends the message through SMTP or an API, depending on the channel. I keep a library of approved templates so the agent never improvises claims I have not vetted.
 
-**Step 4: Logging.**  
-Agent 4 writes a row to Google Sheets with the lead's name, score, status, and a link to the Gmail draft.
+**Step 5: Review agent**
+Before anything goes out, a review agent checks the draft against a rule set: no guaranteed income claims, no spam trigger words, and no more than two links. If the draft fails, it is flagged for my manual review. If it passes, it sends automatically.
 
-**Step 5: My review.**  
-I open the sheet once a day. High-scoring leads get a quick edit and a send. Low-scoring leads get archived. The whole review takes about eight minutes.
+**Step 6: Logging agent**
+The final agent writes the outcome to Google Sheets and updates the CRM status. I can see exactly which leads were contacted, which were rejected, and which are waiting for human review.
 
-## Honest limitation
+## Numbers from my setup
 
-The pipeline struggles with nuance. If a lead writes something sarcastic or uses industry slang the model has not seen in training, Agent 2 can misjudge the score. I have sent polite replies to people who were actually complaining, and I have ignored messages that turned out to be high-value opportunities. The trade-off is speed versus judgment: I save hours of manual work, but I accept a small error rate that requires a daily spot-check.
+I process roughly 300 to 500 leads per month through this pipeline. When I handled the same volume manually, it took about twelve hours a week. Now the pipeline runs unattended, and I spend roughly forty-five minutes a week on maintenance and review. My response rate moved from around 8 percent to 19 percent because follow-up timing is consistent. The cost per lead works out to about $0.14 in API and tool fees.
 
-## Why I keep it running
+## The honest limitation
 
-Before the pipeline, I answered every inquiry myself and often replied hours later. Now, the first response is drafted within seconds of submission. I still write the final sentence and hit send, but the pipeline handles the sorting, scoring, and first draft. That separation is the point: the machine does the repetitive work, and I do the deciding.
+The pipeline cannot recover from a broken upstream data source. If a lead form changes a field name or an email provider alters its webhook payload, the intake agent fails silently and leads sit unprocessed until I notice the gap in the dashboard. I check execution logs every Monday morning to catch breaks before they cost me leads.
+
+If you are building your own, start with one narrow task—such as lead qualification—before you add research and outreach agents. A small pipeline that runs reliably is worth more than a complex one that breaks quietly.
