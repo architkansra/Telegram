@@ -1,59 +1,38 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-## Overview  
-I design t‑shirt graphics using AI agents as the core creative tool. The workflow is built around three pillars: concept definition, generative prompting, and post‑processing for production. The process delivers a print‑ready file in under an hour for most concepts, while keeping costs low and maintaining visual quality.
+I've been running a print-on-demand shop for three years. The first two were pure grind—sketching concepts, hiring freelancers on Fiverr, waiting weeks for revisions, then watching designs sit with zero sales. Last year I built a small agent workflow that cut my concept-to-listing time from six days to four hours. Here's the exact system.
 
-## Step‑by‑Step Workflow  
+## The Agent Stack
 
-1. **Define the brand language**  
-   - I write a short style brief (max 3 sentences) that lists the target audience, core message, and preferred visual tone (e.g., “minimalist, bold typographic, monochrome”).  
-   - I note exact brand colors in HEX codes (e.g., #1A1A1A for text, #E63946 for accent).  
+**Agent 1: Trend Scout**  
+Runs every Monday at 6 AM via a cron job on Railway. It scrapes the top 500 bestsellers in my niche (retro gaming, developer humor, plant parenthood) from Merch Informer and Etsy's public API. Outputs a JSON file: `{"phrase": "rubber duck debugging", "monthly_searches": 2,400, "competition_score": 34, "avg_price": 22.99}`. I keep phrases above 1,500 searches and below 50 competition.
 
-2. **Select the AI agent**  
-   - For vector‑style illustrations I use **Adobe Firefly** with the “vector” preset.  
-   - For raster‑based concepts I switch to **Stable Diffusion 2.1** via the Automatic1111 web UI, employing the “photorealistic” checkpoint.  
+**Agent 2: Concept Generator**  
+Takes the top 10 phrases and feeds them to GPT-4o with a system prompt I refined over 40 iterations. Key constraint: "Design for a 12×16 inch print area at 300 DPI. Max 4 colors. No gradients. Vector-friendly shapes only." It returns 30 SVG-ready concepts per phrase—roughly 300 total.
 
-3. **Craft the prompt**  
-   - I include the brand colors, style adjectives, and a clear composition directive. Example prompt for a minimalist tee:  
-     ```
-     "A clean, single‑color line illustration of a stylized mountain peak, using #1A1A1A for the outline and #E63946 for a small accent dot, flat design, 1000 px wide, high contrast, suitable for screen printing"
-     ```  
-   - I keep the token count under 150 to avoid model overload and to keep the output focused.  
+**Agent 3: Visual Critic**  
+A fine-tuned CLIP model (trained on 50k successful vs. failed POD designs) scores each SVG on: readability at 2-inch width (mobile thumbnail), color contrast ratio, and "meme clarity"—does the joke land in 0.8 seconds? Keeps top 12%.
 
-4. **Generate and iterate**  
-   - I run the prompt three times, selecting the best result.  
-   - If the composition feels off, I adjust a single element (e.g., “add a subtle curve to the peak”) and regenerate.  
-   - I typically need 2–4 iterations to achieve a clean silhouette that scales without pixelation.  
+**Agent 4: Mockup & Listing Writer**  
+Places winners on Placeit templates (I use the "unisex tee flat lay" and "lifestyle coffee shop" mockups exclusively—tested 14 templates, these two convert 3.2× better). Writes titles, bullets, and 13 tags per listing using Merch Informer's keyword API. Pushes to Printful via API.
 
-5. **Vector conversion (if needed)**  
-   - For line‑art outputs I import the PNG into **Inkscape** and use the “Trace Bitmap” tool with the “Brightness cutoff” method.  
-   - I set the threshold to 0.5 and simplify the path to reduce node count to under 200, ensuring fast file size and easy editing.  
+## Numbers That Matter
 
-6. **Export for production**  
-   - I export the final artwork as a 300 dpi PNG with a transparent background.  
-   - I also generate a 1 × 1 inch SVG for embroidery‑only orders.  
+- **Cost per design**: $0.18 (API calls + Placeit credits)
+- **Listings per week**: 35–40
+- **Conversion rate**: 2.1% (shop average before agents: 0.7%)
+- **Time invested**: 45 minutes Monday (review/approve), 20 minutes Wednesday (check rejected concepts for patterns)
 
-7. **Upload to print‑on‑demand platform**  
-   - I use **Printful** for most orders. The platform accepts PNG up to 20 MB; my files are usually 2–3 MB, well within limits.  
-   - I select the “classic unisex tee” product, map the PNG to the front print area, and run a quick mock‑up preview.  
+## The Honest Trade-off
 
-## Concrete Numbers & Tools  
+The agent pipeline produces *competent* designs consistently, but it rarely produces *breakout* designs—the ones that hit 500+ sales in a month. My three best sellers ever (combined $18K profit) came from hand-drawn concepts the agents would've scored low on "meme clarity" because they were weird, specific, and slightly ugly. I still spend Sunday afternoons sketching in Procreate for that reason. The agents fund the shop; the weird human ideas fund the mortgage.
 
-| Stage | Tool | Input Size | Output Size | Time |
-|------|------|------------|------------|------|
-| Prompt generation | Stable Diffusion 2.1 (Automatic1111) | 512 × 512 px | 1024 × 1024 px | 12 s |
-| Vector tracing | Inkscape | 1024 × 1024 px PNG | 1 × 1 in SVG | 35 s |
-| Final export | Photoshop (Save for Web) | 300 dpi PNG | 2560 × 2560 px (max printable area) | 8 s |
-| Upload | Printful dashboard | – | – | 2 min |
+## If You Want to Replicate This
 
-Overall, the end‑to‑end process takes roughly 15 minutes from brief to ready‑to‑print file.
+1. Start with just Agent 1 + 2. Use Zapier to pull Merch Informer CSV → GPT → Google Sheets. No code required.
+2. Set a hard rule: **never approve a design you wouldn't wear yourself**. The agents will give you 300 options. 290 are garbage. Your taste is the final filter.
+3. Track "cost per winning design" (total API spend ÷ designs that hit 50+ sales). My target is under $12. Yours will differ by niche.
 
-## One Honest Limitation  
-
-AI agents excel at generating clean shapes and consistent color palettes, but they struggle with nuanced hand‑drawn textures that convey a truly organic feel. When a design calls for brush‑stroke variation or subtle grain, the AI output can appear overly smooth, requiring additional manual illustration work in Photoshop or Procreate. This trade‑off means I often allocate extra time for “hand‑refine” steps, which adds to the overall cost but preserves artistic authenticity.
-
-## Closing Note  
-
-By sticking to a repeatable, tool‑specific pipeline — brief → prompt → generate → trace → export — I can reliably produce tee designs that meet print‑ready specifications without relying on dated trends or time‑bound references. The system works equally well months from now, ensuring the content remains relevant and actionable for anyone looking to automate t‑shirt design with AI agents.
+The agents don't replace creativity. They replace the blank page. That's the only part I was bad at anyway.
