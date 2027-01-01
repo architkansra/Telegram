@@ -1,54 +1,39 @@
 # AI tools for passive income
 
-# Automating Passive Income with AI Tools: A Practitioner's Breakdown
+# Building a Hands-Off Content Pipeline with AI Tools
 
-I built my first AI-assisted niche site using a workflow that cost less than $50 in API credits. It now earns a few hundred dollars a month from display ads and affiliate links, but it required about 40 hours of upfront setup before the first payout. Below is the exact stack I use, the numbers behind each stream, and the one trade-off you should accept before starting.
+I started using AI tools because I was spending four hours on every article and still not publishing consistently. The goal was never to replace my writing. It was to remove the repetitive parts—outlining, formatting, and social distribution—so I could focus on the analysis that actually brings in traffic.
 
-## 1. Niche Content Sites with AI Writing
+Here is the stack and workflow I have been running for the past year.
 
-I run a small network of informational sites in narrow verticals—specific home repair topics, pet care product comparisons, and hobby equipment guides. The workflow is repeatable:
+## The tools I actually use
 
-1. Find low-competition keywords using a standard SEO tool.
-2. Send structured prompts to the OpenAI API via a Python script to generate article outlines and first drafts.
-3. Edit every draft personally for factual accuracy, add original images, and publish to WordPress.
-4. Monetize with Google AdSense and affiliate programs.
+**Writing and outlining:** Claude. I use the model with the largest context window available. I paste my raw notes, competitor URLs, and a target keyword, then ask for an outline that covers gaps the top-ranking pages missed. I never publish raw output; I use it as a skeleton.
 
-Cost breakdown per site: roughly $15 per year for the domain, $60 per year for hosting, and $30 to $80 in API credits for the first 30 articles. I do not publish raw AI output. Unedited AI content tends to rank poorly and converts worse, so I treat the model as a junior writer, not a replacement.
+**Audio:** ElevenLabs. I generate a short introduction for each article and embed it as an audio player near the top. I use the same voice ID across all posts so the audio sounds consistent. Stability is set to 40%, which gives a natural cadence without sounding robotic.
 
-## 2. Digital Products and Printables
+**Images:** Midjourney. I use a saved prompt template for thumbnails: aspect ratio 16:9, stylize 250, and a consistent color palette so my archive looks cohesive. I generate four variations per article and pick the one with the clearest focal point.
 
-I create printable planners, budget trackers, and niche checklists using AI image generators and layout tools, then list them on digital marketplaces like Etsy and Gumroad.
+**Distribution:** Make.com. I connect my blog’s RSS feed to a scenario that formats a Twitter thread and a LinkedIn post whenever a new article goes live. I review the drafts before they send, but the scenario handles the formatting and scheduling.
 
-Process:
-- Generate base artwork with Midjourney.
-- Refine layouts in Canva using AI text suggestions.
-- Export as PDF and upload to the marketplace.
-- Use the platform’s built-in email tools for abandoned-cart follow-ups.
+## My workflow, step by step
 
-I currently have about 50 listings across two shops. Individual products sell for $4 to $12. The most consistent earner is a single finance tracker that moves between one and four units daily. The bulk of my time went into keyword research for listing titles and creating mockup images, not into the AI generation itself.
+1. **Keyword selection.** I use Ahrefs to find keywords with a difficulty score under 20 and at least 500 monthly searches. I keep a spreadsheet of targets so I am not deciding what to write on the day I sit down to work.
 
-## 3. Faceless Video Channels
+2. **Outline generation.** I paste the keyword and the top three search results into Claude. I ask it to identify what those pages are missing, then I build my own outline around those gaps. This takes about fifteen minutes.
 
-I operate one faceless YouTube channel focused on software tutorials and product explainers. The pipeline looks like this:
+3. **Drafting.** I write the first draft myself. I only use AI for transitions between sections and for meta descriptions. A standard article lands between 1,200 and 1,500 words.
 
-- Script written with Claude or GPT-4.
-- Voiceover generated with ElevenLabs.
-- Stock footage sourced from Pexels and Pixabay.
-- Basic cuts and captions in CapCut or Premiere Pro.
+4. **Media production.** While the draft is in review, I generate the featured image in Midjourney and record the audio intro in ElevenLabs. Both take under twenty minutes combined.
 
-Each video takes roughly two hours to assemble once the script is approved. Revenue comes from YouTube Partner Program ads and affiliate links in the description. CPMs vary heavily by niche, but technical and finance-adjacent content typically pays more per thousand views than entertainment content.
+5. **Publishing and distribution.** I upload the article to my site, embed the audio player, and add the image. Then I trigger the Make.com scenario to draft the social posts. I spend ten minutes editing them for tone before scheduling.
 
-## 4. Automated Newsletter and Lead Magnet
+## The numbers
 
-I maintain a paid newsletter in a B2B niche. Free subscribers enter through a lead magnet—a short PDF guide written with AI assistance and designed in Google Slides.
+I publish two articles per week using this system. Each piece takes me about ninety minutes from idea to published, down from roughly four hours before I automated the outline and distribution steps. My display ads and affiliate links earn a few hundred dollars per month per 10,000 page views, though the exact rate depends on the niche and ad network.
 
-The system:
-- AI writes the lead magnet and the welcome email sequence.
-- ConvertKit handles delivery and automation.
-- Stripe processes the paid subscription at $9 per month.
+## One honest limitation
 
-I send one curated issue per week. AI drafts the summary of industry news, but I manually select the links and add commentary. This hybrid model keeps the voice consistent while cutting drafting time by roughly half.
+AI-generated drafts flatten voice. If I publish too many articles without a heavy editing pass, my click-through rates and time-on-page drop. I learned this after a batch of six lightly edited posts performed 40% worse than my hand-written average. The time I save on production gets reinvested into editing and promotion, which means the pipeline is less passive than it looks at first glance.
 
-## The Honest Limitation
-
-None of this is truly passive at the start. The first three to six months of any stream involve significant active work: building the site, creating the products, recording the videos, and troubleshooting automation. AI reduces production time, but it does not remove the need for quality control, platform compliance, or audience building. If you expect to press a button and collect checks without maintaining the system, you will
+If you are considering this setup, start with one tool and one repetitive task. Do not try to automate the entire writing process at once. The systems that last are the ones you can debug when something breaks.
