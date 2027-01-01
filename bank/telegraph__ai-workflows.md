@@ -1,67 +1,50 @@
 # AI workflows
 
-# The AI Workflow I Use When a Task Is Too Big to Hold in My Head
+# How I Built an AI Workflow That Actually Saves Me Hours Every Week
 
-I have a filing cabinet problem. Not the physical kind — the mental kind. A project lands on my desk that involves too many moving parts to keep in working memory at once: a research brief, a draft, three rounds of feedback, and a final polish. For years I tried to solve this with bigger monitors and longer to-do lists. What actually fixed it was building a repeatable workflow where the AI does the remembering and I do the deciding.
+I used to spend my evenings manually compiling data from five different sources, formatting it in Excel, and then drafting emails based on that data. It was tedious, repetitive, and prone to human error. Last year, I decided to stop doing that manually and build an automated AI workflow instead. It wasn’t about replacing my job; it was about removing the drudgery so I could focus on strategy.
 
-Here is the exact pipeline I run, warts included.
+Here is exactly how I set it up, the tools I used, and the one trade-off I had to accept.
 
-## The Setup: Three Buckets, One Brain
+### The Core Problem: Context Switching
 
-I keep everything in plain-text markdown files. No fancy app, no database. The reason is boring but important: markdown is readable by every model I use, and I can diff changes in Git if a workflow step goes sideways. My folder structure for a project looks like this:
+The biggest drain on my productivity wasn’t the work itself; it was the context switching. I’d be writing a report, then switch to checking emails, then switch to updating a CRM. Each switch cost me about 15 minutes of reorientation time. I needed a system that could handle the "bridge" tasks—gathering data, summarizing it, and preparing the first draft—so I could just review and hit send.
 
-```
-project/
-  01-brief.md
-  02-research.md
-  03-draft-v1.md
-  04-feedback.md
-  05-final.md
-  _context.md
-```
+### The Tools I Chose
 
-The `_context.md` file is the secret weapon. It holds the project's goal, audience, tone, and constraints in about 200 words. Every prompt I send starts by pasting that file in. I used to skip this step and re-explain the project each time. That ate roughly fifteen minutes per session and introduced drift — the model would forget constraints by turn four.
+I didn’t want a complex, expensive enterprise suite. I needed something that worked with tools I already used.
 
-## Step One: Decompose Before Generating
+1.  **Zapier (or Make):** For the automation backbone. I chose Zapier because its interface is intuitive and it connects to almost everything. If you prefer more visual control over complex logic, Make is a great alternative, but Zapier was faster for me to set up.
+2.  **Notion:** As my central knowledge base. I stored all my templates, client data, and standard operating procedures here.
+3.  **ChatGPT (or any LLM API):** For the actual AI processing. I use the API version for more consistent output formatting, but the web interface works fine for simpler tasks.
+4.  **Gmail:** For sending the final output.
 
-When a brief arrives, I do not ask for a draft. I ask for a skeleton. My prompt is roughly:
+### Step-by-Step Setup
 
-> "Given this brief, propose a 5-section outline with the core claim of each section. Do not write prose. Flag any section where the brief is ambiguous."
+#### 1. Define the Trigger
+I started with a simple trigger: when a new row is added to a specific Google Sheets tab (let’s call it "Lead Data"), the workflow kicks off. This sheet is populated by a web form where potential clients submit their info.
 
-This takes about ninety seconds. The flags are the valuable part. Roughly one in three briefs has a hole I did not notice — a missing audience definition, a contradictory word count, a deliverable that implies two formats at once. Catching that before drafting saves me from rewriting later.
+#### 2. Enrich the Data
+The first action in my Zapier workflow is to send the new row’s data (name, company, email, and a brief description of their needs) to an AI model. I use a prompt like this:
 
-I review the outline, adjust two or three headings, and save it as `02-research.md`. That file becomes the contract for everything downstream.
+> "Analyze the following lead data. Identify the key pain points mentioned. Suggest three relevant blog posts or resources from our Notion library that could help them. Format the output as a JSON object with keys: 'pain_points', 'suggested_resources', and 'personalized_intro'."
 
-## Step Two: Research in Parallel, Not Sequence
+This step takes about 5 seconds. The AI reads the lead’s description and matches it against my Notion content library (which I’ve indexed for search).
 
-For the research phase I run three separate conversations, each scoped to one question from the outline. I do not chain them. Chaining sounds efficient but produces a compounding problem: errors in step one propagate into step two, and by step three the model is confident about facts it invented in step one.
+#### 3. Generate a Personalized Draft
+The AI’s output is then passed to a second action: generating a personalized email draft. I use a prompt that includes my brand voice guidelines:
 
-Each conversation gets the same `_context.md` plus one research question. I ask for sources, not summaries. Specifically: "List five credible sources for this claim. For each, give the author, publication, date, and one sentence on why it supports the claim." I then verify at least two of them myself by opening the actual page. I have caught hallucinated citations roughly a quarter of the time. That number has not improved much with newer models; it has just shifted from plausible-sounding fake sources to real-looking URLs that 404.
+> "Using the 'personalized_intro' from the previous step, write a short, friendly email to [Lead Name]. Mention their company name and one specific pain point. Keep it under 150 words. Do not use buzzwords like 'synergy' or 'leverage'."
 
-## Step Three: Draft with Constraints, Not Vibes
+#### 4. Format and Send
+The final step is to take that email draft, format it nicely in HTML, and send it via Gmail. I also log the sent email back into Notion for tracking.
 
-Drafting is where I see most people waste time. They paste the outline and say "write the article." The output is smooth and generic and needs heavy editing.
+### The One Honest Limitation
 
-My prompt instead includes: the outline, the verified research, the target word count, the reading level, and two examples of prose I consider good. The examples matter more than people think. They calibrate tone faster than adjectives like "professional but warm." I limit each draft to 600 words per call. Longer outputs drift in the middle — the model starts strong, loses the thread around word 400, and finishes on autopilot. Splitting into chunks costs an extra two minutes of assembly and saves twenty minutes of editing.
+The biggest trade-off is **nuance**. AI is great at structure and tone, but it doesn’t truly *know* your client. In my first month, I sent an email that sounded slightly off because the AI misinterpreted a technical term. I had to add a manual review step: the email goes to my "Drafts" folder first, not directly to the recipient. I spend about 30 seconds reading it before hitting send. This small delay ensures quality without killing efficiency.
 
-I write each chunk to a separate file, then concatenate. The full draft goes into `03-draft-v1.md`.
+### Why This Works
 
-## Step Four: The Feedback Loop
+This workflow doesn’t just save time; it ensures consistency. Every lead gets a personalized, relevant response within minutes, not hours. It also frees me up to focus on high-value tasks like closing deals or creating new content, rather than chasing down data.
 
-This is the step I almost skipped when I started. I run a separate conversation whose only job is critique. It never sees my positive instructions; it sees only the draft and the original brief. Its prompt:
-
-> "You are an editor. Compare this draft to the brief. List three things that work and three specific, actionable problems. Do not rewrite."
-
-The "do not rewrite" instruction is critical. If the model rewrites, I am tempted to accept its version wholesale, which defeats the point of having a human in the loop. I want diagnosis, not prescription. The three problems it finds are usually real — one is often a section that drifted from the outline, another is a claim I made stronger than the source supports.
-
-I log the feedback in `04-feedback.md` and make the edits myself. This takes about thirty minutes for a 1,500-word piece. The model's critique would take me two hours to produce alone, so the trade is worth it even though I reject maybe a third of its suggestions as nitpicks.
-
-## Step Five: Final Polish and a Sanity Check
-
-Before finalizing I run one last pass with a different model than I used for drafting. Different model families have different blind spots, so a second opinion catches things the first missed. I ask: "Read this for rhythm, repetition, and any sentence that states the obvious. Quote the worst five lines." Quoting worst lines works better than asking for general impressions because it forces specificity. I fix what I agree with, leave what I do not, and ship.
-
-## The Honest Limitation
-
-Here is the trade-off nobody mentions: this workflow is slower than just asking a model to write the piece in one shot. For a short email or a quick internal note, the full pipeline is overkill and I do not use it. The five-step version pays off at roughly 1,000 words and above, or anywhere the cost of being wrong is high. Below that threshold, the overhead of managing files and context eats the savings. I tried forcing the full workflow on everything for a month and burned out on the ceremony. Now I have a gut rule: if I can hold the whole task in my head, I just write it. The workflow is for the things that do not fit.
-
-The other limitation is that this requires me to stay honest about what I actually verified. The AI is fast and confident; my job is to be slow and skeptical. The workflow only works because I treat every model output as a draft from a capable but occasionally careless assistant, never as a finished product. When I have slipped on that discipline — accepting a smooth paragraph without checking its source — the errors have reached publication. That has happened twice. Both times the fix was not a better prompt; it was me paying closer attention. The workflow supports judgment; it does not replace it.
+If you’re just starting out, don’t try to automate everything at once. Start with one small, repetitive task. Build the workflow, test it, and then expand. The goal isn’t to eliminate work; it’s to eliminate the work that doesn’t require your unique human insight.

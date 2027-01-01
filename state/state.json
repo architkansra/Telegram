@@ -82,15 +82,14 @@
   "last_commit": "c5a7c41ec087f43ae964467a2eedd95f4a4a0c77",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+    "topic": "hall ticket rrb ntpc admit card",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "rss-is-the-best-social-media-network-platform-protocol-here-": 1798679547.2677479,
     "satish-chandra-sharma": 1798680111.1527073,
     "changelog-bot-v1-0-0-is-here-opensource": 1798680158.4350445,
     "nist-cryptographic-algorithm-transitions": 1798680912.2786644,
@@ -152,7 +151,8 @@
     "good-enough-local-inference-on-mac": 1798764427.7378244,
     "quadrantids-meteor-shower-peak": 1798764875.699406,
     "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798765836.0156577,
-    "tattle-hn-opus-5-5-is-aggressivly-checking-licenses": 1798765927.5485148
+    "tattle-hn-opus-5-5-is-aggressivly-checking-licenses": 1798765927.5485148,
+    "hall-ticket-rrb-ntpc-admit-card": 1798766017.3763812
   },
   "warmup": {
     "last_run": "2027-01-01 01:02",
