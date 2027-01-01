@@ -82,8 +82,8 @@
   "last_commit": "c5a7c41ec087f43ae964467a2eedd95f4a4a0c77",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "2026: The Year I Found My Identity. The Year That Changed Everything. \u2764\ufe0f [yearinreview]",
-    "until": 1798786685.4433553,
+    "topic": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode"
@@ -150,7 +150,9 @@
     "new-year-apos-s-day-traditions": 1798763733.8426156,
     "selling-ai-generated-motto-and-tagline-packs-for-small-brand": 1798764070.8346097,
     "good-enough-local-inference-on-mac": 1798764427.7378244,
-    "quadrantids-meteor-shower-peak": 1798764875.699406
+    "quadrantids-meteor-shower-peak": 1798764875.699406,
+    "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798765836.0156577,
+    "tattle-hn-opus-5-5-is-aggressivly-checking-licenses": 1798765927.5485148
   },
   "warmup": {
     "last_run": "2027-01-01 01:02",
