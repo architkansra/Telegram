@@ -1,73 +1,45 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building AI Agent Workflows That Actually Run
 
-I spent six months last year debugging a customer-support agent that worked perfectly in testing but hallucinated refund policies in production. The problem wasn't the model—it was the workflow architecture. Here's what I learned building agent systems that survive contact with real users.
+I spent three hours watching an agent loop between two tools because I forgot to set a maximum iteration cap. It kept calling a web search, getting the same result, and feeding it back into a summarizer. The run burned through tokens and never returned an answer. That is the day I learned that an AI agent workflow is not just a chain of prompts. It is a controlled graph with boundaries, retries, and an exit strategy.
 
-## The Architecture That Held Up
+Here is how I build them, the tools I use, and where they break.
 
-My production stack settled on three layers:
+## What I mean by agent workflow
 
-**Orchestration**: LangGraph (not LangChain's older executor). The state-graph model lets me define explicit transitions, add human-in-the-loop checkpoints, and persist state to Postgres. A typical support ticket flows through 12–15 nodes before resolution.
+A single prompt is a stateless request. You send text, you get text. An agent workflow is different. The model can decide which tool to call, inspect the result, and decide what to do next. It can branch, loop, and hand off to a human.
 
-**Tool Execution**: A custom sandboxed Python runner with a 30-second timeout and 512MB memory limit. Every tool call logs input/output to ClickHouse for debugging. I've seen agents try to `rm -rf /` in the sandbox—container isolation saved us.
+In practice, I treat every workflow as a directed graph. Nodes are either LLM calls or deterministic tools. Edges are conditional logic: "if the extraction confidence is below 0.8, route to human review; otherwise, proceed to database write."
 
-**Evaluation**: A golden dataset of 2,400 real tickets (anonymized) with expected tool-call sequences. We run this nightly. Regression detection catches 80% of breaking changes before deploy.
+## The stack I keep coming back to
 
-## Concrete Patterns That Work
+I do not chase every new framework. I use a small, repeatable set:
 
-### 1. Explicit State Machines Over Prompt Chaining
+- **Orchestration:** LangGraph or CrewAI, depending on whether I need fine-grained control over state (LangGraph) or a faster role-based setup (CrewAI).
+- **Models:** One fast, cheap model for routing and classification; one larger model for synthesis and judgment. I route simple classification to the smaller model to keep cost and latency down.
+- **Memory:** Redis for short-term conversation state; PostgreSQL with JSONB for long-term checkpoints so a workflow can resume after a failure.
+- **Tools:** A PDF parser, a SQL runner, a headless browser for web retrieval, and a calculator. Every tool returns structured JSON, never free text, so the next node can parse it reliably.
+- **Observability:** LangSmith or a custom logging wrapper that records every tool call, input, output, and token count.
 
-Instead of "think step by step" prompts, I define states as typed Pydantic models:
+## A concrete workflow: vendor invoice intake
 
-```python
-class TicketState(BaseModel):
-    ticket_id: str
-    category: Literal["billing", "technical", "account"]
-    customer_tier: Literal["free", "pro", "enterprise"]
-    conversation_history: list[Message]
-    attempted_tools: list[str]
-    escalation_count: int = 0
-```
+This is a workflow I run in production. It processes incoming invoices and decides whether they can be paid automatically.
 
-The graph transitions are deterministic. `classify_ticket` → `check_policy` → `attempt_resolution` → `verify_with_customer` → `close_or_escalate`. No "agent decides what to do next" ambiguity.
+**Step 1: Ingest and parse.** An email arrives with a PDF attachment. A deterministic script extracts raw text from the PDF. No LLM is involved here because layout extraction is cheaper and more reliable with a dedicated parser.
 
-### 2. Tool Result Validation as a Separate Node
+**Step 2: Extract fields.** The raw text goes to an LLM with temperature set to 0.2. The prompt asks for vendor name, invoice number, total amount, due date, and line items. I constrain the output to JSON schema so I can validate it immediately.
 
-Every tool call gets a validator node immediately after:
+**Step 3: Cross-reference.** A SQL tool checks the vendor name and invoice number against the accounts payable database. If the invoice already exists, the workflow stops and logs a duplicate.
 
-```python
-def validate_refund_result(state: TicketState) -> TicketState:
-    result = state.last_tool_result
-    if result.get("status") == "denied" and state.customer_tier == "enterprise":
-        return state.model_copy(update={"escalation_count": state.escalation_count + 1})
-    return state
-```
+**Step 4: Validate.** The extracted amount is compared to the purchase order on file. If the difference is more than 2 percent, the workflow flags it for human review. If it matches, it proceeds.
 
-This catches the "model claims tool succeeded but data says otherwise" failure mode that plagued early versions.
+**Step 5: Execute or escalate.** For matches under a preset threshold, the workflow creates a payment draft in the accounting system. For anything above the threshold or with mismatches, it posts a summary to a Slack channel and waits for manual approval.
 
-### 3. Human Checkpoint Before Irreversible Actions
+**Step 6: Log and archive.** Every decision, tool response, and LLM token count is written to PostgreSQL. If the workflow fails at step 4, it can resume from that exact checkpoint without re-parsing the PDF.
 
-Refunds, account deletions, subscription changes—all pause the graph and write a review task to our internal dashboard. Average human review time: 47 seconds. The agent preserves full context so the reviewer sees the exact reasoning chain.
+## Error handling and loops
 
-## Numbers From Production
+Agents fail in predictable ways: timeouts, rate limits, hallucinated tool arguments, and infinite loops. I defend against all four.
 
-- **12.3 tool calls** per resolved ticket (median)
-- **87% resolution rate** without human intervention
-- **2.1% escalation rate** to human agents (down from 18% with pure prompting)
-- **$0.034 average cost** per ticket (GPT-4o-mini for classification, GPT-4o for resolution)
-- **94% customer satisfaction** on post-resolution surveys
-
-The cost breakdown surprised me: classification and policy lookup are 73% of tokens but only 12% of cost because they run on the cheaper model.
-
-## The Honest Limitation
-
-**Multi-turn context drift remains unsolved.** After 8+ conversation turns, the agent starts contradicting earlier commitments—promising a refund in turn 3, then denying it in turn 9 because the policy snippet retrieved in turn 8 was slightly different. We mitigate this with a "commitment tracker" node that extracts and re-injects promises, but it's brittle. Long conversations (>15 turns) still require human takeover 34% of the time.
-
-I've tried summarization, sliding windows, and explicit memory stores. Nothing fully eliminates it. If your use case involves extended back-and-forth, budget for human escalation paths.
-
-## What I'd Build Differently
-
-If starting over, I'd invest earlier in **offline simulation**. We now generate 50,000 synthetic tickets from our golden set, mutate them (angry tone, missing info, conflicting requests), and run the full graph against them nightly. Caught three production bugs last month that unit tests missed.
-
-The workflow isn't magic. It's careful state management, ruthless validation, and accepting that some conversations need a human. Ship the deterministic skeleton first. Let the model fill in the gaps.
+- **Max iterations:** I set a hard cap of
