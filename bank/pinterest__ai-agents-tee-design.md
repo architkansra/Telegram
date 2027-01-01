@@ -1,46 +1,66 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts for Pinterest Sales
+# How I Use AI Agents to Design and Sell T-Shirts
 
-I run a print-on-demand t-shirt business where most of my design work is handled by AI agents. Instead of sketching every shirt by hand, I use a small stack of automated tools to generate, refine, and list designs that I then promote with Pinterest design pins. Here is the exact workflow I use, with the tools and numbers I track.
+I run a print-on-demand tee shop, and for the last few years I have relied on AI agents to handle the repetitive parts of design and listing. An AI agent, in my setup, is not just a chat window. It is a chain of tools that moves a tee concept from keyword to published product with minimal manual clicking.
 
-## Step 1: Pick a narrow niche first
+Here is the exact workflow I use, the tools I pay for, and the one trade-off I accept.
 
-I never start with a broad topic like "funny shirts." I pick a micro-niche with clear visual hooks—examples include vintage fishing, specific dog breeds, or industrial safety humor. I search Pinterest and my print-on-demand dashboard to confirm there are at least five active sellers in the space before I build a single design.
+## 1. Niche Research With an Agent Prompt Chain
 
-## Step 2: Generate designs with AI agents
+Before any design work starts, I need a niche with search demand but not saturated competition. I feed a seed keyword into an LLM agent and ask it to return 20 micro-niches with estimated audience size and buyer intent.
 
-I use an image generation tool (Midjourney or DALL-E, depending on the style) and run 20 to 30 prompt variations per niche. A typical prompt structure looks like this:
+Example output I look for:
+- "vintage hiking dad hat tee"
+- "minimalist coffee farmer shirt"
+- "gothic library cat apparel"
 
-- Subject: "minimalist line art of a bass fish"
-- Style: "flat vector, white background, t-shirt graphic"
-- Constraints: "no shading, bold outlines, centered composition"
+I then cross-check those terms on Pinterest by searching the phrase and looking at the number of saves on the top pins. If the top pins have thousands of saves and the exact phrase appears in board titles, I treat it as a valid design direction.
 
-I keep a spreadsheet with the prompt, seed number, and generation count. From each batch, I usually shortlist three designs worth refining.
+## 2. Concept Generation and Slogan Writing
 
-## Step 3: Clean and vectorize
+Once I pick a niche, I use an AI agent to generate 30 to 40 slogan and layout concepts in one batch. I prompt for:
+- Typography style (bold sans-serif, hand-drawn script, distressed serif)
+- Color palette (maximum three colors for screen-print friendliness)
+- Central graphic idea (icon, badge, illustration, text-only)
 
-Raw AI output rarely works for apparel. I upscale the image to at least 4500 x 5400 pixels at 300 DPI, then run it through a vectorizer (such as Vector Magic or Adobe Illustrator’s Image Trace) so the design prints cleanly on any shirt size. I remove backgrounds and limit the color count to six or fewer to keep production costs low.
+I save the best 5 concepts to a Notion database with fields for slogan, font pairing, and color hex codes.
 
-## Step 4: Build Pinterest design pins
+## 3. Image Generation
 
-Pinterest is a visual search engine, so the pin matters as much as the shirt. I create pins at 1000 x 1500 pixels using Canva or Photoshop. Each pin includes:
+I generate the actual artwork in Midjourney or Ideogram, depending on whether the design needs clean text. Ideogram handles typography better, so I use it for slogan-heavy tees. Midjourney works better for illustrative mascots and textures.
 
-- A lifestyle mockup of the t-shirt on a model
-- The isolated design graphic in the corner
-- A text overlay with the niche keyword (for example, "Bass Fishing Tee")
-- My shop URL in the pin description
+Settings I use consistently:
+- Aspect ratio: 4:5 or 1:1 for the base art
+- Stylize: low to medium so the output stays printable
+- No photorealistic mode; I want flat vector-style output
 
-I schedule five pins per design across different boards, spacing them out so the same image does not appear back-to-back.
+I generate four variations per concept and upscale the one with the cleanest lines.
 
-## Step 5: List and automate fulfillment
+## 4. Cleanup and File Prep
 
-I upload the final design to a print-on-demand provider such as Printful or Printify and connect it to my shop. When a customer buys through a Pinterest click, the order routes automatically to the printer. I do not hold inventory or ship packages myself.
+AI output is rarely ready for print straight from the generator. I bring the upscaled image into Adobe Illustrator (or Inkscape if I want a free option) and:
+- Trace the image to vector
+- Remove background artifacts
+- Convert text to outlines if I added any in Photoshop
+- Set the file to 300 DPI
+- Export as a transparent PNG at 4500 x 5400 pixels, which is the standard size most print-on-demand platforms accept
 
-## What the numbers look like
+## 5. Mockup Creation for Pinterest
 
-For a typical micro-niche, I spend about three hours from research to live listing. I aim for a 10 percent click-through rate on Pinterest pins and a 2 to 4 percent conversion rate on the product page. If a design does not generate at least ten pin saves within its first month, I retire it and test a new niche.
+For Pinterest, I need vertical pins, not square product shots. I design pins in Canva using a 1000 x 1500 pixel template.
 
-## One honest limitation
+Each pin contains:
+- The tee mockup on the right third
+- Large bold text on the left third repeating the slogan
+- My shop logo in the bottom corner
+- A brand color block that matches the tee design
 
-AI agents often mishandle text inside images. Misspelled words or garbled lettering are common, so I proof every design manually before it goes live. That manual check is the one step I cannot fully automate without risking a flawed product listing.
+I generate the mockup itself in Placeit or Smartmockups, then layer the AI-generated artwork onto the blank tee template inside Canva.
+
+## 6. Listing Automation
+
+When the design is final, I use an AI agent to write the product listing. I feed it the niche, slogan, and target buyer, and it returns:
+- A title under 60 characters
+- A 150-word description with bullet points
+- 13 tags separated by commas
