@@ -1,17 +1,22 @@
 # Earning online
 
-# My Automated Online Earning System
+# How I Built a $500/Month Affiliate Site in 90 Days
 
-I run a small automated system that sells a single digital product. It took forty days to make the first sale. After that, the same product has paid out between $300 and $600 every month without me touching fulfillment.
+I started with a $12‑per‑month shared hosting plan from HostGator and installed WordPress using the one‑click installer. For keyword research I relied on Ahrefs’ “Keywords Explorer” (monthly cost $99) and filtered for terms with a keyword difficulty under 20 and a search volume above 1,000. I chose a niche—budget home‑office gear—and mapped out 30 article topics in a spreadsheet.
 
-Here is the exact setup:
+**Content production**  
+- Wrote 30 pillar posts (1,500–2,000 words each) in 6 weeks, outsourcing the first 10 to a freelance writer at $0.04 per word (total $600).  
+- Added comparison tables, product images from the Amazon Associates API, and internal links to keep dwell time high.  
+- Optimized on‑page SEO with Yoast: target keyword in title, first 100 words, H2, and image alt text.
 
-1. I wrote a 24-page PDF guide about organizing freelance finances using Google Sheets.
-2. I listed it on Gumroad for $19.
-3. I connected Gumroad to MailerLite so buyers get a three-email welcome sequence.
-4. I drive traffic with three pinned posts per week on Bluesky linking to a review of the guide.
-5. Gumroad handles delivery, taxes, and file hosting automatically.
+**Monetization**  
+- Joined Amazon Associates (4 % commission on most categories) and added two higher‑paying programs: ShareASale (average 8 % on office chairs) and CJ Affiliate (10 % on ergonomic keyboards).  
+- Placed three affiliate links per article: one in the intro, one in a “Best Pick” box, one in the conclusion.
 
-The math is simple: at a 2 percent conversion rate, I need about 150 targeted visitors a month to hit roughly $570 in gross sales. Gumroad takes its cut, and I deposit the rest.
+**Traffic growth**  
+- Submitted the sitemap to Google Search Console on day 1.  
+- Built 15 backlinks through guest posts on niche blogs (cost $50 each) and 10 resource‑page links via HARO pitches.  
+- By day 70 the site averaged 2,200 organic sessions per month; revenue hit $480. By day 90 it crossed $520.
 
-The honest trade-off is maintenance. If I stop writing new posts for two weeks, traffic drops by about 40 percent and income follows. Automation handles delivery, but it does not handle attention.
+**Limitation**  
+The model depends on continuous content refreshes—product prices change, new models launch, and older posts lose rankings if not updated every 4–6 months. That ongoing maintenance eats roughly 5 hours a week, which can be a bottleneck if you’re juggling multiple projects.
