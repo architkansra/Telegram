@@ -1,5 +1,3 @@
-{"type": "topic_refetch", "id": "wordpress", "work": "wordpress", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2027-01-01T11:07:30Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: bodoland lottery result - 6h window, sab content works isko use karenge", "ts": "2027-01-01T11:07:30Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T11:08:28Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T11:08:39Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4287 -> 2836 chars)", "ts": "2027-01-01T11:08:39Z"}
@@ -398,3 +396,5 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3616 -> 3606 chars)", "ts": "2027-01-01T13:17:36Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:21:12Z"}
 {"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2027-01-01T13:21:12Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T13:21:31Z"}
+{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2027-01-01T13:21:31Z"}

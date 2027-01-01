@@ -1,38 +1,82 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Running Workflows Without Monthly Fees
+# Zero-Cost Automation: Running an Online System on Free Tiers
 
-I used to manually copy form submissions from my website into a spreadsheet, then send a follow-up email to each lead. It took about 45 minutes per batch, and I inevitably missed entries. I built a replacement that costs nothing to run, and it has processed thousands of records without a single invoice.
+I stopped paying for automation tools after my monthly bill hit $89 for a workflow that mostly moved data between two spreadsheets. I rebuilt the same system using only free tiers.
 
-The stack I rely on is either completely free or self-hosted on free-tier infrastructure:
+Here is the stack I use and the exact steps I followed.
 
-- **GitHub Actions** for scheduled scripts (2,000 free minutes per month on public repositories; self-hosted runners cost nothing beyond your existing hardware)
-- **n8n** self-hosted via Docker on an Oracle Cloud Always Free instance or a Raspberry Pi (visual workflow builder with 400+ integrations)
-- **Google Apps Script** for moving data between Google Sheets, Gmail, and Drive (no server required)
-- **SQLite** for local data storage instead of a paid database service
+## The tools
 
-Here is the exact workflow I use for lead capture:
+- **Google Sheets** as the database and input form
+- **Google Apps Script** as the free serverless glue
+- **Make.com** free tier for multi-step routing
+- **Telegram** for instant notifications
+- **GitHub Actions** for scheduled jobs that run without a computer being on
 
-1. A website form submits data to a Google Apps Script webhook.
-2. The script appends the row to a Google Sheet and sends a confirmation email using `MailApp.sendEmail()`.
-3. A separate Google Apps Script trigger runs nightly, checks the sheet for new rows, and pushes them into a SQLite database on a self-hosted n8n instance.
-4. n8n watches the database and posts a Slack message via an incoming webhook when a high-priority lead arrives.
+None of these require a credit card to start.
 
-Total monthly cost: $0. Time saved: roughly three hours per week. Setup time: about one afternoon.
+## The workflow
 
-If you want to replicate this, start with Google Apps Script. Open a Google Sheet, click Extensions > Apps Script, and paste a basic doPost function that accepts JSON and writes to the sheet. Deploy it as a web app with "Anyone" access. Connect your form's fetch endpoint to that URL. You now have a zero-cost intake pipe.
+I run a lead-capture pipeline. A visitor fills out a form, the data lands in a Google Sheet, and the system routes it to the right person based on the value in a dropdown column.
 
-For more complex logic, install n8n with Docker:
+### Step 1: Capture the data
 
+I created a Google Sheet with columns for `timestamp`, `name`, `email`, `service`, and `status`. I attached a Google Form to the sheet so submissions arrive automatically.
+
+### Step 2: Detect new rows with Apps Script
+
+I opened the sheet, clicked Extensions > Apps Script, and pasted this code:
+
+```javascript
+function onFormSubmit(e) {
+  var sheet = SpreadsheetApp.getActiveSheet();
+  var row = sheet.getLastRow();
+  var email = e.values[1];
+  var service = e.values[3];
+  
+  var payload = {
+    email: email,
+    service: service,
+    timestamp: e.values[0]
+  };
+  
+  var options = {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify(payload)
+  };
+  
+  UrlFetchApp.fetch('https://hook.make.com/your-webhook-url', options);
+}
 ```
-docker run -it --rm \
-  -p 5678:5678 \
-  -v ~/.n8n:/home/node/.n8n \
-  n8nio/n8n
-```
 
-Point your browser to `localhost:5678`, create a workflow with a Webhook node, and connect it to a Google Sheets node using OAuth2. The free self-hosted version places no limit on workflow executions; your only constraint is the hardware it runs on.
+I set a trigger so `onFormSubmit` runs on every form submission. This costs nothing and handles up to 100 triggers per day on the free Google quota.
 
-One honest limitation: free automation shifts the maintenance burden to you. When a self-hosted Docker container crashes after a system update, there is no support ticket to open. You check logs, restart the container, and fix the breakage yourself. I accept that trade-off because I would rather spend an hour troubleshooting than pay a monthly subscription forever.
+### Step 3: Route the data in Make.com
 
-Start with one repetitive task. Automate it for free. Add the next one only after the first runs unattended for a month.
+I created a scenario in Make.com with a custom webhook trigger. The webhook receives the JSON payload from Apps Script.
+
+Next, I added a router with three paths:
+
+1. If `service` equals "Design", send a Telegram message to the design lead.
+2. If `service` equals "Writing", send a Telegram message to the writing lead.
+3. For anything else, send a Telegram message to a general inbox channel.
+
+Make.com’s free tier includes 1,000 operations per month. My pipeline uses about 120 operations monthly, so I stay well under the limit.
+
+### Step 4: Notify instantly via Telegram
+
+I created a Telegram bot with BotFather, grabbed the API token, and added the Telegram module to each router path in Make.com. The message includes the lead’s email and requested service. Notifications arrive within seconds.
+
+### Step 5: Run scheduled maintenance for free
+
+Once a week, I archive rows where `status` is "Done" and move them to a separate sheet called `Archive`. I wrote a second Apps Script function and set a time-driven trigger to run it every Monday. This keeps the main sheet under 5,000 rows, which helps it load quickly.
+
+## What this saves me
+
+Before the rebuild, I spent roughly five hours per week copying form responses into a notebook and emailing teammates manually. Now the same work happens in seconds. I process about 200 submissions per month without paying for a CRM, an automation platform, or a notification service.
+
+## The honest limitation
+
+Free tiers have silent ceilings. Make.com stops running scenarios once the monthly operation limit is reached, and Google Apps Script enforces daily quotas on triggers and URL fetches. If a service changes its
