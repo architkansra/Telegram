@@ -2,62 +2,50 @@
 
 # How I Freelance Using AI Agents
 
-I started outsourcing parts of my freelance work to AI agents after I spent an entire Saturday reconciling client feedback across three spreadsheets. It was billable work, but it felt like data entry. Now I run a small fleet of agents that handle intake, first drafts, and quality checks before I ever open a document.
+The first client project I delegated to an agent was a competitor research job. I used to spend an entire afternoon clicking through websites, copying pricing tables, and formatting a spreadsheet. Now I give the agent a list of URLs and a schema, and it returns a cleaned CSV before I finish my coffee.
 
-Here is how I set it up.
+I do not sell "AI services." I sell outcomes. The agent is just part of how I produce them faster than I could manually, which means I can charge flat rates instead of hourly rates without cutting my effective pay.
 
-## The stack I actually use
+## What I mean by an agent
 
-I do not build everything from scratch. My agent stack runs on:
+To me, an agent is a script that decides its own steps. It is not a single chat prompt. It is a loop: the model proposes an action, a tool executes it, the result feeds back into the model, and the model decides whether to continue or stop.
 
-*   **LangGraph** for orchestrating multi-step workflows
-*   **Supabase** for storing client briefs, agent memory, and thread history
-*   **n8n** for triggering agents when a new form submission hits my website
-*   **Anthropic Claude via API** as the model behind most agents
-*   **GitHub** for version-controlling prompts and agent configurations
+I build mine with CrewAI and LangChain, orchestrated through n8n for scheduling and webhooks. For browser-based tasks I use Apify or Browserbase depending on whether the target site blocks headless traffic. All of it talks to OpenAI or Anthropic over API. My total stack costs under fifty dollars a month in subscriptions plus token usage.
 
-My monthly infrastructure cost stays under $60. The biggest variable is token usage, which I track per client so I can bake it into my pricing.
+## A concrete workflow: lead enrichment
 
-## The three agents I run
+One repeatable freelance gig I run is B2B lead enrichment. A client gives me a list of 500 company domains. They want each domain's industry, estimated employee count, and a contact email for the marketing lead.
 
-### 1. Intake agent
+Here is the agent flow I built for it:
 
-When a client fills out my project brief, an agent parses the submission and extracts:
+1. **Input:** A CSV of domains uploaded to a n8n webhook.
+2. **Research agent:** For each domain, the agent searches the company website and LinkedIn, then extracts industry and headcount using a fixed JSON schema.
+3. **Contact agent:** A second agent searches for the marketing lead's name and attempts to verify an email pattern using public pages.
+4. **Validation gate:** If confidence is below 80 percent, the row is flagged for manual review instead of being written to the output.
+5. **Output:** A cleaned CSV delivered to the client, plus a log of flagged rows.
 
-*   Deliverables
-*   Deadline
-*   Tone and style constraints
-*   Budget ceiling
+The full run takes about twenty minutes. Token cost is roughly forty cents per 100 domains. I charge a flat $700 per job. The client gets delivery in hours instead of days, and I keep the margin.
 
-It writes a structured project spec and saves it to Supabase. If anything is missing, it sends an automated follow-up email asking for clarification. This step used to take me 30 to 45 minutes per client. Now it takes about two minutes of my review time.
+## How I price agent work
 
-### 2. Drafting agent
+I never charge by the hour when an agent is doing the heavy lifting. Hourly billing penalizes efficiency. Instead I price by project complexity and delivery speed.
 
-Once I approve the spec, a second agent pulls relevant context from my Supabase knowledge base—previous style guides, brand voice examples, and past work—and produces a first draft. I give it strict boundaries: output length, format, and which claims require citations.
+- Simple data enrichment: $500–$900 flat.
+- Multi-step research with validation: $1,200–$2,000 flat.
+- Custom agent build plus handoff documentation: $2,500 and up.
 
-For a standard 1,200-word article, the drafting agent costs roughly $0.12 to $0.18 in tokens and produces a draft in under three minutes. I still write the final version myself, but starting from a structured draft cuts my production time by about 40 percent.
+I include one revision round. After that, changes are billed as a new project. This keeps scope creep from eating the automation margin.
 
-### 3. QA agent
+## One honest limitation
 
-Before I send anything to a client, a third agent checks the draft against the original spec. It flags:
+Agents are not autonomous employees. They hallucinate, get stuck in loops, and sometimes misread a page layout. I never let an agent send a final deliverable directly to a client. Every output passes through a human review gate. The trade-off is that I gain speed but lose true hands-off execution. I still have to babysit the loop, especially on the first run of a new task.
 
-*   Missing sections
-*   Inconsistent terminology
-*   Unverified claims
-*   Tone mismatches
+## Getting started
 
-It returns a checklist with line references. I fix what it catches, then do one final human pass.
+If you want to freelance this way, start small:
 
-## How I price it
-
-I bill clients per project, not per hour, so efficiency goes straight to my effective rate. Before using agents, I charged $90 per hour and often worked 20 hours on a project that now takes me 12. My effective rate moved from roughly $90 per hour to about $150 per hour because the agent handles the repetitive layers.
-
-I do not charge clients extra for agent usage. I treat it as my overhead, the same way I treat my laptop or software subscriptions. If a client asks, I explain that agents handle the first draft and I handle the strategy, editing, and accountability.
-
-## My honest limitation
-
-Agents are mediocre at novelty. They excel at patterns I have seen before, but they struggle when a client wants a genuinely new voice, a controversial take, or work in a regulated industry where a single wrong sentence creates liability. I spend about 25 percent of my project time correcting or rewriting agent output. If I tried to remove myself from the process entirely, quality would drop and clients would notice.
-
-## What I would do differently if I started over
-
-I would begin with one agent, not three. My first attempt was a monolithic agent that tried to intake, draft, and review in one pass. It
+1. Pick one repetitive task you already bill for manually.
+2. Record the exact steps you take, including where you make judgment calls.
+3. Build an agent that handles only the mechanical parts—searching, scraping, formatting—and flags the judgment calls to you.
+4. Run it on five real inputs and compare the output to your manual work.
+5. Quote the next client
