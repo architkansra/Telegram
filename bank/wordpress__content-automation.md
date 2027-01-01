@@ -1,49 +1,35 @@
 # Content automation
 
-# How I Automate Content Production Without Losing Quality
+# How I Automate Content for My Niche Sites
 
-I used to spend Sunday nights copying drafts from Google Docs into WordPress, formatting headlines, and scheduling posts one by one. It was tedious, and it meant I was editing when I should have been planning. I built a content automation system to remove the manual labor while keeping a human editor in the loop.
+I publish 12 articles a week across three niche sites and spend about four hours a week touching the keyboard. The rest runs on a pipeline I built and rarely adjust. Here is the exact setup, the tools I pay for, and the one trade-off I accept every time I hit publish.
 
-Here is the exact setup I use, the tools I rely on, and the trade-off I accept.
+## The stack
 
-## The stack I run
+- **Airtable**: holds the content backlog. Each record has fields for keyword, target word count, status, draft link, and publish date.
+- **Make**: watches the Airtable base and moves content between apps when a status changes.
+- **OpenAI API**: generates the first draft based on a prompt template I saved in a Google Doc.
+- **WordPress**: receives the final draft via the REST API and schedules it.
+- **Canva**: creates the featured image from a template, pulled through Make.
 
-I use five core pieces of software:
+Total monthly tool cost runs about $90. API usage for writing averages $0.03 per article.
 
-1. **Google Sheets** as the content database. Each row is one article. Columns track the topic, target keyword, outline status, draft status, and final review status.
-2. **Make** (a no-code automation platform) as the connector between apps. You can use Zapier if you prefer; the logic is the same.
-3. **An AI writing assistant** for first drafts. I paste the outline into the tool, set a tone constraint, and generate a rough draft of roughly 800 to 1,200 words.
-4. **Grammarly** for a first-pass grammar and readability check.
-5. **WordPress** as the publishing endpoint, using the REST API to push posts directly from Make.
+## The workflow, step by step
 
-## My weekly workflow
+1. **Queue the idea.** I drop a keyword into Airtable and set the status to "Approved." I do not write the article myself at this stage.
+2. **Trigger the draft.** Make detects the status change, pulls the keyword and word count target, and sends them to the OpenAI API with my prompt template. The template asks for an H2 outline, 1,200 words, no fluff intro, and a specific tone.
+3. **Review in a doc.** The API response lands in a Google Doc linked to the Airtable record. I open it and edit for 15 to 20 minutes. I cut repetitive phrases, add one real example from my own testing, and rewrite the conclusion so it does not sound like a summary.
+4. **Generate the image.** Make sends the article title to Canva, which outputs a 1200 x 630 featured image using my brand template.
+5. **Publish to WordPress.** Make pushes the edited text and image to WordPress as a draft post. I log in once a week, glance at the queue, and schedule everything for the next seven days.
 
-I produce eight articles per month across three sites. The entire system runs on a repeatable loop.
-
-**Step 1: Log the idea**
-I add a row to the Google Sheet with the topic and target keyword. I do not write the full article yet. I only capture the working title and the primary search intent.
-
-**Step 2: Build the outline**
-I open the row and write a five-point outline in a notes column. Each point is a subheading I want the draft to cover. I include one internal link target and one external source URL per article.
-
-**Step 3: Generate the draft**
-I send the outline to the AI writing assistant with this instruction: "Write a 1,000-word article based on this outline. Use a direct, practitioner tone. Include the internal link and external source where they fit naturally." I copy the output into a Google Doc.
-
-**Step 4: Human edit**
-I read the draft aloud and make three specific checks:
-- Does the introduction state the problem in the first two sentences?
-- Are there at least two short paragraphs under each subheading?
-- Did the AI invent any statistics or links? I delete anything I cannot verify.
-
-This edit takes me twenty minutes per article.
-
-**Step 5: Push to WordPress**
-When the status in Google Sheets changes to "Ready," Make triggers. It pulls the title, body text, and featured image URL from the sheet and creates a new post in WordPress as a draft. I log into WordPress, set the category and tags, and hit publish.
-
-## What this saves me
-
-Before automation, producing eight articles took me roughly six hours of copying, pasting, and formatting. Now I spend about ninety minutes on oversight and editing for the same volume. The writing still takes time, but the mechanical work is gone.
+From approved keyword to scheduled post takes about 45 minutes of machine time and 20 minutes of my time.
 
 ## The honest limitation
 
-Automation amplifies whatever you feed it. If my outline is weak or my keyword research is off, the system publishes mediocre articles faster than I could by hand. I still have to do the thinking up front; the tools only handle the execution.
+Automated drafts are structurally sound but thin on original insight. If I publish them untouched, the site earns traffic for a few weeks and then flatlines because readers bounce. The trade-off is that I must spend roughly 20 minutes per article injecting personal experience and tightening the voice, or the automation produces content that ranks but does not convert. I treat the machine as a first-draft writer, not a replacement for editorial judgment.
+
+## What I would do differently if starting over
+
+I would begin with one site and one keyword category instead of three sites at once. The automation breaks when the prompt template is vague, and debugging three simultaneous workflows is harder than debugging one. I would also set a hard rule: no article goes live without at least one sentence that could not have been written by a model trained on public data.
+
+Content automation works when you use it to remove the blank page, not to remove the publisher.
