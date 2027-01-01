@@ -1,31 +1,74 @@
 # Automation merch quote
 
-# Automating Quote Merch for Pinterest Traffic
+# Automating Merch Quote Pins for Pinterest
 
-I run a print-on-demand shop that sells quote-based merchandise, and Pinterest is my primary traffic source. Instead of designing every pin by hand, I built a repeatable system that turns a single quote into a product listing and a batch of Pinterest pins in under an hour.
+I stopped designing each Pinterest pin by hand after I spent three hours making ten quote graphics that earned one sale. Now I run a repeatable system that turns a list of quotes into a month of Pinterest pins, each linked to a merchandise product, in under an hour.
 
-Here is how the automation works, step by step.
+Here is the exact setup I use.
 
-## 1. Pull quotes from a curated list
+## The tools
 
-I keep a Google Sheet with quote categories—fitness, stoicism, parenting, side hustles—and about 200 pre-verified public-domain or original quotes. Each row has the quote text, attribution, and category tag. I do not scrape random quote sites; copyright risk is too high for physical merch.
+- **Google Sheets**: holds the quote, author, niche, and product link
+- **Canva Pro**: holds the base templates and runs Bulk Create
+- **Printful**: fulfills the merchandise (t-shirts, mugs, posters)
+- **Tailwind**: schedules pins to Pinterest boards
 
-## 2. Generate designs in bulk
+Total monthly cost for this stack sits around $30, depending on plan changes.
 
-I use Canva’s Bulk Create feature. I set up a master template at 4500 by 5400 pixels for product mockups and a separate 1000 by 1500 pixel template for Pinterest pins. I connect the Google Sheet, map the quote column to the text element, and generate twenty design variations at once. I use two font pairings maximum per batch so the shop stays visually consistent.
+## Step 1: Build the quote sheet
 
-## 3. Push to print-on-demand
+I keep one Google Sheet with six columns:
 
-I export the product mockups as PNGs and upload them to Printful. Each listing gets a title built from the quote category plus the word “quote,” such as “Stoic Quote T-Shirt.” I price items at roughly double the base cost. A $24 t-shirt with a $12 base cost leaves $12 gross profit before platform fees.
+1. Quote text
+2. Author or source
+3. Niche tag (fitness, writing, parenting, etc.)
+4. Printful product URL
+5. Pin title
+6. Pin description
 
-## 4. Schedule Pinterest pins
+I aim for 30 rows per batch. That gives me one pin per day for a month, spread across three to five niches. I never use quotes still under copyright protection; I stick to public domain text or original short phrases I write myself.
 
-I upload the vertical pin designs to Pinterest using the native scheduler. I publish three pins per product across three different boards, spaced four days apart. Each pin links directly to the product page. I write descriptions that include the quote theme and the product type, not hashtag stuffing.
+## Step 2: Create five base templates
 
-## 5. Track what repeats
+In Canva, I design five vertical templates sized 1000 x 1500 pixels. Each template has:
 
-I review the Pinterest analytics dashboard once every two weeks. I look at outbound clicks and saves per pin. When a quote category hits twenty saves on a pin, I create five more products in that same theme using the same bulk workflow.
+- A background color or texture
+- One font for the quote
+- One smaller font for the attribution
+- A placeholder box where the product link will live in the description, not the image
+
+I keep the designs simple. Pinterest users save pins that are easy to read on a phone screen, so high contrast and large text outperform cluttered layouts.
+
+## Step 3: Bulk generate the images
+
+Using Canva Pro’s Bulk Create feature, I upload the Google Sheet as a CSV. Canva maps the quote column to the quote text box and the author column to the attribution box. One click generates 30 finished images. I download them as a ZIP folder.
+
+This is where the time saving happens. Without bulk generation, 30 pins would take me roughly six hours. With it, the same 30 images take about twenty minutes.
+
+## Step 4: Add product links and descriptions
+
+I do not put the purchase link inside the image. Pinterest descriptions carry the clickable intent. For every pin, I write a two-sentence description:
+
+- Sentence one: why the quote matters
+- Sentence two: where to buy the matching merch
+
+Example:
+
+> “Discipline is the bridge between goals and accomplishment.”  
+> Wear this reminder on a cotton tee. Shop the design via the link.
+
+I paste the Printful product URL into the pin’s destination link field so pinners land directly on the product page.
+
+## Step 5: Schedule to Pinterest
+
+I upload the 30 images to Tailwind and assign them to relevant boards. I space them across the month at a rate of one pin per day, mixing niches so no single board gets flooded with the same style.
+
+I use board names that match the niche tags from my spreadsheet. A fitness quote goes to a fitness board; a writing quote goes to a writer’s board. Pinterest search rewards topical consistency.
 
 ## The honest limitation
 
-The upfront setup takes time. I spent roughly fifteen hours building the templates, quote sheet, and Printful connection before the first automated batch went live. The system only saves time after you have run at least three batches; until then, it is slower than designing one pin manually.
+Automation makes the images fast, but it does not make them unique. If fifty other sellers use the same Canva template and the same public domain quote, the pins start to look identical. I mitigate this by changing backgrounds, fonts, and color palettes every quarter, but the trade-off is real: speed costs originality unless I manually customize the top-performing designs after the data comes in.
+
+## What to track
+
+After the pins are live
