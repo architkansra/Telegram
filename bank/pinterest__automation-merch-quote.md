@@ -1,53 +1,39 @@
 # Automation merch quote
 
-# How I Automate Quote Merch Designs for Pinterest
+# Automating Quote Merchandise: My Pinterest-to-Print Setup
 
-I started automating quote merch after I spent three weekends designing pins by hand and selling almost nothing. The bottleneck was not the ideas; it was the production. I needed a system that could turn a list of phrases into print-ready products and Pinterest assets without rebuilding everything from scratch each time.
+I sell quote-based t-shirts and mugs through a print-on-demand shop. Pinterest sends most of the traffic. I do not design every pin by hand anymore.
 
-Here is the exact workflow I use, with the tools and numbers I track.
+Here is the system I run, with the exact tools and numbers I use.
 
-## 1. Build a quote bank before you open a design file
+## Step 1: Build a quote library
 
-I keep a spreadsheet with three columns: quote text, attribution status, and niche. I aim for 100 quotes per niche before I start designing. I source from public domain texts, original copy I write myself, or phrases I license. I never pull random quotes from social media and assume they are free to use.
+I keep a spreadsheet of 200 short quotes. Each one is under ten words. Half are public domain; half are original lines I wrote. I sort them by theme—stoicism, gardening, coding, coffee—so I can batch designs by niche instead of guessing what might sell.
 
-Each niche gets its own folder. Examples I have run include gardening, shift work, and home office setups. I limit each batch to two font pairings and one color palette so the whole collection looks like a brand instead of a scrapbook.
+## Step 2: Design one master template
 
-## 2. Set up one master template
+I use Canva Pro. I built a single master template at 1000 x 1500 pixels, which is the standard vertical Pinterest pin ratio. The layout never changes: a background photo on the bottom half, the quote in large centered text on top, and a small brand mark in the corner.
 
-I design in Canva using a single master template sized at 4500 by 5400 pixels. That covers the largest print-on-demand product I sell, usually a unisex tee or a tote bag. I set up:
+To make a new pin, I duplicate the template, paste in a quote, swap the background photo, and export a PNG. It takes about four minutes per design once the template is set.
 
-- One text box for the quote, locked to a specific font and size range
-- One background layer that can be swapped in seconds
-- One small logo or signature mark in the corner
+## Step 3: Connect design to product
 
-I duplicate this file 50 times at a time. Each duplicate gets one quote from the spreadsheet. I export the finished designs as transparent PNGs at 300 DPI.
+I use Printful as my print-on-demand provider. I upload the same PNG to their mockup generator and place it on a unisex cotton tee and an 11-ounce ceramic mug.
 
-## 3. Create Pinterest pins from the same files
+My retail prices are usually $24.99 for the shirt and $17.99 for the mug. After Printful’s base cost and shipping, I keep roughly $7.50 per shirt and $5.00 per mug. I do not hold inventory, and I do not ship anything.
 
-For Pinterest, I do not redesign from scratch. I take the same 4500 by 5400 design and crop it to three standard sizes:
+## Step 4: List and automate fulfillment
 
-- Standard pin: 1000 by 1500 pixels
-- Long pin: 1000 by 2100 pixels
-- Square pin: 1000 by 1000 pixels
+I list each design on Etsy and connect the shop to Printful. When a customer buys, the order flows to Printful automatically. They print, pack, and ship. My only manual task is replying to customer messages, which happens a few times per week.
 
-I add a short headline above the design in the pin image itself, usually three to five words that restate the quote’s benefit. I keep the file under 10 megabytes so it uploads quickly.
+## Step 5: Pin on a schedule
 
-I make three pins per product. One shows the product mockup flat. One shows the quote text large over a lifestyle background. One is a close-up of the fabric or material texture.
+I create ten pins per month in one sitting. Each pin links directly to the Etsy listing for that specific design. I schedule them through Tailwind so they spread out across the month instead of posting all at once.
 
-## 4. Connect the store to Pinterest
+I pin the same design to two boards: a niche board (for example, “Coffee Lover Gifts”) and a general shop board. Pinterest surfaces pins slowly, so I expect traffic to start building after a few weeks rather than immediately.
 
-I use Printful or Printify for fulfillment and connect the store to Etsy or Shopify. When a new product publishes, I manually create the matching Pinterest pin and link it directly to the product page. I do not rely on auto-import because the auto-generated pin usually pulls the wrong crop and the wrong description.
+## The honest limitation
 
-I write each pin description as one sentence that includes the niche and the product type, followed by two or three relevant keywords. I do not stuff hashtags.
+Margins are thin. Because I do not hold inventory or handle shipping, I pay a premium to the print provider. If I sold the same design as a bulk order and shipped it myself, my profit per unit would be roughly double. I trade higher margins for zero inventory risk and no packing time.
 
-## 5. Schedule in batches
-
-I upload pins to Tailwind and schedule them at intervals. I space pins for the same product at least seven days apart. I schedule no more than 15 pins per day per board. I use five to seven boards per niche, mixing product pins with quote-only inspiration pins.
-
-## Honest limitation
-
-Automation speeds up production, but it does not fix bad quote selection. If the phrase does not connect with a specific buyer identity, no amount of pin scheduling will move inventory. I have deleted entire batches of 50 designs because the quotes were too generic. The upfront time spent researching niches and testing quote language is still unavoidable.
-
-## The checklist I run before publishing
-
-- Quote checked
+If you want to copy this, start with five quotes and five designs. See which Pinterest board gets saves before you scale to twenty or fifty.
