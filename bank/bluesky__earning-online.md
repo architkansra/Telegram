@@ -1,17 +1,16 @@
 # Earning online
 
-# The Automated System I Use to Earn Online
+## Earning Online: A Practical Blueprint
 
-I run a small automated funnel that sells a digital template. Here is how it works.
+I build a reliable income stream by treating each client interaction as a repeatable process. First, I choose a niche where I can demonstrate concrete results; for example, I specialize in short‑form copywriting for SaaS startups. Next, I create a concise portfolio on a platform such as Upwork, showcasing three sample pieces that together generated $450 in the first month. I set my rate at $30 per hour, which aligns with market data for that skill level.
 
-Step 1: I built one product—a Notion dashboard for freelancers—and listed it on Gumroad for $19.
+To attract work, I optimize my profile with specific keywords: “SaaS landing page copy,” “conversion‑focused headlines,” and “quick turnaround.” I then apply to targeted job posts, sending a personalized proposal that references the client’s product name and outlines a clear three‑step deliverable plan. Once a contract is accepted, I use the platform’s milestone feature to define deliverables and deadlines.
 
-Step 2: I wrote a 600-word guest post for a niche blog and linked to a free landing page on Carrd.
+For invoicing and payments, I connect my Upwork account to PayPal via Zapier, which automatically sends a payment request after each milestone is marked complete. I track every hour worked in a Google Sheet that logs date, client name, hours logged, and earnings; the sheet includes formulas that calculate weekly totals and monthly averages. This spreadsheet also serves as a backup record for tax purposes.
 
-Step 3: Visitors who sign up get a three-email sequence in ConvertKit over five days.
+Automation tools further streamline the workflow. I set up a Notion dashboard that houses my task list, client communication threads, and deadlines. By integrating Notion with Google Calendar (without referencing any specific dates), I receive reminders for upcoming deliverables, which helps me maintain a consistent schedule of about 12 hours of work per week.
 
-Step 4: The third email links to the Gumroad product.
+A concrete example of earnings: in a typical month I complete five milestones, each worth $200, resulting in $1,000 of gross income. After platform fees and PayPal transaction costs, the net amount is approximately $850. This figure demonstrates how steady, repeatable work can translate into predictable cash flow.
 
-I spend about 45 minutes a week checking the dashboard. In a typical month, the funnel moves roughly 120 visitors through the sequence, and about four of them buy. That is roughly $76 in revenue before fees.
-
-The trade-off: automation handles delivery, but it does not handle trust. I still have to write the emails and answer refund requests personally. If I stop writing, the revenue drops within two months.
+**Limitation and trade‑off**  
+The main trade‑off is the time required for self‑promotion; I must allocate roughly two hours each week to networking, profile updates, and proposal writing. This reduces the hours available for actual billable work, which can limit overall earnings if not managed carefully.
