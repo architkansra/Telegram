@@ -1,10 +1,3 @@
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2027-01-01T05:46:46Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T05:46:52Z"}
-{"type": "skill_discovery", "id": "clip_team", "work": "clip_team", "detail": "recovering-from-errors https://skills.sh/oxbshw/watch-skill/recovering-from-errors; ytdlp-ops https://skills.sh/0xdarkmatter/claude-mods/ytdlp-ops; yt-dlp-troubleshooting https://skills.sh/franciscobm", "ts": "2027-01-01T05:52:01Z"}
-{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2027-01-01T05:54:43Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Honest errors or fraud? AI audits of scientific papers raise host of questions", "ts": "2027-01-01T05:54:43Z"}
-{"type": "post_retry", "id": "article", "work": "article", "detail": "attempt 1/3: Published to architkansra/Telegram:articles/2027-01-01-honest-errors-or-fraud-ai-audits-of-scientifi", "ts": "2027-01-01T05:54:44Z"}
-{"type": "post_retry", "id": "article", "work": "article", "detail": "attempt 2/3: Published to architkansra/Telegram:articles/2027-01-01-honest-errors-or-fraud-ai-audits-of-scientifi", "ts": "2027-01-01T05:54:50Z"}
 {"type": "message", "id": "270101-055502-c994", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Publish article: Honest errors or fraud? AI audits of scientific papers raise host of ", "ok": true, "detail": "", "ts": "2027-01-01T05:55:02Z"}
 {"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): RSS is the modern web at a more sensible pace", "ts": "2027-01-01T05:55:02Z"}
 {"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: प्रधानमंत्री ग्रामीण आवास योजना - 6h window, sab content works isko use karenge", "ts": "2027-01-01T05:55:02Z"}
@@ -398,3 +391,10 @@
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Passive income systems", "ts": "2027-01-01T07:47:00Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:47:18Z"}
 {"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2027-01-01T07:47:18Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:47:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:47:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1837 -> 1853 chars)", "ts": "2027-01-01T07:47:47Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: பார்டர்-கவாஸ்கர் டிராபி) - post BLOCK", "ts": "2027-01-01T07:47:47Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): பார்டர்-கவாஸ்கர் டிராபி", "ts": "2027-01-01T07:47:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-01T07:47:59Z"}
+{"type": "survival_bake", "id": "wordpress", "work": "wordpress", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy", "ts": "2027-01-01T07:47:59Z"}
