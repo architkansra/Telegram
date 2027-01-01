@@ -83,12 +83,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Selling AI-generated motto and tagline packs for small brands after the Sanjay D",
-    "until": 1798783199.2297103,
+    "until": 0,
     "started_by": "wordpress",
     "used_by": [
       "wordpress",
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -150,7 +151,8 @@
     "building-a-300-mo-micro-saas-with-claude-code-and-zero-emplo": 1798760866.6766267,
     "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953,
     "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725,
-    "new-year-apos-s-day-traditions": 1798763733.8426156
+    "new-year-apos-s-day-traditions": 1798763733.8426156,
+    "selling-ai-generated-motto-and-tagline-packs-for-small-brand": 1798764070.8346097
   },
   "warmup": {
     "last_run": "2027-01-01 00:06",
