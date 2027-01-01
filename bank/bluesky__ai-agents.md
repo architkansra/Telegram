@@ -1,16 +1,17 @@
 # AI agents
 
-# I Let AI Agents Run Parts of My Online-Earning System
+# I built three AI agents to handle my online earnings
 
-I use AI agents to handle the repetitive parts of my online-earning setup: scraping lead lists, drafting outreach messages, and logging results into a spreadsheet. My stack connects a browser automation tool to a language model through a workflow builder. I give the agent a fixed budget of $2 per task and a hard stop after three failed attempts.
+I used to spend four hours every week logging into affiliate dashboards, copying conversion data, and formatting invoices. Now I let AI agents do it.
 
-Here is the step pattern I follow:
+Here is my stack: n8n for workflow orchestration, a headless browser agent to log into dashboards, and a small language model script that extracts earnings totals and drops them into a Google Sheet.
 
-1. Pick one repeatable task with clear inputs and outputs.
-2. Give the agent read-only access to the data sources it needs.
-3. Set a dollar limit and a retry cap before it starts.
-4. Spot-check the first ten outputs before scaling.
+The setup took one weekend. Agent one checks three affiliate networks on a fixed schedule. Agent two compares the totals against my spreadsheet and flags anything off by more than 5 percent. Agent three drafts a payment request email to my accountant when thresholds are met.
 
-The trade-off is real: agents save me roughly five hours a week, but they occasionally misread a page layout and send malformed data downstream. I never connect an agent directly to a payment account or a primary email inbox without a manual approval step.
+The agents caught a $420 discrepancy I would have missed. That covered the API costs for several cycles.
 
-This is not fully autonomous income. It is supervised automation, and the supervision is the part that takes time.
+The trade-off: when a dashboard changes its login flow or adds a new CAPTCHA, the agent breaks. I spend about 30 minutes fixing it, and during that window I pull the data manually.
+
+I do not let agents move money. They only read, compare, and draft. I click send.
+
+That boundary is what keeps the system running without waking up to an empty account.
