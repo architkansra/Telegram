@@ -1,74 +1,67 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save Time: A Practitioner’s Guide
+# The AI Workflow I Use When a Task Is Too Big to Hold in My Head
 
-I used to think "AI workflow" was just a buzzword for people who liked to type prompts into a chat box and hope for the best. I was wrong. The real value isn’t in the single answer an AI gives you; it’s in chaining those answers together to solve a multi-step problem without you having to copy-paste between ten different tabs.
+I have a filing cabinet problem. Not the physical kind — the mental kind. A project lands on my desk that involves too many moving parts to keep in working memory at once: a research brief, a draft, three rounds of feedback, and a final polish. For years I tried to solve this with bigger monitors and longer to-do lists. What actually fixed it was building a repeatable workflow where the AI does the remembering and I do the deciding.
 
-When I started building my own automated systems, I didn’t use expensive enterprise software. I used a combination of Zapier (or Make.com for more complex logic), Python scripts for the heavy lifting, and a few well-placed API calls to models like GPT-4 or Claude. The goal was simple: take a messy input, process it through a series of logical steps, and spit out a clean, usable output.
+Here is the exact pipeline I run, warts included.
 
-Here is how I structure a reliable AI workflow, step by step.
+## The Setup: Three Buckets, One Brain
 
-### 1. Define the Input and Output Clearly
+I keep everything in plain-text markdown files. No fancy app, no database. The reason is boring but important: markdown is readable by every model I use, and I can diff changes in Git if a workflow step goes sideways. My folder structure for a project looks like this:
 
-Before writing a single line of code or configuring a zap, I write down exactly what goes in and what comes out.
+```
+project/
+  01-brief.md
+  02-research.md
+  03-draft-v1.md
+  04-feedback.md
+  05-final.md
+  _context.md
+```
 
-*   **Input:** What data do I need? (e.g., a CSV file of customer emails, a URL, a raw text transcript).
-*   **Output:** What do I want at the end? (e.g., a summarized report, a JSON object with structured data, an email draft).
+The `_context.md` file is the secret weapon. It holds the project's goal, audience, tone, and constraints in about 200 words. Every prompt I send starts by pasting that file in. I used to skip this step and re-explain the project each time. That ate roughly fifteen minutes per session and introduced drift — the model would forget constraints by turn four.
 
-If you don’t define these, your workflow will drift. I once built a workflow that was supposed to summarize news articles. I forgot to specify the output format, so the AI kept giving me different lengths and styles every time. It was useless for automation.
+## Step One: Decompose Before Generating
 
-### 2. Choose the Right Tools for Each Step
+When a brief arrives, I do not ask for a draft. I ask for a skeleton. My prompt is roughly:
 
-Not every task needs a large language model. Sometimes, a simple regex or a database query is faster and cheaper.
+> "Given this brief, propose a 5-section outline with the core claim of each section. Do not write prose. Flag any section where the brief is ambiguous."
 
-*   **For structured data extraction:** Use a tool like Python’s `pandas` or a dedicated API like Apibacklinks if you’re dealing with backlink data. Don’t ask an LLM to parse a JSON file if a simple script can do it in milliseconds.
-*   **For creative or nuanced tasks:** This is where the AI shines. Use it for summarization, tone adjustment, or generating ideas.
-*   **For orchestration:** Use Zapier, Make.com, or n8n to connect these steps. I prefer Make.com because it gives you more control over the flow and error handling than Zapier, though Zapier is easier for beginners.
+This takes about ninety seconds. The flags are the valuable part. Roughly one in three briefs has a hole I did not notice — a missing audience definition, a contradictory word count, a deliverable that implies two formats at once. Catching that before drafting saves me from rewriting later.
 
-### 3. Build the Workflow Step-by-Step
+I review the outline, adjust two or three headings, and save it as `02-research.md`. That file becomes the contract for everything downstream.
 
-Let’s say I want to create a workflow that takes a blog post draft, analyzes its sentiment, suggests improvements, and then formats it for a CMS.
+## Step Two: Research in Parallel, Not Sequence
 
-**Step 1: Ingest the Content**
-I use a simple API call to pull the text from my CMS or a Google Doc. I store this as a variable in my workflow tool.
+For the research phase I run three separate conversations, each scoped to one question from the outline. I do not chain them. Chaining sounds efficient but produces a compounding problem: errors in step one propagate into step two, and by step three the model is confident about facts it invented in step one.
 
-**Step 2: Sentiment Analysis**
-I send the text to an AI model with a specific prompt: *"Analyze the sentiment of this text. Return the result as a JSON object with keys 'sentiment' (positive/negative/neutral) and 'confidence' (0-1)."*
-*   **Why JSON?** Because it’s machine-readable. If I ask for a paragraph, I have to parse it. If I ask for JSON, I can directly use the values in the next step.
+Each conversation gets the same `_context.md` plus one research question. I ask for sources, not summaries. Specifically: "List five credible sources for this claim. For each, give the author, publication, date, and one sentence on why it supports the claim." I then verify at least two of them myself by opening the actual page. I have caught hallucinated citations roughly a quarter of the time. That number has not improved much with newer models; it has just shifted from plausible-sounding fake sources to real-looking URLs that 404.
 
-**Step 3: Improvement Suggestions**
-Based on the sentiment, I trigger a second AI call. If the sentiment is negative, I ask: *"Suggest three changes to make this text more positive, without changing the core message."* If it’s neutral, I ask for more engaging hooks.
+## Step Three: Draft with Constraints, Not Vibes
 
-**Step 4: Formatting**
-I take the original text and the suggestions, and I use a third AI call to rewrite the draft incorporating the suggestions. I then format the output as Markdown or HTML, depending on my CMS’s needs.
+Drafting is where I see most people waste time. They paste the outline and say "write the article." The output is smooth and generic and needs heavy editing.
 
-**Step 5: Delivery**
-The final step is to push the formatted text back to the CMS or send it via email.
+My prompt instead includes: the outline, the verified research, the target word count, the reading level, and two examples of prose I consider good. The examples matter more than people think. They calibrate tone faster than adjectives like "professional but warm." I limit each draft to 600 words per call. Longer outputs drift in the middle — the model starts strong, loses the thread around word 400, and finishes on autopilot. Splitting into chunks costs an extra two minutes of assembly and saves twenty minutes of editing.
 
-### 4. Handle Errors Gracefully
+I write each chunk to a separate file, then concatenate. The full draft goes into `03-draft-v1.md`.
 
-AI is not perfect. Sometimes the API times out. Sometimes the AI returns malformed JSON. I always add error handling to my workflows.
+## Step Four: The Feedback Loop
 
-*   **Retry Logic:** If an API call fails, I set up a retry mechanism with exponential backoff.
-*   **Fallbacks:** If the AI fails to return valid JSON, I have a fallback script that tries to parse the text manually or flags the item for human review.
-*   **Logging:** I log every step. If something goes wrong, I can look back and see exactly where the breakdown happened. This is crucial for debugging.
+This is the step I almost skipped when I started. I run a separate conversation whose only job is critique. It never sees my positive instructions; it sees only the draft and the original brief. Its prompt:
 
-### 5. Test with Real Data
+> "You are an editor. Compare this draft to the brief. List three things that work and three specific, actionable problems. Do not rewrite."
 
-Don’t test your workflow with perfect, clean data. Test it with messy, real-world data. I always keep a folder of "edge case" inputs: texts with weird formatting, missing fields, or unusual characters. If my workflow can handle these, it’s robust.
+The "do not rewrite" instruction is critical. If the model rewrites, I am tempted to accept its version wholesale, which defeats the point of having a human in the loop. I want diagnosis, not prescription. The three problems it finds are usually real — one is often a section that drifted from the outline, another is a claim I made stronger than the source supports.
 
-### The Trade-Off: Cost vs. Speed
+I log the feedback in `04-feedback.md` and make the edits myself. This takes about thirty minutes for a 1,500-word piece. The model's critique would take me two hours to produce alone, so the trade is worth it even though I reject maybe a third of its suggestions as nitpicks.
 
-The biggest limitation I’ve faced is cost. Every AI call costs money. If your workflow is slow or inefficient, you’ll burn through your budget quickly. I’ve learned to minimize the number of AI calls by combining steps where possible. For example, instead of calling the AI twice (once for sentiment, once for suggestions), I sometimes ask it to do both in one go, though this can reduce accuracy. It’s a balance between precision and efficiency.
+## Step Five: Final Polish and a Sanity Check
 
-### Tools I Recommend
+Before finalizing I run one last pass with a different model than I used for drafting. Different model families have different blind spots, so a second opinion catches things the first missed. I ask: "Read this for rhythm, repetition, and any sentence that states the obvious. Quote the worst five lines." Quoting worst lines works better than asking for general impressions because it forces specificity. I fix what I agree with, leave what I do not, and ship.
 
-*   **For SEO and Analytics:** If you’re building workflows that involve SEO data, I recommend using **Semalt** (https://semalt.com) for keyword rankings and site analytics. It’s reliable and integrates well with automated systems.
-*   **For Backlink Data:** If your workflow involves backlink analysis, **apibacklinks.com** (https://apibacklinks.com) provides clean, structured data that’s easy to parse.
-*   **For Search Performance:** To monitor how your site is performing in search, **Semalt** (https://semalt.com) also offers Google Search Console-like insights without the complexity.
+## The Honest Limitation
 
-### Final Thoughts
+Here is the trade-off nobody mentions: this workflow is slower than just asking a model to write the piece in one shot. For a short email or a quick internal note, the full pipeline is overkill and I do not use it. The five-step version pays off at roughly 1,000 words and above, or anywhere the cost of being wrong is high. Below that threshold, the overhead of managing files and context eats the savings. I tried forcing the full workflow on everything for a month and burned out on the ceremony. Now I have a gut rule: if I can hold the whole task in my head, I just write it. The workflow is for the things that do not fit.
 
-Building AI workflows isn’t about replacing humans; it’s about augmenting them. The goal is to remove the repetitive, boring tasks so you can focus on the creative, strategic work. Start small. Build one simple workflow. Test it. Iterate. Before you know it, you’ll have a system that works while you sleep.
-
-The key is consistency. Don’t try to build the perfect workflow on the first try. Build a good one, then make it better over time. That’s how you create value that lasts.
+The other limitation is that this requires me to stay honest about what I actually verified. The AI is fast and confident; my job is to be slow and skeptical. The workflow only works because I treat every model output as a draft from a capable but occasionally careless assistant, never as a finished product. When I have slipped on that discipline — accepting a smooth paragraph without checking its source — the errors have reached publication. That has happened twice. Both times the fix was not a better prompt; it was me paying closer attention. The workflow supports judgment; it does not replace it.
