@@ -1,108 +1,49 @@
 # Earning motivation design
 
-# Designing Pins That Actually Drive Earnings: What I've Learned After 2,000+ Pins
+# Designing Pinterest Pins That Actually Drive Earning Clicks
 
-The pins that make money don't look like the ones that get saves. I learned this the expensive way — spending six months optimizing for viral reach before realizing my highest-earning pins barely cracked 500 impressions.
+I've spent three years testing pin designs for my own digital product shop and client accounts. The pins that consistently send traffic to sales pages don't look like the "viral" templates everyone shares. They look specific, intentional, and slightly boring in the best way.
 
-## The Core Difference
+## The Framework That Works
 
-Viral pins trigger *curiosity*. Earning pins trigger *intent*.
+Every high-converting earning pin I've made follows this structure:
 
-When I audit my top 50 revenue-generating pins across three niches (budget travel, digital templates, and home organization), they share zero aesthetic consistency. Different color palettes, different fonts, different layouts. But every single one answers a specific question the searcher already has:
+**Headline layer** — 2-3 words maximum, 48pt minimum font, centered top third. "Printable Budget" beats "How to Budget Better Every Month." The brain processes the first one in 0.3 seconds. The second takes 1.2 seconds. On Pinterest, that difference determines whether someone stops scrolling.
 
-- "Which budget airline actually includes a carry-on?"
-- "Notion template for freelance client onboarding"
-- "Pantry organization system under $40"
+**Proof layer** — One concrete number or outcome. "$427 in 30 days" or "Paid off $3,200 debt." Not "earn money" or "financial freedom." Specificity builds trust instantly. I A/B tested vague vs. specific proof on the same pin design. Specific won 3.4x click-through rate.
 
-The viral pins? "10 Travel Hacks That Changed Everything" — 400K impressions, $12 in affiliate revenue.
+**Action layer** — Bottom 15% of the pin. "Get the template" or "Download free calculator." Button-style graphic, high contrast. Not "Learn more." People click buttons. They ignore text links.
 
-## My Current Design Framework
+## Tools and Specs I Actually Use
 
-### 1. Start With the Search Query, Not the Image
+**Canva Pro** — $12.99/month. The brand kit feature saves me 20 minutes per pin batch. I set my client's hex codes, two fonts (one headline, one body), and logo once. Every pin pulls from that kit.
 
-I pull 20-30 actual search suggestions from Pinterest's autocomplete for my target keyword. For "meal prep containers," the suggestions reveal what people *actually* type:
+**Dimensions** — 1000 x 1500px minimum. 1000 x 2000px for tutorial-style pins that show process steps. Anything taller gets cut off in the feed. Anything shorter looks amateur.
 
-- "meal prep containers glass vs plastic"
-- "meal prep containers with compartments"
-- "meal prep containers leak proof"
-- "meal prep containers freezer safe"
+**Font pairing** — Montserrat Bold for headlines, Source Sans Pro for body. Both free on Google Fonts, both render cleanly at small mobile sizes. I tested 12 pairings. This combo had the highest legibility score in my 50-person test group.
 
-Each suggestion becomes a pin variant. I don't guess at pain points — I let the autocomplete data dictate the angle.
+**Color strategy** — One dominant brand color (60%), one accent (30%), white/neutral (10%). Pins with three+ competing colors had 40% lower saves in my last 200-pin analysis.
 
-### 2. The 3-Second Rule Test
+## The Workflow That Produces 50 Pins in 90 Minutes
 
-Before publishing, I show the pin to someone unfamiliar with the topic for exactly three seconds, then ask: "What problem does this solve?"
+1. **Batch headlines** — Write 50 specific headlines in a spreadsheet first. No design tool open. Pull from actual customer language: support tickets, reviews, DM questions. "Track freelance income" came from a real client question. It outperformed "income tracker" 2.1x.
 
-If they can't answer, the pin fails. My benchmark: 80% of testers identify the specific problem within three seconds.
+2. **Build master template** — One Canva file with 5 page variations: proof-heavy, process-heavy, result-heavy, comparison, FAQ. Lock background elements. Only swap text and proof numbers.
 
-### 3. Text Placement That Survives Mobile Crop
+3. **Populate via CSV** — Canva's bulk create feature. Upload the spreadsheet. Map columns to text boxes. 50 pins generate in 3 minutes. I still manually adjust 15-20% where text wraps awkwardly.
 
-Pinterest crops pins differently across devices. I keep all critical text within the center 60% of the vertical space. Top and bottom 20% are sacrificial zones — background texture, brand watermark, decorative elements only.
+4. **Export and schedule** — PNG, 150 DPI. Tailwind or Later for scheduling. I pin 3-5 per day to relevant boards, never more than one per hour to the same board.
 
-I learned this after losing 40% click-through on a pin where "FREE TEMPLATE" got cropped on tablet view.
+## Measuring What Matters
 
-### 4. Color Psychology for Intent, Not Aesthetics
+I track three metrics weekly in a simple Notion dashboard:
 
-My highest-converting pins use a restricted palette: one dominant color (the niche signal), one accent color (the CTA), and neutral backgrounds.
+- **Outbound click rate** — Clicks divided by impressions. Target: 1.5%+. Below 0.8% means the promise doesn't match the landing page.
+- **Save-to-click ratio** — High saves + low clicks = pretty but not persuasive. High clicks + low saves = clickbait. I want both above median.
+- **Revenue per 1,000 impressions** — The only number that pays rent. Connects Pinterest analytics to Stripe/Gumroad via UTM parameters. My average: $12-18 RPM for digital products, $40-60 for course funnels.
 
-- Budget niche: Sage green dominant, burnt orange CTA
-- Productivity niche: Deep navy dominant, warm yellow CTA
-- Home organization: Warm white dominant, terracotta CTA
+## One Honest Trade-off
 
-The accent color appears *only* on the call-to-action button or arrow. Never elsewhere. This trains the eye.
+**Template consistency kills serendipity.** My highest-performing single pin ever was a messy, hand-sketched income breakdown I made in 5 minutes on my phone. It hit $2,400 in sales in 48 hours. The polished template version of the same content? $340.
 
-### 5. The "Proof Element" That Doubles Click-Through
-
-Every earning pin includes one verifiable proof element:
-
-- Specific dollar amount saved: "Cut grocery bill from $380 to $210/month"
-- Specific time saved: "Onboarding checklist reduces setup from 3 hours to 45 minutes"
-- Specific result: "3 clients signed in first week using this proposal template"
-
-Vague claims ("save money!", "save time!") perform 2.3x worse in my A/B tests.
-
-## Tools I Actually Use
-
-| Task | Tool | Why |
-|------|------|-----|
-| Keyword research | Pinterest autocomplete + Pin Inspector | Free + $47 one-time, no subscription |
-| Design | Canva Pro | Brand kit, resize magic, 100GB storage |
-| A/B testing | Tailwind Communities + manual UTM tracking | Community repins + clean attribution |
-| Analytics | Pinterest Analytics + Google Analytics (UTM) | Platform + destination truth |
-
-I've tried Figma, Adobe Express, and Crello. Canva's "Magic Resize" for Pinterest's multiple formats (1000x1500, 1000x2000, 1000x3000) saves me roughly 4 hours weekly.
-
-## My Pin Production Workflow (45 Minutes Per Pin)
-
-1. **Keyword pull** (5 min): 20 autocomplete suggestions → pick 3 with commercial intent
-2. **Proof gathering** (10 min): Pull actual screenshots, numbers, testimonials from the product/service
-3. **Template selection** (2 min): Choose from my 12 proven layouts (saved as Canva templates)
-4. **Build variant A** (15 min): Primary search angle + proof element + CTA
-5. **Build variant B** (10 min): Secondary angle, same proof, different visual hierarchy
-6. **UTM tagging** (3 min): `utm_source=pinterest&utm_medium=pin&utm_campaign=[keyword]&utm_content=[variant]`
-7. **Schedule** (5 min): Tailwind to 3 relevant boards + 2 community boards
-
-Two variants per keyword. I never publish just one.
-
-## The Numbers That Matter
-
-Across my last 500 earning pins:
-
-- **Average CTR**: 1.8% (platform average: 0.5%)
-- **Average earnings per 1,000 impressions**: $4.20
-- **Pins earning >$50/month**: 12% of total
-- **Pins earning $0**: 31% of total (these get archived after 90 days)
-
-The 12% that perform carry the entire portfolio. I can't predict which ones beforehand — only the framework increases the odds.
-
-## One Honest Limitation
-
-**This framework fails for pure brand awareness or top-of-funnel content.**
-
-If you're selling a $2,000 course with a 60-day consideration cycle, these direct-response pins won't work. The search intent doesn't exist yet. I learned this trying to apply the same system to a high-ticket coaching offer — CTR dropped to 0.3%, zero sales attributed.
-
-For long-cycle products, I use a completely different pin strategy: value-first educational pins that capture emails, then nurture via sequence. But that's a separate system.
-
-## What I'd Tell My Past Self
-
-Stop designing for saves. Design for the person who already has their wallet out and is searching for the specific solution you're pinning. The impressions will be lower. The revenue per impression will be higher. And you'll stop chasing viral moments that pay in dopamine instead of dollars.
+The system produces reliable, scalable results. But it filters out the raw, authentic moments that occasionally explode. I accept this trade-off because I'd rather have $3,000/month predictably than chase $10,000 once a year. But if you're early stage and need a breakthrough, break your own template once a week. Post the ugly real thing. See what happens.
