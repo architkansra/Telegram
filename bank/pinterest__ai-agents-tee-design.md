@@ -1,34 +1,31 @@
 # AI agents tee design
 
-# AI Agents Tee Design
+# How I Use AI Agents to Design T-Shirts for Print-on-Demand
 
-I design AI agents that generate tee‑style graphics for an automated online‑earning platform. The workflow is built around Python, PyTorch, and the HuggingFace Transformers library, and it runs on a single RTX 4090 GPU.
+I sell tee designs through print-on-demand shops, and I use AI agents to handle the production pipeline from concept to upload-ready file. Instead of drawing every graphic by hand, I set up a small agent team that generates concepts, refines prompts, cleans up backgrounds, and formats files for apparel printers. Here is the exact workflow I run, including the tools, file specs, and numbers I track.
 
-**Data preparation**  
-I collect a curated set of 5,000 vector illustrations that cover abstract patterns, typographic motifs, and illustrative icons. Each file is resized to 1024 × 1024 px and saved in PNG format. I annotate the dataset with a simple JSON schema that maps each image to a short textual prompt (e.g., “retro wave pattern with neon colors”).
+## The Agent Stack
 
-**Model selection**  
-I fine‑tune a Llama 2 7B model using LoRA adapters. The base model is loaded with `transformers.AutoModelForCausalLM.from_pretrained("meta-llama/Llama-2-7b-hf")`. LoRA reduces the trainable parameters to roughly 0.5 % of the original weight matrix, keeping memory usage manageable.
+I run the workflow through Make.com connected to the OpenAI API. The setup uses three agents in sequence:
 
-**Training hyperparameters**  
-- Batch size: 16 (limited by 24 GB GPU memory)  
-- Learning rate: 5 × 10⁻⁵  
-- Number of epochs: 10  
-- Token context length: 256 tokens per prompt  
-- Optimizer: AdamW with weight decay 0.01  
+* **Agent 1 (Concept generator):** Takes a niche keyword—such as "vintage hiking" or "minimalist astronomy"—and outputs 12 design prompts. I keep a running list of 200 evergreen niches in a Google Sheet, and the agent pulls from that list on a schedule.
+* **Agent 2 (Image generator):** Sends the prompts to Midjourney via API. I request four variations per prompt at 1024 x 1024 pixels, then upscale the strongest candidates to 4500 x 5400 pixels at 300 DPI, which is the standard print size for most direct-to-garment printers.
+* **Agent 3 (Prep agent):** Sends the selected images to Remove.bg for background stripping, then to a Photoshop action via API that converts the file to sRGB PNG with a transparent background. The agent names each file using the niche and design number so I can batch-upload them later.
 
-I monitor training with Weights & Biases, logging loss and BLEU score after each epoch. The model reaches a BLEU of 0.78 and a perplexity of 12.5 on a held‑out validation set of 500 prompts.
+I generate roughly 60 finished tee designs per week across three shops. Each design costs about $0.06 in API and processing fees.
 
-**Generation pipeline**  
-1. Encode the user’s design brief into a prompt using a small BERT‑based encoder.  
-2. Feed the prompt to the fine‑tuned Llama 2 model with temperature 0.8 and top‑p 0.9 sampling.  
-3. Decode the output token sequence and pass it to a diffusion model (Stable Diffusion 1.5) for visual rendering.  
-4. Apply a post‑processing step that rescales the output to 2048 × 2048 px and adds a transparent background.
+## Pinterest Pin Setup
 
-**Tools and scripts**  
-- `hydra` for experiment configuration  
-- `torchrun` for distributed training (single‑GPU in this case)  
-- `ffmpeg` to convert intermediate video frames into GIF previews  
+Because I also drive traffic with Pinterest, I create a design pin for every tee listing. I use a 2:3 aspect ratio (1000 x 1500 pixels), place the mockup on the left third of the pin, and add a short text overlay on the right using Canva’s brand kit. I save the pin as a PNG under 2 MB and upload it to Tailwind with three evergreen keywords pulled from the same niche sheet I use for design concepts.
 
-**One honest limitation**  
-The main trade‑off is inference speed versus model richness: larger LoRA‑enhanced models produce more nuanced designs, but they require higher GPU memory, which forces me to lower the batch size and increase generation latency. This slowdown can delay the feedback loop for designers who need rapid iteration.
+I link each pin directly to the product page, not to a blog post. I have found that pins with a clear product shot and a single line of text—such as "Camping Tee, Unisex Fit"—convert better than lifestyle collages.
+
+## One Limitation
+
+AI image generators still struggle with legible text on apparel. If a design includes a slogan or typography, I usually have to rebuild the text layer manually in Canva or Illustrator after the agent exports the graphic. I do not rely on agents for text-heavy designs unless I am prepared to fix the lettering by hand.
+
+## What I Track
+
+I keep a simple spreadsheet with these columns: niche, design ID, agent prompt, Pinterest pin URL, product listing URL, and monthly units sold. I review it monthly and pause any design that has not sold after 90 days. The agents keep generating new concepts while I prune the underperformers.
+
+This system removes the manual bottleneck of designing one tee at a time, but it still requires a human to approve the final file before it goes to print.
