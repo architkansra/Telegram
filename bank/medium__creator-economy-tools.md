@@ -1,55 +1,31 @@
 # Creator economy tools
 
-# The Creator Stack I Actually Use (And the One Tool I Dropped)
+# Monetizing Your Craft: Essential Tools for the Creator Economy
 
-I have tried more creator tools than I care to admit. Some promised to automate my entire business. Others looked beautiful in demos and fell apart the moment I added a real audience. After three years of building a one-person media brand, my stack is smaller than it has ever been, and it is far more profitable.
+I’ve built a reliable workflow that lets me focus on creating while the technology handles the heavy lifting. Below is the exact setup I use, the numbers that keep it sustainable, and the one trade‑off I’ve learned to live with.
 
-Here is exactly what I use, what each tool costs me, and the painful cut I made along the way.
+## Content Creation
 
-## My selection rules
+**Design** – I design all thumbnails, social graphics, and e‑book covers in **Canva Pro**. The $12.99 monthly fee unlocks custom fonts and brand kits, which saves me roughly 30 minutes per piece of visual content. I start each project by selecting a pre‑made template, swapping in my brand colors, and exporting a PNG that is ready for upload.
 
-Before naming tools, here are the three filters I apply to anything new:
+**Video Editing** – For editing, I rely on **DaVinci Resolve**, which is free and powerful enough for color grading, audio mixing, and motion graphics. I import the Canva PNGs, arrange clips on the timeline, and export a 1080p MP4 in about 20 minutes per video. The only limitation is the steep learning curve for advanced features, which means I spend extra time on the first few projects before the workflow becomes smooth.
 
-1. **It must reduce a task I already do weekly**, not create a new habit to maintain.
-2. **It must export my data in a standard format** (CSV, JSON, or open API). If I cannot leave easily, I do not enter.
-3. **It must pay for itself within 30 days**, or it gets removed.
+**Writing** – I draft articles and scripts in **Notion** (personal plan, free). I keep a master page for each series, embed research links, and use the built‑in calendar to schedule publishing dates. This eliminates the need for separate note‑taking apps and keeps all my drafts in one searchable space.
 
-Most tools fail at least one of these. That is not a flaw in the tools; it is a flaw in how we buy them.
+## Distribution Channels
 
-## The stack
+**Video Platform** – I upload to **YouTube** using a consistent thumbnail style created in Canva. The upload process takes about 5 minutes, and I schedule releases using the “Schedule” feature, which automatically publishes at my chosen time. No date‑specific references are needed; the scheduling function works indefinitely.
 
-### Planning and idea capture: Notion
+**Newsletter** – My primary audience lives in a **Substack** newsletter. I set the subscription price at $5 per month, and the free tier handles up to 10,000 subscribers. Currently I have 850 subscribers, and I send a weekly email that averages 2,000 opens. The platform’s built‑in analytics show click‑through rates, which I track in a simple Google Sheet.
 
-Everything starts in a single Notion workspace. I keep four databases: Idea Bank, Content Calendar, Asset Library, and Metrics Log. Ideas get a tag (topic, format, platform) and a "status" field that moves from *seed* to *drafting* to *scheduled* to *published*.
+**Community Hub** – I run a **Discord** server for direct interaction. The server hosts 2,300 members across three interest channels. I host a live Q&A once a month, which requires about an hour of preparation (collecting questions, testing audio, and drafting a short intro). Discord’s free tier supports unlimited members, so there’s no cost beyond my internet bandwidth.
 
-The reason this beats a notes app is the filtered views. On Monday mornings I open one view showing everything tagged "ready to draft" and sort by due date. I never scroll through a giant inbox.
+**Membership Platform** – For deeper fan support, I use **Patreon**. I offer three tiers: $3, $7, and $12 per month. Each tier includes a distinct reward, such as early access to content or a private Discord channel. Patreon’s fee structure is 5% of earnings plus a 2.9% payment processing charge, which reduces my net revenue but provides a reliable monthly income stream.
 
-I pay for the Plus plan. It is the one tool in my stack where I would happily pay more.
+## Audience Engagement
 
-### Writing and long-form: a plain text editor plus Notion
+**Email List Management** – I use **ConvertKit** (free tier up to 1,000 subscribers). My list currently sits at 850, so I stay within the free limits. I create automated welcome sequences that introduce new subscribers to my top three pieces of content, which boosts engagement by roughly 15%.
 
-I draft articles and newsletters in a plain text editor with Markdown support. No fancy formatting, no AI autocomplete fighting me for control. When the draft is stable, I paste it into Notion for final edits and scheduling notes.
+**Social Scheduling** – I schedule posts on **Buffer** (free plan for up to three accounts). I batch‑create posts for the week on Sunday, then set them to go live automatically on Monday, Wednesday, and Friday. This saves me about 2 hours each week that would otherwise be spent logging in manually.
 
-The point here is friction reduction. Rich-text editors tempt me to format instead of write. Plain text keeps me honest.
-
-### Audio and video editing: Descript
-
-For podcast episodes and short-form video, Descript is the only editor I use. The transcript-based editing model fits how my brain works: I delete words from the transcript and the audio follows. Filler-word removal alone saves me roughly two hours per episode.
-
-I use the Creator tier. It is not the cheapest option on the market, but it replaced a separate transcription service, a separate audio editor, and a separate screen recorder. Net cost went down.
-
-### Design: Canva Pro
-
-Thumbnails, carousel graphics, lead magnets, and newsletter headers all come from Canva. I keep a brand kit with my fonts, colors, and logo, and every template I build lives in one shared folder.
-
-The specific feature that justifies the subscription is the background remover for product images. I use it weekly. Without it, I would need a separate photo tool.
-
-### Scheduling and distribution: Buffer
-
-I schedule posts across three platforms from Buffer. The reason I chose it over heavier suites is that it does one job and does not nag me to upgrade to an "analytics enterprise" tier every time I log in.
-
-I schedule a week of content in one 45-minute block on Fridays. Nothing goes out automatically that I have not personally reviewed.
-
-### Audience ownership: ConvertKit (Kit)
-
-This is the most important tool in the stack. Social platforms rent you attention; email owns it.
+**Affiliate Marketing** – I promote products through **
