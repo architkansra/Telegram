@@ -22,7 +22,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T009 Keep and verify Telegram network, AI, publishing, and media adapters in the Python hybrid layer (offline/mocked verification; production remains gated)
 - [x] T010 Complete adapter-specific offline security and parity reviews
 - [x] T011 Run Python regression tests and Blood tests together before replacing any Python implementation
-- [ ] T012 Review the complete diff and update the existing draft pull request
+- [x] T012 Review the complete diff and update the existing draft pull request
 - [x] T013 Complete the read-only Blood HTTP/TLS/FFI security review
 - [x] T014 Obtain explicit approval for the `tls.openssl` step-by-step review/implementation path (production approval remains separate)
 - [x] T015 Add and verify the step-1 live-adapter policy gate
@@ -42,7 +42,7 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [ ] T029 Obtain separate production approval and target-environment security review
 - [x] T030 Add and verify the mocked HTTP request/response adapter contract
 - [x] T031 Implement the real Blood HTTP transport and controlled `getMe` entrypoint
-- [ ] T032 Run controlled live `getMe` after a secure `TELEGRAM_BOT_TOKEN` is configured
+- [x] T032 Run controlled live `getMe` after a secure `TELEGRAM_BOT_TOKEN` is configured
 - [x] T033 Add and verify the Blood JSON value merge subset (65 passing)
 - [ ] T034 Complete full JSONL/manifest merge and Git synchronization in Blood
 - [x] T035 Add and verify pure Blood JSONL/manifest/event merge, 400-row trimming, and mocked Git conflict-text helpers (78 passing); actual Git subprocess synchronization remains T034

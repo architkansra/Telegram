@@ -15,5 +15,5 @@ description: "Ordered tasks for the Blood deterministic helpers batch"
 
 ## Phase 2: Delivery
 
-- [ ] T005 Commit and push focused changes to `vibe/blood-helpers-1316f5`
-- [ ] T006 Open a draft pull request and verify CI
+- [x] T005 Commit and push focused changes to `vibe/blood-helpers-1316f5`
+- [x] T006 Open a draft pull request and verify CI
