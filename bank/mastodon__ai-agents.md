@@ -1,15 +1,22 @@
 # AI agents
 
-# Building Timeless AI Agents: A Practitioner's Guide
+# What AI Agents Actually Do Well (and Where They Fall Apart)
 
-When I first assembled my first AI agent, I discovered a framework that blends modularity with reliability. The core of my system runs on a 16 GB NVIDIA RTX 3080 GPU, using the Hugging Face Transformers library and the LangChain orchestration layer. I start by defining a clear objective, then break the workflow into five concrete steps:
+I run a small content pipeline where a single agent takes a topic, drafts an outline, fetches three source URLs, and produces a first draft. It works about 80% of the time. The other 20% is where the useful lessons live.
 
-1. **Data ingestion** – I pull structured inputs from a PostgreSQL database using the `SQLAlchemy` driver, processing roughly 2,000 records per run.
-2. **Prompt design** – I craft prompts in a YAML file, version‑controlling them with Git; each prompt averages 150 tokens and is tested against a validation set of 500 examples.
-3. **Tool calling** – I expose external APIs (e.g., a weather service and a payment gateway) through a custom `Tool` class, limiting each call to a maximum of 3 seconds to keep latency low.
-4. **Response generation** – The model, a 7‑billion‑parameter LLaMA variant, generates up to 1,000 tokens per second, and I enforce a token ceiling of 300 per response to stay within budget.
-5. **Feedback loop** – I log each interaction to a CSV file, then run a nightly script that recalculates the success rate; I aim for a >85 % accuracy on the validation set.
+The setup is deliberately boring: one agent, four tools — web fetch, a search API, a markdown writer, and a fact-check prompt. I tried a three-agent orchestration framework first and it burned tokens coordinating between agents while hallucinating handoffs. One agent with good tools beat it in every metric I tracked.
 
-My daily routine includes a 30‑minute checkpoint where I review the logs, adjust prompts, and verify that the tool responses stay within the defined latency budget. This disciplined approach lets me keep the agent operating smoothly without constant manual intervention.
+Steps that actually moved the needle:
 
-A honest limitation I’ve encountered is the trade‑off between autonomy and debugging effort. The more autonomous the agent becomes — executing multiple tool calls and making decisions on its own — the harder it is to trace errors, and I must allocate additional time to interpret logs and reproduce issues. Balancing simplicity with capability remains the key challenge.
+1. Tight scope beats broad mandate. "Write a 600-word post on X" outperforms "write about X" by a wide margin.
+2. Cap tool calls at 5 per run. Past that, the agent starts looping and re-fetching the same URL.
+3. Force a self-audit before output: "List three claims in this draft that might be wrong." This catches roughly 60% of hallucinations in my testing.
+4. Store every run's tool log. I keep the last 500 runs in SQLite. When output is bad, I diff the tool calls instead of guessing.
+
+Where agents break: they assemble well and judge poorly. Mine will fetch a source, misread a sentence, and cite it with total confidence. I still review every draft. Skip review and you'll publish something false before you notice.
+
+Cost in my setup: roughly $0.12 per run on a small model with prompt caching. At 10 runs a day that lands near $36 for 300 runs. Cheaper than my coffee habit, but only because I kept the agent count at one.
+
+If you're starting: one agent, three tools, a hard step limit. Add complexity only when the simple version fails on a specific, measurable task.
+
+#AIagents #automation
