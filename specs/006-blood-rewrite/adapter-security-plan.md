@@ -18,6 +18,9 @@ This plan does not claim that the live project has been completely rewritten in 
 |---|---|---|
 | Telegram commands, approvals, and message routes | `lib.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
 | Research, AI, account watch, trends, prospects, and suggestions | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `llm_verdict.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood`, `suggestion.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, `suggestion_manager.py`, provider/link network calls |
+| Web radar | `web_radar.blood` | `web_radar.py`, public source fetches and cache writes |
+| Executor text helpers | `executors_text.blood` | `executors.py` and platform API clients |
+| Resume and text utilities | `text_tokens.blood`, `resume.blood` | `resume.py`, repository/state collection and file writes |
 | Skill loading | `skill_loader.blood` | `skill_loader.py`, skill file reads and cache writes |
 | Error and link monitoring | `errorbox.blood` | `errorbox.py`, ledger writes, link verification, and Telegram lane delivery |
 | Audit and manager oversight | `auditor.blood`, `audit_manager.blood` | `auditor.py`, `audit_manager.py`, report/error-ledger reads and error recording |

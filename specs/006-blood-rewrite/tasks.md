@@ -70,7 +70,11 @@ description: "Ordered tasks for the incremental Blood hybrid rewrite"
 - [x] T057 Port pure skill-loader budget, append, and evolved-name helpers (146 passing); skill file/cache effects remain gated
 - [x] T058 Port pure LLM verdict parsing helpers (148 passing); provider calls remain gated
 - [x] T059 Port pure clip-pipeline text, ID, stream, and manifest helpers (151 passing); media/file effects remain gated
+- [x] T060 Port shared ASCII tokenizer helpers (152 passing)
+- [x] T061 Port pure web-radar query, cache, and context helpers (154 passing); network/cache effects remain gated
+- [x] T062 Port pure executor tag, CTA, RapidAPI, and description helpers (157 passing); platform calls remain gated
+- [x] T063 Port pure resume task, checkpoint, and fence helpers (160 passing); collection/file writes remain gated
 
 ## Convergence result
 
-The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, pure universal-video, source-capture, AI adapter, state-queue, state-persistence, message-routing, alarm lifecycle, campaign-update ledger, account-watch, trend, prospector, reminder, watchdog, live-manager, suggestion, clip-team, settings, auditor, process-audit, errorbox, skill-loader, LLM-verdict, and clip-pipeline helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, real media/source capture/provider execution, durable persistence, and production approval work are still pending.
+The verified pure core, pipeline layer, real Blood HTTP transport, JSON/JSONL merge helpers, pure Git conflict-text and decision helpers, pure universal-video, source-capture, AI adapter, state-queue, state-persistence, message-routing, alarm lifecycle, campaign-update ledger, account-watch, trend, prospector, reminder, watchdog, live-manager, suggestion, clip-team, settings, auditor, process-audit, errorbox, skill-loader, LLM-verdict, clip-pipeline, tokenizer, web-radar, executor-text, and resume helpers, offline Python hybrid-adapter verification, and safe hybrid boundary are complete. The controlled live `getMe` call remains pending a secure token; actual Blood Git subprocess synchronization, live adapter replacement/parity approval, real media/source capture/provider execution, durable persistence, and production approval work are still pending.

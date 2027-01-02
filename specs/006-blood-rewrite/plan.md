@@ -66,6 +66,10 @@ blood/
     ├── skill_loader.blood
     ├── llm_verdict.blood
     ├── clip_pipeline.blood
+    ├── text_tokens.blood
+    ├── web_radar.blood
+    ├── executors_text.blood
+    ├── resume.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
