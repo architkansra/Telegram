@@ -1,38 +1,41 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Blueprint
+# Automation Side Hustles: The Boring Workflows People Actually Pay For
 
-I built a side hustle that runs a Python script to scrape product prices from e‑commerce sites and posts price‑drop alerts on a niche forum. The system now generates between $300 and $500 each month with only a few minutes of weekly oversight.
+I learned the hard way that “AI automation agency” sounds exciting and pays like a lottery ticket until you narrow it down to a painful, repeated task. The dependable version is less glamorous: moving data between forms, inboxes, spreadsheets, CRMs, payment tools, and team chat, then proving the hours saved. The best automation side hustles are not magic. They are small systems that remove copy-paste work for a business that already has revenue and no appetite for hiring more admin help.
 
-## Choose a niche with recurring interest  
-I focused on price monitoring for popular tech accessories. I track roughly 200 product pages and send alerts to about 500 subscribers. The niche is stable and the audience is eager for timely information.
+A useful rule: if the owner can describe the task in one sentence and complain about it with emotion, it is probably a candidate. “We type every Shopify order into the accounting sheet.” “Every lead from the website has to be checked against the CRM before someone calls.” “Our support inbox gets the same five questions and nobody tags them consistently.” Those are projects.
 
-## Set up the data collection pipeline  
-- **Language and libraries:** Python 3.11 with `requests`, `BeautifulSoup`, and `pandas`.  
-- **Scraping method:** For sites that allow it, I use `requests` to fetch the HTML; for those that block simple requests, I employ `Selenium` with a headless Chrome instance.  
-- **Scheduling:** The script runs every 6 hours via a GitHub Actions workflow, which triggers a lightweight runner without needing a dedicated server.  
-- **Data storage:** Results are appended to a Google Sheet using the `gspread` library; the sheet is linked to an Airtable base for richer filtering and view options.
+## Pick a narrow offer before you pick tools
 
-## Build the notification engine  
-- **Alert channel:** I post to a private Discord server via a webhook URL; each message includes the product name, current price, and a direct link to the listing.  
-- **Pricing model:** Subscribers pay $5 per month for unlimited alerts. With 500 active subscribers, monthly revenue reaches $2,500 before expenses.  
-- **Automation of payouts:** I use Stripe’s recurring billing API to handle payments; the API webhook updates the subscriber count in Airtable automatically.
+The mistake is starting with n8n, Make, Zapier, or a pile of API docs and looking for work. Start with the workflow instead. I like three starter offers because they are easy to scope and easy to demo:
 
-## Monetization and scaling  
-- **Affiliate links:** Each alert includes an affiliate link to the product page. With an average conversion rate of 2 %, I earn roughly $150 per month from referrals.  
-- **Upsell:** After three months, I offer a “premium” tier at $10 per month that adds email summaries and custom price‑history charts.  
-- **Scalability:** Adding another 100 product pages only requires extending the list of URLs and adjusting the parsing logic; the same pipeline handles the extra load.
+1. **Lead intake cleanup**: website form -> validation -> CRM dedupe -> Slack/Teams alert -> follow-up task. Typical build: $500 to $2,000 depending on CRM messiness.
+2. **Order/invoice reconciliation**: store or payment processor -> spreadsheet/Airtable -> accounting export -> exception report. Typical build: $750 to $3,000.
+3. **Support triage**: inbox -> classification -> canned draft -> ticket tag -> escalation rule. Typical build: $600 to $2,500, plus optional support retainer.
 
-## One honest limitation  
-The biggest trade‑off is the initial development effort. Writing robust selectors, handling site layout changes, and testing the scraper can consume dozens of hours before the system becomes reliable. Once running, maintenance is low, but any break in the data source demands quick attention.
+Pricing should be anchored to labor and error reduction, not your hours. If a shop spends 12 staff hours a week on a process, even partially automating it can justify a $1,500 build plus a $150 monthly monitoring fee. If you cannot find either clock time or error cost, do not build it.
 
-## Quick‑start checklist for readers  
-1. Pick a niche with at least 100 repeatable items.  
-2. Write a Python script that extracts the key price field from each item.  
-3. Schedule the script with a free CI service (GitHub Actions, GitLab CI).  
-4. Store results in a cloud spreadsheet or database.  
-5. Choose a notification channel (Discord, Telegram, email) and integrate via webhook or API.  
-6. Set a subscription price and connect a payment processor for recurring billing.  
-7. Promote the service in relevant communities; monitor conversion and adjust outreach.
+## The stack I reach for
 
-By following these concrete steps and using the tools listed, you can launch an automation side hustle that generates passive income while requiring only occasional check‑ins. The upfront coding work is the primary cost, but the recurring revenue can offset that investment within a few months.
+Keep the stack boring and explainable. For many small clients, this is enough:
+
+- **Make or Zapier** for straightforward SaaS-to-SaaS flows and clients who want low maintenance.
+- **n8n self-hosted** when volume is higher, data should stay closer to the client, or per-task pricing would get silly.
+- **Google Sheets or Airtable** as a visible control panel before introducing a bigger database.
+- **Stripe, Shopify, QuickBooks, HubSpot, Pipedrive, Calendly, Slack, Gmail, Twilio** as common endpoints.
+- **A simple dashboard** in Looker Studio, Metabase, or even a protected page when the client needs proof the automation is alive.
+
+AI belongs inside the workflow as a component: classify this email, extract invoice fields, draft a reply for review. Do not sell “an AI employee.” Sell “invoices stop sitting unread” or “duplicate leads stop getting called twice.”
+
+## A repeatable delivery process
+
+Here is the shape that keeps projects from turning into endless favors:
+
+1. **One-page audit**: current process, systems involved, volume per week, failure points, owner, success metric.
+2. **Fixed-scope pilot**: one workflow, three to five test cases, documented fallback when the automation is unsure.
+3. **Build and replay**: run historical or sample records through the flow; show the before/after.
+4. **Handover**: credentials stored in the client’s password manager, admin access left with client, runbook written in plain language.
+5. **Monitoring**: error alert to a shared channel, weekly sanity check for a limited period, then a paid retainer or clean offboarding.
+
+The runbook matters more than people expect. Include
