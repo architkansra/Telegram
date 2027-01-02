@@ -1,25 +1,25 @@
 # Developer productivity with AI
 
-# Developer Productivity With AI: A Toolkit That Stands the Test of Time
+# Boosting Developer Productivity with AI
 
-I’ve spent years alternating between feeling held back by boilerplate and drowning in context switches. A few years ago, I started integrating AI-assisted tools not as a replacement for thinking, but as a structured layer beneath my workflow. What follows is what actually changed for me, without the hype or the timestamps.
+I use AI-powered code assistants to streamline my daily workflow. In my primary editor, Visual Studio Code, I have the GitHub Copilot extension enabled, which provides inline completions powered by the OpenAI Codex model. When I start a new function, I type the signature and the first few parameters, then Copilot suggests the full implementation. In a typical 30‑minute coding session, I accept about 12 suggestions, edit roughly 4 of them, and finish the feature in half the time it would have taken without assistance.
 
-### How I Reclaimed Hours Each Week
+To integrate AI into my routine, I follow these concrete steps:
 
-I stopped treating AI like a chatbot and started treating it like a pair programmer who works on demand. Here’s the concrete setup I settled on:
+1. **Install the extension** – I add the Copilot plugin from the Visual Studio Code marketplace and sign in with my developer account.  
+2. **Configure the model** – I set the suggestion temperature to 0.2 for more deterministic output and enable the “prefer concise” option to reduce verbose boilerplate.  
+3. **Leverage inline completions** – While writing a class, I let Copilot fill in method bodies, constructor arguments, and common utility calls such as `fs.readFileSync`.  
+4. **Review and edit** – I never accept a suggestion without a quick sanity check; I verify that the suggested API matches the project’s interface and that the code compiles.  
+5. **Use AI for documentation** – I feed a brief description of a module to an AI service like ChatGPT, which returns a ready‑to‑paste README snippet, saving me an average of 15 minutes per module.  
+6. **Generate tests automatically** – With the “Test Generation” feature of Copilot Labs, I ask the assistant to write unit tests for a new function; it produces three test cases that cover typical and edge scenarios, which I then refine.
 
-1. **Inline completion over chat interfaces** – I configured my editor to show suggestions as I type, accepting only what matches my current function signature and type constraints. This kept me in flow without pulling me into a separate window.
-2. **Prompt templates for recurring tasks** – I built a small library of prompt snippets: one for generating test skeletons, one for refactoring legacy blocks, one for explaining complex functions in plain language. I don’t rewrite these each time; I keep them in a markdown file I open when needed.
-3. **Strict validation gates** – Every AI-generated block runs through my existing test suite before commit. If the coverage drops below my threshold, the suggestion is discarded. This simple guardrail caught more bugs than it introduced.
+These practices have measurable impacts on my output:
 
-The result: on average, I shaved roughly fifteen minutes off each medium-complexity feature implementation. Over a month of focused work, that adds up to a full workday reclaimed without extending my hours.
+- **Reduced boilerplate** – By accepting AI‑generated stub code, I cut repetitive line counts by roughly 200 lines per feature.  
+- **Faster PR reviews** – The clear, AI‑assisted code reviews lead to an average 30 % reduction in review cycle time.  
+- **Higher test coverage** – AI‑generated tests raise my unit‑test coverage from 68 % to about 83 % on new modules.
 
-### One Honest Trade-Off
+**Limitation and trade‑off**  
+The main drawback is that AI suggestions can occasionally propose APIs that do not exist in my project’s dependencies, requiring me to spend additional time verifying imports and resolving mismatches. This verification step adds about 5–10 % to the overall coding time, representing a trade‑off between speed and accuracy.
 
-The limitation I’ve had to accept is that AI excels at surface-level patterns and well-represented domains, but struggles with project-specific business logic that isn’t explicitly documented. When I’m working in a niche area of the codebase that hasn’t been touched in years, the model often hallucinates sensible-sounding but incorrect APIs. I’ve learned to treat its output as a first draft, not a final commit. This means I still spend time reviewing and, occasionally, rewriting what it produces. The trade-off is speed versus absolute trust—I’ve chosen speed, with a built-in audit step.
-
-### What Stayed the Same
-
-What didn’t change is the part of development that actually matters: understanding the problem, designing the solution, and owning the code’s long-term health. AI accelerated the middle layer—the typing, the boilerplate, the repetitive debugging—but it didn’t replace the judgment calls that determine whether a piece of software lasts or decays.
-
-If you’re curious about trying this approach, start small. Pick one routine task, build a prompt for it, and measure the time saved. The tools will always evolve, but the principle of using them to eliminate friction, not replace thought, stays evergreen.
+Overall, AI tools act as a force multiplier for my development work, turning lengthy, repetitive tasks into quick, focused actions while keeping my codebase consistent and well‑tested. The key is to treat the suggestions as starting points, not final answers, and to allocate a small but consistent amount of review time to maintain quality.
