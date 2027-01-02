@@ -99,7 +99,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "After 'urgent call' to banks on AI threats, RBI 'hiring notification'; says: RBI is gearing up to meet th - The Times of India",
-    "until": 1798916778.779213,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto"
@@ -208,7 +208,8 @@
     "how-70-something-uk-founders-are-deploying-ai-agents-to-repl": 1798883971.7752376,
     "power-availability-grid-infrastructure-emerge-as-major-const": 1798894068.0504587,
     "nse-q3-fy27-earnings-date": 1798894159.2302644,
-    "hll-becomes-first-healthcare-cpse-to-launch-ai-charter-busin": 1798894332.5873704
+    "hll-becomes-first-healthcare-cpse-to-launch-ai-charter-busin": 1798894332.5873704,
+    "after-urgent-call-to-banks-on-ai-threats-rbi-hiring-notifica": 1798895905.022602
   },
   "warmup": {
     "last_run": "2027-01-02 13:16",
