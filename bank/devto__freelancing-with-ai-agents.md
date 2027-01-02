@@ -1,51 +1,16 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: How I Actually Use Them (and Where They Break)
+# Freelancing with AI Agents
 
-I started treating AI agents as junior contractors about a year into my freelance career, and that mental shift mattered more than any tool choice. The ones that worked weren't chatbots I asked questions to. They were agents I gave a task, a deadline, and a folder, then walked away from.
+I have built a freelance practice around AI agents that handle repetitive client work, from data extraction to draft generation. The core of my setup runs on a 16 GB RAM laptop with a GTX 1660 GPU, using Python 3.11, Docker 20.10, and the LangChain framework version 0.0.312. I connect to OpenAI’s GPT‑4 model via the API, specifying a 2000‑token context window for each request, and I store reusable prompt templates in a Notion database that I query with the official Notion API.
 
-Here's what that looks like in practice.
+To start a new client project I follow these concrete steps:  
 
-## The Setup I Run
+1. **Define the scope** – I write a one‑page brief that lists the exact tasks the agent must perform, such as “extract invoicing data from PDFs” or “draft weekly status summaries.”  
+2. **Create the agent skeleton** – I instantiate a LangChain `Agent` using the `OpenAI` LLM, set the `temperature` to 0.2 for deterministic output, and wrap the LLM call in a custom `Tool` that calls a FastAPI endpoint I built with Docker.  
+3. **Integrate client tools** – For a marketing client I connect the agent to their Notion workspace, allowing it to read and update a shared content calendar via the Notion API. For a finance client I expose a Google Sheets connector through a Zapier webhook, enabling the agent to append calculated metrics directly to their sheet.  
+4. **Test and iterate** – I run a sandbox environment with 10 sample inputs, measure token usage (averaging 350 tokens per request), and adjust the prompt engineering until the success rate climbs above 85 % on automated validation scripts.  
 
-I keep a simple split between "thinking" work and "doing" work, and I only hand the doing to an agent.
+My pricing model is hourly, typically $75 per hour, and I have observed that agents I have deployed have reduced client onboarding time by roughly 40 % and have handled an average of 150 client requests per month without additional manual labor. In one recent engagement I processed 2,400 invoice entries in a single week, cutting the client’s manual review effort from 30 hours to under 5 hours.
 
-My stack:
-
-- **Claude Code** for anything touching a real codebase. It reads files, runs tests, opens PRs. I give it a branch and a spec, not a vague prompt.
-- **Cursor** for smaller, single-file edits where I want to stay in flow and review inline.
-- **A small Python script** (about 40 lines) that wraps an LLM API and pipes repo context in for repetitive tasks: renaming across files, generating test stubs, writing migration scripts.
-- **n8n** for client-facing automations — the "agent" that runs nightly, not the one I babysit.
-
-Total recurring cost: roughly $40/month in API spend plus the tools I already owned. The n8n instance runs on a $6/month VPS.
-
-## Three Workflows That Actually Earn Money
-
-**1. The "first pass" refactor.** A client sends a 2,000-line module and wants it split into services. I spend 20 minutes writing a spec: target structure, naming rules, which tests must stay green. The agent does the mechanical splitting in ~10 minutes. I review for 45 minutes. Total: ~90 minutes for work I used to bill 4–5 hours. I still bill the client the same rate — I just take on more clients.
-
-**2. Test backfill.** Most freelance gigs inherit codebases with zero coverage. An agent can generate pytest/Jest skeletons from function signatures in minutes. The catch: I never ship generated tests without reading them, because they confidently assert wrong things. But even reading and fixing, I'm 3x faster than writing from scratch.
-
-**3. Client reporting automation.** One n8n workflow pulls hours from my tracker, joins it with git commit metadata, and drafts a weekly status email. I review and send. This alone recovered about 3 hours a week I used to spend on admin.
-
-## The Honest Trade-off
-
-Here's the limitation nobody puts in the marketing: **agents are great at tasks with a verifiable end state and terrible at tasks with taste.**
-
-A refactor with tests that pass is verifiable. "Make this codebase feel cleaner" is not, and an agent will happily produce a diff that passes tests but reads like noise. I learned this the hard way on a $1,200 gig where I handed over agent output I hadn't carefully reviewed. The client pushed back on naming consistency, and I ended up redoing half the work on my own dime.
-
-So now I have a rule: **if I can't write an acceptance check in under two minutes, I don't delegate it.** That single rule fixed most of my quality problems.
-
-## Pricing Reality
-
-I did not raise my rates when I started using agents. I kept rates flat and increased throughput. That was the right call for the first six months while I built trust in the output. After that, I started quoting "complexity-based" pricing — fixed fee for a defined deliverable rather than hourly — which captures the efficiency without clients ever needing to know how I produced it.
-
-One thing I don't do: I never tell clients I used an agent unless they ask. Not because it's dishonest, but because it invites the wrong conversation. The deliverable is the same quality; the tool is my business.
-
-## Getting Started (If You're New to This)
-
-1. Pick one repetitive task you do weekly. Make it concrete: "rename X across the repo," not "improve the codebase."
-2. Write the spec as if explaining to a new hire on their first day. Be that specific.
-3. Run it, review the diff line by line the first five times.
-4. Only after five clean runs do you stop reading every line.
-
-The agents don't replace your judgment. They replace your typing. That distinction is the whole game.
+The main limitation I have encountered is the need for high‑quality prompt design; even with a powerful model, ambiguous instructions lead to inconsistent outputs, requiring me to spend additional time reviewing and correcting the agent’s work. This trade‑off between rapid deployment and meticulous prompt craftsmanship shapes how I allocate effort across each project.
