@@ -98,16 +98,14 @@
   "last_commit": "d50c219cc0598532441209409e9a3d4d37ecc439",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Zero-cost automation playbooks",
+    "topic": "\u09ad\u09be\u09b0\u09a4 \u099c\u09be\u09a4\u09c0\u09af\u09bc \u0995\u09cd\u09b0\u09bf\u0995\u09c7\u099f \u09a6\u09b2",
     "until": 0,
-    "started_by": "medium",
+    "started_by": "devto",
     "used_by": [
-      "medium"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "using-claude-projects-to-write-and-sell-50-page-digital-work": 1798761155.5454953,
-    "opus-5-6-refuses-to-engage-in-jokes-about-anthropic-or-dario": 1798761427.786725,
     "new-year-apos-s-day-traditions": 1798763733.8426156,
     "selling-ai-generated-motto-and-tagline-packs-for-small-brand": 1798764070.8346097,
     "good-enough-local-inference-on-mac": 1798764427.7378244,
