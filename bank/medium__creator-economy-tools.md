@@ -1,22 +1,55 @@
 # Creator economy tools
 
-# Creator Economy Tools Built to Last
+# The Creator Stack I Actually Use (And the One Tool I Dropped)
 
-I’ve been building and scaling creator projects on and off for several years, and the biggest lesson I’ve learned is that the tools you use matter far less than the consistency of the workflow you build around them. I’m writing this without any date or trend references because I’ve seen too many "best of" lists go stale within months. What follows is a timeless breakdown of the categories and specific habits that have held up for me, regardless of what’s new in the feed.
+I have tried more creator tools than I care to admit. Some promised to automate my entire business. Others looked beautiful in demos and fell apart the moment I added a real audience. After three years of building a one-person media brand, my stack is smaller than it has ever been, and it is far more profitable.
 
-### The Three Pillars I Structure Around
+Here is exactly what I use, what each tool costs me, and the painful cut I made along the way.
 
-**1. Creation & Editing**
-I keep a lean editing stack. For long-form writing, I draft in a plain-text markdown editor that syncs across devices, then paste directly into my publishing platform. For video, I use a single-purpose editor that handles trimming, captions, and export in one go. I don’t chase every new filter or AI effect; I stick to tools that let me export in 1080p at a consistent bitrate, which keeps my files manageable and my upload times predictable.
+## My selection rules
 
-**2. Distribution & Scheduling**
-I publish to three primary channels. Each has a distinct rhythm, so I’ve set up a repeating calendar: one long-form piece every seven days, a short-form update every three days, and a cross-posted snippet every day. I use a scheduling tool that lets me queue content in advance and auto-adjusts formatting for each platform’s specs. The key habit isn’t the tool itself, but the weekly review where I check what got the most engagement and adjust the next week’s topics accordingly—no data crunching, just a quick mental tally and a note in a text file.
+Before naming tools, here are the three filters I apply to anything new:
 
-**3. Monetization & Community**
-For direct support, I use a membership-style platform that splits revenue 80/20 and handles tiered access without requiring me to manage payment gateways manually. I also sell a small digital product—a template bundle I created once and now sell via an automated delivery system. The setup takes about two hours initially, and after that, it runs on autopilot. I track total monthly recurring revenue in a single spreadsheet cell; if it dips below a threshold I set, I know it’s time to send a targeted update to my base rather than scrambling to launch something new.
+1. **It must reduce a task I already do weekly**, not create a new habit to maintain.
+2. **It must export my data in a standard format** (CSV, JSON, or open API). If I cannot leave easily, I do not enter.
+3. **It must pay for itself within 30 days**, or it gets removed.
 
-### One Honest Trade-Off
+Most tools fail at least one of these. That is not a flaw in the tools; it is a flaw in how we buy them.
 
-The more specialized tools I add to the mix, the harder it is to maintain a consistent output quality. I’ve experimented with adding analytics dashboards, community forums, and affiliate links, and each time, the extra admin time chipped away at my creation schedule. My current rule: I cap my active toolset at five core platforms. If a new tool doesn’t replace or markedly improve an existing one, it stays on the sidelines. The trade-off is that I miss out on some niche features, but I gain reliability and mental bandwidth for the work that actually moves the needle.
+## The stack
 
-If you’re starting out or reevaluating your stack, I’d suggest picking one tool per pillar, testing it for a full production cycle, and only adding another if the first one hits a clear bottleneck. The creator economy rewards steady output more than shiny toolsets, and the frameworks above have kept me publishing consistently without the constant need to adapt to every new platform announcement.
+### Planning and idea capture: Notion
+
+Everything starts in a single Notion workspace. I keep four databases: Idea Bank, Content Calendar, Asset Library, and Metrics Log. Ideas get a tag (topic, format, platform) and a "status" field that moves from *seed* to *drafting* to *scheduled* to *published*.
+
+The reason this beats a notes app is the filtered views. On Monday mornings I open one view showing everything tagged "ready to draft" and sort by due date. I never scroll through a giant inbox.
+
+I pay for the Plus plan. It is the one tool in my stack where I would happily pay more.
+
+### Writing and long-form: a plain text editor plus Notion
+
+I draft articles and newsletters in a plain text editor with Markdown support. No fancy formatting, no AI autocomplete fighting me for control. When the draft is stable, I paste it into Notion for final edits and scheduling notes.
+
+The point here is friction reduction. Rich-text editors tempt me to format instead of write. Plain text keeps me honest.
+
+### Audio and video editing: Descript
+
+For podcast episodes and short-form video, Descript is the only editor I use. The transcript-based editing model fits how my brain works: I delete words from the transcript and the audio follows. Filler-word removal alone saves me roughly two hours per episode.
+
+I use the Creator tier. It is not the cheapest option on the market, but it replaced a separate transcription service, a separate audio editor, and a separate screen recorder. Net cost went down.
+
+### Design: Canva Pro
+
+Thumbnails, carousel graphics, lead magnets, and newsletter headers all come from Canva. I keep a brand kit with my fonts, colors, and logo, and every template I build lives in one shared folder.
+
+The specific feature that justifies the subscription is the background remover for product images. I use it weekly. Without it, I would need a separate photo tool.
+
+### Scheduling and distribution: Buffer
+
+I schedule posts across three platforms from Buffer. The reason I chose it over heavier suites is that it does one job and does not nag me to upgrade to an "analytics enterprise" tier every time I log in.
+
+I schedule a week of content in one 45-minute block on Fridays. Nothing goes out automatically that I have not personally reviewed.
+
+### Audience ownership: ConvertKit (Kit)
+
+This is the most important tool in the stack. Social platforms rent you attention; email owns it.
