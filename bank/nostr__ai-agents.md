@@ -1,20 +1,15 @@
 # AI agents
 
-# What Actually Breaks When You Run AI Agents in Production
+# What I Actually Learned Running an AI Agent Across Three Workflows
 
-I've shipped about a dozen agent workflows over the last year — research agents, email triage agents, a coding agent that opens PRs. The demos always look magical. Production always humbles me.
+I built my first agent to handle inbox triage. It read incoming messages, classified them into five buckets (urgent, client, billing, spam, other), and drafted replies for the first three. Setup took about four hours: an OpenAI-compatible endpoint, a small Python script, and a cron job running every fifteen minutes.
 
-The single biggest killer isn't model quality. It's state. An agent that can't reliably remember what it already did will redo work, contradict itself, or loop. I now treat every agent like a state machine first and a language model second.
+The first thing I noticed: the agent was fast but wrong in subtle ways. It filed a billing dispute under "urgent" because the word "overdue" appeared. I added a two-step check — classify first, then verify against a short rules list. Accuracy on my sample of 200 messages went from roughly 78% to 94%.
 
-My current minimal stack:
+Second workflow: research summaries. I pointed the agent at a folder of PDFs and asked for a one-page brief per document. Output was readable but bloated. I fixed it by capping summaries at 180 words and forcing three bullet points: what it is, why it matters, what to do next. That constraint alone cut reading time in half.
 
-- A task queue (Redis-backed, 3 retries with exponential backoff) so a failed step doesn't kill the whole run.
-- A scratchpad file per run — plain markdown, appended to after every tool call. The model re-reads it before each decision. This cut my hallucinated "I already checked that" errors by roughly 80%.
-- Idempotent tools. If `search_docs` can be safely re-run, great. If `send_email` can't, it goes behind a human-approval gate. No exceptions.
-- A hard step cap (usually 15) and a token budget. When either trips, the agent writes a summary and stops instead of thrashing.
+Third workflow: code review comments on pull requests. This one needed the most guardrails. The agent would invent issues that weren't there. I limited it to flagging only patterns present in a checklist I maintain (unused imports, missing error handling on network calls, hardcoded secrets). False positives dropped from about a dozen per PR to two or three.
 
-The honest trade-off: this makes agents slower and more boring. A slick demo agent finishes in 8 seconds. My production version takes 40-90 seconds because it checkpoints and verifies. I'd rather have a boring agent that finishes than a fast one that sends the wrong email twice.
+The trade-off I live with: every guardrail adds latency and cost. The agent now makes two to four model calls per task instead of one. Spend runs around $40 versus $9 when it was naive. I accept that because the alternative is me doing the work by hand.
 
-One more thing I got wrong initially: I tried to make one general-purpose agent do everything. Splitting into narrow specialists (one agent per domain, each with 3-5 tools max) made debugging 10x easier and cut tool-call errors roughly in half.
-
-If you're building your first agent, start with the state machine, not the prompt.
+If you're starting out, my advice is boring: pick one repetitive task, write the evaluation criteria before you write the agent, and measure accuracy on a regular cadence. Agents are not autonomous colleagues. They are fast juniors who need a checklist and a second pass.
