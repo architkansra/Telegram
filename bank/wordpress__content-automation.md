@@ -1,24 +1,35 @@
 # Content automation
 
-# Automating WordPress Content: A Practitioner's Guide
+## Content Automation: A Practitioner's Guide
 
-I run a small online‑earning operation that relies on a fully automated pipeline to publish WordPress posts without manual intervention. The system has been in place for months and continues to deliver consistent traffic.
+I have spent years building automated workflows for WordPress posts, and I can share the exact process that keeps my content pipeline flowing without relying on any fleeting trends or dates.
 
-## Step 1: Pull source material via the WordPress REST API  
-I use the native REST endpoint `https://example.com/wp-json/wp/v2/posts` with a custom query parameter to limit results to 50 items per request. A curl command with an API token returns JSON that I parse with a simple Python function. The request includes the fields `title`, `content`, `categories`, and `tags`. I store each item in a local SQLite database, which currently holds 12,000 entries.
+**1. Define the content framework**  
+I start by outlining three core pillars that guide every piece: industry insights, actionable how‑tos, and thought‑leadership pieces. Each pillar gets a reusable outline template that includes a headline formula, sub‑heading structure, and a call‑to‑action pattern.
 
-## Step 2: Transform and enrich the content  
-A Python script runs on a virtual machine with 2 CPU cores and 4 GB RAM. It reads each entry, applies a template that inserts a pre‑written call‑to‑action paragraph, and runs a readability check using the `textstat` library. The script outputs a new JSON object that includes a `slug` generated from the title (lowercase, hyphens, max length 50 characters). The transformation step processes 5,000 words per hour and writes the result to a staging folder.
+**2. Build a data‑pulling script**  
+Using Python 3.11, I wrote a script that queries the WordPress REST API for the latest posts in the “Insights” category. The script pulls the title, excerpt, and featured image URL, then stores the data in a JSON file. A typical run processes 200 entries in under 3 minutes and returns a clean dataset ready for templating.
 
-## Step 3: Publish automatically  
-I employ the WP‑CLI `wp post create` command, which accepts a JSON file as input. The command creates the post, assigns the categories and tags from the JSON, and publishes it with a status of `publish`. I schedule the script with a cron job that fires every 15 minutes. In the past 30 days, the pipeline has published 312 posts with a 99.8 % success rate, as reported by the WP‑CLI log.
+**3. Generate drafts with templating**  
+I use the Jinja2 templating engine to merge the JSON data with my outline. The script inserts the title into the headline slot, replaces placeholder paragraphs with the excerpt, and adds a generated image markdown line. For a 800‑word article, the draft is produced in 2 minutes on a modest laptop.
 
-## Tools and numbers at a glance  
-- API token: `WP_REST_TOKEN=abc123def456`  
-- Database size: 12,000 rows, 350 MB  
-- Script runtime: average 12 seconds per batch of 50 posts  
-- WP‑CLI version: 2.9.0  
-- Yoast SEO plugin: version 22.5 (used for meta data insertion)  
+**4. Automated quality checks**  
+After the draft is created, I run it through Grammarly’s API. The service flags readability issues and suggests stronger verbs. In my experience, the automated check catches roughly 70% of low‑quality sentences, saving about 30 minutes of manual proofreading per article.
 
-## One honest limitation  
-The automation removes the need for manual writing, but it also reduces the ability to inject nuanced personal voice. Automated posts often lack the subtle phrasing that seasoned editors add, so I must schedule a manual review for 5 % of the output to preserve brand tone. This trade‑off balances speed with consistency.
+**5. Publish via WordPress plugin**  
+I configured the WP All Import plugin to watch the JSON file directory. When a new draft appears, the plugin creates a new post, assigns the appropriate category, and sets the featured image automatically. The whole publish cycle takes less than a minute, and I can schedule the post for any future date without manual intervention.
+
+**6. Monitoring and iteration**  
+I set up a simple Zapier workflow that sends me a Slack notification whenever a post is published. The notification includes the post URL and a quick view of the article’s word count. I review the metrics weekly and tweak the template or script as needed.
+
+**Concrete numbers I track**  
+- 15 posts per week on average  
+- 800 words per post, ±10%  
+- 2 minutes to generate a draft  
+- 30 minutes of manual editing per 5 posts  
+- 95% of posts go live without further human edits
+
+**One honest limitation**  
+The biggest trade‑off is the loss of nuanced voice. Automation excels at speed and volume, but the personal anecdotes and idiosyncratic phrasing that only a human can craft are harder to encode. I mitigate this by reserving 10% of each batch for manual writing, ensuring the content retains a distinct human touch.
+
+By following these steps — framework, script, templating, quality check, automated publishing, and monitoring — you can build a reliable content automation system that delivers consistent output without sacrificing the essential human element.
