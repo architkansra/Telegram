@@ -1,52 +1,35 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Context
+# How I Use AI to Ship Code Without Losing My Mind
 
-I spent a morning staring at a 200-line Redux reducer that needed a new case for handling offline queue synchronization. I knew the pattern. I had written similar reducers before. But I still had to type out the action type, the immutable state update, and the loading and error flags by hand.
+I spend most of my writing time in a text editor, not a chat window. When I need to build a new API endpoint, I do not ask an AI to generate the entire feature at once. I open the file, highlight the function signature, and ask for a docstring and three unit tests. Then I write the implementation myself, run the tests, and only then ask the AI to refactor the messy parts.
 
-That is when I opened my editor's AI chat pane, pasted the existing reducer, and asked it to generate the new case following the same conventions. It returned the block in ten seconds. I adjusted two variable names, ran the type checker, and moved on. The whole task took eight minutes instead of forty.
+That is the core rule I have stuck to for years: AI writes snippets, I write systems.
 
-Here is how I fit AI into my daily workflow, where it helps, and where it does not.
+## My daily workflow
 
-## Writing Boilerplate and Repetitive Code
+I break every task into pieces small enough to fit in a single prompt. If I am adding a pagination component to a React table, I do not paste the whole table component and ask for pagination. I copy just the data-fetching hook and the column definitions, then ask: "Add cursor-based pagination to this hook. Return the new hook and a usage example."
 
-I do not ask AI to architect systems. I ask it to write the glue code I would otherwise copy from an old project or a documentation page.
+Here is the sequence I follow:
 
-Examples I use regularly:
+1. **Write a failing test first.** I write one test that describes the behavior I want. It fails because the code does not exist yet.
+2. **Ask for an implementation skeleton.** I paste the test and the surrounding file into my editor's AI chat. I ask for the minimum code to make the test pass.
+3. **Run the test suite.** If it passes, I move on. If it fails, I paste the error message back into the chat and ask for a fix.
+4. **Refactor only after it works.** Once the test is green, I ask: "Refactor this function for readability. Keep the same public interface and do not change behavior."
+5. **Review every line.** I read the AI-generated code as if a junior teammate wrote it. I do not merge anything I cannot explain.
 
-- Generating API client types from a Swagger/OpenAPI spec.
-- Writing the repetitive parts of React form validation schemas.
-- Converting a flat JSON response into TypeScript interfaces.
-- Creating the standard setup and teardown for Jest test suites.
+## Numbers I track
 
-The step that matters is context. I paste three examples of existing code from my own repository before asking for the new block. Without that context, the AI guesses my naming conventions and folder structure. With it, the output usually matches my style well enough that I only need to rename a few identifiers.
+I measure productivity by cycle time, not lines of code. Before I integrated AI into my editor, a standard CRUD endpoint with validation, database writes, and tests took me about four hours. Now it takes roughly two and a half hours. The time savings come almost entirely from boilerplate: writing repository interfaces, mapping DTOs, and generating test fixtures.
 
-## Debugging Stack Traces
+On test writing specifically, I am about twice as fast. I used to spend forty minutes writing edge-case tests for a single utility function. Now I spend fifteen minutes reviewing AI-generated cases and writing the two or three it misses.
 
-When an error appears in production logs, I copy the full stack trace and the surrounding function into a chat window. I also paste the relevant environment details: Node version, dependency versions, and the exact input that triggered the failure.
+## One honest limitation
 
-The AI often suggests causes I did not consider, such as a race condition in an async effect or a missing null check after a library update. I treat those suggestions as hypotheses, not fixes. I verify each one against the actual code before changing anything.
+The code AI writes is usually syntactically correct but logically shallow. It handles the happy path well and often misses error states, race conditions, or unusual input shapes. Because it looks polished, I am tempted to trust it more than I should. I have merged AI-generated code that passed every test but failed under concurrent load because the AI did not consider transaction isolation. That trade-off is real: I write code faster, but I spend more time reviewing it to catch the subtle mistakes the AI does not see.
 
-One pattern that works well: ask the AI to explain the error as if I am a junior developer on the team. That forces it to avoid jargon and surface the actual control flow instead of just restating the error message.
+## What I will not do
 
-## Learning Unfamiliar Codebases
+I never paste API keys, database credentials, or customer data into an AI chat window, even if the tool promises privacy. I also do not let AI choose my architecture. It can suggest a folder structure or a design pattern, but I decide where boundaries live. The AI is a pair programmer who types fast and knows a lot of syntax; I am still the engineer responsible for the system.
 
-Joining a new project means reading a lot of code I did not write. I use AI to summarize what a file does, but I always read the file myself first.
-
-My prompt usually looks like this:
-
-> Here is a service file from our payment module. Explain what this function does, what side effects it has, and what assumptions it makes about the database state.
-
-The AI is good at surfacing implicit assumptions, such as "this function assumes the order already exists in the database." Those assumptions are often the source of bugs when I modify the code later.
-
-## Writing Tests
-
-I write the test cases myself, but I ask AI to generate the test data fixtures and mock objects. A realistic mock for a nested GraphQL response can take twenty minutes to build by hand. The AI produces it in seconds, and I spend two minutes pruning fields that are irrelevant to the test.
-
-I also use it to generate edge cases: empty arrays, null values, expired tokens, and concurrent requests. Those are the cases I tend to forget when I am focused on the happy path.
-
-## The Honest Limitation
-
-AI writes code that looks correct but can reference APIs that do not exist, import functions from the wrong package, or introduce subtle security issues like hardcoded secrets or missing input validation. I have caught it suggesting a deprecated encryption method and inventing a method name on a standard library object.
-
-Because of that, I never accept AI-generated code without running the test suite and a static analysis pass. If I do not understand every line it produced, I do not merge it.
+If you want to adopt this, start with one file. Pick a function you have written before, ask the AI to write tests for it, and compare the results to what you would have written. Expand from there only when the review process feels faster than writing from scratch.
