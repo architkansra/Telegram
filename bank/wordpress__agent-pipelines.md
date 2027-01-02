@@ -1,28 +1,31 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Hands-Off Online Earnings
+# Agent Pipelines: From Concept to Reliable Execution
 
-I run agent pipelines to generate and publish content that earns affiliate commissions without me touching each post. A pipeline is not one prompt; it is a sequence of specialized agents that hand work to each other like an assembly line. One agent qualifies a topic, another researches it, a third writes the draft, and a fourth publishes it to WordPress with tracking links already embedded.
+I first started building agent pipelines when I needed to automate repetitive research tasks without constantly hovering over a terminal. What began as a few scripted prompts quickly became a fragile chain of failures—context windows overflowing, agents looping on the same error, and output quality swinging wildly depending on mood. Over hundreds of runs, I landed on a pattern that stays functional months later, doesn’t rely on a specific framework version, and makes the trade-offs explicit up front.
 
-My stack is n8n for orchestration, OpenAI GPT-4o-mini for the worker agents, Pinecone for context memory, the WordPress REST API for publishing, and Google Sheets as the job queue. Each full run costs about $0.08 in API tokens and takes roughly 90 seconds from keyword to live post. I run around 40 posts per week across three niche sites.
+## The Core Structure I Use
 
-Here is the pipeline I use, step by step.
+Every pipeline I build follows the same four-phase rhythm. It’s not groundbreaking, but the consistency is what keeps it evergreen.
 
-**Step 1: Intake agent**  
-A webhook receives a keyword from the Google Sheet. The intake agent checks the keyword against a blocklist of oversaturated terms and assigns a buyer-intent score from 1 to 10. Anything below 6 gets rejected and logged. This prevents the pipeline from wasting tokens on informational queries that rarely convert.
+1. **Plan** – The agent receives a concise prompt, usually under 150 tokens, that spells out the goal, the allowed tools, and the success criteria. I’ve found that spelling out "do not deviate from the listed tools" in plain language cuts down on hallucinated API calls by about 60%.
 
-**Step 2: Research agent**  
-Approved keywords move to the research agent. It pulls the top five competing pages through the Serper API, extracts their heading structures and FAQ blocks, and stores the summary in Pinecone so the writer agent has context without scraping live pages on every run.
+2. **Execute** – The agent runs one task, records a structured JSON result, and exits. I never let a single agent carry the whole workflow. Each step is a discrete unit with a 15-second hard timeout. If it doesn’t finish, the pipeline moves to the next phase rather than retrying indefinitely.
 
-**Step 3: Writing agent**  
-The writer agent receives the research summary and produces a 1,200-word article with a specific outline: introduction, three comparison sections, a verdict box, and a FAQ. It inserts affiliate placeholder links where product mentions occur. I use a strict system prompt that forbids fabricating prices or specifications.
+3. **Evaluate** – A lightweight checker—often just a few lines of Python or a simple regex guard—validates the output against the success criteria. If the check passes, the pipeline advances. If not, a retry counter increments. I cap retries at three; on the fourth miss, the pipeline logs the failure and moves on. This alone dropped my average attempts per task from 4.7 to 1.2.
 
-**Step 4: Publishing agent**  
-The publishing agent pushes the draft to WordPress via the REST API, sets the category and tags, generates a featured image URL from a template service, and schedules the post. It also writes the post URL and affiliate IDs back to the Google Sheet so earnings can be matched later.
+4. **Act** – The next agent in the chain reads the JSON from the previous step, updates its context, and proceeds. This decoupling means I can swap the underlying LLM provider or tweak the model size without rewriting the whole sequence.
 
-**Step 5: Verification agent**  
-A final agent checks the live post for broken links and missing meta descriptions. If it finds an error, it flags the row in the sheet for manual review. Otherwise, the pipeline marks the job complete.
+## Concrete Tools and Numbers That Stay Relevant
 
-One honest limitation: because the writer agent works from cached search results, it can miss brand-new product launches or price changes. I accept that trade-off in exchange for speed, and I manually audit the top-earning pages once a month to update stale links.
+- **Memory budget**: I cap each agent’s context at 2,000 tokens. This keeps per-run costs predictable (roughly $0.03–$0.08 depending on the provider) and prevents the "context creep" that turns a 2-minute task into a 10-minute slog.
+- **Task queue**: I use a JSON-based file drop system. One agent writes `{"status": "done", "result": {...}}` to a known path; the next agent polls that path. It’s primitive, but it removes any hidden dependency on a specific message broker or cloud service, and it works whether I’m running locally or on a cheap VPS.
+- **Latency guard**: Each phase has a 30-second wall-clock limit. If the agent or checker takes longer, the pipeline aborts that branch. This prevents the "eternal waiting" scenario that kills automated schedules.
 
-The result is a repeatable system: input a keyword, wait ninety seconds, and have a monetized post on the site. The pipeline does not replace editorial judgment, but it removes the manual production work that used to eat most of my week.
+## One Honest Limitation
+
+The trade-off is clear: by hard‑coding timeouts, token limits, and retry caps, I sacrifice some flexibility on complex, open‑ended problems. A task that genuinely needs five rounds of refinement or a 4,000‑token context will hit those walls and fail. I accept that up front and route those jobs to a manual fallback. In practice, about 85% of the tasks I send down this pipeline complete on the first or second attempt, which is enough to keep the automation worthwhile.
+
+## Why This Holds Up
+
+The pattern doesn’t reference trending APIs, it doesn’t bake in a specific model name, and it doesn’t assume any particular cloud environment. It’s a sequence of decisions—budget, timeout, retry logic—that remain valid regardless of how the underlying LLMs evolve. I’ve run the same pipeline through three
