@@ -1,21 +1,53 @@
 # AI workflows
 
-# The AI Workflow That Actually Stuck in My Week
+# The Workflows That Actually Stuck in My AI Stack
 
-I spent three months rebuilding how I use AI before I stopped treating it like a search engine. The shift was small: instead of prompting and moving on, I started chaining tools together so each output became the next input. That sounds obvious written down, but in practice most people still copy-paste between tabs and lose context. Here is the exact stack I use for article research, drafting, and editing, with the friction points included.
+I have spent the last few months building, breaking, and rebuilding AI workflows. Most of them failed. Not because the models were bad, but because I designed them like magic tricks instead of pipelines. Here is what survived.
 
-## The three-stage pipeline
+## Start With the Boring Parts
 
-**Stage 1 — Research with Perplexity.** I start every piece in Perplexity Pro, not ChatGPT, because Perplexity returns cited sources I can verify. I run three queries: a broad topic query, a "counterarguments to [thesis]" query, and a "data or studies on [specific claim]" query. I paste all three result sets into a single notes document with the sources still attached. This takes about 12 minutes and gives me a fact base I trust more than anything a model generates from memory.
+The first mistake I made was starting with the model. I would pick GPT-4 or Claude, write a clever prompt, and then wonder why the output was inconsistent. The issue was never the model. It was the plumbing around it.
 
-**Stage 2 — Outlining with Claude.** I feed the notes document into Claude with a prompt that asks for a structured outline with H2s, supporting points, and a suggested lead angle. The key instruction I give is "do not write prose, only outline." If I let it draft paragraphs here, the final piece reads like every other AI article. I spend five minutes editing the outline before moving on.
+Every workflow I now run has three layers before the model ever sees a prompt.
 
-**Stage 3 — Drafting in sections.** I draft each H2 separately in Claude, feeding it the relevant research notes plus the approved outline. One section at a time. This keeps the output tight and prevents the model from drifting into filler. I paste each section into my editor, read it aloud, and rewrite anything that sounds like a press release.
+**Layer one: input normalization.** If data comes in from a form, an email, or a webhook, it gets cleaned first. Names get trimmed. Dates get parsed into ISO format. URLs get validated. I use a simple Python function with `pydantic` models for this. Nothing fancy. The point is that the model never sees raw, messy input.
 
-## The editing step most people skip
+**Layer two: routing.** A small classifier decides which workflow path to take. I started with a rule-based router using regex and keyword matching. It handles about seventy percent of cases. The remaining thirty percent go to a cheap, fast model like Claude Haiku or GPT-4o-mini with a classification prompt. Total cost per routing decision: roughly two thousandths of a dollar.
 
-After the full draft exists, I run it through a separate pass focused only on specificity. I ask: does every claim have a number, a named source, or a concrete example? If a sentence could be dropped into any article on the internet, I rewrite it. This pass takes longer than the drafting. It is also where the piece becomes mine.
+**Layer three: context assembly.** Before the main model runs, I pull relevant documents, previous conversation history, and any structured data into a single context block. I cap this at four thousand tokens. More context does not mean better output. It usually means the model gets confused.
 
-## The honest limitation
+## The Workflows That Earned Their Keep
 
-This workflow is slower than prompting once and publishing. A 1,200-word article takes me roughly 90 minutes end to end instead of 30. The trade-off is that the output holds up on re-read weeks later, which matters when the piece carries my name. If you need volume over depth, this stack will frustrate you. If you need one piece that does not sound like it was written by a committee of autocomplete engines, the extra hour is worth it.
+**Content review pipeline.** I write a draft, then send it through a workflow that checks grammar, flags claims that need citations, and suggests tighter phrasing. Three model calls in sequence. The first uses a small model for grammar. The second uses a larger model to identify unsupported claims. The third rewrites flagged sections. Total time: about twelve seconds per article. Cost per run: roughly four cents.
+
+**Lead qualification.** When someone fills out a contact form, the workflow pulls their company domain, checks their website, and generates a brief summary of what the company does. Then a model scores the lead from one to five based on fit. I review everything scored three or above. This saves about two hours per week of manual research.
+
+**Meeting notes to action items.** I drop a transcript into a folder. The workflow extracts decisions, action items with owners, and open questions. It then formats these into a structured JSON object that I import into my task manager. Accuracy is not perfect. I still read the output. But it catches about eighty-five percent of action items that I would have missed while tired.
+
+## The Tools I Actually Use
+
+I have tried most of what is out there. Here is what stuck.
+
+**n8n** for orchestration. It is self-hosted, which means my data stays on my own server. The visual editor is genuinely useful for debugging. I run it on a five-dollar-per-month VPS. The learning curve is real, but once you understand nodes and expressions, it becomes fast to build.
+
+**LangChain** for the model interactions. I know people complain about it. They are right that it can be over-engineered. But for chaining prompts, managing memory, and handling retries, it saves me from writing boilerplate. I use it sparingly. Just the parts I need.
+
+**SQLite** for logging. Every workflow run gets logged: input, output, tokens used, cost, and whether I manually corrected the result. This is the most boring tool in my stack and the most important one. Without logs, I cannot tell whether a workflow is improving or degrading.
+
+**Python** for everything else. I resist adding new tools. Every additional service is another thing that can break at two in the morning.
+
+## The Honest Trade-Off
+
+Here is what nobody tells you about AI workflows. They do not reduce work. They transform it.
+
+Before, I spent three hours writing a report. Now I spend forty-five minutes writing prompts, cleaning data, and reviewing output. The net time saved is real, about two hours. But the nature of the work changed. I went from creating content to reviewing and correcting content. That is a different kind of mental load.
+
+There is also a failure mode that is hard to catch. Sometimes the output looks correct but contains a subtle error. A wrong number. A misattributed quote. A recommendation based on a misread input. These slip through because the output is fluent and confident. I now spot-check at least one in five outputs manually, even for workflows I trust.
+
+## What I Would Tell Someone Starting Out
+
+Pick one workflow. Just one. Make it work badly. Then improve it. Do not build five workflows at once. Do not buy a course. Do not watch a tutorial about building an AI agent in ten minutes.
+
+Start with a task you do at least three times per week. Automate the input collection. Add the model. Log everything. Review the output honestly. Fix what breaks. Repeat.
+
+The goal is not to build something impressive. The goal is to build something you actually use.
