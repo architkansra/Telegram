@@ -1,73 +1,51 @@
 # Content automation
 
-# Content Automation: A Practical WordPress Workflow for Publishing Without Burning Out
+# How I Automate Content Without Losing My Voice
 
-I treat content automation as plumbing, not as a magic author. The win is not “press a button and get paid.” The win is removing the repetitive steps between an idea and a published WordPress post so I can spend more time on judgment: what to publish, who it serves, whether it is accurate, and whether it deserves to exist.
+I used to write every article by hand. I would stare at a blank document, research for hours, and publish one piece per week. The output was decent, but my income capped because my time capped. I built a content automation system to break that ceiling. It now handles the mechanical work while I keep the judgment.
 
-This guide walks through a practical content automation setup for WordPress-based online earning: niche sites, affiliate content, lead generation pages, comparison posts, email capture assets, and digital product support articles. It is written for people who want a repeatable system, not a fantasy of unlimited output.
+Here is the exact setup I run.
 
-## What content automation actually means
+## The Stack
 
-Content automation is the process of using tools to handle repeatable production tasks: collecting inputs, organizing topics, drafting outlines, formatting posts, inserting images, setting categories, adding internal links, scheduling, and pushing updates to WordPress.
+I use five tools connected in a linear workflow:
 
-It does not mean skipping editorial responsibility. If the input is vague, the research is thin, or the offer is weak, automation makes the weakness faster and more visible. A bad writer with automation becomes a bad writer with a bigger footprint.
+- **Airtable** for the content calendar and idea queue
+- **Make** as the automation glue between apps
+- **OpenAI API** for drafting and outlining (costs roughly $0.08 to $0.15 per article)
+- **WordPress REST API** for publishing without logging into the dashboard
+- **Canva API** for feature image generation from templates
 
-A useful automated workflow usually has five layers:
+Total monthly software spend is under $100. I publish eight articles per week across two sites.
 
-1. **Input capture**: keyword lists, customer questions, product feeds, competitor gaps, sales call notes, support tickets.
-2. **Planning**: topic clustering, intent labeling, brief generation, prioritization.
-3. **Drafting**: first-pass outlines, section frameworks, metadata, FAQ drafts.
-4. **Publishing**: WordPress creation, formatting, categories, tags, featured image, internal links.
-5. **Quality control**: factual checks, originality review, compliance review, conversion review.
+## The Workflow, Step by Step
 
-If any layer is missing, the system leaks. Most beginners automate drafting and ignore quality control. That is backwards.
+**Step 1: Log the idea.**  
+When a topic enters my head, I drop it into an Airtable base with three fields: keyword, target audience, and intended monetization angle (affiliate, ad, or product). I do not write the article yet. I just capture the seed.
 
-## The stack I would start with
+**Step 2: Generate the outline.**  
+A Make scenario watches the Airtable view. When a record moves to "Ready to Outline," it sends the keyword and audience to the language model API with a strict prompt: produce an H1, five H2s, and one bullet-point takeaway per section. The output lands back in Airtable.
 
-For a lean setup, I would use:
+**Step 3: Draft the body.**  
+The same scenario takes the approved outline and asks the model to write each section under 300 words, using short sentences and no transitional fluff. I set the temperature to 0.7 so the copy stays readable but not robotic. The draft returns to Airtable as plain text.
 
-- **WordPress** as the CMS.
-- **Google Sheets** or **Airtable** as the content pipeline.
-- **Make** or **Zapier** to connect apps.
-- **WP All Import** if importing structured data such as product listings or location pages.
-- **Rank Math** or **Yoast SEO** for on-page checks.
-- **ThirstyAffiliates** or **Pretty Links** for affiliate link management.
-- **Canva** or a templated featured-image workflow for consistent visuals.
-- **Google Docs** for human editing before WordPress upload.
-- An AI writing tool or API for briefs and first drafts, with a human editor in the loop.
+**Step 4: Human edit.**  
+This is the non-negotiable step. I open the draft and do three things: cut any sentence that sounds like a brochure, insert one specific example from my own experience, and rewrite the introduction so it makes a promise instead of stating the obvious. I spend twelve to fifteen minutes per article here.
 
-You do not need all of these on day one. A spreadsheet, WordPress, and an editor checklist can run surprisingly far. Add automation only when a step is repeated enough to annoy you.
+**Step 5: Publish to WordPress.**  
+Once I mark the record "Approved," Make pushes the title, body, meta description, and category to WordPress via the REST API. It sets the post to draft status, not live, so I can do a final preview. The feature image is generated from a Canva template and attached automatically.
 
-## Step 1: Build a content pipeline before automating anything
+**Step 6: Distribute.**  
+A separate scenario pulls the published URL and writes three social variations—one for X, one for LinkedIn, one for a newsletter snippet. I paste those manually into my scheduling tool. I do not auto-post social because the tone needs a final read.
 
-Create a sheet with these columns:
+## What the Numbers Look Like
 
-- Working title
-- Primary keyword
-- Search intent: informational, commercial, transactional, navigational
-- Target reader
-- Product or offer angle
-- Affiliate program or monetization path
-- Required sources
-- Outline status
-- Draft status
-- Edit status
-- WordPress status
-- URL
-- Notes
+Before automation: one article per week, four to five hours of work, $0 direct software cost.
 
-A simple status flow works well: `Idea → Brief Ready → Draft → Edited → Uploaded → Published → Reviewed`.
+After automation: eight articles per week, about ninety minutes of my time (mostly editing and approval), roughly $4 to $6 per month in API fees. The cost per published piece is under one dollar. The bottleneck shifted from writing time to my editing capacity.
 
-Start with 25 to 50 topics, not 500. Fifty well-briefed topics are more valuable than a giant dump of loosely related keywords. If you cannot explain why a post exists in one sentence, it should not enter the pipeline.
+## The Honest Limitation
 
-## Step 2: Separate intent before drafting
+Automation is weak at opinion and personal narrative. The model can summarize what others say, but it cannot tell a story about a campaign that failed or a product I regretted buying. If I let it write those sections, the content reads like a generic encyclopedia entry. I reserve the first-person stories and strong takes for myself, and I use automation for research synthesis, structure, and first drafts.
 
-Automation performs better when intent is explicit. I label every topic before drafting:
-
-- **Informational**: “how to clean a cast iron skillet”
-- **Commercial investigation**: “best espresso machine for small kitchens”
-- **Transactional**: “Breville Barista Express discount”
-- **Comparison**: “Notion vs Obsidian for freelancers”
-- **Problem-aware**: “why is my sourdough dense”
-
-Each intent needs a different structure. Informational posts need clarity and completeness. Commercial investigation posts need criteria, trade-offs, and honest recommendations. Transactional pages need price context, trust signals, and a clear call to action. Mixing these up is where automated content usually fails
+## Why It Works
