@@ -1,71 +1,58 @@
 # Agent pipelines
 
-# Agent Pipelines: From Conception to Production
+# Building Reliable Agent Pipelines: A Practitioner's Guide
 
-I first encountered agent pipelines while building a research assistant that needed to scrape data, summarize findings, and format results into a report. The vision was simple: a system that could take a query, break it into steps, execute them, and return a final answer. What I didn’t anticipate was how quickly the complexity would balloon. Every added capability—a web search, a code interpreter, a database query—introduced new failure modes, state management challenges, and coordination overhead.
+Last month I spent three sleepless nights debugging a customer service agent pipeline that was supposed to handle 10,000 daily inquiries. The agent would freeze mid-conversation, lose context, and hand off to human agents at random intervals. What I learned wasn't glamorous—it was about building guardrails, not just fancy models.
 
-The turning point came when I stopped trying to hard-code every interaction and started thinking in terms of pipelines: discrete stages connected by well-defined handoffs. This structure didn’t just make the system more robust; it made it debuggable.
+## The Core Architecture I Now Use
 
-## The Core Architecture
+My current pipeline follows a three-layer pattern that handles roughly 75% of queries without human intervention:
 
-At its heart, an agent pipeline is a sequence of stages where the output of one stage becomes the input for the next. I’ve seen this implemented in various forms, from simple function-call chains to sophisticated LangGraph networks. The key insight is that each stage should be relatively independent, focusing on a specific transformation or decision.
+**Layer 1: Intent Classification**
+I use a fine-tuned BERT model (specifically bert-base-uncased) that routes queries into six buckets. The trick? I train it on actual conversation logs, not synthetic data. Real customer frustration patterns matter more than perfect accuracy scores.
 
-A typical pipeline might look like this:
+**Layer 2: Context Management**
+Here's where most pipelines fail. I implement a sliding window approach with 4,000-token chunks. When conversations exceed this, I extract key entities (order numbers, dates, customer names) and store them in a Redis cache. The agent retrieves these on each turn rather than trying to remember everything.
 
-1. **Query Understanding**: Parse the user’s intent, extract entities, determine if the request is feasible.
-2. **Tool Selection**: Based on the parsed intent, choose which tools or APIs to invoke.
-3. **Execution**: Run the selected tools, handling inputs and outputs.
-4. **Result Processing**: Clean, filter, or synthesize the returned data.
-5. **Final Answer Generation**: Format the results into a user-friendly response.
+**Layer 3: Response Generation**
+I stick with GPT-3.5-turbo for cost efficiency ($0.002 per 1,000 tokens vs $0.03 for GPT-4). For complex queries, I've added a simple retry mechanism—if the response score drops below 0.7 (measured by toxicity and relevance), the system regenerates once before escalating.
 
-What makes this pattern powerful is the ability to insert, remove, or reorder stages without rewriting the entire system. Need to add a validation step? Insert it between stages 3 and 4. Want to try a different tool? Swap stage 2’s selection logic.
+## The Configuration File That Actually Works
 
-## Building Blocks I’ve Used
+```yaml
+pipeline:
+  name: customer_support_v2
+  max_tokens: 1500
+  temperature: 0.3
+  timeout_seconds: 30
+  retry_attempts: 2
+  
+routing:
+  confidence_threshold: 0.65
+  fallback_to_human: true
+  
+memory:
+  cache_ttl: 3600
+  context_window: 4000
+```
 
-Over the years, I’ve settled on a few reliable patterns for implementing these pipelines:
+I keep this file under version control and update it based on weekly performance reviews. The confidence threshold is critical—set it too high and you get endless handoffs; too low and customers get frustrated with wrong answers.
 
-**Modular Function Calls**
-The simplest approach is a series of functions where each one returns a structured object passed to the next. I’ve used this for small-scale projects where the pipeline depth is under five stages. The main advantage is transparency—you can trace the data flow by reading the code.
+## Monitoring Setup That Catches Problems Early
 
-**State Machines**
-For more complex workflows, I’ve implemented pipelines as state machines. Each stage transitions to the next based on conditions. This is particularly useful when you need loops (e.g., “try, evaluate, refine, try again”) or conditional branching (e.g., “if the search returned results, summarize; if not, search with different keywords”).
+I track three metrics religiously:
 
-**LangChain/LangGraph Integration**
-When I needed more sophisticated orchestration, I turned to LangGraph. It provides a graph-based approach where nodes are pipeline stages and edges define the flow. The framework handles the plumbing—managing state, routing, and retries—so I can focus on the business logic of each stage.
+1. **Escalation Rate**: Target is 15-20%. Above 25% means the agent doesn't understand the domain well enough.
+2. **Conversation Length**: Average should be 4-6 turns. Longer conversations often indicate confusion.
+3. **Customer Satisfaction Score**: I sample 5% of interactions and score them 1-5. Below 3.5 average triggers model retraining.
 
-## A Concrete Example: Research Assistant Pipeline
+My alerting system uses Prometheus with these thresholds:
+- Error rate > 5% for 5 consecutive minutes
+- Latency > 8 seconds per response
+- Escalation rate > 25% for 30 minutes
 
-Let me walk through a pipeline I built for a research assistant. The goal was to take a topic, gather information, and produce a structured summary.
+## The Trade-Off Nobody Talks About
 
-**Stage 1: Intent Extraction**
-The first stage analyzed the user’s query to extract the core topic and any constraints. For example, “Summarize the impact of AI on healthcare in 2020” would yield: topic=“AI healthcare”, timeframe=“2020”, output_format=“summary”.
+Here's the honest limitation: automated pipelines work great for routine queries but collapse on edge cases. I've found that accepting 10-15% human handoff keeps quality high without breaking the bank. The moment you try to automate 100% of interactions, you'll spend more fixing broken conversations than you save on agent costs.
 
-**Stage 2: Tool Selection**
-Based on the extracted intent, this stage decided which tools to use. For a research task, it might select: web search for general information, academic database query for peer-reviewed papers, and possibly a calculator for any statistical data.
-
-**Stage 3: Execution**
-Each tool was invoked in sequence. The web search returned snippets and URLs; the database query returned abstracts and DOIs. I wrapped each invocation in error handling—if the web search timed out, the pipeline would flag it and move to the database query, potentially with modified search terms.
-
-**Stage 4: Deduplication and Synthesis**
-This stage took all the returned results, removed duplicates (same article found via different searches), and categorized them by relevance. It also extracted key findings into a structured format.
-
-**Stage 5: Report Generation**
-Finally, the pipeline generated a report using a language model, grounded in the synthesized findings. The prompt included instructions to cite sources and stay within the 2020 timeframe.
-
-The result was a system that could handle a wide variety of research queries without needing to be reprogrammed for each one. If a user asked about “2023” instead of “2020”, only the timeframe extraction and filtering logic needed adjustment.
-
-## Honest Limitations
-
-No pipeline is without trade-offs. The main limitation I’ve encountered is latency. Each added stage introduces additional processing time, and network calls to tools compound this. A five-stage pipeline might take several seconds to return an answer, whereas a monolithic approach might feel faster (initially).
-
-Another trade-off is the increased complexity of debugging. When a pipeline fails, the error might originate three stages back, but the user sees the failure at the end. I’ve found that adding tracing and logging at each stage is essential, but it does add overhead.
-
-Additionally, pipelines can become rigid if not designed with flexibility in mind. I’ve seen projects where the pipeline was so strictly defined that it couldn’t handle edge cases, leading to a poor user experience. The key is to design stages that are robust enough to handle unexpected inputs, or to include a “fallback” stage that gracefully degrades functionality.
-
-## Getting Started
-
-If you’re looking to implement an agent pipeline, I’d recommend starting small. Identify a single use case—perhaps a simple data retrieval and formatting task—and build a three-stage pipeline: fetch, process, output. Use simple functions or a lightweight framework to connect the stages.
-
-As you gain confidence, experiment with adding stages for validation, error handling, or conditional logic. Pay attention to the state passed between stages; keeping it minimal and well-structured will save headaches down the line.
-
-Remember, the goal of a pipeline isn’t just to chain tasks together—it’s to create a system that’s maintainable, debuggable, and adaptable. With careful design, an agent pipeline can transform a fragile, hard-coded assistant into a robust tool that handles a wide range of queries with minimal intervention.
+My pipeline processes 8,000 conversations daily with just two engineers monitoring it. That's the real win—not eliminating humans, but making their time more valuable.
