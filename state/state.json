@@ -98,11 +98,11 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "chanmari fc vs real kashmir standings",
+    "topic": "AI microlearning platforms that pay creators per minute watched",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -211,7 +211,8 @@
     "install-jenkins-on-ec2-amazon-linux-2023-with-user-data-jenk": 1798906926.3331106,
     "my-2027-goals-better-side-projects-10-research-papers-and-so": 1798907214.6124036,
     "golmaal-5-release-date": 1798907362.915347,
-    "chanmari-fc-vs-real-kashmir-standings": 1798908040.5143824
+    "chanmari-fc-vs-real-kashmir-standings": 1798908040.5143824,
+    "ai-microlearning-platforms-that-pay-creators-per-minute-watc": 1798908454.4327855
   },
   "warmup": {
     "last_run": "2027-01-02 16:31",

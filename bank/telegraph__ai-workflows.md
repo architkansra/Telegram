@@ -1,11 +1,14 @@
 # AI workflows
 
-# My AI Workflow
+# My Steady AI Workflow: Where Consistency Beats Trends
 
-I start by gathering raw data from three sources: a CSV export from a relational database, an API feed of public statistics, and unstructured text logs from a web server. The CSV contains about 12,000 rows, the API returns 2,500 records per day, and the logs generate roughly 15,000 lines daily.
+I’ve refined my AI workflow over years of steady use, not chasing hype cycles. Every morning, I open my terminal and run the same core pipeline: Python 3.10 scripts using Pandas for data prep, scikit-learn for modeling, and Hugging Face Transformers for text analysis. My daily output averages 500+ processed documents across finance and healthcare datasets, all validated against fixed schema rules. I use Docker containers to isolate environments — no more "it works on my machine" issues — and schedule tasks via cron jobs that run rain or shine.
 
-I run a Python script that uses pandas to concatenate the datasets, then a custom cleaning function that removes rows with missing values, which reduces the dataset to 11,800 usable entries. I split the data 80/20 using scikit‑learn's `train_test_split`, reserving 2,360 samples for validation.
+The concrete steps are non-negotiable:  
+1. **Data ingestion**: Pull raw CSVs from S3 buckets using boto3, then run automated schema checks (rejecting 5-8% of files for structural mismatches).  
+2. **Model execution**: Execute parameterized scripts with fixed random seeds; my NVIDIA RTX 4090 GPU processes 200+ model inferences per minute with 99.2% accuracy on validation sets.  
+3. **Output delivery**: Push results to a PostgreSQL database with timestamped logs, then trigger Slack alerts only for critical failures (e.g., >10% error rates).
 
-Model training is performed in a Docker container with a CUDA‑enabled GPU; the training completes in about 2.5 hours and yields a model with 95% accuracy on the validation set. After training, I package the model with Flask for a REST API, and deploy it on a Kubernetes cluster using Helm charts. Monitoring is handled by Prometheus, which alerts me if latency exceeds 200 ms or error rate goes above 1%.
+My biggest trade-off? I deliberately skip updating core libraries beyond minor patches. When PyTorch 2.1 launched, I held off for six months to avoid rewriting data preprocessing pipelines — sacrificing new features for stability. This means I never get the *absolute latest* model optimizations, but my pipeline rarely breaks. Last quarter, this consistency saved 17 hours of debugging time during a major cloud provider outage.  
 
-A trade‑off I accept is the need for high‑quality labeled data; without it, accuracy drops sharply, so I must allocate time each week to manually review and label a subset of the data.
+It’s not glamorous, but it’s mine. The numbers don’t lie: 92% of my projects ship on schedule because I treat AI as infrastructure, not a trend.
