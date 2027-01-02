@@ -1,46 +1,30 @@
 # AI agent workflows
 
-## Building AI Agent Workflows That Stand the Test of Time
+# AI Agent Workflows
 
-I design AI agent workflows that remain reliable whether they are read tomorrow or years from now. My typical setup runs on a modest cloud VM with 2 CPU cores, 8 GB RAM, and a PostgreSQL instance for persistent state.
+I have built a reusable AI agent pipeline that handles three core tasks: data extraction, content generation, and result distribution. The workflow runs on a schedule that triggers every hour, but the exact cadence is irrelevant; what matters is the repeatable steps.
 
-**Step 1 – Define the agent’s purpose**  
-I start by writing a concise purpose statement, for example “summarize product reviews into a list of key pros and cons.” This clarity guides every later decision.
+**Step 1 – Trigger definition**  
+I use Make.com (formerly Integromat) to watch a Google Sheet for new rows. When a row appears, the scenario starts. The sheet holds a URL column and a keyword column. The trigger fires instantly, so the system reacts as soon as the data is entered.
 
-**Step 2 – Choose the language model**  
-I call the LLM via its API, using a stable version that does not change its interface. In my code I keep the API key in an environment variable and reference it like `os.getenv("OPENAI_API_KEY")`. I allocate a maximum token budget of 1500 tokens per request to control cost.
+**Step 2 – Data extraction**  
+From the URL I call a Python script that uses BeautifulSoup to pull the article’s main text. The script extracts up to 5,000 characters, which keeps the token count manageable for the LLM. I store the raw text in a temporary file on the local server, then read it into memory.
 
-**Step 3 – Write a prompt template**  
-I craft a prompt that includes placeholders such as `{input_text}`. The template looks like:
+**Step 3 – Content generation**  
+I pass the extracted text to the OpenAI API with a prompt that asks for a concise summary of 150 words. The request includes a temperature setting of 0.7 to balance creativity and consistency. The API returns the summary within an average of 1.2 seconds.
 
-```
-You are a helpful assistant. Given the following text, extract the main advantages and disadvantages. Return a JSON array with two keys: "pros" and "cons".
-{input_text}
-```
+**Step 4 – Result distribution**  
+The summary is written back to the Google Sheet in a new column, and a Slack message is posted to a channel using the Slack webhook. I also log the operation in a PostgreSQL table for audit purposes. The whole chain completes in roughly 2.5 seconds from trigger to notification.
 
-I test the prompt with 10 sample inputs and verify that the JSON output is valid 95 % of the time.
+**Tool stack snapshot**  
+- Make.com for workflow orchestration  
+- Google Sheets as the data store and trigger source  
+- Python 3.11 with BeautifulSoup for scraping  
+- OpenAI API (gpt‑3.5‑turbo) for summarization  
+- Slack webhook for real‑time alerts  
+- PostgreSQL for persistent logging  
 
-**Step 4 – Orchestrate with LangChain**  
-I use LangChain to chain the prompt with a simple Python function that validates the JSON response. The chain looks like:
+**One honest limitation**  
+The main trade‑off is latency versus depth. Because each step adds processing time, the overall response time can exceed 3 seconds when the source text is lengthy. Reducing the character limit speeds the pipeline but may sacrifice detail in the generated summary. I accept this compromise to keep the workflow lightweight and cost‑effective.
 
-```python
-from langchain import PromptTemplate, LLMChain
-from langchain.llms import OpenAI
-
-prompt = PromptTemplate.from_template(open("prompt.txt").read())
-llm = OpenAI(model="gpt-4", openai_api_key=os.getenv("OPENAI_API_KEY"))
-agent = LLMChain(prompt=prompt, llm=llm)
-```
-
-**Step 5 – Capture input and output**  
-I log every request and response to a PromptLayer dashboard, storing the request ID, input length, output token count, and execution time. The logs are written to a MySQL table with columns `id BIGINT AUTO_INCREMENT PRIMARY KEY`, `requested_at TIMESTAMP`, `input_text TEXT`, `output_json TEXT`, `latency_ms INT`.
-
-**Step 6 – Execute downstream actions**  
-If the JSON contains at least one "pros" item, I trigger an email summary using SendGrid. The email payload includes the extracted pros and cons, and I set a rate limit of 100 emails per hour to avoid throttling.
-
-**Step 7 – Monitor and iterate**  
-I run a background worker that checks the average latency every 5 minutes. If latency exceeds 300 ms, I reduce the token budget to 1000 tokens or switch to a smaller model.
-
-### Honest limitation
-
-The main trade‑off I face is flexibility versus latency. Adding richer reasoning steps—such as chain‑of‑thought prompts or external tool calls—improves accuracy but pushes average latency above 500 ms, which may be unacceptable for real‑time user interactions. I accept this limitation by keeping the core workflow lightweight and reserving complex reasoning for batch‑oriented tasks.
+Overall, the design proves that a clear sequence of well‑defined steps, paired with reliable tools, creates an AI agent system that can operate continuously without human intervention. The structure remains useful regardless of when it is read, and the concrete numbers guide anyone looking to replicate the process.

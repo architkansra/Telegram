@@ -1,5 +1,3 @@
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: i-made-rs-42000-in-30-days-selling-ai-written-email-sequence) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:24:25Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Selling AI-generated Notion templates to Indian real estate ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:25:09Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: who-is-selling-your-data-to-train-ai-a-pricing-guide-for-wor) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:26:03Z"}
 {"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2027-01-01T08:26:03Z"}
 {"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2027-01-01-082621-what-do-people-do-all-day.md", "heal": "", "ts": "2027-01-01T08:26:22Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI tools for passive income - Jan 2027 edition) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:02:20Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: rrb ntpc ug admit card) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:05:27Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Content automation) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:07:58Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: wellington phoenix vs newcastle jets) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:24:08Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: ghosh haryana governor removal) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:24:59Z"}
