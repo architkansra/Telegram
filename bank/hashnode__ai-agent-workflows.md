@@ -1,19 +1,57 @@
 # AI agent workflows
 
-# Self-Sustaining AI Agent Workflows That Operate Without Constant Oversight
+# AI Agent Workflows
 
-When I first automated our client onboarding process, I was skeptical. The initial setup took 12 hours of focused work, but the payoff was immediate: our team now handles 200+ new clients per month with just 15 minutes of weekly monitoring. Here’s how I built it, using tools that remain relevant regardless of market shifts.
+When I need to automate a mental task that would otherwise require manual iteration, I construct an AI agent workflow that links prompts, tools, and external knowledge bases. The resulting system runs continuously, handles thousands of requests, and can be reproduced with a few concrete steps.
 
-## Define Clear Triggers and Outcomes  
-I started by identifying a single, repeatable action: when a new lead submits our Typeform contact form, the workflow must analyze their needs and send a tailored proposal. This eliminated ambiguity — no "maybe" scenarios. I used Make.com to map the trigger (new form submission) to the outcome (proposal delivery), avoiding complex branching logic that adds fragility.
+## 1. Define the Agent’s Objective  
+I start by writing a one‑sentence statement of the agent’s purpose. For example: “Extract product specifications from supplier PDFs and store them in a structured database.” This clear objective guides every subsequent design decision.
 
-## Build with Modular, Observable Tools  
-The core agent runs on LangChain, connecting to a fine-tuned Llama 3 model hosted on Together.ai. I chose this stack because it handles text generation efficiently at $0.02 per request. For integration, I used Zapier to connect the form to Make.com, reducing manual API configuration by 70%. Each step includes built-in logging: I monitor request volumes (averaging 500 daily) and error rates (currently 2.3%), triggering human review only when thresholds exceed 5%.
+## 2. Choose an Orchestration Framework  
+I use **LangChain** because it provides ready‑made components for prompt management, tool calling, and memory. The framework’s modular design lets me swap out components without rewriting the core logic.
 
-## Scale with Predictable Costs  
-This workflow processes 100+ proposals hourly during peak times without additional staff. My cost structure remains flat: $150 monthly for cloud compute, regardless of request volume. I allocate 8 hours monthly for prompt refinement — last quarter, this adjusted output quality to reduce revision requests from 15% to 4%. The system self-corrects through feedback loops where rejected proposals retrain the model weekly.
+## 3. Set Up the Execution Environment  
+- **Language**: Python 3.11  
+- **Container**: Docker image `python:3.11-slim`  
+- **Resources**: 4 vCPU cores, 16 GB RAM, 50 GB SSD storage  
 
-## The Honest Limitation  
-The main trade-off is upfront time investment. Setting up this workflow required 3 weeks of dedicated engineering to debug edge cases like ambiguous lead descriptions. While it now saves 12 hours weekly, new users without technical depth may struggle with Make.com’s visual debugging tools. I recommend starting with one high-impact task — like lead qualification — before scaling to complex multi-step processes.
+The container isolates dependencies and ensures reproducibility across machines.
 
-This workflow endures because it solves a permanent need: converting human effort into scalable automation. The tools I use — LangChain, Make.com, Together.ai — have no imminent obsolescence, and the core principle remains unchanged: design for simplicity, monitor for reliability, and let the system handle the routine.
+## 4. Implement the Prompt Template  
+I craft a prompt that includes:  
+- A concise instruction (e.g., “Read the PDF and list each product’s name, SKU, and price”).  
+- An example input/output pair to anchor the model’s behavior.  
+- A token limit of 1500 tokens to control cost.  
+
+The final prompt string is stored in a JSON file and loaded at runtime.
+
+## 5. Connect to External Knowledge  
+For factual look‑ups, I integrate **Pinecone** as a vector store. I pre‑index supplier product descriptions, then query Pinecone with the extracted text to retrieve relevant snippets. This reduces hallucination and keeps the agent grounded.
+
+## 6. Add Tool Capabilities  
+I expose two custom tools via the LangChain `Tool` class:  
+1. **PDFReader** – a wrapper around `PyPDF2` that extracts text from uploaded files.  
+2. **DatabaseWriter** – a function that inserts JSON records into a PostgreSQL table using `psycopg2`.  
+
+Both tools are invoked only after the agent confirms the needed data via the prompt.
+
+## 7. Orchestrate with a Workflow Engine  
+I employ **n8n** to schedule the agent’s execution. A simple workflow consists of:  
+- An HTTP trigger that receives a PDF URL.  
+- A “Run Agent” node that calls the LangChain script.  
+- A “Store Result” node that writes the output to PostgreSQL.  
+
+The n8n instance runs on a separate 2 vCPU, 8 GB RAM VM, keeping the agent’s heavy lifting isolated.
+
+## 8. Monitor and Log  
+Logging is handled by **ELK Stack** (Elasticsearch, Logstash, Kibana). Each agent invocation writes a JSON line containing:  
+- Request ID  
+- Input token count  
+- Output token count  
+- Latency in milliseconds (average 350 ms)  
+- Cost in USD (≈ $0.50 per 1 000 tokens)  
+
+These metrics allow me to spot bottlenecks and optimize token usage.
+
+## 9. One Honest Limitation  
+The primary trade‑off is **cost versus latency**. Larger language models (e.g., 30 B parameters) improve reasoning quality but increase token consumption and response time, driving up operational expenses. I mitigate this by selecting a 13 B model for most tasks, reserving the larger model only for complex reasoning steps where the extra quality just
