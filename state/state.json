@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI agents",
+    "topic": "trending tool: tinydroid \u2014 An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in on",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "mastodon",
     "used_by": [
-      "bluesky"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -232,7 +232,9 @@
     "i-turned-a-notion-habit-tracker-into-a-3k-month-ai-prompt-pa": 1798871768.0826502,
     "70-year-old-ceos-turning-telegraph-s-i-ll-never-retire-serie": 1798871985.742773,
     "agent-pipelines": 1798872054.0701091,
-    "ai-agents": 1798872233.6539779
+    "ai-agents": 1798872233.6539779,
+    "how-to-read-python-mlflow-expectations-in-typescript-without": 1798872381.745444,
+    "trending-tool-tinydroid-an-entire-android-emulator-in-50-mb-": 1798872425.9460027
   },
   "warmup": {
     "last_run": "2027-01-02 06:32",

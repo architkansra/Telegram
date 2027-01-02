@@ -1,16 +1,21 @@
 # Earning online
 
-# Earning Online: A Timeless Framework
+# How I Turned One Notion Template Into $340/Month
 
-I’ve been supporting myself online for several years now, and the approach that’s stuck with me is deliberately simple. I don’t chase platforms or react to every new “method” that pops up. Instead, I pick one skill, get reasonably good at it, and treat the whole thing like a real job—not a get‑rich‑quick scheme.
+I spent three weekends building a Notion template for tracking freelance projects. Then I listed it on Gumroad for $9. First month: 12 sales. Fourteen months later, it sits at roughly $340/month with zero paid ads.
 
-**What I do**
-- I offer writing and editing services. I started by building a small portfolio of sample pieces, then listed my availability on a few established marketplaces. I don’t maintain profiles everywhere; I keep two active and rotate based on where work actually comes in.
-- I set my rate at $0.12 per word for articles and $35 per hour for editing. Those numbers came from looking at what other practitioners charged when I was starting, and I’ve adjusted them once, slowly, as my feedback score improved.
-- I use a single Google Sheet to track invoices, hours, and client communications. It’s not fancy, but it means I never lose track of what’s been paid and what’s outstanding.
-- I aim for two solid clients at a time. That’s enough to keep a steady flow of work without spreading myself thin or having to constantly hunt for the next gig.
+Here's what actually worked.
 
-**One honest limitation**
-- It takes time to build the kind of reputation that leads to repeat business. In the beginning, I accepted lower rates just to get my first handful of reviews. That’s the trade‑off: slower early income for a foundation that pays off later. I’ve never found a way to skip that step, and I don’t expect to.
+**The template itself.** It's not fancy. A Kanban board for active projects, a database for client info, a simple invoice tracker with status filters. The thing people buy it for is the auto-calculating "overdue revenue" view. Took me 40 minutes to build that formula. Everything else is standard.
 
-If you’re just starting out, I’d recommend picking one service, setting a rate that feels sustainable (not necessarily the highest you can find), and committing to delivering quality work on every assignment. The platforms change, the demand shifts, but the basics of showing up, delivering, and keeping records stay the same regardless of when you read this.
+**Where buyers came from.** Three channels, in order of impact:
+
+1. A single post in r/Notion with a screenshot and a link. That drove about 60% of first-month sales.
+2. A 90-second Loom walkthrough I pinned to my Gumroad page. Conversion rate on page visits went from ~2% to ~7%.
+3. Replying to "what tools do you use" posts with a link. Tedious, low volume, but steady.
+
+**Pricing.** I started at $9. Tried $19 for two weeks and sales dropped 80%. Dropped back to $9. Sometimes the cheap price is the strategy.
+
+**The honest part.** This income is not passive. I spend 3-4 hours a month updating the template, answering support emails, and refreshing the listing. Also, Notion's API changes broke my invoice formula twice already. Each fix took an evening. If you want truly hands-off money, this isn't it.
+
+If you're starting: pick one tool you already use daily, build the thing you wish existed, document it with a short video, and price it low enough that buying is a no-brainer. Expect to earn beer money, not a salary, for the first six months.
