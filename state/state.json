@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI mob bosses and the first kill by a robot: 2027\u2019s most troubling tech predictions - The Guardian",
+    "topic": "AI and the Search for Abortion Care in India - orfonline.org",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -218,7 +218,8 @@
     "trending-tool-wet-pixels-pixel-art-solved-with-dynamic-light": 1798872492.3475535,
     "trending-tool-pocketnt-run-windows-programs-on-android-witho": 1798872589.3148549,
     "ai-companies-face-backlash-over-mishandling-of-user-data-wsj": 1798874096.9274108,
-    "ai-mob-bosses-and-the-first-kill-by-a-robot-2027-s-most-trou": 1798878982.03422
+    "ai-mob-bosses-and-the-first-kill-by-a-robot-2027-s-most-trou": 1798878982.03422,
+    "ai-and-the-search-for-abortion-care-in-india-orfonline-org": 1798879196.4887297
   },
   "warmup": {
     "last_run": "2027-01-02 07:33",
