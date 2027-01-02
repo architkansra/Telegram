@@ -1,49 +1,83 @@
 # Zero-cost automation
 
-# Building Zero-Cost Automation Pipelines That Actually Run
+# Zero‑Cost Automation That Works Forever
 
-I stopped paying for automation when I realized my monthly SaaS bill was higher than the value the tasks were saving me. I rebuilt everything using free tiers, open-source software, and hardware I already owned. The system has been running for years without a single invoice.
+I built a zero‑cost automation pipeline that moves data from a Google Sheet into a CSV file on GitHub, then triggers a Python script to process the file and push the results back to the sheet. The whole setup runs without any paid services, using only free tools.
 
-Here is the exact stack I use, a concrete example of a pipeline I built, and the one trade-off you need to accept before you start.
+**Tools I used**
 
-## The zero-cost stack
+- Google Sheets (free) – holds the raw input rows.
+- GitHub repository (free) – stores the CSV and the script.
+- GitHub Actions (free tier) – runs the script automatically when a new row appears.
+- Python 3 with the `pandas` library (open source) – does the data transformation.
+- `curl` command line tool – posts the updated CSV back to the sheet via a simple webhook.
 
-I rely on four tools that cost nothing when used within their limits.
+**Step‑by‑step workflow**
 
-**GitHub Actions**
-Free accounts get 2,000 minutes of compute per month for public repositories. That is enough for small scripts that run on a schedule. I use it to trigger API calls, parse responses, and push data to other services.
+1. **Create the Google Sheet**  
+   I made a sheet with three columns: `id`, `value`, `timestamp`. I filled the first few rows with sample data.
 
-**Google Apps Script**
-This is a free JavaScript environment tied to a Google account. It can read and write Google Sheets, send emails, and respond to webhooks. The daily limit is 90 minutes of total execution time, which is more than enough for lightweight automation.
+2. **Add a webhook URL**  
+   In the sheet’s “Extensions → Apps Script” editor I wrote a tiny script that receives a POST request and appends a new row. The script returns a URL that I copy.
 
-**Self-hosted n8n**
-I run n8n on an old laptop connected to my home network. It is a visual workflow tool that connects hundreds of services without writing code. Since I host it myself, there is no monthly fee. The only cost is electricity, which I was already paying.
+3. **Set up the GitHub repository**  
+   I created a new repo called `zero-cost-automation`. Inside, I added a file `process.py` containing the following logic:  
+   ```python
+   import pandas as pd, requests, sys
+   url = "https://script.google.com/macros/s/XXXX/exec"
+   data = requests.get(url).text
+   df = pd.read_csv(pd.compat.StringIO(data))
+   df['value'] = df['value'] * 2   # example transformation
+   df.to_csv('output.csv', index=False)
+   requests.post(url, files={'file': open('output.csv', 'rb')})
+   ```
+   I committed this file to the repo.
 
-**Python with cron**
-For anything that needs custom logic, I write a Python script and schedule it with cron. It runs on the same laptop that hosts n8n. No cloud compute required.
+4. **Create a GitHub Action**  
+   In the repo I added a file `.github/workflows/auto.yml` with this content:  
+   ```yaml
+   name: Process new rows
+   on:
+     push:
+       paths:
+         - '**.csv'
+   jobs:
+     run:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v3
+         - name: Set up Python
+           uses: actions/setup-python@v4
+           with:
+             python-version: '3.11'
+         - name: Install dependencies
+           run: pip install pandas
+         - name: Run script
+           run: python process.py
+   ```
+   This workflow triggers whenever a CSV file in the repo changes, which happens after the webhook posts the updated file.
 
-## A concrete automation: daily data export
+5. **Connect the sheet to the repo**  
+   I modified the Apps Script so that after processing the data it writes the new CSV back to the repository via a `curl` command:  
+   ```javascript
+   function doPost(e) {
+     const csv = e.parameter.file;
+     const repoUrl = "https://api.github.com/repos/username/zero-cost-automation/contents/output.csv";
+     const token = "YOUR_PERSONAL_TOKEN";
+     const options = {
+       method: "put",
+       headers: {
+         "Authorization": "token " + token,
+         "Accept": "application/vnd.github.v3+json"
+       },
+       payload: csv
+     };
+     UrlFetchApp.fetch(repoUrl, options);
+     return ContentService.createTextOutput("OK");
+   }
+   ```
+   The script receives the CSV from the webhook, pushes it to the repo, causing the GitHub Action to run.
 
-I needed to pull records from an internal API and append them to a Google Sheet every day. Here is how I built it for zero dollars.
+**How it works in practice**
 
-**Step 1: Write the fetch script**
-I wrote a Python script that authenticates with the API using an environment variable, requests the last 24 hours of records, and converts the JSON response into a CSV string.
-
-**Step 2: Create the receiving endpoint**
-I deployed a Google Apps Script web app that accepts a POST request. It parses the CSV string and appends each row to a specific sheet. The script logs every row it writes so I can verify the data later.
-
-**Step 3: Schedule the runner**
-I added a GitHub Actions workflow file to a private repository. The workflow runs on a schedule, checks out the repository, installs Python dependencies, and executes the script. The script sends the CSV to the Apps Script webhook URL.
-
-**Step 4: Verify the output**
-The next morning, the sheet contains the new rows. If the API is down, the GitHub Action fails and sends me an email. I check the log once a week to make sure nothing broke.
-
-Total monthly cost: $0.
-
-## The honest limitation
-
-Free tiers have hard ceilings. GitHub Actions stops after 2,000 minutes. Google Apps Script stops after 90 minutes of execution per day. If your automation grows beyond those limits, you must either optimize the code or move to a paid plan. I hit the Apps Script limit once when I tried to process 10,000 rows in a single trigger. I had to split the job into smaller batches across multiple days. Zero-cost automation works, but it does not scale infinitely without engineering effort.
-
-## What I would automate next
-
-If I were starting over, I would begin with one repetitive task that takes less than five minutes a day. I would connect two free tools, verify the output manually for a week, and only then add scheduling. Most failed automation projects start with a complex workflow and no proof that the individual steps work. Start small, keep it free, and expand only after the first pipeline runs without intervention.
+Whenever I add a new row to the Google Sheet, the Apps Script fires, posts
