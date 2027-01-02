@@ -1,48 +1,46 @@
 # Content automation
 
-# How I Automated 80% of My Content Pipeline (and Where It Still Breaks)
+# My Content Automation Setup for WordPress
 
-I run a niche site that needs steady publishing to stay relevant in search, and for a long time I was the bottleneck. Every post meant keyword research, outlining, drafting, formatting, internal linking, and scheduling. I spent roughly fourteen hours a week on mechanical work that had nothing to do with actual thinking.
+I run content automation for three niche sites, and the goal was never to remove writing from the process. It was to remove the friction between an idea and a published post.
 
-So I rebuilt the pipeline around automation and cut that to about two hours. The catch is that the remaining two hours are now the most important two hours of the week.
+Here is the exact system I use, the tools in the stack, and the one trade-off I accept.
 
-## What I Actually Automated
+## The stack
 
-I did not automate "writing." I automated everything around writing. The distinction matters because the content still needs a human voice, but the scaffolding does not.
+- **Airtable:** Content calendar. Each record holds the working title, target keyword, draft status, Google Doc link, and publish date.
+- **Make:** Moves a record from "Ready" to "Scheduled" in WordPress by creating a draft post and mapping the custom fields.
+- **Google Docs:** Where the actual writing happens. I use one master template with H1, H2 placeholders, an intro section, body section, and CTA block.
+- **Grammarly:** Catches grammar and readability issues before the draft hits WordPress.
+- **Canva:** Feature images are built from a single template. I swap the headline text, change the background color if needed, and export.
+- **WordPress:** Native scheduler handles the publish time. No extra plugins required.
 
-My stack is simple and cheap:
+## The workflow, step by step
 
-- **Feed collection:** A Make.com scenario pulls titles and excerpts from five RSS feeds in my niche every morning and drops them into a Notion database.
-- **Keyword gap check:** Each new idea runs through a small Python script that checks search volume and competition via the DataForSEO API. If volume is under 200 or difficulty above 60, it gets tagged "skip."
-- **Draft generation:** Approved ideas go to a GPT-4 API call with a strict prompt template. The prompt forces a specific structure: hook, three H2 sections, one comparison table, and a summary. I cap output at 1,200 words.
-- **Formatting:** A second Make.com scenario takes the draft, converts markdown to WordPress blocks, and creates a draft post via the REST API. It also inserts two internal links by matching keywords against my existing post index stored in Airtable.
-- **Scheduling:** Posts are scheduled for Tuesday and Thursday at 9 a.m. local time, spaced so nothing overlaps.
+**Step 1: Log the idea.**  
+I add a row to Airtable with the keyword, the angle, and a one-sentence hook. If I cannot write that hook in one sentence, the idea stays in the backlog.
 
-Total API and tooling cost runs about $38 per month. The time savings are roughly twelve hours a week.
+**Step 2: Outline in Google Docs.**  
+Using the template, I fill in the H1 and three to five H2s. I add bullet points under each H2 so I know exactly what belongs in that section. This takes about ten minutes.
 
-## The Workflow in Practice
+**Step 3: Draft.**  
+I write straight through without editing. Target length is 1,200 words. I aim to finish a draft in twenty-five to thirty minutes.
 
-A typical cycle looks like this:
+**Step 4: Edit and polish.**  
+I paste the draft into Grammarly, fix the critical issues, then read it aloud once to catch awkward phrasing. Total cleanup time: eight to ten minutes.
 
-1. **Monday morning:** Review the Notion queue. I delete anything that feels thin or off-topic. This takes fifteen minutes.
-2. **Monday afternoon:** Run the approved batch through draft generation. Each draft takes about ninety seconds to produce.
-3. **Tuesday and Wednesday:** Edit. I read every draft aloud, fix awkward transitions, and add one personal anecdote or specific number from my own experience. This is where the time goes.
-4. **Thursday:** Final pass on formatting, featured image selection, and scheduling.
+**Step 5: Make the feature image.**  
+I open the Canva template, replace the text with the post title, and download the image at 1200 x 630 pixels.
 
-The editing step is non-negotiable. I tried publishing drafts with only a light skim for two weeks, and bounce rate climbed while time-on-page dropped. Readers noticed the flatness before I did.
+**Step 6: Publish to WordPress.**  
+I copy the title and body into a new WordPress post, add the feature image, select the category and tags, set the featured image, and schedule it. Make can automate the draft creation, but I still do the final upload manually so I can check formatting.
 
-## Where It Still Breaks
+## The numbers
 
-Automation fails in three predictable places, and I hit all of them.
+I publish three posts per week across the three sites. Before this setup, each post took me roughly ninety minutes from idea to schedule. Now it takes about forty minutes. The initial build of the Airtable base, Make scenario, and Canva template took two weekends. After that, the only recurring maintenance is tweaking the Canva template once every few months and reviewing the Make scenario if WordPress changes its API.
 
-**First, topical drift.** The RSS feeds occasionally surface tangential content that scores well on volume but does not fit my audience. The keyword filter cannot judge fit. I now manually review every queued idea and reject about one in four.
+## The honest limitation
 
-**Second, internal linking quality.** The Airtable matcher sometimes links to a loosely related post, or worse, to one I later unpublished. I audit links during the editing pass and replace roughly a third of the automated suggestions.
+Automation speeds up production, but it does not replace judgment. If I put a weak keyword or a thin angle into the system, the automation simply publishes mediocre content faster. The real trade-off is that templates can make posts sound samey if I do not manually rewrite the introduction and conclusion of every piece. I spend the last five minutes of each draft specifically on those two sections so the voice does not feel robotic.
 
-**Third, voice consistency.** The model writes competent prose but defaults to a generic authoritative tone. Without the personal anecdote I add in editing, posts read like every other post on the topic. That anecdote is the single biggest ranking and retention lever I have.
-
-## The Honest Trade-Off
-
-The trade-off is this: automation scales output but compresses originality. I can publish three times as often, but each post is slightly less distinctive than one I would have written by hand. For my niche, where search intent is informational and competition is moderate, that trade-off is worth it. In a niche where trust and personality drive conversions, I would not automate drafting at all. I would automate only the mechanical layers and keep the writing human.
-
-If you try this, start with one piece of the pipeline. Automate scheduling first, then formatting, then drafting. Add a layer only after you understand its failure mode. The biggest mistake I made was building the whole thing in a weekend and then spending a month debugging edge cases I could have caught earlier.
+If you are building something similar, start with one site and one tool. Get the Airtable-to-WordPress connection working before you add Canva or Make. A broken automation costs more time than it saves.
