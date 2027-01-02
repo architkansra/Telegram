@@ -241,10 +241,10 @@
     "best-ai-tools-deals": 1798872701.5538197
   },
   "warmup": {
-    "last_run": "2027-01-02 06:32",
-    "spent": 40,
+    "last_run": "2027-01-02 06:52",
+    "spent": 38,
     "queue_posts": 13,
-    "bank_posts": 8
+    "bank_posts": 19
   },
   "posting_pause": false,
   "initial_fill_done": true,
