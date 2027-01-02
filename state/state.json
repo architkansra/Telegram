@@ -211,10 +211,10 @@
     "hll-becomes-first-healthcare-cpse-to-launch-ai-charter-busin": 1798894332.5873704
   },
   "warmup": {
-    "last_run": "2027-01-02 12:25",
-    "spent": 13,
-    "queue_posts": 8,
-    "bank_posts": 0
+    "last_run": "2027-01-02 12:53",
+    "spent": 40,
+    "queue_posts": 17,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
