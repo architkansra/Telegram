@@ -17,8 +17,9 @@ This plan does not claim that the live project has been completely rewritten in 
 | Area | Blood pure logic | Live adapter retained in Python |
 |---|---|---|
 | Telegram commands, approvals, and message routes | `lib.blood`, `approvals.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
-| Research, AI, account watch, trends, prospects, and suggestions | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `llm_verdict.blood`, `llm_text.blood`, `llm_consensus.blood`, `llm_candidates.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood`, `suggestion.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, `suggestion_manager.py`, provider/link network calls |
+| Research, AI, account watch, trends, prospects, and suggestions | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `llm_verdict.blood`, `llm_text.blood`, `llm_consensus.blood`, `llm_candidates.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood`, `prospect_parse.blood`, `suggestion.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, `suggestion_manager.py`, provider/link network calls |
 | Web radar | `web_radar.blood` | `web_radar.py`, public source fetches and cache writes |
+| Anything API and campaign radar | `anything_api.blood`, `campaign_radar.blood` | `anything_api.py`, `campaign_radar.py`, subprocess/API fetches, Telegram keyboards, state/rules/Git writes |
 | Executor text helpers | `executors_text.blood`, `executors_content.blood` | `executors.py` and platform API clients |
 | Resume and text utilities | `text_tokens.blood`, `resume.blood` | `resume.py`, repository/state collection and file writes |
 | Radar drafts | `radar_drafts.blood` | `cr_radar.py`, `deal_radar.py`, draft file reads and network fetches |

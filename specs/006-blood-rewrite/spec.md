@@ -112,13 +112,16 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-060**: Port pure staggered retry and remake decisions without Telegram, publishing, or durable queue writes.
 - **FR-061**: Port pure executor Markdown-node and bounded tweet-splitting helpers without platform API calls.
 - **FR-062**: Port pure rewrite vote parsing with bounded JSON picks, digit fallback, and invalid-vote rejection without model calls.
+- **FR-063**: Port pure Anything-API title extraction and radar-line formatting without subprocess, cache, or network calls.
+- **FR-064**: Port pure prospector HTML snippet and score/angle parsing without fetches, LLM calls, or state writes.
+- **FR-065**: Port pure campaign-radar safe-name, rate, score, and eligibility decisions without fetches, keyboards, file writes, or Git commits.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (192 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (198 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

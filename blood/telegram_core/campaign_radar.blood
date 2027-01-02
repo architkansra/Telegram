@@ -1,0 +1,182 @@
+namespace telegram_core
+
+pub fn campaign_safe_name(cid: str) -> str {
+    let out = ""
+    for i in 0..cid.len() {
+        let byte = cid.byte(i)
+        if (byte >= 'a' && byte <= 'z') || (byte >= 'A' && byte <= 'Z')
+            || (byte >= '0' && byte <= '9') || byte == '_' || byte == '-' {
+            out.push(cid[i..i + 1].clone())
+        } else {
+            out.push("_")
+        }
+        if out.len() >= 80 {
+            break
+        }
+    }
+    out
+}
+
+pub fn campaign_rate_value(raw: str) -> Option<f64> {
+    let text = raw.trim()
+    let start = loop (i: u64 = 0) {
+        if i >= text.len() {
+            break text.len()
+        } else if text.byte(i) >= '0' && text.byte(i) <= '9' {
+            break i
+        } else {
+            continue(i + 1)
+        }
+    }
+    if start >= text.len() {
+        return .None
+    }
+    let value: f64 = 0.0
+    let fraction: f64 = 0.0
+    let divisor: f64 = 1.0
+    let dot = false
+    let i = start
+    while i < text.len() {
+        let byte = text.byte(i)
+        if byte >= '0' && byte <= '9' {
+            if dot {
+                fraction = fraction * 10.0 + (byte - '0').to_f64()
+                divisor = divisor * 10.0
+            } else {
+                value = value * 10.0 + (byte - '0').to_f64()
+            }
+        } else if byte == '.' && !dot {
+            dot = true
+        } else {
+            break
+        }
+        i = i + 1
+    }
+    .Some(value + fraction / divisor)
+}
+
+pub struct CampaignScoreInput {
+    rate: Option<f64>,
+    budget_left: f64,
+    needs_application: bool,
+    creators: i64,
+    platforms: Vec<str>,
+    sources: Vec<str>,
+}
+
+pub struct CampaignScore {
+    score: f64,
+    verdict: str,
+    reasons: Vec<str>,
+}
+
+pub fn campaign_score(input: CampaignScoreInput) -> CampaignScore {
+    let score: f64 = 0.0
+    let reasons = Vec.new()
+    let rate = input.rate ?? 0.0
+    if input.rate is .None || rate <= 0.0 {
+        reasons.push("rate ?")
+    } else if rate >= 4.0 {
+        score = score + 3.0
+        reasons.push("premium rate")
+    } else if rate >= 2.0 {
+        score = score + 2.5
+        reasons.push("achha rate")
+    } else if rate >= 1.0 {
+        score = score + 1.5
+        reasons.push("avg rate")
+    } else {
+        score = score + 0.5
+        reasons.push("low rate")
+    }
+    if input.budget_left >= 10000.0 {
+        score = score + 2.5
+        reasons.push("solid budget")
+    } else if input.budget_left >= 2000.0 {
+        score = score + 2.0
+        reasons.push("budget 2k-10k zone")
+    } else if input.budget_left >= 500.0 {
+        score = score + 1.0
+        reasons.push("chhota budget")
+    } else {
+        reasons.push("budget kam")
+    }
+    if input.needs_application {
+        score = score - 1.5
+        reasons.push("application chahiye")
+    }
+    if input.creators >= 500 {
+        score = score - 1.0
+        reasons.push("crowded")
+    } else if input.creators >= 200 {
+        score = score - 0.5
+        reasons.push("competition medium")
+    } else if input.creators > 0 {
+        score = score + 0.5
+        reasons.push("kam competition")
+    }
+    let allowed_platform = false
+    for platform in input.platforms {
+        let low = std.text.ascii_lower_str(platform)
+        if low == "instagram" || low == "youtube" {
+            allowed_platform = true
+        }
+    }
+    if input.platforms.len() == 0 {
+        score = score + 0.5
+        reasons.push("platforms open")
+    } else if allowed_platform {
+        score = score + 1.0
+        reasons.push("IG/YT allowed")
+    }
+    if input.sources.len() > 0 {
+        score = score + 0.5
+        reasons.push("source content hai")
+    } else {
+        reasons.push("sources nahi mile")
+    }
+    let score = std.num.min(10.0, std.num.max(0.0, score))
+    let verdict = if score >= 7.0 {
+        "🟢 JOIN KARO"
+    } else if score >= 5.0 {
+        "🟡 TRY KARO"
+    } else if score >= 3.0 {
+        "🟠 WEAK"
+    } else {
+        "🔴 SKIP"
+    }
+    CampaignScore { score, verdict, reasons }
+}
+
+pub fn campaign_eligible(rate: Option<f64>, score: f64, min_score: f64) -> bool {
+    if rate is .Some(value) {
+        value > 0.0 && score >= min_score && score <= 10.0
+    } else {
+        false
+    }
+}
+
+test "campaign names and rates are deterministic and bounded" {
+    assert campaign_safe_name("a b/c") == "a_b_c"
+    assert campaign_safe_name(std.text.repeat("x", 100)).len() == 80u64
+    assert campaign_rate_value("$2.50 / 1k") == .Some(2.5)
+    assert campaign_rate_value("no rate") == .None
+}
+
+test "campaign score verdicts and eligibility preserve risk gates" {
+    let strong = campaign_score(CampaignScoreInput {
+        rate: .Some(4.0), budget_left: 10000.0, needs_application: false, creators: 100,
+        platforms: ["YouTube"], sources: ["https://example.com/video"],
+    })
+    assert strong.score == 7.5
+    assert strong.verdict == "🟢 JOIN KARO"
+    let weak = campaign_score(CampaignScoreInput {
+        rate: .None, budget_left: 0.0, needs_application: true, creators: 500,
+        platforms: [], sources: [],
+    })
+    assert weak.score == 0.0
+    assert weak.verdict == "🔴 SKIP"
+    assert campaign_eligible(.Some(2.0), 4.0, 4.0)
+    assert !campaign_eligible(.Some(2.0), 3.0, 4.0)
+    assert !campaign_eligible(.None, 8.0, 4.0)
+}
