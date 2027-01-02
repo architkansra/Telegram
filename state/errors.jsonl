@@ -1,6 +1,3 @@
-{"type": "error", "work": "mastodon_post", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2027-01-01T08:09:52Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Automation tips) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:21:10Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: western sydney wanderers fc vs macarthur) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:21:32Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Earning online) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:22:08Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: How I built a ₹40,000/month digital product using only AI-ge) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:22:54Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: how-i-sold-400-dollars-in-digital-products-using-only-free-a) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:23:30Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (pnJRZU4oAi8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2027-01-02T03:42:13Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (LN3FHaw7ZI8): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2027-01-02T03:42:16Z"}
 {"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2027-01-02T03:42:21Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2027-01-02T03:58:56Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2027-01-02T04:00:26Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2027-01-02T04:00:26Z"}
