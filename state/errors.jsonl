@@ -1,4 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (yVptZhlCpZU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2027-01-01T14:21:37Z"}
 {"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2027-01-01T14:27:01Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2027-01-01T14:28:32Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Why China is worried about AI’s encryption threat - Financia) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T14:30:15Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2027-01-02T12:32:21Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2027-01-02T12:46:15Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Power availability, grid infrastructure emerge as major cons) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T12:47:47Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: nse q3 fy27 earnings date) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T12:49:19Z"}

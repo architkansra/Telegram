@@ -99,12 +99,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "nse q3 fy27 earnings date",
-    "until": 1798905749.072394,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
       "telegraph",
-      "devto"
+      "devto",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -208,7 +209,8 @@
     "8th-pay-commission-gold-oil-rupee-ai-spending-interest-rates": 1798881435.7910042,
     "sydney-fc-vs-brisbane-roar": 1798881559.5398495,
     "how-70-something-uk-founders-are-deploying-ai-agents-to-repl": 1798883971.7752376,
-    "power-availability-grid-infrastructure-emerge-as-major-const": 1798894068.0504587
+    "power-availability-grid-infrastructure-emerge-as-major-const": 1798894068.0504587,
+    "nse-q3-fy27-earnings-date": 1798894159.2302644
   },
   "warmup": {
     "last_run": "2027-01-02 12:25",
