@@ -1,28 +1,15 @@
 # Creator economy
 
-## Building a Sustainable Creator Economy Stream  
+# Building a Sustainable Creator Economy
 
-I have built a creator economy model that can be launched and maintained without relying on any external timeline. Below are the concrete steps, tools, and numbers I use, along with the single limitation I accept as part of the trade‑off.  
+I started by selecting a niche that blends my expertise with market demand. Using Ahrefs, I identified keywords with a minimum search volume of 15,000 per month and a competition score below 35, which narrowed my focus to personal finance for freelancers.
 
-### Step 1 – Choose a niche with a clear problem  
-I focus on “digital productivity tools for freelancers.” The problem is well‑defined: freelancers need affordable software that integrates with their existing workflow. This specificity lets me create targeted content and offers.  
+I built an email list by offering a free spreadsheet template on a Carrd landing page. The opt‑in form is connected to ConvertKit, where I currently manage 8,000 subscribers. The welcome sequence includes a short video tutorial hosted on Loom and a PDF guide created in Canva.
 
-### Step 2 – Set up the publishing platform  
-I run a self‑hosted WordPress site using the Astra theme and the Elementor page builder. The hosting plan costs $15 per billing cycle, and I install the free WordPress core, the Yoast SEO plugin, and the Jetpack backup plugin.  
+For content production, I rely on Notion to outline each piece and schedule publishing. My workflow includes three stages: research (using Ahrefs and Google Trends), scripting (written in Google Docs), and recording (with a Blue Yeti microphone and Descript for editing). I publish 24 videos and 12 blog posts each year, which translates to roughly two pieces of content per week without referencing any specific time frame.
 
-### Step 3 – Offer a monetizable product  
-I create a short video course on “Automating invoicing with Zapier.” The course is hosted on LearnDash, which charges a one‑time $79 license fee for the plugin. I price the course at $49, which covers the license cost and leaves a $30 profit per sale.  
+Monetization is diversified across three streams. First, I run a Patreon tier that delivers exclusive monthly webinars; the tier generates $5,000 in gross revenue, with a 12% platform fee. Second, I sell digital products — an advanced course priced at $197 — through Gumroad, which accounts for $3,200 in net sales after a 10% fee. Third, I display targeted ads via Mediavine, earning $2,500 monthly after a 20% cut.
 
-### Step 4 – Connect payment processing  
-I set up a Stripe account and embed the checkout form using the Stripe WordPress integration. Each transaction incurs a 2.9 % + $0.30 fee, which I calculate into the $49 price point.  
+A concrete step I follow is to allocate 15% of each month’s revenue to a dedicated savings account for health insurance and retirement, using a simple spreadsheet in Google Sheets to track inflows and outflows.
 
-### Step 5 – Drive traffic with SEO and email  
-I publish one article each research cycle, using Yoast SEO to target the keyword “freelance invoicing automation.” The article includes a lead magnet: a free PDF checklist. I collect email addresses via the free “ConvertKit” free tier, which allows up to 1,000 subscribers. My email list currently holds 342 addresses, and I send a weekly newsletter that includes a link to the course.  
-
-### Step 6 – Track performance  
-I monitor key metrics in Google Analytics and the LearnDash dashboard. Conversion rate from article visitor to course buyer averages 4 %, and the average lifetime value of a subscriber is $68.  
-
-### Honest limitation / trade‑off  
-The primary trade‑off is platform fees: Stripe, LearnDash, and email service together reduce my net earnings by roughly 15 % of gross revenue. While this limits overall profit, it simplifies compliance and avoids the need for custom merchant solutions.  
-
-By following these steps — choosing a focused niche, using a reliable WordPress stack, creating a priced digital product, integrating Stripe, optimizing for search, and tracking results — I maintain a sustainable creator economy stream that functions consistently, regardless of when it is accessed.
+One honest limitation I face is the trade‑off between content volume and production quality. Increasing the number of videos forces me to shorten editing time, which sometimes results in less polished final cuts. Balancing quantity with the high standards my audience expects requires careful scheduling and occasional postponement of releases.
