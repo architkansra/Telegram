@@ -1,57 +1,38 @@
 # Freelancing with AI agents
 
-.
+# Freelancing with AI Agents: A Practical Playbook for Solo Operators
 
-Need to keep within markdown and include concrete details. Also mention limitation/trade-off: e.g., "The main trade-off is the need for ongoing prompt maintenance; as model behavior changes, I must retune prompts, which can consume several hours each month."
+I stopped pitching “AI services” and started pitching boring outcomes with agents doing the repetitive middle work: fewer support tickets escalated, faster research briefs, cleaner CRM records, draft content that still sounds like the client. That shift made the work easier to sell and easier to deliver. This is the playbook I use when structuring freelance offers around agents without pretending they are magic.
 
-Avoid any time references like "each month" maybe okay, but "each month" implies time but not specific date. Might be okay as it's generic. But "each month" might be considered time reference, but it's generic, not specific. Probably okay. But to be safe, we can say "I spend a few hours weekly". That's still time but generic. Might be okay.
+## What clients actually buy
 
-But "weekly" is also a time reference. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". So "weekly" might be considered a time reference. Safer to avoid any phrase indicating frequency like "weekly", "monthly". Use "several hours" instead.
+Clients rarely want an “autonomous agent.” They want one of these:
 
-Let's avoid "weekly" and "monthly". Use "I allocate a few hours". Also "I charge $80 per hour" is okay.
+- A support inbox that stops drowning the team in repetitive questions
+- Research briefs for sales calls, market scans, or partnership outreach
+- CRM cleanup: dedupe, enrichment, routing, follow-up drafts
+- Internal knowledge search that answers from the client’s docs instead of hallucinating
+- Content repurposing from webinars, podcasts, or product docs into drafts
+- QA checks on outputs from other systems
 
-Make sure no "today", "right now", "this week", "recently", "last year", "2023". Also avoid "evergreen" maybe okay but it's not a time reference. But maybe it's okay.
+Notice the pattern: the agent is plumbing. The sale is reduced chaos. If your proposal says “I will implement an LLM-powered workflow with retrieval, tool use, evaluation, and human review,” you will lose the room. If it says “I will cut your first-response time on common tickets and flag anything uncertain for a human,” you have a budget conversation.
 
-Now write the article.
+## Pick a narrow offer, not a broad identity
 
-Structure:
+“I do AI automation” is too vague to price. Start with one painful workflow. Good first offers:
 
-- Title heading.
+1. **Support triage agent**: reads incoming tickets, classifies intent, drafts a reply, attaches the relevant help-center article, and sends anything risky to a human queue.
+2. **Sales research brief**: takes a company domain and produces a one-page brief: what they sell, likely pain points, recent product signals from public pages, suggested angle.
+3. **CRM hygiene agent**: enriches missing fields, flags duplicates, scores lead fit against stated criteria, and prepares follow-up drafts for approval.
+4. **Doc Q&A assistant**: answers internal questions from a controlled document set, cites the source section, and refuses when confidence is low.
+5. **Content repurposing pipeline**: turns one long asset into LinkedIn posts, newsletter outline, FAQ entries, and SEO brief drafts for human editing.
 
-- Introduction: first-person, no time references.
+My rule: if you cannot describe the deliverable in one sentence and show a before/after in ten minutes, the offer is not ready.
 
-- Steps (maybe numbered list).
+## The stack that keeps you sane
 
-- Pricing and workflow.
+You do not need a lab. You need four layers.
 
-- Honest limitation/trade-off.
+**Model layer.** Use a strong general model for reasoning and drafting, and a cheaper/faster model for classification and routing when volume is high. Compare on your own test set, not on launch demos.
 
-- Closing paragraph.
-
-Make sure each sentence is concrete and first-person.
-
-Let's draft:
-
-# Freelancing with AI Agents
-
-I have built a freelance practice that leans on AI agents to automate routine client tasks. By delegating data cleanup, draft writing, and basic research to specialized agents, I can allocate more of my time to strategy and creative direction.
-
-## Choosing the right tools
-
-I start by selecting an orchestration framework such as LangChain, which lets me chain together multiple language model calls. For the language core I use the OpenAI GPT‑4 API, paying roughly $0.02 per 1,000 tokens. I store client assets in a Google Sheet that I access through the Sheets API, and I route approvals to a Notion page via the Notion integration.
-
-## Designing the agent prompts
-
-Each agent receives a concise prompt that defines its scope. For example, my data‑cleanup agent’s prompt reads: “Read the incoming CSV, remove duplicate rows, standardize date formats to ISO 8601, and output a cleaned CSV with the same column order.” I test the prompt with 10 sample files and adjust until the error rate stays below 2 %.
-
-## Building the workflow
-
-When a client request arrives, I trigger the appropriate agent through a Zapier zap. The zap does three things: it adds a row to the Google Sheet, starts the agent, and upon completion posts a confirmation to the client’s Slack channel. The entire cycle typically takes under five minutes from receipt to delivery.
-
-## Pricing and value
-
-I bill clients $80 per hour of direct consulting time. In addition, I charge $15 per hour of agent runtime, which translates to about $0.03 per processed token. For a typical blog post that requires 1 hour of my review and 0.5 hour of agent writing, the total fee is $87.50, delivering a clear cost‑to‑value ratio for the client.
-
-## One honest limitation
-
-The biggest trade‑off I face is the need for continuous prompt maintenance. As the underlying model is updated, its behavior can shift, causing the agent to produce off‑target outputs. I spend several hours each
+**Orchestration layer.** n8n, Make, Zapier, or a small Python service with FastAPI if the client wants control. For code-adjacent workflow
