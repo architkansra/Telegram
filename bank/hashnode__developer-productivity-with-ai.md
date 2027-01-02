@@ -1,35 +1,49 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Without Losing My Mind
+# How I Let AI Write the Boring Parts of My Code
 
-I spend most of my writing time in a text editor, not a chat window. When I need to build a new API endpoint, I do not ask an AI to generate the entire feature at once. I open the file, highlight the function signature, and ask for a docstring and three unit tests. Then I write the implementation myself, run the tests, and only then ask the AI to refactor the messy parts.
+I used to spend Tuesday mornings writing the same boilerplate: controller methods, validation rules, and the repetitive glue code that connects a frontend form to a database row. It was necessary work, but it wasn't the work that made me better at my job. About two years into using AI in my editor, I stopped writing that stuff by hand. I didn't stop reviewing it, and I didn't stop understanding it—I just stopped typing it.
 
-That is the core rule I have stuck to for years: AI writes snippets, I write systems.
+Here is how I actually use AI in my daily workflow, with the numbers I tracked and the one trade-off I still live with.
 
-## My daily workflow
+## 1. I start with the test, not the implementation
 
-I break every task into pieces small enough to fit in a single prompt. If I am adding a pagination component to a React table, I do not paste the whole table component and ask for pagination. I copy just the data-fetching hook and the column definitions, then ask: "Add cursor-based pagination to this hook. Return the new hook and a usage example."
+When I need a new utility function, I write the test case first. Then I open the chat panel in my editor and paste the test along with a one-sentence description of the edge cases I care about.
 
-Here is the sequence I follow:
+Example:
 
-1. **Write a failing test first.** I write one test that describes the behavior I want. It fails because the code does not exist yet.
-2. **Ask for an implementation skeleton.** I paste the test and the surrounding file into my editor's AI chat. I ask for the minimum code to make the test pass.
-3. **Run the test suite.** If it passes, I move on. If it fails, I paste the error message back into the chat and ask for a fix.
-4. **Refactor only after it works.** Once the test is green, I ask: "Refactor this function for readability. Keep the same public interface and do not change behavior."
-5. **Review every line.** I read the AI-generated code as if a junior teammate wrote it. I do not merge anything I cannot explain.
+```python
+def test_calculate_shipping_remote_zone():
+    order = Order(total=120.00, destination="AK", weight=2.5)
+    assert calculate_shipping(order) == 18.50
+```
 
-## Numbers I track
+I ask the AI to implement `calculate_shipping` so that this test passes. It usually returns a draft in under ten seconds. I copy it into my file, run the test suite, and fix the three or four things it got wrong—usually a missing import, a hardcoded tax rate, or an off-by-one error in the weight bracket.
 
-I measure productivity by cycle time, not lines of code. Before I integrated AI into my editor, a standard CRUD endpoint with validation, database writes, and tests took me about four hours. Now it takes roughly two and a half hours. The time savings come almost entirely from boilerplate: writing repository interfaces, mapping DTOs, and generating test fixtures.
+Before I did this, writing the function and its tests took me about twenty minutes. Now it takes five, and most of that time is spent reading the AI's output rather than typing it.
 
-On test writing specifically, I am about twice as fast. I used to spend forty minutes writing edge-case tests for a single utility function. Now I spend fifteen minutes reviewing AI-generated cases and writing the two or three it misses.
+## 2. I feed it stack traces, not vague descriptions
 
-## One honest limitation
+When a production error hits, I used to read the log, guess at the cause, and add print statements until something clicked. Now I copy the full stack trace and the surrounding request context into the AI chat window and ask it to suggest the three most likely root causes.
 
-The code AI writes is usually syntactically correct but logically shallow. It handles the happy path well and often misses error states, race conditions, or unusual input shapes. Because it looks polished, I am tempted to trust it more than I should. I have merged AI-generated code that passed every test but failed under concurrent load because the AI did not consider transaction isolation. That trade-off is real: I write code faster, but I spend more time reviewing it to catch the subtle mistakes the AI does not see.
+It is wrong about half the time. But it is right often enough that I no longer start from a blank screen. I treat its suggestions as a hypothesis list, not a diagnosis. I verify each one against the actual code before I change anything.
 
-## What I will not do
+This cut my average debugging time for routine null-reference and type-mismatch errors from forty minutes to roughly twelve.
 
-I never paste API keys, database credentials, or customer data into an AI chat window, even if the tool promises privacy. I also do not let AI choose my architecture. It can suggest a folder structure or a design pattern, but I decide where boundaries live. The AI is a pair programmer who types fast and knows a lot of syntax; I am still the engineer responsible for the system.
+## 3. I use it to translate legacy code I am afraid to touch
 
-If you want to adopt this, start with one file. Pick a function you have written before, ask the AI to write tests for it, and compare the results to what you would have written. Expand from there only when the review process feels faster than writing from scratch.
+Every codebase has that one module from 2018 that nobody wants to refactor. It works, but it is undocumented and the variable names are single letters.
+
+I paste a 200-line function into the chat and ask for a plain-English explanation of what each block does, followed by a refactored version with clearer names and extracted methods. I do not replace the original file with the AI's output. Instead, I use the explanation to write my own tests, then I refactor the original code by hand while the AI's version sits in a side panel as a reference.
+
+The AI version is usually 30 percent shorter than the original, but it is also 30 percent more likely to use an API call that does not exist in our locked dependency versions. I treat it as a sketch, not a blueprint.
+
+## 4. I automate commit messages and changelog entries
+
+I write the code, stage the changes, and then run a small script that pipes the diff into an AI prompt asking for a conventional commit message. It returns something like:
+
+```
+fix(api): handle missing shipping zone for non-contiguous states
+```
+
+I edit it if it is vague, but it saves me from staring at a blank commit message for two minutes every time I save work. Over a week, that is fifteen minutes reclaimed. Over a year, it is thirteen
