@@ -1,29 +1,46 @@
 # Developer productivity with AI
 
-**Unlocking Developer Productivity with AI: A Delicate Balance**
+# How I Use AI to Ship Features Faster (Without Trusting It Blindly)
 
-As a developer, I've spent countless hours staring at code, debugging, and troubleshooting. With the ever-evolving landscape of technology, it's easy to get lost in a sea of information. One tool that has made a significant impact on my productivity is Artificial Intelligence (AI). AI has the potential to revolutionize the way we work, but it's not a silver bullet. In this article, I'll share my experience with using AI to boost developer productivity, along with its limitations and trade-offs.
+I stopped treating AI as an oracle and started treating it as a very fast junior developer who never gets tired but also never gets the context right on the first try. That single shift took my average feature from roughly two days of focused work down to about a day and a half, with fewer late-night debugging sessions.
 
-**Introducing AI-Powered Tools**
+Here is the workflow I have settled into after a lot of trial and error.
 
-I've experimented with several AI-powered tools that have transformed the way I work. One such tool is CodePro, a code review and analysis platform that uses machine learning to identify potential issues in the code. It's incredibly effective at detecting bugs and suggesting improvements. Another tool I've found useful is Autocode, a platform that enables developers to write code in natural language, eliminating the need for boilerplate code.
+## The 3-step loop I run on every ticket
 
-**Boosting Productivity with AI**
+**1. Design in a chat window, not in code.** Before I touch the editor, I paste the ticket description and the relevant existing code into a chat model and ask for a plan, not code. I want: data model changes, API surface, edge cases, and what tests I would write. If the plan is wrong, I correct it in seconds instead of refactoring three files.
 
-With AI-powered tools, I've noticed a significant improvement in my productivity. CodePro, for instance, has helped me identify issues in my code that I would have otherwise missed. Autocode has also saved me a substantial amount of time, as I no longer have to write repetitive code. By automating these tasks, I've been able to focus on more complex and challenging problems.
+**2. Generate code in small, reviewable chunks.** I let the editor assistant autocomplete only one function or one test at a time. Long generations look impressive but hide subtle bugs. A 15-line function I can read in 20 seconds; a 200-line generated module is a trap.
 
-**Limitations and Trade-Offs**
+**3. Verify before I commit.** Every generated snippet gets three checks: it compiles, the tests I wrote actually fail before the change and pass after, and I read the diff line by line. The diff review is non-negotiable. It catches the confident mistakes.
 
-While AI-powered tools have been a game-changer for me, they're not without their limitations. One of the main trade-offs is the need for significant upfront investment in training and setup. Additionally, while AI can identify issues in code, it's not a replacement for human judgment. In some cases, AI may flag false positives or suggest unnecessary changes, requiring human intervention to resolve.
+## A concrete example: adding cursor pagination
 
-**Practical Steps for Implementing AI**
+Last month I added cursor-based pagination to an existing list endpoint. The naive version would have taken me about three hours. With the loop above it took just under ninety minutes.
 
-If you're interested in implementing AI-powered tools in your development workflow, here are some practical steps to follow:
+The assistant suggested a generic `CursorPage<T>` wrapper and a `decodeCursor` helper. The wrapper was fine. The helper was subtly wrong: it assumed base64 input and our existing cursors were plain IDs. Because I reviewed the diff, I caught it, kept the wrapper, and rewrote five lines by hand. Total time saved: roughly two hours, with zero regressions.
 
-1. **Start small**: Begin by experimenting with AI-powered tools on small projects or tasks. This will help you get a feel for how they work and identify potential limitations.
-2. **Choose the right tools**: Research and select AI-powered tools that align with your specific needs and goals. For example, if you're working on a complex project, you may want to consider a tool like CodePro for code review and analysis.
-3. **Monitor and evaluate**: Regularly monitor the performance of AI-powered tools and evaluate their impact on your productivity. This will help you identify areas for improvement and optimize your workflow.
+## Where AI actually saves me time
 
-**Conclusion**
+- **Boilerplate and wiring.** DTOs, mappers, route registration, test setup. Things I have written a hundred times and could write in my sleep, but still take fifteen minutes each.
+- **Explaining unfamiliar code.** "What does this regex do, line by line?" is a legitimate use. I paste it and get a breakdown faster than reading docs.
+- **Refactoring with a target.** "Rename this concept across these files, keeping behavior identical." I verify with the test suite, but the mechanical rename is done in seconds.
+- **Drafting tests.** I let it generate the happy path and two edge cases, then I add the ones it missed. Coverage goes up; I still own the assertions.
 
-In conclusion, AI has the potential to revolutionize the way we work as developers. While it's not a silver bullet, AI-powered tools can significantly boost productivity by automating repetitive tasks and identifying issues in code. By understanding the limitations and trade-offs of AI-powered tools, and implementing them in a practical and measured way, you can unlock your full potential as a developer.
+## The honest limitation
+
+AI is confidently wrong about APIs, especially version-specific ones. It will invent a method on a library that does not exist, use a deprecated flag as if current, or assume a default that your version changed three releases ago. The cost is not the bad code itself; it is the ten minutes you spend trusting it before you realize the test failure is not your fault.
+
+My mitigation is boring: pin versions in the prompt, paste the actual signature from the docs, and never let it touch dependency files without a manual read. I also keep a running note of "things the assistant got wrong this month" so I stop falling for the same hallucination twice.
+
+## Rules I follow
+
+1. AI writes first drafts; I write the final version.
+2. No generated code merges without a human-reviewed diff.
+3. Tests are mine. I may accept suggested test cases, but I write and own the assertions.
+4. If I cannot explain a generated line, it does not ship.
+5. Speed is a metric, not a goal. A feature that ships in one day but breaks in production costs more than one that ships in two.
+
+## Closing
+
+The productivity gain is real, but it is not automatic. The developers who get the most out of these tools are the ones who stay skeptical: they use AI to compress the boring parts and spend the saved time on the parts that actually require judgment. If you try this loop for two weeks and track your own cycle time, you will know pretty quickly whether it fits your codebase. It fit mine.
