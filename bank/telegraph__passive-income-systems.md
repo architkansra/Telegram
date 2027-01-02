@@ -1,49 +1,51 @@
 # Passive income systems
 
-# Building Passive Income Streams
+# Building Passive Income Systems That Actually Run Without You
 
-# Building Passive Income Streams
+I learned the hard way that “passive” does not mean “set it and forget it.” My first attempt at an automated online-earning system failed because I built a product nobody wanted and drove traffic with tactics that expired the moment the algorithm changed. After rebuilding from scratch, I now run three income streams that collect payments while I sleep. They required real work upfront, but they do not require my daily attention.
 
-I have built a diversified set of passive income streams that generate a steady cash flow without daily involvement. Here is how I set each one up, the tools I use, and the numbers I track.
+Here is how I structure them, the exact tools I use, and the one trade-off you need to accept before you start.
 
-## Dividend Portfolio
+## The three systems I rely on
 
-1. I opened a brokerage account with Vanguard, choosing the low‑fee platform because it allows automatic dividend reinvestment.  
-2. I allocated $20,000 across a mix of high‑yield ETFs such as VYM and individual dividend stocks like Johnson & Johnson.  
-3. The selected assets yield an average of 3.5 % annually. That translates to roughly $700 in dividend income each year, which I let compound by reinvesting every payout.  
-4. I monitor the portfolio quarterly through the Vanguard app, checking the dividend yield and the total return.  
+I do not chase trends. I stick to models where the asset I create today can still sell in two years without a rewrite.
 
-*Limitation*: The dividend stream depends on market performance; a prolonged downturn can reduce both yield and capital value, so I keep a cash reserve to cover living expenses.
+### 1. Digital templates and checklists
 
-## Rental Property
+I sell a single PDF template that solves one narrow problem for freelancers. It costs $19. I created it once in Google Docs, exported it as a PDF, and listed it on Gumroad. Gumroad handles payment processing, file delivery, and tax collection.
 
-1. I purchased a single‑family home in a midsize city for $150,000, putting down 20 % and financing the remainder with a 30‑year mortgage at 4.5 % interest.  
-2. After closing, I hired a property manager through Buildium to handle tenant screening, rent collection, and maintenance coordination.  
-3. The property rents for $1,800 per month. After deducting mortgage, taxes, insurance, and management fees, the net cash flow is about $350 per month, or $4,200 annually.  
-4. I set up automatic rent deposits into my checking account and use the Buildium dashboard to track occupancy and expense trends.
+My landing page is a plain WordPress page with a headline, three bullet points, and a buy button. It converts at roughly 3 percent. I do not run ads to it. Instead, I wrote one detailed guide on my site that ranks for a specific search phrase. That guide sends steady traffic to the product page every week.
 
-## Print‑On‑Demand Merchandise
+### 2. Email newsletter with affiliate placements
 
-1. I opened a seller account on Redbubble and linked it to a Printful integration for automatic order fulfillment.  
-2. I designed 15 graphic tees using Canva, uploading each file to Redbubble.  
-3. The average profit per sale is $8, and with an average of 12 sales per month the stream adds roughly $288 in monthly income.  
-4. I review sales analytics weekly in the Redbubble dashboard and adjust designs based on top‑performing themes.
+I run a weekly newsletter using ConvertKit. Subscribers join through a free checklist I host on a dedicated landing page. Once someone is on the list, they receive an automated welcome sequence of five emails over two weeks. Inside that sequence, I recommend two tools I actually use. When a reader clicks and subscribes, I earn a recurring affiliate commission.
 
-## Affiliate Blog
+The system runs automatically. New subscribers enter the sequence, and the emails go out without me touching them. I only write the weekly broadcast when I have something useful to share.
 
-1. I created a WordPress blog on a niche topic, using a low‑cost shared host and the Astra theme for fast loading.  
-2. I enrolled in the Amazon Associates program and placed contextual links within 30 evergreen articles.  
-3. Over the past year the blog has generated an average of $150 per month in affiliate commissions, with minimal ongoing effort after the initial content creation.  
-4. I schedule content updates quarterly and monitor click‑through rates via the Amazon Associate reporting tool.
+### 3. Evergreen video content with product links
 
-## Summary of Income
+I publish tutorial videos on YouTube that answer specific questions, such as how to set up a particular software integration. Each video description contains a link to my own paid template or an affiliate tool. Because the videos solve problems that do not change often, they keep earning views and clicks long after I upload them.
 
-| Stream               | Annual Net Income |
-|----------------------|-------------------|
-| Dividend Portfolio   | $700              |
-| Rental Property      | $4,200            |
-| Print‑On‑Demand      | $3,456 (monthly ×12) |
-| Affiliate Blog       | $1,800            |
-| **Total**            | **$10,156**       |
+One video I made two years ago still generates more affiliate revenue than anything I published last month. I do not know exactly when someone will watch it, but the link works whenever they do.
 
-These figures illustrate that a combination of modest upfront investment and consistent system setup can produce a reliable passive cash flow. The trade‑off is the need for initial capital and, in some cases, ongoing management (e.g., tenant relations or design updates). By selecting tools that automate payments, reinvest
+## A repeatable setup process
+
+If you want to build your own system, follow this order. Do not skip steps.
+
+1. Pick one problem you have already solved for yourself or a client.
+2. Create a simple digital product that documents the solution: a template, a spreadsheet, or a short video course.
+3. Set up a sales page on WordPress or Carrd. Connect it to Gumroad or Lemon Squeezy for checkout and delivery.
+4. Write one piece of evergreen content—an article or a video—that attracts people searching for that problem.
+5. Place a clear call to action at the end of that content pointing to your sales page.
+6. Add an email opt-in form on the same page so you can capture visitors who are not ready to buy yet.
+7. Connect the opt-in to ConvertKit or MailerLite and write a three-email follow-up sequence.
+
+That is the full machine. Everything after that is maintenance and traffic.
+
+## Numbers I track
+
+I pay attention to four metrics only:
+
+- **Landing page conversion rate:** Visitors who reach the page versus buyers. Mine sits between 2 and 4 percent.
+- **Email opt-in rate:** Visitors who join the list versus total page visitors. I aim for at least 10 percent.
+- **Email purchase rate:** Subscribers who buy within
