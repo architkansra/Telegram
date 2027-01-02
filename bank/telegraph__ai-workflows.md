@@ -1,28 +1,21 @@
 # AI workflows
 
-# How I Built an AI Workflow That Runs Without Me
+# The AI Workflow That Actually Stuck in My Week
 
-I used to spend Tuesday mornings copying data from one spreadsheet to another, then rewriting the same email three times. It was boring, and I knew a machine could do it better. So I stopped doing it manually.
+I spent three months rebuilding how I use AI before I stopped treating it like a search engine. The shift was small: instead of prompting and moving on, I started chaining tools together so each output became the next input. That sounds obvious written down, but in practice most people still copy-paste between tabs and lose context. Here is the exact stack I use for article research, drafting, and editing, with the friction points included.
 
-The first workflow I built took about four hours to set up. Here is what it looks like, step by step.
+## The three-stage pipeline
 
-**Step 1: Catch the input.**  
-A potential client fills out a form on my website. The form sends the data to Make, an automation platform that watches for new submissions. I use Make because it lets me map fields visually without writing code.
+**Stage 1 — Research with Perplexity.** I start every piece in Perplexity Pro, not ChatGPT, because Perplexity returns cited sources I can verify. I run three queries: a broad topic query, a "counterarguments to [thesis]" query, and a "data or studies on [specific claim]" query. I paste all three result sets into a single notes document with the sources still attached. This takes about 12 minutes and gives me a fact base I trust more than anything a model generates from memory.
 
-**Step 2: Enrich the data.**  
-Make passes the lead’s name and company to Perplexity. I ask it to find one relevant detail about the company—a product launch, a leadership change, or a recent milestone—and return a single sentence. This costs less than a cent per run.
+**Stage 2 — Outlining with Claude.** I feed the notes document into Claude with a prompt that asks for a structured outline with H2s, supporting points, and a suggested lead angle. The key instruction I give is "do not write prose, only outline." If I let it draft paragraphs here, the final piece reads like every other AI article. I spend five minutes editing the outline before moving on.
 
-**Step 3: Draft the message.**  
-The enriched data goes to Claude. My prompt tells it to write a short, plain-language outreach email using that one detail. I specify no hype words, no exclamation points, and a maximum of four sentences.
+**Stage 3 — Drafting in sections.** I draft each H2 separately in Claude, feeding it the relevant research notes plus the approved outline. One section at a time. This keeps the output tight and prevents the model from drifting into filler. I paste each section into my editor, read it aloud, and rewrite anything that sounds like a press release.
 
-**Step 4: Route it for review.**  
-Claude’s draft lands in a Notion database with a status set to “Needs Review.” Make also creates a Gmail draft with the lead’s email address already filled in.
+## The editing step most people skip
 
-**Step 5: Send or scrap.**  
-Once a day, I open Notion, read the draft, and hit send or delete. Most days I send four out of five. The whole process takes me about eight minutes instead of the ninety minutes it used to take.
+After the full draft exists, I run it through a separate pass focused only on specificity. I ask: does every claim have a number, a named source, or a concrete example? If a sentence could be dropped into any article on the internet, I rewrite it. This pass takes longer than the drafting. It is also where the piece becomes mine.
 
-I run a second version of this workflow for invoice follow-ups. When a payment is seven days late, Make pulls the invoice number from Airtable, asks Claude to write a polite reminder, and drops it into my outbox. I have not written a collections email by hand in months.
+## The honest limitation
 
-The honest limitation is that the AI occasionally invents a detail or misses the tone I want. Because of that, I never let anything send without a human glance. The trade-off is speed versus total control: I save roughly seven hours a week, but I still have to babysit the output.
-
-If you are starting from zero, pick one repetitive task that happens at least once a week, map the exact steps you take, and automate only the parts that follow the same pattern every time. Do not try to automate your judgment. Automate the drudgery around it instead.
+This workflow is slower than prompting once and publishing. A 1,200-word article takes me roughly 90 minutes end to end instead of 30. The trade-off is that the output holds up on re-read weeks later, which matters when the piece carries my name. If you need volume over depth, this stack will frustrate you. If you need one piece that does not sound like it was written by a committee of autocomplete engines, the extra hour is worth it.

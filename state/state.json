@@ -108,19 +108,6 @@
     ]
   },
   "topic_blocklist": {
-    "icici-bank-holidays-2027": 1798798403.6349194,
-    "samsung-galaxy-s27-ultra-price": 1798801047.9861808,
-    "100": 1798801214.5770662,
-    "kerala-lottery-result": 1798801635.3260334,
-    "bodoland-lottery-result": 1798801719.9432716,
-    "gautam-adani-lays-out-five-big-bets-for-2027-to-strengthen-i": 1798801796.5959105,
-    "man-made-viruses-weight-loss-jabs-and-ai-diagnostics-my-heal": 1798801935.213632,
-    "new-york-s-ai-safety-law-takes-effect-requiring-developers-t": 1798804695.147637,
-    "how-to-monetize-gemini-agent-micro-tasks-with-a-revenue-shar": 1798804895.5419216,
-    "the-new-economics-of-outsourcing-how-ai-is-changing-exl-s-bu": 1798805187.0378456,
-    "dow-dumped-record-amount-of-likely-cancer-causing-toxin-into": 1798805372.6328769,
-    "apos": 1798805559.2662933,
-    "happy-new-year-2027-a-thank-you-a-story-and-a-request-to-the": 1798807389.1196907,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798810888.9647787,
     "internet-will-never-be-the-same-again-ashwini-vaishnaw-s-ai-": 1798811058.724705,
     "my-best-ai-trick-making-two-ais-check-each-other-s-work-pcwo": 1798811467.4019432,
@@ -220,7 +207,8 @@
     "ai-and-the-search-for-abortion-care-in-india-orfonline-org": 1798879196.4887297,
     "8th-pay-commission-gold-oil-rupee-ai-spending-interest-rates": 1798881435.7910042,
     "sydney-fc-vs-brisbane-roar": 1798881559.5398495,
-    "how-70-something-uk-founders-are-deploying-ai-agents-to-repl": 1798883971.7752376
+    "how-70-something-uk-founders-are-deploying-ai-agents-to-repl": 1798883971.7752376,
+    "power-availability-grid-infrastructure-emerge-as-major-const": 1798894068.0504587
   },
   "warmup": {
     "last_run": "2027-01-02 12:25",
