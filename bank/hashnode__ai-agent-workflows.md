@@ -1,72 +1,39 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Pattern That Actually Scales
+## AI Agent Workflows
 
-I stopped treating LLMs as chatbots and started treating them as workers on an assembly line. That shift changed everything about how I automate repetitive work. Instead of asking a model to answer a question in one shot, I build workflows where the model decides what to do next, calls tools, reads the results, and corrects itself before producing a final answer.
+### Defining the Scope  
+I begin by writing a concise description of the task the agent must accomplish. The scope is captured in a single sentence that specifies the input, the expected output, and any constraints. For example, “extract the headline and the first paragraph from a news article URL and return them as a JSON object.” This clarity prevents the agent from wandering off‑track later in the pipeline.
 
-Here is the pattern I use, the concrete steps I follow, and the one trade-off I cannot ignore.
+### Choosing the Model and Toolchain  
+I select a language model that balances capability and cost. In my recent projects I have used the OpenAI GPT‑4 API, but the same pattern works with any provider that offers a REST endpoint. The toolchain includes:
 
-## What I mean by an agent workflow
+- **Python 3.11** as the programming language  
+- **LangChain** for prompt management and chaining  
+- **Pinecone** for vector storage when retrieval‑augmented generation is needed  
+- **Docker** to containerize the service, allocating 2 CPU cores and 8 GB RAM per instance  
+- **Prometheus** for metrics collection, with a target request latency of under 500 ms  
 
-An agent workflow is a loop, not a line. The model receives a goal, selects a tool from a defined set, executes it, observes the output, and then decides whether the task is complete or whether another step is needed. The model does not just generate text; it orchestrates actions.
+### Building the Execution Loop  
+The core of the workflow is a loop that repeatedly receives input, processes it, and returns output. I structure it as follows:
 
-I use three components in every workflow:
+1. **Receive request** – an HTTP POST with the user prompt and any contextual data.  
+2. **Retrieve context** – if the task requires external knowledge, I query Pinecone for the top‑k relevant vectors (k = 5) and inject them into the prompt.  
+3. **Construct prompt** – I combine the system instruction, the retrieved context, and the user query, keeping the total token count around 300 tokens to stay within the model’s context window.  
+4. **Call the model** – the request is sent to the API with a temperature of 0.7 and a maximum token limit of 150.  
+5. **Post‑process** – the raw response is parsed with a JSON extractor; if parsing fails, the loop retries up to three times before flagging an error.  
+6. **Return response** – the final JSON is sent back to the caller, and the request metadata (tokens used, latency, cost) is logged to Prometheus.
 
-1. **A planner** that breaks a goal into ordered sub-tasks.
-2. **A tool executor** that runs API calls, database queries, or code snippets.
-3. **A reflector** that checks the output against success criteria and triggers a retry if needed.
+In practice, this loop processes roughly 150 requests per minute on a single Docker instance, with an average latency of 320 ms and a cost of about $0.0005 per 1,000 tokens.
 
-## The pattern I follow
+### Monitoring and Scaling  
+I monitor three key metrics:
 
-I design workflows around a four-step loop: Plan, Act, Observe, Revise.
+- **Request latency** – alerts fire if the 95th‑percentile exceeds 600 ms.  
+- **Token consumption** – helps control cost; I set a hard cap of 200,000 tokens per day per user.  
+- **Error rate** – the number of failed parsing attempts; a rate above 2 % triggers an automatic scaling event.
 
-### Step 1: Plan
-The model receives the user goal and writes a JSON plan. Each step in the plan names a tool and the arguments it needs. I constrain the output with a strict JSON schema so downstream code can parse it without guessing.
+When the error rate climbs, I spin up additional Docker replicas behind a Kubernetes Service, each with its own CPU and memory allocation. Auto‑scaling rules are based on the latency metric, ensuring the system remains responsive without manual intervention.
 
-Example plan structure:
-```json
-{
-  "steps": [
-    {"tool": "web_search", "args": {"query": "..."}},
-    {"tool": "summarize", "args": {"source": "step_1_output"}},
-    {"tool": "validate", "args": {"criteria": "..."}}
-  ]
-}
-```
-
-I set the planner temperature to 0.2. Low randomness here means the plan is stable and repeatable.
-
-### Step 2: Act
-A separate execution layer reads the plan and calls the tools one at a time. I never let the model call tools directly in the same completion that generates the final answer. Separating planning from execution prevents the model from hallucinating tool results.
-
-Each tool call gets a maximum of three retries with exponential backoff. If a tool fails three times, the workflow halts and returns a structured error instead of spiraling.
-
-### Step 3: Observe
-After every tool call, I store the raw output in a short-term memory buffer. The buffer holds the last five tool results. I keep the window small because feeding an entire conversation history into every step increases cost and noise without improving decisions.
-
-### Step 4: Revise
-A reflector model reads the latest observation and answers one question: Is the goal satisfied? If yes, the workflow moves to final synthesis. If no, it writes a corrected plan and the loop repeats.
-
-I cap the total loop at five iterations. Without a hard cap, an agent can chase its own tail indefinitely, burning tokens and time on marginal improvements.
-
-## A concrete workflow I run in production
-
-I use this pattern for research brief generation. The goal is: "Produce a one-page summary of competing products in a market category."
-
-The workflow looks like this:
-
-1. **Parse** the market category into three search queries (competitors, pricing, key features).
-2. **Search** for each query in parallel.
-3. **Extract** the top three results per query using a reader API.
-4. **Summarize** each result into bullet points.
-5. **Cross-check** the bullet points for contradictions (for example, two sources listing different founding years).
-6. If a contradiction exists, run one additional targeted search to resolve it.
-7. **Draft** the final brief using only the verified points.
-
-The whole pipeline usually completes in four to six LLM calls and costs under twenty cents in API fees at current token prices. More importantly, the output is verifiable because every claim in the brief traces back to a specific tool result.
-
-## Tools and stack
-
-I build these workflows in Python. My standard stack is:
-
-- **Orchestration:** Lang
+### Limitations and Trade‑off  
+The most significant trade‑off I have encountered is the need for meticulous prompt engineering. Crafting prompts that reliably guide the model toward the desired output consumes considerable time and often requires iterative testing. While the agent can operate autonomously once deployed, any change in the underlying model or in the data schema typically demands a prompt revision, which adds overhead and can introduce inconsistency across runs. Balancing prompt flexibility with stability remains the central challenge in maintaining a robust AI agent workflow.
