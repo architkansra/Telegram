@@ -1,56 +1,38 @@
 # Automation side hustles
 
-# The Quiet Automation Side Hustle That Replaced My Freelance Gigs
+# Automating Your Side Hustle: A Practical Blueprint
 
-I automate boring business processes for small companies. No AI hype, no “prompt engineering.” Just connecting tools so humans stop copy-pasting between tabs. It started as a way to escape hourly freelance work and turned into a steadier income stream than any client project I’d had before.
+I built a side hustle that runs a Python script to scrape product prices from e‑commerce sites and posts price‑drop alerts on a niche forum. The system now generates between $300 and $500 each month with only a few minutes of weekly oversight.
 
-## What I Actually Sell
+## Choose a niche with recurring interest  
+I focused on price monitoring for popular tech accessories. I track roughly 200 product pages and send alerts to about 500 subscribers. The niche is stable and the audience is eager for timely information.
 
-Businesses don’t buy “automation.” They buy back their Fridays. The offers that land consistently are narrow:
+## Set up the data collection pipeline  
+- **Language and libraries:** Python 3.11 with `requests`, `BeautifulSoup`, and `pandas`.  
+- **Scraping method:** For sites that allow it, I use `requests` to fetch the HTML; for those that block simple requests, I employ `Selenium` with a headless Chrome instance.  
+- **Scheduling:** The script runs every 6 hours via a GitHub Actions workflow, which triggers a lightweight runner without needing a dedicated server.  
+- **Data storage:** Results are appended to a Google Sheet using the `gspread` library; the sheet is linked to an Airtable base for richer filtering and view options.
 
-- Lead routing: form submission → CRM record → Slack alert → calendar invite
-- Invoice follow-ups: unpaid invoice at day 7, 14, 30 with escalating tone
-- Reporting: nightly pull from three sources into one spreadsheet emailed to the owner
-- Onboarding: signed contract → welcome email → task creation → invoice
+## Build the notification engine  
+- **Alert channel:** I post to a private Discord server via a webhook URL; each message includes the product name, current price, and a direct link to the listing.  
+- **Pricing model:** Subscribers pay $5 per month for unlimited alerts. With 500 active subscribers, monthly revenue reaches $2,500 before expenses.  
+- **Automation of payouts:** I use Stripe’s recurring billing API to handle payments; the API webhook updates the subscriber count in Airtable automatically.
 
-I charge a setup fee plus a small monthly retainer. A typical build is 4–8 hours. Setup runs $300–$800 depending on complexity. Retainers run $50–$150 per month for monitoring and small tweaks.
+## Monetization and scaling  
+- **Affiliate links:** Each alert includes an affiliate link to the product page. With an average conversion rate of 2 %, I earn roughly $150 per month from referrals.  
+- **Upsell:** After three months, I offer a “premium” tier at $10 per month that adds email summaries and custom price‑history charts.  
+- **Scalability:** Adding another 100 product pages only requires extending the list of URLs and adjusting the parsing logic; the same pipeline handles the extra load.
 
-## The Stack I Use
+## One honest limitation  
+The biggest trade‑off is the initial development effort. Writing robust selectors, handling site layout changes, and testing the scraper can consume dozens of hours before the system becomes reliable. Once running, maintenance is low, but any break in the data source demands quick attention.
 
-I keep it deliberately boring so I can debug at 11 p.m. without crying.
+## Quick‑start checklist for readers  
+1. Pick a niche with at least 100 repeatable items.  
+2. Write a Python script that extracts the key price field from each item.  
+3. Schedule the script with a free CI service (GitHub Actions, GitLab CI).  
+4. Store results in a cloud spreadsheet or database.  
+5. Choose a notification channel (Discord, Telegram, email) and integrate via webhook or API.  
+6. Set a subscription price and connect a payment processor for recurring billing.  
+7. Promote the service in relevant communities; monitor conversion and adjust outreach.
 
-- **n8n** (self-hosted on a $5 VPS) for anything with branching logic or custom code
-- **Make** when the client wants a visual editor they can poke at
-- **Python** for scraping, PDF generation, or anything the no-code tools choke on
-- **Airtable** as a lightweight database and admin panel
-- **Stripe** for billing my own retainers
-
-One workflow I’m proud of: a client’s new Stripe payment creates an Airtable row, generates a receipt PDF with Puppeteer, emails it, and posts a summary to their team Slack. They reclaimed roughly five hours a week of manual work.
-
-## How I Find Clients
-
-Cold outreach rarely works for me. What does:
-
-1. **A free 20-minute audit call** where I screen-share and watch them do the task by hand
-2. **A one-page diagnosis doc** ($99, credited toward the build) listing the steps, failure points, and estimated hours saved
-3. **The build**, delivered with a Loom walkthrough
-4. **A retainer**, framed as “I’ll babysit this so you don’t have to”
-
-I also post short before/after clips on LinkedIn showing a cursor doing tedious work versus the same result appearing automatically. Those posts outperform anything I’ve written about strategy.
-
-## Pricing That Survives Scope Creep
-
-I learned the hard way that “just one more field” is where margins die. My rules now:
-
-- Fixed scope doc signed before I touch a node
-- Change requests go into a backlog priced per item
-- Retainer covers monitoring and bug fixes, not new features
-- Anything touching a new third-party API gets a separate quote
-
-## The Honest Trade-off
-
-The limitation nobody mentions: you become the on-call janitor for other people’s brittle processes. When a vendor changes their API or a client’s Zap silently breaks, the angry email lands in your inbox. I mitigate it with error monitoring, versioned workflows, and a clear SLA that says “business hours only.” But the emotional tax is real, and it’s the reason I cap myself at a small number of active retainers instead of scaling aggressively.
-
-## Start Small
-
-Pick one process you personally hate doing. Automate it for yourself first. If it saves you real time, package it. Your first client will probably be someone who watched you do it badly for years and finally wants it done right. That’s enough to begin.
+By following these concrete steps and using the tools listed, you can launch an automation side hustle that generates passive income while requiring only occasional check‑ins. The upfront coding work is the primary cost, but the recurring revenue can offset that investment within a few months.
