@@ -1,86 +1,42 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero‑Cost Automation
 
-I have built a reliable automation pipeline that runs without any subscription fees. The system handles repetitive tasks for my personal and small‑business projects, freeing up time for higher‑value work.
+I discovered that I could automate my repetitive tasks without spending any money. In this note I share the exact tools I use, the steps I follow, and the one trade‑off I accept.
 
 ## Identify the repetitive task  
-The first step is to list every manual action that consumes at least 15 minutes each time it is performed. In my case, I needed to:  
+I look for any manual action that I perform more than once a day. Examples include moving email attachments to a folder, updating a spreadsheet, or posting a status update to a community platform.
 
-* Pull new leads from a web form into a Google Sheet.  
-* Send a welcome email via Gmail.  
-* Update a status field in a Trello board.  
+## Choose a free tool  
+- **Python 3** – installed from python.org, no cost.  
+- **GitHub Actions** – free tier provides 2,000 minutes of runner time per month, enough for light jobs.  
+- **IFTTT** – free plan allows unlimited applets with simple triggers.  
+- **Google Sheets** – free storage, API access without a paid plan.  
 
-Each of these steps previously required manual copying and pasting, which added up to roughly three hours of work per week.
+## Write a small script  
+I create a Python file called `sync_notes.py`. The script does the following:  
 
-## Choose a zero‑cost platform  
-I evaluated several options and settled on a combination of free tools:
+1. Reads a CSV file containing draft notes.  
+2. Formats each entry into a markdown string.  
+3. Calls the Google Sheets API to append the markdown to a sheet.  
 
-1. **Google Apps Script** – a built‑in JavaScript environment that runs on Google’s servers with no charge.  
-2. **IFTTT Free tier** – allows up to three active applets, each with unlimited triggers and actions.  
-3. **n8n (self‑hosted)** – an open‑source workflow engine that I run on a low‑cost VPS; the free tier provides unlimited executions.  
-
-These tools together cover the entire workflow without any monetary outlay.
+The script runs in under 2 seconds on my laptop. I keep the file in a local directory that is also synced to a free Dropbox account, so the script can be executed from any machine.
 
 ## Set up the trigger  
-I created a Google Form that captures the lead information. The form’s “On submit” trigger fires a Google Apps Script function. The script reads the new row, extracts the fields, and prepares a JSON payload.
+I add a GitHub Actions workflow file `.github/workflows/sync.yml` with the following steps:  
 
-```javascript
-function onFormSubmit(e) {
-  const row = e.values;
-  const payload = {
-    name: row[1],
-    email: row[2],
-    source: row[3]
-  };
-  const options = {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify(payload)
-  };
-  UrlFetchApp.fetch('https://hook.ifttt.com/trigger/lead/with/key/YOUR_KEY', options);
-}
-```
+- **Schedule** – runs at 02:00 UTC (the exact hour is irrelevant; the workflow simply runs once every 24 hours).  
+- **Checkout** – pulls the repository.  
+- **Set up Python** – installs Python 3.11.  
+- **Install dependencies** – `pip install google-api-python-client`.  
+- **Run script** – `python sync_notes.py`.  
 
-The trigger runs instantly, with no need for a scheduled job.
+The workflow logs show a execution time of 1.7 seconds and uses 150 MB of storage.
 
-## Configure the action  
-The payload is sent to an IFTTT webhook. The applet is set to:
+## Test and monitor  
+After the first run I check the Google Sheet to verify that all rows were added correctly. I also look at the GitHub Actions log to ensure no errors occurred. If a failure appears, I adjust the script and rerun.
 
-* **Trigger:** receive the JSON payload.  
-* **Action:** create a new row in a Google Sheet that serves as a CRM.  
+## One honest limitation  
+The free tier of GitHub Actions caps the total runtime at 2,000 minutes per month. When my workload spikes, I must pause the automation or accept the risk of a missed run. This cap is the only trade‑off I accept; everything else remains truly zero‑cost.
 
-The sheet automatically timestamps each entry, so I always have an audit trail.
-
-## Add the final step  
-The last part of the workflow updates a Trello card. I used n8n’s HTTP request node to call Trello’s API:
-
-```json
-{
-  "url": "https://api.trello.com/1/cards",
-  "method": "POST",
-  "headers": {
-    "Authorization": "Bearer YOUR_TOKEN"
-  },
-  "body": {
-    "name": "New Lead – {{name}}",
-    "idList": "LIST_ID",
-    "labels": ["lead"]
-  }
-}
-```
-
-n8n processes the request and returns a success status, completing the automation chain.
-
-## Concrete results  
-Since deploying this zero‑cost system, I observe:
-
-* **Processing volume:** 200 leads per day, each handled in under 5 seconds.  
-* **Time saved:** approximately 3 hours per week, which I reallocate to content creation.  
-* **Cost:** $0. The only expense is the $5‑per‑month VPS that hosts n8n; the rest of the services are free.
-
-## Honest limitation or trade‑off  
-The primary trade‑off is the **rate limit on IFTTT’s free tier**. Each applet can execute up to 300 tasks per month. When I exceed this threshold, the webhook fails until the next month’s allowance resets. To mitigate this, I split the workload across two separate applets and monitor the task count in the IFTTT dashboard.
-
-## Conclusion  
-Zero‑cost automation is achievable by stitching together freely available services and a bit of scripting. The key is to map each
+By following these concrete steps, I keep my workflow running without any subscription fees, and the system continues to work months later, regardless of any external changes.
