@@ -180,3 +180,102 @@ test "clip ready manifest reverses valid entries and honors limits" {
     assert clip_ready_manifest(entries, .Some(0)).len() == 0u64
     assert clip_ready_manifest(entries, .None).len() == 2u64
 }
+
+pub struct ClipRecord {
+    campaign: str,
+    video_id: str,
+    status: str,
+    posted_ts: str,
+    valid: bool,
+}
+
+pub struct ClipManifestUpdate {
+    entries: Vec<ClipRecord>,
+    changed: bool,
+}
+
+pub fn clip_mark_posted(mut entries: Vec<ClipRecord>, campaign: str, video_id: str, posted_ts: str) -> ClipManifestUpdate {
+    let changed = false
+    for i in 0..entries.len() {
+        if entries[i].campaign == campaign && entries[i].video_id == video_id && entries[i].status == "ready_to_post" {
+            entries[i].status = "posted"
+            entries[i].posted_ts = posted_ts.clone()
+            changed = true
+        }
+    }
+    ClipManifestUpdate { entries: entries.clone(), changed }
+}
+
+pub struct ClipRejectUpdate {
+    kept: Vec<ClipRecord>,
+    removed: Vec<ClipRecord>,
+    changed: bool,
+}
+
+pub fn clip_reject_records(entries: Vec<ClipRecord>, campaign: str, video_id: str) -> ClipRejectUpdate {
+    let kept = Vec.new()
+    let removed = Vec.new()
+    for entry in entries {
+        if entry.campaign == campaign && entry.video_id == video_id && entry.status == "ready_to_post" {
+            removed.push(entry.clone())
+        } else {
+            kept.push(entry.clone())
+        }
+    }
+    ClipRejectUpdate { kept, removed, changed: removed.len() > 0 }
+}
+
+pub fn clip_path_within_root(root: str, candidate: str) -> bool {
+    if root.is_empty() || candidate.is_empty() {
+        return false
+    }
+    let normalized = if root.len() > 1 && root.ends_with("/") {
+        root[..root.len() - 1].clone()
+    } else {
+        root.clone()
+    }
+    let prefix = "${normalized}/"
+    if !candidate.starts_with(prefix) {
+        return false
+    }
+    let relative = candidate[prefix.len()..].clone()
+    for segment in relative.split("/") {
+        if segment == ".." {
+            return false
+        }
+    }
+    true
+}
+
+test "clip manifest mark posted changes only matching ready records" {
+    let entries: Vec<ClipRecord> = [
+        ClipRecord { campaign: "a", video_id: "1", status: "ready_to_post", posted_ts: "", valid: true },
+        ClipRecord { campaign: "a", video_id: "2", status: "posted", posted_ts: "old", valid: true },
+    ]
+    let update = clip_mark_posted(mut entries, "a", "1", "now")
+    assert update.changed
+    assert update.entries[0].status == "posted"
+    assert update.entries[0].posted_ts == "now"
+    assert update.entries[1].posted_ts == "old"
+}
+
+test "clip rejection removes only matching ready records" {
+    let entries: Vec<ClipRecord> = [
+        ClipRecord { campaign: "a", video_id: "1", status: "ready_to_post", posted_ts: "", valid: true },
+        ClipRecord { campaign: "a", video_id: "1", status: "posted", posted_ts: "old", valid: true },
+    ]
+    let update = clip_reject_records(entries, "a", "1")
+    assert update.changed
+    assert update.removed.len() == 1u64
+    assert update.kept.len() == 1u64
+    assert update.kept[0].status == "posted"
+    assert !clip_reject_records(update.kept, "a", "1").changed
+}
+
+test "clip delete paths reject traversal and outside roots" {
+    assert clip_path_within_root("/workspace/clips", "/workspace/clips/a.mp4")
+    assert clip_path_within_root("/workspace/clips/", "/workspace/clips/nested/a.mp4")
+    assert !clip_path_within_root("/workspace/clips", "/workspace/clips/../secret")
+    assert !clip_path_within_root("/workspace/clips", "/workspace/other/a.mp4")
+    assert !clip_path_within_root("", "/workspace/clips/a.mp4")
+}

@@ -76,6 +76,8 @@ blood/
     ├── master.blood
     ├── skill_discovery.blood
     ├── llm_text.blood
+    ├── llm_consensus.blood
+    ├── radar_drafts.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
