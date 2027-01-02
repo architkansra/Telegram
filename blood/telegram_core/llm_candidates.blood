@@ -69,6 +69,66 @@ pub fn llm_election_winner(candidates: Vec<LlmCandidate>, votes: Vec<u64>) -> Op
     }
 }
 
+fn llm_vote_json(text: str) -> Option<str> {
+    let start = text.find("{") ?? text.len()
+    let end = text.rfind("}") ?? 0
+    if start >= end || end >= text.len() {
+        return .None
+    }
+    let candidate = text[start..end + 1].clone()
+    if candidate.contains("\"pick\"") {
+        .Some(candidate)
+    } else {
+        .None
+    }
+}
+
+fn llm_json_pick(candidate: str, candidate_count: u64) -> Option<u64> {
+    let parsed = try {
+        std.json.Value.parse(candidate)?
+    } catch { std.json.Bad { .. } => return .None }
+    let .Some(pick_view) = parsed.get_view("pick") else { return .None }
+    let pick = pick_view.to_owned()
+    let number = pick.as_f64() ?? return .None
+    if number >= 1.0 && number <= candidate_count.to_f64() && number.floor() == number {
+        return .Some(number.to_i64().to_u64())
+    }
+    .None
+}
+
+fn llm_digit_pick(text: str, candidate_count: u64) -> Option<u64> {
+    let value = 0u64
+    let seen = false
+    for i in 0..text.len() {
+        let byte = text.byte(i)
+        if byte >= '0' && byte <= '9' {
+            if !seen {
+                seen = true
+                value = 0
+            }
+            if value > 1000000 {
+                return .None
+            }
+            value = value * 10 + (byte - '0').to_u64()
+        } else if seen {
+            break
+        }
+    }
+    if seen && value >= 1 && value <= candidate_count {
+        .Some(value)
+    } else {
+        .None
+    }
+}
+
+pub fn llm_pick_vote(text: str, candidate_count: u64) -> Option<u64> {
+    if llm_vote_json(text) is .Some(candidate) {
+        llm_json_pick(candidate, candidate_count)
+    } else {
+        llm_digit_pick(text, candidate_count)
+    }
+}
+
 test "rewrite candidates follow voters clean fences and enforce minimum length" {
     let long = std.text.repeat("a", 220)
     let short = "too short"
@@ -106,4 +166,13 @@ test "candidate menu truncates entries and election falls back without valid vot
         assert false
     }
     assert llm_election_winner([], [1]).is_none()
+}
+
+test "rewrite vote parser accepts bounded JSON and digit fallback only" {
+    assert llm_pick_vote("```json\n{\"pick\":2}\n```", 3) == .Some(2)
+    assert llm_pick_vote("candidate 1 is best", 3) == .Some(1)
+    assert llm_pick_vote("{\"pick\":4}", 3).is_none()
+    assert llm_pick_vote("{\"pick\":1.5}", 3).is_none()
+    assert llm_pick_vote("no vote", 3).is_none()
+    assert llm_pick_vote("0", 3).is_none()
 }
