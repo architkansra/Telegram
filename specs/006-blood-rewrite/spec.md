@@ -98,13 +98,16 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-046**: Port pure web-radar query extraction, cache validity, and bounded public-context formatting without network fetches or cache writes.
 - **FR-047**: Port pure executor tag, channel-CTA, RapidAPI item, and dev.to description helpers without platform API calls.
 - **FR-048**: Port pure resume task counts, checkpoint heading selection/redaction, and adaptive code-fence formatting without repository collection or file writes.
+- **FR-049**: Port pure campaign-compliance conflicts, caption extras/validation, checklist, and duration thresholds without ffprobe or file reads.
+- **FR-050**: Port pure main-audit manager summary and umbrella report aggregation without manager execution or report commits.
+- **FR-051**: Port pure posting approval text/callbacks, can-post decisions, quality URLs, success text, and rejection messages without Telegram or publishing effects.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (160 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (168 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

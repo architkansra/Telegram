@@ -23,10 +23,11 @@ This plan does not claim that the live project has been completely rewritten in 
 | Resume and text utilities | `text_tokens.blood`, `resume.blood` | `resume.py`, repository/state collection and file writes |
 | Skill loading | `skill_loader.blood` | `skill_loader.py`, skill file reads and cache writes |
 | Error and link monitoring | `errorbox.blood` | `errorbox.py`, ledger writes, link verification, and Telegram lane delivery |
-| Audit and manager oversight | `auditor.blood`, `audit_manager.blood` | `auditor.py`, `audit_manager.py`, report/error-ledger reads and error recording |
+| Audit and manager oversight | `auditor.blood`, `audit_manager.blood`, `main_audit.blood` | `auditor.py`, `audit_manager.py`, `main_audit.py`, report/error-ledger reads and error recording |
+| Posting schedule and approvals | `posting_schedule.blood` | `posting_schedule.py`, Telegram approval and publishing adapters |
 | State, synchronization, reminders, and settings | `state.blood`, `state_queue.blood`, `state_persistence.blood`, `state_guard.blood`, `reminder.blood`, `settings.blood` helpers | `state_store.py`, `reminder.py`, `settings.py`, full `state_guard.py` JSON/Git sync |
 | Publishing and live manager | `publishing.blood`, `manager.blood`, `live_manager.blood` | `executors.py`, `live_manager.py`, and platform API clients |
-| Posting, clips, alarms, and campaign updates | `posting.blood`, `clip.blood`, `clip_pipeline.blood`, `clip_team.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood`, `alarm.blood`, `campaign_update.blood` | `posting_schedule.py`, `clip_pipeline.py`, `clip_team.py`, `alarm.py`, `campaign_alarm.py`, media/audio tools |
+| Posting, clips, alarms, and campaign updates | `posting.blood`, `clip.blood`, `clip_pipeline.blood`, `campaign_compliance.blood`, `clip_team.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood`, `alarm.blood`, `campaign_update.blood` | `posting_schedule.py`, `clip_pipeline.py`, `clip_team.py`, `alarm.py`, `campaign_alarm.py`, media/audio tools |
 | Scheduling, workflows, and watchdog | `scheduler.blood`, `warmup.blood`, `watchdog.blood` | GitHub Actions, `watchdog.py`, and existing workflow adapters |
 
 ## Security Gates

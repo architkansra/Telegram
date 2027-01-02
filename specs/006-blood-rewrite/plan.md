@@ -70,6 +70,9 @@ blood/
     ├── web_radar.blood
     ├── executors_text.blood
     ├── resume.blood
+    ├── campaign_compliance.blood
+    ├── main_audit.blood
+    ├── posting_schedule.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
