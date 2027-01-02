@@ -1,68 +1,49 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Building Zero-Cost Automation Pipelines That Actually Run
 
-I discovered zero‑cost automation while looking for ways to move data between a Google Sheet and a Notion page without spending money. Below is the exact workflow I use, with concrete tools, numbers, and steps that anyone can replicate.
+I stopped paying for automation when I realized my monthly SaaS bill was higher than the value the tasks were saving me. I rebuilt everything using free tiers, open-source software, and hardware I already owned. The system has been running for years without a single invoice.
 
-## Choose a free platform  
-- **Google Apps Script** – completely free, runs inside Google’s cloud, and offers a built‑in trigger system.  
-- **IFTTT** – free tier allows up to 100 applets, each with a single trigger‑action pair.  
-- **n8n (self‑hosted)** – open source, runs on any low‑cost VPS; the community edition is zero‑cost if you provide the server yourself.
+Here is the exact stack I use, a concrete example of a pipeline I built, and the one trade-off you need to accept before you start.
 
-## Define the repetitive task  
-I needed to copy every new row added to a Google Sheet (columns A‑C) into a Notion database as a new page. The row contains a title, a short description, and a URL.
+## The zero-cost stack
 
-## Set up the trigger  
-1. Open the Google Sheet.  
-2. Click **Extensions → Apps Script**.  
-3. In the script editor, add an **onEdit** trigger:  
-   ```javascript
-   function onEdit(e) {
-     const range = e.range;
-     if (range.getColumn() === 4) { // column D holds the “ready” flag
-       const row = range.getRow();
-       const title = sheet.getRange(row, 1).getValue();
-       const description = sheet.getRange(row, 2).getValue();
-       const url = sheet.getRange(row, 3).getValue();
-       
-       const payload = {
-         properties: {
-           title: [{ text: { content: title } }],
-           description: [{ text: { content: description } }],
-           url: [{ url: { href: url } }]
-         }
-       };
-       
-       const options = {
-         method: "post",
-         headers: {
-           "Authorization": "Bearer YOUR_NOTION_TOKEN",
-           "Content-Type": "application/json"
-         },
-         payload: JSON.stringify(payload)
-       };
-       
-       UrlFetchApp.fetch("https://api.notion.com/v1/pages", options);
-     }
-   }
-   ```
-4. Save and click the clock icon to add a trigger that runs **on edit**.
+I rely on four tools that cost nothing when used within their limits.
 
-## Verify the action  
-- Add a new row to the sheet, set the flag in column D to “yes”.  
-- Within seconds, open Notion; a new page appears with the correct title, description, and link.  
-- I have processed more than 12 000 rows without any manual steps.
+**GitHub Actions**
+Free accounts get 2,000 minutes of compute per month for public repositories. That is enough for small scripts that run on a schedule. I use it to trigger API calls, parse responses, and push data to other services.
 
-## Concrete numbers and tools  
-- **Execution time:** each run takes < 2 seconds on average.  
-- **Quota usage:** the free Apps Script limit is 20 000 executions per day; my sheet averages 500 edits per day, well below the cap.  
-- **Tools used:** Google Sheets, Google Apps Script, Notion API, UrlFetchApp (built‑in), and a personal Notion integration token.
+**Google Apps Script**
+This is a free JavaScript environment tied to a Google account. It can read and write Google Sheets, send emails, and respond to webhooks. The daily limit is 90 minutes of total execution time, which is more than enough for lightweight automation.
 
-## One honest limitation  
-The free tier of Google Apps Script caps the number of executions at 20 000 per day. If the sheet receives more than that, the automation stops until the next day. To avoid this, I limit the flag column to “yes” only for rows that truly need processing, keeping daily edits comfortably under the limit.
+**Self-hosted n8n**
+I run n8n on an old laptop connected to my home network. It is a visual workflow tool that connects hundreds of services without writing code. Since I host it myself, there is no monthly fee. The only cost is electricity, which I was already paying.
 
-## Step‑by‑step summary  
-1. Identify a repetitive, rule‑based task.  
-2. Pick a free automation platform (Google Apps Script is the simplest for spreadsheet‑centric work).  
-3. Write a short script that reads the trigger data and calls the target API.  
-4. Add an **on edit**
+**Python with cron**
+For anything that needs custom logic, I write a Python script and schedule it with cron. It runs on the same laptop that hosts n8n. No cloud compute required.
+
+## A concrete automation: daily data export
+
+I needed to pull records from an internal API and append them to a Google Sheet every day. Here is how I built it for zero dollars.
+
+**Step 1: Write the fetch script**
+I wrote a Python script that authenticates with the API using an environment variable, requests the last 24 hours of records, and converts the JSON response into a CSV string.
+
+**Step 2: Create the receiving endpoint**
+I deployed a Google Apps Script web app that accepts a POST request. It parses the CSV string and appends each row to a specific sheet. The script logs every row it writes so I can verify the data later.
+
+**Step 3: Schedule the runner**
+I added a GitHub Actions workflow file to a private repository. The workflow runs on a schedule, checks out the repository, installs Python dependencies, and executes the script. The script sends the CSV to the Apps Script webhook URL.
+
+**Step 4: Verify the output**
+The next morning, the sheet contains the new rows. If the API is down, the GitHub Action fails and sends me an email. I check the log once a week to make sure nothing broke.
+
+Total monthly cost: $0.
+
+## The honest limitation
+
+Free tiers have hard ceilings. GitHub Actions stops after 2,000 minutes. Google Apps Script stops after 90 minutes of execution per day. If your automation grows beyond those limits, you must either optimize the code or move to a paid plan. I hit the Apps Script limit once when I tried to process 10,000 rows in a single trigger. I had to split the job into smaller batches across multiple days. Zero-cost automation works, but it does not scale infinitely without engineering effort.
+
+## What I would automate next
+
+If I were starting over, I would begin with one repetitive task that takes less than five minutes a day. I would connect two free tools, verify the output manually for a week, and only then add scheduling. Most failed automation projects start with a complex workflow and no proof that the individual steps work. Start small, keep it free, and expand only after the first pipeline runs without intervention.
