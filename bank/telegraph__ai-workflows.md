@@ -1,72 +1,33 @@
 # AI workflows
 
-# How I Built a Reliable AI Workflow for Content Research and Drafting
+# How I Built an AI Workflow That Actually Survives Contact With Reality
 
-I spend most of my working week inside AI-assisted workflows — researching topics, structuring outlines, generating first drafts, and refining them for publication. Over the past year, I've settled into a specific pipeline that I run multiple times per day. It's not exotic. It's just disciplined.
+I've been running AI-assisted processes for content drafting, data cleanup, and customer email triage for the better part of two years. Most of the workflows I tried in the first few months collapsed within weeks. The ones that stuck share a few structural properties that are worth spelling out, because nobody talks about the plumbing — only the demos.
 
-Here's exactly how I do it, what tools I use, and where the whole system still falls short.
+## The Core Principle: Treat AI as a Transform, Not a Decision-Maker
 
-## The Five-Stage Pipeline
+Every durable workflow I've built follows the same architecture: **human decides, AI transforms, human verifies.** The model never initiates a process, never chooses between strategic options, and never sends anything directly to a client. It sits in the middle of a pipeline as a converter — turning messy input into cleaner output that a person then checks.
 
-### Stage 1: Angle Selection
+This sounds obvious written down. In practice, the temptation to let AI "just handle it" is constant, especially when the output looks confident. I learned this the hard way when an AI-generated client summary dropped a critical contract clause. The sentence was grammatically perfect and completely wrong in meaning. Since then, I enforce a two-pass rule: the AI produces a draft, and I run a separate verification prompt that asks the model to flag any claims it cannot trace back to the source material. That second pass catches roughly 80% of hallucinated details before I even read the output.
 
-Before I touch an AI tool, I decide the angle myself. I keep a running document of topic ideas tagged by audience need — "beginner confusion," "comparison shoppers," "people who already know the basics but want depth." This document lives in Notion and I review it every Monday.
+## The Stack I Actually Use
 
-Once I pick a topic, I write a one-sentence brief in my own words. Something like: "Explain how to choose between two specific project management tools for a freelancer managing three clients, focusing on pricing gotchas." That single sentence becomes the seed prompt for everything downstream.
+Here is the concrete tooling for my three main workflows:
 
-Why I don't let AI pick the angle: it tends toward the generic. It will write about "the best tools for productivity" when I need a piece specifically about hidden cost structures in annual billing. The angle is where human judgment earns its keep.
+**Content drafting.** I start in a plain text file with a structured outline — headings, key points, target word count, audience notes. I paste that outline into Claude or ChatGPT with a detailed system prompt that specifies tone, reading level, and banned phrases. The model produces a first draft. I then paste that draft into a grammar and style checker (LanguageTool catches issues that Grammarly misses, particularly in technical writing). After editing, I run the final text through an AI detector not because I'm worried about getting caught, but because if the detector flags a section as "likely AI," I rewrite that section by hand. It forces me to add genuine insight rather than smooth filler.
 
-### Stage 2: Structured Research
+**Data cleanup.** I use Python scripts with pandas to normalize CSV exports from clients. When the data is messy enough that regex fails — inconsistent address formats, half-structured free-text notes — I pipe the problematic column into an API call to GPT-4 via the OpenAI Python library. The prompt instructs the model to return structured JSON with specific fields. I parse the JSON, validate it against expected schemas, and flag any rows where the model returned `null` or unexpected values for manual review. In a batch of 2,000 records, this approach typically flags 50 to 120 rows for human eyes — about 3-6% of the dataset.
 
-I use a two-pass approach.
+**Email triage.** I built a simple classifier using a fine-tuned model hosted on Replicate. Incoming support emails get classified into one of eight categories (billing, technical issue, feature request, cancellation, etc.) with a confidence score. Anything above 0.92 confidence gets a suggested response template pulled from a library. Anything below that threshold goes to a human queue with the model's classification as a hint, never as a decision. The false-positive rate at the 0.92 threshold is about 1 in 400, which is acceptable because the suggested template still requires my approval before sending.
 
-**Pass one** — I feed my brief into Claude (specifically Claude 3.5 Sonnet via the API or the web interface) and ask it to generate a list of subtopics, potential counterarguments, and questions a reader might have but hasn't asked yet. I treat this as a brainstorming scaffold, not as truth. Everything it surfaces gets verified or discarded.
+## Where the Workflows Break
 
-**Pass two** — I run targeted searches myself using the subtopics as queries. I pull actual source material: documentation pages, pricing tables, forum threads, user reviews. I paste relevant excerpts directly into my working document rather than relying on AI summaries. This step is slower but it means the final article contains specifics I can stand behind.
+No system is seamless. My biggest ongoing limitation is **context drift in long documents.** When I ask an AI model to rewrite or summarize a document longer than about 4,000 tokens, the quality of the output degrades noticeably in the second half. The model starts echoing earlier phrasing, losing track of arguments made in the first section, or conflating two distinct points. I handle this by chunking documents into sections of roughly 1,500 tokens, processing each chunk independently, and then running a final integration pass where I manually stitch the chunks together and check for coherence. It adds about 15 minutes to a document that would otherwise take 45, but it produces output I can actually stand behind.
 
-The rule here: AI suggests what to look for. I do the actual looking and I bring in primary evidence.
+The second weakness is **domain-specific jargon.** Generic prompts produce generic results. If I'm writing about HIPAA compliance or agricultural insurance, I have to build a glossary of correct terms and paste it into the system prompt with each request. Without that scaffolding, the model invents plausible-sounding but wrong terminology about 30% of the time in specialized fields.
 
-### Stage 3: Outline Construction
+## What I Stopped Doing Early
 
-With research notes in hand, I ask Claude or ChatGPT to generate three different outline structures from my brief and research notes. I pick the skeleton I like best, then manually reorder sections, cut what doesn't serve the reader, and add transitions I want to see.
+I stopped trying to build fully autonomous pipelines. I stopped using AI to make judgments about people — lead scoring, personality assessments, anything that touches a human decision about another human. I stopped treating the first output as good enough and started treating it as raw material. And I stopped assuming that because a workflow works once, it will work on the hundredth input without variation. Every batch needs spot-checking. Every model update needs re-testing against your specific prompts.
 
-I always ask for at least three variants because the first outline a model produces is usually the most predictable. The third is often the most interesting.
-
-### Stage 4: Draft Generation
-
-This is where people either love or hate the process. My approach: I draft section by section, not all at once.
-
-For each section, I paste in:
-- The relevant research notes (verbatim excerpts)
-- My bullet points for what that section should cover
-- A style instruction: "Write in first person. Use concrete numbers. Avoid hedging language like 'might' or 'could possibly.' Target a reading level of an intelligent adult who is new to this specific topic."
-
-I generate, then I rewrite. Typically I keep about 60-70% of what the model produces and rewrite the rest in my own voice. The sections that come out cleanest are procedural — step-by-step instructions, feature comparisons, factual explanations. The sections that need the most rewriting are opinion-driven or humor-driven. AI drafts of "here's what I think about this" tend to be mush.
-
-### Stage 5: Revision and Quality Check
-
-I run the full draft through a checklist:
-
-- Does every claim have a source or a clear "this is my experience" marker?
-- Are there any sentences that sound confident but empty?
-- Could a reader act on this information immediately, or does it just describe?
-- Is there at least one honest limitation or trade-off stated?
-
-I also run the draft through a separate prompt asking the model to identify any factual claims that might be wrong or outdated. This catches errors I miss, though it also occasionally flags things that are correct — so it's a prompt to investigate, not an automatic correction.
-
-## Specific Tools and Settings
-
-- **Claude 3.5 Sonnet** — my primary drafting and brainstorming tool. I use temperature settings around 0.7 for outlines and 0.4 for section drafts when accessing via API.
-- **ChatGPT (GPT-4o)** — I use it for a second opinion on outlines and for generating alternative phrasings when I'm stuck on a sentence.
-- **Perplexity** — for quick factual verification during research, especially for things like current pricing or feature availability.
-- **Notion** — where my topic pipeline, research notes, and drafts live. I use a simple database with columns for status, angle, and last-updated.
-
-I don't use any automated publishing pipeline. Every article gets a human final read before it goes live. That's non-negotiable for me.
-
-## The Honest Limitation
-
-The biggest weakness in this workflow is that AI drafting makes it too easy to produce competent but soulless prose. I've caught myself shipping pieces that technically work — clear structure, accurate facts, logical flow — but that read like they were written by nobody in particular. The voice is flat. There's no friction, no personality, no moment where a reader thinks "this person has actually done this thing."
-
-The fix is Stage 5, but it only works if I'm honest during revision. The temptation is to smooth everything out and ship. I've had to train myself to leave in the rough edges — the specific anecdote, the slightly unconventional transition, the moment where I say "I got this wrong the first time" — because those are what make the piece feel inhabited rather than assembled.
-
-That's the trade-off. AI workflows give me speed and structure. They do not give me voice. If I don't actively inject voice at the revision stage, the output is mediocrity at scale. And mediocrity at scale is worse than no content at all, because it takes up space without earning attention.
+The workflows that survive are the boring ones. They don't impress anyone in a demo. They just produce consistent, checkable output that saves me four to six hours a week across all three processes — which, over a year, is real money and real breathing room.
