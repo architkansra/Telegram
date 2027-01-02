@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0915\u0947\u0928\u094d\u0926\u094d\u0930\u0940\u092f \u0905\u0928\u094d\u0935\u0947\u0937\u0923 \u092c\u094d\u092f\u0942\u0930\u094b",
+    "topic": "anything hacker-news: Stewart Brand has died",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -225,7 +225,8 @@
     "auckland-vs-northern-districts": 1798864790.8453462,
     "the-hidden-cost-of-24-7-automation-why-73-of-ai-systems-fail": 1798864951.2916214,
     "maximum-ai-solutions-built-for-community-needs-by-an-institu": 1798868297.127863,
-    "domain-experts-how-industry-experience-can-help-you-land-you": 1798869576.8627803
+    "domain-experts-how-industry-experience-can-help-you-land-you": 1798869576.8627803,
+    "anything-hacker-news-stewart-brand-has-died": 1798870759.0229874
   },
   "warmup": {
     "last_run": "2027-01-02 06:08",
