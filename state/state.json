@@ -99,11 +99,12 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Automation tips",
-    "until": 1798924737.3146703,
+    "until": 0,
     "started_by": "bluesky",
     "used_by": [
       "bluesky",
-      "devto"
+      "devto",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -208,7 +209,8 @@
     "large-scale-ai-attack-on-whatsapp-business-partners-16-000-o": 1798901983.6750405,
     "agentic-ai-poses-new-threat-to-indian-banking-system-warns-m": 1798902867.125486,
     "how-i-built-a-3k-mrr-notion-template-shop-using-claude-and-m": 1798902930.7302728,
-    "the-future-of-ai-in-web-development-building-smarter-faster-": 1798906328.6693969
+    "the-future-of-ai-in-web-development-building-smarter-faster-": 1798906328.6693969,
+    "automation-tips": 1798906731.293413
   },
   "warmup": {
     "last_run": "2027-01-02 15:40",
