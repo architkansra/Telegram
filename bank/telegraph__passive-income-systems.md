@@ -1,35 +1,69 @@
 # Passive income systems
 
-# The Quiet Machine: How I Built a Passive Income System That Pays Me Every Month
+# The Three Passive Income Systems I Actually Run (And the One That Failed)
 
-I used to think passive income was a myth sold by people with ring lights. Then I spent three years building a system that now sends me roughly £1,800 a month without me opening my laptop. It is not magic. It is plumbing.
+I spent two years treating "passive income" like a magic phrase instead of a systems problem. The shift happened when I stopped chasing ideas and started building boring infrastructure. Here are the three systems that now pay me without daily work, plus the fourth one I killed before it drained another year.
 
-## What "Passive" Actually Means
+## System 1: A niche template shop
 
-Passive does not mean zero work. It means work done once, paid repeatedly. My rule: if I have to touch it weekly, it is not passive, it is a job with a fancy name.
+I sell Notion and Excel templates to a very specific audience: freelance accountants who track client hours and expenses. Not "productivity enthusiasts." Not "creators." Accountants with 5–15 clients who hate spreadsheets but need them.
 
-## The Three Pipes
+**Setup:**
+- Platform: Gumroad (no monthly fee, 10% per sale)
+- Price: £14 for the main bundle, £6 for a single template
+- Traffic: one SEO-optimised article on my own site, plus a pinned post in two small accounting Facebook groups
+- Time to build: three weekends
+- Monthly sales: 12–22 units, roughly £220–£380
 
-I run three income streams that feed one bank account.
+The work is front-loaded. I spent about 40 hours total on templates, listing copy, and the landing page. After that, support averages two emails a month. I batch replies on Fridays.
 
-### 1. A niche site with display ads
+**The unglamorous part:** I update the templates once a year when tax rules change. Skip this and reviews turn toxic fast. That annual update takes a full day.
 
-A 40-article site about indoor herb gardening. Built with WordPress, hosted on a £6/month plan, monetised with Mediavine once it crossed 50,000 sessions. It earns £600-£900/month depending on season. I write one new article every six weeks to keep it alive.
+## System 2: A micro-SaaS with one feature
 
-### 2. A digital product
+I built a browser extension that auto-sorts Gmail labels by client domain. It does exactly one thing. It is not ambitious. It makes money precisely because it is not ambitious.
 
-A 47-page PDF guide on the same topic, sold through Gumroad at £14. It converts at about 1.2% of site visitors. Adds £400-£500/month. I update it once a year.
+**Stack:**
+- Chrome extension (Manifest V3)
+- Stripe for subscriptions
+- A £3/month or £29/year pricing tier
+- Backend: a single Supabase project
 
-### 3. A single evergreen email sequence
+**Numbers:**
+- Users: 1,400 free, 180 paying
+- MRR: ~£490
+- Churn: 4% monthly
+- Support: about 6 hours per month, almost all onboarding questions
 
-An automated 12-email course delivered via ConvertKit. It sells a £97 mini-course at the end. Open rate hovers around 38%, conversion to the mini-course around 2.4%. Net effect: roughly £700/month.
+The trick was charging from day one. Free users cost me server time and gave me nothing. The moment I added a paywall, the ones who stayed were people with a real problem. Conversion from free trial to paid sits at 11%.
 
-## The Plumbing That Holds It Together
+**Honest limitation:** Chrome policy changes have twice broken the extension overnight. Both times I lost paying users before I could patch it. If Google changes Manifest rules again, this income could vanish in a weekend. I keep a 3-month cash reserve from this revenue specifically for that risk.
 
-The system only works because the pipes connect. The site captures email subscribers via a lead magnet (a one-page watering schedule). ConvertKit tags them. The sequence runs. Gumroad handles delivery and tax. Stripe pays out weekly. I review a single dashboard every Monday: traffic, email growth, revenue, top three articles.
+## System 3: Index fund dividends (the genuinely passive one)
 
-Tools: WordPress, Yoast, ConvertKit (now Kit), Gumroad, Stripe, Google Search Console, Plausible Analytics. Total monthly cost: about £45.
+I invest £400/month into a single global equity fund. Dividends get reinvested automatically. I do nothing else. No stock picking, no monitoring, no rebalancing beyond the fund's own internal mechanism.
 
-## The Honest Limitation
+- Fund: low-cost global tracker, 0.12% expense ratio
+- Current monthly contribution: £400
+- Dividend yield: ~2.1%
+- Time spent per month: zero
 
-Here is the part nobody puts in the sales pitch. The system took 14 months to turn a profit. For the first year I earned less than £80 a month while spending 10 hours a week writing, editing, and fixing broken plugins. Passive income is front-loaded labour with a very long fuse. If you cannot afford
+This is the only system that is truly passive in the way people imagine. The template shop and extension both need maintenance. The fund needs nothing. The trade-off is that the income is small and slow. At my current contribution rate, dividend income replaces a modest part of my salary in roughly 15 years. It is not a shortcut. It is a habit.
+
+## The system I killed: affiliate niche site
+
+I spent 18 months building a site reviewing accounting software. It reached 8,000 monthly visitors. It earned £60 in its best month.
+
+The problem was structural, not tactical. Affiliate payouts in B2B software are high per conversion but the audience researching software already has purchasing committees and procurement cycles. They read my reviews, then buy through a partner's link or direct sales call. I was the top of a funnel I didn't control.
+
+I shut it down. The domain now redirects to my template shop. Traffic that used to earn pennies now converts at £14 per sale.
+
+## What I'd tell someone starting now
+
+1. Pick one audience you understand deeply. Not a niche you read about. One you've lived in.
+2. Build the smallest paid product you can ship in two weekends.
+3. Charge immediately. Free products teach you nothing about demand.
+4. Add a second revenue stream only after the first one survives three months without your daily attention.
+5. Keep a cash buffer equal to three months of each system's income. Policy changes, platform bans, and API deprecations are not rare events. They are scheduled events you just haven't seen the calendar for.
+
+Passive income is real, but it is not passive at the start. It is a system you build once, then defend occasionally. The defence is the part nobody sells courses about.
