@@ -1,19 +1,26 @@
 # Automation side hustles
 
-# How I Run an Automation Side Hustle
+# Automating Your Side Hustle
 
-The first automation I sold was a Google Sheets-to-Gmail workflow. I charged $350. It took me about two hours to build, mostly because I was figuring out the authentication as I went. The client was a wedding photographer who wanted an email sent to every new inquiry automatically, with the lead saved to a spreadsheet so nothing fell through the cracks. That project paid for my tool subscriptions for the next year, and it showed me that small business owners will pay to remove repetitive manual work.
+I have built a small automation side hustle that runs on a handful of tools and scripts. The core idea is to take repetitive tasks that you already perform and let a computer handle them for you.
 
-I do not build custom software. I connect tools that already exist. My stack is Make.com, Zapier, Airtable, Google Workspace, Slack, Typeform, and Gmail. I pick one or two based on what the client already pays for. If they use Google Workspace, I lean into Google Sheets and Gmail. If they need a visual database with attachments, I use Airtable. For the glue between them, I use Make.com when the logic has multiple branches, and Zapier when the client might need to tweak the workflow themselves later.
+**Step 1 – Identify the repetitive work**  
+I look for tasks that take at least 15 minutes each time and happen more than twice a week. Examples include posting to multiple social platforms, updating a spreadsheet, or pulling data from an API.
 
-Here is a typical project I have delivered more than once: a website contact form submission creates a row in Airtable, sends a Slack message to the owner, triggers a personalized Gmail reply, and adds a follow-up task for three days later. It is a four-step workflow. I build it in about three hours, test it with five dummy submissions, record a five-minute Loom video showing the client how to turn it off, and hand it over. I charge $450 for that setup. If they want changes after delivery, I bill $75 per hour.
+**Step 2 – Choose a connector**  
+I use Zapier’s free tier for simple “if‑this‑then‑that” flows, and Make (formerly Integromat) for more complex branching logic. For custom logic I write a short Python script that runs on a free Heroku instance.
 
-Pricing depends on complexity. A simple two-step sync between a form and a spreadsheet goes for $250 to $350. A multi-app workflow with conditional logic, error handling, and a client-facing dashboard in Airtable goes for $900 to $1,500. I never charge hourly for the build. Hourly pricing punishes me for getting faster. I quote a flat project fee based on the number of apps involved and the number of decision points in the logic.
+**Step 3 – Build the workflow**  
+In Zapier I create a “Zap” that triggers when a new row is added to a Google Sheet, then calls the Twitter API to post the content, and finally adds a confirmation row back to the sheet. In Make I set up a scenario that watches a Discord channel, extracts the message text, and pushes it to a Notion page. My Python script reads a CSV, formats the rows, and posts them to a Reddit community via the Python‑Reddit API.
 
-Finding clients is the part that takes longer than the technical work. I search LinkedIn for owners of service businesses—photographers, accountants, cleaning companies, boutique agencies—and send a short message referencing something specific on their website. I mention that I noticed their contact form goes to a generic inbox and ask if they ever miss inquiries because an email got buried. I do not pitch automation. I pitch the problem: leads slipping through the cracks, manual data entry, or forgetting to follow up. When they reply, I record a two-minute screen video showing their current process and a rough sketch of the automated version. That video usually does the selling for me.
+**Step 4 – Automate the trigger**  
+I schedule the Google Sheet update with a simple Google Apps Script that runs every morning at 7 am. The Python script is triggered by a webhook from the Google Sheet, so no manual click is needed.
 
-Referrals have become my strongest channel. One happy client introduces me to another business owner in their network, and those conversations start with trust already established. I keep a simple spreadsheet of past clients and check in every few months to ask if anything in their workflow has broken or changed.
+**Step 5 – Monitor and adjust**  
+I check the Zapier dashboard once a week for any “Task History” errors. If a connector changes its API, I update the script and redeploy to Heroku. The whole system runs with less than 5 hours of my time each month.
 
-One honest limitation: clients treat automation like it should never fail, but APIs change, passwords expire, and third-party services go down. A workflow that works perfectly for six months can break because a form plugin updated its output format. I now include a 30-day bug-fix window in every project, and after that I offer a maintenance plan for $50 per month so I am not waking up to an angry email about a broken sync at midnight.
+**Results**  
+I earn about $400 per month from the side hustle, and I spend roughly 6 hours setting it up initially. The automation frees up time that I can allocate to higher‑value activities like creating content or offering consulting.
 
-Automation side hustles work because the value is not in the code. It is in saving someone five hours a week of copy-pasting and follow-up emails. You do not need to be a developer. You need to understand how data moves between tools, document what you build, and be honest about what breaks.
+**Limitation**  
+The biggest trade‑off is the initial learning curve; mastering the integration platforms and writing reliable scripts takes time before the hustle becomes truly hands‑off. Once the system is stable, maintenance is minimal, but any API change can cause a temporary outage that requires quick fixes.
