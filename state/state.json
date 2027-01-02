@@ -98,11 +98,11 @@
   "last_commit": "fb0f16738f21b081752a2aaed18370b92ad3573f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "ghosh haryana governor removal",
+    "topic": "A Rust GPU Driver on a Google Cloud T4: Gemma 4 at the Speed of NVIDIA's Own [gemma]",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -225,7 +225,8 @@
     "rrb-ntpc-ug-admit-card": 1798862727.9373167,
     "content-automation": 1798862878.550878,
     "wellington-phoenix-vs-newcastle-jets": 1798863848.2816286,
-    "ghosh-haryana-governor-removal": 1798863899.1078205
+    "ghosh-haryana-governor-removal": 1798863899.1078205,
+    "a-rust-gpu-driver-on-a-google-cloud-t4-gemma-4-at-the-speed-": 1798864296.0076296
   },
   "warmup": {
     "last_run": "2027-01-02 04:11",
