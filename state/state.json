@@ -98,11 +98,11 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "how-i-built-a-3k-mrr-notion-template-shop-using-claude-and-make-in-6-weeks",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Automation tips",
+    "until": 1798924737.3146703,
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -213,10 +213,10 @@
     "how-i-built-a-3k-mrr-notion-template-shop-using-claude-and-m": 1798902930.7302728
   },
   "warmup": {
-    "last_run": "2027-01-02 14:50",
-    "spent": 13,
-    "queue_posts": 8,
-    "bank_posts": 0
+    "last_run": "2027-01-02 15:19",
+    "spent": 33,
+    "queue_posts": 15,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
