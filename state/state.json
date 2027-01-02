@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "anything hacker-news: Stewart Brand has died",
+    "topic": "AI can assist, not replace human mind, rules Telangana HC - The New Indian Express",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -226,7 +226,8 @@
     "the-hidden-cost-of-24-7-automation-why-73-of-ai-systems-fail": 1798864951.2916214,
     "maximum-ai-solutions-built-for-community-needs-by-an-institu": 1798868297.127863,
     "domain-experts-how-industry-experience-can-help-you-land-you": 1798869576.8627803,
-    "anything-hacker-news-stewart-brand-has-died": 1798870759.0229874
+    "anything-hacker-news-stewart-brand-has-died": 1798870759.0229874,
+    "ai-can-assist-not-replace-human-mind-rules-telangana-hc-the-": 1798870957.1841114
   },
   "warmup": {
     "last_run": "2027-01-02 06:08",
