@@ -1,43 +1,59 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Leveraging AI for Passive Income Streams
 
-I have built a system that generates revenue without daily hands‑on work. The core of the setup relies on a handful of APIs, a simple automation platform, and a few scripting steps. Below is the exact workflow I use, the tools I chose, and the numbers that show how the passive stream is quantified.
+I have built several passive income streams using AI tools, and I’ll walk you through the specific setup that has generated consistent revenue without daily involvement.
 
-## Automated Content Generation
+## 1. Automated Article Publishing
 
-1. **Tool selection** – I use OpenAI’s GPT‑3.5‑turbo endpoint (API key stored in a `.env` file).  
-2. **Prompt template** – I feed a structured prompt that includes a target keyword, a desired word count, and a tone. Example:  
+**Goal:** Create a steady flow of SEO‑optimized articles that earn ad revenue on platforms like Medium or Substack.
 
-   ```
-   Write a 800‑word article about {keyword} in a conversational tone. Include an introduction, three subsections, and a conclusion.
-   ```
+**Tools & Numbers:**  
+- OpenAI GPT‑4 API (150 $/month for 500 k tokens)  
+- Python script using the `openai` library  
+- Zapier (free tier) for scheduling  
+- Medium API for publishing  
 
-3. **Batch process** – I run a Python script that calls the API in batches of 10 requests. Each request costs roughly $0.02 per 1,000 tokens, so a 800‑word piece (≈12,000 tokens) costs about $0.24.  
-4. **Publishing** – The script writes the article to a Markdown file in a GitHub repository. A GitHub Action automatically pushes the file to dev.to via their API (token stored in the repo’s secrets).  
+**Steps:**  
+1. I select a high‑volume, low‑competition keyword (e.g., “how to automate data entry”).  
+2. I craft a prompt that instructs GPT‑4 to produce a 1500‑word article with a clear H2 structure and a call‑to‑action.  
+3. The script runs the prompt, receives the response, and writes the text to a Markdown file.  
+4. Zapier triggers a Medium API call that publishes the article at a preset time, then notifies me via Slack.  
+5. After 30 days, I review analytics; articles that exceed 5 k reads typically generate $2–$5 in ad revenue each.
 
-**Result** – With 5 articles per week, my monthly content cost is under $5, while the traffic generated from SEO leads to an estimated $150–$250 in ad revenue and affiliate clicks.
+**Limitation/Trade‑off:** The cost of API tokens can eat into profit if the article length is over‑estimated; I must balance word count against token budget to keep monthly expenses below $30.
 
-## Monetizing with Affiliate Links
+## 2. AI‑Generated Ebook Sales
 
-1. **Affiliate network** – I partner with Amazon Associates and a niche‑specific SaaS program that pays 30 % per sale.  
-2. **Link insertion** – Inside each article I place two contextual links. The click‑through rate (CTR) measured by the affiliate dashboard averages 2.5 %.  
-3. **Conversion tracking** – I use a simple URL shortener (Bitly) that records clicks. Over the past three months, the total clicks number 1,200, resulting in 18 sales and $360 in commissions.  
+**Goal:** Produce a short, self‑published ebook and sell it repeatedly on Gumroad.
 
-**Result** – The affiliate income scales directly with the volume of published articles, creating a self‑reinforcing loop.
+**Tools & Numbers:**  
+- LangChain framework (open‑source) to chain prompts  
+- Pandoc for PDF conversion  
+- GitHub Actions for automated builds (free)  
+- Gumroad API (no upfront fee, 5 % transaction fee)  
 
-## Digital Product Sales
+**Steps:**  
+1. I define a 5‑chapter outline for a niche topic (“minimalist budgeting”).  
+2. A Python script uses LangChain to generate each chapter, then concatenates them.  
+3. Pandoc converts the Markdown file to a PDF; the script uploads the PDF to Gumroad via its API, setting a price of $7.  
+4. A simple landing page built with Carrd and a Stripe checkout button handles sales automatically.  
+5. I monitor sales through Gumroad’s dashboard; the ebook typically sells 2–3 copies per week, netting $10–$15 after fees.
 
-1. **Product type** – I create concise “cheat sheet” PDFs (5–10 pages) that summarize best practices for a specific tool.  
-2. **Platform** – I host the files on Gumroad, which handles payment processing and file delivery.  
-3. **Pricing** – Each cheat sheet is listed at $7.  
-4. **Automation** – A Zapier workflow watches the GitHub repository for new releases (tagged with `v1.0`, `v1.1`, etc.). When a new tag appears, Zapier creates a new product listing on Gumroad, uploads the PDF, and sets the price.  
+**Limitation/Trade‑off:** The initial time investment to design the prompt chain is non‑trivial; once set up, the system runs unattended, but any change in the market niche requires re‑writing the outline.
 
-**Result** – In the last quarter, 200 purchases generated $1,400 in revenue, with a net profit of roughly $1,200 after Gumroad fees.
+## 3. AI Chatbot Lead Generation
 
-## Workflow Automation with Zapier
+**Goal:** Capture leads for affiliate offers without manual outreach.
 
-1. **Trigger** – New article published on dev.to.  
-2. **Action 1** – Send a Slack notification to a private channel.  
-3. **Action 2** – Add the article URL to a Google Sheet that tracks performance metrics (views, CTR, sales).  
-4. **Action 3** – If the article reaches 500 views within 48 hours, automatically schedule a
+**Tools & Numbers:**  
+- Hugging Face “distilbert‑base‑uncased‑fine‑tuned‑sst2” model hosted on a $5 DigitalOcean droplet  
+- Docker container for easy deployment  
+- Typeform for lead capture (free tier)  
+- Make (Integromat) for workflow automation  
+
+**Steps:**  
+1. I fine‑tune the model on a small dataset of FAQ responses to create a conversational bot.  
+2. The Docker container exposes a REST endpoint; Typeform’s webhook posts user questions to this endpoint.  
+3. Make routes the response back to Typeform, appending the lead’s email to a Google Sheet.  
+4. The sheet feeds a Mailch
