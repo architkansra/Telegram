@@ -1,39 +1,60 @@
 # AI agents tee design
 
-# Designing and Pinning an AI Agent Tee Collection: Specs, Mockups, and Pin Mechanics
+# Designing T-Shirt Graphics for AI Agent Brands Using a Multi-Step AI Workflow
 
-Tech apparel either looks like bad corporate conference swag or it looks like insider culture. When I build graphics around the concept of autonomous AI agents—task loops, sub-routine orchestrations, terminal outputs, and system architecture—I design exclusively for software engineers, automation builders, and computational researchers. If a design looks like clip-art robotics, it sits dead in a print-on-demand catalog. If it looks like raw configuration code or an elegant technical schematic, it moves units.
+I spent three weeks last quarter building a merchandise line for a small AI agent startup, and the process taught me more about production constraints than about art. The final run was 200 units across four designs, and getting there required a workflow that combined prompt engineering, manual cleanup, and garment-specific color decisions. Here is exactly how I did it.
 
-Connecting that niche aesthetic to Pinterest requires a distinct visual strategy. Software developers do not search Pinterest the same way home decor buyers do; they browse for desk setups, developer aesthetics, retro-computing hardware, and minimalist apparel. 
+## The Core Problem
 
-Here is the exact production and pin-generation framework I use to turn technical concepts into profitable graphic tees.
+AI image generators produce stunning images that fail on shirts. The failure modes are predictable: too much detail that muddies at print size, gradients that band on fabric, and text that looks like text but is not actually legible. A design that works at 1024x1024 on a monitor often looks like a smudge at 14 inches wide on cotton.
 
----
+## My Workflow
 
-## 1. The Design Blueprint: Rules for Technical Credibility
+I use a five-step pipeline. Each step has a specific tool and a specific failure mode I watch for.
 
-A shirt design targeting the autonomous software niche must look technically valid. Generic phrases like "Future Intelligence" perform terribly. Functional logic, recursive loop diagrams, and terminal typography perform consistently.
+### Step 1: Concept Sketching with a Text Model
 
-### Canvas and Print Specifications
-* **Base Resolution:** 4500 × 5400 pixels at 300 DPI.
-* **Color Mode:** RGB (converted via the printer's specific sRGB profile upon upload to avoid muddy grays).
-* **Color Restriction:** Three colors maximum per design. A solid 85% of purchases in this category are printed on Black, Vintage Black, or Dark Heather Grey heavy-cotton blanks (such as the Comfort Colors 1717 or Shaka Wear Max Heavyweight). Designs must be optimized for light ink on dark fabric.
+Before touching an image generator, I write a structured prompt document. For each design I define:
 
-### Typography and Asset Stack
-* **Monospace Fonts:** JetBrains Mono, IBM Plex Mono, or Berkeley Mono. Do not use standard Helvetica or display serif fonts. The text must read as code or system logs.
-* **Graphic Elements:** Flowchart logic nodes (diamonds, terminal pills, directional vector paths), ASCII art boundaries, and minimal wireframe meshes created directly in Adobe Illustrator.
-* **Core Themes that Sell:**
-  * Multi-agent execution cycles (e.g., orchestrator-to-worker architecture).
-  * Infinite recursive task prompts printed along the back spine or boxed neatly on a 4-inch chest pocket area.
-  * Brutalist system architecture diagrams rendered with razor-sharp 1.5pt vector strokes.
+- Subject (one noun phrase)
+- Style reference (two adjectives plus one artist or era)
+- Color palette (three hex codes maximum)
+- Negative space intent (where the shirt color shows through)
 
----
+Example for a "recursive agent" design: subject is a looped arrow forming an infinity symbol, style is "minimalist line art, 1970s corporate logo," palette is #1a1a1a, #f5f5f0, #c8a951, negative space is the shirt color forming the background.
 
-## 2. Generating the Pinterest Creative
+This document takes ten minutes per design and saves hours of regenerating.
 
-Pinterest is a visual search platform built on aspect ratios between 2:3 and 1:2. A flat 1:1 T-shirt mockup on a plain white square gets buried. To command screen real estate on mobile feeds, I standardise on a 1000 × 1500 pixel canvas.
+### Step 2: Generation with Midjourney v6
 
-### The Split-Layout Pin Formula
-I use a two-tiered vertical layout that highlights both the shirt aesthetic and the design detail:
+I generate at 1024x1024 with the --style raw flag and --no text, watermark, gradient, photorealistic. I request eight variations per concept and pick one or two. The --no gradient flag is critical because fabric printing struggles with smooth transitions.
 
-1. **Top Tier (65% of vertical height):
+A useful trick: append "isolated on solid white background, vector-friendly" to the prompt. This forces the model toward flat color regions and cleaner edges.
+
+### Step 3: Vectorization in Vectorizer.ai
+
+Midjourney outputs raster. Shirts need vector for clean scaling. I upload to Vectorizer.ai, which produces SVG files with reasonable color reduction. I set the color count to four maximum, matching my three hex codes plus one accent.
+
+The output is never perfect. I import the SVG into Illustrator and spend fifteen to thirty minutes per design removing stray anchor points and closing gaps where the vectorizer invented hairline cracks.
+
+### Step 4: Color Separation for Screen Printing
+
+If printing screen (which I do for runs above fifty units), each color needs its own film. I use Illustrator's Recolor Artwork panel to map every color to a Pantone value. For the recursive agent design I settled on Pantone Black C, Pantone Warm Gray 1 C, and Pantone 1245 C for the gold accent.
+
+The honest limitation here: Pantone books cost money and digital previews lie. I order a single strike-off (test print on actual fabric) before approving the full run. That strike-off costs $45 and takes four days. Skipping it has cost me a full reprint once.
+
+### Step 5: Mockup and Approval
+
+I place the final vector on a flat-lay shirt template in Photoshop using the Multiply blend mode on the design layer so the fabric texture shows through. I export at 2000px wide for client review.
+
+## What I Got Wrong the First Time
+
+My first design used seven colors and a halftone gradient. The printer quoted $18 per unit for a 200-unit run. After reducing to three flat colors, the same run cost $7.40 per unit. The difference between a profitable merchandise line and a money pit was mostly about color count discipline.
+
+## Pricing Reality
+
+For a 200-unit run at three colors on a standard Gildan tee, expect roughly $7-9 per unit including setup fees. Retail pricing lands between $28-34 for this market. That leaves $19-27 gross margin per unit before shipping and handling costs, which I have found sufficient to cover a small monthly ad budget.
+
+## One Honest Trade-off
+
+AI-generated shirt designs look original but they are not truly original in a copyright sense. Midjourney's terms grant commercial usage rights, but the underlying model was trained on copyrighted work. I include a short disclosure in my store FAQ stating that designs were created with AI assistance. Two customers have asked about it. Neither asked for a refund. Whether that disclosure is sufficient is a question I cannot answer definitively, and I would not advise anyone to treat AI outputs as fully cleared intellectual property.
