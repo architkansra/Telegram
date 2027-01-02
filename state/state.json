@@ -215,10 +215,10 @@
     "ai-microlearning-platforms-that-pay-creators-per-minute-watc": 1798908454.4327855
   },
   "warmup": {
-    "last_run": "2027-01-02 16:31",
-    "spent": 31,
-    "queue_posts": 15,
-    "bank_posts": 14
+    "last_run": "2027-01-02 16:47",
+    "spent": 16,
+    "queue_posts": 13,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
