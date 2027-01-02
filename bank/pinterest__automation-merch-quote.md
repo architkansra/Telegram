@@ -1,30 +1,61 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# How I Automated Merch Quotes From 40 Minutes to Under 5
 
-I create Pinterest‑ready quote graphics for my automation merch line using a repeatable workflow that balances design quality with profit margins.
+A custom merchandise quote used to eat my afternoon. A customer would send a vague "how much for 200 hoodies?" email, and I'd spend the next 40 minutes pulling supplier price sheets, applying tiered discounts, checking decoration costs, and formatting a PDF. By the time I replied, half of them had gone quiet.
 
-**1. Define product and cost**  
-For a 12‑ounce ceramic mug I source the blank from a supplier at $5.20 per unit, plus $0.80 for printing, resulting in a total cost of $6.00.
+So I built a quote calculator that does the math for me. Here's the exact setup, what it cost, and the one limitation I still live with.
 
-**2. Set profit target**  
-I aim for a 70% gross margin, which means the selling price must cover cost plus 70% of cost.  
-Using the formula Price = Cost / (1 – Margin), I calculate $6.00 / 0.30 = $20.00.
+## What the automation actually does
 
-**3. Choose design dimensions**  
-Pinterest pins perform best at 1000 × 1500 px; I set my canvas to that size in Canva.
+It's a four-step pipeline:
 
-**4. Build the quote graphic**  
-- Add the product photo on the left side.  
-- Insert a bold headline “Automation Merch Quote” in Montserrat Bold, 48 pt, centered at the top.  
-- Place a price tag line “$20.00” in a contrasting color, 36 pt, aligned to the right.  
-- Keep the background white to ensure readability on mobile devices.
+1. Customer fills a form with quantity, garment, decoration type, and ship-to ZIP.
+2. A spreadsheet looks up unit cost, decoration cost, and freight.
+3. Tiered pricing rules apply automatically.
+4. A formatted PDF quote emails itself to the customer and logs the lead in my CRM.
 
-**5. Export**  
-I export the final design as a PNG at 300 dpi for crisp printing and as a JPEG under 500 KB for quick loading.
+Total human time per quote: under five minutes, mostly to review the PDF before it sends.
 
-**6. Test**  
-I upload a test pin to a private board, check the preview on both desktop and mobile, then schedule it for publishing.
+## The tools
 
-**Limitation / trade‑off**  
-The main trade‑off is that applying a 70% margin reduces the number of orders I can fulfill per month because the price point is higher than similar products in the market; I mitigate this by offering bundle discounts.
+- **Form:** Typeform ($25/mo) with conditional logic so hoodies show hoodies-only fields.
+- **Lookup engine:** Google Sheets with `VLOOKUP` against a supplier price table I refresh quarterly.
+- **Automation glue:** Zapier (free tier handles ~100 quotes/month; I'm on the $19.99 starter plan).
+- **PDF generation:** PandaDoc free tier, template locked to my brand.
+- **CRM log:** a single Google Sheet tab that Zapier appends to.
+
+No custom code. I'm not a developer, and that was the point.
+
+## The pricing logic I automated
+
+This is the part that actually saves time. My supplier sheet has columns: `garment_sku`, `qty_min`, `qty_max`, `unit_cost`, `deco_flat`, `deco_per_unit`. The quote sheet runs three calculations:
+
+- **Unit total** = `unit_cost × quantity`
+- **Decoration total** = `deco_flat + (deco_per_unit × quantity)`
+- **Subtotal** = unit total + decoration total
+
+Then tiered margin: 45% margin under 100 units, 38% at 100–499, 32% at 500+. A single `IF` chain in Sheets handles it. Freight pulls from a flat table by ZIP prefix — I don't do live carrier rates because the variation wasn't worth the complexity.
+
+## Setup steps, in order
+
+1. Build the supplier price table first. Get it right once; everything downstream depends on it.
+2. Write the quote formula sheet with named ranges so Zapier can map fields cleanly.
+3. Create the Typeform with required fields only — quantity, SKU, decoration, ZIP. Every extra field lowers completion rate.
+4. Wire Zapier: Typeform → Sheets (append row) → PandaDoc (create document from template) → Gmail (send).
+5. Test with 10 fake quotes before going live. I caught a margin formula error on quote #7.
+
+## The honest limitation
+
+Freight is my weak point. I use flat ZIP-prefix rates instead of live carrier pricing, so on odd shipments — rural Alaska, oversize boxes — I eat the difference. I revisit the freight table every quarter and add a manual override field in the form for edge cases. It's not elegant, but it's the trade-off that kept the whole system buildable in a weekend.
+
+## Results after the first month
+
+Quote turnaround dropped from ~40 minutes to under 5. Response rate on quotes went from roughly 30% to 62%, mostly because customers got a number while they were still thinking about it. I still review every PDF before send — that's the human step I kept on purpose.
+
+## Pinterest pin angle
+
+**Headline:** "I Automated My Merch Quotes (40 Min → 5 Min)"
+**Subtext:** "No code. Google Sheets + Zapier + Typeform."
+**Visual:** before/after split — messy spreadsheet vs. clean PDF quote.
+**CTA:** "Save this for your next merch drop."
