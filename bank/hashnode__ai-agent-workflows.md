@@ -1,92 +1,53 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: The Practical Guide to Automating Complex Tasks
+# Building AI Agent Workflows That Survive Contact With Reality
 
-I used to think "AI agent" was just a buzzword for a smarter chatbot. Then I tried to automate my client onboarding process. It was a mess of copy-pasting data from emails to CRM, then to Slack, then to a spreadsheet. I spent hours doing it. Now, I use AI agent workflows to handle it.
+I spent six weeks last year trying to get a single agent to reliably triage customer support tickets without a human in the loop. It worked in demos. It failed in production. The reason it failed had nothing to do with the model and everything to do with the workflow around it.
 
-An AI agent workflow is a sequence of steps where an AI model doesn't just answer a question—it takes action. It reads a trigger, makes a decision, uses a tool (like sending an email or querying a database), and then moves to the next step. It’s not magic. It’s logic.
+This is what I learned about building agent workflows that hold up.
 
-Here is how I build them, the tools I use, and the one thing that trips me up every time.
+## What "agent workflow" actually means to me
 
-## What Makes an Agent Different from a Chatbot?
+An agent workflow is a system where a language model decides what to do next, uses tools to do it, observes the result, and decides again. The workflow is the scaffolding: which tools exist, how state moves between steps, where humans can intervene, and what happens when something goes wrong.
 
-A chatbot talks. An agent acts.
+The model is maybe 20% of the work. The scaffolding is the rest.
 
-When you ask a chatbot, "What’s the weather?" it gives you an answer. When you ask an agent, "Book me a flight to London if it’s under $500," it checks the weather, searches flights, compares prices, and if the conditions are met, it books the ticket. It uses tools.
+## The workflow I built, concretely
 
-In my workflow, I define the **goal** (the outcome), the **tools** (what it can do), and the **constraints** (rules it must follow). The AI figures out the path.
+The support triage agent had four steps:
 
-## The Core Components
+1. Read the ticket.
+2. Classify it into one of twelve categories.
+3. Pull relevant context (account history, prior tickets, knowledge base articles).
+4. Draft a response or escalate.
 
-Every agent workflow I build has four parts:
+Tools available to the agent: a ticket search API, a customer data API, a knowledge base search, and a draft-reply endpoint. Max four tool calls per ticket. Budget of 8,000 tokens per run.
 
-1.  **The Trigger:** What starts the process? A new email? A form submission? A scheduled time?
-2.  **The Brain:** The LLM (Large Language Model) that decides what to do next.
-3.  **The Tools:** APIs, databases, or apps the agent can access.
-4.  **The Output:** The final result, like a sent message, a updated record, or a generated report.
+Early version: one prompt, one agent, all steps in sequence. It classified correctly about 70% of the time and hallucinated context in roughly 15% of runs. Unacceptable for anything customer-facing.
 
-## Step-by-Step: Building a Simple Client Onboarding Agent
+## Where I changed the design
 
-I use a no-code platform like **Make** or **Zapier** for most of my workflows because they are reliable and easy to debug. For more complex logic, I use **LangChain** or **CrewAI** if I’m coding in Python.
+**Split the agent into two roles.** A "planner" that decides which tools to call and a "writer" that drafts the final response. The planner never sees raw ticket text it doesn't need. This alone cut hallucinations by about half.
 
-Here’s how I set up a client onboarding agent:
+**Added a deterministic classifier before the agent.** A simple regex + keyword router handles 60% of tickets (password resets, billing duplicates, known outage patterns) before the agent even wakes up. The agent only sees the messy 40%.
 
-### 1. Define the Trigger
-The trigger is a new row in a Google Sheet when a client signs up. I also set up a webhook so the agent gets notified instantly.
+**Capped tool calls hard.** Four tools max. If the agent burns all four without reaching a conclusion, it escalates to a human instead of guessing. This was the single biggest reliability improvement.
 
-### 2. Set the Goal
-The goal is to:
-- Send a welcome email.
-- Create a Slack channel for the client.
-- Add the client to the CRM.
-- Send a follow-up task to the project manager.
+**Added an eval harness with 200 labeled tickets.** I run it on every prompt change. Accuracy went from 70% to 84% over three weeks, then plateaued. I stopped there because the remaining 16% were genuinely ambiguous cases that humans also disagreed on.
 
-### 3. Configure the Tools
-I give the agent access to:
-- **Gmail API** to send emails.
-- **Slack API** to create channels.
-- **HubSpot API** to add contacts.
-- **Asana API** to create tasks.
+## The honest limitation
 
-### 4. Write the Prompt
-The prompt is critical. It’s not just "onboard the client." It’s specific:
+Agents are bad at knowing when they're wrong. Mine would confidently draft a response to a ticket it had misunderstood, and nothing in the workflow flagged the uncertainty. I added a self-assessment step where the agent rates its own confidence from 1-5, and anything below 4 escalates. This catches about 70% of bad outputs. The other 30% still slip through, and I have no clean fix for that. Confidence scores from models are themselves unreliable, so I'm essentially using one uncertain signal to filter another.
 
-> "You are a client onboarding assistant. Your goal is to onboard a new client.
->
-> Input: Client name, email, project type.
->
-> Steps:
-> 1. Send a welcome email using the template 'Welcome to [Company]'.
-> 2. Create a Slack channel named 'client-[name]'.
-> 3. Add the client to HubSpot with the tag 'New Client'.
-> 4. Create an Asana task for the project manager with the title 'Onboard [Client Name]'.
->
-> Constraints:
-> - If the client email is invalid, stop and notify me.
-> - If the Slack channel already exists, use it.
->
-> Output: Confirm each step was completed successfully."
+If you need near-zero error rates, agents alone won't get you there. Keep a human in the review loop for anything with real consequences.
 
-### 5. Test and Iterate
-I run the workflow with a test client. I check each step. Did the email send? Did the Slack channel create? Did the CRM update?
+## Practical advice if you're starting
 
-If something fails, I look at the logs. Most platforms give you a detailed log of what the AI did at each step. I fix the prompt or the tool configuration, then test again.
+- Start with the tools, not the prompt. Write the tool definitions first. If a tool can't be described clearly in one sentence, the agent won't use it correctly.
+- Log every run. Every tool call, every observation, every decision. You will need these logs to debug failures you can't reproduce.
+- Measure one thing. I picked "correct triage decision." Not "user satisfaction," not "time saved." One metric keeps you honest.
+- Budget tokens explicitly. An agent with no budget will loop forever on edge cases.
 
-## The One Limitation: Hallucinations in Tool Use
+## Closing thought
 
-The biggest challenge with AI agents is **hallucination in tool use**.
-
-The AI might decide to call a tool that doesn’t exist, or pass the wrong parameters. For example, it might try to send an email to a non-existent email address, or create a Slack channel with a name that’s too long.
-
-I mitigate this by:
-- **Validating inputs:** Before the agent acts, I check if the data is valid.
-- **Using strict schemas:** I define the exact format the AI must use for tool calls.
-- **Adding a human-in-the-loop:** For critical actions, I set the agent to ask for confirmation before executing.
-
-## Why This Matters
-
-AI agent workflows turn repetitive tasks into set-and-forget systems. I save hours every week. I make fewer mistakes. And I can scale my business without hiring more people.
-
-The key is to start small. Don’t try to automate your entire business at once. Pick one repetitive task. Build an agent for it. Test it. Fix it. Then move to the next one.
-
-That’s how you build a real AI workflow. Not with hype, but with logic, testing, and iteration.
+The agents that work in production aren't the smartest ones. They're the ones with the tightest constraints: fewest tools, shortest chains, clearest escalation paths, and humans at the right boundaries. intelligence is cheap now. Reliability is still expensive.
