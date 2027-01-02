@@ -1,80 +1,70 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero-Cost Automation: How I Remove Repetitive Work Without Paying for Tools
 
-I discovered zero‑cost automation when I needed to streamline repetitive tasks without spending a dime. Below is the exact setup I use, step by step, with concrete numbers and tools that anyone can replicate.
+Most of my automation started with annoyance, not ambition. A form entry would arrive, I would copy it into a sheet, send a confirmation email, add a task, then forget the follow-up. The work was small, but it kept interrupting real work. I did not want another subscription, so I built the system from tools I already had access to at no cost.
 
-## The Core Stack
+This is the stack I use, the exact order I set it up, and the place where the zero-cost promise breaks.
 
-1. **Python 3.11** – the language I write the scripts in.  
-2. **schedule** library – provides a simple `every().hour.do(my_function)` syntax.  
-3. **GitHub Actions (free tier)** – runs the script on a cloud‑hosted runner for 2,000 minutes per month, which is more than enough for my needs.  
-4. **Google Sheets API (via `gspread`)** – stores results in a free spreadsheet that I can view from any device.  
-5. **IFTTT webhooks** – triggers the GitHub Action with a simple HTTP POST, no paid plan required.  
+## The rule I use before automating anything
 
-## Building the Automation
+I only automate tasks that are boring, repeatable, and easy to verify. If a task requires judgment, taste, or a conversation, I leave it manual. Automating a bad process just makes the bad process faster.
 
-1. **Write the script**  
-   ```python
-   import schedule
-   import gspread
-   from oauth2client.service_account import ServiceAccountCredentials
+My threshold is simple: the task must happen often enough that I can describe every step without thinking. If I cannot write the steps in five lines, I am not ready to automate it.
 
-   def job():
-       # Connect to Google Sheet
-       scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-       creds = ServiceAccountCredentials.from_json_keyfile_name("my‑creds.json", scope)
-       client = gspread.authorize(creds)
-       sheet = client.open("Automation Log").worksheet("Data")
-       # Append a row with a timestamp and a short note
-       sheet.append_row([ "run", "no timestamp needed" ])
+I also keep one manual escape hatch. Every automated flow sends a copy to a queue I review twice a week. If the automation makes a mistake, I catch it before it becomes a customer problem.
 
-   # Schedule the job to run every 6 hours
-   schedule.every(6).hours.do(job)
+## The four tools I lean on
 
-   while True:
-       schedule.run_pending()
-       # Sleep briefly to avoid high CPU usage
-       import time
-       time.sleep(30)
-   ```
-   The script is only 20 lines, uses free libraries, and runs continuously on the GitHub runner.
+### 1. Google Apps Script
 
-2. **Create a GitHub Action workflow** (`.github/workflows/run‑script.yml`):  
-   ```yaml
-   name: Run Zero‑Cost Script
-   on:
-     workflow_dispatch:   # manual trigger
-     workflow_call:
-       secrets:
-         IFTTT_WEBHOOK_URL:
-   jobs:
-     run:
-       runs-on: ubuntu-latest
-       steps:
-         - name: Checkout repo
-           uses: actions/checkout@v3
-         - name: Set up Python
-           uses: actions/setup-python@v4
-           with:
-             python-version: "3.11"
-         - name: Install dependencies
-           run: |
-             pip install schedule gspread oauth2client
-         - name: Run script
-           run: python script.py
-   ```
-   The workflow is triggered by an IFTTT webhook, so no cron configuration is needed on my local machine.
+Apps Script is the quiet workhorse. It lives inside Google Sheets, Docs, Forms, and Gmail. I use it for rules that are too specific for no-code tools but too small to justify a server.
 
-3. **Set up the IFTTT webhook**  
-   - Create an applet: “If Webhooks request received → Then Run GitHub Action”.  
-   - Copy the webhook URL and store it as a secret named `IFTTT_WEBHOOK_URL` in the GitHub repository settings.  
+A simple example: when a Google Form collects a lead, I want a row in a sheet, a confirmation email, and a Telegram message. The script below does that.
 
-4. **Test the flow**  
-   - Send a POST request to the IFTTT URL (e.g., with `curl`).  
-   - Verify that a new row appears in the Google Sheet.  
+```javascript
+function onFormSubmit(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
+  const values = e.namedValues;
+  const name = values['Name'][0];
+  const email = values['Email'][0];
+  const need = values['What do you need?'][0];
 
-## Measurable Impact
+  sheet.appendRow([new Date(), name, email, need, 'new']);
 
-- **Time saved:** Running the script manually would take about 5 minutes per run. Automated runs happen without any interaction, effectively saving 5 hours each month.  
-- **Cost:** Zero. All services used have a free tier with generous limits; no
+  GmailApp.sendEmail(email, 'Thanks for reaching out', 
+    `Hi ${name},\n\nI received your request about: ${need}\nI will reply within one business day.`);
+
+  const telegramToken = PropertiesService.getScriptProperties().getProperty('TELEGRAM_TOKEN');
+  const chatId = PropertiesService.getScriptProperties().getProperty('CHAT_ID');
+  UrlFetchApp.fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+    method: 'post',
+    payload: { chat_id: chatId, text: `New lead: ${name} — ${need}` }
+  });
+}
+```
+
+The secrets live in script properties, not in the code. That matters because shared sheets get copied, exported, and accidentally forwarded.
+
+### 2. Make
+
+Make’s free tier gives me 1,000 operations per month. That is enough for low-volume workflows: new subscriber to newsletter list, form to CRM, invoice PDF to cloud storage. I use Make when I need visual branching, retries, or connections to services that do not have a simple API.
+
+I keep each scenario small. One scenario does one job. When a scenario grows beyond six modules, I split it. Large scenarios fail in ways that are hard to read at 11 p.m.
+
+### 3. GitHub Actions
+
+I use GitHub Actions for scheduled jobs and repository tasks. The free tier includes 2,000 minutes per month on Linux runners. That is plenty for small Python scripts.
+
+A typical workflow checks a public data source, compares it with yesterday’s stored version, and opens an issue if something changed. The schedule lives in the workflow file:
+
+```yaml
+name: Check source changes
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu
