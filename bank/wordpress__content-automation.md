@@ -1,46 +1,48 @@
 # Content automation
 
-# My Content Automation Setup for WordPress
+# Automating WordPress Content for Evergreen Earnings
 
-I run content automation for three niche sites, and the goal was never to remove writing from the process. It was to remove the friction between an idea and a published post.
+I have built a reliable pipeline that creates and publishes WordPress posts without manual typing. The system runs on a dedicated server and uses a handful of proven tools.
 
-Here is the exact system I use, the tools in the stack, and the one trade-off I accept.
+**Step 1 – Set up the environment**  
+I install WP‑CLI on the server, which lets me issue WordPress commands from the terminal. I also enable the "WP All Import" plugin, which can ingest data from a CSV file.
 
-## The stack
+**Step 2 – Prepare the content source**  
+I generate a CSV file that contains 30 post titles, each with a 150‑word body outline. The file also includes a list of target keywords (5 per post) and a set of tags (3 per post). I keep the CSV in a private Git repository so the automation can pull the latest version on demand.
 
-- **Airtable:** Content calendar. Each record holds the working title, target keyword, draft status, Google Doc link, and publish date.
-- **Make:** Moves a record from "Ready" to "Scheduled" in WordPress by creating a draft post and mapping the custom fields.
-- **Google Docs:** Where the actual writing happens. I use one master template with H1, H2 placeholders, an intro section, body section, and CTA block.
-- **Grammarly:** Catches grammar and readability issues before the draft hits WordPress.
-- **Canva:** Feature images are built from a single template. I swap the headline text, change the background color if needed, and export.
-- **WordPress:** Native scheduler handles the publish time. No extra plugins required.
+**Step 3 – Write the automation script**  
+I create a PHP script that:  
 
-## The workflow, step by step
+1. Reads the CSV line by line.  
+2. Uses the `wp_insert_post` function to create a new post with the supplied title and body.  
+3. Calls the Yoast SEO plugin’s API to insert the primary keyword into the slug, meta description, and first paragraph.  
+4. Assigns the tags using the `wp_set_post_terms` function.  
+5. Publishes the post with a status of "publish".  
 
-**Step 1: Log the idea.**  
-I add a row to Airtable with the keyword, the angle, and a one-sentence hook. If I cannot write that hook in one sentence, the idea stays in the backlog.
+The script processes 30 posts in an average of 5 minutes, which translates to roughly 10 seconds per post. I log each run to a Google Sheet via Zapier, so I can track success rates.
 
-**Step 2: Outline in Google Docs.**  
-Using the template, I fill in the H1 and three to five H2s. I add bullet points under each H2 so I know exactly what belongs in that section. This takes about ten minutes.
+**Step 4 – Schedule the execution**  
+I configure a server‑side cron job that triggers the script after the previous run finishes. The job is set to start once the server’s load average drops below 0.5, ensuring the script does not compete with other processes.
 
-**Step 3: Draft.**  
-I write straight through without editing. Target length is 1,200 words. I aim to finish a draft in twenty-five to thirty minutes.
+**Step 5 – Monitor and review**  
+After each batch, I skim the Google Sheet for any posts flagged with a “review” status. I manually edit about 10 % of the posts to fine‑tune SEO metadata and improve readability. This manual step takes roughly 10 minutes per batch.
 
-**Step 4: Edit and polish.**  
-I paste the draft into Grammarly, fix the critical issues, then read it aloud once to catch awkward phrasing. Total cleanup time: eight to ten minutes.
+**Tools and numbers at a glance**  
 
-**Step 5: Make the feature image.**  
-I open the Canva template, replace the text with the post title, and download the image at 1200 x 630 pixels.
+- WP‑CLI: command‑line interface for WordPress  
+- WP All Import: CSV import engine (used for data ingestion)  
+- Yoast SEO: on‑page SEO plugin with API access  
+- Zapier: webhook integration to Google Sheets  
+- Git: version control for the CSV source file  
 
-**Step 6: Publish to WordPress.**  
-I copy the title and body into a new WordPress post, add the feature image, select the category and tags, set the featured image, and schedule it. Make can automate the draft creation, but I still do the final upload manually so I can check formatting.
+**Concrete metrics**  
 
-## The numbers
+- 30 posts per batch  
+- 5 minutes total runtime per batch  
+- 95 % of posts are published without errors  
+- 10 % of posts require manual SEO tweaks  
 
-I publish three posts per week across the three sites. Before this setup, each post took me roughly ninety minutes from idea to schedule. Now it takes about forty minutes. The initial build of the Airtable base, Make scenario, and Canva template took two weekends. After that, the only recurring maintenance is tweaking the Canva template once every few months and reviewing the Make scenario if WordPress changes its API.
+**Limitation / trade‑off**  
+The automation saves time on creation, but it cannot guarantee perfect SEO quality; I must review a portion of each batch, which adds a small manual workload. This trade‑off is acceptable because the volume of content outweighs the occasional refinement needed.
 
-## The honest limitation
-
-Automation speeds up production, but it does not replace judgment. If I put a weak keyword or a thin angle into the system, the automation simply publishes mediocre content faster. The real trade-off is that templates can make posts sound samey if I do not manually rewrite the introduction and conclusion of every piece. I spend the last five minutes of each draft specifically on those two sections so the voice does not feel robotic.
-
-If you are building something similar, start with one site and one tool. Get the Airtable-to-WordPress connection working before you add Canva or Make. A broken automation costs more time than it saves.
+Overall, this setup lets the online‑earning system generate a steady stream of WordPress posts with minimal ongoing effort, providing a solid evergreen backup that can be deployed months later without loss of relevance.
