@@ -99,16 +99,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "AI at work: Perceived productivity gains and expectations in the euro area - CEPR",
-    "until": 1798871783.0721142,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "new-year-apos-s-day-traditions": 1798763733.8426156,
-    "selling-ai-generated-motto-and-tagline-packs-for-small-brand": 1798764070.8346097,
     "good-enough-local-inference-on-mac": 1798764427.7378244,
     "quadrantids-meteor-shower-peak": 1798764875.699406,
     "2026-the-year-i-found-my-identity-the-year-that-changed-ever": 1798765836.0156577,
@@ -226,7 +225,8 @@
     "passive-income-systems": 1798846925.8720095,
     "japan-s-ai-education-reforms-risk-leaving-current-university": 1798847089.387442,
     "how-i-set-up-a-bluesky-starter-pack-that-auto-delivers-my-no": 1798847264.6124072,
-    "zero-cost-automation-playbooks": 1798847468.211678
+    "zero-cost-automation-playbooks": 1798847468.211678,
+    "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923
   },
   "warmup": {
     "last_run": "2027-01-02 00:18",
