@@ -98,11 +98,12 @@
   "last_commit": "889db3a6d000e352c5e5d8ca90522c0d65fa9752",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u09ad\u09be\u09b0\u09a4 \u099c\u09be\u09a4\u09c0\u09af\u09bc \u0995\u09cd\u09b0\u09bf\u0995\u09c7\u099f \u09a6\u09b2",
-    "until": 0,
+    "topic": "AI at work: Perceived productivity gains and expectations in the euro area - CEPR",
+    "until": 1798871783.0721142,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {

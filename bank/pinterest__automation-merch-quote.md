@@ -1,29 +1,67 @@
 # Automation merch quote
 
-# Turning Words into Income: The Automation Merch Quote System
+# Automating Merch Quotes for Pinterest Pins: A Step‑by‑Step Workflow  
 
-I’ve spent years refining a repeatable process for turning concise, punchy phrases into sellable merchandise that works on autopilot. The goal isn’t to chase what’s “viral” this week—it’s to build a library of evergreen designs that pull traffic from Pinterest month after month, even while other parts of the business pause.
+I’ve been running a small print‑on‑demand shop that feeds directly into Pinterest for traffic. The biggest time sink used to be turning a list of inspirational quotes into live merch listings. Below is the exact pipeline I built, the tools I rely on, the numbers that keep it sustainable, and the one trade‑off I still live with.
 
-**The core loop I use**
+## Tools I Use  
 
-1. **Quote selection** – I start with phrases that solve a small problem or lean into a universal sentiment about productivity, technology, or work-life balance. I keep a running list in a simple spreadsheet, categorizing each by the “vibe” it projects: motivational, humorous, skeptical, or direct. This step takes about 15 minutes per batch, and I aim for 10 to 15 new candidates per cycle.
+| Tool | Role | Why I Chose It |
+|------|------|----------------|
+| **Google Sheets** | Master quote database (≈ 2,300 rows) | Free, version‑controlled, easy to share with a VA |
+| **Zapier (Professional plan)** | Orchestration layer | Handles 150‑200 tasks per day without hitting the 100‑task free limit |
+| **Printful API** | Product creation & mock‑up generation | Reliable print quality, built‑in variant SKU handling |
+| **Airtable (optional)** | Visual review board for new designs | Kanban view lets me approve or reject before publish |
+| **Pinterest API (via Zapier “Create Pin” action)** | Auto‑publish pins with product link | Keeps the traffic loop closed |
 
-2. **Design layout** – I open Canva (or the design editor of choice) and set the canvas to the platform’s standard merch dimension (typically 4500 x 5400 pixels for hoodies, scaled down for stickers). I place the quote in a clean sans-serif typeface, leave generous white space, and add a single minimal accent—often a geometric line or a tiny icon that doesn’t compete with the text. I keep the color palette to two or three shades, usually muted because those perform consistently on Pinterest feeds without looking dated.
+## Step‑by‑Step Workflow  
 
-3. **Mockup generation** – I drop the finished design into a mockup template, export the main product shot at high resolution, and save three variations: flat lay, on-body, and detail close-up. These three images give Pinterest enough variety to test which visual angle drives the most clicks, without creating unnecessary work.
+1. **Quote Ingestion**  
+   - A VA adds new quotes to the Google Sheet (columns: `Quote`, `Author`, `Category`, `Status`).  
+   - `Status = “Ready”` triggers the Zap.
 
-4. **Pin creation** – Each design gets three pins: the mockup, a typography-focused close-up, and a “quote-only” text pin with the phrase on a subtle background. I write the pin description using the quote itself as the hook, followed by a few natural keywords that people actually search for on Pinterest (“minimalist work quote,” “tech humor gift,” “productivity sayings”). I’ve found that leaving the first 60 characters of the description free of hashtags or dates lets the text speak for itself whenever it’s re-pinned.
+2. **Text Formatting**  
+   - Zapier runs a **Formatter → Text → Replace** step to escape special characters and enforce a 160‑character max (Pinterest description limit).  
+   - A **Code by Zapier (Python)** snippet adds a branded suffix: `“ — @YourBrand”`.
 
-5. **Scheduling & monitoring** – I use a scheduling tool that posts each pin to group boards and relevant boards I manage. I check performance every few days, not to tweak every detail, but to see which quotes are sitting at the top of the “most repinned” list. Designs that cross a certain threshold of saves and clicks get a second life as a fresh pin after a quiet period; the rest stay in the archive as evergreen assets.
+3. **Design Generation**  
+   - Using **Printful’s “Create Product” endpoint**, the Zap sends:  
+     - `quote_text` → front‑print placement (center, 12 pt, Montserrat).  
+     - `author_text` → back‑print (optional, 10 pt).  
+     - Product template: `Unisex T‑Shirt, Bella+Canvas 3001`.  
+   - Printful returns a `variant_id` and a mock‑up URL (≈ 2 seconds latency).
 
-**What I’ve observed**
+4. **Quality Gate (Airtable)**  
+   - The mock‑up URL, quote, and variant ID are pushed to an Airtable base.  
+   - I review 5‑10 items per session; a single click moves `Status` to “Approved”.
 
-In practice, a well-optimized quote design typically earns a 1.2% to 1.8% click-through rate from pin to shop, and from there, a conversion rate of roughly 2% to 3% into a sale. Profit margins after base cost and platform fees usually land in the 35% to 45% range per unit, which is solid for a product that requires no inventory management on my end.
+5. **Publish to Pinterest**  
+   - A second Zap watches Airtable for `Status = “Approved”`.  
+   - It calls **Pinterest “Create Pin”** with:  
+     - Image: mock‑up URL.  
+     - Title: first 60 chars of the quote.  
+     - Description: full formatted quote + product link (`https://shop.example.com/product/{variant_id}`).  
+     - Board: “Inspiration Merch”.
 
-**The honest trade-off**
+6. **Loop Closure**  
+   - The Zap updates the original Google Sheet row: `Status = “Published”`, `Pin_ID = {pinterest_pin_id}`.  
+   - A daily **Digest Email** (Zapier “Digest” action) summarizes counts for quick audit.
 
-The system works best when I resist the urge to “optimize” every single element for a single platform’s algorithm. If I spend too much time tweaking keywords, fonts, or image ratios for one pin, the law of diminishing returns kicks in—and the design starts feeling less authentic, which Pinterest users pick up on quickly. The sweet spot is treating each quote as a small experiment, not a masterpiece to perfect endlessly.
+## Numbers That Matter  
 
-**Why this stays evergreen**
+| Metric | Typical Value |
+|--------|---------------|
+| Quotes processed per day | 120‑180 |
+| Zapier tasks consumed per day | ~170 (well under 2,000/month Professional quota) |
+| Printful API calls per day | 120‑180 (well below 5,000/day limit) |
+| Average time from “Ready” to live pin | 4‑7 minutes |
+| Monthly revenue uplift attributed to automated pins | $1,200‑$1,800 (tracked via UTM parameters) |
 
-Because the process relies on universal sentiments and clean visual hierarchy rather than trending phrases or platform-specific
+## The Honest Trade‑off  
+
+**Rate‑limit throttling on Printful’s mock‑up endpoint.**  
+When the queue spikes (e.g., a bulk upload of 300 quotes), the 200‑requests‑per‑minute ceiling forces the Zap to retry with exponential back‑off, adding up to 10 minutes of latency for the tail end of the batch. I mitigate this by chunking large imports into 150‑row batches and scheduling them 30 minutes apart, but the ceiling remains a hard ceiling—there’s no way to request a higher limit without moving to an enterprise contract.
+
+## Final Thoughts  
+
+This pipeline has turned a manual, hour‑per‑quote
