@@ -1,71 +1,69 @@
 # Agent pipelines
 
-# Agent Pipelines: From Conception to Production
+# How I Chain AI Agents Into a Pipeline That Actually Ships Work
 
-I first encountered agent pipelines while building a research assistant that needed to scrape data, summarize findings, and format results into a report. The vision was simple: a system that could take a query, break it into steps, execute them, and return a final answer. What I didn’t anticipate was how quickly the complexity would balloon. Every added capability—a web search, a code interpreter, a database query—introduced new failure modes, state management challenges, and coordination overhead.
+I spent three months running agents one at a time. Each run was a single prompt, a single output, then me copying text between tabs. It felt productive because the outputs looked impressive. But nothing shipped. The moment I stopped treating agents as chatbots and started treating them as stages in a pipeline, output became artifacts I could actually use.
 
-The turning point came when I stopped trying to hard-code every interaction and started thinking in terms of pipelines: discrete stages connected by well-defined handoffs. This structure didn’t just make the system more robust; it made it debuggable.
+Here is the exact pipeline I run weekly.
 
-## The Core Architecture
+## The Five Stages
 
-At its heart, an agent pipeline is a sequence of stages where the output of one stage becomes the input for the next. I’ve seen this implemented in various forms, from simple function-call chains to sophisticated LangGraph networks. The key insight is that each stage should be relatively independent, focusing on a specific transformation or decision.
+I use five stages, always in this order: **Intake, Plan, Execute, Verify, Publish.** Each stage is a separate agent with its own prompt, its own context window, and its own output schema. No stage sees another stage's internal reasoning. They only exchange structured handoff files.
 
-A typical pipeline might look like this:
+### Stage 1: Intake
 
-1. **Query Understanding**: Parse the user’s intent, extract entities, determine if the request is feasible.
-2. **Tool Selection**: Based on the parsed intent, choose which tools or APIs to invoke.
-3. **Execution**: Run the selected tools, handling inputs and outputs.
-4. **Result Processing**: Clean, filter, or synthesize the returned data.
-5. **Final Answer Generation**: Format the results into a user-friendly response.
+Input is a raw idea, a keyword, or a client brief. The Intake agent's only job is to convert chaos into a structured spec.
 
-What makes this pattern powerful is the ability to insert, remove, or reorder stages without rewriting the entire system. Need to add a validation step? Insert it between stages 3 and 4. Want to try a different tool? Swap stage 2’s selection logic.
+Its prompt constrains it to output JSON:
 
-## Building Blocks I’ve Used
+```json
+{
+  "topic": "",
+  "audience": "",
+  "primary_keyword": "",
+  "word_count_target": 0,
+  "must_include": [],
+  "must_avoid": [],
+  "cta": ""
+}
+```
 
-Over the years, I’ve settled on a few reliable patterns for implementing these pipelines:
+I cap the temperature at 0.3 here. Creativity at this stage produces drift. I want literal extraction, not invention. If the input is too vague to fill every field, the agent outputs a field called `needs_clarification` with a list of questions, and the pipeline stops until I answer them.
 
-**Modular Function Calls**
-The simplest approach is a series of functions where each one returns a structured object passed to the next. I’ve used this for small-scale projects where the pipeline depth is under five stages. The main advantage is transparency—you can trace the data flow by reading the code.
+### Stage 2: Plan
 
-**State Machines**
-For more complex workflows, I’ve implemented pipelines as state machines. Each stage transitions to the next based on conditions. This is particularly useful when you need loops (e.g., “try, evaluate, refine, try again”) or conditional branching (e.g., “if the search returned results, summarize; if not, search with different keywords”).
+The Plan agent reads only the Intake JSON. It produces an outline with H2 headings, bullet points under each, and a one-sentence intent per section. I enforce a hard limit: no section outline may exceed 120 words. This keeps the plan tight and prevents the Execute stage from rambling.
 
-**LangChain/LangGraph Integration**
-When I needed more sophisticated orchestration, I turned to LangGraph. It provides a graph-based approach where nodes are pipeline stages and edges define the flow. The framework handles the plumbing—managing state, routing, and retries—so I can focus on the business logic of each stage.
+I also require the Plan agent to flag which sections need external facts versus which can be written from the spec alone. This single flag cut my fact-checking time by roughly 60 percent.
 
-## A Concrete Example: Research Assistant Pipeline
+### Stage 3: Execute
 
-Let me walk through a pipeline I built for a research assistant. The goal was to take a topic, gather information, and produce a structured summary.
+This is where most people stop, and it is the stage most prone to failure. I run Execute not as one prompt but as a loop: one section per call. Passing the full outline into a single generation produced coherent but shallow text. Section-by-section generation with the outline and the Intake spec as context gives each part enough room to develop.
 
-**Stage 1: Intent Extraction**
-The first stage analyzed the user’s query to extract the core topic and any constraints. For example, “Summarize the impact of AI on healthcare in 2020” would yield: topic=“AI healthcare”, timeframe=“2020”, output_format=“summary”.
+I set max tokens to 1,200 per section. If a section needs more, I split it. I have never had a good result from a section over 1,500 tokens in a single pass.
 
-**Stage 2: Tool Selection**
-Based on the extracted intent, this stage decided which tools to use. For a research task, it might select: web search for general information, academic database query for peer-reviewed papers, and possibly a calculator for any statistical data.
+### Stage 4: Verify
 
-**Stage 3: Execution**
-Each tool was invoked in sequence. The web search returned snippets and URLs; the database query returned abstracts and DOIs. I wrapped each invocation in error handling—if the web search timed out, the pipeline would flag it and move to the database query, potentially with modified search terms.
+The Verify agent receives the finished draft plus the original Intake spec. Its prompt is adversarial: find every claim that cannot be traced to the spec or to a general verifiable fact. It outputs a list of flagged sentences with a reason for each flag.
 
-**Stage 4: Deduplication and Synthesis**
-This stage took all the returned results, removed duplicates (same article found via different searches), and categorized them by relevance. It also extracted key findings into a structured format.
+I review every flag manually. Roughly one in four is a false positive. That is acceptable. The agent catches genuine hallucinations I would have missed, especially invented statistics and attributed quotes that never existed.
 
-**Stage 5: Report Generation**
-Finally, the pipeline generated a report using a language model, grounded in the synthesized findings. The prompt included instructions to cite sources and stay within the 2020 timeframe.
+### Stage 5: Publish
 
-The result was a system that could handle a wide variety of research queries without needing to be reprogrammed for each one. If a user asked about “2023” instead of “2020”, only the timeframe extraction and filtering logic needed adjustment.
+Publish is a formatting agent. It applies markdown conventions, inserts the CTA from the Intake spec, and outputs a final file. No thinking happens here. This stage exists so that I never manually paste or format anything. If Publish fails, it is always a formatting bug, never a content bug.
 
-## Honest Limitations
+## The Handoff Problem
 
-No pipeline is without trade-offs. The main limitation I’ve encountered is latency. Each added stage introduces additional processing time, and network calls to tools compound this. A five-stage pipeline might take several seconds to return an answer, whereas a monolithic approach might feel faster (initially).
+The hardest part was not any single agent. It was the handoff between them. Early versions passed full conversation histories forward. Context ballooned, costs climbed, and later stages lost focus on the original goal.
 
-Another trade-off is the increased complexity of debugging. When a pipeline fails, the error might originate three stages back, but the user sees the failure at the end. I’ve found that adding tracing and logging at each stage is essential, but it does add overhead.
+The fix was aggressive summarization at every boundary. Each stage outputs only its defined schema. Nothing else travels forward. I store the full text of each stage's output in a local folder for my own records, but the next stage receives only the clean handoff.
 
-Additionally, pipelines can become rigid if not designed with flexibility in mind. I’ve seen projects where the pipeline was so strictly defined that it couldn’t handle edge cases, leading to a poor user experience. The key is to design stages that are robust enough to handle unexpected inputs, or to include a “fallback” stage that gracefully degrades functionality.
+## Tools and Cost
 
-## Getting Started
+I run this on a combination of API calls and a local script that orchestrates the file passing. The orchestration script is about 80 lines of Python. Total cost per finished 1,500-word article is under two dollars. Before the pipeline, I was spending more than that in API calls alone on single-shot generations that needed three rounds of revision.
 
-If you’re looking to implement an agent pipeline, I’d recommend starting small. Identify a single use case—perhaps a simple data retrieval and formatting task—and build a three-stage pipeline: fetch, process, output. Use simple functions or a lightweight framework to connect the stages.
+## The Honest Limitation
 
-As you gain confidence, experiment with adding stages for validation, error handling, or conditional logic. Pay attention to the state passed between stages; keeping it minimal and well-structured will save headaches down the line.
+This pipeline works because I constrain it heavily. The moment I relax a schema or raise a token limit to save time, quality drops. The pipeline is slower than a single prompt. It is not magic. It is discipline applied repeatedly. If you are not willing to review the Verify stage output every single time, the pipeline will eventually publish something wrong, and you will not know until a reader points it out.
 
-Remember, the goal of a pipeline isn’t just to chain tasks together—it’s to create a system that’s maintainable, debuggable, and adaptable. With careful design, an agent pipeline can transform a fragile, hard-coded assistant into a robust tool that handles a wide range of queries with minimal intervention.
+The agents do the work. You still do the judgment.

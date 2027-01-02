@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I turned a Notion habit tracker into a $3k/month AI prompt pack",
+    "topic": "Agent pipelines",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -229,7 +229,9 @@
     "anything-hacker-news-stewart-brand-has-died": 1798870759.0229874,
     "ai-can-assist-not-replace-human-mind-rules-telangana-hc-the-": 1798870957.1841114,
     "the-200-month-profit-hack-using-ai-generated-seo-content-far": 1798871610.8892806,
-    "i-turned-a-notion-habit-tracker-into-a-3k-month-ai-prompt-pa": 1798871768.0826502
+    "i-turned-a-notion-habit-tracker-into-a-3k-month-ai-prompt-pa": 1798871768.0826502,
+    "70-year-old-ceos-turning-telegraph-s-i-ll-never-retire-serie": 1798871985.742773,
+    "agent-pipelines": 1798872054.0701091
   },
   "warmup": {
     "last_run": "2027-01-02 06:32",
