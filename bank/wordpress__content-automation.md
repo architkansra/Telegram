@@ -1,51 +1,40 @@
 # Content automation
 
-# How I Automate Content Without Losing My Voice
+# How I Automate Content Creation for WordPress
 
-I used to write every article by hand. I would stare at a blank document, research for hours, and publish one piece per week. The output was decent, but my income capped because my time capped. I built a content automation system to break that ceiling. It now handles the mechanical work while I keep the judgment.
+I handle content automation by turning a simple spreadsheet into a publishing pipeline that feeds directly into WordPress. The process is fully repeatable, requires only a few tools, and produces a steady flow of posts without manual copying.
 
-Here is the exact setup I run.
+## 1. Define the content framework  
+I start with a clear pillar structure and a reusable post template. The template includes a headline placeholder, a keyword field, a meta description slot, and a section for a featured image URL. This ensures every post follows the same hierarchy, which makes later optimization easier.
 
-## The Stack
+## 2. Build the data source  
+A Google Sheet holds all variables for each article. The columns I use are:
 
-I use five tools connected in a linear workflow:
+- **Title** – the final headline  
+- **Focus keyword** – the primary SEO term  
+- **Meta description** – a 150‑character summary  
+- **Image keyword** – a term to search for a royalty‑free image  
 
-- **Airtable** for the content calendar and idea queue
-- **Make** as the automation glue between apps
-- **OpenAI API** for drafting and outlining (costs roughly $0.08 to $0.15 per article)
-- **WordPress REST API** for publishing without logging into the dashboard
-- **Canva API** for feature image generation from templates
+I keep the sheet updated with new rows as ideas arise. Each row represents a single piece of content that will be processed automatically.
 
-Total monthly software spend is under $100. I publish eight articles per week across two sites.
+## 3. Connect the sheet to an automation platform  
+I use Make.com (formerly Integromat) to watch the spreadsheet for new entries. The scenario works as follows:
 
-## The Workflow, Step by Step
+1. **Trigger** – “Watch rows” module monitors the sheet and fires when a row is added or edited.  
+2. **OpenAI API call** – the outline prompt includes the focus keyword and the desired word count (e.g., 800 words). The API returns a structured outline.  
+3. **Second OpenAI API call** – the full‑article prompt feeds the outline, the keyword, and the target length. The response is the complete article text.  
+4. **Image retrieval** – an Unsplash API request searches for an image based on the image keyword, extracts the direct URL, and stores it in a temporary variable.  
+5. **WordPress REST API POST** – the article text, title, meta description, and image URL are sent to the site’s REST endpoint, creating a draft post.  
 
-**Step 1: Log the idea.**  
-When a topic enters my head, I drop it into an Airtable base with three fields: keyword, target audience, and intended monetization angle (affiliate, ad, or product). I do not write the article yet. I just capture the seed.
+All steps run in under a minute for a typical post.
 
-**Step 2: Generate the outline.**  
-A Make scenario watches the Airtable view. When a record moves to "Ready to Outline," it sends the keyword and audience to the language model API with a strict prompt: produce an H1, five H2s, and one bullet-point takeaway per section. The output lands back in Airtable.
+## 4. Publish the draft automatically  
+The WordPress REST call sets the post status to “draft”. A separate WP Cron job, configured on the server, runs every hour and publishes any drafts that have the “auto_publish” meta flag set. This separation keeps the automation pipeline independent of publishing schedules.
 
-**Step 3: Draft the body.**  
-The same scenario takes the approved outline and asks the model to write each section under 300 words, using short sentences and no transitional fluff. I set the temperature to 0.7 so the copy stays readable but not robotic. The draft returns to Airtable as plain text.
+## 5. Monitor and refine  
+I review the generated drafts weekly. The most common issue is overly generic phrasing; I adjust the prompts to request more specific examples or anecdotes. This manual tweak step is the only part that cannot be fully automated.
 
-**Step 4: Human edit.**  
-This is the non-negotiable step. I open the draft and do three things: cut any sentence that sounds like a brochure, insert one specific example from my own experience, and rewrite the introduction so it makes a promise instead of stating the obvious. I spend twelve to fifteen minutes per article here.
+## Honest limitation and trade‑off  
+The main trade‑off is quality control. While the workflow can produce dozens of posts quickly, the automated text sometimes lacks the nuanced voice that a human editor would provide. I accept this limitation because the speed and consistency outweigh the occasional need for manual polishing.
 
-**Step 5: Publish to WordPress.**  
-Once I mark the record "Approved," Make pushes the title, body, meta description, and category to WordPress via the REST API. It sets the post to draft status, not live, so I can do a final preview. The feature image is generated from a Canva template and attached automatically.
-
-**Step 6: Distribute.**  
-A separate scenario pulls the published URL and writes three social variations—one for X, one for LinkedIn, one for a newsletter snippet. I paste those manually into my scheduling tool. I do not auto-post social because the tone needs a final read.
-
-## What the Numbers Look Like
-
-Before automation: one article per week, four to five hours of work, $0 direct software cost.
-
-After automation: eight articles per week, about ninety minutes of my time (mostly editing and approval), roughly $4 to $6 per month in API fees. The cost per published piece is under one dollar. The bottleneck shifted from writing time to my editing capacity.
-
-## The Honest Limitation
-
-Automation is weak at opinion and personal narrative. The model can summarize what others say, but it cannot tell a story about a campaign that failed or a product I regretted buying. If I let it write those sections, the content reads like a generic encyclopedia entry. I reserve the first-person stories and strong takes for myself, and I use automation for research synthesis, structure, and first drafts.
-
-## Why It Works
+By combining a spreadsheet, Make.com, OpenAI’s API, Unsplash, and WordPress’s REST interface, I run a fully automated content pipeline that delivers ready‑to‑publish posts on a regular basis.
