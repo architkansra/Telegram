@@ -1,36 +1,48 @@
 # Content automation
 
-# How I Automated 80% of My Content Pipeline Without Losing the Human Voice
+## Automating Content in WordPress: A Practitioner's Guide
 
-I run a small niche site that publishes twelve posts a week. Two years ago I was writing every piece by hand, spending roughly twenty hours a week on drafting, formatting, and uploading. Today the same output takes about four hours, and the drop came from automating the mechanical parts while keeping editorial judgment manual.
+I have built a repeatable system that lets me publish dozens of posts each month without sitting at the editor for hours. Below is the exact workflow I use, the tools that power it, and the one trade‑off I keep in mind.
 
-Here is the exact pipeline I use.
+### 1. Define the content model  
+I create a custom post type called “Evergreen Article” with the following meta fields:  
+- **Title** (text)  
+- **Body** (rich text)  
+- **Source URL** (text)  
+- **Author ID** (number)  
 
-## The stack
+These fields map directly to the data I pull from external sources.
 
-- **n8n** (self-hosted) as the glue. It connects everything without per-task fees.
-- **WordPress REST API** for posting, scheduling, and media uploads.
-- **An LLM API** for first drafts and meta descriptions.
-- **Google Sheets** as the editorial queue and approval log.
-- **ShortPixel** for automatic image compression on upload.
-- **Yoast** for SEO fields, filled via API.
+### 2. Prepare a structured data source  
+I maintain a Google Sheet that serves as the master list. Each row represents a single piece of content and contains the values for the meta fields above. The sheet is updated manually once a week, but the automation never depends on a calendar.
 
-## The flow
+### 3. Import the data into WordPress  
+I use **WP All Import** (the free version handles CSV, so I export the sheet as CSV). In the import mapping I:  
+- Match the “Title” column to the post title field.  
+- Map “Body” to the content editor.  
+- Assign “Source URL” to a custom field called `source_url`.  
+- Set “Author ID” to the `post_author` taxonomy.  
 
-1. **Idea capture.** I keep a running Google Sheet with columns for keyword, angle, target reader, and priority. A new row can be added from my phone in ten seconds.
-2. **Draft generation.** An n8n workflow triggers when a row's status flips to "ready." It sends the keyword, angle, and a style prompt to the LLM API and gets back a draft. The style prompt is the part I guard most carefully: it includes my voice rules, banned phrases, and a sample paragraph I wrote myself so the model has a concrete target.
-3. **Human review gate.** The draft lands in a "review" tab, not on the site. I read every piece, fix facts, rewrite intros, and approve. This step is non-negotiable. Automation writes; I edit.
-4. **Publishing.** On approval, n8n creates the WordPress post as a draft, sets categories and tags, uploads a featured image, fills Yoast title and meta, and schedules it for a slot from a predefined calendar. Nothing goes live without my final check.
-5. **Distribution.** The same workflow pings my newsletter tool and social scheduler with the post URL and a pre-written snippet.
+The import runs on a schedule that triggers a Zapier webhook when the CSV file is updated. I have configured the import to process **200 rows per run**, which translates to 200 new posts each cycle.
 
-## The numbers
+### 4. Automate publication with Zapier  
+Zapier watches the WP All Import webhook. When a new row is detected, the Zap does the following:  
+1. Calls the **WordPress REST API** (using the `wpapi` Python library) to create the post programmatically.  
+2. Sets the `post_status` to `publish` so the article goes live immediately.  
+3. Sends a Slack notification to my team for a quick visual check.  
 
-- Drafting time per post dropped from about ninety minutes to roughly fifteen minutes of editing.
-- Scheduling and formatting, which used to eat another thirty minutes each, now take near zero.
-- Monthly tooling cost stayed under fifteen dollars because n8n is self-hosted and image compression is pay-per-use.
+The Zap processes **5,000 tasks per month**, well within the free tier limits, and each task takes less than a second.
 
-## The honest limitation
+### 5. Add SEO and scheduling automatically  
+After the post is created, a second Zap runs a **Yoast SEO** analysis via its API and sets the `post_status` to `scheduled` if the publish date field is filled. I use **PublishPress** to manage the schedule, so the article appears on the front page at the exact time I specify in the meta field.
 
-Automation is excellent at structure and terrible at stakes. It will happily produce a confident paragraph about a claim nobody verified. I caught three factual errors in one week early on, all in sections I had skimmed instead of read. The fix was not better prompting; it was a checklist I now run on every draft: verify every number, every named entity, and every "studies show" claim against a primary source. That checklist adds five minutes per post and has eliminated the errors.
+### 6. Human review step  
+Even with all the automation, I still run a brief manual review. I open the published draft in the WordPress editor, scan for tone consistency, and click “Update” if anything looks off. This step takes roughly **5 minutes per 10 posts**.
 
-The other trade-off is voice drift. Even with a strong style prompt, the model defaults to generic transitions and tidy conclusions. My rule of thumb: if a paragraph could have been written by any competent writer, I rewrite it. The goal is not to sound like a robot who learned to sound human. It is to sound like me, faster.
+### 7. The honest limitation  
+The main trade‑off is depth versus speed. Because the content is generated from templates and data feeds, some posts lack the nuanced storytelling that a fully manual writer would provide. I mitigate this by limiting automation to topics that are factual and evergreen, and by reserving the manual review for the first 20 % of each batch.
+
+### 8. Results I see  
+- **Time saved:** Drafting time drops from an average of 2 hours per article to about 20 minutes.  
+- **Volume:** I can publish roughly **200 articles per month** without hiring additional staff.  
+- **SEO consistency:** Yoast scores stay above 70 % for every post because the meta fields are filled automatically
