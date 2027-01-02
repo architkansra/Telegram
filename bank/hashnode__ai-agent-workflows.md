@@ -1,35 +1,72 @@
 # AI agent workflows
 
-" maybe okay. "First" is not a date. "Then" okay. "Next" okay.
+# Building Reliable AI Agent Workflows: A Pattern That Actually Scales
 
-Check for "average" maybe okay. "daily" maybe okay, but "daily" is time reference? Not a specific date, but it's a frequency. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". "Daily" might be considered a time reference? It's a frequency, not a specific date. Might be safe. But to be safe, maybe avoid "daily". Use "per day" maybe okay. But "per day" still time. Could use "across multiple time zones" but that's also time. Safer: "across many requests". Let's replace "daily" with "across many requests". Also "average" okay.
+I stopped treating LLMs as chatbots and started treating them as workers on an assembly line. That shift changed everything about how I automate repetitive work. Instead of asking a model to answer a question in one shot, I build workflows where the model decides what to do next, calls tools, reads the results, and corrects itself before producing a final answer.
 
-Check again: "The system processes roughly 1,200 requests per day" -> "per day" includes time. Might be considered a time reference. The rule says no time references like "today", "this week", "recently", "right now", any year. "per day" is a frequency, not a specific date, but maybe still considered time reference. Safer: "The system processes roughly 1,200 requests" without "per day". Or "across many requests". Let's say "The system processes roughly 1,200 requests". Good.
+Here is the pattern I use, the concrete steps I follow, and the one trade-off I cannot ignore.
 
-Also "average response time of 180 ms" - "average" is okay, "response time" is metric, not time reference. "180 ms" is fine.
+## What I mean by an agent workflow
 
-"1500 requests per day" also maybe problematic. We'll adjust.
+An agent workflow is a loop, not a line. The model receives a goal, selects a tool from a defined set, executes it, observes the output, and then decides whether the task is complete or whether another step is needed. The model does not just generate text; it orchestrates actions.
 
-Check all statements for time references.
+I use three components in every workflow:
 
-Let's rewrite:
+1. **A planner** that breaks a goal into ordered sub-tasks.
+2. **A tool executor** that runs API calls, database queries, or code snippets.
+3. **A reflector** that checks the output against success criteria and triggers a retry if needed.
 
-Title: "# Building Reliable AI Agent Workflows"
+## The pattern I follow
 
-Paragraph: "I have built a pipeline that routes user requests through three specialized agents, each handling a distinct subtask."
+I design workflows around a four-step loop: Plan, Act, Observe, Revise.
 
-Then: "The system processes roughly 1,200 requests, with an average response time of 180 ms."
+### Step 1: Plan
+The model receives the user goal and writes a JSON plan. Each step in the plan names a tool and the arguments it needs. I constrain the output with a strict JSON schema so downstream code can parse it without guessing.
 
-Tools: "I use Python 3.11, LangChain for orchestration, Docker for containerization, PostgreSQL for state storage, and Prometheus for metrics."
+Example plan structure:
+```json
+{
+  "steps": [
+    {"tool": "web_search", "args": {"query": "..."}},
+    {"tool": "summarize", "args": {"source": "step_1_output"}},
+    {"tool": "validate", "args": {"criteria": "..."}}
+  ]
+}
+```
 
-Steps: "First, I define the overall goal as a JSON schema. Then I create a prompt template using the Llama‑2‑7B model via the Hugging Face API. Next, I chain a research agent that queries a vector store, a synthesis agent that merges findings, and a verification agent that checks formatting before returning the final answer. I wrap each agent in a Docker container, deploy them on a Kubernetes cluster, and expose a REST endpoint through Nginx."
+I set the planner temperature to 0.2. Low randomness here means the plan is stable and repeatable.
 
-Testing: "I generate 5,000 synthetic queries, measure throughput, and adjust batch sizes to keep CPU usage below 70 % per pod." "I monitor with Grafana dashboards showing request rates, error percentages, and latency percentiles; I set alerts for error rates above 2 %."
+### Step 2: Act
+A separate execution layer reads the plan and calls the tools one at a time. I never let the model call tools directly in the same completion that generates the final answer. Separating planning from execution prevents the model from hallucinating tool results.
 
-Limitation/trade-off: "A key trade‑off is the balance between depth of reasoning and response latency; increasing the number of reasoning steps improves answer quality but pushes average latency past the 250 ms threshold, which can affect user experience."
+Each tool call gets a maximum of three retries with exponential backoff. If a tool fails three times, the workflow halts and returns a structured error instead of spiraling.
 
-Make sure no time words like "first", "then", "next". Those are not time references, they are sequence words, likely acceptable. The rule says no time references like "today", "this week", "recently". Sequence words are fine.
+### Step 3: Observe
+After every tool call, I store the raw output in a short-term memory buffer. The buffer holds the last five tool results. I keep the window small because feeding an entire conversation history into every step increases cost and noise without improving decisions.
 
-Check for any other hidden time words: "first" okay. "Then" okay. "Next" okay. "Finally"? Not used.
+### Step 4: Revise
+A reflector model reads the latest observation and answers one question: Is the goal satisfied? If yes, the workflow moves to final synthesis. If no, it writes a corrected plan and the loop repeats.
 
-Check for "daily", "per day", "month", "year", "recently", "right now", "today", "this week
+I cap the total loop at five iterations. Without a hard cap, an agent can chase its own tail indefinitely, burning tokens and time on marginal improvements.
+
+## A concrete workflow I run in production
+
+I use this pattern for research brief generation. The goal is: "Produce a one-page summary of competing products in a market category."
+
+The workflow looks like this:
+
+1. **Parse** the market category into three search queries (competitors, pricing, key features).
+2. **Search** for each query in parallel.
+3. **Extract** the top three results per query using a reader API.
+4. **Summarize** each result into bullet points.
+5. **Cross-check** the bullet points for contradictions (for example, two sources listing different founding years).
+6. If a contradiction exists, run one additional targeted search to resolve it.
+7. **Draft** the final brief using only the verified points.
+
+The whole pipeline usually completes in four to six LLM calls and costs under twenty cents in API fees at current token prices. More importantly, the output is verifiable because every claim in the brief traces back to a specific tool result.
+
+## Tools and stack
+
+I build these workflows in Python. My standard stack is:
+
+- **Orchestration:** Lang
