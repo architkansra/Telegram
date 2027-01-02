@@ -98,11 +98,11 @@
   "last_commit": "f47eb066e9d0f18b7f4122e4a438fcd67d4ddc50",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "punjab state dear 200 monthly lottery",
+    "topic": "chanmari vs real kashmir",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -211,7 +211,8 @@
     "hll-becomes-first-healthcare-cpse-to-launch-ai-charter-busin": 1798894332.5873704,
     "after-urgent-call-to-banks-on-ai-threats-rbi-hiring-notifica": 1798895905.022602,
     "blood-language-more-sweat-and-tears-than-proper-benchmarking": 1798896282.0025527,
-    "punjab-state-dear-200-monthly-lottery": 1798896476.1851957
+    "punjab-state-dear-200-monthly-lottery": 1798896476.1851957,
+    "chanmari-vs-real-kashmir": 1798896568.1189399
   },
   "warmup": {
     "last_run": "2027-01-02 13:16",
