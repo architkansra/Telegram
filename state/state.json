@@ -69,8 +69,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798861341.5296576,
-    "article": 1798861368.4841392,
+    "social": 1798893141.1014,
+    "article": 1798893167.972428,
     "devto": 1798889923.2341208,
     "bluesky": 1798889923.2341208,
     "hashnode": 1798890678.203368,
@@ -95,7 +95,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798844216.5347986
   },
-  "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
+  "last_commit": "16e2c5519274a46bbfe1e30e6d6b680cae5bd779",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "nse q3 fy27 earnings date",
@@ -336,8 +336,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "18ea0dd50e26e107",
-      "a05e4de08ff73ca0",
       "f4678a01d66f440b",
       "8245dc36f84390c9",
       "306f5bb08ae93e4d",
@@ -355,7 +353,9 @@
       "77144f354d02558b",
       "0d8fe73a34e4e189",
       "3ea859b98730a875",
-      "ffb9eac176104f89"
+      "ffb9eac176104f89",
+      "12c852623f67c976",
+      "59755a0e31afcd5f"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -541,20 +541,20 @@
   "today": {
     "date": "2027-01-02",
     "counts": {
-      "social": 1,
-      "article": 1
+      "social": 2,
+      "article": 2
     },
     "posted": {
-      "article": 1
+      "article": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "article": "2027-01-02T03:42:47Z"
+      "article": "2027-01-02T12:32:47Z"
     }
   },
-  "heartbeat": 1798870137.1942127,
+  "heartbeat": 1798892709.2318423,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
