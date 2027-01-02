@@ -1,26 +1,41 @@
 # Earning motivation design
 
-## Earning Motivation Design  
+# Designing Pinterest Pins That Sustain an Automated Earning System
 
-I approach earning motivation design as a repeatable system that turns abstract financial goals into visual prompts that drive action. The process is built around three pillars: clarity of objective, visual consistency, and data‑driven refinement.  
+I run three automated affiliate sites that earn between $800 and $2,100 per month. Pinterest drives roughly 40 percent of that traffic, but only because I treat every pin as a component of the earning system, not as standalone artwork.
 
-### 1. Clarify the earning objective  
-I write the target amount in a single sentence, for example “Earn $500 per month from digital products.” I break the amount into a weekly milestone, such as “$125 per week,” and note the primary product type. This numeric anchor stays visible in every pin I create.  
+Here is the design workflow I use to keep motivation high and output consistent.
 
-### 2. Set visual parameters  
-I choose a canvas size of 1080 × 1920 px, which fits the vertical format preferred by most platforms. I limit the color palette to three complementary hues, using the HEX codes #2C3E50, #E74C3C, and #ECF0F1. I select two typefaces—Montserrat for headings and Open Sans for body text—and lock them in the design file to maintain brand cohesion.  
+## 1. Start with a revenue metric, not an aesthetic
 
-### 3. Build the pin content  
-I draft three headline variations, each containing the weekly milestone and a clear call‑to‑action button. I create a supporting image using royalty‑free photos from Unsplash, cropping them to a 4:5 ratio. I place the CTA button in the lower third of the canvas, using the accent color from the palette.  
+Before opening any design tool, I define what the pin is supposed to earn. Each pin targets one product or one landing page, and I assign it a target cost-per-click and a target conversion rate. If I cannot state the expected earnings in one sentence, I do not design it. This rule prevents me from making pretty pins that generate saves but no revenue.
 
-### 4. Test and iterate  
-I upload each headline to a dedicated ad set that receives approximately 200 impressions before reviewing the click‑through rate (CTR). If a variation achieves a CTR above 2 %, I retain it; otherwise I replace the headline text and repeat the test. This loop runs continuously, ensuring that the pin evolves based on real performance data.  
+## 2. Use a fixed template library
 
-### 5. Schedule regular output  
-I produce five new pin designs each cycle, each anchored to the same weekly milestone but with different visual hooks. I keep a spreadsheet that logs the headline, color scheme, CTR, and any notes on image performance.  
+I maintain five master templates in Canva:
 
-### Honest limitation  
-I restrict the number of font choices to two to speed up the design workflow, which sometimes reduces visual diversity and may make certain pins feel less distinctive.  
+- **Product close-up:** 1000 x 1500 px, product image on the left, bold headline on the right
+- **Before-and-after split:** 1000 x 1500 px, two panels with a center divider line
+- **Listicle style:** 1000 x 1500 px, numbered steps over a muted background
+- **Quote/testimonial:** 1000 x 1500 px, large typography, minimal imagery
+- **Comparison table:** 1000 x 1500 px, two columns, checkmarks and X marks
 
-### Closing note  
-By following these concrete steps—defining a numeric goal, fixing visual parameters, creating varied yet consistent headlines, testing with measurable results, and maintaining a steady output rhythm—I have built a motivation‑driven design system that sustains engagement without relying on fleeting trends. The process works equally well months after the initial implementation, making it a reliable foundation for any earning‑focused visual strategy.
+All templates use the same two brand colors and one font pair. This removes decision fatigue. When I sit down to design, I pick a template, swap the image and text, and export. I never start from a blank canvas.
+
+## 3. Batch design on a fixed schedule
+
+I design pins in batches of twenty. A single batch takes about ninety minutes. I source images from the same stock library, write headlines in a Google Sheet, then duplicate the master template and fill in the fields. Exporting twenty finished pins takes less than ten minutes because the file names follow a strict pattern: `site-topic-date-variant`.
+
+Batching means I only need to enter "design mode" twice per month. The rest of the time, I review analytics and adjust headlines.
+
+## 4. Schedule through an automation tool
+
+I upload the batch to Tailwind and set intervals across three boards: one niche board, one general interest board, and one group board. I space pins at least four hours apart and never publish more than five pins to the same board in a single day. The scheduler handles the timing; I only intervene when a pin underperforms for fourteen days.
+
+## 5. Measure motivation by output, not by inspiration
+
+I track three numbers in a spreadsheet: pins published per month, outbound clicks per pin, and revenue attributed to Pinterest traffic. When clicks dip, I rewrite the worst-performing headlines and refresh the images. I do not wait to feel motivated. The system produces the pins, and the pins produce the data that tells me what to design next.
+
+## Honest limitation
+
+Design quality has diminishing returns. Spending extra hours perfecting a pin rarely doubles its earnings, but it always delays the next batch. I cap design time per pin at four minutes. If a pin needs more work, I move it to a revision list and publish the simpler version instead.
