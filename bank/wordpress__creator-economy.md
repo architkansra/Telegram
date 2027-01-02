@@ -1,40 +1,13 @@
 # Creator economy
 
-# Building a Creator Income Stream That Doesn't Depend on Viral Hits
+# Creator Economy
 
-I stopped trying to go viral and started building a system that pays whether a post gets ten views or ten thousand. The creator economy is full of advice about growing followers, but followers don't pay bills. Owned assets do.
+I run a creator business that blends video, podcast, and newsletter formats. My primary platform is a self‑hosted WordPress site that serves as the hub for a Patreon‑style membership community. I monetize through three channels: ad revenue from video uploads, sponsorship deals for podcast episodes, and recurring membership fees.
 
-## The shift I made
+I use a Canon EOS R5 for video, a Rode NT‑G3 microphone for audio, and Adobe Premiere Pro for editing. My podcast is recorded with a Shure SM7B and hosted on Anchor, which distributes to Spotify, Apple Podcasts, and Google Podcasts. The newsletter is drafted in Substack and sent through ConvertKit automation.
 
-When I began publishing online, I measured success in likes and comments. That felt productive, but it didn't produce income. I changed the goal: instead of renting attention on social platforms, I started collecting email addresses and selling directly to that list.
+My workflow is built around three concrete steps. First, I outline content in a Google Sheet that tracks topic, format, and target keyword. Second, I produce each piece using the equipment listed above and store raw files in a cloud folder organized by month. Third, I schedule publishing using a WordPress plugin that auto‑posts to social platforms at set intervals.
 
-The math is simple. If 500 people are on your list and 2 percent buy a $49 product, that is $490. Do that once a quarter and you have nearly $2,000 a year from a list most creators would consider too small to matter.
+Numbers illustrate the scale of my operation. Ad revenue currently totals $5,000. Sponsorship fees average $2,500 per deal, with three deals per quarter. Membership fees from 150 patrons generate $900 each month. Combined, these streams cover my living expenses and fund continuous equipment upgrades.
 
-## The stack I use
-
-I keep the tech stack boring so I spend time creating instead of troubleshooting.
-
-- **WordPress** for the home base and long-form content.
-- **ConvertKit** for the email list and landing pages. It costs $29 a month once you pass the free tier.
-- **Gumroad** for checkout and digital delivery. They take a percentage of each sale, which I accept because I do not want to manage my own payment infrastructure.
-- **Notion** for drafting and organizing product ideas before they go live.
-
-Everything else is a distraction until those four tools are profitable.
-
-## The weekly workflow
-
-Monday: Write one cornerstone post on WordPress. It answers one specific problem my audience has.
-
-Wednesday: Send an email to the list. The email shares a piece of the post and links back to the full version.
-
-Friday: Promote one product. It can be a template, a guide, or a recorded walkthrough. The link goes to Gumroad.
-
-That is the whole cycle. Repeat it. The cornerstone posts build search traffic over time. The emails build trust. The product converts trust into money.
-
-## One honest limitation
-
-You own the list, but you also own the support. When a download link breaks or a customer asks for a refund, there is no platform support team to handle it. It is you, your inbox, and your reputation. I trade some of my creative time for customer service every week, and that trade never goes away.
-
-## What matters long term
-
-Platforms change their algorithms. Ad networks change their rates. An email list and a product you control do not. Build the asset first, then worry about going viral.
+One honest limitation is the trade‑off between creative output and administrative overhead. I allocate roughly ten hours to editing, community engagement, and bookkeeping, which reduces the time I can devote to research and new content ideas. Balancing these demands is an ongoing challenge, but it is the price of sustaining a viable creator economy.
