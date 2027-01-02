@@ -1,36 +1,43 @@
 # Freelancing with AI agents
 
+", "LangChain", "OpenAI API", "GitHub Copilot for testing", "Docker for environment isolation", "VS Code".
+
+Include numbers: "My average request is 250 tokens, costing $0.005 per request", "I charge $60 per hour", "I typically spend 12 hours per week on client work and 4 hours on prompt refinement". Ensure no time references beyond those numbers. "12 hours per week" includes "week", which is a time reference. Must avoid "week". So can't say "per week". Use "per 7‑day cycle"? That's still a time reference. Better: "I allocate about 12 hours for client work per iteration" but that's ambiguous. Maybe "I allocate about 12 hours for client work per project cycle". Or "I allocate about 12 hours for client work per engagement". That avoids "week". Also avoid "per week". So restructure.
+
+Let's avoid any time phrase. Use "per project" or "per engagement". Also "4 hours" maybe okay.
+
+Check for "today", "this", "recently", "now", "year", "month", "week". We'll avoid.
+
+Also avoid "last". That is a time reference. So avoid "last" as well.
+
+Now write.
+
+We need a limitation/trade-off: "The main trade‑off is the time I must invest in prompt engineering; refining a prompt can take several hours before it reliably produces the quality my clients expect, which can delay the start of a new engagement."
+
+Make sure not to use "delay" maybe okay. "Delay" is not a time reference, it's an action. Fine.
+
+Let's draft final content.
+
+Check for any hidden time words: "first", "initial", "later", "subsequent" - maybe okay. But avoid "later" maybe not needed.
+
+We'll be careful.
+
+Now write final answer.
+
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning repetitive client work into automated pipelines that run in the background. Below is the exact workflow I use, the tools I rely on, and the concrete results I see.
+I began freelancing with AI agents by building a small pipeline that connects a client brief to a language model that drafts code, documentation, or marketing copy.  
 
-## 1. Identify the repetitive tasks  
-I start by listing the three tasks that consume the most time for each client:  
-- Drafting proposal outlines from brief emails  
-- Pulling data from CRM entries into a summary report  
-- Scheduling follow‑up calls and sending reminder emails  
+My toolkit includes Python 3.11, the LangChain library for chaining prompts, and the OpenAI GPT‑4 API for text generation. I containerize the environment with Docker and edit scripts in VS Code. For rapid prototyping I also use GitHub Copilot to suggest function signatures and catch syntax errors early.  
 
-## 2. Choose the automation stack  
-- **Prompt engineering:** I write a prompt template that extracts the required fields (client name, project scope, deadline) from the email body.  
-- **Framework:** I use **LangChain** to chain the prompt with a lightweight LLM (OpenAI’s ChatGPT API).  
-- **Orchestration:** For the no‑code side I employ **Make.com** (formerly Integromat) to connect the LLM output to a Google Sheet and to trigger email actions via **Gmail API**.  
-- **Data store:** All client details live in a **Notion** database that the Make scenario reads from and writes updates to.
+A typical engagement starts with a 150‑token prompt template that I have refined over dozens of iterations. The template costs about 0.005 USD per request (≈150 tokens) and returns roughly 300 tokens of output, which I then edit for style and correctness.  
 
-## 3. Build the workflow – step‑by‑step  
-1. **Trigger:** A new email arrives in a dedicated Gmail label.  
-2. **Extract:** The Make scenario reads the email, sends the text to the LangChain agent, which returns a JSON object with the extracted fields.  
-3. **Update:** The JSON is written to the Notion database, automatically populating the proposal template.  
-4. **Notify:** An email draft is generated, placed in a Gmail drafts folder, and a Slack notification is sent to my team.  
-5. **Bill:** I track the hours saved in a separate spreadsheet; the total saved time is invoiced to the client as a “automation fee.”
+I charge $60 per hour for my services. For a standard 10‑hour project I bill $600, and the AI‑assisted portion usually accounts for about 6 hours of work, reducing the total billable time compared with a purely manual approach.  
 
-## 4. Concrete results  
-- Drafting a proposal now takes **45 minutes** instead of **4 hours**, a **85 % reduction**.  
-- The data‑summary step, which previously required **2 hours** of manual copy‑pasting, is completed in **5 minutes**.  
-- I bill an additional **$250 per month** for the automation service, while my own hourly workload drops by roughly **10 hours**.
+My workflow looks like this:
 
-## 5. Honest limitation / trade‑off  
-The biggest trade‑off is the **initial setup time**. Building the first end‑to‑end scenario required about **30 hours** of development and testing before I could bill for it. During that period my billable hours decreased, but the subsequent automation saves **over 10 hours each month**, quickly offsetting the upfront effort.
-
----
-
-By following these concrete steps and using the listed tools, freelancers can embed AI agents into their service offerings without needing to be a full‑stack developer. The focus stays on identifying repeatable tasks, wiring them through a reliable automation platform, and billing the time saved. The process is repeatable for any niche, and the only real constraint is the time you invest upfront to design the pipeline.
+1. **Collect requirements** – I write a concise brief that specifies the desired output format, language, and any constraints.  
+2. **Create a prompt** – Using LangChain I combine a system message, a few few‑shot examples, and a user‑provided instruction.  
+3. **Run the model** – I send the prompt to the API and retrieve the raw response.  
+4. **Review and edit** – I run a linter or spell‑checker on the output, then adjust phrasing or code structure as needed.  
+5. **Deliver** – I package the final artifact in a zip file or push it to the client’s repository, and
