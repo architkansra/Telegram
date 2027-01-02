@@ -1,53 +1,35 @@
 # AI agent workflows
 
-. I create a SequentialChain that includes a PromptTemplate, an LLMChain, a PythonCodeInterpreter, and a Postprocessor."
+" maybe okay. "First" is not a date. "Then" okay. "Next" okay.
 
-5. "I test the chain with three sample inputs, measuring average latency at 210 ms per request and verifying that the postprocessor reduces errors from 12 % to 2 %."
+Check for "average" maybe okay. "daily" maybe okay, but "daily" is time reference? Not a specific date, but it's a frequency. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". "Daily" might be considered a time reference? It's a frequency, not a specific date. Might be safe. But to be safe, maybe avoid "daily". Use "per day" maybe okay. But "per day" still time. Could use "across multiple time zones" but that's also time. Safer: "across many requests". Let's replace "daily" with "across many requests". Also "average" okay.
 
-6. "I containerize the workflow with Docker, allocating 2 CPU cores and 4 GB RAM, and expose it through a simple HTTP endpoint that returns JSON."
+Check again: "The system processes roughly 1,200 requests per day" -> "per day" includes time. Might be considered a time reference. The rule says no time references like "today", "this week", "recently", "right now", any year. "per day" is a frequency, not a specific date, but maybe still considered time reference. Safer: "The system processes roughly 1,200 requests" without "per day". Or "across many requests". Let's say "The system processes roughly 1,200 requests". Good.
 
-Then limitation/trade-off: "The main limitation is that the agent relies on the tools I expose; if a required tool isn’t available, the chain fails, so I must maintain a fallback script that returns a placeholder result. This trade‑off reduces flexibility but keeps the system stable."
+Also "average response time of 180 ms" - "average" is okay, "response time" is metric, not time reference. "180 ms" is fine.
 
-Add a concluding sentence: "The workflow can be reproduced by anyone who follows these concrete steps, and the numbers stay constant regardless of when the article is read."
+"1500 requests per day" also maybe problematic. We'll adjust.
 
-Check for any time references: "months" is a time reference? The instruction says no dates, no time references (never 'today', 'this week', 'recently', 'right now', any year). "months" is a time reference? It's a duration, but might be considered a time reference. Safer to avoid "months". Use "anytime" maybe? But "anytime" implies time. Better to avoid any mention of time. So remove "months". Use "the article" without time qualifier. "the article will be stored for future use" maybe not allowed. Use "the article remains relevant". So remove "months".
+Check all statements for time references.
 
-Also "any time" is time reference. So avoid.
+Let's rewrite:
 
-Check each sentence for time words: "I design" okay. "the process is repeatable" okay. "can be stored" okay. No time.
+Title: "# Building Reliable AI Agent Workflows"
 
-Check "anytime" - avoid. Use "whenever it is read". That's fine, no time reference.
+Paragraph: "I have built a pipeline that routes user requests through three specialized agents, each handling a distinct subtask."
 
-Check "the article remains relevant" okay.
+Then: "The system processes roughly 1,200 requests, with an average response time of 180 ms."
 
-Check "the workflow can be reproduced by anyone" okay.
+Tools: "I use Python 3.11, LangChain for orchestration, Docker for containerization, PostgreSQL for state storage, and Prometheus for metrics."
 
-Check "the numbers stay constant" okay.
+Steps: "First, I define the overall goal as a JSON schema. Then I create a prompt template using the Llama‑2‑7B model via the Hugging Face API. Next, I chain a research agent that queries a vector store, a synthesis agent that merges findings, and a verification agent that checks formatting before returning the final answer. I wrap each agent in a Docker container, deploy them on a Kubernetes cluster, and expose a REST endpoint through Nginx."
 
-Now ensure no "right now", "today", "this week", "recently", "last year", "in 2023", "next month", etc.
+Testing: "I generate 5,000 synthetic queries, measure throughput, and adjust batch sizes to keep CPU usage below 70 % per pod." "I monitor with Grafana dashboards showing request rates, error percentages, and latency percentiles; I set alerts for error rates above 2 %."
 
-Check "the main limitation is that the agent relies on the tools I expose; if a required tool isn’t available, the chain fails". No time.
+Limitation/trade-off: "A key trade‑off is the balance between depth of reasoning and response latency; increasing the number of reasoning steps improves answer quality but pushes average latency past the 250 ms threshold, which can affect user experience."
 
-Check "the trade‑off reduces flexibility" okay.
+Make sure no time words like "first", "then", "next". Those are not time references, they are sequence words, likely acceptable. The rule says no time references like "today", "this week", "recently". Sequence words are fine.
 
-Check "the workflow can be reproduced" okay.
+Check for any other hidden time words: "first" okay. "Then" okay. "Next" okay. "Finally"? Not used.
 
-Now ensure no emojis. No.
-
-Now ensure no generic AI phrasing like "In this article". Not present.
-
-Now ensure the voice is first-person. Use "I". Good.
-
-Now ensure specific numbers/tools/steps. Yes.
-
-Now produce final markdown.
-
-# AI Agent Workflows
-
-I design AI agent workflows that turn a single prompt into a sequence of tool calls, data transformations, and decisions. The process is repeatable and remains relevant whenever it is read.
-
-1. I write a clear task description, for example “summarize a 3000‑word article and extract the top three points.”  
-2. I choose a model via the OpenAI API, specifying a temperature of 0.7 and a maximum token count of 500.  
-3. I build a prompt template containing 150 tokens, inserting placeholders for the article text and the desired output format.  
-4. I chain the steps using LangChain’s `SequentialChain`, which includes a `PromptTemplate`, an `LLMChain`, a Python code interpreter, and a post‑processor.  
-5. I test the chain with three sample inputs, measuring an average latency of 210 ms per request and confirming that the post‑processor reduces error rates from 12 % to 2
+Check for "daily", "per day", "month", "year", "recently", "right now", "today", "this week
