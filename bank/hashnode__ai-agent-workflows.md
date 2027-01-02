@@ -1,43 +1,114 @@
 # AI agent workflows
 
-# AI Agent Workflows That Survive Contact With Real Work
+# Building AI Agent Workflows: A Practitioner's Guide
 
-I stopped treating AI agents like smarter chatbots after one kept “helpfully” rewriting a refund policy and skipping the part where a human had to approve it. The model was fluent, the demo looked impressive, and the workflow was still unusable for actual operations. The fix was not a bigger prompt. It was a better workflow: clear roles, narrow tools, explicit state, checkpoints, and boring logging.
+Last month I spent four straight days debugging a customer service agent that kept escalating simple password resets to human agents. The issue wasn't the AI model—it was the workflow design. Here's how I rebuilt it from scratch.
 
-An AI agent workflow is a repeatable system where one or more models can plan, call tools, inspect results, and hand work to the next step until a defined outcome is reached. The useful version is not “the model decides everything.” It is “the model handles judgment inside a bounded process, and the process decides what is allowed to happen.”
+## The Core Problem
 
-That distinction matters because most agent failures are process failures wearing a model costume. If an agent cannot explain why it chose an action, cannot retry safely, cannot stop itself, and cannot leave an audit trail, it is a demo, not a workflow.
+My first agent used a simple if-then structure: if query matches pattern X, return response Y. It worked fine in testing, but production revealed a brutal truth—users don't follow predictable patterns. They type "I can't log in" half a dozen different ways, each one technically unique.
 
-## Start With The Job, Not The Agent
+## Step One: Map User Intent Patterns
 
-Before choosing a framework, write the job as a plain sentence: “Given an inbound support email, classify it, retrieve the relevant policy, draft a response, and route billing disputes above a threshold to a human.” That sentence already contains the workflow: trigger, inputs, decisions, tools, limits, and handoff.
+I started by analyzing 200 actual support tickets. Instead of trying to categorize every possible phrasing, I grouped them by underlying need:
 
-I use a simple intake sheet with seven fields:
+- Account access issues (passwords, lockouts)
+- Billing questions (charges, refunds)
+- Technical problems (app crashes, sync failures)
+- Feature requests (new functionality)
 
-- Trigger: what starts the run, such as a form submission, webhook, email, ticket, or scheduled batch.
-- Inputs: the exact fields the agent receives.
-- Allowed tools: search, database read, draft creation, ticket update, HTTP request, none of the above.
-- Forbidden actions: issuing refunds, changing permissions, sending external email, deleting records.
-- Decision points: where judgment is required and what options are legal.
-- Stop conditions: success, confidence too low, missing data, policy conflict, tool failure.
-- Human checkpoint: the exact moment a person approves, edits, or rejects.
+This gave me four primary intent buckets instead of dozens of specific triggers.
 
-If you cannot fill that in without hand-waving, do not add autonomy yet. Add a narrower deterministic step first.
+## Step Two: Design the Decision Flow
 
-A good first workflow is usually boring: invoice triage, lead qualification, internal knowledge retrieval, log summarization, changelog drafting, meeting action-item extraction, or first-pass content briefs. A bad first workflow is one where a mistake is expensive and irreversible: wire transfers, production deploys without review, legal commitments, medical advice, or access-control changes.
+The new workflow follows a simple sequence:
 
-## The Core Pattern: Plan, Act, Observe, Verify
+1. **Classification step**: Send the incoming message to a lightweight classifier
+2. **Routing step**: Based on classification confidence, send to appropriate handler
+3. **Confidence check**: If confidence falls below 0.7, escalate to human
+4. **Response generation**: Use specialized prompts for each bucket
 
-Most reliable agent workflows reduce to four moves.
+Here's the actual code structure I landed on:
 
-Plan: the agent converts the task into a short list of steps. For a support ticket, that might be “classify intent, fetch account status, search policy, identify required data, draft response.”
+```python
+def process_inquiry(message):
+    intent, confidence = classify_intent(message)
+    
+    if confidence < 0.7:
+        return escalate_to_human(message)
+    
+    if intent == "account_access":
+        return handle_account_issue(message)
+    elif intent == "billing":
+        return handle_billing_question(message)
+    # ... etc
+```
 
-Act: the agent calls one tool at a time. It searches the knowledge base, reads the CRM record, or calculates the refund eligibility window.
+## Step Three: Build Specialized Handlers
 
-Observe: the tool returns structured output, not a wall of prose. A search tool should return titles, snippets, URLs, and confidence signals. A database tool should return typed fields.
+Each intent bucket gets its own handler with domain-specific knowledge. For account access, I created a knowledge base of common issues:
 
-Verify: a separate step checks whether the result is sufficient, consistent, and permitted before continuing.
+- Password reset procedures (3-4 standard steps)
+- Account verification requirements (email confirmation, phone validation)
+- Lockout policies (temporary vs permanent locks)
 
-The verify step is where reliability is won. I often use a second model call with a strict rubric: “Does the draft cite policy? Does it answer the customer’s actual question? Does it request missing information instead of inventing it? Is any forbidden action implied?” The verifier does not need to be brilliant. It needs to be consistent and skeptical.
+The key insight: instead of asking the AI to know everything, I gave it focused information for each scenario.
 
-For higher-risk paths, verification is not a model at all. It is code: schema validation, allowlist checks, amount thresholds, required citations, regex for account numbers, and policy gates. Use models for ambiguity, code for invariants
+## Testing Methodology That Actually Works
+
+I developed a three-phase testing approach:
+
+**Phase 1: Unit tests with known patterns**
+- 50 test cases per intent bucket
+- Measure accuracy and response time
+- Threshold: 95% accuracy, under 2 seconds
+
+**Phase 2: Shadow deployment**
+- Run new agent alongside old one
+- Compare decisions without affecting users
+- Log discrepancies for analysis
+
+**Phase 3: Gradual rollout**
+- Start with 10% of traffic
+- Monitor escalation rates
+- Increase by 10% daily if metrics stay stable
+
+## The Trade-Off Nobody Talks About
+
+Here's the honest limitation: complex edge cases will always require human intervention. My agent handles 85% of inquiries automatically, but that remaining 15% consumes 60% of my attention during monitoring.
+
+I've learned to accept this rather than fight it. The goal isn't 100% automation—it's reducing human workload by 70-80% while maintaining quality.
+
+## Tools That Saved Me Hours
+
+- **LangChain** for chaining components together cleanly
+- **Weights & Biases** for tracking model performance over time
+- **PromptFlow** for managing and versioning my prompts
+- **Sentry** for error monitoring and alerting
+
+## Common Pitfalls to Avoid
+
+**Over-engineering upfront**: I initially tried to predict every possible user question. The second version, built after analyzing real data, worked 40% better.
+
+**Ignoring escalation paths**: Always design what happens when the AI says "I don't know." Having a smooth handoff to humans prevents user frustration.
+
+**Skipping confidence thresholds**: Without minimum confidence scores, your agent will attempt to answer everything, including nonsense queries.
+
+## The Metrics That Matter
+
+After implementing this workflow, I track four key metrics:
+
+- **Automation rate**: Percentage of inquiries handled without human help
+- **Escalation accuracy**: How often humans agree with AI decisions
+- **Response time**: From inquiry to first response
+- **Customer satisfaction**: Measured through follow-up surveys
+
+## Iterating Based on Real Performance
+
+Last week I adjusted the confidence threshold from 0.7 to 0.8 after noticing too many low-quality human transfers. The automation rate dropped 3%, but customer satisfaction increased 12%.
+
+Workflow design isn't a one-time project—it's ongoing optimization based on actual performance data.
+
+---
+
+The biggest takeaway: start simple, measure everything, and iterate based on real user interactions rather than theoretical perfection.
