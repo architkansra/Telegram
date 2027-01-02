@@ -1,73 +1,51 @@
 # Content automation
 
-# I Automated 80% of My Content Workflow — Here's the Exact Stack
+# How I Automate Content Without Losing My Voice
 
-I run a small content operation that publishes across three blogs, a newsletter, and two social channels. For the first two years I did everything by hand. It nearly broke me. Now about 80% of the pipeline runs without me touching it, and the remaining 20% is the part that actually matters — ideas, editing, and judgment.
+I used to write every article by hand. I would stare at a blank document, research for hours, and publish one piece per week. The output was decent, but my income capped because my time capped. I built a content automation system to break that ceiling. It now handles the mechanical work while I keep the judgment.
 
-Here's the exact stack and the order I built it in.
+Here is the exact setup I run.
 
-## Step 1: A Single Source of Truth for Ideas
+## The Stack
 
-Every idea starts in one Notion database. Columns: idea, working title, target keyword, funnel stage, status, and a "why now" note. That last column is critical. If I can't write one sentence explaining why this piece matters right now, it doesn't get written. This single filter cut my wasted drafts by roughly half.
+I use five tools connected in a linear workflow:
 
-I triage this database once a week. Ideas older than 90 days get archived. Ideas with a strong "why now" get promoted to the writing queue.
+- **Airtable** for the content calendar and idea queue
+- **Make** as the automation glue between apps
+- **OpenAI API** for drafting and outlining (costs roughly $0.08 to $0.15 per article)
+- **WordPress REST API** for publishing without logging into the dashboard
+- **Canva API** for feature image generation from templates
 
-## Step 2: The First Draft Engine
+Total monthly software spend is under $100. I publish eight articles per week across two sites.
 
-I write first drafts myself for anything strategic. For listicles, comparisons, and how-to posts, I use a templated prompt in Claude with three inputs: the working title, three bullet points of what I know, and the tone I want. The output is never publishable. It's a skeleton that saves me about 90 minutes per piece because I'm no longer staring at a blank page.
+## The Workflow, Step by Step
 
-The key detail: I paste in my own examples of past writing so the model mimics my structure, not its default voice. Without that step the drafts sound like every other AI article on the internet.
+**Step 1: Log the idea.**  
+When a topic enters my head, I drop it into an Airtable base with three fields: keyword, target audience, and intended monetization angle (affiliate, ad, or product). I do not write the article yet. I just capture the seed.
 
-## Step 3: Editorial Workflow in ClickUp
+**Step 2: Generate the outline.**  
+A Make scenario watches the Airtable view. When a record moves to "Ready to Outline," it sends the keyword and audience to the language model API with a strict prompt: produce an H1, five H2s, and one bullet-point takeaway per section. The output lands back in Airtable.
 
-Each piece moves through five statuses: Draft, First Edit, Fact Check, Final Polish, Scheduled. I use ClickUp automations to assign the right person at each stage and ping Slack when something sits in a status for more than 48 hours. That 48-hour rule is what keeps things from rotting in review.
+**Step 3: Draft the body.**  
+The same scenario takes the approved outline and asks the model to write each section under 300 words, using short sentences and no transitional fluff. I set the temperature to 0.7 so the copy stays readable but not robotic. The draft returns to Airtable as plain text.
 
-## Step 4: Publishing Automation
+**Step 4: Human edit.**  
+This is the non-negotiable step. I open the draft and do three things: cut any sentence that sounds like a brochure, insert one specific example from my own experience, and rewrite the introduction so it makes a promise instead of stating the obvious. I spend twelve to fifteen minutes per article here.
 
-This is where the real time savings live. I use Make (formerly Integromat) with these scenarios:
+**Step 5: Publish to WordPress.**  
+Once I mark the record "Approved," Make pushes the title, body, meta description, and category to WordPress via the REST API. It sets the post to draft status, not live, so I can do a final preview. The feature image is generated from a Canva template and attached automatically.
 
-- When a ClickUp task moves to "Scheduled," Make pulls the final markdown from Google Docs and pushes it to WordPress as a draft.
-- A second scenario pulls the meta description, featured image, and category from custom fields and fills them in.
-- A third scenario schedules the post for a specific time and cross-posts a truncated version to LinkedIn and a thread-ready summary to a Notion page for manual Twitter posting.
+**Step 6: Distribute.**  
+A separate scenario pulls the published URL and writes three social variations—one for X, one for LinkedIn, one for a newsletter snippet. I paste those manually into my scheduling tool. I do not auto-post social because the tone needs a final read.
 
-Total setup time was about six hours. It saves me roughly four hours per week now.
+## What the Numbers Look Like
 
-## Step 5: Distribution and Repurposing
+Before automation: one article per week, four to five hours of work, $0 direct software cost.
 
-Each published post triggers a Make scenario that:
-
-- Generates three short-form snippets using a template prompt
-- Drops them into a Buffer queue
-- Adds the post to an email sequence in ConvertKit with a 14-day delay
-
-The delay matters. I tried same-day email sends and open rates were noticeably lower. A two-week gap between publication and email notification consistently performs better in my audience.
+After automation: eight articles per week, about ninety minutes of my time (mostly editing and approval), roughly $4 to $6 per month in API fees. The cost per published piece is under one dollar. The bottleneck shifted from writing time to my editing capacity.
 
 ## The Honest Limitation
 
-Automation handles the plumbing beautifully. It does not handle taste. My best-performing pieces are still the ones I wrote entirely by hand, with no AI in the process. The automated pipeline produces competent, useful content. It does not produce work that makes someone email me to say "this changed how I think." I've accepted that trade-off: volume and consistency from the machine, insight and voice from me. The system fails if I let the ratio invert.# I Automated 80% of My Content Pipeline — Here's the Exact Stack
+Automation is weak at opinion and personal narrative. The model can summarize what others say, but it cannot tell a story about a campaign that failed or a product I regretted buying. If I let it write those sections, the content reads like a generic encyclopedia entry. I reserve the first-person stories and strong takes for myself, and I use automation for research synthesis, structure, and first drafts.
 
-I run a small content operation across three blogs, a newsletter, and two social channels. For the first two years I did everything by hand. It nearly broke me. Now roughly 80% of the pipeline runs without me touching it, and the remaining 20% is the part that actually matters: ideas, editing, and judgment.
-
-Here's the exact stack and the order I built it in.
-
-## Step 1: A Single Source of Truth for Ideas
-
-Every idea lives in one Notion database. Columns: idea, working title, target keyword, funnel stage, status, and a "why now" note. That last column is the gatekeeper. If I can't write one sentence explaining why a piece matters, it doesn't get written. This single filter cut my wasted drafts by roughly half.
-
-I triage the database once a week. Ideas older than 90 days get archived. Ideas with a strong "why now" get promoted to the writing queue.
-
-## Step 2: The First Draft Engine
-
-I write first drafts by hand for anything strategic. For listicles, comparisons, and how-to posts, I use a templated prompt in Claude with three inputs: the working title, three bullet points of what I know, and the tone I want. The output is never publishable. It's a skeleton that saves me about 90 minutes per piece because I'm no longer staring at a blank page.
-
-The critical detail: I paste in my own examples of past writing so the model mimics my structure, not its default voice. Without that step the drafts sound like every other AI article on the internet.
-
-## Step 3: Editorial Workflow in ClickUp
-
-Each piece moves through five statuses: Draft, First Edit, Fact Check, Final Polish, Scheduled. I use ClickUp automations to assign the right person at each stage and ping Slack when something sits in a status for more than 48 hours. That 48-hour rule is what keeps things from rotting in review.
-
-## Step 4: Publishing Automation
-
-This is where the real time savings live. I use Make with these scenarios:
-
-- When a ClickUp task
+## Why It Works

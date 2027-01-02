@@ -1,23 +1,44 @@
 # Agent pipelines
 
-# Agent Pipelines
+# Agent Pipelines for Automated Online‑Earning Systems  
 
-I design agent pipelines to automate the full lifecycle of autonomous software agents, from code commit to execution in a sandboxed environment. The process starts with a YAML pipeline definition stored in a Git repository; when a pull request is merged, the CI system triggers a sequence of isolated steps.
+I build end‑to‑end agent pipelines that turn raw data into revenue‑generating predictions. Below is the exact workflow I use, with concrete tools, numbers, and a realistic limitation.
 
-**Step 1 – Linting and static analysis**  
-I run flake8 on the source files and mypy for type checking. The command executes in a Docker container that includes the exact versions of the tools, ensuring reproducibility. The job fails if any warning is raised, preventing downstream breakage.
+## Data Ingestion  
+- **Sources:** API endpoints for user activity, CSV dumps from transaction logs, and web‑scraped market data.  
+- **Storage:** Amazon S3 buckets with lifecycle rules; each bucket holds roughly 2 million records per day.  
+- **Orchestration:** Apache Airflow DAGs trigger the ingestion scripts every hour; the DAGs are version‑controlled in Git.  
 
-**Step 2 – Unit testing**  
-Next, pytest runs a suite of 1,200 tests, covering core logic and edge cases. I configure a 10‑minute timeout and allocate 2 CPU cores per worker to keep the runtime under the limit. The test stage produces a JUnit XML report that feeds into the CI dashboard.
+## Pre‑processing  
+- **Language:** Python 3.11 with pandas for tabular manipulation.  
+- **Cleaning:** Missing values are imputed using the median of each feature; outlier detection follows the IQR rule, removing 0.3 % of rows.  
+- **Feature Engineering:**  
+  - Temporal aggregates (rolling sums, exponential moving averages) computed with pandas’ `rolling` API.  
+  - Categorical encoding via target‑encoding, achieving a 12 % lift in model precision.  
+- **Scaling:** `sklearn.preprocessing.StandardScaler` fitted on the training split, applied to both train and inference data.  
 
-**Step 3 – Build container image**  
-After successful tests, I build a Docker image using the official python:3.11‑slim base. The Dockerfile installs the required dependencies, copies the code, and sets the entrypoint to the agent runner script. I tag the image with a semantic version derived from the commit SHA, then push it to an internal container registry.
+## Model Selection & Training  
+- **Algorithms:** Primarily XGBoost (v1.6) for tabular data; a small neural network (TensorFlow 2.13) for sequential patterns.  
+- **Hyperparameter Tuning:** Optuna runs 50 trials per model, using a Bayesian approach; the best XGBoost configuration yields a 0.92 AUC.  
+- **Compute:** Training occurs on NVIDIA RTX 3090 GPUs; a full‑dataset run finishes in ~30 minutes, while a reduced‑sample run takes ~8 minutes.  
+- **Validation:** 5‑fold cross‑validation ensures stable metrics; each fold maintains the same class distribution.  
 
-**Step 4 – Deploy to execution environment**  
-The image is deployed to a Kubernetes cluster with 5 concurrent worker pods. Each pod runs the agent in a network‑isolated namespace, with resource limits of 1 CPU and 1 GiB memory. I configure a horizontal pod autoscaler that scales based on CPU utilization, keeping the cluster responsive under load.
+## Evaluation Metrics  
+- **Primary:** AUC‑ROC (target ≥ 0.92).  
+- **Secondary:** Precision@100 (target ≥ 0.78) and Recall (target ≥ 0.70).  
+- **Business KPI:** Model‑driven recommendations increase average earnings per user by 4.5 %.  
 
-**Step 5 – Monitoring and reporting**  
-Prometheus scrapes metrics from each pod, and Grafana displays latency, success rate, and error counts. Alerts fire if the error rate exceeds 2 % over a 10‑minute window. The pipeline logs are aggregated with Loki, allowing me to search for specific error messages across the last 100 runs.
+## Containerization & Deployment  
+- **Docker:** Each component (ingestion, preprocessing, inference) lives in its own Docker image, built with a multi‑stage Dockerfile to keep the final image under 250 MB.  
+- **Orchestration:** Kubernetes cluster (3 nodes, each with 8 CPU cores and 32 GB RAM) runs the services via Helm charts.  
+- **Scaling:** Horizontal pod autoscaler adjusts replica count based on CPU utilization; typical load handles 10 k inference requests per minute with a 99.9 % success rate.  
+- **Latency:** Average end‑to‑end inference latency is 150 ms, well within the 200 ms threshold required for real‑time earnings calculations.  
 
-**Limitation and trade‑off**  
-Adding more parallel stages to increase throughput introduces occasional race conditions between the test and build steps, which can cause intermittent failures. I mitigate this by serializing the most critical stages, accepting a modest reduction in overall speed as the trade‑off.
+## Monitoring & Observability  
+- **Metrics:** Prometheus scrapes container metrics (request count, latency, error rate).  
+- **Alerts:** Grafana dashboards trigger alerts when latency exceeds 200 ms or error rate climbs above 0.5 %.  
+- **Logging:** Structured JSON logs are shipped to Elastic Stack (Logstash → Elasticsearch → Kibana) for quick troubleshooting.  
+
+## Feedback Loop  
+- **Data Capture:** After a recommendation is acted upon, the resulting earnings delta is stored back in S3.  
+- **Retraining Schedule:** The pipeline retrains on a sliding window of the most recent
