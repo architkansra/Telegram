@@ -1,91 +1,58 @@
 # AI agent workflows
 
-# How I Built a Three-Stage AI Agent Workflow That Actually Ships
+# Building Reliable AI Agent Workflows: A Practitioner’s Guide to Automation That Actually Works
 
-I spent four months running AI agents like a slot machine — one prompt in, one answer out, hope for the best. The output was impressive in demos and useless in production. The fix wasn't a better model. It was a workflow.
+When I first started building AI agents, I treated them like magic 8-balls. I’d throw a prompt into a loop, hope for the best, and hope the output was structured enough to parse. It worked sometimes. But when I needed to automate a real business process—like pulling data from a CRM, enriching it with market trends, and drafting a personalized email—my simple scripts fell apart. The agent would hallucinate a phone number, or it would get stuck in an infinite loop trying to fix a formatting error.
 
-Here's the architecture I landed on after breaking things repeatedly.
+The difference between a toy project and a production-ready workflow isn’t the model you use; it’s the structure you build around it. Here is how I design AI agent workflows that are robust, transparent, and actually useful.
 
-## The Problem With Single-Shot Agents
+## 1. Define the "Single Source of Truth" for State
 
-A single agent asked to "research competitors, draft a comparison page, and publish it" will usually produce something that looks right and is subtly wrong. It hallucinates a pricing tier. It invents a feature. It skips a step because the context window filled up. You don't notice until a customer points at the wrong number.
+The biggest mistake beginners make is letting the LLM hold the state of the entire conversation or process in its context window. LLMs are stateless by nature; they only see what you give them in the current prompt. If your workflow involves multiple steps (e.g., Step 1: Extract data, Step 2: Validate, Step 3: Format), you need an explicit state management layer.
 
-The issue is cognitive load, not capability. One agent doing five things is worse than three agents each doing one thing with handoffs.
+I use a simple JSON object to track the state of the workflow. This object is passed back and forth between the agent and the execution engine. It contains:
+*   **Status:** (e.g., `pending`, `validating`, `completed`, `error`)
+*   **Data:** The actual payload being processed.
+*   **History:** A log of what the agent did and why.
 
-## The Three-Stage Pipeline
+By externalizing the state, you can pause a workflow, debug it, and resume it later. You aren’t relying on the model’s "memory" of the previous turn; you are relying on hard data.
 
-I split every workflow into **Plan → Execute → Verify**. Each stage is a separate agent call with a clean context.
+## 2. Chain Actions with Explicit Tool Definitions
 
-### Stage 1: Plan
+Don’t just let the agent "guess" what tools it has. Define them explicitly. In my workflows, I use a tool schema (like OpenAI’s function calling format or LangChain’s tool definitions) that describes:
+*   The tool name.
+*   The parameters it accepts (with types and descriptions).
+*   The return format.
 
-The first agent reads the task and produces a structured plan. Not code, not content — a plan. A JSON object with fields like `goal`, `inputs_needed`, `steps`, `success_criteria`, `risks`.
+For example, if my agent needs to search a database, I don’t just say "search the database." I define a tool called `search_contacts` that takes a `name` and `email` parameter. This forces the agent to be precise. If the agent tries to call a tool with the wrong parameters, the system catches the error before it hits the API, saving money and time.
 
-Example for a "write a competitor comparison" task:
+## 3. Implement a "Human-in-the-Loop" Checkpoint
 
-```json
-{
-  "goal": "Comparison page: our product vs. Competitor X vs. Competitor Y",
-  "inputs_needed": ["our pricing page", "competitor X pricing URL", "competitor Y pricing URL"],
-  "steps": [
-    "fetch all three pricing pages",
-    "extract feature matrices",
-    "identify gaps where competitor X is cheaper",
-    "draft markdown table",
-    "write 300-word summary"
-  ],
-  "success_criteria": ["all prices match source", "no invented features", "table renders"],
-  "risks": ["pricing pages may be JS-rendered"]
-}
-```
+AI agents are great at drudgery, but terrible at judgment. I always insert a checkpoint after critical steps. For instance, after an agent drafts a response or extracts sensitive data, I don’t just send it out. I route it to a human review queue or a secondary validation agent.
 
-Why this matters: the plan is now auditable. I can read it in 15 seconds and catch a bad assumption before any work happens. When I skipped this stage, I wasted tokens generating content that answered the wrong question.
+In my own workflow for content generation, I have an agent that drafts articles. Before it’s published, it goes through a "fact-check" agent that verifies claims against a known knowledge base. If the confidence score is below 90%, it flags the section for human review. This hybrid approach gives you the speed of AI with the reliability of human oversight.
 
-### Stage 2: Execute
+## 4. Handle Errors Gracefully with Fallbacks
 
-The executor gets only the plan plus the inputs it needs. Nothing else. Its prompt is narrow: "Complete step 1 of this plan. Return only the extracted data. Do not interpret."
+AI is probabilistic, not deterministic. Sometimes the agent will fail to extract the right information. Instead of crashing the workflow, I build in fallback mechanisms.
 
-I run execute as a loop — one step per call, feeding the output of step N into step N+1. Yes, it's more API calls. For a five-step task, that's five calls instead of one. My bill went up roughly 2.3x. My error rate dropped from "embarrassing" to "almost zero." The math works.
+*   **Retry with a different prompt:** If the first extraction fails, I try rephrasing the prompt to be more explicit.
+*   **Use a smaller model for validation:** I might use a cheaper, faster model to check if the output format is correct before sending it to a more expensive model for final polishing.
+*   **Default values:** If the agent can’t find a specific piece of data, I set a default value (like "Unknown") rather than breaking the entire record.
 
-Tool use lives here. The executor has access to whatever it needs — a web fetcher, a file reader, a database query tool. The planner doesn't. Separation of powers.
+## 5. Monitor and Log Everything
 
-### Stage 3: Verify
+You can’t improve what you don’t measure. Every time my agent runs, I log:
+*   The input prompt.
+*   The tools called.
+*   The output.
+*   The cost (in tokens).
+*   The latency.
 
-This is the stage everyone skips and the one that saved me. A third agent — different system prompt, ideally a different model — receives the original goal, the plan, and the final output. Its only job: check against `success_criteria`.
+This data is crucial for debugging. If an agent starts failing, I can look at the logs to see if it’s a prompt issue, a tool issue, or a model issue. I also use this data to optimize costs. If I notice that a specific step is using 10x more tokens than necessary, I can refine the prompt to be more concise.
 
-```python
-verify_prompt = f"""
-Goal: {plan['goal']}
-Success criteria: {plan['success_criteria']}
-Output to check:
-{final_output}
+## The Trade-off: Complexity vs. Flexibility
 
-For each criterion, respond PASS or FAIL with one sentence.
-If any FAIL, list exactly what needs fixing.
-"""
-```
+The downside of this structured approach is that it’s more complex to set up than a simple script. You need to manage state, define tools, and handle errors. However, the trade-off is worth it. A simple script might work for 100 tasks, but it breaks on the 101st. A well-structured agent workflow scales. It’s easier to debug, easier to maintain, and easier to add new capabilities to.
 
-I've caught invented statistics, dropped sections, and wrong currency conversions at this stage. The verifier is cheap because it's reading, not generating. I spend maybe $0.02 per verification.
-
-## Memory Across Runs
-
-Agents forget everything between sessions. I tried three approaches to fix this:
-
-1. **Full transcript injection** — bloated context, drifted answers. Abandoned.
-2. **Summary of prior runs** — workable but lossy. Good for status updates, bad for exact values.
-3. **Structured state file** — what I use now. A small JSON file the agent reads at start and writes at end. Fields: `completed_tasks`, `open_questions`, `learned_facts`, `pending_decisions`.
-
-The state file stays under 2KB. Anything bigger, and the agent starts treating it as content to summarize rather than facts to use.
-
-## Where It Breaks
-
-The honest limitation: this pipeline assumes the task can be decomposed into discrete, verifiable steps. Open-ended creative work — "write a brand voice guide" — doesn't fit. I tried forcing it through the three stages and got a robotic, checklist-driven document that had none of the nuance I wanted. For generative tasks, I fall back to a single agent with a strong system prompt and heavy human editing. The workflow is for production tasks where correctness beats creativity.
-
-## What I'd Do Differently Starting Over
-
-Skip the fancy orchestration frameworks for the first month. I spent two weeks wiring up a graph-based agent framework before I understood my own failure modes. Plain Python with `openai` or `anthropic` SDK calls, a few functions, and a JSON state file got me to 90% of the value. Frameworks earn their keep once you have five or more workflows and need observability — traces, cost tracking, retry logic. Before that, they're overhead.
-
-Start with one workflow. Make it boring. Make it reliable. Then multiply.
-
----
-
-*Written by a practitioner who broke enough things to earn the right to write this.*
+Start small. Define one tool, manage one state, and handle one error case. Then build from there. The goal isn’t to build a perfect agent on day one; it’s to build a workflow that you can trust to handle the unexpected.
