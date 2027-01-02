@@ -1,98 +1,57 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes and Stopped Losing Hours to Back-and-Forth Emails
+# Automation Merch Quote: Designing for Profit
 
-Three years ago, quoting a custom merch order took me 45 minutes on average. Not because the math was hard — because every client wanted a slightly different configuration, and I was rebuilding the same spreadsheet from scratch each time.
+I start every automation merch quote project with a clear purpose: a short, memorable line that tells a viewer the system works for them, not the other way around. My go‑to phrase is **“Earn While You Sleep.”** It’s concise, it fits the automation theme, and it converts well on Pinterest because it promises a result without a time commitment.
 
-I'm talking about the classic merch request: "We need 200 hoodies for our company retreat, 3 colors, embroidered logo, sizes S through 3XL, shipped to 4 offices." That one email used to generate six reply threads and a day of back-and-forth.
+## Choosing the Quote
 
-I fixed it with an automated quote system. Here's what I built and what actually worked.
+1. **Length** – I keep it under 4 words. Longer copy crowds the pin and reduces readability at thumbnail size.  
+2. **Keyword focus** – “Earn” and “Sleep” are the high‑search terms I want to capture; they appear in the phrase and reinforce the automation message.  
+3. **Tone** – I aim for a confident, slightly aspirational tone. “Earn While You Sleep” feels like a promise, not a description.
 
-## The Stack I Use
+## Layout and Dimensions
 
-- **Airtable** — the quote engine and order database
-- **Zapier** — connects the form to Airtable and triggers follow-up emails
-- **Typeform** — the client-facing intake form
-- **Stripe Payment Links** — deposit collection
-- **Google Sheets** — cost matrix for blanks, printing methods, and freight
+- **Canvas size** – 1080 × 1080 px, which matches Pinterest’s recommended square format.  
+- **Resolution** – 300 DPI for crisp printing on merch items such as t‑shirts, mugs, and phone cases.  
+- **Margins** – I leave a 5 % safe zone on all sides; this prevents important text from being cut off during the printing process.
 
-Total monthly cost: roughly $40. I'll get to whether it pays for itself.
+## Typography
 
-## Step 1: Standardize the Input
+I use **Montserrat Bold** for the main quote.  
+- **Font size** – 120 pt for the word “Earn,” 100 pt for “While,” and 120 pt for “You Sleep.” The variation creates visual hierarchy without adding extra elements.  
+- **Letter spacing** – 2 px for “Earn,” 1 px for “While,” and 2 px for “You Sleep” to give each segment its own breathing room.  
 
-The biggest mistake I made early on was letting clients describe what they wanted in free text. "Some hoodies, maybe 200ish, embroidery probably." That's not a quote request — it's a conversation starter.
+If I need a secondary line (e.g., a brand tag), I drop to **Montserrat Regular, 60 pt**, centered beneath the main quote.
 
-I rebuilt my intake as a Typeform with forced choices:
+## Color Palette
 
-- Product type (dropdown: tee, hoodie, hat, tote, mug)
-- Blank brand (dropdown: Gildan, Bella+Canvas, Next Level, etc.)
-- Decoration method (screen print, embroidery, DTG, sublimation)
-- Number of print locations (1 to 4)
-- Quantity (numeric, minimum 24)
-- Size breakdown (checkbox grid)
-- Ship-to zip code (for freight calc)
+I limit the design to **two colors** to keep production costs low and maintain visual impact:
 
-Clients who didn't want to fill out a form could still email me, but I'd send them the form link and tell them I needed it to generate pricing. Almost everyone completed it.
+| Element | Hex Code | Reason |
+|---------|----------|--------|
+| Background | #FFFFFF (white) | Maximizes print versatility and ensures the text pops on any merch color. |
+| Text | #0A0A0A (near‑black) | High contrast, works on both light and dark apparel. |
 
-## Step 2: Build the Cost Matrix
+## Tools and Steps
 
-This is the unglamorous part. I sat down with my supplier price sheets and built a Google Sheet with one row per product/brand combination. Columns:
+1. **Create the canvas** in **Canva Pro** (or Adobe Photoshop if you prefer pixel‑level control). Set the dimensions and DPI as described.  
+2. **Add a text box** for the quote. Type “Earn While You Sleep” and apply the Montserrat Bold style.  
+3. **Adjust spacing** using the character spacing controls; preview at 100 % zoom to ensure readability.  
+4. **Apply the color** by selecting the text and entering the hex codes.  
+5. **Export** as a PNG with a transparent background (300 DPI). This file works for both digital pins and print‑on‑demand services.  
+6. **Test the pin** by uploading it to a private Pinterest board. Check how it looks at thumbnail size (236 × 236 px) and adjust font size if the text becomes illegible.
 
-- Base blank cost (per unit at each quantity tier: 24, 48, 72, 144)
-- Decoration cost (per location, per color count)
-- Setup fee (one-time, per location)
-- Freight estimate (flat rate by zip zone, which I simplified to 6 zones)
+## One Honest Limitation
 
-The matrix has about 180 rows. It took me a weekend to build and I update it maybe twice a year when supplier prices change.
+The **trade‑off** is that a two‑color, minimalist design reduces the cost of printing on merch items, but it also makes the pin less eye‑catching in a crowded feed. If I add a third accent color or a decorative element, the visual appeal improves, yet the per‑item production price rises by roughly 15 % due to the extra ink layer. I balance this by keeping the design clean and relying on the strong, short copy to drive clicks.
 
-## Step 3: The Airtable Automation
+## Final Checklist Before Publishing
 
-In Airtable, I have a "Quotes" table. When a Typeform submission comes in via Zapier, it creates a new row with the client's choices. Then a formula field does the lookup into the cost matrix and calculates:
+- ☐ Canvas size 1080 × 1080 px, 300 DPI  
+- ☐ Text legible at 236 × 236 px thumbnail size  
+- ☐ Two‑color palette applied consistently  
+- ☐ Exported PNG with transparent background  
+- ☐ Tested on a private Pinterest board for readability  
 
-1. Blank cost at the right quantity tier
-2. Decoration cost (setup + per-unit, multiplied by locations)
-3. Freight
-4. My markup (I use 40% on cost, which covers overhead and a margin I'm comfortable with)
-5. Total quote
-6. Per-unit price (total divided by quantity, which clients always ask for)
-
-The quote generates automatically. No manual calculation. No spreadsheet errors.
-
-## Step 4: The Follow-Up That Actually Closes Deals
-
-Here's where most automated quote systems stop — and where I think the real leverage is.
-
-When the quote generates, a second Zapier action fires: it creates a Stripe Payment Link for the deposit (I charge 50% upfront) and sends the client an email with:
-
-- A clean PDF of the quote (Airtable's page designer)
-- The Stripe link
-- A 7-day validity window
-- A one-line note: "Reply with any questions or reply 'approved' and I'll move it to production."
-
-That "approved" keyword triggers another Zapier automation that creates a production task in my project tracker and notifies my supplier rep.
-
-## What Actually Happened
-
-Before automation, my close rate was about 35% and my average quote turnaround was 2 business days. After:
-
-- Close rate: 52%
-- Quote turnaround: under 10 minutes (most of that is the client filling out the form)
-- Time spent quoting per week: from ~8 hours to under 1
-
-The close rate improvement surprised me. I think it's because clients got a price while they were still in "buying mode" instead of waiting 48 hours and losing momentum.
-
-## The Honest Limitation
-
-The system breaks down on edge cases. If a client wants a custom color match, a specialty fabric, or a decoration method I don't have in the matrix (say, puff print or chenille patches), the automated quote is wrong or incomplete. I have a manual override — an "advanced quote" flag that routes to me instead of auto-calculating.
-
-About 15% of requests hit this path. Those still take the old 45 minutes. But I'd rather spend that time on the complex, higher-margin orders than on the standard ones.
-
-## One Thing I'd Do Differently
-
-I initially set my markup at 50%. Too high. I was losing price-sensitive clients who were comparing me to big print shops. 40% turned out to be the sweet spot — competitive enough to win, high enough to cover the inevitable reprints and mistakes (which happen on roughly 1 in 30 orders).
-
-If you're building something similar, start with your real cost floor, add your overhead, then test markup in 5% increments. Don't guess. Your suppliers' price breaks and your actual freight costs will surprise you.
-
----
-
-*Questions about the setup? I've documented the Airtable schema and Typeform logic in a template — reach out and I'll share it.*
+With these concrete steps, the “Earn While You Sleep” automation merch quote is ready to generate clicks, conversions, and profit across any future publishing window.
