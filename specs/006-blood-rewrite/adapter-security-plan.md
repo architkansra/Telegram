@@ -18,6 +18,7 @@ This plan does not claim that the live project has been completely rewritten in 
 |---|---|---|
 | Telegram commands, approvals, and message routes | `lib.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
 | Research, AI, account watch, trends, prospects, and suggestions | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood`, `suggestion.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, `suggestion_manager.py`, provider/link network calls |
+| Error and link monitoring | `errorbox.blood` | `errorbox.py`, ledger writes, link verification, and Telegram lane delivery |
 | Audit and manager oversight | `auditor.blood`, `audit_manager.blood` | `auditor.py`, `audit_manager.py`, report/error-ledger reads and error recording |
 | State, synchronization, reminders, and settings | `state.blood`, `state_queue.blood`, `state_persistence.blood`, `state_guard.blood`, `reminder.blood`, `settings.blood` helpers | `state_store.py`, `reminder.py`, `settings.py`, full `state_guard.py` JSON/Git sync |
 | Publishing and live manager | `publishing.blood`, `manager.blood`, `live_manager.blood` | `executors.py`, `live_manager.py`, and platform API clients |
