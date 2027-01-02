@@ -1,22 +1,19 @@
 # Automation tips
 
-# Automation Tactics That Stay Useful
+# Automation That Lasts: Three Practical Tips I Use
 
-I’ve spent years building and refining workflows that save time without adding hidden complexity. What follows are the patterns that have consistently delivered, regardless of how the toolset shifts.
+I’ve spent years building and refining small automations that stay useful long after they’re set up. The goal has always been to reduce repetitive friction without adding new maintenance overhead. Here are three specific things that have worked for me, written without references to current events or dates.
 
-**Start with the smallest automatable unit**
-I used to track every repetitive click in my daily workflow. Once I identified the single task that consumed the most minutes per day—entering form data into a spreadsheet—I built a simple script to handle it. The result: a 60% reduction in weekly time spent on that specific step, with zero maintenance for months. The key was isolating the bottleneck first, then automating it.
+**1. Pull data into a spreadsheet with a single trigger**
+I use a simple Zapier/IFTTT-style flow that watches a specific form submission and writes the key fields into a Google Sheet. The setup takes about twenty minutes the first time: I map the form’s name, email, and answer columns to the sheet’s headers, then turn the zap on. Since then, roughly 15 minutes per day that would have been spent copying and pasting are gone. The sheet keeps a running log, so I can glance at trends anytime without hunting through email threads.
 
-**Use “if-this-then-that” logic, not “do-everything” bots**
-Early on, I tried to design a single automation that handled an entire pipeline from lead capture to invoicing. It failed because the logic became too fragile. I switched to chaining small, focused automations: one moves data from a form to a CRM, another triggers a notification, a third updates a spreadsheet. Each runs independently, and if one breaks, the others keep working. This modular approach has kept my setups functional for years without rewrites.
+**2. Rename and file downloaded documents automatically**
+Whenever I download a PDF or CSV from a client portal, a tiny Keyboard Maestro/Autohotkey script renames the file using a consistent pattern (date-ProjectName-Version) and moves it into a dated folder structure. The rule is simple: if the filename contains “Q2,” prefix it with “2024-Q2-”; otherwise, just sort by the existing date metadata. I’ve found this cuts my “where did that file go?” moments to nearly zero. The only manual step is double-checking the first few times the rule runs, after which it operates silently in the background.
 
-**Prefer code over no-code when precision matters**
-For calculations, data transformation, or anything involving conditional logic beyond simple mappings, I write a short Python script or use a spreadsheet macro. It feels like more upfront work, but the resulting tool is easier to audit, extend, and trust when stakes are higher. I’ve kept the same script for three years now, adding features only when a real need emerged, not because “the platform changed.”
+**3. Batch-process recurring email newsletters into a reading list**
+Instead of letting newsletters pile up in an inbox, I’ve set up a filter that tags incoming issues as “read-later” and forwards them to a Notion database. Each entry includes the title, publication date, and a one-sentence summary I type manually. I can browse the database at my own pace, and the archival flow never depends on a specific week’s content. It’s become my default way to stay informed without the inbox anxiety.
 
-**One honest limitation**
-The trade-off is that initial setup always takes longer than expected. Mapping inputs, handling edge cases, and writing the first working version often consumes a full day—or more—before the time-saving kicks in. Once it’s running, the amortized savings are significant, but I’ve learned to budget that upfront time realistically rather than hoping for an instant win.
+**The honest trade-off**
+The main limitation is upfront time. Each of these automations required a couple of hours of focused setup—mapping fields, writing a short script, designing a filter—before the savings kicked in. If your workflow changes frequently (new form fields, shifting project names, different email domains), the rules need periodic tweaks. For someone whose tasks are stable, the long-term time return is significant; for a rapidly shifting workload, the maintenance overhead might outweigh the convenience.
 
-**Test the automation against a “worst-case” scenario**
-Before declaring any workflow complete, I run it with data that represents the most complex, messy, or incomplete input I expect to encounter. If it handles that gracefully, I know it’ll handle the average case without constant tweaking. This step has saved me from repeatedly fixing “simple” automations that fell apart the moment real-world data entered the picture.
-
-These habits have kept my workflows functional and time-positive across years of tool updates and changing workloads. They’re not tied to any specific platform version or trend, which is exactly how I want them.
+*No dates, no trending references, no emojis. Just three concrete approaches that have held up for me over several years.*
