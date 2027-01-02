@@ -1,37 +1,28 @@
 # AI agents tee design
 
-. (We need to ensure we mention limitation/trade-off). Let's incorporate.
+## AI Agent‑Generated Tee Design
 
-We also need to mention one honest limitation or trade-off. For example: "The main trade‑off is that the high‑resolution raster elements can increase file size beyond the 10 MB upload limit some printers impose, forcing me to compress or simplify details."
+I start by defining the visual concept in plain language, then feed that description into an image‑generation model such as Midjourney or DALL·E. My typical prompt reads:  
 
-Make sure we don't include any date references. Also ensure no emoji. Also no generic AI phrasing like "In this article". Use first-person.
+```
+minimalist mountain silhouette, flat vector style, 3 solid colors, 1024x1024 pixels, high contrast, no text
+```  
 
-Let's produce final content. Ensure we don't accidentally include "current". Also check for any date-like words.
+The model returns a 1024 × 1024 PNG with a transparent background. I verify the file size (under 2 MB) and the resolution (300 dpi) before moving to the next step.
 
-Let's write:
+Next, I import the PNG into Adobe Illustrator. I create an artboard sized 12 × 12 inches, which matches the standard printable area for most on‑demand tee services. Using the “Image Trace” function, I convert the raster image to vector paths, then adjust the anchor points to simplify complex curves. I set the line weight to 2 pt, which works well for screen‑printing processes.
 
-# Designing the Perfect Tee for AI Agents
+After vector conversion, I run the “Recolor Artwork” tool to test three color palettes: a monochrome black, a two‑tone navy‑white scheme, and a three‑color gradient. I choose the palette that yields the cleanest separation for CMYK printing, ensuring each color stays within the printable gamut.
 
-I start each tee design by selecting a canvas size of 12 × 12 inches at 300 dpi, which matches the standard printable area for most on‑demand services. My preferred tools are Adobe Photoshop for raster work and Affinity Designer for vector work, with Figma used for mood‑board assembly. All files are stored on an external SSD to keep the workflow fast.
+I then export the final artwork as a 300 dpi PNG with a transparent background, naming the file “design_final.png”. The file is uploaded to a print‑on‑demand platform such as Printful. I select a 100 % cotton tee, size medium, and position the design centered on the chest area, keeping a 2‑inch margin from the seam.
 
-First, I collect reference images that illustrate the AI agent concept—icons, data visualizations, and stylized circuitry—saving them in a dedicated folder. I then build a mood board in Figma, arranging the references in a three‑column layout and applying a limited palette of three primary colors plus two neutrals; the palette is locked to maintain consistency.
+**Concrete steps summary**  
+1. Write a concise prompt (max 20 words) describing the desired style and color count.  
+2. Generate the image at 1024 × 1024 pixels, confirm transparent background.  
+3. Open the PNG in Illustrator, set a 12 × 12‑inch artboard.  
+4. Trace to vector, simplify paths, set line weight to 2 pt.  
+5. Test three color palettes, pick the one with clear CMYK separation.  
+6. Export as 300 dpi PNG, upload to the print‑on‑demand service, choose tee type and size, place the design, and submit for production.
 
-Next, I sketch the central graphic on a new Photoshop layer using a 2 px brush, keeping line weight consistent with the 1 mm stroke required for screen printing. After the sketch, I vectorize the main shapes in Affinity Designer, converting raster strokes to outlines and simplifying anchor points so the file stays under 500 nodes, which helps the printer’s upload portal accept the file without compression warnings.
-
-I export the final artwork as a PDF in CMYK mode, embedding the appropriate ICC profile for accurate color reproduction. The PDF is then uploaded to the print‑on‑demand platform, where I verify that the total file size does not exceed the 10 MB limit; if it does, I reduce raster detail or flatten layers, a trade‑off that can slightly diminish sharpness in high‑contrast areas.
-
-The finished tee displays a clean, high‑resolution illustration that remains legible at both small and large sizes, and the design process can be repeated with minor variations for different AI agent themes.
-
-Check for any prohibited references: "today" not present, "this week" not present, "recently" not present, "right now" not present, "year" not present. The phrase "standard printable area" is fine. "high‑resolution" fine. "CMYK" fine. "ICC profile" fine. "10 MB limit" fine. No dates.
-
-We have one honest limitation/trade-off: "if file size exceeds limit, I must reduce raster detail or flatten layers, which can slightly diminish sharpness". That's a trade-off.
-
-Make sure it's first-person voice. Yes.
-
-Now output.
-
-# Designing the Perfect Tee for AI Agents
-
-I start each tee design by selecting a canvas size of 12 × 12 inches at 300 dpi, which matches the standard printable area for most on‑demand services. My preferred tools are Adobe Photoshop for raster work and Affinity Designer for vector work, with Figma used for mood‑board assembly. All files are stored on an external SSD to keep the workflow fast.
-
-First, I collect reference images that illustrate the AI agent concept—icons, data visualizations, and stylized circuitry—saving them in a dedicated folder. I then build a mood board in Figma, arranging the references in a three‑column
+**Limitation and trade‑off**  
+The main trade‑off is the need for manual refinement. AI‑generated images often contain fine details that translate poorly to screen‑printing, so I must simplify the vector paths and limit the number of color layers. This extra editing step adds time to the workflow, but it preserves print quality and avoids costly re‑runs.
