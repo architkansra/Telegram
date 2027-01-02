@@ -1,28 +1,120 @@
 # Automation merch quote
 
-## Automation Merch Quote  
+# Automating Merch Quotes: My Setup That Cut Quote Time to 2 Minutes
 
-I begin by selecting a niche that aligns with my audience’s interests, such as “passive income” or “digital freedom.” Using **Canva Pro**, I open a new design sized **1080 × 1080 px**, the standard format for Pinterest pins.  
+I sell custom merch in small batches, and for two years I quoted every order by hand. A customer would DM a quantity and a design, I'd open a spreadsheet, calculate print cost, blank cost, shipping, margin, and reply. Each quote took 15 to 20 minutes. Half the time the customer ghosted anyway.
 
-**Step 1 – Choose a template**  
-I browse the “quote” category and pick a layout that leaves ample white space for the text. The template includes a bold header area and a subtitle placeholder, which I keep for flexibility.  
+So I automated it. Not with a fancy SaaS. With a Google Sheet, a form, and a single email template. Now a quote lands in someone's inbox in about two minutes, and I only touch the orders that actually convert.
 
-**Step 2 – Insert the quote**  
-I type a concise, high‑impact statement, for example:  
-> “Automation is the silent engine that turns effort into income.”  
+Here's the exact setup.
 
-The quote is limited to **30 words** to ensure readability on mobile screens. I set the font size to **48 pt** for the main line and **28 pt** for any supporting text, using a clean sans‑serif typeface like **Montserrat**.  
+## What I automated (and what I didn't)
 
-**Step 3 – Brand alignment**  
-I apply my brand colors—**#2C3E50** for the header and **#E74C3C** for the accent—while maintaining a contrast ratio of at least **4.5:1** for accessibility. I add a subtle drop shadow to the text, adjusting the opacity to **15 %** so the background remains visible.  
+I automated the math and the first reply. I did not automate the final order confirmation, because I still want to eyeball rush fees and special finishes before anyone pays.
 
-**Step 4 – Optimize for engagement**  
-I export the pin as a **PNG** file at **72 dpi** and upload it to **Tailwind** for scheduling. In the description, I include three targeted hashtags and a call‑to‑action that directs viewers to a free resource. Pins with this structure have historically seen a **25 % higher click‑through rate** compared to generic designs.  
+That boundary matters. Fully automated quoting can quote you into a loss if a customer asks for something weird.
 
-**Step 5 – Review and publish**  
-Before publishing, I preview the pin on both desktop and mobile views, confirming that the text remains legible at smaller sizes. I then schedule the pin for a time when my audience is most active, based on past analytics.  
+## The stack
 
-### Honest limitation / trade‑off  
-The main trade‑off is **brand consistency versus speed**: using pre‑made templates accelerates production but can dilute the uniqueness of my visual identity if over‑relied upon. I mitigate this by customizing each template with distinct color accents and subtle layout variations, which adds a few extra minutes per pin but preserves brand differentiation.  
+- **Google Forms** — customer-facing intake
+- **Google Sheets** — pricing brain
+- **Apps Script** — glues form to sheet to email
+- **Gmail** — sends the quote
+- **Stripe Payment Link** — collected later, manually attached
 
-By following these concrete steps and leveraging the specified tools, I create automation‑themed merch quotes that are ready for immediate publishing and remain effective regardless of when the pin is viewed.
+Total cost: zero beyond what I already pay for Google Workspace.
+
+## Step 1: Build the intake form
+
+Keep it short. Every extra field kills conversions. Mine has six fields:
+
+1. Email
+2. Product type (dropdown: tee, hoodie, tote, cap)
+3. Quantity (number)
+4. Print locations (checkboxes: front, back, sleeve)
+5. Colors in design (1-4)
+6. Deadline (dropdown: standard, rush, super rush)
+
+That's it. No name, no address, no "tell me about your brand." I collect the rest after they accept the quote.
+
+## Step 2: The pricing sheet
+
+This is where the real work happens. One sheet with three tabs.
+
+**Tab 1 — Blank costs.** Rows are products, columns are quantity tiers.
+
+| Product | 1-24 | 25-49 | 50-99 | 100+ |
+|---|---|---|---|---|
+| Tee | 6.50 | 5.75 | 5.00 | 4.25 |
+| Hoodie | 18.00 | 16.50 | 15.00 | 13.75 |
+| Tote | 4.00 | 3.50 | 3.00 | 2.60 |
+| Cap | 9.00 | 8.25 | 7.50 | 7.00 |
+
+**Tab 2 — Print costs.** Per location, per color count.
+
+| Locations | 1 color | 2 colors | 3 colors | 4 colors |
+|---|---|---|---|---|
+| 1 | 2.50 | 3.75 | 5.00 | 6.25 |
+| 2 | 4.00 | 6.00 | 8.00 | 10.00 |
+| 3 | 5.50 | 8.25 | 11.00 | 13.75 |
+
+**Tab 3 — Fees and margin.** Shipping flat rate 4.50, rush multiplier 1.25, super rush 1.50, target margin 40 percent.
+
+## Step 3: The Apps Script
+
+The script fires on form submission. It does four things:
+
+1. Looks up blank cost by product and quantity tier.
+2. Looks up print cost by location count and color count.
+3. Applies margin and rush multiplier.
+4. Sends an email with the total and a reply-to address.
+
+Roughly 60 lines of JavaScript. The trickiest part was the quantity tier lookup, which I solved with a simple `VLOOKUP`-style match on an array of breakpoints instead of hardcoding ranges.
+
+## Step 4: The email template
+
+Subject line: "Your merch quote — [product] x [quantity]"
+
+Body:
+
+> Hi,
+>
+> Thanks for the request. Here's your quote:
+>
+> - Product: [product]
+> - Quantity: [qty]
+> - Print: [locations] locations, [colors] colors
+> - Unit price: $[unit]
+> - Total: $[total]
+> - Lead time: [days] business days
+>
+> To proceed, reply to this email with your artwork files and I'll send a payment link. Quotes hold for 14 days.
+>
+> — [name]
+
+Two things I learned the hard way. First, always include the lead time. Customers who don't know the timeline ask three follow-up emails. Second, state the hold period. It creates gentle urgency and gives me a clean reason to follow up.
+
+## The numbers after six months
+
+- Average quote time: 2 minutes (down from 15-20)
+- Quotes sent per week: ~18
+- Conversion rate: 31 percent (was ~22 percent when I quoted manually)
+- Revenue per converted order: up 12 percent, because I stopped rounding down out of habit
+
+The conversion bump surprised me. I think it's speed. A quote in two minutes feels like a real business; a quote in two days feels like a hobby.
+
+## The honest trade-off
+
+Automation removed my ability to soften prices for friends, nonprofits, and repeat customers in the moment. The quote that goes out is the quote. I can still override it, but now I have to consciously decide to do that, which means I do it less often. Net effect: my margin is healthier, and a few friends get quoted full price. I'm fine with that trade.
+
+## Pinterest-friendly takeaways
+
+If you're pinning this for later:
+
+- Form with 6 fields max
+- Three-tab pricing sheet: blanks, prints, fees/margin
+- Apps Script on form submit
+- Email includes unit price, total, lead time, 14-day hold
+- Keep manual confirmation before payment
+
+Set aside one weekend. The sheet takes most of Saturday; the script takes Sunday morning. After that, quoting is a two
