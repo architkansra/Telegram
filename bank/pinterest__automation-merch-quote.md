@@ -1,35 +1,61 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Pins for Pinterest
+# How I Build Automated Quote Merch Designs for Pinterest Pins Without Looking Generic
 
-I run a print-on-demand shop that sells quote-based apparel, and most of my traffic comes from Pinterest design pins. Instead of designing each pin by hand, I built a repeatable system that turns a single quote into a batch of scheduled pins across multiple boards. Here is exactly how I do it, with the tools and numbers I use.
+I treat “automation merch quote” as a system, not a shortcut: a repeatable way to turn quote ideas into Pinterest pins, product mockups, and print-on-demand listings while keeping the work specific enough that people actually stop scrolling. The money is not in dumping 500 identical shirts onto a marketplace. It is in building a tight pipeline: clean quote sourcing, modular templates, disciplined variations, and pins that match search intent.
 
-## 1. Build a quote spreadsheet first
+Here is the workflow I use when I want quote merch to feel designed instead of auto-generated.
 
-I keep a simple spreadsheet with three columns: quote text, author, and niche. Right now I track about 120 quotes across categories like fitness, stoicism, nursing, and dog ownership. I never design a pin without a quote already approved in that sheet. This prevents me from staring at a blank canvas wondering what to write.
+## Start with the quote source, because this decides everything
 
-## 2. Design one master template in Canva
+The safest automation-friendly quote pool is:
 
-I use Canva Pro and create one master template sized at 1000 x 1500 pixels, which is the standard vertical Pinterest pin ratio. I set up two text boxes: one for the quote in a bold serif font, and one for the attribution in a smaller sans-serif font. I leave a clean margin at the bottom where I later add a small product mockup.
+- Public-domain authors and texts: Marcus Aurelius, Seneca, Emerson, Austen, Thoreau, Shakespeare, the Bible, older speeches, and classic proverbs.
+- Original quotes you write yourself: short aphorisms, studio slogans, niche mantras, team sayings.
+- Licensed or properly attributed material from sources that explicitly allow commercial use.
+- Generic phrases that are not ownable: “calm mind,” “small steps,” “made to wander,” “stay curious.”
 
-I duplicate that master file 20 times and plug in 20 different quotes from my spreadsheet. Changing only the text and the background color takes me about 45 minutes for a full batch of 20 pins.
+I avoid modern song lyrics, movie lines, brand slogans, sports team mottos, and “inspirational” quotes misattributed to famous people. Attribution errors are common in automated quote feeds, and they make the whole brand look sloppy. A quote is not safer just because it is floating around Pinterest. If I cannot verify it, I do not use it.
 
-## 3. Connect the design to a product
+My default rule: if the quote is famous but I cannot trace it to a public-domain source or a reliable original-publication record, I rewrite the idea in my own words and do not attach a name to it.
 
-For each quote, I pair it with a matching product in my print-on-demand catalog. If the quote is about running, I use a lightweight tee mockup. If it is about coffee, I use a mug. I export the pin as a PNG and upload the design to my print-on-demand provider.
+## The product formats I automate first
 
-My pricing rule is simple: I take the base cost of the item, add $10 for profit, and set that as the retail price. For example, if a t-shirt base cost is $18, I list it at $28. After platform fees and shipping, my actual take-home is usually between $6 and $9 per sale.
+Quote merch works best when the design is legible at thumbnail size. I usually build around these formats:
 
-## 4. Schedule pins in batches
+- T-shirts: bold centered quote, minimal ornament, high contrast.
+- Mugs: shorter phrase, larger type, 11 oz and 15 oz mockups.
+- Posters: longer quote, generous margins, matte-paper look.
+- Stickers: 2 to 4 words, thick outline, die-cut friendly.
+- Tote bags: one strong line plus a small icon or border.
+- Sweatshirts: oversized type, muted palette, left-chest or back print.
 
-I upload the finished pins to Pinterest using the native scheduler. I schedule three pins per day to five different boards. Each board is niche-specific, so a stoic quote goes to a philosophy board, not a general humor board.
+For Pinterest, I design pins at 1000 x 1500 pixels, which keeps the common 2:3 vertical ratio. For product listings, I keep the print file separate from the pin file. The pin sells the click; the print file has to survive production.
 
-I write titles like "Minimalist Stoic Quote T-Shirt" and descriptions that include two or three keyword phrases someone might actually search, such as "daily stoic reminder" or "minimalist workout apparel." I do not stuff keywords; I write one or two sentences that sound like a human describing the product.
+## My automation stack
 
-## 5. Track what repeats
+A practical stack looks like this:
 
-I check my Pinterest analytics once a month and look at outbound clicks and saves. If a quote style gets saved repeatedly, I make five more variations of that same style with new quotes. If a board gets zero clicks after 60 days, I stop pinning to it and move those designs to a better-performing board.
+- Google Sheets or Airtable: quote bank, niche, product type, source, status, pin URL, listing URL.
+- Figma, Canva, or Photoshop: master templates with locked typography and swappable text layers.
+- Python with Pillow or ImageMagick: batch generation when I need hundreds of variations.
+- Printify, Printful, or similar print-on-demand tools: fulfillment and mockups.
+- Etsy, Redbubble, Society6, or a Shopify storefront: selling channel, depending on niche and control needs.
+- Pinterest: pin creation, boards, and search-facing descriptions.
 
-## The honest limitation
+I keep the spreadsheet columns boring on purpose: quote, author if verified, product, template, palette, font pair, board, keyword phrase, mockup style, status. Boring data makes automation reliable.
 
-This system is not passive from day one. Pinterest can take weeks or months to surface a new pin, and print-on-demand margins are thin. You will spend upfront time designing templates and writing descriptions before you see consistent sales, and a single underperforming niche can waste an entire batch of 20 pins.
+## The template system that keeps designs from looking cloned
+
+I build three template families before I automate anything:
+
+1. **Type-only classic**  
+   Big serif or condensed sans, one line broken over two or three rows, thin rule above and below, tiny attribution only when verified.
+
+2. **Badge emblem**  
+   Quote wrapped around a circle, mountain, sun, coffee cup, leaf, dumbbell, book, or wave. Good for outdoors, fitness, reading, coffee, and travel niches.
+
+3. **Editorial poster**  
+   Oversized pull-quote layout with off-white background, black ink, one accent color, and a lot of breathing room.
+
+For each family, I create 3 palettes and 2 font pairings. That gives me 18 controlled combinations before I
