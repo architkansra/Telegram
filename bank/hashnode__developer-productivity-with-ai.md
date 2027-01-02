@@ -1,61 +1,72 @@
 # Developer productivity with AI
 
-# How I Actually Use AI to Ship Code Faster (Without Losing Understanding)
+# I Cut My Feature Cycle in Half With AI — Here's the Exact Workflow
 
-I've been writing production software for about eight years, and for the last two I've used AI tools daily. My commit frequency hasn't changed. What changed is where my time goes — less boilerplate, more design decisions. That's the real productivity gain, and it took me a while to see it.
+My PR review queue used to sit at twelve open items most of the time. It now sits at three. Nothing about my job changed except where I spend my attention, and that shift came from treating AI like a very fast junior developer instead of a magic autocomplete.
 
-Here's what my actual workflow looks like, the tools I use, what I stopped doing, and the one trade-off I've accepted.
+This is the workflow I actually use, with the numbers, the tools, and the one place it still bites me.
 
-## The 40-Minute Rule I Set for Myself
+## What I Offload (and What I Never Do)
 
-Before any AI tool touches a task, I estimate it. If I think it'll take under forty minutes, I write it by hand. Above that, I reach for AI first.
+I do not ask AI to design systems. I ask it to do the parts of coding that are expensive in keystrokes but cheap in judgment.
 
-The reason: small tasks are where you build context. Hand-writing a 30-line utility function keeps my mental model of the codebase current. Handing that to an AI saves five minutes but costs me familiarity that I'll need later when debugging something bigger.
+The offload list:
 
-Above forty minutes, the calculus flips. A database migration script, a test suite for a new endpoint, refactoring a module from callbacks to async/await — these are high-volume, low-creativity tasks where AI excels and my brain adds less value.
+- Boilerplate: request/response DTOs, migration files, CRUD endpoints with no business logic.
+- Test scaffolding: given a function signature, generate the test cases I name, then I fill in assertions.
+- Refactors with a clear mechanical rule: "rename `userId` to `accountId` across this module" or "convert these callbacks to async/await."
+- Docstrings and inline comments after the code is written and reviewed by me.
 
-## My Actual Tool Stack
+What I never delegate: anything touching money, auth, or data deletion. I also never let AI choose a library or a database schema. Those decisions have blast radius I am not willing to outsource.
 
-I use three tools, each for a different job:
+The rule I follow is simple: if I cannot verify the output in under two minutes, I write it by hand.
 
-**GitHub Copilot in VS Code** — inline completions. I keep it on for TypeScript and Python, off for Rust (the completions are unreliable enough to be distracting). My acceptance rate is around 35%. The key metric isn't acceptance rate though — it's how often I accept *and then modify*. That number is about 60%. The AI gives me a scaffold; I reshape it.
+## The Tool Stack
 
-**Cursor for multi-file edits** — when I need to rename a concept across twelve files or extract a shared module, I use Cursor's composer. I write a precise prompt: "Extract the validation logic in `services/users.ts` and `services/orders.ts` into a new module `lib/validation.ts`, preserving all existing tests." Vague prompts produce vague diffs. Specific prompts produce reviewable diffs.
+I use three tools, each with a specific job.
 
-**Claude for architecture and debugging** — I paste the failing test, the relevant source, and my hypothesis. I ask it to find the flaw in my reasoning, not to fix the bug. This distinction matters. If I ask "fix this," I get a patch I don't understand. If I ask "where is my assumption wrong," I get a pointer I can verify.
+- **Cursor** (with Claude Sonnet as the model) for in-editor generation and refactors. I use the chat panel, not inline tab completion, because I want to read the diff before accepting.
+- **Claude** in a browser tab for architecture questions and for reviewing code I paste. I treat it as a second pair of eyes, not an authority.
+- **GitHub Copilot** only for test data generation — fake names, seeded arrays, sample JSON. Nothing else.
 
-## The Workflow That Actually Saves Time
+I tried using one tool for everything. It was slower. Splitting by job matters because each tool has a different failure mode, and I want to know which failure mode I am debugging when something looks wrong.
 
-For a typical feature — say, adding a new API endpoint with validation, persistence, and tests — here's my sequence:
+## The Workflow, Step by Step
 
-1. **Write the interface first, by hand.** Function signatures, types, the shape of the response. This is design work. AI is bad at design because it doesn't know my system's constraints.
+Here is the cycle for a typical feature, with timings from my last month of work.
 
-2. **Ask AI to implement the happy path.** I give it the interface and say "implement this. No error handling yet." I get back 80% of the code in seconds.
+**1. I write the interface first.** Types, function signatures, and the public contract. No implementation. This takes 20 minutes and is the most important 20 minutes of the feature. AI cannot guess my intent; it can only fill in code that satisfies a contract I define.
 
-3. **Hand-write the error handling.** This is where bugs live. AI generates plausible-looking error handling that misses edge cases I know about because I've been burned by them before.
+**2. I prompt for the implementation in small chunks.** Not "build this feature." Instead: "Implement `calculateProration(startDate, endDate, price)` using the types above. Handle partial months by day count." I paste the relevant types. I get back 30-50 lines. I read every line before accepting.
 
-4. **Ask AI to write tests.** I review them ruthlessly. AI tests tend to test implementation, not behavior. I rewrite about half.
+**3. I run the tests immediately.** If there are no tests yet, I write one failing test first, then generate the implementation. The test is the spec. AI passes tests more reliably than it passes my unstated assumptions.
 
-5. **Run everything.** Fix what breaks. This step hasn't changed.
+**4. I review the diff like a junior's PR.** I check for: hallucinated imports, off-by-one errors in loops, wrong variable shadowing, and any call to a function that does not exist. Cursor makes this easy because the diff is inline and I accept hunk by hunk, not whole files.
 
-Total time for a medium feature: roughly 90 minutes. Previously: about 3 hours. The 90 minutes I spend now is higher-quality time — more of it is decision-making, less is typing.
+**5. I ask for a second opinion on edge cases.** I paste the final function into Claude and ask: "What inputs would break this?" It usually finds two or three. I add tests for those.
 
-## What I Stopped Doing
+Timings: a feature that took me four hours now takes ninety minutes. The saving is not in typing speed. It is in not getting stuck on the boring 60% and having energy left for the 40% that actually needs my brain.
 
-I stopped asking AI to write commit messages. They're always too verbose and miss the "why." I stopped asking it to review my PRs — it catches style issues but misses logic bugs. I stopped using it for anything involving security-sensitive code (auth, token handling, crypto). The risk/reward isn't worth it, and I don't trust my own review of AI-generated security code enough.
+## The Honest Limitation
 
-## The Honest Trade-Off
+AI is confidently wrong about APIs. It will invent a method like `Array.prototype.groupBy` that does not exist, or call a library function with parameters that were renamed two versions ago. The code looks right. It compiles only because I have not run it yet.
 
-Here's the limitation I live with: **I'm slower at code I haven't written.**
+My mitigation is mechanical: I never merge AI-generated code that I have not executed, and I never trust an import statement I did not verify. This costs me maybe five minutes per feature. It has caught roughly one real bug every two weeks, which is enough to keep me paranoid.
 
-When I hand-write a module, I build a mental model. I know where the sharp edges are. When AI writes it, I review it, I test it, it passes — but six weeks later when a bug surfaces, I'm starting from scratch. I don't have the implicit knowledge of *why* that code is shaped that way.
+The deeper trade-off: I am faster now, but I am also more dependent on a tool I do not control. If the model changes or the pricing doubles, my workflow degrades. I keep my hand-coding skills sharp by doing one feature per sprint entirely by hand. It keeps me honest about what I actually understand versus what I have been delegating.
 
-My mitigation: I require myself to explain any AI-generated module in a comment block at the top before I merge it. If I can't explain it in three sentences, I rewrite it. This costs time. It's the trade-off I've accepted.
+## What I Measure
 
-The productivity gain is real. The understanding cost is real. Pretending otherwise is how you end up with a codebase nobody — including you — can debug.
+I track three numbers in a simple spreadsheet:
 
-## The One Metric I Track
+- Cycle time from branch creation to merge (target: under two hours for small features).
+- Number of review comments I receive (target: fewer than five; AI code tends to be verbose and attracts nitpicks).
+- Bugs found in production per feature (target: zero; currently one in the last twenty features).
 
-I measure one thing: time from "start feature branch" to "PR ready for review." Before AI: average 4.2 hours. After: 1.8 hours. That's the number I believe in. Everything else — lines of code, acceptance rates, prompt counts — is vanity.
+If cycle time drops but bug count rises, I slow down. Speed without correctness is just faster failure.
 
-If your number isn't moving, your AI usage is probably cargo-culting. You're accepting suggestions you don't understand to feel fast. Slow down, write more by hand, and the real gains show up.
+## The Takeaway
+
+AI did not make me a better programmer. It made me a faster typist with better stamina. The judgment — what to build, how to structure it, what to test — is still mine, and it is the part that matters. The tool is only as good as the contract I hand it. Write the contract first, verify everything after, and keep one hand on the wheel at all times.
+
+If you try this, start with the boring
