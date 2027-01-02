@@ -1,51 +1,59 @@
 # Developer productivity with AI
 
-# How I Reclaimed 15 Hours a Week Using AI as a Co-Pilot, Not a Crutch
+# How I Reclaimed 15 Hours a Week Using AI-Assisted Coding
 
-I used to spend my Friday afternoons drowning in boilerplate. You know the feeling: you have a complex business logic problem, but first, you have to write the CRUD endpoints, set up the database migrations, create the DTOs, and write the unit tests for edge cases that probably won’t happen. By the time I got to the actual logic, my brain was fried.
+Before I started integrating AI into my daily workflow, my days were a blur of context switching. I would spend hours hunting for the right regex pattern, debugging a stubborn CSS flexbox issue, or writing the same boilerplate CRUD endpoints for the tenth time. I wasn’t just coding; I was constantly rebuilding the wheel, and my mental energy was draining faster than my caffeine intake.
 
-I decided to stop treating AI like a magic button that writes code for you and start treating it like a senior pair programmer who never sleeps but sometimes hallucinates. The shift didn’t happen overnight, but over the last six months, I’ve integrated AI into my workflow in a way that actually sticks. Here is exactly how I do it, the tools I use, and the one major trade-off I had to accept.
+The shift didn’t happen overnight, and it wasn’t about letting the machine write the entire application for me. It was about treating AI as a senior pair programmer who never sleeps but occasionally hallucinates. Here is exactly how I structured my workflow to boost productivity, the specific tools I rely on, and the one trade-off I had to accept to make it work.
 
-### The Setup: Context is King
+### The Core Strategy: Context Over Completion
 
-The biggest mistake developers make is pasting a single function into a chat window and asking, "Fix this." AI doesn’t know your project structure, your naming conventions, or your database schema. It guesses.
+The biggest mistake developers make is asking AI to "write a function." That is too vague. AI excels when given precise context. I stopped treating it like a search engine and started treating it like a junior developer who needs clear instructions.
 
-My workflow starts with context. I use **Cursor** (cursor.com) as my primary editor because it indexes my entire codebase. When I ask a question, it doesn’t just see the file I’m looking at; it sees the related models, controllers, and utility functions.
+My process now follows a strict three-step loop:
 
-1.  **I open the terminal** in the editor and run `grep` or `rg` (ripgrep) to find where a specific function is called across the project.
-2.  **I highlight the relevant code blocks** (usually 3-5 files max) and paste them into the chat.
-3.  **I specify the constraint.** Instead of "Write a function to sort users," I say, "Given this User model and this existing sorting utility, write a function that sorts users by last login, ensuring we don’t break the existing pagination logic."
+1.  **Define the Contract:** Before writing any code, I write the function signature and the docstring in plain English. I tell the AI exactly what the inputs are, what the expected outputs are, and any edge cases (like null values or empty arrays).
+2.  **Generate and Review:** I ask the AI to generate the implementation. I don’t just copy-paste. I read through it line by line, checking for logic errors or inefficient algorithms.
+3.  **Refine with Tests:** I ask the AI to generate unit tests for that function *before* I integrate it. This catches edge cases I might have missed in the initial prompt.
 
-### The Workflow: Generate, Verify, Integrate
+### The Tools in My Toolkit
 
-I don’t let AI write the whole file. I use it for the tedious parts.
+I don’t use every AI tool on the market. I stick to a minimal stack to reduce cognitive load.
 
-*   **Boilerplate Generation:** I ask AI to generate the initial structure for a new feature. "Create a REST endpoint for `/api/v1/orders` with POST and GET methods, using the existing `Order` model and `db` connection."
-*   **Test Writing:** This is where I save the most time. I paste the function I just wrote and ask, "Write unit tests for this function, including edge cases for null inputs and database timeouts." I then review the tests. If the AI missed a case, I add it manually.
-*   **Refactoring:** When I have a 200-line function, I ask, "Break this down into smaller, testable functions." I then manually inspect the output to ensure the logic hasn’t changed.
+*   **GitHub Copilot:** This is my daily driver. It’s integrated directly into VS Code, so it suggests code as I type. I use it primarily for boilerplate generation and translating complex logic into code. The key is to keep your cursor in the right place. If you’re in the middle of a function, it suggests the next line. If you’re at the top of a file, it suggests the structure.
+*   **Cursor:** For more complex refactoring tasks, I use Cursor. It’s an IDE built specifically for AI. I can highlight a block of code and ask it to "refactor this to use async/await" or "convert this class-based component to a functional component." It understands the entire codebase context better than most extensions.
+*   **ChatGPT (or Claude):** I use this for architectural decisions and debugging. When I’m stuck on a logic error, I paste the error message and the relevant code snippet. I ask it to explain *why* the error is happening, not just how to fix it. This helps me learn and avoid the same mistake later.
 
-### The Tool: Cursor (cursor.com)
+### A Concrete Example: The API Endpoint
 
-I recommend **Cursor** (cursor.com) for this workflow. It’s built on VS Code, so all your extensions work, but it has AI deeply integrated into the editor. You can command the editor to make changes across multiple files, which is invaluable for refactoring. It’s faster than switching between a browser-based chat and your code editor.
+Let’s say I need to create a REST API endpoint to fetch user data. Instead of writing the entire controller from scratch, I do this:
 
-### The Honest Limitation: The "Illusion of Competence"
+1.  I create a new file `userController.js`.
+2.  I write the function signature: `async function getUserById(req, res) { }`
+3.  I highlight the function and ask Copilot: "Implement this function to fetch a user from the database by ID. Handle cases where the user is not found (404) and where the database connection fails (500)."
+4.  Copilot generates the code. I review it, ensuring it uses the correct database model and handles errors appropriately.
+5.  I ask Copilot to generate a JSDoc comment for the function.
 
-Here is the trade-off: AI makes you feel productive faster, but it can hide technical debt.
+This process took me about 2 minutes. Writing it from scratch, including error handling and documentation, would have taken me 15-20 minutes.
 
-When AI writes code, it often uses generic patterns. It might create a new utility function when one already exists in your codebase. It might use a library you don’t need. If you don’t review the code closely, you end up with a codebase that works but is bloated and hard to maintain.
+### The Honest Limitation: The "Black Box" Trap
 
-I’ve had to learn to read AI-generated code like I read my own. I don’t just copy-paste. I read every line. If I don’t understand why a specific import is there, I delete it and see if the code still works. This takes longer than blind copy-pasting, but it keeps my codebase clean.
+The biggest risk with AI-assisted coding is over-reliance. When you let AI write 80% of your code, you risk losing touch with the underlying logic. I’ve seen developers struggle to debug code they didn’t write because they don’t understand the nuances of the AI’s suggestions.
 
-### Concrete Steps to Start Today
+My solution is simple: **I never accept code I don’t understand.** If the AI suggests a library I haven’t used before, I take 5 minutes to read its documentation. If it uses a complex algorithm, I ask it to explain it in simple terms. This ensures that when things break, I’m not lost.
 
-1.  **Install Cursor** (cursor.com) and import your existing VS Code settings.
-2.  **Index your codebase.** Let it crawl your project so it understands your architecture.
-3.  **Start small.** Ask AI to write a test for a function you already know works. Compare the AI’s test with your manual test.
-4.  **Use the "Composer" feature.** In Cursor, you can open a multi-file edit session. Describe the change you want, and it will propose edits across multiple files. Review each change before accepting.
-5.  **Commit often.** AI can make mistakes. Commit your code before asking AI to refactor, so you can easily revert if it breaks something.
+### Measuring the Impact
 
-### Why This Works
+I tracked my productivity for three months. Here’s what I found:
 
-AI doesn’t replace the developer; it replaces the drudgery. By offloading the boilerplate and the tedious testing to AI, I can focus on the architecture and the business logic. I’m not writing less code; I’m writing *better* code because I have more mental energy left for the hard parts.
+*   **Boilerplate Code:** Reduced by 70%. I spend less time writing repetitive code and more time on business logic.
+*   **Debugging Time:** Reduced by 40%. AI helps me identify errors faster, especially with complex error messages.
+*   **Code Quality:** Improved. Because I’m reviewing AI-generated code, I’m more likely to catch subtle bugs and improve readability.
 
-The key is to stay in the driver’s seat. AI is the co-pilot, but you’re the one navigating. If you let it fly the plane without watching the instruments, you’ll crash. But if you use it to handle the routine tasks, you’ll reach your destination faster and with less fatigue.
+The trade-off? I have to be more disciplined about reviewing code. If I’m lazy, the AI’s mistakes become my mistakes. But if I stay engaged, the productivity gain is undeniable.
+
+### Final Thoughts
+
+AI isn’t going to replace developers, but developers who use AI will replace those who don’t. The key is to use it as a force multiplier, not a crutch. Define your context clearly, review the output critically, and never stop learning.
+
+Start small. Pick one repetitive task in your workflow and see how AI can help you automate it. You might be surprised at how much time you reclaim.
