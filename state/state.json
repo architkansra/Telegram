@@ -98,28 +98,14 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0c15\u0c3f\u0c02\u0c1c\u0c30\u0c3e\u0c2a\u0c41 \u0c05\u0c1a\u0c4d\u0c1a\u0c46\u0c28\u0c4d\u0c28\u0c3e\u0c2f\u0c41\u0c21\u0c41",
+    "topic": "AI mob bosses and the first kill by a robot: 2027\u2019s most troubling tech predictions - The Guardian",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "automation-tips": 1798791670.5809286,
-    "western-sydney-wanderers-fc-vs-macarthur": 1798791692.1013522,
-    "earning-online": 1798791728.9959664,
-    "how-i-built-a-40-000-month-digital-product-using-only-ai-gen": 1798791774.2352514,
-    "how-i-sold-400-dollars-in-digital-products-using-only-free-a": 1798791810.6874514,
-    "i-made-rs-42000-in-30-days-selling-ai-written-email-sequence": 1798791865.0458684,
-    "selling-ai-generated-notion-templates-to-indian-real-estate-": 1798791909.490102,
-    "who-is-selling-your-data-to-train-ai-a-pricing-guide-for-wor": 1798791963.149274,
-    "ai-reached-new-heights-last-year-here-are-4-expert-predictio": 1798792025.8432815,
-    "weekly-ai-earning-digest": 1798792057.775739,
-    "creator-tools-update": 1798792102.7229848,
-    "selling-48-hour-ai-audit-reports-to-dry-cleaners-and-laundro": 1798792138.598624,
-    "i-automated-client-onboarding-for-six-freelance-designers-us": 1798792176.834399,
-    "notion-style-templates": 1798792386.1010306,
     "novak-djokovic-six-kings-slam": 1798795380.1636105,
     "australian-cricket-team": 1798795760.7882106,
     "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233,
@@ -231,7 +217,8 @@
     "trending-tool-tinydroid-an-entire-android-emulator-in-50-mb-": 1798872425.9460027,
     "trending-tool-wet-pixels-pixel-art-solved-with-dynamic-light": 1798872492.3475535,
     "trending-tool-pocketnt-run-windows-programs-on-android-witho": 1798872589.3148549,
-    "ai-companies-face-backlash-over-mishandling-of-user-data-wsj": 1798874096.9274108
+    "ai-companies-face-backlash-over-mishandling-of-user-data-wsj": 1798874096.9274108,
+    "ai-mob-bosses-and-the-first-kill-by-a-robot-2027-s-most-trou": 1798878982.03422
   },
   "warmup": {
     "last_run": "2027-01-02 07:33",

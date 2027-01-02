@@ -1,19 +1,17 @@
 # AI tools for passive income
 
-# How I Use AI Tools to Build Semi-Passive Income Streams (and Where It Actually Breaks)
+# The AI Tool Stack I Use to Build Passive Income (And the One Catch Nobody Mentions)
 
-I run a small portfolio of digital products that earn money while I sleep, and AI is the reason the math finally works. Not because AI prints money, but because it compresses the part I used to hate: producing the first draft of everything.
+I make a few hundred dollars a month from things I built once and rarely touch. Nothing glamorous. The income comes from three small digital products, one print-on-demand shop, and a single automated newsletter. AI didn't invent any of that for me, but it cut the build time from weeks to days, which is the difference between shipping and stalling.
 
-Here's the honest version of how I do it, what tools I actually pay for, and the one limitation nobody puts in the headline.
+Here's exactly what I use and where it breaks.
 
-## The model I settled on
+## The foundation: one idea, one product
 
-My income streams are boring: a niche template pack, a short ebook, and a weekly automated newsletter. Each one has a free entry point and a paid upgrade. AI handles roughly 70% of production; I handle judgment, editing, and distribution.
+Before any tool, I pick one narrow problem. "Notion templates for freelance designers" worked. "Productivity tips" didn't. The narrower the audience, the less competition, and AI is terrible at choosing niches. It just writes.
 
-Total upfront time per stream: about 40-60 hours. Monthly maintenance: 3-5 hours. Tools cost: ~$90/month. At current revenue, the portfolio clears about $1,200/month after fees. Not life-changing, but it compounds, and the marginal cost of adding a fourth stream is far lower than the first.
+So step one is human: talk to five people in a community, find what they already pay for, then build the cheaper or faster version.
 
-## Tool stack and what each one earns its keep for
+## Tool 1: ChatGPT or Claude for the first draft, never the final
 
-- **Claude / ChatGPT** for first drafts of product copy, email sequences, and FAQ pages. I never ship raw output; I rewrite intros and conclusions myself.
-- **Midjourney** for cover art and template previews. One prompt template, varied seeds, gives me 20 assets in an afternoon.
-- **ElevenLabs** for turning the ebook into an audiobook version
+I use these for structure, not voice. My
