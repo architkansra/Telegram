@@ -1,29 +1,74 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: A Practical Playbook for Selling Outcomes, Not Prompts
 
-I have built a freelance practice centered on AI agents, and I want to share the exact workflow that lets me deliver consistent results without relying on fluctuating human bandwidth.
+The first time I sent a client an invoice for “AI-assisted delivery,” I learned a useful lesson: clients do not care how the work got done. They care whether the thing works, whether it arrived on time, and whether someone competent is accountable when it breaks. That is the whole game with freelancing around AI agents. The agent is not the product. The reliable outcome is the product.
 
-**Defining the scope**  
-My typical client request falls into three categories: content generation, data extraction, and workflow automation. I ask the client to describe the desired output in a short brief, then I translate that brief into a prompt template that is 120 tokens long. This template includes the role (e.g., “You are a concise technical writer”), the context (a list of bullet points supplied by the client), and the output format (markdown with a maximum of 300 words).  
+I treat agents as a junior operator with infinite stamina and zero judgment. It can draft, search, transform, compare, summarize, scaffold, test, and reformat. It cannot decide what matters, absorb business risk, or be trusted blindly. Once you accept that split, your freelance offer becomes much clearer: you sell discovery, scoping, supervision, verification, and delivery. The agent handles volume. You handle responsibility.
 
-**Building the agent**  
-I use LangChain as the core framework. First, I create a chain that pulls relevant documents from a local vector database built with Chroma. The vector store contains the client’s style guide and past deliverables, which the agent can query to stay on brand. Next, I attach a Python script that formats the agent’s response into a JSON payload. The script runs on a modest laptop with 16 GB RAM and a 512 GB SSD, keeping costs low.  
+## What “freelancing with AI agents” actually means
 
-**Automation and delivery**  
-Once the agent produces the JSON, I connect it to a Google Sheet via Zapier. The sheet logs each project’s ID, the prompt used, and the final word count. Zapier also triggers an email template that attaches the finished file and includes a brief summary. I have set up a filter that only sends the email when the word count is within ±5 % of the target, preventing over‑delivery that could eat into profit margins.  
+In practice, it means building small, repeatable systems around agentic workflows: multi-step AI processes that can use tools, call APIs, read files, browse approved sources, run code, update tickets, or produce drafts that a human accepts or rejects.
 
-**Pricing and workflow**  
-I charge a flat fee of $45 per hour of client‑facing work, which translates to roughly $270 for a typical 6‑hour project. My process takes about 2 hours of setup (prompt engineering, vector indexing) followed by 1–2 hours of client review and revisions. Across a typical month, I complete five projects, generating an income of about $1,350 before expenses.  
+Examples that hold up without depending on any particular model release:
 
-**Tools I rely on**  
-- **LangChain** for chaining prompts and external calls  
-- **Chroma** for local vector storage (no cloud fees)  
-- **Zapier** for automated email and spreadsheet updates  
-- **Google Docs** for collaborative editing when needed  
-- **Python 3.11** for custom scripts  
+- Turning messy client intake notes into scoped project briefs, implementation checklists, and risk lists.
+- Generating first-pass landing page copy, then rewriting it against the client’s actual positioning.
+- Reviewing a codebase for dead code, inconsistent patterns, missing tests, and risky dependencies.
+- Producing research briefs with citations, then verifying every claim before delivery.
+- Converting transcripts into structured requirements, action items, and follow-up emails.
+- Building internal automations: Slack summaries, CRM cleanup, support triage, proposal drafting, report generation.
+- QA passes on websites, docs, onboarding flows, and email sequences.
 
-**One honest limitation**  
-The biggest trade‑off is the upfront investment in prompt engineering. Crafting a reliable prompt can require 10–15 hours of trial and error, and any change in the client’s brief forces me to revisit that work. While the agent reduces the amount of manual typing, the time spent fine‑tuning the prompt often cuts into billable hours, meaning I must balance the efficiency gains against the need for continuous prompt maintenance.  
+The pattern is always the same: agent does the repetitive middle, you do the edges.
 
-Overall, freelancing with AI agents lets me scale my output without hiring additional staff, and the concrete steps above have proven reliable across many engagements. The system is repeatable, the tools are inexpensive, and the only real constraint is the initial effort required to make the agent behave exactly as the client expects.
+## Pick a narrow offer before you touch the tools
+
+The fastest way to fail is offering “AI automation” as a category. That phrase is too broad for a client to buy and too vague for you to estimate. Pick one painful workflow.
+
+Good first offers:
+
+1. **Support triage setup**: classify inbound tickets, draft replies, route edge cases to humans.
+2. **Content repurposing pipeline**: webinar transcript to blog, newsletter, LinkedIn posts, and FAQ entries.
+3. **Codebase audit**: architecture map, dependency risks, test gaps, prioritized cleanup plan.
+4. **Lead research**: enrich a list against clear criteria, with sources and confidence notes.
+5. **Documentation sprint**: turn tribal knowledge into runbooks, onboarding docs, and SOPs.
+
+Notice these are outcomes with boundaries. “Make us more efficient with AI” is not a project. “Reduce first-response drafting time for tier-one support tickets while keeping humans in the approval loop” is a project.
+
+My rule: if I cannot describe the deliverable in one sentence and list what is out of scope in three bullets, I do not quote it.
+
+## The discovery call I use
+
+A strong discovery call saves more money than any prompt ever will. I ask:
+
+- What happens today, step by step?
+- Where does the work get stuck?
+- What does “good” look like, measurably?
+- Who approves the output?
+- What data is sensitive?
+- What systems must the agent touch: email, CRM, repo, docs, chat, ticketing?
+- What is the cost of a wrong answer?
+- What would make this project a clear win?
+
+Then I play it back: “You have 400 support tickets a month, 60% are repetitive, agents draft replies, humans approve, and the goal is to cut drafting time without increasing escalation errors.” If the client corrects me, good. If they nod, also good. Either way, we are building from shared reality.
+
+## A concrete delivery workflow
+
+Here is the pipeline I reuse across agent projects.
+
+### 1. Define the acceptance test before building
+
+Write the pass/fail criteria first. For a support triage agent, that might be:
+
+- Correct category for at least 9 out of 10 sampled tickets.
+- Draft reply includes required policy language.
+- No invented refund promises.
+- Sensitive cases route to a human.
+- Average handling draft time drops by at least 40%.
+
+This keeps the project from becoming an endless demo.
+
+### 2. Build a tiny golden set
+
+Collect 30 to 50 real examples: tickets, transcripts, briefs, pages, tickets, emails. Label them manually or with the client. This becomes your regression suite. Every prompt change
