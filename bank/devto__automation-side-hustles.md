@@ -1,43 +1,19 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# How I Run an Automation Side Hustle
 
-I have built a modest side income by automating repetitive tasks for small businesses. The work is straightforward, requires only a laptop and an internet connection, and can be scaled without a large upfront investment.
+The first automation I sold was a Google Sheets-to-Gmail workflow. I charged $350. It took me about two hours to build, mostly because I was figuring out the authentication as I went. The client was a wedding photographer who wanted an email sent to every new inquiry automatically, with the lead saved to a spreadsheet so nothing fell through the cracks. That project paid for my tool subscriptions for the next year, and it showed me that small business owners will pay to remove repetitive manual work.
 
-## 1. Zapier workflow creation for lead capture  
-- **Tool**: Zapier (free tier is sufficient for low‑volume tasks).  
-- **Steps**:  
-  1. Log into Zapier and create a new Zap.  
-  2. Choose “Facebook Lead Ads” as the trigger and connect the ad account.  
-  3. Add a “Google Sheets” action to append each new lead as a row.  
-  4. Add a “Gmail” action to send a personalized welcome email using a template.  
-  5. Test the Zap, turn it on, and share the link with the client.  
-- **Numbers**: The setup takes about 3 hours. I charge a flat fee of $150 per client, which translates to roughly $50 per hour of work.  
+I do not build custom software. I connect tools that already exist. My stack is Make.com, Zapier, Airtable, Google Workspace, Slack, Typeform, and Gmail. I pick one or two based on what the client already pays for. If they use Google Workspace, I lean into Google Sheets and Gmail. If they need a visual database with attachments, I use Airtable. For the glue between them, I use Make.com when the logic has multiple branches, and Zapier when the client might need to tweak the workflow themselves later.
 
-## 2. Python data‑scraping scripts for market research  
-- **Tool**: Python 3 with the `requests` and `BeautifulSoup` libraries.  
-- **Steps**:  
-  1. Identify a public data source (e.g., a municipal open data portal).  
-  2. Write a script that requests the CSV or HTML page, parses the relevant tables, and saves the cleaned data to a local JSON file.  
-  3. Schedule the script to run weekly using a free GitHub Actions workflow that triggers on a cron schedule.  
-  4. Deliver the updated dataset to the client via a shared Google Drive folder.  
-- **Numbers**: I charge $200 per script, and the average delivery time is 4 hours, giving an effective hourly rate of $50.  
+Here is a typical project I have delivered more than once: a website contact form submission creates a row in Airtable, sends a Slack message to the owner, triggers a personalized Gmail reply, and adds a follow-up task for three days later. It is a four-step workflow. I build it in about three hours, test it with five dummy submissions, record a five-minute Loom video showing the client how to turn it off, and hand it over. I charge $450 for that setup. If they want changes after delivery, I bill $75 per hour.
 
-## 3. RPA bots for invoice processing with UiPath Community Edition  
-- **Tool**: UiPath Community Edition (free).  
-- **Steps**:  
-  1. Record the steps to open an email attachment, download a PDF invoice, extract key fields using the built‑in OCR activities.  
-  2. Map the extracted data to a Google Sheet that the client already uses for accounting.  
-  3. Publish the bot and provide a short training video.  
-- **Numbers**: Each bot costs $0 to develop, and I bill $300 per deployment. The client saves an estimated 12 hours per month, which I value at $25 per hour, resulting in a net profit of $200 per client.  
+Pricing depends on complexity. A simple two-step sync between a form and a spreadsheet goes for $250 to $350. A multi-app workflow with conditional logic, error handling, and a client-facing dashboard in Airtable goes for $900 to $1,500. I never charge hourly for the build. Hourly pricing punishes me for getting faster. I quote a flat project fee based on the number of apps involved and the number of decision points in the logic.
 
-## 4. Freelance automation consulting on platforms like Upwork  
-- **Tool**: Upwork profile, a portfolio of sample scripts, and a clear service description.  
-- **Steps**:  
-  1. Publish a gig titled “Automation solutions for small businesses.”  
-  2. List the specific tools I work with (Zapier, Python, UiPath, Make.com).  
-  3. Offer a “quick win” package: a 2‑hour audit and a single automation built for $100.  
-- **Numbers**: In my first three months I secured 5 quick‑win projects, generating $500 in revenue while spending roughly 8 hours total on outreach and delivery.  
+Finding clients is the part that takes longer than the technical work. I search LinkedIn for owners of service businesses—photographers, accountants, cleaning companies, boutique agencies—and send a short message referencing something specific on their website. I mention that I noticed their contact form goes to a generic inbox and ask if they ever miss inquiries because an email got buried. I do not pitch automation. I pitch the problem: leads slipping through the cracks, manual data entry, or forgetting to follow up. When they reply, I record a two-minute screen video showing their current process and a rough sketch of the automated version. That video usually does the selling for me.
 
-## Honest limitation  
-The main trade‑off is the initial learning curve. Mastering a new automation platform can take several hours of focused study before you feel comfortable delivering a reliable product. This upfront time investment reduces the speed at which you can start earning, especially if you are juggling other
+Referrals have become my strongest channel. One happy client introduces me to another business owner in their network, and those conversations start with trust already established. I keep a simple spreadsheet of past clients and check in every few months to ask if anything in their workflow has broken or changed.
+
+One honest limitation: clients treat automation like it should never fail, but APIs change, passwords expire, and third-party services go down. A workflow that works perfectly for six months can break because a form plugin updated its output format. I now include a 30-day bug-fix window in every project, and after that I offer a maintenance plan for $50 per month so I am not waking up to an angry email about a broken sync at midnight.
+
+Automation side hustles work because the value is not in the code. It is in saving someone five hours a week of copy-pasting and follow-up emails. You do not need to be a developer. You need to understand how data moves between tools, document what you build, and be honest about what breaks.
