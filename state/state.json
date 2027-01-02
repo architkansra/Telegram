@@ -99,14 +99,14 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "cupid tfci baazar style drop",
-    "until": 1798878919.2515304,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "the-ai-graveyard-a-running-list-of-projects-and-startups-tha": 1798772398.9757302,
     "what-do-people-do-all-day": 1798774903.5244095,
     "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
     "monthly-dev-report-grand-finale-discuss": 1798777176.7424893,
@@ -218,7 +218,8 @@
     "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923,
     "stale-feature-flags-seven-tills-took-10-off-one-took-it-pers": 1798854593.833239,
     "a-i-coaxes-us-to-turn-off-our-brains-we-may-not-be-able-to-t": 1798855142.0316837,
-    "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886
+    "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886,
+    "cupid-tfci-baazar-style-drop": 1798859535.9034119
   },
   "warmup": {
     "last_run": "2027-01-02 02:36",
