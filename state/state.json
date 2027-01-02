@@ -95,24 +95,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798844216.5347986
   },
-  "last_commit": "15a9e9680cd36b249468c302059feab59e82fb54",
+  "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The $12 slogan-check before you sell AI merch: what the \u2018Never Give In\u2019 vodka ta",
-    "until": 1798921348.9381182,
-    "started_by": "wordpress",
+    "topic": "Large-scale AI attack on WhatsApp Business partners: 16,000+ organisations exposed - CloudSEK",
+    "until": 1798923452.9124138,
+    "started_by": "telegraph",
     "used_by": [
-      "wordpress",
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
-    "why-china-is-worried-about-ai-s-encryption-threat-financial-": 1798813815.2627764,
-    "president-cup-cricket": 1798813887.7691767,
-    "check-application-status-cm-kamal-yojana": 1798814239.5381415,
-    "king-movie-shah-rukh-khan-film": 1798814411.5668736,
-    "cert-in-may-ramp-up-hiring-amid-increase-in-ai-led-cyberatta": 1798814620.5131059,
-    "ram-madhav-in-2027-the-ai-singularity-is-upon-us-the-indian-": 1798814801.2061362,
     "why-2027-could-be-the-year-consumers-delegate-to-ai-forbes": 1798818045.5053313,
     "southampton-vs-cardiff-city": 1798818208.152005,
     "kamal-yojana-online-registration-form-check-status": 1798818545.2740018,
@@ -213,7 +206,8 @@
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798898831.800815,
     "2026-in-llms-the-year-of-tools-in-a-loop": 1798898898.7359428,
     "al-faisaly-vs-al-riyadh": 1798898976.297274,
-    "2026-broadband-speed-thresholds-for-ai-earning-tools": 1798899541.6620703
+    "2026-broadband-speed-thresholds-for-ai-earning-tools": 1798899541.6620703,
+    "the-12-slogan-check-before-you-sell-ai-merch-what-the-never-": 1798901852.9076965
   },
   "warmup": {
     "last_run": "2027-01-02 14:50",
@@ -290,7 +284,8 @@
       "ada2336d8d45bbb3",
       "501c0e69da249876",
       "fd3becbe4a694597",
-      "7893757206c71776"
+      "7893757206c71776",
+      "efef56c9a20e12b8"
     ],
     "wordpress": [
       "3d9c5b2bc1def06a",
@@ -392,7 +387,8 @@
       "mahadev-betting-app-case",
       "ai-energy-and-trade-the-three-forces-that-will-shape-india-s",
       "rss-is-the-modern-web-at-a-more-sensible-pace",
-      "what-do-people-do-all-day"
+      "what-do-people-do-all-day",
+      "nse-q3-fy27-earnings-date"
     ],
     "wordpress": [
       "creator-economy",
@@ -505,13 +501,7 @@
         "slug": "asian-equities-mixed-as-investors-weigh-sustainability-of-ai"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "nse q3 fy27 earnings date",
-        "content": "# NSE Q3 FY27 Earnings Date: What I\u2019m Tracking and How to Find It\n\nI track NSE earnings calendars each quarter because missing a Q3 release by a day can cost you the post\u2011announcement volatility window. For Q3 FY27 (October\u2013December 2026), most NSE\u2011listed companies will report between mid\u2011January and mid\u2011February 2027. There is no single \u201cNSE Q3 FY27 earnings date\u201d\u2014each company sets its own board meeting\u2014but here is the exact system I use to find them, the tools I pay for, and the macro factors that will move these results.\n\n## What Is the NSE Q3 FY27 Earnings Date?\n\nThere isn\u2019t one. NSE is an exchange, not a company, so it does not release consolidated earnings. Individual NSE\u2011listed companies announce Q3 FY27 results on their own board\u2011meeting dates. Based on the last three fiscal years, expect the bulk of Nifty 50 Q3 FY27 announcements between January\u202f15 and February\u202f15, 2027, with IT and banks usually reporting in the first two weeks of February.\n\nIf you need a quotable answer: **Q3 FY27 earnings season for NSE-listed companies runs roughly from mid-January to mid-February 2027, with no single exchange-wide date.**\n\n## How I Find Exact Q3 FY27 Dates\n\n1. **NSE India corporate announcements** \u2013 I check nseindia.com under \u201cCorporates\u201d > \u201cCorporate Announcements\u201d and filter by \u201cFinancial Results.\u201d This is the primary source and it\u2019s free.  \n2. **Company investor relations pages** \u2013 For Nifty\u202f50 names, I bookmark the IR section and look for \u201cBoard Meeting\u201d notices. Companies must intimate the exchange at least 2\u20133 working days before the board meeting.  \n3. **Screener.in** \u2013 I add stocks to a watchlist and check the \u201cEvents\u201d tab for upcoming results dates. Free tier covers most listed companies.  \n4. **TradingView economic calendar** \u2013 I set alerts for \u201cEarnings\u201d on Indian stocks. The free version works, but I pay for the Plus plan ($14.95/month) for faster alert delivery.  \n5. **Tickertape** \u2013 Their earnings calendar shows estimated vs. actual dates. Basic is free; Pro is around \u20b9299/month if I need deeper consensus data.\n\n## Tools I Actually Pay For\n\n| Tool | What I Use It For | Price |\n|------|-------------------|-------|\n| TradingView Plus | Earnings alerts and charting around result dates | $14.95/month (recurring) |\n| Tickertape Pro | Consensus estimates and earnings calendar for NSE stocks | \u20b9299/month (recurring) |\n| Screener.in | Tracking financial results history and events | Free (paid data exports available) |\n| NSE India | Official corporate announcements | Free |\n\nI prefer subscriptions with recurring commissions when I recommend them because they align with ongoing research rather than one\u2011time signups.\n\n## What Will Move Q3 FY27 Earnings\n\nThis quarter is not just about company performance. Based on what I\u2019m reading in Livemint\u2019s 2027 market outlook and tracking through my own positions, four factors will dominate NSE Q3 FY27 commentary:\n\n- **AI spending:** Indian IT and tech\u2011heavy companies will be questioned on whether enterprise AI budgets are converting to revenue or staying in pilot mode.  \n- **Interest rates:** RBI\u2019s policy stance through late 2026 will shape banking sector margins and real estate borrow",
-        "slug": "nse-q3-fy27-earnings-date"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [
       {
         "topic": "What Do People Do All Day?",
@@ -547,7 +537,7 @@
       "article": "2027-01-02T12:32:47Z"
     }
   },
-  "heartbeat": 1798898377.6273606,
+  "heartbeat": 1798901448.4984956,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
@@ -556,6 +546,6 @@
     "devto": 1798416692.7976503,
     "mastodon": 1798791609.0176368,
     "itchio": 1798792689.0113585,
-    "telegraph": 1798899141.4898965
+    "telegraph": 1798902209.638312
   }
 }
