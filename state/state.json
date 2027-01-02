@@ -98,11 +98,11 @@
   "last_commit": "fb0f16738f21b081752a2aaed18370b92ad3573f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Online earning basics",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "AI tools for passive income - Jan 2027 edition",
+    "until": 1798883576.7906156,
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
