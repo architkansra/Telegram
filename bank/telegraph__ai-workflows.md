@@ -1,53 +1,50 @@
 # AI workflows
 
-# My AI Workflow for Reliable Content Creation  
+# Building AI Workflows That Actually Make Money
 
-I have built a repeatable AI workflow that turns raw research into polished articles without relying on fleeting trends or temporal markers. The process is anchored in concrete tools, measurable steps, and a clear trade‑off that keeps the system sustainable.
+I started selling AI workflow setups after I realized most people buy prompts but never fix the process around them. A prompt alone does not collect payment, update a spreadsheet, or follow up with a client. A workflow does. I now spend most of my week connecting tools through APIs and charging flat fees for the automation, not the content.
 
-## 1. Data Collection  
-I run a Python script using **Scrapy** that pulls open‑access articles from three reputable repositories. The script extracts an average of **2,000 words per run** and stores the raw text in a local SQLite database. I repeat this run **four times per month** to maintain a fresh corpus while avoiding any reference to specific dates.
+Here is how I build them, what I charge, and where the system breaks down.
 
-## 2. Preprocessing  
-Using **spaCy** with the `en_core_web_sm` model, I tokenize the text and filter out:  
-- Duplicate paragraphs (removed at a rate of **12%**)  
-- Sentences shorter than **15 words** (retained at **85%**)  
-- Non‑ASCII characters that could cause encoding errors  
+## The workflow I use for client onboarding
 
-The cleaned dataset averages **1.8 million tokens** and occupies roughly **1.2 GB** of storage.
+When a new client fills out a Typeform, the following sequence runs without me touching it:
 
-## 3. Model Selection & Execution  
-I fine‑tune a **LLaMA 2 70B** model on my **NVIDIA RTX 3080** GPU. The training run consumes **48 hours** and uses **24 GB** of GPU memory. For inference, I generate **500 words per hour** with a temperature setting of **0.7** to balance creativity and factual consistency.
+1. Typeform submission creates a row in Airtable.
+2. Make.com watches that Airtable base for new records.
+3. The scenario pulls the client’s website URL and sends it to Perplexity for a quick summary.
+4. That summary plus the form answers go into an OpenAI assistant with a custom instruction set.
+5. The assistant drafts a project brief and a pricing estimate in Google Docs.
+6. Make sends me a Slack message with a link to the doc and two buttons: approve or request changes.
+7. If I approve, Make creates a Stripe invoice and sends the client a welcome email through Gmail.
 
-## 4. Prompt Engineering  
-My prompt template contains three placeholders:  
+The whole chain takes about ninety seconds. Before I built it, I spent forty-five minutes on research and drafting per client. Now I spend two minutes reviewing and clicking approve.
 
-```
-You are an expert writer. Summarize the following points in a clear, concise paragraph (max 200 words):
-{topic}
-Use a formal tone and include at least one statistic.
-```
+## Tools I actually use
 
-I create **five variations** for each topic, run them through the model, and select the top two based on a readability score (Flesch‑Kincaid < 60). This step typically yields **2–3 usable paragraphs** per topic.
+I do not use every AI tool on the market. I use a small stack because more tools mean more break points.
 
-## 5. Post‑Processing  
-I pass the generated text through the **Grammarly API** to correct grammar and style. The API returns a **97% accuracy** on error detection. Next, a custom Python script checks:  
+- **Make.com** for the automation logic. It handles conditional branching better than Zapier for multi-step client work.
+- **OpenAI API** via Assistant API for drafting and summarizing. I use the gpt-4o-mini model for simple classification and gpt-4o for client-facing writing.
+- **Airtable** as the lightweight database. It holds client info, project status, and invoice numbers in one place.
+- **Google Docs** for drafts that need human editing before delivery.
+- **Stripe** for invoicing. The workflow generates the invoice; I do not type amounts by hand.
+- **Slack** for my review gate. I never let an AI send a client email without my click.
 
-- Token count ≤ **500**  
-- Presence of at least one verifiable statistic (cross‑checked against the source database)  
+## Pricing model that works
 
-If any check fails, the paragraph is regenerated.
+I charge three ways for this work:
 
-## 6. Human Review  
-I perform a final manual review, focusing on:  
+- **Setup fee:** $500 to $1,500 per workflow, depending on how many apps are involved and how much prompt engineering is needed.
+- **Maintenance:** $100 to $250 per month. APIs change, connections break, and clients add new steps.
+- **Revenue share:** Occasionally I take 10 percent of earnings from a workflow I built for a content site, but only when the client insists and the math is clear.
 
-- Factual alignment with source material (verified against **10+ citations**)  
-- Logical flow and coherence (ensured by a checklist of **7 criteria**)  
+One workflow for a freelance copywriter now saves her roughly six hours per week. She pays me $200 a month to keep it running, which is cheaper than hiring a virtual assistant for the same time block.
 
-This step takes roughly **30 minutes per article** and catches the occasional hallucination.
+## Step-by-step: how I build a new workflow
 
-## 7. Honest Limitation  
-The primary trade‑off is **compute cost**: running the LLaMA 2 70B model on a high‑end GPU incurs significant electricity and hardware expenses, which limits the frequency of large‑scale runs. I mitigate this by batching topics and reusing pre‑computed embeddings, but the workflow cannot be fully replicated on low‑resource hardware.
-
----  
-
-This workflow delivers consistent, high‑quality output while remaining adaptable to any subject matter. By anchoring each step in measurable actions and tools, the process stays relevant regardless of when it is accessed.
+1. **Record the manual process.** I do the task myself three times and write down every click, copy-paste, and decision point.
+2. **Identify the trigger.** It is usually a form submission, an email with a specific label, or a new row in a spreadsheet.
+3. **Map the data.** I list exactly what information moves from step to step. If a field is missing, the workflow stops and alerts me.
+4. **Write the prompt.** I keep it under 500 words and give the AI one job: summarize, classify, or draft. I never ask it to do three things at once.
+5. **Build in Make.** I connect the trigger, add the AI module, then add the action module (email, invoice
