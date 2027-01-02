@@ -1,76 +1,71 @@
 # Zero-cost automation
 
-# Building a Production-Grade Automation Engine for Exactly $0/Month
+# Building a Production-Ready Automation Engine Without Spending a Dime
 
-Paying $30 to $50 every month for low-volume automation tools like Zapier or Make never sat right with me. The convenience is real, but once a workflow steps beyond simple two-step triggers, visual automation builders hit pricing walls fast. Multi-step routing, data formatting, custom logic, and webhook handling quickly force you into paid tiers.
+Subscription fatigue is the fastest way to kill a fledgling digital revenue stream. When you are testing out micro-services, affiliate aggregation, niche newsletters, or automated programmatic sites, a stack of recurring $20-to-$50 SaaS bills—Zapier, Make, managed databases, dedicated VPS hosting—eats your margins before you prove proof of concept.
 
-For workflows that do not require sub-second execution, you can build an infinitely flexible, robust automation pipeline using infrastructure that cloud platforms offer for free. 
+I run several automated side pipelines that generate revenue every month without paying a single dollar in infrastructure costs. You do not need enterprise integration platforms to glue the internet together. By leveraging generous developer tiers and combining distinct cloud primitives, you can build a resilient, fully automated data pipeline that costs exactly $0.00 to run.
 
-Here is the exact architecture I use to run daily scraping, data enrichment, and publishing jobs without spending a dime.
-
----
-
-## The Free Stack
-
-The stack relies on three components that provide generous free allowances:
-
-1. **Execution Engine:** GitHub Actions. Private repositories receive 2,000 free minutes of compute each month on Linux runners. Public repositories offer unlimited minutes (though sensitive data should never live there).
-2. **State & Storage:** GitHub repository commits (for flat-file databases like JSON/SQLite) or the Supabase free tier (500 MB Postgres database, plenty for metadata).
-3. **Alerting & Interface:** Telegram Bot API or Discord Webhooks for push alerts and remote command triggers.
-
-If a task takes 30 seconds to run and runs every 4 hours, that amounts to 6 runs per day, 180 runs per month, and roughly 90 minutes of total runner time. That is less than 5% of GitHub’s monthly private allowance.
+Here is the exact blueprint I use, along with the operational compromises you need to understand before deploying it.
 
 ---
 
-## Step 1: Writing the Execution Script
+## The Zero-Cost Architecture
 
-Python handles messy data parsing better than any visual builder. Here is a standalone script (`worker.py`) that fetches data from an endpoint, cleans it, compares it against an existing local state to prevent duplicates, and sends an alert:
+Most automation fails when creators try to do everything within a single tool. Zapier gets expensive because they charge per execution step. The key to zero-cost engineering is splitting your workload into three specific layers:
 
-```python
-import os
-import json
-import requests
+1. **The Edge Listener (Ingestion):** Cloudflare Workers
+2. **The Heavy Compute Engine (Batch Processing):** GitHub Actions
+3. **The State Store (Database):** Supabase (PostgreSQL) or Cloudflare D1
+4. **The Interface (Alerts & Manual Overrides):** Telegram Bot API
 
-DATA_FILE = "state.json"
-WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK")
+```
+   [ Webhook / Event ]
+            │
+            ▼
+┌─────────────────────────┐
+│   Cloudflare Worker     │  <-- Free (100k requests/day)
+│  (Validates & Filters)  │
+└───────────┬─────────────┘
+            │
+            ▼
+┌─────────────────────────┐
+│      GitHub Action      │  <-- Free (2,000 mins/month)
+│  (Heavy Scraping & AI)  │
+└───────────┬─────────────┘
+            │
+      ┌─────┴─────┐
+      ▼           ▼
+┌───────────┐ ┌───────────────┐
+│ Supabase  │ │ Telegram Bot  │
+│ (State/DB)│ │ (Alerts/Admin)│
+└───────────┘ └───────────────┘
+```
 
-def load_previous_state():
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, "r") as f:
-            return json.load(f)
-    return {"seen_ids": []}
+---
 
-def save_state(state):
-    with open(DATA_FILE, "w") as f:
-        json.dump(state, f, indent=2)
+## Step 1: The Edge Listener (Cloudflare Workers)
 
-def run():
-    state = load_previous_state()
-    seen = set(state.get("seen_ids", []))
-    
-    # Example: Querying a data source
-    response = requests.get("https://api.example.com/items?limit=10", timeout=10)
-    response.raise_for_status()
-    items = response.json()
+Never run polling scripts on your local machine or pay for a lightweight server just to wait around for incoming webhooks. 
 
-    new_items = []
-    for item in items:
-        item_id = item["id"]
-        if item_id not in seen:
-            new_items.append(item)
-            seen.add(item_id)
+Cloudflare Workers provide 100,000 free requests every single day on their free plan. I use a Worker as a bouncer. It intercepts webhooks (such as Stripe payments, Gumroad sales, or raw RSS updates), validates payloads, strips unnecessary metadata, and decides whether an event warrants firing up a heavier process.
 
-    if not new_items:
-        print("No new records found.")
-        return
+Here is a minimal TypeScript snippet running at the edge:
 
-    # Process and notify
-    for item in new_items:
-        payload = {
-            "content": f"**New Item Processed:** {item.get('title')}\nLink: {item.get('url')}"
-        }
-        requests.post(WEBHOOK_URL, json=payload, timeout=10)
+```typescript
+export default {
+  async fetch(request: Request, env: any): Promise<Response> {
+    if (request.method !== "POST") {
+      return new Response("Method not allowed", { status: 405 });
+    }
 
-    # Persist updated state
-    save_state({"seen_ids": list(seen)[-1000:]}) # Keep latest 1000 IDs
-    print(f"Processed {len(new_items)} new items.")
+    const payload = await request.json();
+
+    // Deduplication or lightweight validation
+    if (!payload.event || payload.secret !== env.SHARED_SECRET) {
+      return new Response("Unauthorized", { status: 401 });
+    }
+
+    // Trigger GitHub Action via repository dispatch
+    const ghResponse = await fetch(
+      `https://api.github.com/repos/${env.GH_OWNER}/${env.GH_REPO
