@@ -1,13 +1,3 @@
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T06:46:21Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2027-01-02T06:46:21Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: How to Read Python MLflow Expectations in TypeScript Without) - post BLOCK", "ts": "2027-01-02T06:46:21Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How to Read Python MLflow Expectations in TypeScri", "ts": "2027-01-02T06:46:21Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How to Read Python MLflow Expectations in TypeScri", "ts": "2027-01-02T06:46:21Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T06:46:38Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: trending tool: tinydroid — An entire Android emula - 6h window, sab content works isko use karenge", "ts": "2027-01-02T06:46:38Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T06:46:58Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T06:47:05Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (415 -> 1565 chars)", "ts": "2027-01-02T06:47:05Z"}
 {"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: trending tool: tinydroid — An entire Android emulator in 50 ) - post BLOCK", "ts": "2027-01-02T06:47:05Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: trending tool: tinydroid — An entire Android emula", "ts": "2027-01-02T06:47:05Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trending tool: tinydroid — An entire Android emula", "ts": "2027-01-02T06:47:05Z"}
@@ -398,3 +388,13 @@
 {"type": "ready_slot_stale", "id": "wordpress", "work": "wordpress", "detail": "slot content purana ho chuka - discard, fresh generate: What Do People Do All Day?", "ts": "2027-01-02T08:55:46Z"}
 {"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 1/6", "ts": "2027-01-02T08:55:46Z"}
 {"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 2/6", "ts": "2027-01-02T08:55:54Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2027-01-02T09:16:25Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-02T09:16:25Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T09:16:25Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T09:16:25Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: 8th Pay Commission, gold, oil, rupee, AI spending, - 6h window, sab content works isko use karenge", "ts": "2027-01-02T09:16:39Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3509 -> 2566 chars)", "ts": "2027-01-02T09:17:15Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: 8th Pay Commission, gold, oil, rupee, AI spending, interest ) - post BLOCK", "ts": "2027-01-02T09:17:15Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 8th Pay Commission, gold, oil, rupee, AI spending,", "ts": "2027-01-02T09:17:15Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 8th Pay Commission, gold, oil, rupee, AI spending,", "ts": "2027-01-02T09:17:15Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2027-01-02T09:17:32Z"}
