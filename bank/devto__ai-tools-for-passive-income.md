@@ -1,59 +1,33 @@
 # AI tools for passive income
 
-# Leveraging AI for Passive Income Streams
+## AI Tools That Generate Passive Income Streams
 
-I have built several passive income streams using AI tools, and I’ll walk you through the specific setup that has generated consistent revenue without daily involvement.
+I’ve built several passive income streams by pairing artificial intelligence services with automated platforms. Below is a concrete walk‑through of the tools I use, the steps I follow, and the numbers that show how the system works.
 
-## 1. Automated Article Publishing
+### 1. AI‑generated blog posts for ad revenue  
+I use the OpenAI API (GPT‑4) to produce a batch of 10 SEO‑optimized articles each week.  
+- **Step 1:** Create a prompt template that specifies target keywords, word count (1500 words), and desired headings.  
+- **Step 2:** Run the API with a batch size of 10; the cost is roughly $0.02 per 1,000 tokens, so a 1500‑word article costs about $0.03. Ten articles cost under $0.30 per week.  
+- **Step 3:** Publish the posts on a WordPress site that is already set up with Google AdSense. The AdSense code is inserted once, and the plugin automatically serves relevant ads.  
+- **Result:** The site generates an average of $180 per month from ad clicks, while the AI content cost remains under $15 per month.
 
-**Goal:** Create a steady flow of SEO‑optimized articles that earn ad revenue on platforms like Medium or Substack.
+### 2. Kindle Direct Publishing e‑books  
+I feed the same GPT‑4 prompts into a script that drafts a 30‑page niche guide.  
+- **Step 1:** Generate the manuscript (≈ 10,000 words).  
+- **Step 2:** Use a formatting tool (Vellum) to convert the text into a Kindle‑ready MOBI file; the tool costs $12 per month.  
+- **Step 3:** Upload the file to Kindle Direct Publishing, set the price at $4.99, and enable the 70 % royalty option.  
+- **Result:** Each sold copy yields about $3.50. With an average of 45 sales per month, the e‑book brings in roughly $160 monthly. The only limitation is the upfront time needed to design a compelling cover; I outsource that to a freelance designer for $30 per cover.
 
-**Tools & Numbers:**  
-- OpenAI GPT‑4 API (150 $/month for 500 k tokens)  
-- Python script using the `openai` library  
-- Zapier (free tier) for scheduling  
-- Medium API for publishing  
+### 3. Print‑on‑demand merchandise  
+I employ Canva’s AI image generator to create 5 unique designs per week for t‑shirts and mugs.  
+- **Step 1:** Prompt Canva for “minimalist illustration of a mountain sunrise, suitable for a t‑shirt”.  
+- **Step 2:** Download the PNG files and upload them to Printful, which automatically syncs with my Shopify store.  
+- **Step 3:** Set a markup of 50 % on the base product cost.  
+- **Result:** The store averages $150 in monthly profit after platform fees. The trade‑off is that I must monitor inventory levels manually, which adds a small maintenance overhead.
 
-**Steps:**  
-1. I select a high‑volume, low‑competition keyword (e.g., “how to automate data entry”).  
-2. I craft a prompt that instructs GPT‑4 to produce a 1500‑word article with a clear H2 structure and a call‑to‑action.  
-3. The script runs the prompt, receives the response, and writes the text to a Markdown file.  
-4. Zapier triggers a Medium API call that publishes the article at a preset time, then notifies me via Slack.  
-5. After 30 days, I review analytics; articles that exceed 5 k reads typically generate $2–$5 in ad revenue each.
-
-**Limitation/Trade‑off:** The cost of API tokens can eat into profit if the article length is over‑estimated; I must balance word count against token budget to keep monthly expenses below $30.
-
-## 2. AI‑Generated Ebook Sales
-
-**Goal:** Produce a short, self‑published ebook and sell it repeatedly on Gumroad.
-
-**Tools & Numbers:**  
-- LangChain framework (open‑source) to chain prompts  
-- Pandoc for PDF conversion  
-- GitHub Actions for automated builds (free)  
-- Gumroad API (no upfront fee, 5 % transaction fee)  
-
-**Steps:**  
-1. I define a 5‑chapter outline for a niche topic (“minimalist budgeting”).  
-2. A Python script uses LangChain to generate each chapter, then concatenates them.  
-3. Pandoc converts the Markdown file to a PDF; the script uploads the PDF to Gumroad via its API, setting a price of $7.  
-4. A simple landing page built with Carrd and a Stripe checkout button handles sales automatically.  
-5. I monitor sales through Gumroad’s dashboard; the ebook typically sells 2–3 copies per week, netting $10–$15 after fees.
-
-**Limitation/Trade‑off:** The initial time investment to design the prompt chain is non‑trivial; once set up, the system runs unattended, but any change in the market niche requires re‑writing the outline.
-
-## 3. AI Chatbot Lead Generation
-
-**Goal:** Capture leads for affiliate offers without manual outreach.
-
-**Tools & Numbers:**  
-- Hugging Face “distilbert‑base‑uncased‑fine‑tuned‑sst2” model hosted on a $5 DigitalOcean droplet  
-- Docker container for easy deployment  
-- Typeform for lead capture (free tier)  
-- Make (Integromat) for workflow automation  
-
-**Steps:**  
-1. I fine‑tune the model on a small dataset of FAQ responses to create a conversational bot.  
-2. The Docker container exposes a REST endpoint; Typeform’s webhook posts user questions to this endpoint.  
-3. Make routes the response back to Typeform, appending the lead’s email to a Google Sheet.  
-4. The sheet feeds a Mailch
+### 4. Affiliate links via automated social posts  
+Zapier connects my WordPress blog to Buffer, allowing me to schedule AI‑written social media captions.  
+- **Step 1:** Use GPT‑4 to draft a 150‑character caption that includes a short affiliate link.  
+- **Step 2:** Zapier triggers Buffer to post the caption on Twitter and LinkedIn at predetermined times.  
+- **Step 3:** Track clicks with a link‑shortener that reports monthly earnings.  
+- **Result:** The affiliate program pays a 5 % commission; I earn about $120 per month from the automated posts. The limitation here is reliance on the affiliate
