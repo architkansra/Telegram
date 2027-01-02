@@ -2,14 +2,54 @@
 
 # Freelancing with AI Agents
 
-I discovered that AI agents could handle repetitive client tasks, freeing me to focus on higher‑value work. To make this happen, I built a small pipeline that runs on a DigitalOcean droplet with a 2 CPU, 4 GB RAM plan.
+## Overview  
+I run a solo freelance practice that delivers AI‑driven solutions to small businesses and startups. The core of my offering is a set of autonomous agents that handle research, content creation, data analysis, and workflow automation. Below is the exact workflow I follow, the tools I use, the rates I charge, and the single limitation I constantly balance.
 
-First, I installed the LangChain library and connected it to the OpenAI API. I set a token budget of 500 tokens per request and limited daily API spend to $5. Using the python‑openai wrapper, I wrote a script that reads a CSV of client briefs, generates a prompt, and returns a draft response. The script is scheduled with cron to run every 6 hours.
+## Pricing Model  
+- **Rate:** $50 per hour of client‑facing work.  
+- **AI Cost:** $0.02 per 1,000 tokens processed by the OpenAI GPT‑4 API (average usage 150,000 tokens per project).  
+- **Project Example:** A 10‑hour research and writing assignment costs $500 in labor plus roughly $3 in API fees.
 
-Next, I integrated Notion for task tracking. Each client brief is entered as a page, and the AI agent updates the page with the generated draft and a checklist of required revisions. I use Zapier to push the Notion updates to Google Calendar, which gives me a visual timeline without manual entry.
+## Toolset  
+- **Prompt Engineering:** LangChain (Python) for chaining multiple models.  
+- **API Access:** OpenAI GPT‑4 (paid tier).  
+- **Task Management:** Notion for client briefs and progress notes.  
+- **Automation:** Zapier to trigger client onboarding emails and to sync completed tasks to a shared Google Sheet.  
+- **Version Control:** GitHub repository for prompt scripts and code snippets.  
 
-For code‑related projects, I added a GitHub Actions workflow that triggers the same LangChain script. The workflow checks out the repository, runs the script, and creates a pull request if the output passes a basic lint test. I charge $30 per hour for the final review, and the automated draft typically cuts my initial writing time from 3 hours to about 45 minutes.
+## Step‑by‑Step Process  
 
-One honest limitation I’ve encountered is that AI agents can produce plausible but incorrect code or data. To mitigate this, I always run a manual review step that adds roughly 30 minutes to each project. This trade‑off ensures quality but reduces the overall speed gain I expected.
+1. **Define the Scope**  
+   I ask the client for a concise brief (max 3 bullet points) and record it in Notion.  
 
-Overall, the system lets me accept more clients without sacrificing accuracy, and the repeatable workflow means I can scale my freelance practice without reinventing the process each time.
+2. **Select the Agent**  
+   For research‑heavy tasks I deploy a “researcher” agent built with LangChain that queries the web via the Search API and summarizes findings.  
+   For content creation I use a “writer” agent that combines GPT‑4 with a style guide stored in a JSON file.  
+
+3. **Design the Prompt**  
+   I craft a prompt that includes:  
+   - Clear role description (“You are a professional researcher”).  
+   - Desired output format (markdown list with citations).  
+   - Token limit (max 500 tokens).  
+   I run the prompt through a local testing script that logs token usage and cost.  
+
+4. **Pilot Execution**  
+   I execute the agent on a small, non‑critical sample (e.g., 500 words) and review the output in Notion.  
+
+5. **Iterate and Refine**  
+   Based on the pilot, I adjust temperature, add few‑shot examples, or modify the chain of tools. This step typically consumes 2–3 hours per project.  
+
+6. **Client Delivery**  
+   The final artifact is exported as a markdown file, uploaded to the client’s Google Drive folder, and a short summary is sent via Zapier‑triggered email.  
+
+7. **Invoice and Follow‑up**  
+   I generate an invoice in QuickBooks, record the AI token cost, and schedule a brief check‑in call (if needed).  
+
+## Concrete Numbers  
+
+- **Average project duration:** 8–12 hours of client work plus 2–4 hours of prompt tuning.  
+- **Token consumption per project:** ~150,000 tokens → $3 in API fees.  
+- **Success rate:** 92 % of projects meet client expectations on the first delivery; the remaining 8 % require a revision cycle.  
+
+## Honest Limitation / Trade‑off  
+The primary trade‑off is the upfront investment in prompt engineering and testing. Crafting reliable prompts can take several hours before the agent consistently delivers usable output, which delays the start of billable work. I mitigate
