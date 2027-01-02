@@ -1,77 +1,53 @@
 # Automation side hustles
 
-# I Built a $400/Month Side Hustle Automating Other People's Boring Work
+# I Build Automations for a Living. Here's How I'd Start an Automation Side Hustle From Zero
 
-The idea arrived while I was automating my own job. I'd written a small Python script that scraped three supplier websites, matched prices against my company's ERP, and emailed me a diff every morning. It took about four hours to build. It saved me roughly two hours a week. Not life-changing, but it felt like a superpower.
+The first automation I ever sold was a Zap that moved new Typeform responses into a Google Sheet and sent a Slack message. Took me about 40 minutes. The client paid $150. I've been doing this for years now, and the economics still surprise me.
 
-Then a friend who runs a small e-commerce store asked me how much time I spent on "that price thing." He was doing the same comparison manually, across five sites, every Tuesday. I built him a version. He paid me $150. Then he told two people. Then I had a side business I hadn't planned.
+Automation side hustles are real, but the word "automation" hides a lot of different business models. Let me be specific about what actually pays.
 
-Here's what I learned running it.
+## The three models that actually work
 
-## What I Actually Sell
+**1. Workflow automation for small businesses.** This is the bread and butter. A local real estate agent wants every new lead from their website to trigger a text message, an email, and a row in their CRM. You build it in Make (formerly Integromat) or Zapier, charge a setup fee, and optionally a monthly maintenance retainer. Setup fees range from $200 to $2,000 depending on complexity. Retainers run $50–$300/month for monitoring and small tweaks.
 
-I don't sell "automation" as a buzzword. I sell hours back. Concretely, I build scripts and small pipelines that do repetitive data work: scraping, matching, transforming, emailing. The deliverable is usually a Google Sheet that updates itself, a scheduled email digest, or a webhook into whatever the client already uses.
+**2. Custom scripts and scrapers.** When no-code tools can't reach the data, you write Python. Playwright or Selenium for browser automation, requests + BeautifulSoup for static scraping, pandas for cleanup. A client who needs weekly competitor pricing data pulled from five sites will pay $500–$1,500 for a script that runs on a cron job. This is where the higher rates are, because fewer people can do it.
 
-The most common requests, in rough order of frequency:
+**3. Productized micro-services.** Instead of custom work, you sell one specific automation repeatedly. "I'll connect your Calendly to your Notion workspace" for $75 flat. Low margin per job, but you build the template once and clone it. I know someone who sells a single Zapier template pack for $40 and moves a few dozen units a month with zero ongoing work.
 
-- **Price and inventory monitoring.** Scrape competitor or supplier sites, compare against a client's catalog, flag changes.
-- **Report generation.** Pull data from two or three sources (Shopify, QuickBooks, a Google Sheet), join them, format, email.
-- **Lead enrichment.** Given a list of company names, find domains, emails, or LinkedIn URLs.
-- **File wrangling.** Rename, reformat, merge, or validate CSVs that arrive from partners in inconsistent shapes.
+## The stack I'd actually recommend
 
-Each of these sounds trivial. Each of them is, in fact, a tiny pile of edge cases. That's where the money is.
+Don't learn everything. Learn this:
 
-## The Stack (Cheap on Purpose)
+- **Make.com** for visual workflows. More powerful than Zapier, cheaper per operation. The free tier is enough to learn on.
+- **n8n** if you want self-hosting and zero per-execution cost. Steeper curve, but it's open source and you keep the data.
+- **Python + Playwright** for anything a visual tool can't reach. Playwright over Selenium in 2024 and beyond — it's faster, more reliable, and handles modern JavaScript frameworks better.
+- **Airtable** as the default database. Clients understand spreadsheets. Airtable is a spreadsheet that thinks it's a database.
+- **Google Sheets** when the client already lives there and you shouldn't fight them.
 
-I keep the tooling deliberately boring and cheap, because my clients are small and my margin depends on low overhead.
+That's it. Don't touch AWS until someone pays you enough to justify the learning curve.
 
-- **Python** with `requests`, `BeautifulSoup`, `playwright` (for JS-heavy sites), and `pandas`.
-- **Google Sheets API** or **Airtable API** as the delivery layer. Clients already understand spreadsheets. Handing them a new dashboard is friction; handing them a sheet is a gift.
-- **GitHub Actions** for scheduling. Free tier is generous, and cron syntax is forgiving.
-- **SendGrid** or plain Gmail SMTP for email delivery.
-- **Stripe** for invoicing. I send a link, they pay, I start.
+## How I find the first clients
 
-Total recurring cost: roughly $12/month across a handful of paid tiers. I do not rent servers. GitHub Actions plus a Sheets API key gets me 90% of the way.
+Cold outreach works, but only if you're specific. "I do automation" gets ignored. "I noticed your website form sends leads to your personal email instead of a CRM — I can fix that for $200" gets replies.
 
-For clients who need something always-on rather than scheduled, I'll deploy a tiny Flask app to a $5 VPS or to Render's free tier. I resist this. Scheduled jobs break less and cost nothing.
+The pattern: find a business with an obvious manual bottleneck, describe the fix in one sentence, quote a flat price. Facebook groups for local business owners, Upwork, and direct LinkedIn messages to operations managers at companies with 10–50 employees. The 10–50 employee range is the sweet spot — big enough to have pain, small enough that nobody's hired a dedicated ops person yet.
 
-## Pricing That Doesn't Bite Me Later
+I'd avoid Fiverr for this. The buyers there want $5 automations and will leave one-star reviews. Bad fit for the work.
 
-My first mistake was charging per project. I built a price monitor for $300, then spent six months fixing it every time the target site changed its HTML. Unpaid maintenance ate the profit.
+## Pricing: what I charge and why
 
-I switched to a flat monthly retainer model with a clear scope:
+I price on value, not hours. A workflow that saves a business owner two hours a week is worth roughly $200–$400/month to them. I charge a $600 setup fee and $75/month for monitoring. That feels fair to both sides and the math is simple.
 
-- **Setup fee:** $150–$400, depending on complexity.
-- **Monthly:** $40–$120, depending on number of sources and run frequency.
-- **Maintenance clause:** if the source site changes structure, that's a billable change, not free support.
+For scripts, I quote fixed prices: $400 for a basic scraper, $1,200 for something with login flows and pagination, $2,500+ for anything that needs a dashboard. Fixed prices remove the awkwardness of hourly billing and force me to estimate well.
 
-The monthly retainer is the real product. The setup fee mostly covers my time on the first build. After month three, the script is stable and I'm earning $60–$120 for maybe twenty minutes of monitoring a month.
+## The honest limitation
 
-I'm transparent about this. I tell clients: "You're paying me to keep this working, and to notice when it breaks before you do." They understand. They've all had a "free" spreadsheet that silently stopped updating.
+Maintenance is the hidden tax. APIs change. Websites redesign. Zapier deprecates a trigger. That $600 automation you built in March will break in October, and the client will expect you to fix it. If you didn't charge a retainer, you're now doing free work or having an awkward conversation.
 
-## The Part Nobody Warns You About
+My rule now: every project includes 30 days of included fixes, then either a monthly retainer or per-incident billing. I put this in writing before I touch anything. The clients who won't agree to that are the clients who will ghost you the moment something breaks.
 
-Scraping is the easy half. The hard half is **data that lies**.
+## If I were starting today
 
-A supplier site will list a product as "in stock" when it isn't. A price will include a currency symbol that isn't the currency. A CSV will have a header row that's actually two header rows. Dates will arrive in four formats. SKUs will have leading zeros stripped by Excel somewhere upstream.
+I'd pick one niche — say, real estate agents or e-commerce stores — and learn the three tools in their stack inside out. Then I'd build one showcase automation for free for a friend's business, record a two-minute Loom walking through it, and use that video as my entire sales pitch. Specificity beats portfolio size. One great demo in the right niche beats twenty generic projects.
 
-I now budget roughly 40% of build time for validation and edge-case handling, not for the happy path. My checklist for any new client:
-
-1. Run the script against real data for a week before handoff. Don't trust the demo.
-2. Log every row that fails to parse, with the raw input. Email me a digest of failures daily.
-3. Write assertions: "price must be > 0 and < 100000." When an assertion fails, the script emails the client instead of silently writing garbage.
-4. Keep a `raw/` folder of every input snapshot, so we can replay and debug.
-
-That last one saved me twice when a client said "the numbers changed and we don't know why." I could replay Tuesday's scrape against Wednesday's and find the diff. The reason, both times: the site had changed a price field from dollars to cents for one category. Silent, plausible, wrong. The kind of bug that quietly costs someone money.
-
-## Honest Limitation
-
-This model has a ceiling, and I hit it around $400/month. Here's why: each client adds a small but real maintenance burden, and the work doesn't compound the way software products do. I'm not building a SaaS. I'm building a portfolio of fragile little machines, each tied to someone else's website.
-
-When a client's source site does a full redesign, that's a rebuild, not a patch. Two of those in one month and I'm working for free. I've turned down two clients because their sources were too volatile — one was a site that changed markup roughly every three weeks, and I could see the support cost in advance.
-
-The realistic path upward is productizing: taking the three or four most common requests and turning them into a small self-serve tool. I haven't done that yet. It's the next project, and it's harder than it sounds, because the edge cases are the product.
-
-## If You Want to Start
-
-Skip the "automation agency" branding. Find one person who does a repetitive task by hand, watch them do it once, and automate one piece of it. Charge $100. Fix what breaks. Repeat. The first client teaches you what to actually build. Everything I've described above came from getting that first $150 job slightly wrong and being too stubborn to quit.
+The barrier to entry is genuinely low. The barrier to staying in business is handling the maintenance honestly. That's the part most tutorials skip.
