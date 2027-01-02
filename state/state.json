@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "8th Pay Commission, gold, oil, rupee, AI spending, interest rates and more: Key factors to watch for your money in 2027 - Livemint",
+    "topic": "sydney fc vs brisbane roar",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -220,7 +220,8 @@
     "ai-companies-face-backlash-over-mishandling-of-user-data-wsj": 1798874096.9274108,
     "ai-mob-bosses-and-the-first-kill-by-a-robot-2027-s-most-trou": 1798878982.03422,
     "ai-and-the-search-for-abortion-care-in-india-orfonline-org": 1798879196.4887297,
-    "8th-pay-commission-gold-oil-rupee-ai-spending-interest-rates": 1798881435.7910042
+    "8th-pay-commission-gold-oil-rupee-ai-spending-interest-rates": 1798881435.7910042,
+    "sydney-fc-vs-brisbane-roar": 1798881559.5398495
   },
   "warmup": {
     "last_run": "2027-01-02 07:33",
