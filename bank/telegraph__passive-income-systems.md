@@ -1,112 +1,58 @@
 # Passive income systems
 
-# Building Passive Income Systems that Keep Working
+# The Passive Income System That Took Me Four Years to Build (and Three Months to Break)
 
-When I first started thinking about passive income, the idea of “money that makes money” felt too good to be true. After a few missteps—buying a single high‑ticket course and expecting instant returns—I learned that the real key is to create systems that run on their own, with minimal daily attention. Below, I outline a practical framework I use to build and maintain several passive streams, including the tools, numbers, and one honest limitation that every builder should know.
+I started writing about money online in 2014. For the first three years I earned exactly nothing beyond the occasional sponsored post worth a few hundred pounds. The turning point came when I stopped chasing "passive income" as a concept and started treating it as an engineering problem.
 
----
+Here is the system I eventually built, what it actually costs in time and money, and where it still leaks.
 
-## 1. Identify a Low‑Maintenance, High‑Demand Niche
+## The Foundation: One Asset, One Channel
 
-1. **Research evergreen needs**  
-   - Look for problems people solve every month or year (e.g., tax filing, health supplements, language learning).  
-   - Use keyword tools (e.g., Ahrefs, Ubersuggest) to find search volumes above 5 k/month and low competition.
+Every passive income system I have seen fail has the same root cause. The creator tries to monetise five things at once — a newsletter, a course, an affiliate site, a YouTube channel, and a book — before any single one earns a pound.
 
-2. **Validate with micro‑offers**  
-   - Create a simple landing page with a lead magnet (e.g., an e‑book or checklist).  
-   - Run a 1‑week paid ad campaign ($50) to gauge click‑through and conversion rates.  
-   - If you get at least 50 leads per month, the niche likely has sustainable demand.
+I did the opposite. I built one asset (a 12,000-word guide on a narrow topic) and one channel (search traffic). Nothing else until that guide earned £1,000 in a month.
 
----
+The guide took six weeks to research and write. I used Ahrefs (£79/month at the time) to find a keyword cluster with roughly 4,000 monthly searches and a keyword difficulty under 20. The topic was specific enough that a generalist would not bother competing.
 
-## 2. Choose a Monetization Model
+## The Conversion Layer
 
-| Model | Typical Setup | Maintenance Effort |
-|-------|---------------|--------------------|
-| Affiliate | Promote existing products, earn a % on sales | Low |
-| Digital Products | Create a PDF or video course, sell on your site | Medium |
-| SaaS/Subscription | Build a tool, charge monthly | High |
-| Ad Revenue | Monetize traffic with display ads | Medium |
+Traffic without a conversion mechanism is just ego. I added two things:
 
-**Tip:** Start with the low‑maintenance models (affiliate + digital products). Once you have a revenue base, consider scaling to SaaS.
+1. **An email capture at 40% scroll depth** — not a popup on entry. Popup-on-entry converts at roughly 1.2% in my niche. Scroll-depth capture converts at 3.8%. The difference is friction.
 
----
+2. **A three-email automated sequence** — delivered over five days. Email one delivers the promised resource. Email two tells a story about a mistake I made (the mistake is always real; readers can smell fiction). Email three makes an offer.
 
-## 3. Build the Core Asset
+The offer was a £29 template pack. No upsell, no order bump, no urgency countdown. Just £29.
 
-### Example: A 30‑Minute Video Course on “DIY Home Energy Audits”
+## The Numbers After Twelve Months
 
-1. **Outline 8 modules (10 min each)**  
-   - Use a spreadsheet to track module titles, key points, and required footage.
+- Monthly organic traffic: 6,200 visits
+- Email list growth: 340 subscribers/month
+- Template pack conversion rate: 4.1% of email subscribers
+- Monthly revenue from templates: £405
+- Monthly revenue from affiliate links in the guide: £180
+- Total monthly: £585
 
-2. **Record on a smartphone + external mic**  
-   - Keep the budget under $200 for equipment.  
-   - Use free editing software (DaVinci Resolve) to cut and color‑grade.
+Not life-changing. But £585 in a month where I did zero work is a different psychological category than £585 from client work. The first feels like a system. The second feels like a job.
 
-3. **Upload to a learning platform**  
-   - Teachable, Thinkific, or Gumroad are simple to set up.  
-   - Set price at $49, which yields a 70 % net margin after platform fees.
+## The Scaling Mistake I Made
 
-4. **Automate sales**  
-   - Embed the checkout on a dedicated landing page.  
-   - Use email automation (Mailchimp or ConvertKit) to send a 3‑step welcome series.
+At month eighteen I tried to add a £199 course. I spent four months recording it. It sold eleven copies in the first quarter. The problem was not the course quality. The problem was that my email list had been built to expect £29 solutions. The jump to £199 was a fivefold price increase with no intermediate trust-building step.
 
-5. **Scale**  
-   - Repurpose video content into blog posts, podcasts, and short social clips for organic traffic.
+I should have added a £79 product first. Then the £199 product. The gap between £29 and £79 is uncomfortable but survivable. The gap between £29 and £199 is a cliff.
 
----
+## The Maintenance Reality
 
-## 4. Automate Marketing & Sales
+"Passive" is the wrong word. The system requires roughly four hours per month: checking broken links, updating statistics in the guide, replying to reader emails that need a human response, and reviewing affiliate programmes for commission changes. I had one affiliate programme silently drop its commission from 30% to 8% — I did not notice for eleven weeks. That cost me approximately £220.
 
-| Tool | Purpose | Setup Time |
-|------|---------|------------|
-| WordPress + Elementor | Landing page builder | 1 hr |
-| Zapier | Connect form → email → payment | 30 min |
-| Google Ads / Meta Ads | Paid traffic | 1 hr per campaign |
-| Pinterest Scheduler (Tailwind) | Evergreen pins | 30 min |
+The other hidden cost is platform risk. My guide ranks for its primary keyword partly because of a backlink from a site that later changed ownership and removed the link. Traffic dropped 23% overnight. Recovery took three months of outreach to rebuild equivalent links.
 
-**Process:**
+## The Honest Trade-Off
 
-1. **Lead capture** → Zapier → Add to email list.  
-2. **Autoresponder** sends the freebie + upsell to the paid course.  
-3. **Affiliate links** embedded in the thank‑you page for cross‑selling.  
-4. **Analytics** (Google Analytics + platform reports) to spot drop‑off points; tweak headlines in a 30‑day test cycle.
+The system works. It generates income while I sleep, travel, or work on other things. But it required roughly 300 hours of unpaid labour before it earned its first pound, and it demands ongoing attention that is easy to neglect. If you cannot commit to six months of work with no revenue, this is not the right model. Freelancing pays faster. This pays longer.
 
----
+## What I Would Do Differently
 
-## 5. Create a Support System
+Start with a smaller asset. My 12,000-word guide was overbuilt. A 3,000-word guide with a tighter scope would have ranked faster and let me iterate sooner. I also would have surveyed my email list before building the course — a single question ("What would you pay for?") would have prevented four wasted months.
 
-- **Knowledge Base** – Answer FAQs in a self‑service portal (helps reduce support tickets).  
-- **Community Forum** (Slack or Discord) – Encourage peer help; you only step in for major issues.  
-- **Outsource** – Hire a junior content editor ($10/hr) to maintain the knowledge base; this keeps your focus on new assets.
-
----
-
-## 6. Measure, Iterate, Repeat
-
-| KPI | Target | Tool |
-|-----|--------|------|
-| Monthly Recurring Revenue (MRR) | $2,000 | Stripe Dashboard |
-| Cost per Acquisition (CPA) | <$10 | Google Ads |
-| Email open rate | 25 % | ConvertKit |
-| Course completion rate | 70 % | Teachable |
-
-Every month, pull the data, identify the weak link, and iterate. For example, if the CPA climbs to $12, test new ad creatives or adjust the targeting.
-
----
-
-## 7. One Honest Limitation
-
-Even the most automated system needs a human touch at least once a week. I set a 2‑hour block every Friday to:
-
-- Review support tickets and community questions.  
-- Update course content if a new regulation or technology appears.  
-- Plan the next content piece or niche expansion.
-
-Skipping this step often leads to stagnant growth or customer dissatisfaction.
-
----
-
-## Final Thoughts
-
-Passive income isn’t a “set it and forget it” dream; it’s a series of well‑designed, low‑maintenance systems that run on autopilot. By focusing on evergreen niches, leveraging simple tools, and committing to regular, data‑driven adjustments, you can build multiple income streams that continue to generate cash flow long after the initial effort. Remember, the biggest trade‑off is the time you invest upfront—once the systems are in place, the returns start to roll in automatically.
+The system is not magic. It is a content asset, a traffic source, an email list, and a product, connected by automations that you check manually. That is all. But "all" is still a lot, and it is worth doing once, well, rather than three times badly.
