@@ -1,51 +1,53 @@
 # Automation side hustles
 
-# How I Built a Side Hustle Selling Small Automations
+# I Turned Boring Office Tasks into a Side Hustle Selling Automations
 
-I started selling automations after I built a script that copied leads from a web form into a Google Sheet and sent me a text message. It took me about four hours to build. I charged $300 for it. That was the first time I realized people will pay to remove repetitive work from their day, even when the fix is small.
+The first automation I sold was a 20-minute workflow that moved website form submissions into a Google Sheet and posted a Slack alert. I charged $150. It took me about two hours to build, test, and hand off, including the email back-and-forth. That single job paid for my Make.com subscription for the next six months.
 
-Here is how I run this side hustle, what I charge, and the tools I actually use.
+I run this side hustle alongside a full-time job. I do not build enterprise software or complex AI agents. I sell small, specific automations to small businesses and freelancers who are tired of copying and pasting data between apps.
 
-## The services I sell
+## The service I sell
 
-I do not build enterprise workflows. I sell small, specific automations that save a business owner five to ten hours a week. The ones I repeat most often are:
+Most clients do not want a "digital transformation." They want one annoying task to stop eating their afternoon. Common examples I have built:
 
-- **Lead intake:** Typeform or Gravity Forms submission creates a row in Airtable, pings a Slack channel, and drafts a Gmail reply using a template.
-- **Invoice collection:** Gmail parses PDF attachments, extracts totals with a simple parser, appends them to a Google Sheet, and flags anything overdue.
-- **Price monitoring:** A Python script checks a list of product pages once a day and emails me when a price drops by more than a set percentage.
-- **Content cross-posting:** An RSS feed triggers posts to Twitter and LinkedIn through Make, with a delay between platforms so they do not look identical.
+- New inquiry forms added to a CRM and assigned to a salesperson in round-robin order
+- Invoices downloaded from email attachments and saved to a folder with a consistent filename
+- Event registrations added to a spreadsheet and added to a mailing list
+- Social media captions pulled from an Airtable base and scheduled to a buffer
+- Support tickets sorted by keyword and routed to different email addresses
 
-I charge flat fees for builds and a smaller monthly retainer for maintenance. A standard build ranges from $250 to $800 depending on how many apps are involved. Maintenance is usually $75 to $150 per month per automation. One client has paid me $150 every month for eighteen months to keep a lead-routing scenario running.
+The pattern is always the same: a human is manually moving information from Tool A to Tool B. I replace that human with a scenario that runs on a schedule or triggers on an event.
 
 ## My stack
 
-I keep the tool list short. Most client work happens in these four places:
+I keep the tool list short so I am not maintaining ten different platforms.
 
-- **Make.com** (formerly Integromat): The core of almost everything I sell. It connects apps without code and handles error routing better than Zapier for multi-step logic.
-- **Zapier:** Only when a client already pays for it and refuses to switch. It is easier to explain to non-technical owners, but more expensive at scale.
-- **Airtable:** Acts as the database for lead trackers, inventory logs, and client dashboards.
-- **Python with BeautifulSoup and Selenium:** For anything that requires scraping a website that does not have a public API.
+- **Make.com** (or Zapier) for the workflow logic
+- **Google Sheets** or **Airtable** as the lightweight database
+- **Gmail** or **Outlook** for triggers and notifications
+- **Slack** or **Discord** for internal alerts
+- **Tally** or **Typeform** for client-facing intake forms
+- **Loom** for recording handoff videos
 
-I host small Python scripts on Pipedream or a $5 DigitalOcean droplet. I do not manage servers for clients unless they ask for it.
+I rarely write custom code. If I need something beyond no-code, I use a Python script hosted on a cheap VPS, but I try to avoid that because it adds maintenance.
 
-## How I find work
+## How I find and price work
 
-I do not bid on generic "automation expert" postings on Upwork. Those are flooded. Instead, I look for businesses doing visible manual work and send a short Loom video showing their current process and a 60-second version of what the automation would do.
+I do not bid on freelance marketplaces anymore. I found that competing on price with overseas agencies drove rates down too far. Instead, I look for local service businesses—accounting firms, cleaning companies, boutique marketing agencies—and ask one question: "What spreadsheet do you update every Monday morning that you hate?"
 
-My outreach formula:
+When I find the task, I record myself doing it manually once, then build the automation in Make. I present the client with a before-and-after: here is the 45 minutes you spend every week, here is the two-minute setup that replaces it.
 
-1. Find a local business with a public website that accepts form submissions or publishes pricing pages.
-2. Record myself doing the manual task once—copying form entries into a spreadsheet, checking competitor prices, downloading reports.
-3. Build a working prototype in Make’s free tier using dummy data.
-4. Send the Loom video with a subject line like "Your form submissions are going to a spreadsheet by hand."
-5. Offer a 30-day fix-if-it-breaks guarantee. If the integration breaks in the first month, I repair it at no charge.
+Pricing structure:
 
-Most of my clients come from local Facebook groups and cold emails to service businesses—lawn care, cleaning, accounting, and e-commerce shops.
+- **Build fee:** $250 to $800 per automation, depending on the number of steps and apps involved
+- **Maintenance retainer:** $40 to $120 per month to monitor for broken connections and update credentials
+- **Training/handoff:** Included in the build fee; I record a five-minute Loom video showing the client how to turn it off or tweak a filter
 
-## A sample build from start to finish
+I aim for two to three builds per month. That adds up to roughly $1,000 to $2,000 in side income without interfering with my primary job.
 
-A recent client ran a small property-management company. Every time a new lease was signed, someone manually typed the tenant’s name, move-in date, and rent amount into three different spreadsheets and emailed the welcome packet.
+## The build process, step by step
 
-I built this:
-
-1. **Trigger:** Doc
+1. **Shadow the task.** I watch the client perform the manual work once and note every click, copy-paste, and decision point.
+2. **Map the apps.** I write down the trigger app, the action apps, and any data transformations needed (date formatting, capitalization, removing duplicates).
+3. **Build in Make.** I create the scenario using modules, test it with dummy data, then run it with real data while the client watches.
+4. **Add error handling.** I set up
