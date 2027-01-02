@@ -1,47 +1,28 @@
 # AI workflows
 
-# The AI Workflow I Use to Run a One-Person Online Business
+# How I Built an AI Workflow That Runs Without Me
 
-I used to spend two hours every morning copying text between ChatGPT, my email, and my website editor. It was tedious, and it capped how much I could earn because I was trading minutes for dollars. I rebuilt my business around AI workflows, and now I handle the same volume in roughly twenty minutes. Here is exactly how I set it up, what tools I use, and where it still falls short.
+I used to spend Tuesday mornings copying data from one spreadsheet to another, then rewriting the same email three times. It was boring, and I knew a machine could do it better. So I stopped doing it manually.
 
-## My core stack
+The first workflow I built took about four hours to set up. Here is what it looks like, step by step.
 
-I run everything through four connected layers:
+**Step 1: Catch the input.**  
+A potential client fills out a form on my website. The form sends the data to Make, an automation platform that watches for new submissions. I use Make because it lets me map fields visually without writing code.
 
-- **Capture:** Notion and Tally forms
-- **Processing:** Make (formerly Integromat) and the OpenAI API
-- **Storage:** Google Sheets and Airtable
-- **Delivery:** Gmail, WordPress, Substack, and Stripe
+**Step 2: Enrich the data.**  
+Make passes the lead’s name and company to Perplexity. I ask it to find one relevant detail about the company—a product launch, a leadership change, or a recent milestone—and return a single sentence. This costs less than a cent per run.
 
-I do not rely on a single "AI tool." I connect models to my actual business logic using automation glue. That distinction matters. A chatbot writes text; a workflow moves that text into the right place at the right time without me touching it.
+**Step 3: Draft the message.**  
+The enriched data goes to Claude. My prompt tells it to write a short, plain-language outreach email using that one detail. I specify no hype words, no exclamation points, and a maximum of four sentences.
 
-## Workflow 1: Content pipeline from idea to published
+**Step 4: Route it for review.**  
+Claude’s draft lands in a Notion database with a status set to “Needs Review.” Make also creates a Gmail draft with the lead’s email address already filled in.
 
-This is my highest-leverage workflow. It takes a raw idea and turns it into a long-form article, a newsletter issue, and three social posts.
+**Step 5: Send or scrap.**  
+Once a day, I open Notion, read the draft, and hit send or delete. Most days I send four out of five. The whole process takes me about eight minutes instead of the ninety minutes it used to take.
 
-**Step 1: Capture.** I drop a headline and three bullet points into a Notion database. A Make scenario watches that database for new entries.
+I run a second version of this workflow for invoice follow-ups. When a payment is seven days late, Make pulls the invoice number from Airtable, asks Claude to write a polite reminder, and drops it into my outbox. I have not written a collections email by hand in months.
 
-**Step 2: Draft.** Make sends the prompt to the OpenAI API with a system instruction I wrote once and refined over months. It returns a 1,200-word draft into a Google Doc. I do not publish unedited AI text. I spend ten minutes reviewing, adding one personal example, and checking links.
+The honest limitation is that the AI occasionally invents a detail or misses the tone I want. Because of that, I never let anything send without a human glance. The trade-off is speed versus total control: I save roughly seven hours a week, but I still have to babysit the output.
 
-**Step 3: Distribute.** Once I change the Notion status to "Ready," Make pushes the draft to WordPress as a scheduled post, copies a condensed version to Substack, and writes three Twitter/X threads into a separate Notion table for manual review.
-
-**Numbers:** This used to take me four hours per article. Now it takes twenty minutes of human time. I publish twice a week instead of once every two weeks, and my output has roughly tripled without hiring anyone.
-
-## Workflow 2: Client onboarding and invoicing
-
-When a new client fills out my Tally intake form, Make triggers a chain that used to require five separate emails.
-
-1. Make creates a client folder in Google Drive.
-2. It adds the client to an Airtable CRM with a unique ID.
-3. It sends a welcome email through Gmail with a Calendly link and a Stripe payment link.
-4. It logs the invoice in a Google Sheet that reconciles with Stripe automatically.
-
-**Numbers:** Onboarding dropped from forty-five minutes of back-and-forth to about ninety seconds. I have not lost a client to slow follow-up since I built it.
-
-## The honest limitation
-
-These workflows are not passive income. They are "less active" income. When Make updates its module, when an API key expires, or when WordPress changes its webhook behavior, a workflow breaks. I spend Saturday mornings fixing broken connections. If you hate maintenance, you will hate this. The trade-off is that I trade occasional debugging for not doing repetitive copy-paste work every day.
-
-## How to start without breaking everything
-
-Pick one repetitive task you do at least twice a week. Map every step on paper. Automate only the movement of data between tools you already use. Do not try to build the full system at once. I started with just the content draft step and added distribution three months later. The goal is not to remove yourself from the business; it is to remove the parts that feel like data entry.
+If you are starting from zero, pick one repetitive task that happens at least once a week, map the exact steps you take, and automate only the parts that follow the same pattern every time. Do not try to automate your judgment. Automate the drudgery around it instead.
