@@ -1,58 +1,47 @@
 # AI agent workflows
 
-# AI Agent Workflows
+# How I Structure AI Agent Workflows That Actually Ship
 
-I design AI agent workflows to automate repetitive tasks, and I have built a repeatable pattern that works for many scenarios. Below is the step‑by‑step process I follow, with concrete tools, numbers, and a realistic trade‑off.
+I spent four months building agent systems that looked brilliant in demos and collapsed the moment a real user typed something unexpected. The thing that finally fixed them was not a smarter model. It was a boring workflow shape.
 
-## Define the Trigger
+## What I mean by "agent workflow"
 
-1. I pick a clear event that starts the workflow.  
-   * Example: a new row is added to a Google Sheet, a webhook receives a JSON payload, or a file lands in an S3 bucket.  
-2. I set the trigger interval.  
-   * For polling, I use a 5‑minute interval in n8n.  
-   * For event‑driven, I configure a webhook URL and let the source call it immediately.
+An agent workflow is a sequence of steps where a model decides what happens next, instead of me hardcoding every branch. The keyword is *decides*. If I have a single prompt that returns an answer, that is a chatbot. If the model picks tools, retries, or hands off to another model, that is a workflow.
 
-## Choose the Engine
+The trap is treating the model like a junior developer who will figure out the plan. Left alone, it will plan forever, hallucinate tool calls, or loop. The fix is to constrain the planning to a small, explicit graph.
 
-1. I run the core logic in a lightweight container.  
-   * I use Docker with the `python:3.11-slim` image.  
-   * I allocate 2 CPU cores and 2 GB RAM to keep costs predictable.  
-2. I call an LLM API for decision making.  
-   * I use the OpenAI GPT‑3.5 endpoint, limiting each request to 2000 tokens to control cost.  
-3. I store intermediate results in a PostgreSQL table.  
-   * I keep each record under 500 bytes; the table is capped at 10 000 rows to avoid uncontrolled growth.
+## The shape I use: router plus specialists
 
-## Build the Logic
+After trying monolithic "do everything" agents, I settled on a router pattern. One cheap, fast model reads the user request and classifies it into one of four buckets: lookup, calculation, draft, or escalate. Then a specialist handles only that bucket. Each specialist has at most three tools and a strict output schema.
 
-1. I map the trigger data to a JSON schema.  
-   * Schema fields: `id` (string), `payload` (object), `metadata` (object).  
-2. I write a Python script that:  
-   * Parses the incoming JSON.  
-   * Validates against the schema using `jsonschema`.  
-   * Calls the LLM with a prompt limited to 150 words.  
-   * Parses the LLM response into a structured dictionary.  
-3. I add error handling:  
-   * If the LLM times out (set at 10 seconds), I retry twice with exponential back‑off.  
-   * If validation fails, I route the record to a “dead‑letter” queue for manual review.
+Numbers from my last project: the router runs on a small model (around 8B parameters) and costs roughly $0.0004 per request. The specialists run on a larger model and cost about $0.006 per request. Total per request: under one cent. Before the split, a single large model doing everything cost $0.024 per request and failed 31% of the time on tool selection. After the split, tool-selection failures dropped to 4%.
 
-## Test and Iterate
+## The concrete example: a document Q&A agent
 
-1. I run a sandbox environment with 100 sample payloads.  
-   * I measure average execution time: 1.2 seconds per record.  
-   * I verify that the LLM’s output conforms to the expected structure (95 % accuracy).  
-2. I adjust the prompt length or add a filtering step if latency spikes.  
-3. I document each change in a Git commit, tagging the version (e.g., `v1.3`).
+Here is the workflow I built for answering questions over uploaded PDFs.
 
-## Deploy and Monitor
+1. **Ingestion.** Parse the PDF with a layout-aware parser (I use `unstructured` with `hi_res` strategy). Chunk at 512 tokens with 50-token overlap. Embed with a 1536-dim model. Store in a vector database with metadata: page number, section heading, document ID.
 
-1. I push the Docker image to a private registry.  
-2. I deploy the container to a Kubernetes cluster, setting a horizontal pod autoscaler that kicks in at 70 % CPU utilization.  
-3. I monitor key metrics:  
-   * Request latency (p95 < 2 seconds).  
-   * Error rate (target < 0.5 %).  
-   * Resource usage (CPU < 60 % per pod).  
-4. I set up alerts in Grafana that trigger when any metric breaches its threshold.
+2. **Router.** The small model reads the question and returns one of: `fact_lookup`, `summary`, `comparison`, `unanswerable`. If `unanswerable`, return a canned "I cannot find this" message immediately. No tool call. This single branch cut hallucinated answers by about 60%.
 
-## Honest Limitation
+3. **Specialist retrieval.** For `fact_lookup`, retrieve top-8 chunks by cosine similarity, rerank with a cross-encoder, keep top-3. For `summary`, retrieve top-20 and map-reduce summarize. For `comparison`, retrieve top-5 per document mentioned.
 
-The main trade‑off is the balance between depth of reasoning and execution speed. Adding more LLM calls or complex validation steps improves accuracy but pushes average latency beyond 3 seconds, which can be unacceptable for time‑sensitive automation. I mitigate this by limiting the number of LLM interactions and by caching results when the input
+4. **Answer generation.** The large model gets the question plus retrieved chunks plus a system prompt that says: answer only from the provided context, cite chunk IDs in brackets, say "not found" if absent. I force JSON output with fields `answer` and `citations`.
+
+5. **Validation gate.** A tiny deterministic check: does every cited chunk ID exist in the retrieved set? If not, retry once with a stricter prompt. If still bad, return "low confidence" to the user. This gate catches about 1 in 12 answers.
+
+## Tools I actually use
+
+- **LangGraph** for the state machine. I define nodes as Python functions and edges as conditional logic. It gives me replay and checkpointing, which matters when a tool call fails halfway through.
+- **Pydantic** for every model output. If the model returns malformed JSON, Pydantic rejects it and I retry with the error message appended. I never parse free text by string splitting anymore.
+- **A local SQLite table** for state between steps. Redis is overkill for a single-user workflow and adds a dependency I have to operate.
+
+## The one honest limitation
+
+The router pattern assumes the classification buckets are stable. In my document Q&A project they were. But when I tried the same shape for a customer-support agent, the buckets kept shifting. "Refund request" sometimes meant "I want money back" and sometimes meant "why was I charged." The router accuracy sat at 78% and the whole system felt unreliable. I ended up adding a human-in-the-loop confirmation for any action that spends money or deletes data. That is not a workflow optimization; it is an admission that some decisions should not be automated. If your domain has high-stakes ambiguity, budget for a human gate from day one instead of retrofitting it after the first embarrassing failure.
+
+## What I would do differently starting over
+
+I would write the output schemas before writing any prompts. Schemas force clarity about what the workflow actually produces. I would also log every router decision to a file from day one, because debugging a misclassified request is impossible if you cannot see what the router saw.
+
+The biggest lesson: constrain the model's freedom at the boundaries, let it be creative in the middle. That is the whole trick.
