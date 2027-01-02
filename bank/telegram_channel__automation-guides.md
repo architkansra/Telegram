@@ -1,77 +1,94 @@
 # Automation guides
 
-# Automation Guides: How I Use Them to Build Systems That Actually Save Time
+# Automation Guides That Actually Save Time: A Field-Tested Playbook
 
-Most automation guides fail for one boring reason: they teach the tool, not the decision-making. I read guides for years before I built anything useful, and the shift happened when I stopped asking “How do I connect app A to app B?” and started asking “What task do I repeat often enough that a bad setup costs more than the automation saves?”
+I used to think automation meant “set it and forget it.” In practice, the automations that pay off are boring, narrow, and easy to inspect. The ones that fail are the ambitious ones nobody understands three months later.
 
-This is the framework I use for reading, testing, and building automation guides—especially if you want workflows that support freelancing, digital products, content operations, or a small online-earning system without turning your week into maintenance.
+This guide is for turning repeatable online-earning work into reliable workflows: lead intake, content formatting, client handoffs, invoice follow-ups, affiliate link checks, Telegram broadcast prep, and simple digital-product delivery. The goal is not to remove judgment. The goal is to remove the copy-paste layer between you and the judgment.
 
-## Start with the job, not the app
+## Start with a task inventory, not a tool
 
-Before opening Zapier, Make, n8n, IFTTT, or a Telegram bot tutorial, write down the exact job in one sentence.
+Before opening Zapier, Make, n8n, Airtable, or a Telegram bot, list the tasks you repeat. Score each one on three numbers:
 
-Good examples:
+- Frequency: how often it happens per month
+- Friction: minutes spent each time
+- Error cost: what breaks if you mess it up
 
-- “When a customer buys a template, deliver the download link and log the sale in a spreadsheet.”
-- “When a blog post is published, send a short summary to a Telegram channel and save the URL in an archive.”
-- “When a lead fills out a form, tag them, notify me, and create a follow-up task.”
+A task that happens 40 times a month and takes 6 minutes is 240 minutes. If a “good enough” automation cuts that to 90 minutes including checks, you saved 150 minutes. If the same task happens twice a month, skip it. Automating rare work is usually just procrastination with better branding.
 
-Bad examples:
+Good first candidates:
 
-- “Automate my business.”
-- “Use AI to do everything.”
-- “Connect all my apps.”
+- New lead from a form goes into a sheet, CRM, or Telegram notification
+- New purchase triggers delivery instructions and a tagged customer record
+- Blog post or script gets converted into a Telegram-ready draft
+- Invoice or payment reminder gets queued after a fixed interval
+- Broken affiliate links get flagged for review
+- Support inbox gets labeled by keyword before a human reads it
 
-The good version has a trigger, an action, and a finish line. If you cannot name those three things, the guide is not ready to follow yet.
+Bad first candidates:
 
-## The 4-part test I run on every automation guide
+- Anything involving legal or medical judgment
+- Anything where a small mistake creates a large refund or reputation hit
+- Anything you do not understand manually yet
+- Anything with no clear “done” condition
 
-I score any guide from 0 to 2 on four points. Anything below 6 is usually not worth copying blindly.
+## Map the workflow before you build it
 
-1. **Trigger clarity** — Does it define exactly what starts the flow? Example: “Stripe payment succeeded” is clear; “customer event happens” is not.
-2. **Data mapping** — Does it show which field goes where? Example: email into `{{1.customer_email}}`, product name into the message body, order ID into a tracking sheet.
-3. **Failure handling** — Does it mention retries, duplicate protection, logs, or alerts? A guide with no error path is a demo, not a system.
-4. **Maintenance cost** — Does it acknowledge permissions, API limits, changed fields, and broken connections? Real guides admit upkeep exists.
+Use this pattern: trigger, data, decision, action, log.
 
-A solid guide usually includes screenshots, sample payloads, and at least one “if this fails” note. A weak guide is mostly vibes and a giant zap that nobody can debug.
+Example: “When a Typeform lead arrives, add row to Google Sheets, check budget field, if budget is above threshold send Telegram alert to me, otherwise send a polite auto-reply and tag the lead.”
 
-## My practical build sequence
+Write it in plain language first. If you cannot explain it in one sentence, the automation is too big. Split it.
 
-Here is the order I use when turning a guide into a working workflow.
+A clean map includes:
 
-### 1. Map the manual process on paper
+- Trigger: what starts the workflow
+- Input fields: name, email, source, budget, product, message
+- Condition: what must be true for each path
+- Action: what happens next
+- Fallback: what happens if data is missing
+- Log: where the run is recorded
 
-Write the steps as they happen by hand. For a digital-product delivery flow, that might be:
+That last one matters. No log, no trust. Use a simple “Automation Runs” table in Airtable or Google Sheets with columns for timestamp, workflow name, input ID, status, error, and action needed.
 
-1. Customer pays.
-2. Receipt is sent.
-3. Download link is delivered.
-4. Buyer is added to the sheet.
-5. Buyer gets tagged for support.
-6. I get a notification if the payment is high value.
+## Pick the tool by shape, not hype
 
-If the manual process has seven steps but only three are repetitive and rule-based, automate those three. Do not automate judgment just because a guide shows an AI step.
+A simple rule:
 
-### 2. Pick the simplest tool that can survive the task
+- Zapier: fastest for common app-to-app connections, good when speed matters more than cost control
+- Make: better for multi-step logic, routers, and visual flow design
+- n8n: strong when you want self-hosting, custom code, or tighter data control
+- Google Sheets: underrated as a database for small operations
+- Airtable: better structure when records have relationships and views
+- Telegram Bot API: excellent for alerts, lightweight delivery, and internal ops
+- Notion: fine for documentation, weaker as a high-volume automation backend
 
-My rough rule:
+If a workflow has under 500 runs a month and uses standard apps, a hosted tool is often fine. If you are moving customer data at scale or need custom logic, consider n8n or a small server-side script. Do not self-host just to feel technical; self-hosting adds maintenance unless someone owns updates, backups, and monitoring.
 
-- **Zapier:** fastest for common app-to-app flows, good for non-code users.
-- **Make:** better branching, routers, and visual logic; good when one trigger has multiple paths.
-- **n8n:** strongest for self-hosting, custom logic, and privacy-sensitive data; more setup responsibility.
-- **IFTTT:** fine for simple consumer-style triggers, weak for serious business logic.
-- **Native automations:** tools like built-in form responders, shop receipts, and CMS webhooks are often enough.
+## Build the smallest useful version
 
-If a workflow needs two apps and one condition, do not deploy a self-hosted server. If it needs custom code, dozens of branches, or sensitive data, Zapier-level simplicity may become cramped.
+Do not build “the content automation system.” Build “turn approved outline into Telegram draft and save it to a review folder.”
 
-### 3. Build with fake data first
+A practical first version:
 
-Use a test purchase, a test email, a dummy form entry, or a sandbox webhook. Send five fake records through the flow and check every output.
+1. Create a source sheet with columns: title, angle, key points, CTA, status.
+2. Add a filter: only rows with status = “approved” are processed.
+3. Generate or assemble the draft from a template.
+4. Save output to Google Docs, Notion, or a markdown file.
+5. Send one Telegram message to a review channel with the draft link.
+6. Mark the row as “drafted” only after the save succeeds.
+7. If anything fails, mark it “needs review” and send an error note.
 
-I look for:
+Keep a human approval step until the workflow has a track record. Automation should earn autonomy.
 
-- Duplicate messages.
-- Missing fields.
-- Wrong formatting, like `$0` instead of `$49.00`.
-- Time-zone confusion in timestamps.
-- Broken
+## Use templates as the control layer
+
+Most bad automation output comes from vague prompts or vague templates. I prefer rigid templates with slots:
+
+- Hook: one concrete promise or problem
+- Body: three points, each with one example
+- Proof: what was tested, measured, or observed
+- Offer: what the reader can do next
+- Limitation: what this does not solve
+
+For an earning-
