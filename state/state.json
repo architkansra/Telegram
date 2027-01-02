@@ -98,11 +98,11 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "My 2027 Goals: Better Side Projects, 10 Research Papers and Some Very Small Models [devchallenge]",
+    "topic": "golmaal 5 release date",
     "until": 0,
-    "started_by": "medium",
+    "started_by": "mastodon",
     "used_by": [
-      "medium"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
@@ -209,7 +209,8 @@
     "automation-tips": 1798906731.293413,
     "grok-tou-claims-irrevocable-right-to-use-reproduce-and-redis": 1798906795.4194872,
     "install-jenkins-on-ec2-amazon-linux-2023-with-user-data-jenk": 1798906926.3331106,
-    "my-2027-goals-better-side-projects-10-research-papers-and-so": 1798907214.6124036
+    "my-2027-goals-better-side-projects-10-research-papers-and-so": 1798907214.6124036,
+    "golmaal-5-release-date": 1798907362.915347
   },
   "warmup": {
     "last_run": "2027-01-02 15:40",
