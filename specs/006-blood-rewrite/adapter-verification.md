@@ -4,7 +4,7 @@
 
 ## Scope
 
-This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers, media/source-capture helpers, AI adapter helpers, state-queue helpers, state-persistence helpers, message-routing helpers, alarm lifecycle helpers, campaign-update ledger helpers, account-watch helpers, trend helpers, prospector helpers, reminder helpers, watchdog helpers, live-manager helpers, suggestion helpers, clip-team helpers, settings helpers, and auditor helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
+This increment verified the existing Python live-adapter layer without replacing it and added pure Blood Git synchronization decision helpers, media/source-capture helpers, AI adapter helpers, state-queue helpers, state-persistence helpers, message-routing helpers, alarm lifecycle helpers, campaign-update ledger helpers, account-watch helpers, trend helpers, prospector helpers, reminder helpers, watchdog helpers, live-manager helpers, suggestion helpers, clip-team helpers, settings helpers, auditor helpers, and process-audit helpers. It did not make a real Telegram, AI, publishing, media, GitHub, deployment, or production publishing request.
 
 ## Evidence
 
@@ -13,7 +13,7 @@ This increment verified the existing Python live-adapter layer without replacing
 - `python3 -m unittest discover -s tests` — **172 tests passed**.
 - `blood check --offline` — passed.
 - `blood lint` — **0 findings**.
-- `blood test --engine native --offline` — **136 tests passed**, including pure Git decision, media/source-capture, AI adapter, state-queue, state-persistence, message-routing, alarm lifecycle, campaign-update ledger, account-watch, trend, prospector, reminder, watchdog, live-manager, suggestion, clip-team, settings, and auditor helpers.
+- `blood test --engine native --offline` — **139 tests passed**, including pure Git decision, media/source-capture, AI adapter, state-queue, state-persistence, message-routing, alarm lifecycle, campaign-update ledger, account-watch, trend, prospector, reminder, watchdog, live-manager, suggestion, clip-team, settings, auditor, and process-audit helpers.
 
 ## Trust Boundary
 

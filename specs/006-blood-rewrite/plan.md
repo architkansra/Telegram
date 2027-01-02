@@ -62,6 +62,7 @@ blood/
     ├── clip_team.blood
     ├── settings.blood
     ├── auditor.blood
+    ├── audit_manager.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
