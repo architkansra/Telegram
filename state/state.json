@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Agent pipelines",
+    "topic": "AI agents",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -231,7 +231,8 @@
     "the-200-month-profit-hack-using-ai-generated-seo-content-far": 1798871610.8892806,
     "i-turned-a-notion-habit-tracker-into-a-3k-month-ai-prompt-pa": 1798871768.0826502,
     "70-year-old-ceos-turning-telegraph-s-i-ll-never-retire-serie": 1798871985.742773,
-    "agent-pipelines": 1798872054.0701091
+    "agent-pipelines": 1798872054.0701091,
+    "ai-agents": 1798872233.6539779
   },
   "warmup": {
     "last_run": "2027-01-02 06:32",
