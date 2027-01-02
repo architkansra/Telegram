@@ -1,5 +1,5 @@
 # AI agents
 
-# AI Agents: My 3-Step Setup
+# AI agents: what actually saves time
 
-I build agents with one job. 1) JSON schema for every tool call. 2) Cap loops at 4 and log calls in SQLite. 3) Run 20 fixed tests. Stack: Python, OpenAI functions, Pydantic. Trade-off: validation adds ~120 ms per call, and the agent stays boring outside allowed tools.
+Inbox-triage agent: LangChain + 40-email eval set, ~6 hrs to build. Labels emails, drafts replies, stops for approval. Saves ~45 min/day. Catch: tone hallucinations on complaints—so I review flagged ones. Automate the boring, keep humans on the fragile.
