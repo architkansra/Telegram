@@ -1,22 +1,32 @@
 # Earning online
 
-# How I Made My First $1,000 Online (And What I'd Do Differently)
+# My Sustainable Online Income
 
-I still remember the first time money hit my account from something I built on a laptop. It was $47 from a digital product I'd spent a weekend making. Then $312. Then $1,043 in a single month. Not life-changing, but proof that the thing worked.
+I have built a reliable stream of online earnings by following a simple, repeatable process.
 
-Here's the exact path, minus the parts I've since abandoned.
+## 1. Choose a focused niche  
+I target a specific problem that many people face, such as organizing a home office for busy professionals. This clarity helps me craft messages that convert.
 
-**What I sold:** A Notion template pack for freelancers — client tracker, invoice log, project pipeline. Cost me $0 to make. I built it in Notion, exported the template link, wrote a two-page PDF explaining how to use it.
+## 2. Build a minimal landing page  
+I use Carrd to create a one‑page site with a free template. The page includes a headline, a brief value statement, and a ConvertKit form to capture email addresses.
 
-**Where I sold it:** Gumroad. Zero monthly fee, they take 10% + $0.50 per sale. I set the price at $19. I chose Gumroad over Shopify because setup took 20 minutes instead of a weekend.
+## 3. Join an affiliate program with recurring commissions  
+I enroll in a SaaS affiliate program that pays 30% each month. ShareASale handles the tracking and provides me with unique links.
 
-**How people found it:** Three channels, in order of impact:
-1. A 90-second Loom video walking through the template, posted in three Reddit communities where freelancers hang out. Took 45 minutes to record.
-2. A Twitter/X thread showing before/after of my own chaotic spreadsheet vs. the template. Linked the product at the end.
-3. One email to a list of 180 people I'd built from a free "freelance starter checklist" I gave away for six months.
+## 4. Produce reusable content  
+I create short tutorial videos using Canva, then upload them to YouTube and embed the videos on the landing page. The same videos are repurposed as Instagram Reels and LinkedIn posts.
 
-**The numbers that mattered:** Conversion from Loom viewers to buyers was roughly 1 in 40. From the thread, about 1 in 80. From the email list, 1 in 12. The email list was smallest but carried the business.
+## 5. Drive traffic with Pinterest  
+I design each pin in Canva, schedule 10 pins per day with Tailwind, and add UTM parameters so I can track clicks in Google Analytics. The pins focus on step‑by‑step visuals that solve the niche problem.
 
-**The honest trade-off:** I spent three months building an audience before I had anything to sell. That felt like wasted time. It wasn't — those 180 emails became my first real customers and my first testimonials. But I could have launched the product in week two and built the list *while* selling. Waiting for "enough audience" was a mistake I only caught in hindsight.
+## 6. Monitor performance in a spreadsheet  
+I maintain a Google Sheet that logs impressions, clicks, and conversions for every pin and video. This sheet lets me see which assets generate the most leads.
 
-If you're starting: pick one small, specific problem you've already solved for yourself. Package it. Put it somewhere free to sell. Tell 50 people who have that problem. Don't build the funnel first.
+## 7. Optimize ad spend  
+I allocate $50 per month to boost the top‑performing pins on Pinterest. The boosted pins consistently deliver a three‑to‑one return on ad spend, adding steady revenue.
+
+## 8. Reinvest in skill development  
+A portion of earnings goes toward a professional email copywriting course. After completing the course, my conversion rate rose by 12%, improving overall profitability.
+
+## Honest limitation  
+The main trade‑off is the initial learning curve; mastering the ad platform required roughly 30 hours of study and a modest budget before the system produced stable returns. This upfront investment is necessary to sustain the income stream.
