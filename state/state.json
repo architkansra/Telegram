@@ -81,7 +81,7 @@
     "telegram_channel": 1798835388.1555614,
     "affiliate_deals": 1798835388.1555614,
     "telegraph": 1798853846.525541,
-    "stars_paid_media": 1798830872.6259115,
+    "stars_paid_media": 1798853846.525541,
     "wordpress": 1798791982.8455293,
     "buttondown": 1798792176.838602,
     "star_subscriptions": 1798779671.5583475,
@@ -106,6 +106,7 @@
     ]
   },
   "topic_blocklist": {
+    "ai-agents": 1798766787.8643587,
     "india-s-ai-scope-from-outsourcing-powerhouse-to-owner-of-int": 1798767740.503944,
     "river-ai-releases-cutting-edge-river-1-base-model-developed-": 1798770340.3653822,
     "the-ai-graveyard-a-running-list-of-projects-and-startups-tha": 1798772398.9757302,
@@ -220,10 +221,10 @@
     "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923
   },
   "warmup": {
-    "last_run": "2027-01-02 01:37",
-    "spent": 25,
-    "queue_posts": 13,
-    "bank_posts": 5
+    "last_run": "2027-01-02 01:08",
+    "spent": 9,
+    "queue_posts": 11,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
