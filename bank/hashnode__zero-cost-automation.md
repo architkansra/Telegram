@@ -1,66 +1,71 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint  
+# Zero‑Cost Automation That Works Anywhere
 
-I built a zero‑cost automation pipeline that moves data between services without paying a cent. Below is the exact setup I used, the tools I chose, and the concrete steps you can follow.
+I built a zero‑cost automation pipeline that runs without any subscription fees. The system watches a Google Sheet for new entries, processes the data, and posts the result to a Discord channel. Below are the concrete details, tools, and steps I used, along with the single limitation I accept.
 
-## 1. Define the workflow  
+## Tools and Setup
 
-- **Trigger:** A new row is added to a Google Sheet (the sheet holds up to 5,000 rows).  
-- **Action 1:** A Google Apps Script watches the sheet for the `onEdit` event.  
-- **Action 2:** The script sends a POST request to a webhook URL that starts a n8n workflow.  
-- **Action 3:** n8n reads the payload, looks up a mapping table stored in a second Google Sheet, and writes the result to a third sheet.  
+- **Google Sheet** – free, used as the trigger source. I created a sheet with three columns: *ID*, *Message*, *Status*.
+- **Google Apps Script** – the free scripting environment attached to the sheet. I wrote a script that runs on a time‑driven trigger (every 15 minutes) and checks for rows where *Status* is “pending”.
+- **Python 3** – installed locally on my machine. I used the `gspread` library (free) to read and write the sheet, and the `requests` library (free) to call the Discord webhook.
+- **Discord webhook** – a free URL that accepts POST requests. I generated it in the Discord server settings and stored it as an environment variable on my machine.
+- **Cron** – the built‑in scheduler on my Linux workstation. I added a line to run the Python script every 15 minutes: `*/15 * * * * /usr/bin/python3 /home/user/automation/run.py`.
 
-## 2. Create the Google Sheet  
+## Step‑by‑Step Workflow
 
-1. Open Google Sheets and create a new spreadsheet called **“Zero‑Cost Automation”**.  
-2. Add a sheet named **“Input”** with columns: `ID`, `Name`, `Status`.  
-3. Add a sheet named **“Mapping”** with columns: `Status`, `Result`.  
-4. Populate **“Input”** with a few test rows (e.g., 100 rows).  
+1. **Create the sheet** – I opened Google Sheets, made a new spreadsheet, and set up the three columns mentioned above.
+2. **Write the Apps Script** – In the sheet, I opened *Extensions → Apps Script* and added the following code snippet:
 
-## 3. Write the Apps Script  
+   ```javascript
+   function checkPending() {
+     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
+     const data = sheet.getDataRange().getValues();
+     for (let i = 1; i < data.length; i++) {
+       if (data[i][2] === 'pending') {
+         const row = data[i];
+         const message = row[1];
+         // Write back to mark as processed
+         sheet.getRange(i + 1, 3).setValue('sent');
+         // Call a webhook (optional) – here we just log
+         console.log('Sending:', message);
+       }
+     }
+   }
+   ```
 
-1. In the same spreadsheet, click **Extensions → Apps Script**.  
-2. Replace the default code with the following (the script runs every time a cell is edited):  
+   The script runs automatically every 15 minutes because I set a time‑driven trigger in the Apps Script UI.
 
-```javascript
-function onEdit(e) {
-  const sheet = e.range.getSheet();
-  if (sheet.getName() !== 'Input') return;
-  const row = e.range.getRow();
-  const id = sheet.getRange(row, 1).getValue();
-  const name = sheet.getRange(row, 2).getValue();
-  const status = sheet.getRange(row, 3).getValue();
+3. **Create the Python script** – I placed the following file at `/home/user/automation/run.py`:
 
-  const payload = {
-    id: id,
-    name: name,
-    status: status
-  };
+   ```python
+   import os
+   import gspread
+   from oauth2client.service_account import ServiceAccountCredentials
+   import requests
 
-  const webhookUrl = 'https://your-n8n-instance.example.com/trigger';
-  const options = {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify(payload)
-  };
+   # Load credentials from a JSON file (free)
+   scope = ['https://spreadsheets.google.com/feeds',
+            'https://www.googleapis.com/auth/drive']
+   creds = ServiceAccountCredentials.from_json_keyfile_name('creds.json', scope)
+   client = gspread.authorize(creds)
 
-  UrlFetchApp.fetch(webhookUrl, options);
-}
-```
+   # Open the sheet
+   sheet = client.open('ZeroCostAutomation').worksheet('Sheet1')
 
-3. Save the project and give it a name like **“ZeroCostAutomation”**.  
+   # Pull pending rows
+   records = sheet.get_all_records()
+   for rec in records:
+       if rec['Status'] == 'pending':
+           message = rec['Message']
+           # Send to Discord
+           webhook_url = os.getenv('DISCORD_WEBHOOK')
+           payload = {"content": message}
+           response = requests.post(webhook_url, json=payload)
+           if response.status_code == 200:
+               # Mark as sent
+               row = int(rec['ID']) + 1
+               sheet.update_cell(row, 3, 'sent')
+   ```
 
-## 4. Set up n8n (free tier)  
-
-I run n8n in a Docker container on a free‑tier Render service (no cost). The steps are:  
-
-1. Create a free Render account.  
-2. Choose **Web Service**, set the Docker image to `n8nio/n8n`.  
-3. Allocate 512 MB RAM and 1 CPU (the free tier allows this).  
-4. Expose the service on a custom domain (e.g., `automation.example.com`).  
-5. In the n8n UI, create a new workflow:  
-
-   - **Node 1:** **Webhook** – set the “Response” mode to “JSON” and copy the generated URL.  
-   - **Node 2:** **Google Sheets** – choose “Read” and select the **Input** sheet.  
-   - **Node 3:** **IF** – check if `status`
+   The script

@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The $200/month profit hack: using AI-generated SEO content farms to monetize nic",
+    "topic": "I turned a Notion habit tracker into a $3k/month AI prompt pack",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -228,7 +228,8 @@
     "domain-experts-how-industry-experience-can-help-you-land-you": 1798869576.8627803,
     "anything-hacker-news-stewart-brand-has-died": 1798870759.0229874,
     "ai-can-assist-not-replace-human-mind-rules-telangana-hc-the-": 1798870957.1841114,
-    "the-200-month-profit-hack-using-ai-generated-seo-content-far": 1798871610.8892806
+    "the-200-month-profit-hack-using-ai-generated-seo-content-far": 1798871610.8892806,
+    "i-turned-a-notion-habit-tracker-into-a-3k-month-ai-prompt-pa": 1798871768.0826502
   },
   "warmup": {
     "last_run": "2027-01-02 06:32",
