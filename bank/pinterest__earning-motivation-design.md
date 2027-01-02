@@ -1,50 +1,25 @@
 # Earning motivation design
 
-# How I Design Pinterest Pins That Actually Drive Earnings
+# Earning Motivation Design: The Pin Layouts That Actually Get Saves
 
-I've spent the last three years designing pins for my own affiliate and digital-product accounts, and the single biggest shift in my results came when I stopped treating pins as art and started treating them as little sales arguments. My click-through rate on product pins went from roughly 0.4% to 2.1% after I rebuilt my templates around one question: what would make a stranger stop scrolling and trust enough to click?
+I design Pinterest pins for a small batch of finance and side-hustle accounts, and the ones that consistently earn saves aren't the prettiest ones. They're the ones that make the reader feel like the outcome is reachable before they've finished scrolling. After roughly 1,400 pins across four accounts, I've stopped chasing aesthetic perfection and started designing for one specific emotion: "I could do that."
 
-Here's the system I use now.
+Here's the framework I use now.
 
-## The three-second test
+## The Three-Second Hierarchy
 
-Every pin gets judged in three seconds or less. Pinterest feeds move fast, and a pin that needs a paragraph to explain itself dies in the feed. My rule: the headline must be readable at thumbnail size, the offer must be obvious, and the visual must signal the niche in under a second. I test this by shrinking the finished pin to 150 pixels wide on my monitor. If I can't read the headline and identify the topic, I rebuild it.
+A pin gets about three seconds of attention on mobile. In that window I need to deliver three things in this order: a number, a method, and a time commitment. Not a slogan. Not a quote. A number.
 
-## The template stack I actually use
+My highest-performing pin last quarter used this exact stack: "Earn $300" in 64pt Archivo Black at the top, "selling digital printables" in 22pt underneath, and "2 hours/week" in a small pill badge in the corner. That pin pulled 4,200 saves in its first month. The version with no time commitment got 340. The number creates the hook, the method creates the plan, and the time commitment removes the objection.
 
-I design in Canva Pro, but the tool matters less than the structure. I keep a library of six templates, each with the same bones:
+I use Canva Pro templates set to 1000x1500px for standard pins. Anything taller than 1500px gets cropped awkwardly in the feed, and anything shorter disappears into the noise.
 
-- **Aspect ratio:** 2:3, usually 1000 x 1500 pixels. This still performs best for me in search and home feed placement.
-- **Headline area:** top third, bold sans-serif, maximum seven words.
-- **Visual anchor:** middle third, one image or illustration, never a collage.
-- **Proof or detail strip:** bottom third, a short benefit line or a small price badge.
+## Color That Signals Money Without Shouting It
 
-I name templates by niche, not by aesthetic. "Home decor product pin" and "Finance lead magnet pin" are better labels than "Blue minimal" because the name reminds me what job the pin does.
+I stopped using green for money pins about eight months ago. Green reads as "finance blog from 2014" and blends into the feed. What I use now is a deep navy background (#1F2A44) with a warm gold accent (#D4A93F) for the number and the badge. Navy signals trust, gold signals value, and together they don't trigger the "scammy affiliate" reflex that bright green plus white tends to trigger.
 
-## Color and contrast rules that move the needle
+For text contrast I keep the body text at #F5F5F5 rather than pure white. Pure white on navy vibrates slightly on most phone screens, and that vibration reads as cheap even when people can't name why.
 
-I tested muted palettes against high-contrast ones across 90 days of posting. Muted, on-brand colors looked better in my profile grid but underperformed in the feed by about 35%. High-contrast combinations — dark navy text on cream, white text on deep green, black on warm yellow — consistently won. I now design pins to be legible before they are beautiful.
+## The One Limitation I'd Be Honest About
 
-One more detail: I put the most important word of the headline in a different color or weight. Not the whole headline, just one word. It creates a focal point that survives the scroll.
-
-## The copy formula
-
-My headline formula has three slots: **outcome + audience + mechanism**. Example: "Save $200 a Month on Groceries With This Pantry System." Outcome (save $200), audience (implied shopper), mechanism (pantry system). I write ten headlines per pin concept and pick the one that sounds most specific. Specificity beats cleverness every time.
-
-The description underneath gets the keywords, one clear call to action, and a link. I front-load the first 50 characters because that's what shows in search.
-
-## The honest trade-off
-
-Here's the limitation I can't design around: a beautiful, high-converting pin cannot rescue a weak offer or a slow landing page. I've had pins with 4% click-through rates send traffic to pages that converted at 0.2% because the product description was vague. The pin is the door, not the room. I now audit landing pages before I scale pin volume, and I cap new pin campaigns at 20 designs until the downstream numbers prove out. If the page doesn't convert, more pins just buy more disappointment.
-
-## My weekly workflow
-
-1. Pull the top three performing pins from the last month and note the common elements.
-2. Write ten headlines for one new offer.
-3. Build three pin variants in my template system, varying only color and headline.
-4. Schedule them spaced across the week, not all at once.
-5. After seven days, keep the variant with the highest outbound clicks and retire the other two.
-
-That's it. No complex A/B testing tools, no daily design sprints. Consistency and specificity do the work.
-
-If you're starting from zero, pick one offer, build one template, and post three pins a week for a month before judging anything. The data needs volume to speak.
+This framework works poorly for pins targeting audiences over 55. Older scrollers respond better to softer palettes and longer-form text overlays, and my click-through rate on the navy-and-gold stack dropped by roughly half when I tested it on a retirement-income account. For that audience I switch to a cream background (#F7F2E7), dark charcoal text, and longer sentences in the overlay. The trade-off is that those pins save less frequently but drive more outbound clicks. So the design choice really depends on whether the account's goal is saves or site traffic, and I've learned not to force one template across every niche.
