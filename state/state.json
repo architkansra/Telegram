@@ -98,15 +98,14 @@
   "last_commit": "154654b1c6d9bec8e25e94499697a79aa7a5e3fd",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092c\u0949\u0930\u094d\u0921\u0930-\u0917\u093e\u0935\u0938\u094d\u0915\u0930 \u091f\u094d\u0930\u0949\u092b\u0940",
+    "topic": "Domain experts: How industry experience can help you land your dream AI job - CNBC",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "2027-gold-silver-outlook": 1798782961.680553,
     "ai-accountability-who-should-be-responsible-when-artificial-": 1798786685.318515,
     "microsoft-ai-chief-s-2027-predictions-read-like-science-fict": 1798787285.9750612,
     "ai-dreams-take-stage-at-ces-exhibit-but-fears-lurk-in-backgr": 1798787462.9863448,
@@ -225,7 +224,8 @@
     "cbi-bribery-case-union-bank": 1798864538.6840072,
     "auckland-vs-northern-districts": 1798864790.8453462,
     "the-hidden-cost-of-24-7-automation-why-73-of-ai-systems-fail": 1798864951.2916214,
-    "maximum-ai-solutions-built-for-community-needs-by-an-institu": 1798868297.127863
+    "maximum-ai-solutions-built-for-community-needs-by-an-institu": 1798868297.127863,
+    "domain-experts-how-industry-experience-can-help-you-land-you": 1798869576.8627803
   },
   "warmup": {
     "last_run": "2027-01-02 05:17",
