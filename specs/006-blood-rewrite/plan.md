@@ -60,6 +60,7 @@ blood/
     ├── live_manager.blood
     ├── suggestion.blood
     ├── clip_team.blood
+    ├── settings.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
