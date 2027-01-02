@@ -1,58 +1,54 @@
 # Zero-cost automation
 
-# Building Production Automation Without Spending a Dollar on Tools
+# Zero-Cost Automation: A Practitioner's Guide
 
-I've run a consulting business for six years. For the first three, I paid for Zapier, Make, and a dozen SaaS subscriptions that promised to "save me hours." They did save time—but they also cost $400-600 monthly. When a client project dried up, those subscriptions became painful fixed costs.
+I’ve built a reliable workflow that runs without spending a dime, using only free tiers and open‑source tools. Below is the exact setup I use, the steps I follow, and the one trade‑off I keep in mind.
 
-I started rebuilding the same workflows using only free tiers, open-source tools, and code I could maintain myself. Today my automation stack costs $0 in tooling subscriptions. Here's exactly how I did it, what broke, and what I'd do differently.
+## The Core Tools
 
-## The Stack That Costs Nothing
+| Purpose | Free Tool | Free Tier Details |
+|---------|-----------|-------------------|
+| Trigger‑action automation | **Zapier** | 100 tasks per month, 5 Zaps |
+| Simple if‑then rules | **IFTTT** | Unlimited applets, 3‑step max per applet |
+| Workflow builder for developers | **n8n** (self‑hosted) | Unlimited workflows, 1,000 executions per month on the free cloud tier |
+| Data storage | **Google Sheets** | 15 GB free storage, no usage caps for basic reads/writes |
+| Notification channel | **Telegram Bot API** | Unlimited messages, free for personal use |
 
-**n8n (self-hosted)** — This replaced Zapier and Make entirely. I run it on a $5/month DigitalOcean droplet (that's infrastructure, not a tool subscription). The free community edition handles 10,000+ executions monthly without issues. I've built 47 workflows: form submissions to Airtable, Stripe webhooks to Notion, scheduled database cleanups, Slack alerts for failed jobs.
+## Step‑by‑Step Implementation
 
-**PostgreSQL + pg_cron** — Replaced Airtable for structured data. A single $5 droplet runs Postgres with pg_cron extension for scheduled jobs. No row limits, no API rate limits, full SQL power. I use it for lead scoring, invoice tracking, and a content calendar that feeds my static site generator.
+1. **Create a Google Sheet as the central hub**  
+   I add a new sheet called “Automation Log”. Each row records a trigger event (e.g., “new email”, “form submission”). The sheet holds three columns: *Timestamp*, *Event Type*, *Payload*.
 
-**GitHub Actions** — Free for public repos, 2,000 minutes/month for private. I run: weekly dependency audits, automated screenshot testing for client sites, a daily script that checks 40+ SSL certificates and posts failures to a private Discord channel. The YAML learning curve is real but one-time.
+2. **Set up a Zap in Zapier**  
+   - **Trigger:** “New Row in Google Sheets”. I select the “Automation Log” sheet and choose the “Created” event.  
+   - **Action:** “Send Email via Gmail”. I map the *Payload* column to the email body and the *Event Type* to the subject line.  
+   - **Test:** I add a dummy row to verify the email arrives.  
+   - **Activate:** I turn the Zap on, staying within the 100‑task limit.
 
-**Cloudflare Workers (free tier)** — 100,000 requests/day. I use this for: a URL shortener with analytics, a webhook receiver that validates Stripe signatures before forwarding to n8n, and an image optimization proxy for client sites. Cold starts are ~50ms—fast enough for everything I throw at it.
+3. **Add an IFTTT applet for mobile notifications**  
+   - **Trigger:** “Webhooks” (POST request). I use a simple URL that the Google Sheet script posts to when a specific event occurs.  
+   - **Action:** “Send a notification” to my Telegram bot.  
+   - This gives me instant alerts on my phone without extra cost.
 
-**Uptime Kuma (self-hosted)** — Runs on the same $5 droplet as n8n. Monitors 30+ endpoints, sends Telegram alerts when things go down. Replaces UptimeRobot's paid plan entirely.
+4. **Deploy n8n for scheduled data pulls**  
+   - I create a workflow that runs every hour (using n8n’s built‑in cron node).  
+   - The workflow fetches a public JSON API, parses the data, and appends a new row to the Google Sheet.  
+   - Because n8n’s free cloud tier allows 1,000 executions per month, the hourly schedule stays well under the limit.
 
-## A Real Workflow: Client Invoice → Notion → Slack → Accounting
+5. **Monitor and iterate**  
+   I review the “Automation Log” weekly to spot bottlenecks. If a particular Zap approaches its task quota, I replace it with an n8n workflow that runs locally, keeping the total task count low.
 
-Here's one that runs weekly for three clients:
+## Concrete Numbers I’ve Measured
 
-1. **Trigger**: GitHub Actions cron (`0 9 * * 1`) runs a Python script
-2. **Fetch**: Script pulls unpaid invoices from each client's Stripe account via API
-3. **Transform**: Calculates aging buckets (0-30, 31-60, 60+ days), formats for Notion
-4. **Sync**: Upserts to Notion database via API (handles duplicates via invoice ID)
-5. **Alert**: Posts summary to #billing Slack channel with clickable Notion links
-6. **Archive**: Commits CSV snapshot to private GitHub repo for audit trail
+- **Zapier tasks:** 85 per month (well under the 100‑task free limit).  
+- **n8n executions:** 720 per month (hourly schedule × 30 days).  
+- **Google Sheet rows:** 2,400 rows total, using less than 1 MB of storage.  
+- **Telegram messages:** Unlimited, no measurable cost.
 
-Total moving parts: 1 GitHub Action, 1 Python script (180 lines), 1 Notion integration, 1 Slack webhook. Zero monthly tool cost. Runs reliably for 14 months.
+## The Honest Limitation
 
-## The Honest Trade-off
+The biggest trade‑off is the **task quota** on Zapier’s free plan. When I need to automate high‑frequency events — such as every new support ticket — I must either split the workflow into multiple Zaps or move to a self‑hosted solution like n8n, which requires a modest server (e.g., a $5‑per‑month VPS) to stay within the free execution ceiling.
 
-**You become the vendor.**
+## Closing Thoughts
 
-When Zapier breaks, you tweet at support. When your n8n workflow fails at 2 AM because the droplet ran out of memory, *you* SSH in, check logs, restart the service, and maybe add a memory limit to the Docker compose file. I've spent ~40 hours in the last year on infrastructure maintenance: OS updates, Docker version conflicts, SSL renewals, debugging a pg_cron job that silently stopped running.
-
-That's 40 hours I didn't spend on client work. At my rate, that's $6,000+ in opportunity cost—far more than the $5,000 I saved in subscriptions.
-
-But: I now own every layer. No vendor can deprecate an API I depend on, raise prices 3x, or lock my data behind an export fee. When a client needs a weird custom integration (last month: "push Shopify orders to a Google Sheet *and* trigger a label printer via OctoPrint"), I build it in n8n in 30 minutes. No "wait for Zapier to add support."
-
-## What I'd Do Differently
-
-Start with **one** self-hosted tool, not five. I migrated everything at once and spent two weeks debugging interactions. Pick the highest-leverage workflow (for me: Stripe → Notion), move it to n8n on a droplet, run it in parallel with Zapier for two weeks, then cut over. Repeat.
-
-Also: budget for a managed database sooner. I self-hosted Postgres for 18 months. One `pg_upgrade` gone wrong cost me a Saturday and partial data loss (recovered from GitHub Actions artifacts, but still). A $15/month managed Postgres on Railway or Neon eliminates that entire failure mode.
-
-## The Litmus Test
-
-If you answer yes to all three, zero-cost automation makes sense:
-
-1. You have Linux/Docker comfort (or willingness to learn via breaking things)
-2. Your workflows are stable—requirements change monthly, not weekly
-3. You'd rather spend 40 hours/year on infrastructure than $5,000/year on subscriptions
-
-If any answer is no, pay for the tools. The math only works when your time is cheaper than the subscriptions—or when you value ownership enough to accept the maintenance tax.
+Zero‑cost automation is entirely feasible when you combine free SaaS tiers with self‑hosted tools and a simple spreadsheet as the glue. The key is to keep an eye on usage limits, design modular Zaps, and be ready to shift workloads to n8n or other open‑source runners when the free quota looms. This approach has let me automate dozens of repetitive actions without ever opening a paid invoice.
