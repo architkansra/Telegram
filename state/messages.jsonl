@@ -1,5 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T09:16:25Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: 8th Pay Commission, gold, oil, rupee, AI spending, - 6h window, sab content works isko use karenge", "ts": "2027-01-02T09:16:39Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3509 -> 2566 chars)", "ts": "2027-01-02T09:17:15Z"}
 {"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: 8th Pay Commission, gold, oil, rupee, AI spending, interest ) - post BLOCK", "ts": "2027-01-02T09:17:15Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 8th Pay Commission, gold, oil, rupee, AI spending,", "ts": "2027-01-02T09:17:15Z"}
@@ -398,3 +396,5 @@
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2027-01-02T12:21:44Z"}
 {"type": "reserve_bank2_used", "id": "electronhub", "work": "electronhub", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2027-01-02T12:22:34Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2027-01-02T12:22:34Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T12:22:53Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2027-01-02T12:22:53Z"}
