@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "trending tool: PocketNT \u2014 Run Windows programs on Android without a virtual machine: ARM64 nativ",
+    "topic": "trending tool: Droidmony \u2014 HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
     "until": 0,
-    "started_by": "buttondown",
+    "started_by": "telegram_channel",
     "used_by": [
-      "buttondown"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -236,13 +236,15 @@
     "how-to-read-python-mlflow-expectations-in-typescript-without": 1798872381.745444,
     "trending-tool-tinydroid-an-entire-android-emulator-in-50-mb-": 1798872425.9460027,
     "trending-tool-wet-pixels-pixel-art-solved-with-dynamic-light": 1798872492.3475535,
-    "trending-tool-pocketnt-run-windows-programs-on-android-witho": 1798872589.3148549
+    "trending-tool-pocketnt-run-windows-programs-on-android-witho": 1798872589.3148549,
+    "trending-tool-droidmony-harmonyos-as-an-ordinary-app-on-arm6": 1798872652.27981,
+    "best-ai-tools-deals": 1798872701.5538197
   },
   "warmup": {
-    "last_run": "2027-01-02 06:32",
-    "spent": 40,
+    "last_run": "2027-01-02 06:52",
+    "spent": 38,
     "queue_posts": 13,
-    "bank_posts": 8
+    "bank_posts": 19
   },
   "posting_pause": false,
   "initial_fill_done": true,
