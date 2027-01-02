@@ -98,18 +98,14 @@
   "last_commit": "154654b1c6d9bec8e25e94499697a79aa7a5e3fd",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0cb0\u0cbe\u0cb7\u0ccd\u0c9f\u0ccd\u0cb0\u0cc0\u0caf \u0cae\u0cbe\u0ca8\u0cb5 \u0cb9\u0c95\u0ccd\u0c95\u0cc1\u0c97\u0cb3 \u0c86\u0caf\u0ccb\u0c97",
+    "topic": "Maximum AI Solutions built for community needs by an Institution - India Book of Records",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "india-needs-its-own-ai-law-here-are-five-ways-to-make-it-wor": 1798780625.0169525,
-    "ask-hn-good-alternatives-to-claude": 1798781208.974012,
-    "honest-errors-or-fraud-ai-audits-of-scientific-papers-raise-": 1798781452.1699216,
-    "home-assistant-beyond-the-light-switch": 1798781783.5069294,
     "malabar-gold-price-january-2027": 1798782250.4548936,
     "2027-gold-silver-outlook": 1798782961.680553,
     "ai-accountability-who-should-be-responsible-when-artificial-": 1798786685.318515,
@@ -229,7 +225,8 @@
     "a-rust-gpu-driver-on-a-google-cloud-t4-gemma-4-at-the-speed-": 1798864296.0076296,
     "cbi-bribery-case-union-bank": 1798864538.6840072,
     "auckland-vs-northern-districts": 1798864790.8453462,
-    "the-hidden-cost-of-24-7-automation-why-73-of-ai-systems-fail": 1798864951.2916214
+    "the-hidden-cost-of-24-7-automation-why-73-of-ai-systems-fail": 1798864951.2916214,
+    "maximum-ai-solutions-built-for-community-needs-by-an-institu": 1798868297.127863
   },
   "warmup": {
     "last_run": "2027-01-02 05:17",
