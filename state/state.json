@@ -98,11 +98,11 @@
   "last_commit": "15a9e9680cd36b249468c302059feab59e82fb54",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "al-faisaly vs al-riyadh",
+    "topic": "2026 broadband speed thresholds for AI earning tools",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -211,7 +211,8 @@
     "sol-de-janeiro-embraces-an-ai-native-supply-chain-planning-s": 1798896775.168445,
     "project-overview-12-predictions-for-ai-2027-mit-media-lab": 1798898831.800815,
     "2026-in-llms-the-year-of-tools-in-a-loop": 1798898898.7359428,
-    "al-faisaly-vs-al-riyadh": 1798898976.297274
+    "al-faisaly-vs-al-riyadh": 1798898976.297274,
+    "2026-broadband-speed-thresholds-for-ai-earning-tools": 1798899541.6620703
   },
   "warmup": {
     "last_run": "2027-01-02 13:59",
