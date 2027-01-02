@@ -98,11 +98,11 @@
   "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Ask HN: What tools are you using to avoid AI lock in?",
+    "topic": "pradhan mantri viksit bharat rozgar yojana",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -220,7 +220,8 @@
     "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886,
     "cupid-tfci-baazar-style-drop": 1798859535.9034119,
     "ai-won-t-seize-power-by-force-we-will-surrender-our-minds-on": 1798859809.095575,
-    "ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in": 1798860292.4825027
+    "ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in": 1798860292.4825027,
+    "pradhan-mantri-viksit-bharat-rozgar-yojana": 1798860432.6273172
   },
   "warmup": {
     "last_run": "2027-01-02 02:36",
