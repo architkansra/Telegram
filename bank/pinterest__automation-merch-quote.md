@@ -1,33 +1,65 @@
 # Automation merch quote
 
-# Crafting an Automation Merch Quote That Converts
+# Building an Automated Pipeline for Quote-Based Merch Pins on Pinterest
 
-I start every automation merch quote by gathering a clear brief from the client. The brief should specify the product type (t‑shirt, mug, tote), the design style (minimalist, bold typography, illustration), and the target audience (fitness enthusiasts, entrepreneurs, hobbyists). I request any existing logo files, color palettes, or reference images to avoid guesswork.
+Quote-based apparel and mugs remain reliable drivers of organic Pinterest traffic because text is inherently scannable. A user scrolling quickly can digest a punchy four-word phrase in less than half a second. When that phrase resonates, it triggers a save or a click.
 
-**Step 1 – Define the base product cost**  
-I use Printful’s price calculator to get the exact base cost for each item. For a standard unisex t‑shirt the base cost is $8.00, for a ceramic mug it is $4.50, and for a canvas tote it is $6.00. I note these figures in a spreadsheet so the numbers stay consistent across quotes.
+To feed an automated print-on-demand catalog without spending hours manually tweaking designs in desktop layout software, I use a headless rendering pipeline. It translates clean string quotes into two distinct assets: a 300 DPI print-ready design file and an optimized 1000x1500 pixel Pinterest pin.
 
-**Step 2 – Estimate design time**  
-I break the design process into three measurable tasks: concept sketch (15 minutes), vector illustration (45 minutes), and final layout adjustments (30 minutes). Using my own average hourly rate of $30, the design labor for a t‑shirt totals $30 × (0.25 + 0.75 + 0.5) = $30 × 1.5 = $45. I round this to $45 for simplicity.
+Here is the technical blueprint for the design pin engine, the exact asset layout, and the points where automation requires strict guardrails.
 
-**Step 3 – Add a markup for profit**  
-My standard markup is 200 % of the combined cost (product + design). For the t‑shirt example:  
-- Product + design = $8 + $45 = $53  
-- 200 % markup = $53 × 2 = $106  
-- Final quote = $106 + $53 = $159  
+---
 
-I present the breakdown in the quote so the client sees exactly how the price is derived.
+## 1. Asset Architecture: The Dual-File Structure
 
-**Step 4 – Choose the delivery format**  
-I deliver the final artwork as a high‑resolution PDF (300 dpi) with CMYK color settings, and I also provide a PNG preview for quick sharing on social platforms. All files are uploaded to a shared Google Drive folder, and I send the client a short email with the link and a brief note on usage rights.
+Every entry in my quote database contains three core fields:
+* `quote_text` (the copy)
+* `author_or_tag` (attribution or niche bucket, such as *Minimalist Stoic* or *Developer Humor*)
+* `target_sku` (e.g., black ceramic mug, heavyweight cotton tee, canvas tote)
 
-**Tools I rely on**  
-- **Adobe Illustrator** for vector creation and precise color control.  
-- **Canva Pro** for quick mock‑ups when the client wants to see the design on different products before committing.  
-- **Printful** for base cost verification and automatic file preparation for printing.  
-- **Google Sheets** to keep a live calculation sheet that updates if the client changes product quantities or design complexity.
+A headless script processes each record into two synchronized outputs:
 
-**One honest limitation**  
-The 200 % markup works well for premium‑positioned brands, but it can deter price‑sensitive customers. If I lower the markup to 150 %, the profit margin drops from 60 % to 40 %, which may not cover my time and platform fees. I always inform the client of this trade‑off up front so they can decide whether volume sales or higher per‑item profit better align with their business model.
+1. **The Production Asset (Vector or 4500x5400 PNG):** Transparent background, centered text, strictly black or white depending on the garment color mapping. This asset pushes directly to the print-on-demand provider via API to populate the product listing.
+2. **The Pinterest Pin Asset (1000x1500 PNG):** A composite vertical image containing the merch mockup, an enlarged typography preview for mobile readability, and a subtle destination domain watermark.
 
-By following these concrete steps — clear brief, exact product cost, quantified design time, transparent markup, and precise file delivery — I produce automation merch quotes that are both professional and easy for clients to understand. The process remains repeatable, and the numbers stay consistent no matter when the quote is reviewed.
+```
++-----------------------------------+
+|            1000 x 1500            |
+|                                   |
+|   [ 600px: Product Mockup ]       |
+|   (Tee/Mug isolated on neutral    |
+|    light gray or warm beige)      |
+|                                   |
+|-----------------------------------|
+|                                   |
+|   [ 700px: High-Contrast Quote ]  |
+|   Dynamic font size: 64px - 96px  |
+|   Line height: 1.25               |
+|   Contrasting readable block      |
+|                                   |
+|-----------------------------------|
+|   [ 200px: Action & Attribution ] |
+|   "Available on heavy cotton"     |
+|   domain.com | Brand Mark         |
++-----------------------------------+
+```
+
+---
+
+## 2. Dynamic Typesetting with Headless HTML/CSS
+
+While Python’s Pillow library handles basic image manipulation quickly, it struggles with modern typography features like dynamic tracking, clean kerning pairs, and vertical centering. Instead, I use a headless browser instance (via Playwright or Puppeteer) to render an HTML/CSS template to an image buffer.
+
+CSS gives you native flexbox centering, robust web font rendering, and effortless balance control.
+
+### The Template Logic
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1000px;
+      height: 1500px
