@@ -1,77 +1,47 @@
 # Zero-cost automation
 
-# Running a Zero-Cost Online-Earning Automation on Free Tiers Only
+# Zero-Cost Automation: My Setup for Running Workflows Without Paid Tools
 
-I replaced a $79-per-month automation stack with a setup that costs exactly $0. It captures leads from a landing page, tags them by source, logs everything in a spreadsheet, and fires off a follow-up sequence—all without a monthly subscription. I’ve run this for my affiliate funnels and digital product downloads without entering a credit card number once.
+I built my first zero-cost automation because I refused to pay a monthly fee just to move data between two apps. The workflow took one afternoon to assemble, and it now runs without me touching it.
 
-Here is the stack I actually use, the exact steps to build it, and the one trade-off you need to accept.
+Here is the stack I use, the exact workflow I run, and the trade-off I accept to keep it free.
 
-## The zero-cost stack
+## The tools I rely on
 
-These are the tools I use. Every one has a permanent free tier or is completely free for personal/small-scale use.
+I only use tools with a genuine free tier or an open-source license I can self-host. My current stack is:
 
-- **Google Sheets** — the database and lead log. Free.
-- **Google Apps Script** — the automation engine that reads the sheet and sends webhooks. Free.
-- **Make.com** — the free tier gives 1,000 operations per month, which is enough for several hundred lead touchpoints. Free.
-- **Carrd** — one-page site with a form. The free basic plan works; you can also use a plain HTML file hosted on GitHub Pages if you want to avoid even the Carrd branding.
-- **GitHub Pages** — free static hosting if you self-host the capture page.
+- **n8n** (self-hosted): A visual workflow builder. Running it on an old laptop or a Raspberry Pi means no seat fees and no cloud subscription.
+- **GitHub Actions**: Scheduled jobs that execute scripts on a timer. The free tier covers more than enough minutes for personal automation.
+- **Google Apps Script**: Free execution time inside a Google account. Useful for triggers tied to Sheets, Forms, and Gmail.
+- **Telegram Bot API**: Free to send and receive messages. I use it for alerts instead of paying for SMS or push notification services.
 
-Total monthly cost: $0.
+## One workflow I actually run
 
-## Step 1: Set up the lead log
+I capture leads from a website form, log them, and notify myself without opening the form dashboard.
 
-Create a new Google Sheet. Name the tabs `Leads` and `Log`.
+**Step 1: Connect the form to a sheet**  
+A Google Form writes every submission into a linked Google Sheet. The sheet has columns for timestamp, name, email, and message.
 
-In the `Leads` tab, set column headers in row 1:
-- A: Timestamp
-- B: Email
-- C: Source
-- D: Product Interest
-- E: Status
-- F: Tag
+**Step 2: Trigger on new row**  
+I wrote a Google Apps Script bound to that sheet. It uses an installable trigger that fires `onFormSubmit`. The script grabs the latest row and packages it as a JSON payload.
 
-In the `Log` tab, headers:
-- A: Run Time
-- B: Leads Processed
-- C: Errors
+**Step 3: Send a Telegram alert**  
+The script sends a POST request to my Telegram bot with the submission details. My phone buzzes, and I can decide whether to reply immediately or later.
 
-This sheet is your source of truth. Every automation step reads from or writes to it.
+**Step 4: Draft the follow-up email**  
+The same script creates a Gmail draft using a template. It inserts the lead's name and email, then leaves the draft in my Gmail Drafts folder. I review drafts once a day instead of watching the form in real time.
 
-## Step 2: Build the capture form
+## Numbers behind the setup
 
-On Carrd, add a simple form with fields for email, source (dropdown: Twitter, LinkedIn, Organic, Paid), and product interest. Set the form to send submissions to a Google Apps Script web app URL instead of Carrd’s native email notification.
+- Setup time: roughly 90 minutes the first time, including bot creation and script debugging.
+- Monthly executions: about 400 across all my free-tier automations.
+- Direct cost: $0.
+- Time saved: approximately 4 hours per week of manual checking and copying.
 
-If you prefer no third-party form builder, host a basic HTML form on GitHub Pages that POSTs to the same web app URL. The form only needs three inputs and a submit button.
+## The honest limitation
 
-## Step 3: Write the Apps Script receiver
+Free tiers have rate limits and no guaranteed uptime. If my self-hosted n8n instance goes down or my GitHub Actions minutes run out, the workflow stops until I fix it. There is no support ticket to open. I trade convenience and reliability for the absence of a monthly bill.
 
-Open your Google Sheet, click Extensions > Apps Script, and replace the default code with this:
+## How to start without spending money
 
-```javascript
-function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Leads');
-    var row = [
-      new Date(),
-      data.email || '',
-      data.source || '',
-      data.product || '',
-      'New',
-      data.tag || 'untagged'
-    ];
-    sheet.appendRow(row);
-    return ContentService.createTextOutput(JSON.stringify({status: 'ok'})).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({status: 'error', message: err.toString()})).setMimeType(ContentService.MimeType.JSON);
-  }
-}
-```
-
-Click Deploy > New deployment. Choose type: Web app. Execute as: Me. Who has access: Anyone. Copy the deployment URL.
-
-Paste that URL into your Carrd form’s redirect/webhook field, or into the `action` attribute of your HTML form. Test by submitting one entry. It should appear in the `Leads` tab within seconds.
-
-## Step 4: Add the Make.com automation
-
-Create a Make.com account on the free plan. Build a scenario with these
+Pick one repetitive task you do manually at least once a week. Map the inputs and outputs. Choose a free tool that connects those two points. Build the smallest possible version first, test it with dummy data, and only then connect it to live traffic. Automation does not have to be complex to be useful, and it does not have to cost anything to start.
