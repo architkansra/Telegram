@@ -1,67 +1,32 @@
 # Automation merch quote
 
-# How I Automate Merch Quotes Without Losing the Human Touch
+## Automation Merch Quote
 
-I used to spend entire afternoons turning “Can you quote 72 hoodies with a two-color front print?” into a number. The math was never the hard part; the hard part was chasing missing details, rebuilding the same spreadsheet, and hoping I didn’t fat-finger a digit that would turn a profitable order into a donation.
+I create Pinterest‑ready merch quotes for an automated online‑earning system that can be used on t‑shirts, mugs, or digital downloads. The process is repeatable and yields consistent results.
 
-Now most of my standard merchandise quotes leave my inbox in under five minutes. The workflow is simple enough to run from a phone, and it still leaves room for judgment when a request is weird.
+**Step 1 – Define the product and dimensions**  
+I start by selecting the product type (e.g., a 1080 × 1350 px square for a pin) and confirm the exact pixel dimensions in the design tool. For printable items I switch to a 300 dpi canvas sized 3500 × 4500 px.
 
-## The problem I was actually solving
+**Step 2 – Gather keyword data**  
+I use a keyword‑research tool such as Ahrefs to pull the top three phrases that describe automation earnings (e.g., “passive income automation”, “automated earnings system”, “digital profit dashboard”). I note the exact search volume numbers for reference.
 
-Most quote requests arrive half-finished. Someone knows they want 100 shirts, but not the blank weight, print locations, or ship-to ZIP. If I reply with questions, the lead goes cold. If I guess, I eat the difference.
+**Step 3 – Draft the quote text**  
+I write a concise statement that includes a clear benefit and a call‑to‑action. Example: “Earn $500 per day with automated earnings – no manual work required.” I keep the character count under 30 to ensure readability on mobile.
 
-So I split the process into two lanes:
+**Step 4 – Choose a layout**  
+I open Canva and select a “minimalist quote” template. I set the font to Montserrat Bold, size 48 pt for the main line and 28 pt for the secondary line. I align the text centrally and leave a 100 px margin on all sides.
 
-1. **Standard quotes**: common garments, one to three print locations, quantities from 1 to 500.
-2. **Manual quotes**: embroidery with high stitch counts, all-over prints, specialty inks, or anything with a deadline I cannot verify.
+**Step 5 – Apply brand colors**  
+My brand palette consists of deep teal (#006D77) for the background and bright orange (#FF6F3C) for the text. I apply the teal as a solid fill and overlay the orange text with a subtle drop shadow to improve contrast.
 
-The automation only touches lane one. That single decision saved me more time than any tool.
+**Step 6 – Export and optimize**  
+I export the design as a PNG with a transparent background, then run it through TinyPNG to reduce file size to under 500 KB without losing quality. This ensures fast loading on Pinterest.
 
-## My stack
+**Step 7 – Upload to Pinterest**  
+I upload the PNG to my Pinterest board, add a description that repeats the three keyword phrases, and schedule the pin for a time when my audience is most active (based on historic analytics). The description includes a link to the landing page for the automated system.
 
-- **Google Form** for intake. Required fields: product type, quantity, garment color, print locations, artwork status, ship-to ZIP, requested in-hand date.
-- **Airtable** as the quote database and vendor cost table.
-- **Zapier** to move form responses into Airtable and trigger the quote email.
-- **PandaDoc** for the actual quote document and approval button.
-- **Stripe** for the deposit link after approval.
+**Step 8 – Track performance**  
+After 48 hours, I review the pin’s impressions and saves using Pinterest Analytics. I note the click‑through rate (CTR) and adjust the quote wording or color contrast if the CTR falls below 2 %.
 
-No custom code. If a step needs a developer, I usually skip it.
-
-## The intake form rules that matter
-
-I made three fields mandatory that I used to leave optional:
-
-- **Artwork status**: “ready vector file,” “needs cleanup,” or “not started.”
-- **Print locations**: front, back, left chest, sleeve, or “not sure.”
-- **Quantity band**: 1–24, 25–49, 50–99, or 100+.
-
-The “not sure” option is intentional. It routes the request to a manual check instead of forcing the customer to pretend they know. I’d rather ask one follow-up than send a wrong quote.
-
-## How the pricing math works
-
-My Airtable quote table pulls from a vendor cost table by SKU and quantity band. A typical calculation looks like this:
-
-- Blank cost per unit: pulled from vendor table
-- Decoration cost: **$0.85 per print location per unit**
-- Screen setup fee: **$35 per color/location**, waived at 100+ units
-- Markup: **2.2×** on blank plus decoration
-- Freight estimate: **8% of subtotal**
-- Tax: local rate applied at the end
-
-Example: 72 midweight tees, one front print, two ink colors.
-
-- Blank cost: $4.80 × 72 = $345.60
-- Decoration: $0.85 × 72 = $61.20
-- Setup: $35 × 2 = $70.00
-- Subtotal before markup: $476.80
-- Marked-up subtotal: $1,048.96
-- Freight estimate: $83.92
-- Tax at 7%: $79.30
-- **Final quote: $1,212.18**
-
-That number is not magic. It is just consistent, which is what makes it useful. Customers stop arguing about price when the math is visible and repeatable.
-
-## The Zapier flow
-
-1. New Google Form response arrives.
-2. Zapier creates an Airtable record in the quote table
+**Limitation / Trade‑off**  
+The main limitation is that high‑contrast color schemes can appear harsh on certain background images, requiring a manual tweak to the shade or opacity. This extra step adds roughly 5 minutes per design but improves visual harmony on diverse pin backgrounds.
