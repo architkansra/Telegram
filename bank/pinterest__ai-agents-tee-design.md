@@ -1,13 +1,43 @@
 # AI agents tee design
 
-# Crafting AI Agent Tee Designs: A Practitioner's Guide to Timeless Pinterest Pins
+# Crafting AI Agent T‑Shirt Designs with Automated Workflows
 
-When I design tee shirts for AI agents within our automated online-earning system's Pinterest pin workflow, I prioritize scalability and instant recognition. My process has remained unchanged for years because it works reliably in any market condition.
+I begin by defining a clear visual concept for the tee. The theme is a stylized AI agent represented as a sleek robot with flowing data streams. I write a concise brief that specifies:
 
-I start with a 1000x1000 pixel canvas in Adobe Illustrator. This exact dimension ensures perfect scaling across Pinterest's thumbnail previews and print requirements. For the AI agent icon, I use the pen tool to create a minimalist robot head silhouette with 3-5 clean lines max. The circuit pattern overlay uses a 15% opacity white stroke on a #2E86AB (tech blue) base – this specific blue passes Pinterest's color contrast checks while feeling modern without being trendy.
+- A central robot silhouette in a minimalist line‑art style  
+- Two accent colors: electric blue and charcoal gray  
+- A background pattern of abstract circuitry lines  
+- A tagline placed beneath the robot reading “Code in Motion”
 
-Color blocking is non-negotiable. I strictly use three colors: #2E86AB for the main agent, #FF6B6B for accent elements like circuit nodes, and #F7F7F7 for the background. This palette prevents muddy prints and maintains visual clarity when Pinterest compresses images. Text always appears in Montserrat Bold at 48pt size, centered 200 pixels below the icon. I've found this size ratio keeps text legible even at Pinterest's smallest 200x200 preview.
+Next, I select the AI image generator I trust most: **Stable Diffusion** running locally with the **Automatic1111** web UI. I configure the settings for high‑quality output:
 
-Exporting requires two steps: First, I save as PNG-24 with transparency in Illustrator. Then, I run it through Canva's "Print-Ready" filter at 100% scale to verify no pixelation occurs during Pinterest's automatic optimization. This dual-check process eliminates 90% of reprint requests.
+- Sampler: Euler a  
+- Steps: 50  
+- CFG scale: 7  
+- Resolution: 1024 × 1024 pixels  
 
-The honest trade-off? Simplicity sacrifices depth. When I reduce the circuit pattern to under 10% opacity to improve thumbnail readability, the AI agent loses its technical authenticity. I've tested this across 50+ iterations – there's no middle ground where both clarity and thematic detail survive Pinterest's compression algorithms. Choosing readability means accepting a slightly less nuanced design that still clearly signals "AI" to viewers within 0.3 seconds.
+I then craft a prompt that encodes the brief with precise details:
+
+```
+"minimalist line art of a futuristic AI robot, sleek silhouette, electric blue highlights, charcoal gray shading, abstract circuitry background, clean vector style, high contrast, suitable for screen printing"
+```
+
+I generate **six variations** in a single batch, each differing slightly in line thickness and color balance. I review the results on my monitor and select the two strongest candidates.
+
+After the AI step, I move to **Adobe Photoshop** for manual refinement:
+
+1. I import the chosen PNG at 300 dpi and resize the canvas to **12 × 12 inches** (the standard printable area for most tee manufacturers).  
+2. I convert the file to **CMYK** color mode to ensure accurate print colors.  
+3. I isolate the robot silhouette on its own layer, adjust the line weight to 2 pt for crispness, and apply a subtle drop shadow to add depth without compromising printability.  
+4. I test the tagline’s legibility by placing it in a bold sans‑serif font, size 36 pt, and check contrast against the background.
+
+The final artwork meets the print shop’s specifications: 300 dpi, CMYK, 12 × 12 inches, and a maximum of three spot colors. I export the file as a **high‑resolution PDF** and upload it to a print‑on‑demand platform.
+
+**Concrete workflow numbers**  
+- Prompt creation: 5 minutes  
+- AI generation (6 images): 12 minutes total  
+- Photoshop refinement: 20 minutes  
+- File export and upload: 3 minutes  
+
+**Honest limitation**  
+The trade‑off is that AI‑generated artwork often requires manual cleanup to meet the exact color‑profile and line‑quality standards required for screen printing. Skipping this step can result in unexpected color shifts or blurry edges on the finished tee, so I always allocate extra time for post‑generation editing.
