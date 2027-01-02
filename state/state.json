@@ -224,10 +224,10 @@
     "pradhan-mantri-viksit-bharat-rozgar-yojana": 1798860432.6273172
   },
   "warmup": {
-    "last_run": "2027-01-02 02:36",
-    "spent": 8,
-    "queue_posts": 6,
-    "bank_posts": 0
+    "last_run": "2027-01-02 03:29",
+    "spent": 27,
+    "queue_posts": 13,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
