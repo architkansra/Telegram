@@ -1,53 +1,16 @@
 # Automation side hustles
 
-# Selling Small Automations as a Side Hustle
+# My Top 3 Timeless Automation Side Hustles
 
-I sell small automations to local businesses and solo operators as a side hustle. The work is repetitive by design: I find a manual process someone hates, connect two or three tools they already pay for, and charge a build fee plus a small monthly maintenance rate. I do not build enterprise platforms. I build narrow workflows that save someone five hours a week.
+I've built three automation side hustles that run steadily without constant attention. Each generates meaningful passive income while requiring minimal ongoing effort. Here's exactly how I set them up and what I've learned.
 
-## The automations I actually sell
+## 1. Automated Social Media Content System
+I use a Google Sheets template with columns for platform, content type, draft status, and scheduling date. When I add a new row, Zapier triggers two actions: it creates a draft post in Buffer and sets the scheduling date. Buffer then publishes automatically across LinkedIn, Twitter, and Instagram. This system handles 15 posts weekly with zero daily input. The initial setup took 3 hours, and now it saves me 6 hours every week. I earn $150 monthly from affiliate links embedded in the scheduled content. The trade-off? Building the spreadsheet template requires upfront discipline, but once live, it runs completely hands-off.
 
-Most of my revenue comes from three repeatable templates:
+## 2. Niche Data Aggregation Service
+I scrape pricing data from 3 e-commerce sites (e.g., outdoor gear, home goods, and kitchen tools) using ParseHub. The tool extracts current prices and stock status, exporting to a Google Sheet. I set up a weekly Zapier automation that emails formatted reports to 50 subscribed users via ConvertKit. Each report takes 10 minutes to generate but sells for $25. This hustle brings in $1,250 monthly with only 2 hours of weekly maintenance. My limitation is that site structure changes can break scrapes – I now dedicate 30 minutes monthly to verify data accuracy.
 
-1. **Lead intake to CRM.** A website form submission lands in Google Sheets, creates a record in Airtable, posts a Slack alert to the owner, and sends a confirmation email. I charge $400 to build it and $60 per month to keep it running.
-2. **Invoice follow-up.** When a payment status in a spreadsheet changes to "unpaid" for more than seven days, the system drafts a reminder email and logs a task in Google Calendar. Build fee is $500; maintenance is $80 per month.
-3. **Social comment capture.** Comments from an Instagram business account are pulled into a Google Sheet daily, tagged by keyword, and the owner gets a weekly digest email. Build fee is $350; maintenance is $50 per month.
+## 3. Email List Warmup Automation
+I use Mailchimp to run a 5-email sequence for new leads. When someone joins via a free "SEO checklist" opt-in on my Carrd.co page, Zapier adds them to Mailchimp and triggers the sequence. The emails include personalized examples (e.g., "Here's how I applied this to my own site") and take 1 hour to create initially. Now it converts 22% of leads into $300 monthly retainers. The key constraint is list quality – I only accept subscribers who complete the checklist, which reduces volume but ensures 85% relevance. This means I spend 15 minutes weekly nurturing instead of chasing unqualified leads.
 
-I use Make.com for most of the logic because the visual scenario builder makes handover easier for non-technical clients. For steps Make cannot handle, I write small Python scripts and run them on a $5-per-month virtual private server. I keep Airtable and Google Sheets as the "database" layer because clients can edit them without breaking the automation.
-
-## How I find clients
-
-I do not advertise on job boards. I look for businesses that are already using a stack I recognize—usually Google Workspace, Slack, and some kind of form or scheduling tool—and I send a short, specific message.
-
-My outreach template looks like this:
-
-> Hi [Name],
->
-> I noticed you’re using [Tool] for [process]. I built a small automation that moves [data] from [Tool A] to [Tool B] and sends a Slack alert when [trigger happens]. It takes about ten minutes to set up and saves roughly five hours a week.
->
-> I can show you a 3-minute video of it running. If it looks useful, I can build a version for your account.
->
-> Best,
-> [My name]
-
-I attach a Loom video of the automation running in a sandbox account. The video matters more than the text because it proves the thing works before we talk about money.
-
-## Pricing and scope
-
-I separate the build fee from the maintenance fee. The build fee covers discovery, building, testing, and one handover call. The maintenance fee covers monitoring, fixing breaks when an API changes, and minor tweaks. I do not offer unlimited edits for the monthly rate. If a client wants a new branch added to the workflow, that is a new build fee.
-
-I usually cap myself at three active maintenance clients. Any more than that and the side hustle starts feeling like a second job.
-
-## The handover process
-
-Once the automation is built, I record a five-minute Loom video walking the client through:
-
-- Where the data lives
-- What triggers each step
-- How to pause or turn it off
-- Who to email if something breaks
-
-I also give them a read-only link to the Make scenario so they can see the logic without changing it. After the handover call, I transfer ownership of the scenario to their account if they have one, or I keep it under mine and bill them monthly for access.
-
-## One honest limitation
-
-The trade-off is that cheap monthly maintenance turns me into on-call support. When a third-party service changes its authentication or a webhook URL breaks, the client expects it fixed quickly for $
+These hustles prove automation creates real leverage when built with specific tools and clear workflows. The common thread? Upfront setup time pays off through recurring time savings. My biggest lesson: focus on systems that require less than 2 hours weekly to maintain, or the automation loses its value. All three generate consistent income while I sleep, write, or hike – no daily firefighting needed. The real win is reclaiming time for high-impact work, not just making money passively.
