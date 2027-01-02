@@ -77,7 +77,7 @@
     "mastodon": 1798873451.7188582,
     "nostr": 1798873451.7188582,
     "pinterest": 1798877671.7762566,
-    "medium": 1798858980.0502763,
+    "medium": 1798877671.7762566,
     "telegram_channel": 1798872777.363335,
     "affiliate_deals": 1798872777.363335,
     "telegraph": 1798875893.536109,
@@ -234,10 +234,10 @@
     "ai-companies-face-backlash-over-mishandling-of-user-data-wsj": 1798874096.9274108
   },
   "warmup": {
-    "last_run": "2027-01-02 08:14",
-    "spent": 36,
+    "last_run": "2027-01-02 07:33",
+    "spent": 40,
     "queue_posts": 13,
-    "bank_posts": 11
+    "bank_posts": 21
   },
   "posting_pause": false,
   "initial_fill_done": true,
