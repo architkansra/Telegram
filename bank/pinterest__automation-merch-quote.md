@@ -1,61 +1,33 @@
 # Automation merch quote
 
-# How I Build Automated Quote Merch Designs for Pinterest Pins Without Looking Generic
+# Crafting an Automation Merch Quote That Converts
 
-I treat “automation merch quote” as a system, not a shortcut: a repeatable way to turn quote ideas into Pinterest pins, product mockups, and print-on-demand listings while keeping the work specific enough that people actually stop scrolling. The money is not in dumping 500 identical shirts onto a marketplace. It is in building a tight pipeline: clean quote sourcing, modular templates, disciplined variations, and pins that match search intent.
+I start every automation merch quote by gathering a clear brief from the client. The brief should specify the product type (t‑shirt, mug, tote), the design style (minimalist, bold typography, illustration), and the target audience (fitness enthusiasts, entrepreneurs, hobbyists). I request any existing logo files, color palettes, or reference images to avoid guesswork.
 
-Here is the workflow I use when I want quote merch to feel designed instead of auto-generated.
+**Step 1 – Define the base product cost**  
+I use Printful’s price calculator to get the exact base cost for each item. For a standard unisex t‑shirt the base cost is $8.00, for a ceramic mug it is $4.50, and for a canvas tote it is $6.00. I note these figures in a spreadsheet so the numbers stay consistent across quotes.
 
-## Start with the quote source, because this decides everything
+**Step 2 – Estimate design time**  
+I break the design process into three measurable tasks: concept sketch (15 minutes), vector illustration (45 minutes), and final layout adjustments (30 minutes). Using my own average hourly rate of $30, the design labor for a t‑shirt totals $30 × (0.25 + 0.75 + 0.5) = $30 × 1.5 = $45. I round this to $45 for simplicity.
 
-The safest automation-friendly quote pool is:
+**Step 3 – Add a markup for profit**  
+My standard markup is 200 % of the combined cost (product + design). For the t‑shirt example:  
+- Product + design = $8 + $45 = $53  
+- 200 % markup = $53 × 2 = $106  
+- Final quote = $106 + $53 = $159  
 
-- Public-domain authors and texts: Marcus Aurelius, Seneca, Emerson, Austen, Thoreau, Shakespeare, the Bible, older speeches, and classic proverbs.
-- Original quotes you write yourself: short aphorisms, studio slogans, niche mantras, team sayings.
-- Licensed or properly attributed material from sources that explicitly allow commercial use.
-- Generic phrases that are not ownable: “calm mind,” “small steps,” “made to wander,” “stay curious.”
+I present the breakdown in the quote so the client sees exactly how the price is derived.
 
-I avoid modern song lyrics, movie lines, brand slogans, sports team mottos, and “inspirational” quotes misattributed to famous people. Attribution errors are common in automated quote feeds, and they make the whole brand look sloppy. A quote is not safer just because it is floating around Pinterest. If I cannot verify it, I do not use it.
+**Step 4 – Choose the delivery format**  
+I deliver the final artwork as a high‑resolution PDF (300 dpi) with CMYK color settings, and I also provide a PNG preview for quick sharing on social platforms. All files are uploaded to a shared Google Drive folder, and I send the client a short email with the link and a brief note on usage rights.
 
-My default rule: if the quote is famous but I cannot trace it to a public-domain source or a reliable original-publication record, I rewrite the idea in my own words and do not attach a name to it.
+**Tools I rely on**  
+- **Adobe Illustrator** for vector creation and precise color control.  
+- **Canva Pro** for quick mock‑ups when the client wants to see the design on different products before committing.  
+- **Printful** for base cost verification and automatic file preparation for printing.  
+- **Google Sheets** to keep a live calculation sheet that updates if the client changes product quantities or design complexity.
 
-## The product formats I automate first
+**One honest limitation**  
+The 200 % markup works well for premium‑positioned brands, but it can deter price‑sensitive customers. If I lower the markup to 150 %, the profit margin drops from 60 % to 40 %, which may not cover my time and platform fees. I always inform the client of this trade‑off up front so they can decide whether volume sales or higher per‑item profit better align with their business model.
 
-Quote merch works best when the design is legible at thumbnail size. I usually build around these formats:
-
-- T-shirts: bold centered quote, minimal ornament, high contrast.
-- Mugs: shorter phrase, larger type, 11 oz and 15 oz mockups.
-- Posters: longer quote, generous margins, matte-paper look.
-- Stickers: 2 to 4 words, thick outline, die-cut friendly.
-- Tote bags: one strong line plus a small icon or border.
-- Sweatshirts: oversized type, muted palette, left-chest or back print.
-
-For Pinterest, I design pins at 1000 x 1500 pixels, which keeps the common 2:3 vertical ratio. For product listings, I keep the print file separate from the pin file. The pin sells the click; the print file has to survive production.
-
-## My automation stack
-
-A practical stack looks like this:
-
-- Google Sheets or Airtable: quote bank, niche, product type, source, status, pin URL, listing URL.
-- Figma, Canva, or Photoshop: master templates with locked typography and swappable text layers.
-- Python with Pillow or ImageMagick: batch generation when I need hundreds of variations.
-- Printify, Printful, or similar print-on-demand tools: fulfillment and mockups.
-- Etsy, Redbubble, Society6, or a Shopify storefront: selling channel, depending on niche and control needs.
-- Pinterest: pin creation, boards, and search-facing descriptions.
-
-I keep the spreadsheet columns boring on purpose: quote, author if verified, product, template, palette, font pair, board, keyword phrase, mockup style, status. Boring data makes automation reliable.
-
-## The template system that keeps designs from looking cloned
-
-I build three template families before I automate anything:
-
-1. **Type-only classic**  
-   Big serif or condensed sans, one line broken over two or three rows, thin rule above and below, tiny attribution only when verified.
-
-2. **Badge emblem**  
-   Quote wrapped around a circle, mountain, sun, coffee cup, leaf, dumbbell, book, or wave. Good for outdoors, fitness, reading, coffee, and travel niches.
-
-3. **Editorial poster**  
-   Oversized pull-quote layout with off-white background, black ink, one accent color, and a lot of breathing room.
-
-For each family, I create 3 palettes and 2 font pairings. That gives me 18 controlled combinations before I
+By following these concrete steps — clear brief, exact product cost, quantified design time, transparent markup, and precise file delivery — I produce automation merch quotes that are both professional and easy for clients to understand. The process remains repeatable, and the numbers stay consistent no matter when the quote is reviewed.
