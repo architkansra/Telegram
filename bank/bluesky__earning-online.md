@@ -1,25 +1,22 @@
 # Earning online
 
-# Earning Online: A Practical Guide
+# How I Made My First $1,000 Online (And What I'd Do Differently)
 
-I have built a reliable stream of online income by combining freelance writing, affiliate marketing, and teaching workshops. Each approach relies on specific tools, clear steps, and measurable results.
+I still remember the first time money hit my account from something I built on a laptop. It was $47 from a digital product I'd spent a weekend making. Then $312. Then $1,043 in a single month. Not life-changing, but proof that the thing worked.
 
-## Freelance Writing
+Here's the exact path, minus the parts I've since abandoned.
 
-I create a profile on Upwork and set my rate at $25 per hour, which I adjust to $0.10 per word for blog posts. To find work, I search for “SEO article” jobs, filter by a minimum budget of $50, and send a proposal that references the client’s brief and includes a 150‑word sample tailored to their niche.  
+**What I sold:** A Notion template pack for freelancers — client tracker, invoice log, project pipeline. Cost me $0 to make. I built it in Notion, exported the template link, wrote a two-page PDF explaining how to use it.
 
-My workflow uses Google Docs for drafting, the Hemingway App for editing, and Toggl to track time. I allocate four hours each day to client projects and two hours to creating content for my own sites. This routine has allowed me to complete over 120 projects and earn an average of $2,500 per month from writing alone.
+**Where I sold it:** Gumroad. Zero monthly fee, they take 10% + $0.50 per sale. I set the price at $19. I chose Gumroad over Shopify because setup took 20 minutes instead of a weekend.
 
-## Affiliate Marketing
+**How people found it:** Three channels, in order of impact:
+1. A 90-second Loom video walking through the template, posted in three Reddit communities where freelancers hang out. Took 45 minutes to record.
+2. A Twitter/X thread showing before/after of my own chaotic spreadsheet vs. the template. Linked the product at the end.
+3. One email to a list of 180 people I'd built from a free "freelance starter checklist" I gave away for six months.
 
-I manage a WordPress blog and use the ThirstyAffiliates plugin to insert affiliate links. I focus on products with a 5% commission and an average order value of $300. By driving 200 targeted visitors per week through SEO and social posts, I generate roughly $150 in commissions each month.
+**The numbers that mattered:** Conversion from Loom viewers to buyers was roughly 1 in 40. From the thread, about 1 in 80. From the email list, 1 in 12. The email list was smallest but carried the business.
 
-## Teaching Workshops
+**The honest trade-off:** I spent three months building an audience before I had anything to sell. That felt like wasted time. It wasn't — those 180 emails became my first real customers and my first testimonials. But I could have launched the product in week two and built the list *while* selling. Waiting for "enough audience" was a mistake I only caught in hindsight.
 
-I host live workshops on Skillshare and promote them through a dedicated landing page built with Carrd. Each session runs for 90 minutes and costs $49 per participant. By delivering three workshops per month, I earn approximately $450 in revenue, after accounting for the platform’s 15% fee.
-
-## Limitations and Trade‑offs
-
-The primary limitation I face is income variability; freelance work can dry up during slow periods, which forces me to lean more heavily on affiliate commissions. Balancing time between high‑paying client projects and lower‑margin passive income requires careful scheduling, and I sometimes sacrifice immediate earnings to build long‑term assets such as blog content or course materials.  
-
-Overall, a diversified approach that mixes active client work, performance‑based affiliate sales, and scalable teaching sessions creates a resilient online income stream, provided you keep tools organized, rates transparent, and effort consistent.
+If you're starting: pick one small, specific problem you've already solved for yourself. Package it. Put it somewhere free to sell. Tell 50 people who have that problem. Don't build the funnel first.

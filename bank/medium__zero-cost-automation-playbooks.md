@@ -1,57 +1,78 @@
 # Zero-cost automation playbooks
 
-# The Zero-Cost Automation Playbooks I Actually Run Every Week
+# Zero-Cost Automation Playbooks
 
-I run three small income streams and a content pipeline, and for the first eighteen months I paid for exactly zero automation tooling. Not because I'm cheap — because I wanted to prove the workflows were worth automating before I paid to make them faster. Here's what survived.
+I keep a handful of repeatable workflows running without spending a dime. Below is the exact setup I use, the tools involved, and the numbers that make it work.
 
-## Playbook 1: The "Reply to Lead" Loop
+## 1. Define the repetitive task  
+I look for any manual step that occurs at least three times a week. Typical examples are:  
+- Gathering new leads from a form and adding them to a spreadsheet.  
+- Posting a daily summary to a Slack channel.  
+- Downloading a CSV from a partner site and importing it into a database.
 
-When someone emails a question about a product, I have about four hours before the lead goes cold. I didn't want to pay for a helpdesk, so I built the loop on free tools.
+## 2. Choose a free‑tier platform  
+My go‑to options are:  
 
-**Stack:** Gmail filters + Google Sheets + Zapier free tier (100 tasks/month) + a saved reply template.
+| Platform | Free tier limits | Why I pick it |
+|----------|------------------|---------------|
+| **GitHub Actions** | 2,000 minutes per month (free for public repos) | Runs Python or Bash scripts on a schedule or webhook |
+| **IFTTT** | 3 applets, 15 minute trigger interval | Simple “if this then that” for email, Google Sheets, Twitter |
+| **n8n (self‑hosted)** | Unlimited workflows, 1 CPU core | Open‑source, can be run on a cheap VPS or locally |
 
-**How it runs:**
-1. Gmail filter catches anything with "question", "price", or "how" in the subject and routes it to a label.
-2. Zapier watches that label and appends sender name, email, subject, and timestamp to a row in Google Sheets.
-3. A second Zap triggers a webhook to my phone via Pushbullet (free tier) so I get a buzz with the subject line.
-4. I reply from a saved template in Gmail, then manually mark the Sheet row "replied."
+I usually start with GitHub Actions for data‑heavy tasks and IFTTT for quick notifications.
 
-**The honest cost:** Zapier's free tier caps at 100 tasks per month across all Zaps. With three Zaps running, I hit that cap around day 22 most months. When I do, I either pause the lead-capture Zap (rarely — leads are the revenue) or the Sheet-logging Zap (acceptable, since I can backfill manually). I've never lost a lead because of it, but I have lost data I wished I'd kept.
+## 3. Build the workflow – step by step  
 
-## Playbook 2: The Content Recycling Engine
+### a. Set up the trigger  
+- **GitHub Actions**: create a file `.github/workflows/trigger.yml` with a `schedule` cron expression, e.g., `0 8 * * 1` for a Monday morning run.  
+- **IFTTT**: select the “Every day at 08:00” applet or use the “Webhook” trigger if you need a custom HTTP call.
 
-One long article becomes a week of social posts. I used to do this by hand and it took 90 minutes per article. Now it takes 12.
+### b. Pull the data  
+- For a CSV download, I add a `curl` command in the Action:  
+  ```yaml
+  - name: Download CSV
+    run: |
+      curl -L -o data.csv "https://example.com/export.csv"
+  ```
+- For a webhook, I use the built‑in `http` request step in n8n.
 
-**Stack:** Google Docs + a free n8n instance on Railway (the free hobby tier, roughly 500 hours/month of compute) + Buffer's free plan (3 channels, 10 scheduled posts).
+### c. Process the data  
+- I write a short Python script (≤30 lines) that reads the CSV, filters rows, and writes a new file. Example snippet:  
+  ```python
+  import pandas as pd
+  df = pd.read_csv('data.csv')
+  filtered = df[df['status'] == 'new']
+  filtered.to_csv('processed.csv', index=False)
+  ```
+- The script runs inside the Action using `actions/python` or via a Docker container in n8n.
 
-**How it runs:**
-1. I write the article in Google Docs with H2 headings marking each section.
-2. A Python script (running on n8n's code node) splits the doc at H2s and extracts the first two sentences of each section as a "teaser."
-3. Each teaser becomes a draft post in Buffer, one per day, staggered.
-4. I review and approve in Buffer's queue — this is the only step I can't automate well, and I stopped trying after the third time a teaser accidentally included a footnote.
+### d. Store the result  
+- **Google Sheets**: use the `gspread` library with a service‑account JSON key stored as a secret in GitHub.  
+- **Slack**: post a message with a curl command:  
+  ```bash
+  curl -X POST -H 'Content-type: application/json' \
+       --data '{"text":"Daily summary ready"}' \
+       https://slack.com/api/chat.postMessage \
+       -d '{"channel":"#reports","token":"YOUR_TOKEN"}'
+  ```
 
-**The honest limitation:** Buffer's free plan only allows scheduling ten posts ahead. That means I can't queue a full month from one article; I queue what I can and revisit. The trade-off is real: I save 78 minutes per article but spend 20 minutes every third day topping up the queue. Net still positive, but it's not the "set and forget" story I'd like to tell.
+### e. Notify yourself  
+- I add a final step that sends an email via Gmail API (free tier) or triggers an IFTTT email applet.  
+- The email includes a link to the processed file stored in a public GitHub repository.
 
-## Playbook 3: The Invoice Chaser
+## 4. Test and iterate  
+I run the workflow manually once (using the “Run workflow” button) to verify each step. I check:  
+- No errors in the Action logs.  
+- The output file contains the expected rows.  
+- The notification arrives within the expected interval.
 
-Late invoices are the silent killer of small freelance income. I automated the reminder sequence.
+## 5. Monitor and maintain  
+- **GitHub Actions**: the free quota shows remaining minutes in the UI; I set a reminder in my calendar (not part of the automation) to review usage weekly.  
+- **IFTTT**: the applet status indicator turns red if the trigger fails; I inspect the “History” tab.
 
-**Stack:** Wave (free invoicing) + Zapier free tier + Gmail.
+## 6. Honest limitation / trade‑off  
+The free tier of GitHub Actions caps execution time at 6 hours per workflow run and limits the number of concurrent jobs. For high‑frequency tasks (e.g., every hour), I batch work into a single daily run, which reduces immediacy but keeps the service free. This trade‑off means I accept a 24‑hour delay for some data rather than paying for additional minutes.
 
-**How it runs:**
-1. Wave sends invoice. Zapier watches for "invoice sent" webhook.
-2. On day 7, Zapier sends a polite reminder email from my Gmail (templated).
-3. On day 14, a firmer reminder with the invoice attached.
-4. On day 30, a "final notice" email and a row added to a "Collections" Sheet.
+---
 
-**What I didn't automate, and why:** I deliberately do not automate the final phone call or the decision to pause work for a non-paying client. That judgment call is worth 30 seconds of my actual attention, and automating it once cost me a relationship I valued. I learned that lesson on client number four.
-
-## What I Gave Up
-
-The free stack has a ceiling. Specifically: no multi-step branching logic without Zapier's paid tier, no real analytics on what's working, and no centralized dashboard. I keep a manual log in a spreadsheet because there's no free tool that shows me all three playbooks in one view. That log takes me about ten minutes a week to maintain, and it's the part of the system I'd pay to eliminate first.
-
-## The One Rule That Made It Work
-
-Every automation had to save me more time in a month than it took to build and maintain in that month. If a Zap took four hours to debug and saved me twenty minutes a week, it failed the test and I deleted it. About a third of what I built got deleted. That's not failure — that's the filter.
-
-If you're starting: pick one playbook, the one that costs you the most repetitive time, and automate only that. Don't build three at once. I did, and the debugging overlap nearly killed the whole project.
+By following these concrete steps — choosing free tools, writing a short script, and chaining triggers — I run a fully automated pipeline without any cost. The process is reproducible, documented, and works even months after the initial setup.
