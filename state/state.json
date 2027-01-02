@@ -98,11 +98,11 @@
   "last_commit": "f47eb066e9d0f18b7f4122e4a438fcd67d4ddc50",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "After 'urgent call' to banks on AI threats, RBI 'hiring notification'; says: RBI is gearing up to meet th - The Times of India",
+    "topic": "Blood language: More sweat and tears than proper benchmarking",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "telegraph",
     "used_by": [
-      "devto"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -209,7 +209,8 @@
     "power-availability-grid-infrastructure-emerge-as-major-const": 1798894068.0504587,
     "nse-q3-fy27-earnings-date": 1798894159.2302644,
     "hll-becomes-first-healthcare-cpse-to-launch-ai-charter-busin": 1798894332.5873704,
-    "after-urgent-call-to-banks-on-ai-threats-rbi-hiring-notifica": 1798895905.022602
+    "after-urgent-call-to-banks-on-ai-threats-rbi-hiring-notifica": 1798895905.022602,
+    "blood-language-more-sweat-and-tears-than-proper-benchmarking": 1798896282.0025527
   },
   "warmup": {
     "last_run": "2027-01-02 13:16",
