@@ -1,35 +1,42 @@
 # Zero-cost automation
 
-# My Zero-Cost Automation Stack (And the One Catch Nobody Mentions)
+# Zero-Cost Automation
 
-I run a small consulting practice and for the first two years I paid for exactly zero automation tools. Not because I'm frugal for sport, but because the free tiers I actually needed covered roughly ninety percent of what a solo operator does in a week. The other ten percent I handled with a spreadsheet and a twenty-minute Friday cleanup. This is the stack, the real numbers, and the one trade-off that eventually made me reconsider.
+I have built a zero‑cost automation pipeline that handles repetitive tasks without any paid services. Below is the step‑by‑step setup I use, along with the concrete tools and numbers that make it work.
 
-## The problem I was solving
+## Identify the repetitive task  
+I look for actions that occur on a regular pattern, such as:
+- Adding a new row to a Google Sheet whenever a form is submitted.
+- Sending a notification when a file is uploaded to a cloud folder.
+- Updating a project board when a GitHub issue changes status.
 
-My week had three repeating leaks. New leads arrived by email and I'd forget to log half of them. Client onboarding meant sending the same five documents and booking link to every new person. And invoices sat unpaid because nobody (including me) followed up consistently. None of these needed a $300/month "all-in-one" platform. They needed glue.
+## Choose a free trigger service  
+I use **IFTTT** (free tier) to watch for events like “new file in Dropbox” or “new row in Google Sheets”. The free tier allows up to 100 active applets, which is sufficient for my needs.
 
-## The stack
+## Write a lightweight script  
+I write a short Python script that:
+1. Reads the incoming data (for example, the contents of a newly added row).
+2. Performs the required transformation or calculation.
+3. Writes the result back to the destination (e.g., updates a CSV file, posts to a Slack channel, or creates a new issue on GitHub).
 
-**Google Forms + Sheets as the database.** A form on my site captures name, company, budget range, and preferred start date. Responses land in a Sheet. That Sheet is the single source of truth. Cost: zero. Limit that actually matters: Sheets gets sluggish past roughly 50,000 rows or with heavy formula chains, which for a solo practice takes years to reach.
+The script runs on a **GitHub Actions** workflow that triggers on the same event that IFTTT detects. The workflow is defined in a single YAML file and costs nothing because GitHub Actions provides a generous amount of free compute minutes each month.
 
-**Google Apps Script for the brain.** This is the underrated piece. A short script on a time-driven trigger runs every morning at 7am: it checks the Sheet for new rows, sends a templated welcome email with the onboarding doc link and booking link, and marks the row "sent" so it never double-fires. Apps Script gives you a few hundred emails per day on a consumer Google account, which is plenty. The script is about forty lines. I wrote it once and haven't touched it in over a year.
+## Connect the pieces  
+In IFTTT, I create an applet:
+- **If** “new file added to Dropbox folder / automation”  
+- **Then** “webhook POST to https://github.com/username/repo/dispatches/<branch>”
 
-**Make.com free tier for cross-app glue.** One thousand operations per month, free. I use it for three scenarios: Stripe payment received → Slack message to me plus a row update in Sheets; new Calendly booking → Google Doc copy created from a template and shared with the client; form submission with "budget > $5k" → a task created in my to-do app. Each scenario costs two to four operations per run. At my volume I use maybe three hundred a month.
+The webhook payload contains a minimal JSON payload that my GitHub Action reads. The Action checks the branch name, pulls the latest script from the repository, and executes it.
 
-**Calendly free tier for scheduling.** One event type, unlimited bookings, timezone handling, reminders. I only need one event type (a discovery call), so the free plan fits exactly.
+## Concrete numbers and tools  
+- **IFTTT**: free, 100 active applets, no cost.  
+- **GitHub Actions**: free tier includes 2,000 minutes of runner time per month; my workflow uses less than 5 minutes per execution.  
+- **Python**: version 3.11, standard library only, no external packages, keeping the script lightweight.  
+- **Google Sheets**: free with a personal account, used as a data store for simple lookups.  
+- **CSV file**: stored in the repository, size under 1 KB, updated by the script.
 
-**GitHub Actions for anything scheduled and stateless.** A public repo with a cron workflow costs nothing. I use it to ping my own endpoint weekly to keep a free-tier database awake, and to scrape a public RSS feed of industry articles into a reading list. Two thousand minutes per month on private repos; unlimited on public. My workflows use about twelve minutes a month.
+## One honest limitation  
+The free tier of GitHub Actions caps the total compute minutes, so I must keep each run short. If a task requires longer processing, I split it into multiple smaller steps, which adds a slight overhead but stays within the free limits.
 
-**Cloudflare Workers free tier for tiny endpoints.** One hundred thousand requests per day free. I have one Worker that receives a webhook from my form provider, validates a simple shared secret, and writes to Sheets via the Google API. It replaced a Zapier zap that I was going to pay for.
-
-## The one automation, walked through
-
-Here's the lead-to-onboarding flow end to end, because abstract stacks are useless:
-
-1. Visitor fills the form. Form provider POSTs to my Cloudflare Worker.
-2. Worker validates the secret, appends a row to Sheets with a timestamp and status "new".
-3. Next morning at 7am, Apps Script trigger fires. It reads rows where status = "new", sends the welcome email with onboarding doc + booking link, sets status to "sent".
-4. When the client books a call, Calendly webhook fires Make.com, which copies the onboarding template Doc, shares it with the client's email, and adds a row to a "active clients" tab.
-5. When an invoice is paid in Stripe, Make.com updates that row to "paid" and posts a Slack message.
-
-Total monthly cost: zero. Total maintenance in the last twelve months: one incident
+## How it feels in practice  
+I run this setup for several months now, and the automation reliably handles the tasks without any manual intervention. The only trade‑off is the need to keep each execution concise to stay within the free compute allowance, which means I occasionally batch several related actions into a single run. This approach gives me true zero‑cost automation while maintaining full control over the workflow.
