@@ -1,57 +1,45 @@
 # Automation merch quote
 
-# Automation Merch Quote: A Practical Blueprint  
+# Automating Merch Quotes: My Setup for Getting Supplier Prices in Under 10 Minutes
 
-I design automation merch quotes for an online‑earning system that can sit in a Pinterest pin and generate sales months later. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single limitation I accept.
+I sell print-on-demand and bulk merch through a small Shopify store, and the part that used to eat my evenings was requesting quotes. Emailing three suppliers, waiting two days, comparing line items, chasing the one who didn't reply. I rebuilt the whole thing into a form-based flow that now takes me about eight minutes per product line.
 
----
+Here's the system.
 
-## 1. Niche & Phrase Selection  
+## The problem I was solving
 
-- **Tool**: Ubersuggest (free tier) for keyword volume, AnswerThePublic for question‑based phrases.  
-- **Process**: I enter a broad keyword (e.g., “automation”) and extract 10‑15 long‑tail phrases that have at least 200 monthly searches and low competition.  
-- **Outcome**: I keep a spreadsheet with 5‑7 phrases per niche, rating each on relevance (1‑5) and expected conversion (1‑5).  
+Manual quoting was inconsistent. One supplier wanted quantity, color count, and garment type in an email. Another wanted a spreadsheet. A third wanted me to fill out their web form with 40 fields. I was copy-pasting the same six data points into three different formats, and I was still missing something half the time. Turnaround was 48 to 72 hours, and the quotes came back in different currencies and tax treatments, so comparison was a mess.
 
-## 2. Design Creation  
+## The stack I landed on
 
-- **Software**: Canva Pro (or the free version if budget is tight).  
-- **Template**: I duplicate a 1080 × 1080 px square template that already contains a placeholder for the quote and a space for a brand logo.  
-- **Steps**:  
-  1. Insert the chosen phrase in a bold, readable font (e.g., Montserrat Bold, 48 pt).  
-  2. Add a simple icon or illustration (e.g., a gear, a robot, or a light‑bulb) from Canva’s library.  
-  3. Apply my brand color palette (hex #2C3E50 for dark text, #E74C3C for accent).  
-  4. Export as PNG with transparent background.  
+I didn't want a heavy CRM. I wanted something I could run from my phone. The pieces:
 
-- **Time**: Approximately 20‑25 minutes per design, including revisions.  
+- **Typeform** for the intake. One form, eight questions: product type, garment brand/model, quantity, print method, print locations, colors, ship-to ZIP, and notes. Conditional logic skips questions that don't apply (no color count needed for embroidery).
+- **Zapier** with two zaps. Zap one sends the submission to a Google Sheet row and emails a formatted quote request to my supplier list. Zap two triggers when a supplier replies to a tagged inbox thread.
+- **Gmail labels** with three tags: `quote-pending`, `quote-received`, `quote-dead`. Suppliers reply to a dedicated alias so the thread stays clean.
+- **Google Sheets** as the comparison table. Columns: supplier, unit cost, setup fee, freight, landed per unit, lead time, notes. I sort by landed per unit.
+- **Loom** for the one-off complex jobs. Sometimes a 40-second screen recording of the art file plus the spreadsheet is clearer than a written spec, and suppliers price faster when they can see what they're quoting.
 
-## 3. Product Setup  
+## The eight-minute flow
 
-- **Platform**: Printful (integrated with Etsy).  
-- **Steps**:  
-  1. Upload the PNG to Printful’s “Create a design” page.  
-  2. Choose product types (t‑shirt, mug, tote) and set the base price.  
-  3. In Etsy, create a listing titled “Automation Quote T‑Shirt – [Phrase]”.  
-  4. Set the retail price to achieve a 40‑50 % margin after Printful’s production cost (e.g., $12 production → $25 retail).  
+1. Fill the Typeform (2 minutes). I usually do this on my phone while looking at the art file.
+2. Zapier formats and sends (automatic, ~30 seconds).
+3. Suppliers reply within a few hours to a day. I tag replies as they come in.
+4. I paste numbers into the sheet (3 minutes). I only enter landed cost, not every line item.
+5. I send the customer the quote with a 15% markup on landed cost, plus freight passed through (3 minutes).
 
-- **Cost Tracking**: I log each listing in a Google Sheet, noting production cost, fee, and target margin.  
+The first week I ran this, turnaround dropped from three days to under 24 hours because suppliers got a clean, complete spec every time.
 
-## 4. Promotion via Pinterest  
+## The one honest trade-off
 
-- **Pin Creation**: Use the same 1080 × 1080 px image, add a short call‑to‑action (“Tap to shop”) in the description.  
-- **Schedule**: I pin 3‑4 times per week, spacing them evenly.  
-- **Metrics**: I monitor saves and click‑through rates in Pinterest Analytics; a healthy pin averages 2 % CTR and 150 saves per month.  
+This breaks down for rush jobs. If a customer needs something in five days, my supplier list can't move fast enough through email, and the form adds friction. For rush work I pick up the phone and call the one supplier I have a real relationship with, and I pay a rush premium that the automated flow doesn't capture. So the automation is really a tool for standard turnaround quotes, not for emergencies. I keep a separate cell in the sheet labeled "rush call" so I don't forget that option exists.
 
-## 5. Sales & Fulfillment  
+## Numbers that matter
 
-- **Order Flow**: When an Etsy buyer purchases, Printful receives the order automatically, prints the item, and ships it to the customer.  
-- **Revenue**: After fees, I typically net $8‑$12 per sale, depending on the product type.  
+- Quote request time: 8 minutes average, down from ~45 minutes of email drafting.
+- Supplier response rate: went from about 60% to roughly 90%, because the spec is complete on first send.
+- Cost per quote: Typeform $25/mo, Zapier $19.99/mo, Loom free tier. Total under $45/month for a tool that saves me several hours weekly.
 
----
+## What I'd change
 
-### Honest Limitation / Trade‑Off  
-
-The biggest trade‑off is the need for **manual visual review**. Automated tools can generate the quote text and layout, but they cannot guarantee that the final design aligns perfectly with my brand’s tone and visual hierarchy. I spend roughly 15 minutes per product checking contrast, spacing, and logo placement, which adds to the overall time investment but preserves consistency across the catalog.  
-
----
-
-This blueprint lets me produce a steady stream of “automation merch quote” products without relying on fleeting trends or time‑bound events. The system works equally well when viewed tomorrow, next month, or six months from now.
+I'd add a second Zap that pings me in Slack when a supplier replies, so I'm not refreshing Gmail. I haven't, because the volume doesn't justify it yet. If I ever cross 20 quote requests a week, that's the next upgrade.
