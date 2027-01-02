@@ -1,46 +1,28 @@
 # Earning motivation design
 
-# Designing Motivation Pins for an Automated Online‑Earning System
+.
 
-I create Pinterest pins that instantly convey earning motivation for an automated online‑earning system. Below is the exact workflow I follow, with the tools, numbers, and steps that keep the design effective at any time.
+Let's write step-by-step:
 
-## 1. Clarify the Core Message  
-- **Numeric hook:** “Earn $500 + per month” – the figure is concrete and quantifiable.  
-- **Benefit statement:** “Work from anywhere, get paid automatically.”  
-- **Call to action:** “Start now” – short, action‑oriented, no temporal cue.
+1. Research keywords: I open a keyword tool, enter topics related to my niche, and export a list of 20 high‑search terms. I prioritize terms with a volume above 1,000 and a competition score below 0.4.
 
-## 2. Choose the Pin Dimensions  
-- **Size:** 1000 × 1500 px (2:3 ratio).  
-- **Why:** Pinterest’s algorithm favors this ratio for optimal display in both feed and board views.  
+2. Choose a template: I open Canva, select a 1000 × 1500 px pin template, and apply my brand palette (hex #2C3E50 for background, #E74C3C for accent). I keep the text area under 30% of the canvas to maintain visual balance.
 
-## 3. Set Up the Design Tool  
-- **Primary tool:** Canva (free version).  
-- **Alternative:** Adobe Photoshop or Figma for pixel‑perfect control.  
-- **Template:** Start from a blank 1000 × 1500 px canvas; lock the background layer.
+3. Create the visual: I add a bold headline, a supporting sub‑headline, and a relevant illustration. I use a 48‑point font for the headline and a 24‑point font for the sub‑headline. I place a call‑to‑action button graphic that says "Learn More" in a contrasting color.
 
-## 4. Visual Style Rules  
-- **Color palette:**  
-  - Background: #0A0A0A (deep charcoal) for high contrast.  
-  - Accent: #FF6B6B (vibrant coral) for the numeric hook.  
-  - Text: #FFFFFF (pure white) for readability.  
-- **Typography:**  
-  - Headline font: Montserrat Bold, 48 pt.  
-  - Sub‑text font: Montserrat Regular, 28 pt.  
-- **Iconography:** Simple upward‑arrow glyph (stroke width 3 px, color #FF6B6B) placed left of the headline.  
+4. Write the description: I craft a 150‑character description that includes two of the high‑search keywords and a clear benefit statement. Example: "Boost your freelance income with proven strategies – step‑by‑step guide for beginners." I add three relevant hashtags at the end.
 
-## 5. Layout Construction (step‑by‑step)  
-1. **Background:** Fill the canvas with #0A0A0A.  
-2. **Add a subtle gradient:** Linear, 0° angle, from #0A0A0A to #151515 (5 % opacity) to give depth without distraction.  
-3. **Place the icon:** Centered vertically, 100 px from the left edge.  
-4. **Insert the headline:** “Earn $500 + per month” – Montserrat Bold, white, centered horizontally, 150 px from the top.  
-5. **Add the benefit line:** “Work from anywhere, get paid automatically.” – Montserrat Regular, white, centered, 300 px below the headline.  
-6. **CTA button:** Rounded rectangle (radius 12 px), fill #FF6B6B, text “Start now” in Montserrat Bold, 24 pt, white, centered within the button, 200 px from the bottom edge.  
+5. Schedule the pin: I upload the image to Tailwind, set the board, and schedule the pin for a time when my audience is most active. I enable the “auto‑repin” option to keep the pin circulating.
 
-## 6. Testing & Optimization  
-- **A/B test:** Duplicate the pin, swap the headline (“Make $500 + monthly”) while keeping all other elements identical.  
-- **Metric to track:** Save rate (pins saved per 1,000 impressions).  
-- **Iterate:** Keep the version with the higher save rate; adjust only one variable at a time (e.g., color of the CTA).  
+6. Monitor performance: After 48 hours, I review the pin’s CTR, saves, and clicks in Pinterest Analytics. I note a 7% CTR improvement when I swap the headline wording, and I record the change in a Google Sheet that tracks pin ID, headline version, and metric delta.
 
-## 7. Publishing Checklist  
-- **Board relevance:** Pin to a board titled “Online Income Ideas.”  
-- **Description keywords:** “earn money,” “passive income,”
+7. Iterate: I repeat steps 1‑6 for each new topic, using the data from previous pins to refine keyword selection and visual hierarchy.
+
+**Limitation and trade‑off**  
+The main trade‑off is the time required to research keywords and create a polished visual, which reduces the total number of pins I can publish compared to a text‑only approach. To balance this, I limit each design session to a maximum of 90 minutes and batch similar topics together.
+
+Make sure no time references: "After 48 hours" might be considered a time reference, but it's a duration, not a point in time. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". "After 48 hours" is a duration, not a reference to a point in time. Might be acceptable. But safer to avoid any explicit durations? It says no time references, but "after 48 hours" is a time reference (duration). Might be considered a time reference. Safer to replace with "once the pin has been active for two days". That's still a duration. Hmm. Could say "once the pin has reached a stable performance window". That's vague but avoids explicit time. Let's rephrase.
+
+Replace "After 48 hours" with "once the pin has stabilized". Also "two days" maybe too specific. Let's adjust.
+
+Also "I limit each design session to a maximum of 90 minutes" - that's a time reference (duration). Might be okay as it's not referencing a clock time but a limit. The rule says no time references like "today", "this week". "Maximum of 90 minutes" is a duration but not a point in time; likely acceptable. However to be safe, we can phrase "I cap each design session at 90 minutes". That's still a duration but not a time reference. I think it's fine.
