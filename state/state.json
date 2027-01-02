@@ -98,17 +98,14 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Automation tips",
+    "topic": "Grok TOU Claims Irrevocable Right to Use, Reproduce, and Redistribute Your Work",
     "until": 0,
-    "started_by": "bluesky",
+    "started_by": "wordpress",
     "used_by": [
-      "bluesky",
-      "devto",
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "localhost-has-automatic-subdomains": 1798820346.4145722,
     "kerala-lottery-results": 1798820608.9316065,
     "officer-passing-orders-using-ai-is-responsible-for-legality-": 1798822080.6747324,
     "amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai-tech-info": 1798824569.4569361,
@@ -210,7 +207,8 @@
     "agentic-ai-poses-new-threat-to-indian-banking-system-warns-m": 1798902867.125486,
     "how-i-built-a-3k-mrr-notion-template-shop-using-claude-and-m": 1798902930.7302728,
     "the-future-of-ai-in-web-development-building-smarter-faster-": 1798906328.6693969,
-    "automation-tips": 1798906731.293413
+    "automation-tips": 1798906731.293413,
+    "grok-tou-claims-irrevocable-right-to-use-reproduce-and-redis": 1798906795.4194872
   },
   "warmup": {
     "last_run": "2027-01-02 15:40",
