@@ -1,39 +1,147 @@
 # Automation side hustles
 
-# I Made $340/Month Automating a Boring Task Nobody Wanted to Do
+# Automation Side Hustles: Turning Repetitive Tasks into Passive Income
 
-Six months ago I was manually checking a competitor's pricing page every morning. It took about twelve minutes. I finally automated it on a Saturday afternoon with a forty-line Python script and a cron job. The script emails me a diff whenever something changes. That's not the side hustle — the side hustle is that I now do the same thing for three small e-commerce shops, and they pay me $90–$150 a month each to keep the feeds running.
+I’ve spent the last several years turning chores I hated into cash. The trick isn’t about finding the easiest job; it’s about finding a process you can automate, scale, and hand off. Below is a step‑by‑step guide to building a few proven automation side hustles that keep earning while you sleep. I’ll share the exact tools, numbers, and one honest trade‑off you should know.
 
-This is the pattern I've found works: find a repetitive, low-drama task that a business already pays a human to do, replace the human part with a script, and charge a fraction of the labor cost. Automation side hustles aren't about building the next SaaS. They're about being the person who already has the script.
+---
 
-## The Three Shapes That Actually Work
+## 1. Drop‑Shipping with Print‑On‑Demand
 
-**Price and inventory monitoring.** Retailers need to know when a supplier changes stock or price. I use `httpx` + `BeautifulSoup` (or Playwright when the site is JavaScript-rendered), store the previous snapshot in a SQLite file, and diff on each run. Cron triggers it every four hours. Delivery is a plain email or a Slack webhook. Charge per monitored URL: $15–$40/month. Margin is basically 100% after setup.
+### Why It Works
+- **No inventory**: You never hold stock; the supplier ships directly to the customer.
+- **Low startup cost**: $0–$200 for a basic store and a few designs.
+- **Scalable**: Add new products or niches without extra effort.
 
-**Lead list enrichment.** A small agency gave me a CSV of 2,000 companies and wanted LinkedIn employee counts and tech-stack hints appended. I wrote a script using a scraping API (ScrapingBee, $49/mo plan) plus a cached company domain lookup. Took me a weekend. Billed $0.15 per row. That's $300 for roughly nine hours of work, and I reused 70% of the code for two more clients.
+### Step‑by‑Step
 
-**Scheduled reporting.** One client wanted a weekly PDF of their Shopify sales broken down by channel, emailed to the founder every Monday at 7am. I used the Shopify Admin API, `pandas` for aggregation, and `reportlab` for the PDF. Took four hours to build. They pay $120/month. I haven't touched it in five months.
+| Step | Tool | Action |
+|------|------|--------|
+| 1 | Shopify (or WooCommerce) | Set up a storefront. Use the free trial; you’ll only pay $29/month once you’re ready. |
+| 2 | Printful or Printify | Connect to Shopify. Upload 10–15 designs for each niche. |
+| 3 | Canva or Adobe Illustrator | Create high‑resolution mockups. Keep a consistent brand palette. |
+| 4 | Google Keyword Planner | Identify niche keywords with 500–1,500 monthly searches and low competition. |
+| 5 | Facebook Ads Manager | Run a $10/day ad for 30 days. Aim for a 2–3% click‑through rate and a 1% conversion rate. |
+| 6 | Zapier | Automate order notifications to your email or Slack. |
 
-## My Actual Stack
+### Numbers to Aim For
+- **Gross margin**: 20–30% after platform fees.
+- **Monthly revenue**: $1,000–$5,000 on a single product line.
+- **Conversion rate**: 1–2% is standard; higher rates require better creatives.
 
-- **Python 3.11** for everything. Not Node, not Go. Python because most of the libraries I need already exist and the debugging is fast.
-- **n8n** (self-hosted on a $5 VPS) for the glue work: cron triggers, email delivery, Slack messages, retry logic. I switched from Zapier because at 15+ zaps the pricing gets painful. n8n is free and the visual editor means I can hand a workflow to a client and they can see what it does.
-- **Playwright** when the target site needs JavaScript. Slower, heavier, but it works.
-- **SQLite** for state. I resisted Postgres for these small jobs and I was right. Each client gets their own `.db` file. Backups are a `cp` command.
-- **systemd timers** or **cron** for scheduling. Nothing fancy.
+### Honest Trade‑Off
+The biggest limitation is **brand dilution**. Print‑On‑Demand suppliers ship the same designs worldwide, so your brand can feel generic unless you add a unique story or niche focus.
 
-## How I Find Clients
+---
 
-I don't cold-email. I post in two places: local business Facebook groups and a niche Slack community for indie e-commerce operators. My pitch is one sentence: *"I automate the boring recurring task you're currently paying someone $15/hour to do, and I charge a flat monthly fee."* That's it. I've gotten four clients from that sentence. Two came from referrals after the first one worked.
+## 2. Social Media Automation Agency
 
-## The Pricing Rule I Use
+### Why It Works
+- **High demand**: Small businesses need a presence but lack time.
+- **Low overhead**: All you need is a computer, internet, and a few tools.
 
-Charge 30–40% of what the manual task costs them in labor. If a human spends six hours a week at $18/hour, that's ~$430/month. I charge $150. The client feels like they're getting a deal. I feel like I'm getting paid to maintain a script. Everyone wins, and the gap is my margin.
+### Step‑by‑Step
 
-## The Honest Limitation
+| Step | Tool | Action |
+|------|------|--------|
+| 1 | Canva Pro | Design 30–60 posts per client per month. |
+| 2 | Buffer or Hootsuite | Schedule posts across 3–5 platforms. |
+| 3 | Zapier | Connect Buffer to a Google Sheet that tracks post performance. |
+| 4 | Mailchimp | Automate a monthly performance report to clients. |
+| 5 | Fiverr or Upwork | Source a junior graphic designer for $15–$20/hour if you need volume. |
 
-The part nobody warns you about: **sites change.** A client's supplier redesigned their product page in March and my selector broke silently for eleven days. Nobody noticed because the email still sent — it just said "no changes." I now run a health check that verifies each scrape returns a non-empty payload and alerts me if it fails twice in a row. Maintenance is the real job. Budget roughly two hours per client per month for breakage, and price accordingly. If you price at $30/month for a scraper you'll hate your life.
+### Numbers to Aim For
+- **Hourly rate**: $50–$80 for full service (content + scheduling + reporting).
+- **Monthly retainer**: $400–$800 per client.
+- **Client churn**: 5–10% per year; mitigate with excellent onboarding.
 
-## Where to Start This Weekend
+### Honest Trade‑Off
+Scaling is limited by the time you spend on content creation. Even with automation, you’ll need to craft fresh ideas or oversee creative work, which can cap growth unless you outsource.
 
-Pick one task you already do manually. Write the script. Run it for yourself for two weeks. If it saves you time, that's your proof of concept and your sales demo. Then find one person who has the same problem and offer to set it up for free for the first month. After that, charge. The whole thing can be live in a weekend. The first $100 is the hardest; after that it compounds.
+---
+
+## 3. Automated Affiliate Marketing Site
+
+### Why It Works
+- **Passive**: Once the content is published, it continues to drive traffic.
+- **Low cost**: $15/month for a domain + hosting.
+
+### Step‑by‑Step
+
+| Step | Tool | Action |
+|------|------|--------|
+| 1 | WordPress + Rank Math | Install SEO plugin and set up a basic theme. |
+| 2 | Ahrefs or SurferSEO | Identify “long‑tail” keywords with 300–800 searches and low competition. |
+| 3 | Jasper.ai or Copy.ai | Generate 5–10 blog posts per week. |
+| 4 | ThirstyAffiliates | Manage affiliate links. |
+| 5 | Zapier | Connect Google Analytics to a Google Sheet for weekly performance tracking. |
+
+### Numbers to Aim For
+- **Monthly traffic**: 1,000–5,000 visits per niche.
+- **Commission**: 5–15% per sale. Aim for $200–$1,000/month after traffic builds.
+
+### Honest Trade‑Off
+SEO is a slow game. It may take 3–6 months before the site starts pulling in meaningful traffic, so patience is essential.
+
+---
+
+## 4. Automated Digital Product Sales
+
+### Why It Works
+- **High margin**: $0 production cost after initial work.
+- **Instant delivery**: No shipping, no inventory.
+
+### Step‑by‑Step
+
+| Step | Tool | Action |
+|------|------|--------|
+| 1 | Gumroad or SendOwl | Host the product and handle payments. |
+| 2 | Kajabi or Teachable | Build an online course or e‑book funnel. |
+| 3 | ConvertKit | Automate email sequences for lead nurturing. |
+| 4 | ClickFunnels | Create a sales page that converts 1–2% of traffic. |
+| 5 | Zapier | Connect checkout to a spreadsheet for analytics. |
+
+### Numbers to Aim For
+- **Product price**: $29–$99 for a niche e‑book or course.
+- **Profit margin**: 90–95% after platform fees.
+- **Monthly revenue**: $1,500–$5,000 with a small email list.
+
+### Honest Trade‑Off
+The upfront time investment is steep. Writing a comprehensive course or e‑book can take 3–6 weeks of focused work before any money comes in.
+
+---
+
+## 5. Automated Real‑Estate Lead Generation
+
+### Why It Works
+- **High-ticket commissions**: $500–$2,000 per lead.
+- **Automation reduces effort**: Capture leads, nurture, and hand off to agents.
+
+### Step‑by‑Step
+
+| Step | Tool | Action |
+|------|------|--------|
+| 1 | Real Geeks or Zillow Premier Agent | Set up a lead capture landing page. |
+| 2 | Zapier | Forward leads to a CRM (HubSpot or Pipedrive). |
+| 3 | Mailchimp | Send a drip email campaign that educates prospects. |
+| 4 | Calendly | Automate appointment scheduling. |
+| 5 | Google Ads | Run a $20/day campaign targeting “first‑time home buyers.” |
+
+### Numbers to Aim For
+- **Leads per month**: 20–50 depending on budget.
+- **Conversion to agent**: 30–40% of leads become clients.
+- **Revenue**: $10,000–$30,000/month with 5 agents.
+
+### Honest Trade‑Off
+The initial setup requires a solid understanding of real‑estate marketing and compliance with local regulations. Mistakes can lead to costly penalties.
+
+---
+
+## Key Takeaways
+
+| Tip | Why It Matters |
+|-----|----------------|
+| **Start small** | Test one niche before scaling. |
+| **Track everything** | Use Zapier or Integromat to log metrics. |
+| **Reinvest** | Put early profits back into ads or tools. |
+| **Stay
