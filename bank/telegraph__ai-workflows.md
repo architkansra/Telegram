@@ -1,33 +1,134 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Survives Contact With Reality
+# Designing Efficient AI Workflows: A Practical Guide
 
-I've been running AI-assisted processes for content drafting, data cleanup, and customer email triage for the better part of two years. Most of the workflows I tried in the first few months collapsed within weeks. The ones that stuck share a few structural properties that are worth spelling out, because nobody talks about the plumbing — only the demos.
+When I first started building machine‑learning systems, I spent a lot of time chasing the “perfect” architecture instead of focusing on the parts that actually move the needle. Over the years I’ve distilled a handful of patterns that keep projects on track, reduce wasted effort, and make it easier to hand off a model from research to production. Below is a step‑by‑step workflow that I use in almost every project, along with the tools I trust and a candid note about what still frustrates me.
 
-## The Core Principle: Treat AI as a Transform, Not a Decision-Maker
+---
 
-Every durable workflow I've built follows the same architecture: **human decides, AI transforms, human verifies.** The model never initiates a process, never chooses between strategic options, and never sends anything directly to a client. It sits in the middle of a pipeline as a converter — turning messy input into cleaner output that a person then checks.
+## 1. Problem Definition & Success Metrics
 
-This sounds obvious written down. In practice, the temptation to let AI "just handle it" is constant, especially when the output looks confident. I learned this the hard way when an AI-generated client summary dropped a critical contract clause. The sentence was grammatically perfect and completely wrong in meaning. Since then, I enforce a two-pass rule: the AI produces a draft, and I run a separate verification prompt that asks the model to flag any claims it cannot trace back to the source material. That second pass catches roughly 80% of hallucinated details before I even read the output.
+| Step | What to Do | Tool/Technique | Why It Matters |
+|------|------------|----------------|----------------|
+| 1.1 | Write a concise problem statement | Plain text, Google Docs | Ensures everyone shares the same goal. |
+| 1.2 | Define primary KPI (e.g., F1‑score > 0.78, latency < 120 ms) | KPI sheet in Excel | Gives a concrete target to aim for. |
+| 1.3 | Map out constraints (budget, compute, data privacy) | Constraint checklist | Prevents late‑stage pivots. |
 
-## The Stack I Actually Use
+> **Trade‑off:** Over‑focusing on a single KPI can blind you to secondary signals like model fairness or explainability. Balance is key.
 
-Here is the concrete tooling for my three main workflows:
+---
 
-**Content drafting.** I start in a plain text file with a structured outline — headings, key points, target word count, audience notes. I paste that outline into Claude or ChatGPT with a detailed system prompt that specifies tone, reading level, and banned phrases. The model produces a first draft. I then paste that draft into a grammar and style checker (LanguageTool catches issues that Grammarly misses, particularly in technical writing). After editing, I run the final text through an AI detector not because I'm worried about getting caught, but because if the detector flags a section as "likely AI," I rewrite that section by hand. It forces me to add genuine insight rather than smooth filler.
+## 2. Data Acquisition & Curation
 
-**Data cleanup.** I use Python scripts with pandas to normalize CSV exports from clients. When the data is messy enough that regex fails — inconsistent address formats, half-structured free-text notes — I pipe the problematic column into an API call to GPT-4 via the OpenAI Python library. The prompt instructs the model to return structured JSON with specific fields. I parse the JSON, validate it against expected schemas, and flag any rows where the model returned `null` or unexpected values for manual review. In a batch of 2,000 records, this approach typically flags 50 to 120 rows for human eyes — about 3-6% of the dataset.
+| Step | What to Do | Tool/Technique | Notes |
+|------|------------|----------------|-------|
+| 2.1 | Collect raw data from existing sources (APIs, logs, public datasets) | Python scripts, `requests`, `pandas` | Use a versioned storage (S3, GCS) to track changes. |
+| 2.2 | Clean and deduplicate | `pandas`, `dedupe` | Aim for < 5 % missing data before modeling. |
+| 2.3 | Label or annotate | Label Studio, Prodigy | For 10k labeled samples, allocate 2–3 days of human effort. |
+| 2.4 | Split into train/val/test (70/15/15) | `sklearn.model_selection.train_test_split` | Keep the test set untouched until final evaluation. |
 
-**Email triage.** I built a simple classifier using a fine-tuned model hosted on Replicate. Incoming support emails get classified into one of eight categories (billing, technical issue, feature request, cancellation, etc.) with a confidence score. Anything above 0.92 confidence gets a suggested response template pulled from a library. Anything below that threshold goes to a human queue with the model's classification as a hint, never as a decision. The false-positive rate at the 0.92 threshold is about 1 in 400, which is acceptable because the suggested template still requires my approval before sending.
+---
 
-## Where the Workflows Break
+## 3. Feature Engineering & Selection
 
-No system is seamless. My biggest ongoing limitation is **context drift in long documents.** When I ask an AI model to rewrite or summarize a document longer than about 4,000 tokens, the quality of the output degrades noticeably in the second half. The model starts echoing earlier phrasing, losing track of arguments made in the first section, or conflating two distinct points. I handle this by chunking documents into sections of roughly 1,500 tokens, processing each chunk independently, and then running a final integration pass where I manually stitch the chunks together and check for coherence. It adds about 15 minutes to a document that would otherwise take 45, but it produces output I can actually stand behind.
+1. **Baseline Feature Set**  
+   * Use domain‑driven features first (e.g., transaction amount, user age).  
+   * Encode categorical variables with `category_encoders.BinaryEncoder`.  
+2. **Automated Feature Generation**  
+   * Apply `Featuretools` to create relational features automatically.  
+   * Keep the feature count under 200 to avoid overfitting.  
+3. **Feature Importance Analysis**  
+   * Train a random forest (`sklearn.ensemble.RandomForestClassifier`) and extract feature importances.  
+   * Drop features with importance < 0.001.
 
-The second weakness is **domain-specific jargon.** Generic prompts produce generic results. If I'm writing about HIPAA compliance or agricultural insurance, I have to build a glossary of correct terms and paste it into the system prompt with each request. Without that scaffolding, the model invents plausible-sounding but wrong terminology about 30% of the time in specialized fields.
+---
 
-## What I Stopped Doing Early
+## 4. Model Prototyping
 
-I stopped trying to build fully autonomous pipelines. I stopped using AI to make judgments about people — lead scoring, personality assessments, anything that touches a human decision about another human. I stopped treating the first output as good enough and started treating it as raw material. And I stopped assuming that because a workflow works once, it will work on the hundredth input without variation. Every batch needs spot-checking. Every model update needs re-testing against your specific prompts.
+| Model | Typical Hyperparameters | Training Time (single GPU) |
+|-------|------------------------|----------------------------|
+| XGBoost | `n_estimators=500`, `max_depth=6` | ~5 min |
+| LightGBM | `num_leaves=31`, `learning_rate=0.05` | ~4 min |
+| Small CNN (image) | `epochs=20`, `batch_size=64` | ~30 min |
+| BERT‑style (text) | `epochs=3`, `batch_size=16` | ~45 min |
 
-The workflows that survive are the boring ones. They don't impress anyone in a demo. They just produce consistent, checkable output that saves me four to six hours a week across all three processes — which, over a year, is real money and real breathing room.
+Use `mlflow` to log hyperparameters, metrics, and artifact storage. Keep a separate experiment folder for each algorithm; this makes it trivial to compare results later.
+
+---
+
+## 5. Validation & Hyperparameter Tuning
+
+1. **Cross‑validation**  
+   * Use stratified 5‑fold CV for classification tasks.  
+2. **Bayesian Optimization**  
+   * `optuna` with a 200‑trial budget.  
+3. **Early Stopping**  
+   * Monitor validation loss; stop if no improvement after 5 epochs.
+
+Always keep a “hold‑out” validation set that is *never* touched during tuning.
+
+---
+
+## 6. Model Evaluation & Interpretation
+
+| Metric | When to Use | Tool |
+|--------|-------------|------|
+| Accuracy | Simple classification | `sklearn.metrics.accuracy_score` |
+| F1‑score | Imbalanced classes | `sklearn.metrics.f1_score` |
+| ROC‑AUC | Probabilistic outputs | `sklearn.metrics.roc_auc_score` |
+| SHAP | Feature impact | `shap.TreeExplainer` |
+
+Generate a single PDF report that includes:
+
+* Confusion matrix heatmap  
+* ROC curve with AUC  
+* SHAP summary plot  
+* Runtime and resource usage
+
+---
+
+## 7. Deployment Preparation
+
+1. **Containerization**  
+   * Dockerfile: `FROM python:3.9-slim`, install `torch`, `scikit-learn`, `mlflow`.  
+2. **Model Serialization**  
+   * Use `joblib.dump` for scikit‑learn, `torch.save` for PyTorch.  
+3. **API Layer**  
+   * FastAPI endpoint: `/predict` that accepts JSON and returns JSON.  
+4. **CI/CD**  
+   * GitHub Actions: lint → test → build image → push to registry → deploy to Kubernetes.  
+5. **Monitoring**  
+   * Prometheus metrics for latency, error rate.  
+   * Log model predictions to S3 for drift analysis.
+
+---
+
+## 8. Post‑Deployment Monitoring & Maintenance
+
+| Check | Frequency | Tool |
+|-------|-----------|------|
+| Prediction drift | Weekly | `River` or custom drift detection script |
+| Model performance | Monthly | `mlflow` dashboards |
+| Resource usage | Continuous | `Kube-state-metrics` |
+
+When drift is detected, trigger an automatic retraining pipeline that pulls the latest data, re‑runs the feature engineering, and redeploys the model.
+
+---
+
+## 9. Documentation & Knowledge Transfer
+
+* **README** in the repo: high‑level overview, dependencies, run scripts.  
+* **Model Card**: includes intended use, performance, limitations, ethical considerations.  
+* **Slide deck**: 10 slides summarizing the pipeline, to hand off to stakeholders.
+
+---
+
+## 10. Honest Limitation
+
+The biggest bottleneck in my experience is **labeling data at scale**. Even with automated tools, a human in the loop is essential for high‑quality labels. For domains where expertise is scarce, the cost and time to acquire labeled data can outweigh the benefits of sophisticated modeling. In such cases, I lean toward semi‑supervised or self‑supervised methods, accepting a slightly lower performance in exchange for faster iteration.
+
+---
+
+### Final Thought
+
+An AI workflow isn’t a one‑size‑fits‑all recipe. It’s a living framework that should evolve with your data, your team, and your business goals. By anchoring each step in concrete tools and clear metrics, you give yourself a reliable compass—no matter when the next article is read.
