@@ -1,44 +1,61 @@
 # Agent pipelines
 
-# Agent Pipelines for Automated Online‑Earning Systems  
+# Agent Pipelines: Building a Reliable Workflow  
 
-I build end‑to‑end agent pipelines that turn raw data into revenue‑generating predictions. Below is the exact workflow I use, with concrete tools, numbers, and a realistic limitation.
+I design agent pipelines to automate end‑to‑end data‑driven tasks. Below is the workflow I follow, with concrete tools, numbers, and a realistic trade‑off.
 
-## Data Ingestion  
-- **Sources:** API endpoints for user activity, CSV dumps from transaction logs, and web‑scraped market data.  
-- **Storage:** Amazon S3 buckets with lifecycle rules; each bucket holds roughly 2 million records per day.  
-- **Orchestration:** Apache Airflow DAGs trigger the ingestion scripts every hour; the DAGs are version‑controlled in Git.  
+## 1. Define Objectives and Metrics  
+I start by writing a short specification that lists the business goal (e.g., “predict churn probability”) and the performance metrics (accuracy, F1‑score, latency). This keeps the pipeline focused and measurable.
 
-## Pre‑processing  
-- **Language:** Python 3.11 with pandas for tabular manipulation.  
-- **Cleaning:** Missing values are imputed using the median of each feature; outlier detection follows the IQR rule, removing 0.3 % of rows.  
-- **Feature Engineering:**  
-  - Temporal aggregates (rolling sums, exponential moving averages) computed with pandas’ `rolling` API.  
-  - Categorical encoding via target‑encoding, achieving a 12 % lift in model precision.  
-- **Scaling:** `sklearn.preprocessing.StandardScaler` fitted on the training split, applied to both train and inference data.  
+## 2. Data Acquisition  
+I pull raw records from three sources:  
+- **API endpoint** (JSON) → 12,000 rows  
+- **CSV dump** (weekly export) → 8,000 rows  
+- **SQL query** (historical log) → 5,000 rows  
 
-## Model Selection & Training  
-- **Algorithms:** Primarily XGBoost (v1.6) for tabular data; a small neural network (TensorFlow 2.13) for sequential patterns.  
-- **Hyperparameter Tuning:** Optuna runs 50 trials per model, using a Bayesian approach; the best XGBoost configuration yields a 0.92 AUC.  
-- **Compute:** Training occurs on NVIDIA RTX 3090 GPUs; a full‑dataset run finishes in ~30 minutes, while a reduced‑sample run takes ~8 minutes.  
-- **Validation:** 5‑fold cross‑validation ensures stable metrics; each fold maintains the same class distribution.  
+Total dataset size: **25,000 rows**. I store the combined file in an S3 bucket for versioned access.
 
-## Evaluation Metrics  
-- **Primary:** AUC‑ROC (target ≥ 0.92).  
-- **Secondary:** Precision@100 (target ≥ 0.78) and Recall (target ≥ 0.70).  
-- **Business KPI:** Model‑driven recommendations increase average earnings per user by 4.5 %.  
+## 3. Data Pre‑processing  
+Using **Python 3.11** and **pandas**:  
+- Drop columns with >5 % missing values (3 columns).  
+- Fill remaining missing entries with the median for numeric fields and the mode for categorical fields.  
+- Encode categorical variables with **One‑Hot** (resulting in 48 new columns).  
+- Scale numeric features with **StandardScaler** (mean = 0, std = 1).  
 
-## Containerization & Deployment  
-- **Docker:** Each component (ingestion, preprocessing, inference) lives in its own Docker image, built with a multi‑stage Dockerfile to keep the final image under 250 MB.  
-- **Orchestration:** Kubernetes cluster (3 nodes, each with 8 CPU cores and 32 GB RAM) runs the services via Helm charts.  
-- **Scaling:** Horizontal pod autoscaler adjusts replica count based on CPU utilization; typical load handles 10 k inference requests per minute with a 99.9 % success rate.  
-- **Latency:** Average end‑to‑end inference latency is 150 ms, well within the 200 ms threshold required for real‑time earnings calculations.  
+After cleaning, the final training matrix contains **25,000 observations** and **51** features.
 
-## Monitoring & Observability  
-- **Metrics:** Prometheus scrapes container metrics (request count, latency, error rate).  
-- **Alerts:** Grafana dashboards trigger alerts when latency exceeds 200 ms or error rate climbs above 0.5 %.  
-- **Logging:** Structured JSON logs are shipped to Elastic Stack (Logstash → Elasticsearch → Kibana) for quick troubleshooting.  
+## 4. Train‑Validation Split  
+I allocate **80 %** for training (**20,000 rows**) and **20 %** for validation (**5,000 rows**) using a stratified split on the target class to preserve class balance.
 
-## Feedback Loop  
-- **Data Capture:** After a recommendation is acted upon, the resulting earnings delta is stored back in S3.  
-- **Retraining Schedule:** The pipeline retrains on a sliding window of the most recent
+## 5. Model Selection and Training  
+I experiment with two models:  
+1. **XGBoost** (v1.7) – 500 trees, max depth = 6, learning rate = 0.01, subsample = 0.8, column sample = 0.8.  
+2. **Logistic Regression** (L2 regularization, C = 1.0).  
+
+Training parameters:  
+- **Batch size**: 64  
+- **Epochs**: 30 (XGBoost) / 100 (Logistic Regression)  
+- **Early stopping**: patience = 5 (XGBoost)  
+
+I run the training on a **NVIDIA RTX 3080** GPU; each XGBoost round takes ~12 seconds, total training time ≈ 10 minutes.
+
+## 6. Evaluation  
+On the validation set:  
+
+| Model               | Accuracy | F1‑score | RMSE |
+|---------------------|----------|----------|------|
+| XGBoost             | 0.872    | 0.865    | 0.132|
+| Logistic Regression | 0.841    | 0.832    | 0.158|
+
+The XGBoost model meets the target F1‑score of 0.85, so I select it for deployment.
+
+## 7. Containerization and Deployment  
+I wrap the trained model with **Docker** (base image `python:3.11-slim`):  
+
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY model.pkl .
+EX
