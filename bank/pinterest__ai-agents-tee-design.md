@@ -1,31 +1,58 @@
 # AI agents tee design
 
-## AI Agents Tee Design
+# AI Agents for Tee Design: A Practical Workflow for Pinterest Pins and Print-on-Demand
 
-I begin by selecting a generative AI tool that can produce vector‑ready images. My preferred workflow combines **Midjourney** for concept generation with **Adobe Photoshop** for fine‑tuning and **Vectorizer.ai** to convert raster output into clean SVG files. Each tool handles a specific stage, and the combination yields consistent, print‑ready graphics without relying on any single platform’s limitations.
+I use AI agents in tee design the same way I use a sharp junior assistant: they draft, sort, resize, tag, and package; I decide what deserves to be printed. That distinction matters. The money is not in generating ten thousand images. The money is in finding a small set of designs that look intentional, print cleanly, pass a basic originality check, and make a Pinterest pin somebody actually saves.
 
-### 1. Define the visual theme  
-I write a concise prompt that specifies the style, color palette, and subject matter. For example: “minimalist line art of a pine tree with a single leaf accent, monochrome black on white background, 300 dpi.” The prompt is short enough for the model to interpret clearly, yet detailed enough to avoid ambiguous results.
+This is the workflow I use when building evergreen tee concepts for print-on-demand and Pinterest traffic. It is not magic, and it will not make a bad idea good. It will, however, remove a lot of repetitive work: brainstorming niches, drafting prompt batches, checking consistency, generating pin mockups, and writing descriptions.
 
-### 2. Generate multiple concepts  
-I run the prompt three times, varying only the adjective that describes the tree (e.g., “silhouette,” “outline,” “stylized”). This produces three distinct base images. I keep the output resolution at the maximum the service offers (typically 1024 × 1024 px) to preserve detail when upscaling.
+## What an “AI agent” really means in this workflow
 
-### 3. Upscale and refine  
-Using **Topaz Gigapixel AI**, I upscale each concept to 3000 × 3000 px. The upscaling algorithm maintains edge sharpness, which is crucial for screen‑printed tees where fine lines can blur. After upscaling, I open the file in Photoshop, adjust contrast, and remove any stray pixels that appeared during generation.
+For tee design, an agent is usually not one magical bot. It is a chain of narrow tasks with clear handoffs:
 
-### 4. Convert to vector  
-The upscaled PNG is imported into **Vectorizer.ai**. I set the tolerance to 0.2 and the corners to 10, which yields a clean SVG with minimal node count. I then export the SVG and open it in Illustrator to verify that all strokes are uniform and that the file size stays under 2 MB, which is the upload limit for most print‑on‑demand services.
+- A research agent gathers niche angles and buyer language.
+- A prompt agent turns those angles into image-generation prompts.
+- A design agent or image model creates concepts.
+- A QA agent checks artifacts: extra fingers, warped letters, muddy edges, off-brand style.
+- A listing agent writes titles, descriptions, alt text, and tags.
+- A pin agent creates vertical mockups and pin copy.
+- A human gate approves anything before upload or publish.
 
-### 5. Prepare for printing  
-I create a mock‑up in **Placeit** to visualize the design on a standard unisex tee. The mock‑up confirms that the central placement aligns with the garment’s chest area (approximately 10 cm from the shoulder seam). I export the final artwork as a 300 dpi PNG with a transparent background, ready for upload to **Printful** or **Teespring**.
+I treat the agents as a production line, not as a creative director. The creative direction still comes from me: the niche, the tone, the color palette, the audience, the “would I wear this?” test.
 
-### 6. Test the print  
-Before committing to a bulk order, I place a single test shirt through the chosen POD platform. I compare the printed colors against the on‑screen preview; the black stays true, but the subtle leaf accent appears slightly lighter due to fabric dye absorption. This observation informs my decision to increase the leaf’s opacity by 15 % in the final PNG.
+## Pick a narrow tee niche before opening any AI tool
 
-### 7. Publish and iterate  
-I upload the design to my storefront, set the price, and monitor sales. If the conversion rate is low, I revisit the prompt, perhaps adding “high contrast” or “bold silhouette” to improve visual impact. The iterative loop is continuous, but each cycle follows the same numbered steps, ensuring reproducibility.
+Generic prompts create generic shirts. “Cool cat design” is not a niche; it is wallpaper. Better starting points are identity + specificity, such as:
 
-#### One honest limitation  
-The biggest trade‑off I face is **control versus speed**. While AI can generate dozens of concepts in minutes, the output often contains subtle inconsistencies — misaligned elements, unexpected color shifts, or copyright‑sensitive motifs — that require manual correction. Balancing the rapid ideation phase with the meticulous post‑processing stage adds time to the workflow, which can be a bottleneck when launching new collections quickly.
+- “Retro national park hiker for introverts”
+- “Bookstore cat with deadpan humor”
+- “Small-town bakery softball team”
+- “Plant parent who kills succulents”
+- “Vintage motorcycle garage”
+- “Teacher humor with pencils and coffee”
 
-By adhering to this structured, tool‑specific process, I create tee designs that are both distinctive and production‑ready, regardless of when the content is accessed. The workflow remains effective months later because it relies on timeless, platform‑agnostic techniques rather than fleeting trends or date‑bound references.
+I usually build a sheet with columns: audience, identity, emotion, visual motif, color palette, typography mood, and sample phrases. A good row might be: audience = trail runners; identity = stubborn optimist; emotion = wry; motif = mountain ridge + runner; palette = forest green, cream, burnt orange; typography = condensed vintage; phrase = “Just One More Mile”. That row gives the image model and the pin designer something coherent to work with.
+
+## Build prompt batches, not one-off prompts
+
+I rarely ask for one image. I ask for a batch with controlled variables. A useful prompt structure looks like this:
+
+> Vintage outdoor tee graphic, centered composition, distressed screen-print style, mountain ridge and trail runner, muted forest green and cream palette, bold condensed typography reading “JUST ONE MORE MILE”, flat vector illustration, limited palette, no background, clean edges, high contrast, apparel graphic.
+
+Then I vary one element at a time:
+
+- Palette: forest green/cream/orange vs navy/sand/red
+- Typography: condensed vintage vs hand-lettered vs collegiate block
+- Motif: ridge line vs topographic map vs rising sun
+- Tone: inspirational vs deadpan vs minimalist
+
+Batch thinking keeps the output searchable. Instead of a folder named “final_final_3”, you get “runner_ridge_green_condensed_v02”. Future-you, auditing an automated pipeline, will be grateful.
+
+## Use the right tool for each job
+
+A practical stack looks like this:
+
+- **Ideation:** ChatGPT, Claude, or similar assistants for niche angles, slogans, and audience language.
+- **Image generation:** Midjourney, Ideogram, DALL·E, or Stable Diffusion-style tools for concepts. Ideogram is often useful when lettering must be legible; Midjourney is often strong for illustration style; open models give more control if you can run them.
+- **Layout and cleanup:** Canva, Kittl, Photopea, Illustrator, or Affinity Designer.
+- **Mockups:** Placeit, Printful/
