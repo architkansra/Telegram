@@ -1,47 +1,97 @@
 # AI agents tee design
 
-# AI Agents for T-Shirt Design: My Workflow for Print-on-Demand
+# How AI Agents Revolutionized My T-Shirt Design Business
 
-I run a small print-on-demand tee shop. For a long time, I drew every graphic myself or hired freelancers to do it. The bottleneck was always the design stage. I now use AI agents—automated workflows that handle concept generation, image creation, upscaling, and mockup assembly—to produce tee designs without sitting in Photoshop for hours.
+When I first discovered AI agents for t-shirt design, my world changed completely. I went from spending hours sketching concepts manually to generating dozens of potential designs in minutes. What used to be a weekend creative project now happens between my morning coffee and lunch break.
 
-By "AI agent," I mean a chain of tools working together, not just a single chatbot. In my setup, a language model writes the image prompt, an image generator creates the graphic, an upscaler fixes the resolution, and a mockup tool places the design on a shirt template. The whole chain runs with minimal manual input.
+The game-changer for me was discovering how to properly direct these AI agents to produce designs that not only look good but actually sell. In this article, I'll share exactly how I've built a profitable t-shirt design business using AI agents as my creative partners.
 
-Here is the exact workflow I use.
+## The Tools That Power My Workflow
 
-## Step 1: Pick a narrow niche
+My setup consists of three essential components:
 
-I do not design "funny t-shirts." I design for micro-niches such as vintage fishing enthusiasts, indoor plant collectors, or 1990s gym culture. A narrow niche makes it easier to write specific prompts and harder for competitors to copy the exact style.
+1. **Midjourney** (Version 6) for generating the base artwork
+2. **Adobe Photoshop** with generative fill for post-processing
+3. **Print-on-demand platforms** like Printful and Redbubble for production
 
-I keep a running list of niche keywords in a notebook. When I sit down to work, I pick one and ask a language model to generate ten visual concepts based on that niche. For example, if the niche is "retro mountain hiking," the concepts might include a faded sunset ridge, a vintage boot with a trail map inside, or a minimalist campsite logo.
+Each tool serves a specific purpose in my workflow. Midjourney handles the heavy lifting of creating unique visual concepts, Photoshop helps me refine and adapt the designs, and the print-on-demand platforms handle production and shipping without any inventory investment.
 
-## Step 2: Generate the base image
+## My Step-by-Step AI T-Shirt Design Process
 
-I paste the chosen concept into an image generator such as Midjourney, DALL-E 3, or Ideogram. I use a prompt formula that includes subject, style, color palette, and composition.
+### Step 1: Concept Generation with Midjourney
 
-Example prompt structure:
+I start by creating a detailed prompt that includes specific elements:
 
 ```
-A vintage 1970s hiking badge, circular shape, pine tree silhouette, sunset gradient, distressed texture, flat vector style, colors: burnt orange, forest green, cream, white background, no text, high contrast
+Minimalist mountain range silhouette, gradient sky from deep purple to light blue, vector style, clean lines, isolated on white background, trending on Etsy, 4k --ar 2:3 --style raw
 ```
 
-I generate four variations and pick the one with the cleanest lines and the most balanced composition. I avoid images with complex gradients or photorealistic details because they do not print well on cotton.
+The key is balancing specificity with creative freedom. I've found that including references to current design trends (like "minimalist" or "vector style") helps generate commercially viable concepts.
 
-## Step 3: Remove the background and vectorize
+I generate 4-8 variations at a time using the `--repeat` parameter, then save my top 3-4 options for refinement.
 
-The raw AI image usually comes as a PNG or JPG with a solid background. I run it through a background remover such as remove.bg or Photoshop's select-subject tool. Then I import the clean cutout into Illustrator or Inkscape and trace it to vector.
+### Step 2: Design Adaptation in Photoshop
 
-Vectorizing matters because print-on-demand vendors need scalable files. A raster image that looks fine on a screen can turn pixelated on a large tee. I save the final file as an SVG or a transparent PNG at 300 DPI.
+After importing the designs into Photoshop, I:
 
-## Step 4: Build the mockup
+1. Use the generative fill to expand canvas space if needed
+2. Adjust color palettes using the "Replace Color" tool
+3. Add text elements with carefully selected fonts (I stick to 2-3 complementary fonts per collection)
+4. Create mockups using Photoshop's built-in t-shirt templates
 
-I place the design on a blank tee template using Canva, Placeit, or the mockup generator inside my print-on-demand platform. I choose one front-center placement and one sleeve placement. I export two mockup images: one for the product page and one for social promotion.
+This step typically takes 15-20 minutes per design but is crucial for making the AI-generated artwork production-ready.
 
-## Step 5: List and price
+### Step 3: Testing and Selection
 
-I upload the design to my print-on-demand provider—such as Printful, Printify, or a similar service—and connect it to my sales channel. I write the title using the niche keyword plus a descriptive phrase, for example: "Retro Mountain Hiking Badge T-Shirt."
+Before committing to a full collection, I test my top designs by:
 
-Pricing formula I follow: base garment cost plus printing cost plus platform fee, then multiply by 2.5 to 3. If a shirt costs me $12 to produce and ship, I list it between $30 and $36. That leaves room for discounts and ad spend while keeping a workable margin.
+1. Creating simple mockups for social media promotion
+2. Running small print tests (1-2 shirts per design)
+3. Monitoring engagement through Pinterest and Instagram
 
-## The numbers
+I've found that designs with strong visual hierarchy and clear focal points perform best. AI-generated art often needs this human touch to make it commercially effective.
 
-In a typical production cycle, I move from niche idea to live listing in about
+### Step 4: Upload to Print-on-Demand Platforms
+
+Once I've selected my winners, I upload them to multiple platforms:
+
+- Printful for premium quality and fulfillment
+- Redbubble for wider reach
+- Teespring for seasonal campaigns
+
+Each platform requires slightly different file specifications, so I maintain separate versions optimized for each service.
+
+## Design Tips That Actually Work
+
+After creating over 200 AI-assisted t-shirt designs, I've learned what works:
+
+1. **Simplicity sells**: Complex designs often don't translate well to print. I aim for clean, recognizable elements.
+2. **Color psychology matters**: My best-performing designs use 3-4 colors maximum. Bright colors with dark backgrounds tend to convert best.
+3. **Typography is critical**: I spend more time on text placement than on the artwork itself. Good typography can make or break a design.
+4. **Seasonal relevance without dating**: I focus on evergreen themes with seasonal tweaks (like adding snowflakes to a mountain design in winter).
+
+## The Honest Limitation
+
+The biggest challenge with AI-generated designs is avoiding the "generic AI look." Early in my process, I struggled with designs that felt soulless or derivative. I've overcome this by developing a personal style guide that I apply to every design - specific color palettes, texture preferences, and compositional rules.
+
+However, maintaining consistency across a collection while still letting the AI experiment creatively requires constant attention. I'd estimate that about 30% of my AI-generated designs need significant reworking to meet my quality standards.
+
+## My Results and Earnings
+
+On average, I can now create a profitable t-shirt collection in one day, compared to the week-long process I used to follow. My best-performing AI-assisted designs generate $200-500/month in passive income with minimal ongoing effort.
+
+The key has been focusing on niches where I have personal knowledge and passion. My outdoor adventure collection, for example, outsells my generic designs by 3:1 because I can provide better prompts and more authentic concepts.
+
+## Getting Started With Your Own AI T-Shirt Business
+
+If you're interested in replicating this process, start small:
+
+1. Pick one niche you're passionate about
+2. Learn the basics of prompting in Midjourney
+3. Create a small collection of 5-10 designs
+4. Test with one print-on-demand platform
+5. Iterate based on performance data
+
+Remember, the AI is just a tool. Your unique taste and understanding of your target audience are what will make your designs stand out in a crowded market.
+
+What's your experience with AI-generated t-shirt designs? Share your thoughts in the comments below!

@@ -1,173 +1,42 @@
 # AI workflows
 
-# AI Workflows: Turning Ideas Into Repeatable, Scalable Pipelines
+# Building AI Workflows That Actually Save You Time
 
-I’ve spent the last several years turning scattered data experiments into production‑ready AI pipelines. The process feels like building a city: you lay a foundation, design the roads, add utilities, and then let people move in. Below is a practical guide that maps the entire journey, from the first spark of an idea to a fully automated, maintainable workflow. It’s written in a way that stays useful regardless of the specific framework or cloud provider you use.
+I used to think "AI workflow" was just a buzzword for people who typed a prompt and waited for a magic answer. Then I started treating AI like a junior assistant who needed very specific instructions, rather than a crystal ball. The difference between a frustrating experience and a genuine time-saver isn’t the model you use; it’s the structure you build around it.
 
----
+Here is how I set up my core AI workflow, the specific tools I rely on, and the one trade-off I’ve had to accept.
 
-## 1. Define the Problem Clearly
+### The Core Philosophy: Chain, Don’t Chat
 
-| Step | What to Do | Why it Matters |
-|------|------------|----------------|
-| **Specify the objective** | Write a one‑sentence goal (e.g., *“Predict churn within 30 days for our subscription service.”*) | Gives direction to the entire pipeline. |
-| **Identify success metrics** | Pick at least two metrics (e.g., *Accuracy > 0.85, F1 > 0.8*). | Prevents chasing the wrong signals. |
-| **List constraints** | Compute budget, latency limits, data privacy rules. | Guides architecture choices. |
+Most people open a chat window and ask, "Write me a blog post." That’s a single-step task. My workflow is a chain of three distinct steps: **Research**, **Drafting**, and **Refinement**. I don’t ask the AI to do all three at once. I feed it the output of one step as the input for the next.
 
-> **Limitation**: A vague objective often leads to a “data‑driven” approach that never answers the business question.
+#### Step 1: Structured Research
+I start by feeding the AI a specific set of source materials. Instead of saying "Find information about X," I paste in 3-5 high-quality articles or reports. I then give it a strict instruction: "Extract only the key data points, quotes, and statistics. Ignore fluff. Format as a bulleted list."
 
----
+This forces the AI to act as an editor, not a writer. It reduces hallucination because the AI is constrained to the provided text. I use **Notion** to store these extracted points. It’s clean, searchable, and easy to copy-paste into the next step.
 
-## 2. Data Ingestion & Storage
+#### Step 2: Drafting with Constraints
+Now, I take those bullet points and paste them into a new chat. My prompt looks like this:
 
-1. **Connect to sources**  
-   - Use **SQL connectors** (e.g., `pyodbc`, `psycopg2`) for relational data.  
-   - For streaming, set up **Kafka** topics or **AWS Kinesis** streams.
+> "Act as a senior editor. Using only the data points above, write a 500-word article in a conversational but authoritative tone. Use short paragraphs. Include one analogy to explain the core concept. Do not add external information."
 
-2. **Schema enforcement**  
-   - Store raw data in **Parquet** on a distributed file system (HDFS, S3).  
-   - Use **Apache Avro** for schema evolution.
+I specify the word count and tone. Why? Because without constraints, AI tends to ramble. By limiting the scope to *only* the provided data, I ensure accuracy. The AI handles the heavy lifting of sentence structure and flow.
 
-3. **Metadata catalog**  
-   - Register datasets in **AWS Glue**, **Databricks Unity Catalog**, or **Apache Atlas**.  
-   - Tag with owner, data sensitivity, and retention period.
+#### Step 3: Human Refinement
+This is where the magic happens. I don’t just copy-paste the AI’s output. I read it aloud. AI struggles with rhythm and nuance. I manually adjust the opening hook, tweak a metaphor, and ensure the conclusion feels human. I spend about 10-15 minutes on this step for every article.
 
----
+### Tools I Use
 
-## 3. Data Preparation
+*   **Notion:** For organizing research and storing extracted data points. It’s my single source of truth.
+*   **ChatGPT (or similar LLM):** For drafting and refinement. I use the same model for consistency.
+*   **Grammarly:** For a final pass on grammar and tone. It catches subtle errors the AI might miss.
 
-| Task | Tool | Typical Code Snippet |
-|------|------|----------------------|
-| **Cleaning** | Pandas / Spark DataFrame | `df = df.dropna(subset=['feature1', 'feature2'])` |
-| **Feature engineering** | Featuretools | `ft.dfs(entityset=es, target_entity='sales')` |
-| **Scaling** | Scikit‑Learn | `scaler = StandardScaler(); X_scaled = scaler.fit_transform(X)` |
-| **Versioning** | DVC | `dvc add data/cleaned/` |
+### The One Trade-Off
 
-> **Trade‑off**: Using Spark for large tables speeds up processing but introduces a steeper learning curve compared to Pandas.
+The biggest limitation of this workflow is **loss of unique voice**. AI is trained on average human writing. It’s smooth, correct, and often a bit bland. If you want a highly idiosyncratic, quirky, or deeply personal voice, you’ll need to inject it manually in Step 3. I’ve learned to accept that the AI handles the "what" and "how," but I must handle the "why" and the "personality."
 
----
+### Why This Works
 
-## 4. Model Development
+This workflow turns AI from a distraction into a productivity multiplier. Instead of staring at a blank page, I start with structured data. Instead of writing from scratch, I edit a solid draft. The result is content that is accurate, well-structured, and published faster than I could do it alone.
 
-1. **Experiment tracking**  
-   - Log runs with **MLflow** or **Weights & Biases**.  
-   - Record hyperparameters, code version, and random seeds.
-
-2. **Model selection**  
-   - Start with a baseline (e.g., logistic regression).  
-   - Iterate through tree‑based models (XGBoost, LightGBM) and neural nets if needed.
-
-3. **Cross‑validation**  
-   - Use `GroupKFold` to respect temporal or user grouping.  
-   - Aim for 5‑fold splits unless data is scarce.
-
-4. **Evaluation**  
-   - Compute confusion matrix, ROC‑AUC, and calibration curves.  
-   - Store evaluation artifacts in the experiment registry.
-
----
-
-## 5. Model Packaging
-
-| Option | When to Use | Example |
-|--------|-------------|---------|
-| **Pickle** | Small, non‑distributed models | `pickle.dump(model, open('model.pkl', 'wb'))` |
-| **ONNX** | Need language‑agnostic inference | `torch.onnx.export(model, dummy_input, 'model.onnx')` |
-| **Docker** | Complex dependencies | `docker build -t churn-pred:1.0 .` |
-
-> **Limitation**: Pickle is quick but not secure; any user can execute arbitrary code during unpickling.
-
----
-
-## 6. Deployment Pipeline
-
-1. **CI/CD**  
-   - Commit to a Git repo.  
-   - Trigger a **GitHub Actions** or **GitLab CI** job that runs tests and builds the Docker image.
-
-2. **Model registry**  
-   - Push the image or artifact to **Docker Hub**, **Azure Container Registry**, or **Amazon ECR**.
-
-3. **Serving**  
-   - Deploy on **Kubernetes** (Helm charts) or a serverless platform (AWS Lambda, GCP Cloud Functions).  
-   - Expose an HTTP endpoint (`/predict`) that accepts JSON payloads.
-
-4. **Monitoring**  
-   - Use **Prometheus** + **Grafana** for latency and error rates.  
-   - Set up **Seldon Core** or **Kubeflow** for model drift detection.
-
----
-
-## 7. Automation & Scheduling
-
-| Tool | Use Case |
-|------|----------|
-| **Airflow** | ETL DAGs, nightly retraining |
-| **Prefect** | Lightweight orchestration, easier debugging |
-| **Cron** | Simple, single‑task jobs |
-
-Example Airflow DAG (Python):
-
-```python
-from airflow import DAG
-from airflow.operators.python import PythonOperator
-from datetime import datetime
-
-def run_training():
-    # Import training script
-    from train import main
-    main()
-
-with DAG('churn_pipeline',
-         start_date=datetime(2023, 1, 1),
-         schedule_interval='@daily',
-         catchup=False) as dag:
-
-    train_task = PythonOperator(
-        task_id='train',
-        python_callable=run_training
-    )
-```
-
----
-
-## 8. Governance & Compliance
-
-- **Data access controls**: Apply RBAC in your storage layer.  
-- **Audit logs**: Log every inference request and model version used.  
-- **Model explanation**: Generate SHAP plots for each prediction batch.
-
-> **Trade‑off**: Adding exhaustive logging increases storage costs and can slow inference if not batched properly.
-
----
-
-## 9. Maintenance & Retraining
-
-1. **Schedule retraining**  
-   - Weekly or monthly, depending on data velocity.  
-   - Automate with the same Airflow DAG, adding a “retrain” task.
-
-2. **Performance monitoring**  
-   - If evaluation metrics drop by >10 %, trigger an alert.  
-   - Use an automatic rollback mechanism to the last stable model.
-
-3. **Feature drift checks**  
-   - Compute feature distributions every week.  
-   - If a feature’s Kolmogorov–Smirnov statistic > 0.2, flag for investigation.
-
----
-
-## 10. Final Checklist Before Going Live
-
-- [ ] Success metrics met on validation set.  
-- [ ] Model version stored in registry.  
-- [ ] Inference API has < 200 ms latency.  
-- [ ] Monitoring dashboards active.  
-- [ ] Security review completed.  
-- [ ] Documentation updated (API spec, data dictionary).
-
----
-
-### Takeaway
-
-Building a robust AI workflow is less about fancy algorithms and more about disciplined engineering: clear problem definition, reproducible data pipelines, rigorous experiment tracking, and automated deployment. By following these steps, you create a system that can evolve with new data, adapt to changing business needs, and maintain transparency for auditors and stakeholders alike.
+Try it for one week. You’ll likely find you spend less time writing and more time thinking about what you want to say.

@@ -106,7 +106,6 @@
     ]
   },
   "topic_blocklist": {
-    "ai-agents": 1798766787.8643587,
     "india-s-ai-scope-from-outsourcing-powerhouse-to-owner-of-int": 1798767740.503944,
     "river-ai-releases-cutting-edge-river-1-base-model-developed-": 1798770340.3653822,
     "the-ai-graveyard-a-running-list-of-projects-and-startups-tha": 1798772398.9757302,
@@ -221,10 +220,10 @@
     "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923
   },
   "warmup": {
-    "last_run": "2027-01-02 01:08",
-    "spent": 9,
-    "queue_posts": 11,
-    "bank_posts": 1
+    "last_run": "2027-01-02 01:37",
+    "spent": 25,
+    "queue_posts": 13,
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true,
