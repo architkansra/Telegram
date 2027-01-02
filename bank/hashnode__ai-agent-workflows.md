@@ -1,39 +1,43 @@
 # AI agent workflows
 
-# AI Agent Workflows: A Practical Blueprint
+# AI Agent Workflows That Survive Contact With Real Work
 
-I build AI agent workflows that turn repetitive digital tasks into reliable pipelines. In my current project, I connect a webhook trigger to a Python worker that calls an LLM, processes the output, and writes results to a PostgreSQL database.
+I stopped treating AI agents like smarter chatbots after one kept “helpfully” rewriting a refund policy and skipping the part where a human had to approve it. The model was fluent, the demo looked impressive, and the workflow was still unusable for actual operations. The fix was not a bigger prompt. It was a better workflow: clear roles, narrow tools, explicit state, checkpoints, and boring logging.
 
-**Step 1 – Define the trigger**  
-I expose a simple HTTP POST endpoint using Flask. When an external service posts a JSON payload, the payload contains a `task_id` and a `payload` field. The request hits the endpoint and returns a 202 status, confirming receipt without blocking the caller.
+An AI agent workflow is a repeatable system where one or more models can plan, call tools, inspect results, and hand work to the next step until a defined outcome is reached. The useful version is not “the model decides everything.” It is “the model handles judgment inside a bounded process, and the process decides what is allowed to happen.”
 
-**Step 2 – Queue the work**  
-I push each incoming request onto a RabbitMQ queue. The queue guarantees at‑least‑once delivery and lets me scale workers independently. I configure the queue with a maximum of 500 unacknowledged messages to prevent overload.
+That distinction matters because most agent failures are process failures wearing a model costume. If an agent cannot explain why it chose an action, cannot retry safely, cannot stop itself, and cannot leave an audit trail, it is a demo, not a workflow.
 
-**Step 3 – Run the agent**  
-A separate Python process consumes messages from the queue. For each message I:
+## Start With The Job, Not The Agent
 
-1. Load the `payload` into a pandas DataFrame.  
-2. Call the OpenAI API with the `gpt‑4o` model, sending a prompt that instructs the model to extract key insights from the data.  
-3. Parse the JSON response and map the extracted fields to a new row in PostgreSQL.  
+Before choosing a framework, write the job as a plain sentence: “Given an inbound support email, classify it, retrieve the relevant policy, draft a response, and route billing disputes above a threshold to a human.” That sentence already contains the workflow: trigger, inputs, decisions, tools, limits, and handoff.
 
-The agent processes an average of 1,200 tasks per day with a 99.6 % success rate.
+I use a simple intake sheet with seven fields:
 
-**Step 4 – Notify and log**  
-After writing the result, I publish a short summary to a Slack channel via an incoming webhook. I also write a log entry to a centralized ELK stack for auditability.
+- Trigger: what starts the run, such as a form submission, webhook, email, ticket, or scheduled batch.
+- Inputs: the exact fields the agent receives.
+- Allowed tools: search, database read, draft creation, ticket update, HTTP request, none of the above.
+- Forbidden actions: issuing refunds, changing permissions, sending external email, deleting records.
+- Decision points: where judgment is required and what options are legal.
+- Stop conditions: success, confidence too low, missing data, policy conflict, tool failure.
+- Human checkpoint: the exact moment a person approves, edits, or rejects.
 
-**Step 5 – Monitor and scale**  
-I monitor queue depth, API latency, and database write throughput using Grafana dashboards. When the queue depth exceeds 200, I spin up an additional worker container on the same Kubernetes cluster, ensuring capacity keeps up with demand.
+If you cannot fill that in without hand-waving, do not add autonomy yet. Add a narrower deterministic step first.
 
-**Trade‑off**  
-The biggest trade‑off is the latency introduced by the LLM call, which adds roughly 150 ms per request. To keep overall processing time low, I batch up to 10 tasks per API call, but this reduces the granularity of real‑time feedback.
+A good first workflow is usually boring: invoice triage, lead qualification, internal knowledge retrieval, log summarization, changelog drafting, meeting action-item extraction, or first-pass content briefs. A bad first workflow is one where a mistake is expensive and irreversible: wire transfers, production deploys without review, legal commitments, medical advice, or access-control changes.
 
-**Tools I rely on**  
-- Python 3.11 with `flask`, `pandas`, `requests`  
-- OpenAI API (`gpt‑4o`)  
-- RabbitMQ (Docker image)  
-- PostgreSQL 13 for persistent storage  
-- Slack incoming webhook for notifications  
-- Grafana 9 for observability  
+## The Core Pattern: Plan, Act, Observe, Verify
 
-By following these concrete steps, I have created a self‑sustaining AI agent workflow that can be replicated across many use cases without relying on time‑bound practices. The system remains functional months later, providing a solid backup for any automated‑earning scenario.
+Most reliable agent workflows reduce to four moves.
+
+Plan: the agent converts the task into a short list of steps. For a support ticket, that might be “classify intent, fetch account status, search policy, identify required data, draft response.”
+
+Act: the agent calls one tool at a time. It searches the knowledge base, reads the CRM record, or calculates the refund eligibility window.
+
+Observe: the tool returns structured output, not a wall of prose. A search tool should return titles, snippets, URLs, and confidence signals. A database tool should return typed fields.
+
+Verify: a separate step checks whether the result is sufficient, consistent, and permitted before continuing.
+
+The verify step is where reliability is won. I often use a second model call with a strict rubric: “Does the draft cite policy? Does it answer the customer’s actual question? Does it request missing information instead of inventing it? Is any forbidden action implied?” The verifier does not need to be brilliant. It needs to be consistent and skeptical.
+
+For higher-risk paths, verification is not a model at all. It is code: schema validation, allowlist checks, amount thresholds, required citations, regex for account numbers, and policy gates. Use models for ambiguity, code for invariants
