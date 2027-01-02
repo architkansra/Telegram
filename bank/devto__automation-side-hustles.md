@@ -1,69 +1,54 @@
 # Automation side hustles
 
-# Exploring Automation Side Hustles: A Path to Passive Income
+# The Automation Side Hustle That Paid My Rent Before It Paid Me Respect
 
-In the digital age, the concept of earning money while you sleep is more feasible than ever. Automation side hustles provide a unique opportunity to generate passive income by setting up systems that work for you. I’ve experimented with several automation side hustles, and in this article, I'm going to share some practical ideas that can help you get started.
+The first automation I ever sold broke in production within two hours. A client's lead-capture form kept firing duplicate Slack messages because I had wired the webhook to both the form trigger and a scheduled poll. I spent the evening on a call, fixed it, refunded nothing, and learned more in that one failure than in three months of tutorials.
 
-## 1. Affiliate Marketing through Automated Content
+That mistake became the blueprint for a side hustle that now brings in a steady four-figure income. Here is exactly how it works, what I charge, and where it still hurts.
 
-Affiliate marketing involves promoting products and earning a commission for each sale generated through your referral. To automate this process, I recommend creating a blog or website using platforms like WordPress or Wix. Here’s how to get going:
+## The work nobody glamorizes
 
-- **Choose a Niche**: Focus on a specific area that interests you and has a potential audience. Popular niches include health, technology, beauty, and finance.
-- **Create Quality Content**: Write articles or reviews about products related to your niche. Aim for at least one high-quality post per week.
-- **Use Automation Tools**: Set up scheduling tools like Buffer or Hootsuite to share your content on social media automatically. Additionally, employ WordPress plugins like Yoast SEO to optimize your posts for search engines.
-- **Join Affiliate Programs**: Sign up for programs like Amazon Associates, ShareASale, or ClickBank, and include your affiliate links in your content.
+Automation consulting sounds like building robots. In practice, I move data between tools that do not talk to each other natively. A real estate agency wants every new Zillow lead to land in their CRM, trigger a personalized email, and create a follow-up task assigned to the agent on duty. A landscaping company wants invoices from QuickBooks to sync with a Google Sheet the owner actually reads. A therapist wants intake forms to populate a Notion database and send a welcome packet.
 
-### Pros:
-- Once set up, it can generate income with minimal ongoing effort.
-  
-### Cons:
-- It may take time to build traffic and see significant results.
+None of this requires machine learning. It requires patience, a tolerance for ugly APIs, and the discipline to ask "what happens when this fails?" before shipping.
 
-## 2. Print-on-Demand Business
+## The stack I actually use
 
-A print-on-demand business allows you to sell custom-designed products without holding inventory. The process is relatively simple:
+I keep a deliberately small toolkit so I am not learning new tools mid-project.
 
-- **Choose a Platform**: Websites like Printful, Teespring, or Redbubble facilitate the creation and sale of your designs.
-- **Create Designs**: Use design tools like Canva or Adobe Illustrator to create eye-catching graphics for t-shirts, mugs, and other merchandise.
-- **Automate Fulfillment**: Once you upload your designs, the print-on-demand service takes care of printing, shipping, and customer service.
-- **Market Your Products**: Use social media ads or SEO strategies to drive traffic to your products, allowing for automated sales.
+- **n8n** (self-hosted on a $5/month VPS) for complex, multi-step workflows with branching logic. It is open source, so I can version workflows in Git and run them on my own server.
+- **Make.com** for clients who want a visual builder they can peek at later. Scenarios are easier to hand off than code.
+- **Zapier** only when a client already pays for it and refuses to migrate. I price Zapier work higher because task limits punish lazy design.
+- **Python with requests and httpx** for anything needing custom parsing, pagination, or retry logic. I package these as small FastAPI services or cron jobs.
+- **Airtable, Notion, Google Sheets** as the "database" layer clients already understand.
 
-### Pros:
-- Low upfront costs and no need for inventory.
-  
-### Cons:
-- Profit margins can be lower compared to traditional retail due to production costs.
+I avoid building custom frontends. If a client needs a UI, I hand them a form builder and wire the backend.
 
-## 3. E-commerce with Dropshipping
+## A real build, start to finish
 
-Dropshipping is a retail fulfillment method where a store doesn't keep the products it sells in stock. Instead, when you sell a product, you purchase the item from a third party and have it shipped directly to the customer. Here's how to set it up:
+Last quarter, a property manager with 140 units wanted automated rent-reminder texts and a dashboard of delinquencies. Scope:
 
-- **Select a Niche**: Identify a market that interests you. Research trending products on platforms like Google Trends or social media.
-- **Choose a Dropshipping Platform**: Use Shopify or WooCommerce to create your online store.
-- **Find Suppliers**: Use services like AliExpress or Oberlo to source products. Make sure to choose suppliers with good reviews and reliable shipping.
-- **Automate Order Processing**: Integrate your e-commerce platform with your supplier to automatically process orders and manage inventory.
+1. Pull open invoices from their accounting tool via its REST API every morning.
+2. Filter for invoices 3, 7, and 14 days past due.
+3. Send templated SMS through Twilio, logging each send.
+4. Write a summary row to Airtable with tenant, amount, days late, and SMS status.
+5. Slack the manager a digest at 9 a.m.
 
-### Pros:
-- You don’t need to handle physical inventory or shipping.
-  
-### Cons:
-- Customer service can become complicated if there are issues with orders.
+Build time: about 11 hours across two evenings. Most of that was mapping fields and testing edge cases like partial payments and tenants with multiple units. The actual code was under 200 lines of Python plus an n8n wrapper for retries.
 
-## 4. Creating Online Courses
+Price: $650 flat. Maintenance retainer: $75/month for monitoring and one revision cycle. The client values the retainer because when the accounting tool changed an endpoint, I caught it before they noticed.
 
-If you possess expertise in a certain area, you can create an online course to share your knowledge while earning income. Here’s how to get started:
+## Pricing that survives pushback
 
-- **Select a Topic**: Choose something you are passionate about and knowledgeable in. Make sure there’s a demand for it.
-- **Create Course Material**: Use tools like Teachable or Thinkific to structure your course. Include videos, quizzes, and downloadable resources to enhance the learning experience.
-- **Automate Marketing**: Set up email marketing campaigns with platforms like Mailchimp or ConvertKit to promote your course. Use webinar software like Zoom to create automated presentations.
-- **Launch and Sell**: Once your course is ready, you can launch it and let the automated systems handle sales and enrollments.
+My rates evolved through painful undercharging. Current structure:
 
-### Pros:
-- High earning potential with the ability to reach a global audience.
-  
-### Cons:
-- Initial effort is required to create high-quality content.
+- **Simple, single-trigger automation** (form to email plus CRM): $150-$250.
+- **Multi-step workflow with error handling and logging**: $400-$900.
+- **Integration requiring custom API work or pagination**: $900-$2,500.
+- **Monthly maintenance**: $50-$300 depending on criticality and included revisions.
 
-## Conclusion
+I quote flat fees, never hourly, because clients fixate on hours. I always include a written scope with explicit out-of-scope examples. The phrase that saves me most often: "If the source system changes its data format, that is a new project, not a bug fix."
 
-Automation side hustles can provide a great way to earn passive income with the right approach and tools. While the initial setup can be time-consuming, the automation processes allow you to focus on scaling your efforts once they're in place. Keep in mind that consistency and quality are key to long-term success. Always be aware of the trade-offs involved in any automation venture, especially the time and effort needed upfront to establish your systems. With dedication and the right strategies, you'll find that these side hustles can contribute significantly to your financial goals.
+## Finding clients without cold outreach theater
+
+I do not scrape LinkedIn or send 50
