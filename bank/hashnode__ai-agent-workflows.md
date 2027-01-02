@@ -1,99 +1,63 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Finish the Job
+# Building AI Agent Workflows That Actually Work: A Practitioner’s Guide
 
-I've shipped four agent workflows into production over the past two years — two that worked well, one that was quietly retired, and one that I rebuilt three times before it stopped embarrassing me. The thing I wish someone had told me on day one: an agent is not a chatbot with tools attached. It's a state machine where the model makes decisions about which state to enter next, and your job is to constrain those decisions until the failure modes become boring.
+When I first started experimenting with AI agents, I treated them like magic buttons. You type a prompt, and the AI does the work. But in reality, an "agent" isn’t just a chatbot; it’s a system of tools, memory, and decision loops. If you want to build workflows that are reliable enough to be your emergency backup—or your primary business engine—you need to move beyond simple prompts and start architecting stateful loops.
 
-This is the playbook I now start from.
+Here is how I structure AI agent workflows to ensure they are robust, repeatable, and useful, even when you’re not watching.
 
-## What I Mean by "Agent Workflow"
+## 1. Define the Agent’s Role and Boundaries
 
-A workflow is a defined set of steps with a goal. An agent is a model choosing the next step. Put them together and you get something that decides, acts, observes, and decides again — until it either finishes or hits a boundary you set.
+The biggest mistake I see is giving an agent too much freedom too soon. An agent needs a clear persona and, more importantly, strict boundaries.
 
-The simplest version I still use looks like this:
+In my workflow, I start by defining the **System Prompt**. This isn’t just "you are a helpful assistant." It’s a set of rules. For example:
+*   **Role:** You are a data analyst specializing in e-commerce metrics.
+*   **Output Format:** Always return JSON.
+*   **Constraints:** Do not make up numbers. If data is missing, return `null`.
 
-```python
-from langgraph.graph import StateGraph, END
+I also define the **tools** the agent has access to. In my current setup, I use a framework like LangChain or LlamaIndex to connect the LLM to specific functions: a database query tool, a file reader, and a web search API. By limiting the tools, I limit the agent’s ability to hallucinate or go off-track.
 
-class State(TypedDict):
-    question: str
-    plan: list[str]
-    results: list[dict]
-    final: str
+## 2. Structure the Workflow as a State Machine
 
-graph = StateGraph(State)
-graph.add_node("plan", make_plan)
-graph.add_node("act", run_tools)
-graph.add_node("reflect", check_done)
-graph.set_entry_point("plan")
-graph.add_edge("plan", "act")
-graph.add_conditional_edges("reflect", route, {"done": END, "again": "act"})
-```
+An agent workflow is essentially a state machine. The agent moves from one state to another based on the output of the previous step. I map this out visually before coding.
 
-That's it. Plan, act, reflect, route. Everything fancy is a variation on this loop.
+A typical workflow looks like this:
+1.  **Input:** User provides a query (e.g., "Analyze last month's sales").
+2.  **Planning:** The agent breaks the query into sub-tasks (e.g., "Fetch sales data," "Calculate growth," "Identify top products").
+3.  **Execution:** The agent calls the appropriate tools for each sub-task.
+4.  **Reflection:** The agent reviews its own output for errors or missing information.
+5.  **Output:** The final result is presented to the user.
 
-## The Four Patterns That Cover 90% of Cases
+The key here is the **Reflection** step. I often add a "critic" agent that reviews the output of the main agent. If the critic finds an error, it sends the output back to the main agent for correction. This loop continues until the critic approves or a maximum number of iterations is reached.
 
-**1. ReAct (Reason + Act).** The model alternates between thinking and calling a tool. Works for research, lookup, multi-step math. I use it when the number of steps is unknown but bounded — say, "find the pricing page for three competitors and compare."
+## 3. Implement Memory Strategically
 
-**2. Plan-and-execute.** One model call produces a plan; cheaper, faster calls execute each step. I switched a customer-support triage agent to this pattern and cut token cost by roughly 60% while keeping accuracy the same. The planner is the expensive brain; the executor can be a smaller model.
+AI models are stateless by default. They don’t remember what happened in the previous turn unless you tell them to. For complex workflows, memory is crucial.
 
-**3. Router.** A classifier sends the request to a specialist. Use this when you have distinct domains — billing vs. technical vs. sales. Don't make one agent do everything.
+I use a hybrid approach:
+*   **Short-term memory:** The conversation history. I limit this to the most recent 10-20 messages to keep the context window manageable and costs low.
+*   **Long-term memory:** I store important facts in a vector database. For example, if a user mentions their company name or specific project details, I embed that information and store it. On subsequent interactions, I retrieve relevant context before generating a response.
 
-**4. Tool-use with retry.** The agent calls a tool, and if the result is malformed or empty, it retries with adjusted arguments. This is the pattern most people skip, and it's the one that separates demos from production.
+This allows the agent to feel "smart" and personalized without bloating the context window with irrelevant chat history.
 
-## Building a Minimal Agent That Doesn't Spiral
+## 4. Handle Errors Gracefully
 
-The failure mode I see most often: the agent loops. It calls the same tool with the same arguments, gets the same result, and calls again. The fix is not a smarter model. The fix is a `visited` set and a hard step cap.
+Agents will fail. Tools will time out. APIs will return unexpected data. A robust workflow anticipates these failures.
 
-```python
-MAX_STEPS = 8
+In my code, I wrap tool calls in try-catch blocks. If a tool fails, the agent doesn’t just crash; it logs the error and tries an alternative approach. For example, if the primary search API fails, the agent might fall back to a secondary source or ask the user for clarification.
 
-def run(question):
-    state = {"q": question, "steps": 0, "seen": set()}
-    while state["steps"] < MAX_STEPS:
-        action = decide(state)
-        key = (action.tool, tuple(sorted(action.args.items())))
-        if key in state["seen"]:
-            return escalate(state)  # break the loop deliberately
-        state["seen"].add(key)
-        result = call_tool(action)
-        state = update(state, result)
-        if is_done(state):
-            return state["final"]
-    return escalate(state)
-```
+I also set **timeouts** for each step. If a tool takes too long, the agent moves on to the next step or flags the issue. This prevents the workflow from hanging indefinitely.
 
-Eight steps. That number is not sacred — I've used 5 for simple lookups and 15 for research tasks — but I've never found a reason to go above 15. If your task needs more, it needs decomposition into sub-tasks with their own caps, not a bigger cap.
+## 5. Test with Edge Cases
 
-## Memory: Keep It Boring
+Before deploying an agent workflow, I test it with edge cases. What happens if the input is empty? What if the input is extremely long? What if the tool returns a non-JSON response?
 
-I tried vector memory early on. It added latency, cost, and a retrieval-failure mode I couldn't debug. For most workflows, two kinds of memory are enough:
+I create a suite of test cases that cover these scenarios. This helps me refine the system prompt and the error-handling logic. I also monitor the agent’s performance in production, looking for patterns in failures. If I notice the agent consistently failing on a specific type of query, I update the system prompt or add a new tool to handle that case.
 
-- **Working memory:** the current task state, held in the graph. Short, structured, explicit.
-- **Long-term memory:** a small key-value store of facts the user has confirmed ("prefers metric units", "company has 40 employees"). Inject the relevant facts into the system prompt at the start of each run.
+## The Trade-off: Complexity vs. Reliability
 
-I keep long-term memory to under 500 tokens per user. Past that, retrieval quality drops and the model starts contradicting itself. If you need more, summarize aggressively and re-confirm with the user.
+The main trade-off in building AI agent workflows is complexity. The more sophisticated the workflow, the harder it is to debug and maintain. I’ve found that starting simple is best. Begin with a single-agent workflow that does one thing well. Once that is stable, add complexity incrementally.
 
-## Orchestration: Single Agent vs. Crew
+Don’t try to build a multi-agent system with reflection, planning, and memory all at once. Start with a simple chain, test it, and then evolve it. This approach has allowed me to build workflows that are not only powerful but also reliable enough to be trusted with real-world tasks.
 
-My rule: start with one agent. Add a second only when you can name the specific failure the first one has and show that a separate prompt fixes it.
-
-Multi-agent setups (CrewAI, AutoGen, LangGraph with subgraphs) are genuinely useful for parallel research — three agents reading three sources simultaneously, then a synthesizer merging. They are genuinely painful for anything sequential, because handoffs lose context and you spend more time debugging the seams than the work.
-
-One concrete pattern that works: a "researcher" agent gathers facts into a structured JSON object, a "writer" agent turns that object into the deliverable, and a "checker" agent verifies claims against the object. Three agents, one shared schema, clear boundaries. I've used this for report generation and it holds up.
-
-## Evaluation: The Unsexy Part
-
-I maintain a test set of 30–50 representative tasks with expected outcomes. Not unit tests — outcome tests. "Given this input, does the final artifact contain these three facts and avoid these two claims?" I run the suite weekly and after any prompt change.
-
-Two metrics I actually track:
-- **Completion rate** (did it finish within the step cap?)
-- **Fact accuracy** (did a human or a checker model verify the claims?)
-
-I stopped tracking "tool call success rate" because a successful call that returns wrong data is still wrong. Judge the artifact, not the plumbing.
-
-## Guardrails I Don't Skip Anymore
-
-- **Input validation before the agent runs.** Reject empty, oversized, or off-topic inputs. Saves money and prevents weird failures.
-- **Output schema enforcement.** If the deliverable must be JSON, parse it and fail loudly if it isn't. Don't trust the model to format
+By focusing on clear roles, structured states, strategic memory, and graceful error handling, you can create AI agent workflows that deliver consistent value. It’s not about the most advanced model; it’s about the most thoughtful design.
