@@ -1,71 +1,58 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation That Works Anywhere
+# Zero‑Cost Automation: A Hands‑On Guide
 
-I built a zero‑cost automation pipeline that runs without any subscription fees. The system watches a Google Sheet for new entries, processes the data, and posts the result to a Discord channel. Below are the concrete details, tools, and steps I used, along with the single limitation I accept.
+I’ve built a reliable zero‑cost automation pipeline that runs continuously without any subscription fees. The core of the system is **n8n**, an open‑source workflow engine that I host on a free‑tier cloud instance. Below is the exact setup I use, the tools involved, and the concrete steps that let anyone replicate the process.
 
-## Tools and Setup
+## The Stack
 
-- **Google Sheet** – free, used as the trigger source. I created a sheet with three columns: *ID*, *Message*, *Status*.
-- **Google Apps Script** – the free scripting environment attached to the sheet. I wrote a script that runs on a time‑driven trigger (every 15 minutes) and checks for rows where *Status* is “pending”.
-- **Python 3** – installed locally on my machine. I used the `gspread` library (free) to read and write the sheet, and the `requests` library (free) to call the Discord webhook.
-- **Discord webhook** – a free URL that accepts POST requests. I generated it in the Discord server settings and stored it as an environment variable on my machine.
-- **Cron** – the built‑in scheduler on my Linux workstation. I added a line to run the Python script every 15 minutes: `*/15 * * * * /usr/bin/python3 /home/user/automation/run.py`.
+| Component | Why I chose it | Free‑tier details |
+|-----------|----------------|-------------------|
+| **n8n (self‑hosted)** | Full control over workflows, no usage caps, community‑maintained nodes for HTTP, email, Discord, etc. | Runs on a free‑tier VM (1 VCPU, 1 GB RAM, 25 GB SSD) provided by Oracle Cloud. |
+| **Python 3.11** | Simple scripts for data transformation, file handling, or custom HTTP calls that n8n nodes can’t cover. | Executed inside the same VM; no extra cost. |
+| **cron (system scheduler)** | Triggers the n8n workflow on a regular basis without needing a paid SaaS scheduler. | Built into the VM OS; zero monetary cost. |
+| **GitHub repository** | Stores workflow definitions as JSON files, enabling version control and easy rollback. | Free private repo with unlimited public and private storage. |
 
-## Step‑by‑Step Workflow
+## Step‑by‑Step Implementation
 
-1. **Create the sheet** – I opened Google Sheets, made a new spreadsheet, and set up the three columns mentioned above.
-2. **Write the Apps Script** – In the sheet, I opened *Extensions → Apps Script* and added the following code snippet:
+1. **Provision the VM**  
+   - Sign up for the Oracle Cloud Always Free tier.  
+   - Create a virtual machine with the specifications above.  
+   - Open port 5678 (the default n8n HTTP port) in the security list.
 
-   ```javascript
-   function checkPending() {
-     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
-     const data = sheet.getDataRange().getValues();
-     for (let i = 1; i < data.length; i++) {
-       if (data[i][2] === 'pending') {
-         const row = data[i];
-         const message = row[1];
-         // Write back to mark as processed
-         sheet.getRange(i + 1, 3).setValue('sent');
-         // Call a webhook (optional) – here we just log
-         console.log('Sending:', message);
-       }
-     }
-   }
-   ```
+2. **Install n8n**  
+   - SSH into the VM.  
+   - Run the following commands:  
+     ```bash
+     sudo apt update
+     sudo apt install -y docker.io docker-compose
+     docker run -d --name n8n \
+       -p 5678:5678 \
+       -v ~/.n8n:/root/.n8n \
+       n8nio/n8n
+     ```  
+   - Verify the UI is reachable at `http://<VM_IP>:5678`.
 
-   The script runs automatically every 15 minutes because I set a time‑driven trigger in the Apps Script UI.
+3. **Create a Workflow**  
+   - In the n8n UI, add an **“Webhook”** node as the trigger (no schedule needed).  
+   - Append a **“Set”** node to define a static value (e.g., `{"source":"RSS"}`).  
+   - Add an **“RSS Feed”** node with the URL of a public feed you want to monitor.  
+   - Connect the RSS node to a **“Function”** node that extracts the title and link.  
+   - Finish with a **“Discord Webhook”** node that posts a formatted message (title + link).  
 
-3. **Create the Python script** – I placed the following file at `/home/user/automation/run.py`:
+4. **Export the Workflow**  
+   - Click the three‑dot menu on the workflow canvas → **Export**.  
+   - Save the JSON file to a local directory and push it to a GitHub repo.  
 
-   ```python
-   import os
-   import gspread
-   from oauth2client.service_account import ServiceAccountCredentials
-   import requests
+5. **Set Up the Trigger**  
+   - On the VM, edit the crontab:  
+     ```bash
+     crontab -e
+     ```  
+   - Add a line that calls the webhook endpoint once a day (replace `<VM_IP>` and the token):  
+     ```
+     0 0 * * * curl -X POST "http://<VM_IP>:5678/webhook/<unique_token>"
+     ```  
+   - This cron entry runs the workflow without any paid scheduling service.
 
-   # Load credentials from a JSON file (free)
-   scope = ['https://spreadsheets.google.com/feeds',
-            'https://www.googleapis.com/auth/drive']
-   creds = ServiceAccountCredentials.from_json_keyfile_name('creds.json', scope)
-   client = gspread.authorize(creds)
-
-   # Open the sheet
-   sheet = client.open('ZeroCostAutomation').worksheet('Sheet1')
-
-   # Pull pending rows
-   records = sheet.get_all_records()
-   for rec in records:
-       if rec['Status'] == 'pending':
-           message = rec['Message']
-           # Send to Discord
-           webhook_url = os.getenv('DISCORD_WEBHOOK')
-           payload = {"content": message}
-           response = requests.post(webhook_url, json=payload)
-           if response.status_code == 200:
-               # Mark as sent
-               row = int(rec['ID']) + 1
-               sheet.update_cell(row, 3, 'sent')
-   ```
-
-   The script
+6. **Monitor
