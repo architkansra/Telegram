@@ -1,4 +1,3 @@
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: Notion-style templates) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T08:33:06Z"}
 {"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2027-01-01T09:12:41Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2027-01-01-091258-why-is-everyone-making-the-same-game.md", "heal": "", "ts": "2027-01-01T09:12:59Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2027-01-01T09:20:38Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (nvlTJrNJ5lA): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "Piped fallback bhi fail; agle cycle me dobara try hoga", "ts": "2027-01-02T04:34:19Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2027-01-02T04:35:38Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: cbi bribery case union bank) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:35:38Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2027-01-02T04:38:22Z"}
