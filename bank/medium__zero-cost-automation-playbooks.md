@@ -1,80 +1,57 @@
 # Zero-cost automation playbooks
 
-# Zero-Cost Automation Playbooks I Actually Run on Free Tools
+# The Zero-Cost Automation Playbooks I Actually Run Every Week
 
-I run four automations that cost me nothing in software fees. Together they save roughly five hours a week of copying, reminding, and filing. None of them are clever. They are boring, repeatable workflows built from free tiers and a little discipline.
+I run three small income streams and a content pipeline, and for the first eighteen months I paid for exactly zero automation tooling. Not because I'm cheap — because I wanted to prove the workflows were worth automating before I paid to make them faster. Here's what survived.
 
-The trade-off is brittleness. Free automations break when an API changes, a token expires, or a vendor quietly lowers a limit. I spend about one hour per month repairing them, and I would not use this stack for anything that must never fail.
+## Playbook 1: The "Reply to Lead" Loop
 
-## Playbook 1: Lead Intake Without a CRM Subscription
+When someone emails a question about a product, I have about four hours before the lead goes cold. I didn't want to pay for a helpdesk, so I built the loop on free tools.
 
-**Tools:** Google Forms, Google Sheets, Gmail, Trello free board, and one automation tool free tier.
+**Stack:** Gmail filters + Google Sheets + Zapier free tier (100 tasks/month) + a saved reply template.
 
-**What it does:** Captures a lead, records it, sends a reply, and creates a follow-up card.
+**How it runs:**
+1. Gmail filter catches anything with "question", "price", or "how" in the subject and routes it to a label.
+2. Zapier watches that label and appends sender name, email, subject, and timestamp to a row in Google Sheets.
+3. A second Zap triggers a webhook to my phone via Pushbullet (free tier) so I get a buzz with the subject line.
+4. I reply from a saved template in Gmail, then manually mark the Sheet row "replied."
 
-**Steps:**
+**The honest cost:** Zapier's free tier caps at 100 tasks per month across all Zaps. With three Zaps running, I hit that cap around day 22 most months. When I do, I either pause the lead-capture Zap (rarely — leads are the revenue) or the Sheet-logging Zap (acceptable, since I can backfill manually). I've never lost a lead because of it, but I have lost data I wished I'd kept.
 
-1. Create a Google Form with name, email, company, and need.
-2. Link responses to a Google Sheet.
-3. Add columns for `status`, `owner`, and `next action`.
-4. Trigger an automation when a new row appears.
-5. Send a templated Gmail reply with a calendar link.
-6. Create a Trello card in the `New Leads` list with the email as the card title.
-7. Set the card due date to three business days out.
+## Playbook 2: The Content Recycling Engine
 
-**Guardrail:** Keep the form to five fields or fewer. Long forms reduce completion, and automation cannot fix a form people abandon.
+One long article becomes a week of social posts. I used to do this by hand and it took 90 minutes per article. Now it takes 12.
 
-## Playbook 2: Invoice Follow-Up That Does Not Nag Manually
+**Stack:** Google Docs + a free n8n instance on Railway (the free hobby tier, roughly 500 hours/month of compute) + Buffer's free plan (3 channels, 10 scheduled posts).
 
-**Tools:** Google Sheets, Gmail, and an automation tool that supports delays.
+**How it runs:**
+1. I write the article in Google Docs with H2 headings marking each section.
+2. A Python script (running on n8n's code node) splits the doc at H2s and extracts the first two sentences of each section as a "teaser."
+3. Each teaser becomes a draft post in Buffer, one per day, staggered.
+4. I review and approve in Buffer's queue — this is the only step I can't automate well, and I stopped trying after the third time a teaser accidentally included a footnote.
 
-**What it does:** Sends one polite reminder after an invoice ages, then escalates.
+**The honest limitation:** Buffer's free plan only allows scheduling ten posts ahead. That means I can't queue a full month from one article; I queue what I can and revisit. The trade-off is real: I save 78 minutes per article but spend 20 minutes every third day topping up the queue. Net still positive, but it's not the "set and forget" story I'd like to tell.
 
-**Sheet columns:**
-- Client
-- Invoice number
-- Amount
-- Sent date
-- Due date
-- Status
-- Last reminder date
+## Playbook 3: The Invoice Chaser
 
-**Steps:**
+Late invoices are the silent killer of small freelance income. I automated the reminder sequence.
 
-1. Add a row when an invoice is sent.
-2. Set status to `sent`.
-3. Wait seven days after the due date.
-4. If status is still `sent` or `partial`, send reminder email one.
-5. Update `last reminder date`.
-6. Wait another seven days.
-7. If still unpaid, send reminder email two and move status to `escalated`.
-8. Create a Trello card or task for a personal call.
+**Stack:** Wave (free invoicing) + Zapier free tier + Gmail.
 
-**Guardrail:** Never automate a third reminder. After two, I call. Tone matters more than cadence, and a human voice prevents a client from feeling processed.
+**How it runs:**
+1. Wave sends invoice. Zapier watches for "invoice sent" webhook.
+2. On day 7, Zapier sends a polite reminder email from my Gmail (templated).
+3. On day 14, a firmer reminder with the invoice attached.
+4. On day 30, a "final notice" email and a row added to a "Collections" Sheet.
 
-## Playbook 3: Content Repurposing Queue
+**What I didn't automate, and why:** I deliberately do not automate the final phone call or the decision to pause work for a non-paying client. That judgment call is worth 30 seconds of my actual attention, and automating it once cost me a relationship I valued. I learned that lesson on client number four.
 
-**Tools:** Notion free workspace, Google Docs, Gmail.
+## What I Gave Up
 
-**What it does:** Turns one finished article into a checklist of smaller assets.
+The free stack has a ceiling. Specifically: no multi-step branching logic without Zapier's paid tier, no real analytics on what's working, and no centralized dashboard. I keep a manual log in a spreadsheet because there's no free tool that shows me all three playbooks in one view. That log takes me about ten minutes a week to maintain, and it's the part of the system I'd pay to eliminate first.
 
-I do not auto-post to social platforms. I auto-create the work order.
+## The One Rule That Made It Work
 
-**Steps:**
+Every automation had to save me more time in a month than it took to build and maintain in that month. If a Zap took four hours to debug and saved me twenty minutes a week, it failed the test and I deleted it. About a third of what I built got deleted. That's not failure — that's the filter.
 
-1. When a Google Doc is moved to a `Published` folder, trigger an automation.
-2. Create a Notion page in the `Repurpose Queue`.
-3. Pre-fill the page with:
-   - Source link
-   - Three headline options
-   - Five short post angles
-   - One email newsletter angle
-   - One short video script outline
-4. Assign the page to me with a due date one week out.
-5. Send myself an email with the Notion link and the phrase `Repurpose before archiving`.
-
-**Guardrail:** The automation creates drafts, not published posts. Final wording stays human because audience trust is more valuable than posting speed.
-
-## Playbook 4: Folder Backup With Naming Rules
-
-**Tools:**
+If you're starting: pick one playbook, the one that costs you the most repetitive time, and automate only that. Don't build three at once. I did, and the debugging overlap nearly killed the whole project.
