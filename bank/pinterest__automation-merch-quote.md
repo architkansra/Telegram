@@ -1,32 +1,16 @@
 # Automation merch quote
 
-## Automation Merch Quote
+# Designing Passive-Income Merch Quotes with Automation
 
-I create Pinterest‑ready merch quotes for an automated online‑earning system that can be used on t‑shirts, mugs, or digital downloads. The process is repeatable and yields consistent results.
+I first stumbled into merchandise while looking for ways to add passive income streams that didn’t require constant content creation. What kept me coming back was the combination of a strong quote and a design that stopped the scroll on Pinterest. Over time, I built a repeatable system that uses automation to handle the heavy lifting—from quote generation to basic layout—while I keep the creative direction and quality control.
 
-**Step 1 – Define the product and dimensions**  
-I start by selecting the product type (e.g., a 1080 × 1350 px square for a pin) and confirm the exact pixel dimensions in the design tool. For printable items I switch to a 300 dpi canvas sized 3500 × 4500 px.
+The process starts with a niche-focused prompt. I use a text expansion tool paired with a design API to pull quotes into a template that’s already sized for product mockups. For example, I set up a script that takes a list of 50 evergreen themes—focus, resilience, daily growth—and outputs a formatted PNG at 300 DPI, ready for upload to print-on-demand platforms. I keep the template dimensions consistent (10 by 10 inches at 300 DPI) so every design fits standard t-shirt and mug listings without resizing.
 
-**Step 2 – Gather keyword data**  
-I use a keyword‑research tool such as Ahrefs to pull the top three phrases that describe automation earnings (e.g., “passive income automation”, “automated earnings system”, “digital profit dashboard”). I note the exact search volume numbers for reference.
+Each design follows three fixed steps:
+1. **Quote selection** – I feed a curated theme list into the automation tool, which returns a short, punchy sentence without filler words.
+2. **Typography pairing** – The script assigns a bold sans-serif for the main phrase and a lighter serif for attribution, both loaded from my font library so the hierarchy never varies.
+3. **Export & tagging** – The final PNG is saved with a filename that includes the theme and a short-tail keyword, and the automation fills the description field with three evergreen bullet points and a call-to-action that doesn’t reference any current event.
 
-**Step 3 – Draft the quote text**  
-I write a concise statement that includes a clear benefit and a call‑to‑action. Example: “Earn $500 per day with automated earnings – no manual work required.” I keep the character count under 30 to ensure readability on mobile.
+The trade-off is that automation handles repetition well, but it can’t judge cultural nuance or emotional resonance the way a human designer can. I’ve had to manually review the top 10 percent of outputs to ensure the tone stays authentic to my brand, which adds about an hour of quality-check work per batch of thirty designs. Still, the time saved on layout and file prep lets me focus on testing new themes and optimizing tags, which is where the real traffic shift happens on Pinterest.
 
-**Step 4 – Choose a layout**  
-I open Canva and select a “minimalist quote” template. I set the font to Montserrat Bold, size 48 pt for the main line and 28 pt for the secondary line. I align the text centrally and leave a 100 px margin on all sides.
-
-**Step 5 – Apply brand colors**  
-My brand palette consists of deep teal (#006D77) for the background and bright orange (#FF6F3C) for the text. I apply the teal as a solid fill and overlay the orange text with a subtle drop shadow to improve contrast.
-
-**Step 6 – Export and optimize**  
-I export the design as a PNG with a transparent background, then run it through TinyPNG to reduce file size to under 500 KB without losing quality. This ensures fast loading on Pinterest.
-
-**Step 7 – Upload to Pinterest**  
-I upload the PNG to my Pinterest board, add a description that repeats the three keyword phrases, and schedule the pin for a time when my audience is most active (based on historic analytics). The description includes a link to the landing page for the automated system.
-
-**Step 8 – Track performance**  
-After 48 hours, I review the pin’s impressions and saves using Pinterest Analytics. I note the click‑through rate (CTR) and adjust the quote wording or color contrast if the CTR falls below 2 %.
-
-**Limitation / Trade‑off**  
-The main limitation is that high‑contrast color schemes can appear harsh on certain background images, requiring a manual tweak to the shade or opacity. This extra step adds roughly 5 minutes per design but improves visual harmony on diverse pin backgrounds.
+If you’re just starting out, I’d recommend building one solid template first, running ten quotes through it, and measuring which ones get saved or clicked most often. From there, the automation scales naturally without adding complexity.
