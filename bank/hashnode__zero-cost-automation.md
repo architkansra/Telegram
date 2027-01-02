@@ -1,59 +1,76 @@
 # Zero-cost automation
 
-# How I Run Critical Background Automations for Exactly Zero Dollars
+# Building a Production-Grade Automation Engine for Exactly $0/Month
 
-Most automation advice pushes you straight into a paid SaaS subscription. When you search for ways to connect an API to a database or trigger scheduled jobs, the standard recommendation is to open an account with Zapier, Make, or a managed cloud runner. Those platforms are convenient until you cross their execution limits, at which point a few simple recurring tasks start costing $30 to $100 every single month.
+Paying $30 to $50 every month for low-volume automation tools like Zapier or Make never sat right with me. The convenience is real, but once a workflow steps beyond simple two-step triggers, visual automation builders hit pricing walls fast. Multi-step routing, data formatting, custom logic, and webhook handling quickly force you into paid tiers.
 
-If your automations are text-heavy, rely on standard APIs, and process data on periodic schedules, paying for infrastructure is completely unnecessary. 
+For workflows that do not require sub-second execution, you can build an infinitely flexible, robust automation pipeline using infrastructure that cloud platforms offer for free. 
 
-I run a multi-stage data collection and notification pipeline that runs dozens of times a day, touches three APIs, updates a remote datastore, and alerts me on failure. The monthly infrastructure cost is zero. 
-
-Here is the exact architecture, the configuration files, and the technical trade-offs you need to accept when eliminating platform fees.
+Here is the exact architecture I use to run daily scraping, data enrichment, and publishing jobs without spending a dime.
 
 ---
 
-## The Zero-Cost Architecture
+## The Free Stack
 
-To build a reliable automated system without paying hosting fees, you need three discrete layers:
+The stack relies on three components that provide generous free allowances:
 
-1. **A Scheduler & Runner:** Something to wake up on a cron schedule or receive incoming webhooks, execute code, and shut down.
-2. **Persistent Storage:** A lightweight database to store state so your script knows what it has already processed.
-3. **Notification Channels:** A reliable sink to receive outbound payloads, alerts, or summaries.
+1. **Execution Engine:** GitHub Actions. Private repositories receive 2,000 free minutes of compute each month on Linux runners. Public repositories offer unlimited minutes (though sensitive data should never live there).
+2. **State & Storage:** GitHub repository commits (for flat-file databases like JSON/SQLite) or the Supabase free tier (500 MB Postgres database, plenty for metadata).
+3. **Alerting & Interface:** Telegram Bot API or Discord Webhooks for push alerts and remote command triggers.
 
-Here is the stack I use:
-
-```
-[ GitHub Actions Cron ] ---> [ Runner Script (Python/Node) ]
-                                    |
-          +-------------------------+-------------------------+
-          |                                                   |
-          v                                                   v
-[ Remote Database (Turso/libSQL) ]                [ Outbound Alert (Discord Webhook) ]
-(Checks/Writes State)                             (Sends Formatted Output)
-```
-
-### 1. The Runner: GitHub Actions
-
-GitHub gives public repositories unlimited Actions minutes, and private repositories receive 2,000 free minutes per month on Linux runners. 
-
-If a scheduled script takes 15 seconds to execute and runs every two hours (12 runs per day), you consume roughly 90 minutes of runner time per month. That leaves more than 95% of your private tier allocation intact.
-
-### 2. The State Layer: Turso (Embedded SQLite)
-
-Automations almost always fail if they are stateless. If you scrape a feed or poll an API without recording what you processed on the previous run, you end up re-processing duplicates or spamming downstream channels.
-
-Turso provides an edge SQLite database with a generous free tier (billions of row reads and 9 GB of storage). Because it communicates over HTTP via libSQL, your serverless jobs can query it instantly without connection pool management.
-
-### 3. The Notification Layer: Discord Webhooks
-
-Email APIs charge for volume or throttle unverified domains. Push notification services often require dedicated apps. 
-
-Discord channels with incoming webhooks handle markdown, allow structured embeds, support file attachments, and cost nothing. Creating a private Discord server and dropping webhooks into dedicated channels gives you an administrative dashboard with zero setup time.
+If a task takes 30 seconds to run and runs every 4 hours, that amounts to 6 runs per day, 180 runs per month, and roughly 90 minutes of total runner time. That is less than 5% of GitHub’s monthly private allowance.
 
 ---
 
-## Step-by-Step Implementation
+## Step 1: Writing the Execution Script
 
-Here is an end-to-end example: a scheduled Python runner that fetches an external JSON feed, checks a database to ignore previously seen records, saves new records, and pings a webhook.
+Python handles messy data parsing better than any visual builder. Here is a standalone script (`worker.py`) that fetches data from an endpoint, cleans it, compares it against an existing local state to prevent duplicates, and sends an alert:
 
-### Step 1: Initialize
+```python
+import os
+import json
+import requests
+
+DATA_FILE = "state.json"
+WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK")
+
+def load_previous_state():
+    if os.path.exists(DATA_FILE):
+        with open(DATA_FILE, "r") as f:
+            return json.load(f)
+    return {"seen_ids": []}
+
+def save_state(state):
+    with open(DATA_FILE, "w") as f:
+        json.dump(state, f, indent=2)
+
+def run():
+    state = load_previous_state()
+    seen = set(state.get("seen_ids", []))
+    
+    # Example: Querying a data source
+    response = requests.get("https://api.example.com/items?limit=10", timeout=10)
+    response.raise_for_status()
+    items = response.json()
+
+    new_items = []
+    for item in items:
+        item_id = item["id"]
+        if item_id not in seen:
+            new_items.append(item)
+            seen.add(item_id)
+
+    if not new_items:
+        print("No new records found.")
+        return
+
+    # Process and notify
+    for item in new_items:
+        payload = {
+            "content": f"**New Item Processed:** {item.get('title')}\nLink: {item.get('url')}"
+        }
+        requests.post(WEBHOOK_URL, json=payload, timeout=10)
+
+    # Persist updated state
+    save_state({"seen_ids": list(seen)[-1000:]}) # Keep latest 1000 IDs
+    print(f"Processed {len(new_items)} new items.")
