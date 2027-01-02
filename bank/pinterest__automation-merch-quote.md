@@ -1,65 +1,60 @@
 # Automation merch quote
 
-# Building an Automated Pipeline for Quote-Based Merch Pins on Pinterest
+# Designing and Automating Merch Quote Pins That Actually Convert
 
-Quote-based apparel and mugs remain reliable drivers of organic Pinterest traffic because text is inherently scannable. A user scrolling quickly can digest a punchy four-word phrase in less than half a second. When that phrase resonates, it triggers a save or a click.
+I spent months hand-crafting Pinterest graphics for print-on-demand shirts and mugs before realizing that typographic quote merchandise does not require bespoke design sessions for every single variation. The buyers browsing Pinterest for apparel quotes are scanning for relatable, funny, or motivational text first; the graphic styling simply needs to be clean, legible, and framed in an authentic mockup context.
 
-To feed an automated print-on-demand catalog without spending hours manually tweaking designs in desktop layout software, I use a headless rendering pipeline. It translates clean string quotes into two distinct assets: a 300 DPI print-ready design file and an optimized 1000x1500 pixel Pinterest pin.
+Once I decoupled text curation from manual design rendering, I built a pipeline that turns a simple spreadsheet of text strings into hundreds of finished, scheduled Pinterest pins linked directly to merchandise product pages. 
 
-Here is the technical blueprint for the design pin engine, the exact asset layout, and the points where automation requires strict guardrails.
-
----
-
-## 1. Asset Architecture: The Dual-File Structure
-
-Every entry in my quote database contains three core fields:
-* `quote_text` (the copy)
-* `author_or_tag` (attribution or niche bucket, such as *Minimalist Stoic* or *Developer Humor*)
-* `target_sku` (e.g., black ceramic mug, heavyweight cotton tee, canvas tote)
-
-A headless script processes each record into two synchronized outputs:
-
-1. **The Production Asset (Vector or 4500x5400 PNG):** Transparent background, centered text, strictly black or white depending on the garment color mapping. This asset pushes directly to the print-on-demand provider via API to populate the product listing.
-2. **The Pinterest Pin Asset (1000x1500 PNG):** A composite vertical image containing the merch mockup, an enlarged typography preview for mobile readability, and a subtle destination domain watermark.
-
-```
-+-----------------------------------+
-|            1000 x 1500            |
-|                                   |
-|   [ 600px: Product Mockup ]       |
-|   (Tee/Mug isolated on neutral    |
-|    light gray or warm beige)      |
-|                                   |
-|-----------------------------------|
-|                                   |
-|   [ 700px: High-Contrast Quote ]  |
-|   Dynamic font size: 64px - 96px  |
-|   Line height: 1.25               |
-|   Contrasting readable block      |
-|                                   |
-|-----------------------------------|
-|   [ 200px: Action & Attribution ] |
-|   "Available on heavy cotton"     |
-|   domain.com | Brand Mark         |
-+-----------------------------------+
-```
+Here is the exact framework I use to automate quote-based merchandise pins from scratch.
 
 ---
 
-## 2. Dynamic Typesetting with Headless HTML/CSS
+## 1. Curating the Quote Database
 
-While Python’s Pillow library handles basic image manipulation quickly, it struggles with modern typography features like dynamic tracking, clean kerning pairs, and vertical centering. Instead, I use a headless browser instance (via Playwright or Puppeteer) to render an HTML/CSS template to an image buffer.
+Automation fails immediately if the source text is clunky. Merch designs fail on Pinterest when text exceeds three lines because mobile users scroll past tiny fonts.
 
-CSS gives you native flexbox centering, robust web font rendering, and effortless balance control.
+I keep a Google Sheet with five core columns:
+- **Quote_Text:** Kept strictly under 60 characters.
+- **Niche:** Specific categories (e.g., retro gardening, introverted programmers, trail running).
+- **Target_Product:** T-shirt, ceramic mug, canvas tote, or wall art.
+- **Store_URL:** Direct link to the product listing with clean UTM tracking tags appended.
+- **Design_Style:** Dark mode (white text on dark background) or Light mode (black text on light background).
 
-### The Template Logic
+I populate this list in batches of 100. I screen every quote manually to ensure it does not infringe on registered trademarks. Even in an automated system, automated scraping of trademarked phrases is the fastest route to account termination on both Pinterest and print-on-demand marketplaces.
 
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      width: 1000px;
-      height: 1500px
+---
+
+## 2. Setting Up the Dynamic Image Template
+
+Pinterest requires a 2:3 vertical aspect ratio. I standardise every asset at 1000 x 1500 pixels. 
+
+There are two reliable routes to generate these graphics programmatically:
+
+### Option A: The Python Route (Pillow)
+For zero-cost rendering, I run a lightweight Python script using the Pillow library. 
+
+1. **Base Layer:** A high-resolution photo mockup of an apparel item or mug sitting on a neutral, textured background (wood grain, clean linen, or studio concrete).
+2. **Dynamic Bounding Box:** Define an area on the product mockup (e.g., `x=250, y=400, width=500, height=500`).
+3. **Text Formatting:** The script takes the `Quote_Text`, dynamically calculates the font size (usually between 48pt and 84pt depending on line length), applies word-wrapping, and composites the text onto the mockup using an open-source bold sans-serif or slab-serif font.
+4. **Export:** Rendered to a local directory as a flattened `.png` named after the row ID.
+
+### Option B: The Canva Bulk Create Route
+If you prefer not to manage scripts and bounding boxes, Canva’s bulk creation tool handles this cleanly:
+1. Build a master pin template containing the product mockup image frame, a dynamic text block, and a small, fixed footer with your brand logo.
+2. Connect the Google Sheet as a CSV source.
+3. Map the `Quote_Text` variable directly to the dynamic text block.
+4. Generate the batch and export all pages as individual image files.
+
+---
+
+## 3. Assembling the Pin Metadata
+
+An eye-catching visual gets the click; search indexing provides the traffic. Alongside the image rendering, the automation script or workflow constructs the pin metadata strings dynamically:
+
+*   **Pin Title:** `[Quote Text in Quotes] - [Niche] [Product Name]`
+    *   *Example:* `"I Speak Fluently in Sarcasm" - Introvert Graphic Tee`
+*   **Pin Description:** A short, two-sentence formula:
+    *   *Sentence 1:* The core theme of the quote with 2–3 niche keywords naturally integrated.
+    *   *Sentence 2:* Product details (e.g., "Printed on 100% ringspun cotton. Available in sizes S-3XL.") and a clear call to action to visit the link.
+*   **Destination Link:** The direct store link paired with UTM parameters to measure conversion in product analytics (`?utm_source=pinterest
