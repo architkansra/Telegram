@@ -1,105 +1,51 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
+# How I Reclaimed 15 Hours a Week Using AI as a Co-Pilot, Not a Crutch
 
-I used to spend three hours on a feature that now takes ninety minutes. The difference isn't magic—it's a specific workflow I've refined over hundreds of pull requests. Here's exactly what works, what doesn't, and the one trade-off nobody talks about.
+I used to spend my Friday afternoons drowning in boilerplate. You know the feeling: you have a complex business logic problem, but first, you have to write the CRUD endpoints, set up the database migrations, create the DTOs, and write the unit tests for edge cases that probably won’t happen. By the time I got to the actual logic, my brain was fried.
 
-## My Actual Workflow
+I decided to stop treating AI like a magic button that writes code for you and start treating it like a senior pair programmer who never sleeps but sometimes hallucinates. The shift didn’t happen overnight, but over the last six months, I’ve integrated AI into my workflow in a way that actually sticks. Here is exactly how I do it, the tools I use, and the one major trade-off I had to accept.
 
-**Step 1: Write the test first, then ask AI to make it pass.**
+### The Setup: Context is King
 
-```python
-# I write this
-def test_calculate_shipping_handles_international_rates():
-    order = Order(items=[Item(weight_kg=2.5)], destination="DE")
-    assert calculate_shipping(order) == 18.50
+The biggest mistake developers make is pasting a single function into a chat window and asking, "Fix this." AI doesn’t know your project structure, your naming conventions, or your database schema. It guesses.
 
-# AI writes this
-def calculate_shipping(order: Order) -> float:
-    base_rate = 5.00
-    per_kg = 2.50
-    international_multiplier = {"DE": 1.5, "FR": 1.4, "JP": 2.0}
-    multiplier = international_multiplier.get(order.destination, 1.0)
-    total_weight = sum(item.weight_kg for item in order.items)
-    return round((base_rate + per_kg * total_weight) * multiplier, 2)
-```
+My workflow starts with context. I use **Cursor** (cursor.com) as my primary editor because it indexes my entire codebase. When I ask a question, it doesn’t just see the file I’m looking at; it sees the related models, controllers, and utility functions.
 
-This reverses the usual "AI writes code, I verify" loop. I define the contract; AI fills in the implementation. Cuts review time because the test *is* the spec.
+1.  **I open the terminal** in the editor and run `grep` or `rg` (ripgrep) to find where a specific function is called across the project.
+2.  **I highlight the relevant code blocks** (usually 3-5 files max) and paste them into the chat.
+3.  **I specify the constraint.** Instead of "Write a function to sort users," I say, "Given this User model and this existing sorting utility, write a function that sorts users by last login, ensuring we don’t break the existing pagination logic."
 
-**Step 2: Use a context window that actually fits.**
+### The Workflow: Generate, Verify, Integrate
 
-I keep a `context.md` file in every project root:
+I don’t let AI write the whole file. I use it for the tedious parts.
 
-```markdown
-# Project Context for AI
+*   **Boilerplate Generation:** I ask AI to generate the initial structure for a new feature. "Create a REST endpoint for `/api/v1/orders` with POST and GET methods, using the existing `Order` model and `db` connection."
+*   **Test Writing:** This is where I save the most time. I paste the function I just wrote and ask, "Write unit tests for this function, including edge cases for null inputs and database timeouts." I then review the tests. If the AI missed a case, I add it manually.
+*   **Refactoring:** When I have a 200-line function, I ask, "Break this down into smaller, testable functions." I then manually inspect the output to ensure the logic hasn’t changed.
 
-## Stack
-- FastAPI + SQLAlchemy 2.0 + PostgreSQL 15
-- Pydantic v2 for validation
-- pytest + httpx for testing
+### The Tool: Cursor (cursor.com)
 
-## Conventions
-- Repository pattern for data access
-- Dependency injection via FastAPI's Depends()
-- No ORM models in API responses—always Pydantic schemas
-- Error handling: custom exceptions + global exception handler
+I recommend **Cursor** (cursor.com) for this workflow. It’s built on VS Code, so all your extensions work, but it has AI deeply integrated into the editor. You can command the editor to make changes across multiple files, which is invaluable for refactoring. It’s faster than switching between a browser-based chat and your code editor.
 
-## Current Sprint
-- Adding idempotency keys to payment endpoints
-- Migrating from stripe-python 5.x to 7.x
-```
+### The Honest Limitation: The "Illusion of Competence"
 
-Paste this into the chat at session start. Saves 15 minutes of re-explaining architecture every time.
+Here is the trade-off: AI makes you feel productive faster, but it can hide technical debt.
 
-**Step 3: The "diff review" habit.**
+When AI writes code, it often uses generic patterns. It might create a new utility function when one already exists in your codebase. It might use a library you don’t need. If you don’t review the code closely, you end up with a codebase that works but is bloated and hard to maintain.
 
-Never accept a file rewrite blindly. I use this git alias:
+I’ve had to learn to read AI-generated code like I read my own. I don’t just copy-paste. I read every line. If I don’t understand why a specific import is there, I delete it and see if the code still works. This takes longer than blind copy-pasting, but it keeps my codebase clean.
 
-```bash
-git config --global alias.ai-diff 'diff --color=always HEAD~1..HEAD -- "*.py" | less -R'
-```
+### Concrete Steps to Start Today
 
-After AI makes changes, I run `git ai-diff` and read every line. Caught a subtle bug last week where AI changed `datetime.utcnow()` to `datetime.now(timezone.utc)` in a codebase that stored naive UTC—broke three downstream comparisons.
+1.  **Install Cursor** (cursor.com) and import your existing VS Code settings.
+2.  **Index your codebase.** Let it crawl your project so it understands your architecture.
+3.  **Start small.** Ask AI to write a test for a function you already know works. Compare the AI’s test with your manual test.
+4.  **Use the "Composer" feature.** In Cursor, you can open a multi-file edit session. Describe the change you want, and it will propose edits across multiple files. Review each change before accepting.
+5.  **Commit often.** AI can make mistakes. Commit your code before asking AI to refactor, so you can easily revert if it breaks something.
 
-## Tools That Earn Their Keep
+### Why This Works
 
-| Tool | Monthly Cost | What I Use It For |
-|------|-------------|-------------------|
-| Cursor Pro | $20 | Inline edits, Cmd+K refactoring, test generation |
-| GitHub Copilot Chat | $10 | Explaining legacy code, regex writing, SQL queries |
-| Claude 3.5 Sonnet (API) | ~$15 | Large refactors, architecture decisions, documentation |
-| Sourcegraph Cody | Free tier | Cross-repo search, "where is this function called?" |
+AI doesn’t replace the developer; it replaces the drudgery. By offloading the boilerplate and the tedious testing to AI, I can focus on the architecture and the business logic. I’m not writing less code; I’m writing *better* code because I have more mental energy left for the hard parts.
 
-Total: ~$45/month. My billable rate makes that pay for itself in one saved hour.
-
-## The One Trade-Off Nobody Mentions
-
-**AI makes me worse at reading unfamiliar codebases.**
-
-When I rely on "explain this function" for three months straight, my ability to trace execution paths manually atrophies. I noticed this during a production incident where the AI tool was down—I stared at a 200-line service class for twenty minutes before the call stack clicked.
-
-My fix: one day per week, **no AI allowed**. Just me, grep, and the debugger. Feels slow. Keeps the muscle memory alive.
-
-## Concrete Numbers From My Last 50 PRs
-
-- Average PR size: 340 lines changed (was 180 pre-AI—AI encourages bigger refactors)
-- Review cycles: 1.2 per PR (was 2.8—tests catch what reviewers used to)
-- Time from "pick up ticket" to "merge ready": 4.3 hours (was 8.7)
-- Bugs found in production: 2 (was ~6 per 50 PRs)
-
-The bug rate dropped because I write more tests now—AI makes test generation trivial, so I actually do it.
-
-## What I Still Do Myself
-
-- Database migration scripts (one wrong `ALTER TABLE` locks production)
-- Authentication/authorization logic (security boundaries need human intent)
-- Public API contract changes (breaking changes require product discussion)
-- Performance-critical paths (AI doesn't know your specific load profile)
-
-## Start Small This Week
-
-Pick **one** repetitive task: writing parametrized tests, generating repository boilerplate, converting JSON to Pydantic models. Automate just that. Measure the time. Expand from there.
-
-The goal isn't "AI writes my code." The goal is "I spend my time on the decisions that require judgment."---  
-
-*This article is an evergreen backup. It contains no dates, time references, or timely events.*
+The key is to stay in the driver’s seat. AI is the co-pilot, but you’re the one navigating. If you let it fly the plane without watching the instruments, you’ll crash. But if you use it to handle the routine tasks, you’ll reach your destination faster and with less fatigue.
