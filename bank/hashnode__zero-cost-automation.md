@@ -1,71 +1,44 @@
 # Zero-cost automation
 
-# Building a Production-Ready Automation Engine Without Spending a Dime
+# Practical Zero-Cost Automation: How I Run Production Pipelines on Free Tiers
 
-Subscription fatigue is the fastest way to kill a fledgling digital revenue stream. When you are testing out micro-services, affiliate aggregation, niche newsletters, or automated programmatic sites, a stack of recurring $20-to-$50 SaaS bills—Zapier, Make, managed databases, dedicated VPS hosting—eats your margins before you prove proof of concept.
+When bootstrapping an online revenue engine, subscription bloat is the fastest way to kill profitability. Services like Zapier or Make look cheap at the entry level, but as soon as a task runs every five minutes or processes thousands of records, you cross into pricing tiers that devour your margins. 
 
-I run several automated side pipelines that generate revenue every month without paying a single dollar in infrastructure costs. You do not need enterprise integration platforms to glue the internet together. By leveraging generous developer tiers and combining distinct cloud primitives, you can build a resilient, fully automated data pipeline that costs exactly $0.00 to run.
+Over the past several years, I have constructed and maintained automated pipelines that collect data, format content, and deploy digital products without paying a single dollar in infrastructure costs. You do not need a paid VPS or a stack of SaaS subscriptions to build reliable, revenue-generating workflows. You only need to know how to connect generous, developer-focused free tiers.
 
-Here is the exact blueprint I use, along with the operational compromises you need to understand before deploying it.
+Here is the exact architectural blueprint, code, and trade-offs of running automated workflows entirely for free.
 
 ---
 
 ## The Zero-Cost Architecture
 
-Most automation fails when creators try to do everything within a single tool. Zapier gets expensive because they charge per execution step. The key to zero-cost engineering is splitting your workload into three specific layers:
-
-1. **The Edge Listener (Ingestion):** Cloudflare Workers
-2. **The Heavy Compute Engine (Batch Processing):** GitHub Actions
-3. **The State Store (Database):** Supabase (PostgreSQL) or Cloudflare D1
-4. **The Interface (Alerts & Manual Overrides):** Telegram Bot API
+To achieve zero-dollar overhead, every component must live within persistent, sustainable free quotas rather than limited-time trials.
 
 ```
-   [ Webhook / Event ]
-            │
-            ▼
-┌─────────────────────────┐
-│   Cloudflare Worker     │  <-- Free (100k requests/day)
-│  (Validates & Filters)  │
-└───────────┬─────────────┘
-            │
-            ▼
-┌─────────────────────────┐
-│      GitHub Action      │  <-- Free (2,000 mins/month)
-│  (Heavy Scraping & AI)  │
-└───────────┬─────────────┘
-            │
-      ┌─────┴─────┐
-      ▼           ▼
-┌───────────┐ ┌───────────────┐
-│ Supabase  │ │ Telegram Bot  │
-│ (State/DB)│ │ (Alerts/Admin)│
-└───────────┘ └───────────────┘
++-------------------+      +-----------------------+      +-------------------+
+|  GitHub Actions   | ---> | Python / Bash Engine  | ---> | GitHub / Static   |
+|  (Cron Trigger)   |      | (Extract & Transform) |      | Storage / KV      |
++-------------------+      +-----------------------+      +-------------------+
+                                       |
+                                       v
+                           +-----------------------+
+                           | Telegram / Discord    |
+                           | Webhook (Alerts)      |
+                           +-----------------------+
 ```
+
+### 1. Compute & Scheduling: GitHub Actions
+GitHub provides 2,000 free runner minutes per month for private repositories (and unlimited minutes for public ones). If an automated job runs once per hour and completes in 45 seconds, it consumes approximately 540 minutes per month—well within the free quota.
+
+### 2. Edge Execution: Cloudflare Workers
+For tasks requiring inbound webhooks or instant API responses, Cloudflare Workers offers 100,000 free requests per day. This handles lightweight parsing, signature validation, and payload routing at zero cost.
+
+### 3. State & Persistence: Git as a Database
+For small-scale data (such as tracking processed transaction IDs, article drafts, or scraped prices), you do not need an external PostgreSQL instance. You can store data in flat JSON files, SQLite databases, or Markdown files directly inside the repository and commit changes back to the branch during execution.
+
+### 4. Alerting: Telegram Bot API
+Instead of paying for SMS alerts or premium notification services, a Telegram bot delivers instant failure logs and revenue notifications directly to your phone using a simple HTTPS POST request.
 
 ---
 
-## Step 1: The Edge Listener (Cloudflare Workers)
-
-Never run polling scripts on your local machine or pay for a lightweight server just to wait around for incoming webhooks. 
-
-Cloudflare Workers provide 100,000 free requests every single day on their free plan. I use a Worker as a bouncer. It intercepts webhooks (such as Stripe payments, Gumroad sales, or raw RSS updates), validates payloads, strips unnecessary metadata, and decides whether an event warrants firing up a heavier process.
-
-Here is a minimal TypeScript snippet running at the edge:
-
-```typescript
-export default {
-  async fetch(request: Request, env: any): Promise<Response> {
-    if (request.method !== "POST") {
-      return new Response("Method not allowed", { status: 405 });
-    }
-
-    const payload = await request.json();
-
-    // Deduplication or lightweight validation
-    if (!payload.event || payload.secret !== env.SHARED_SECRET) {
-      return new Response("Unauthorized", { status: 401 });
-    }
-
-    // Trigger GitHub Action via repository dispatch
-    const ghResponse = await fetch(
-      `https://api.github.com/repos/${env.GH_OWNER}/${env.GH_REPO
+## Building a Pipeline: Step-
