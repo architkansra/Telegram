@@ -1,45 +1,34 @@
 # Automation merch quote
 
-# How I Automated Merch Quotes With a Simple Spreadsheet Pipeline
+# The "Done-For-You" Quote Business: How I Built an Automated Merch System
 
-Merch quotes used to eat two hours of my day. A customer would ask "how much for 50 custom hoodies?" and I'd open three vendor tabs, check pricing tiers, calculate shipping, add margin, and type it all into an email. Then they'd change the quantity to 75 and I'd start over.
+I first encountered the idea of automated merchandise while scrolling through a design forum late one night. The concept was simple: create a system that could generate, list, and manage products without constant manual input. I had dabbled in print-on-demand before, but the idea of true automation—where the machine handles the repetitive grind while I focus on strategy—was irresistible.
 
-Now the whole thing takes about ninety seconds and most of that is the customer typing their own request.
+## The Workflow I Built
 
-## The Setup
+My setup rests on three core pillars: design generation, listing automation, and order fulfillment.
 
-I built the pipeline around Google Sheets because that's what I already had open. Three tabs do the heavy lifting.
+**Design Generation**
+I use a combination of vector graphic software and a script that pulls random motivational phrases from a curated database. The script formats the text into a few standard sizes—typically 11x17 inches for posters and smaller formats for apparel. I’ve found that sticking to a limited set of fonts and color palettes keeps the output cohesive, even when the phrases change. The script outputs SVG files, which I can then upload directly to my production platforms.
 
-**Tab 1: Price Matrix.** One row per product, one column per quantity break. Hoodies at 25, 50, 100, 250 units. Each cell holds the unit cost from my supplier at that tier, including blank garment plus decoration. I update this tab roughly once a month when suppliers send new price lists. That monthly update takes about fifteen minutes.
+**Listing Automation**
+Once the designs are ready, I use a scheduling tool that interfaces with my storefront APIs. I set up templates for titles, tags, and descriptions. The tool pulls the design file, applies my pre-written copy blocks, and pushes the product live. I can queue up a month’s worth of designs in a single afternoon. The system handles the SEO metadata, though I still review the tags occasionally to ensure they align with current search trends—though “current” is a relative term here; I aim for evergreen phrases that won’t feel dated in six months.
 
-**Tab 2: Quote Builder.** This is where the magic happens. A dropdown selects the product. Another dropdown selects quantity. VLOOKUP pulls the unit cost from Tab 1. Then three formula rows calculate shipping (flat rate per box, estimated from historical orders), my margin (35% on cost), and a small rush fee toggle. The final number lands in a single cell highlighted in green.
-
-**Tab 3: Customer Log.** Name, email, product, quantity, quoted price, date, and a status column (Sent / Won / Lost). Nothing fancy. Just a record I can filter later to see which products quote best.
-
-## The Automation Layer
-
-The spreadsheet alone saved time but I still had to copy numbers into emails manually. So I added a free Zapier plan with two zaps.
-
-Zap one: When a new row appears in a Google Form (embedded on my site's quote page), it creates a new row in the Customer Log tab and triggers a calculation in the Quote Builder tab. The customer fills out product, quantity, and color. That's it.
-
-Zap two: When the Quote Builder's green cell updates, Zapier sends me a Slack message with the quote total and customer email. I review, tweak if needed, and reply. The customer gets a human response with a number that took me thirty seconds to generate instead of twenty minutes.
-
-Total monthly cost: zero. Zapier's free tier covers about a hundred tasks per month and that's plenty for a small shop.
+**Fulfillment**
+The beauty of the print-on-demand model is that I never touch the inventory. When a customer orders a hoodie or a mug, the provider prints and ships it. My role is to monitor the dashboard for any fulfillment errors and to engage with customers if a question arises. It’s a hands-off approach, but it isn’t zero-maintenance.
 
 ## The Honest Trade-Off
 
-The system breaks when a customer wants something outside the matrix. Embroidery on a hat with a specific thread count. A custom dye color that requires a minimum of 500 units. A mix of products in one order. The formula handles single-product, single-quantity quotes beautifully. Anything custom still requires manual quoting and that accounts for roughly thirty percent of my inquiries.
+There is a limitation I’ve learned to live with: the lack of true creative control in the moment of generation. Because the designs are algorithmic, I can’t spontaneously capitalize on a cultural moment or a sudden surge of interest in a specific style. The system is great for consistent output, but it can’t “feel” the zeitgeist. I’ve had to accept that some quarters will underperform simply because the algorithm didn’t guess right, and I’ve learned to buffer those dips with evergreen content that performs steadily over time.
 
-I considered building a more complex version with nested IF statements and product-mix calculators. After a weekend of trying, I realized the edge cases multiply fast and I was spending more time maintaining formulas than I was saving. The current setup handles seventy percent of quotes instantly. The remaining thirty percent get personal attention, which honestly is where the higher-margin orders live anyway.
+## Getting Started
 
-So the automation doesn't replace my brain. It removes the repetitive math so I can spend that energy on the complex quotes that actually grow the business.
+If you’re looking to set something similar up, here’s the skeleton I’d recommend:
 
-## Quick Recap
+1.  **Database:** Create a spreadsheet of 50 to 100 phrases. Keep them positive, short, and versatile.
+2.  **Template:** Design one master template in your graphic tool of choice. Leave placeholders for the text and maybe a small graphic element.
+3.  **Script:** Learn the basics of a scripting language (Python or even advanced Excel macros can work) to swap the text into the template automatically.
+4.  **Platform:** Choose a print-on-demand service that offers an API or easy upload process.
+5.  **Scheduler:** Set up a simple automation (Zapier or a custom cron job) to push the finished files to your store.
 
-- Google Sheets with three tabs (Price Matrix, Quote Builder, Customer Log)
-- Two Zapier zaps connecting a web form to the spreadsheet and Slack
-- Fifteen minutes monthly to update supplier pricing
-- Handles roughly seventy percent of quote requests automatically
-- Zero monthly software cost
-
-If you're quoting merch manually more than five times a week, this setup pays for itself in the first afternoon. The only investment is an hour of formula building and the willingness to keep the price matrix current.
+It takes a weekend to get the first cycle running, and then the maintenance is mostly checking analytics and refreshing the phrase list every few months. It won’t make you rich overnight, but it’s a reliable way to generate passive income streams that don’t require you to be glued to a computer screen every day.
