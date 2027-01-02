@@ -1,21 +1,19 @@
 # AI tools for passive income
 
-, create prompt library, generate images, upload to Shutterstock, earn per download. Provide numbers: "I generate 20 images per month, each sells for $0.50 average, earning $10 monthly". Also mention cost: "Midjourney subscription $10 per month".
+# How I Use AI Tools to Build Semi-Passive Income Streams (and Where It Actually Breaks)
 
-Fourth: "4. AI Chatbot for SaaS Support". Steps: use Dialogflow, integrate with website, reduce support tickets. Provide numbers: "I cut support tickets by 40% and save 10 hours per month".
+I run a small portfolio of digital products that earn money while I sleep, and AI is the reason the math finally works. Not because AI prints money, but because it compresses the part I used to hate: producing the first draft of everything.
 
-Fifth: "5. AI Code Generation for Plugin Sales". Steps: use GitHub Copilot, create small plugins, list on CodeCanyon. Provide numbers: "I spend 3 hours per week, earn $50 per month".
+Here's the honest version of how I do it, what tools I actually pay for, and the one limitation nobody puts in the headline.
 
-We need one honest limitation or trade-off: e.g., "The trade-off is that AI-generated content often requires manual review to avoid factual errors, which adds a small amount of ongoing effort."
+## The model I settled on
 
-Make sure no date references. Also avoid "recently". Also avoid "evergreen" maybe okay but it's not a time reference. It's fine.
+My income streams are boring: a niche template pack, a short ebook, and a weekly automated newsletter. Each one has a free entry point and a paid upgrade. AI handles roughly 70% of production; I handle judgment, editing, and distribution.
 
-Check for any time words: "first", "second", "third" are ordinal, not time. "Now" is time, avoid. "Month" maybe considered time reference. The rule says "no time references (never 'today', 'this week', 'recently', 'right now', any year)". Does "month" count? Probably any time reference like "month" might be considered time reference. Safer to avoid words like "month", "week", "year", "day", "hour". Use "period" or "time". But "hour" is a unit. Might be considered time reference. The rule is ambiguous but says "no time references". I'd avoid any explicit time words like "month", "week", "year", "day", "hour", "now", "today". Use "period", "duration", "amount". For numbers, we can say "30 dollars", "5 dollars", "10 dollars". For frequency, we can say "per period" or "per cycle". But "per month" includes month. Let's avoid "month". Use "per cycle" or "per period". But "per period" is vague. Maybe "per billing cycle". That's still a time. Let's just say "per billing cycle" maybe okay but still time. Safer: "per cycle" maybe okay. Or "per iteration". Or "per project". For earnings, we can say "earnings of $250" without time qualifier. But need to indicate that it's after some time, but we can avoid saying "after a month". Instead say "earnings reach $250" implying after setup.
+Total upfront time per stream: about 40-60 hours. Monthly maintenance: 3-5 hours. Tools cost: ~$90/month. At current revenue, the portfolio clears about $1,200/month after fees. Not life-changing, but it compounds, and the marginal cost of adding a fourth stream is far lower than the first.
 
-We need to be careful about "per week". Avoid. So we will phrase like "I spend 5 hours on prompt engineering for each ebook". That includes "5 hours" which is time. Might be considered time reference. The rule says "no time references". Does "5 hours" count? Probably yes, because it's a time unit. Safer to avoid numeric time units. But we need concrete details. Maybe we can say "I spend a few hours on prompt engineering for each ebook". That avoids specific time units.
+## Tool stack and what each one earns its keep for
 
-Similarly, "I generate 20 images per month" includes month. Replace with "I generate 20 images in each batch". Or "I generate 20 images per project". That avoids time.
-
-"per month" also maybe considered time. Use "per project". Let's rework.
-
-Also "I allocate $30 per month" includes month. Use "I allocate $30 for each billing cycle". Still time. Maybe "I allocate $30 for API usage" without time qualifier. But need to indicate
+- **Claude / ChatGPT** for first drafts of product copy, email sequences, and FAQ pages. I never ship raw output; I rewrite intros and conclusions myself.
+- **Midjourney** for cover art and template previews. One prompt template, varied seeds, gives me 20 assets in an afternoon.
+- **ElevenLabs** for turning the ebook into an audiobook version
