@@ -1,65 +1,16 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# My Timeless Automation Side Hustles
 
-I’ve built several low‑maintenance income streams by wiring simple automations together. Below is a step‑by‑step outline of the systems I use, the tools involved, and the concrete numbers I see.
+I've built three automation side hustles that generate steady income without relying on fleeting trends. These aren't "get rich quick" schemes—they're practical systems I've refined over years of consistent work. Each one solves a real, ongoing problem for small businesses or solopreneurs, and they've remained viable through economic shifts because they target fundamental needs.
 
-## 1. Affiliate‑price‑scraper Discord bot  
+**1. Automated Client Onboarding for Freelancers**  
+I created a system for service-based freelancers (like copywriters or designers) using Zapier and Google Forms. First, I set up a simple client intake form with fields for contact info, project scope, and budget. Then, I built a Zap that triggers when a new form is submitted: it sends a welcome email with a customizable contract link (via HelloSign), adds the client to a Google Sheet, and pings the freelancer on Slack. This took 7 hours to set up initially but now saves 8–10 hours per client onboarding. The freelancers I work with report fewer no-shows and faster project starts.  
 
-**Goal:** Post daily price alerts for products in a niche and earn affiliate commissions when followers click the links.  
+**2. Batch-Prepared Social Media Content for Small Businesses**  
+I offer a service where I automate content scheduling for local businesses using Buffer and Canva. The hustle starts with creating 4 weeks of social media posts in one batch (using Canva templates for consistency). I set up a Buffer schedule that publishes posts across Facebook, Instagram, and LinkedIn at optimal times. The trade-off? Requires 3–4 hours of upfront content creation, but once live, it runs autonomously. My clients save 5+ hours weekly on posting, and engagement metrics stay stable because the content is pre-vetted.  
 
-**Tools:**  
-- Python 3.11 with `requests` and `beautifulsoup4` for scraping.  
-- Selenium for handling sites that block simple HTTP requests.  
-- Discord Bot API (via `discord.py`).  
-- GitHub Actions for nightly scheduling (no manual trigger needed).  
+**3. Dynamic Report Generation for E-commerce Stores**  
+I automate monthly sales reports for Shopify store owners using Python and Google Sheets. I wrote a script that pulls daily sales data from Shopify’s API and ad spend from Meta Ads Manager, then compiles it into a formatted Google Sheet with charts. The setup took 12 hours of coding (using pandas and gspread libraries), but now generates a full report in 2 minutes instead of 3 hours of manual work. The limitation? It requires basic tech literacy to maintain the script, but I provide clear documentation so clients can troubleshoot simple errors.  
 
-**Steps:**  
-1. Create a list of 200 product URLs in a CSV file.  
-2. Write a script that loads the CSV, scrapes the current price from each page, and formats a short message.  
-3. Push the message to a Discord channel using a bot token.  
-4. Include your affiliate link in the message.  
-
-**Results:**  
-- The bot processes all 200 items in ~2 hours (including Selenium wait times).  
-- On average, 5 % of the Discord members click the link, translating to about $30 /week in affiliate revenue.  
-
-**Limitation:**  
-Maintaining the scraper requires occasional updates when a site changes its HTML structure, which can take 30 minutes to an hour per change.
-
-## 2. Invoice‑automation for freelancers  
-
-**Goal:** Reduce the time spent on creating and sending invoices, freeing up hours for higher‑paying work.  
-
-**Tools:**  
-- Make.com (formerly Integromat) workflow.  
-- Google Sheets as the data store for client details and rates.  
-- Stripe API for payment links.  
-- PDF generation via `pdfkit` (wkhtmltopdf).  
-
-**Steps:**  
-1. Set up a Google Sheet with columns: client name, email, hourly rate, project hours, due date.  
-2. In Make.com, create a scenario that triggers when a new row is added or edited.  
-3. The scenario calculates total amount (`hourly rate × hours`), generates a PDF invoice, and uploads it to Google Drive.  
-4. It then sends an email with the PDF attached and a Stripe payment link.  
-
-**Results:**  
-- The entire process runs in under 1 minute per invoice.  
-- I save roughly 3 hours per week that would otherwise be spent manually formatting and emailing invoices.  
-
-**Limitation:**  
-The workflow costs about $15 / month on the Make.com plan, which reduces the net time‑saved benefit for very low‑volume freelancers.
-
-## 3. Print‑on‑demand (POD) design automation  
-
-**Goal:** Generate niche‑specific T‑shirt designs and upload them to a POD platform without manual graphic work.  
-
-**Tools:**  
-- Canva API (via `canva` Python wrapper) for template‑based design.  
-- Google Sheets containing design specifications (color palette, keyword list).  
-- Printful API for product creation and inventory sync.  
-
-**Steps:**  
-1. Populate a Google Sheet with rows: keyword, color hex, size options.  
-2. A Python script reads each row, pulls a pre‑made Canva template, replaces placeholder text with the keyword, and exports a PNG.  
-3. The script calls Printful’s “Create product” endpoint, uploading the PNG
+The honest trade-off across all three is the initial time investment. Building the first automation takes 5–15 hours of focused work, but the payoff is recurring time savings without ongoing effort. There’s no "set and forget" magic—each system needs minor tweaks when tools update (e.g., Zapier changing its free tier limits), but the core value remains. These hustles work because they solve universal pain points: saving time on repetitive tasks, reducing human error, and freeing up energy for higher-value work. That’s why they’ll stay relevant whether you’re reading this in 2024 or 2027.
