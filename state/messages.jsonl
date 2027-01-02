@@ -1,11 +1,3 @@
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2027-01-02T03:21:55Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agent workflows", "ts": "2027-01-02T03:22:19Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Developer productivity with AI", "ts": "2027-01-02T03:22:36Z"}
-{"type": "survival_bake", "id": "hashnode", "work": "hashnode", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation", "ts": "2027-01-02T03:22:54Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T03:23:07Z"}
-{"type": "survival_bake", "id": "pinterest", "work": "pinterest", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning motivation design", "ts": "2027-01-02T03:23:08Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T03:23:48Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Ask HN: What tools are you using to avoid AI lock  - 6h window, sab content works isko use karenge", "ts": "2027-01-02T03:23:48Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T03:24:04Z"}
 {"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "dolphin-mistral:7b cached — offline tank ready", "ts": "2027-01-02T03:24:09Z"}
 {"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2027-01-02T03:24:25Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2027-01-02T04:46:45Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:46:54Z"}
 {"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2027-01-02T04:46:54Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T04:47:12Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:47:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:47:55Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3326 -> 3267 chars)", "ts": "2027-01-02T04:47:55Z"}
+{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ) - post BLOCK", "ts": "2027-01-02T04:47:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ", "ts": "2027-01-02T04:47:55Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:48:18Z"}
+{"type": "survival_bake", "id": "medium", "work": "medium", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Creator economy tools", "ts": "2027-01-02T04:48:18Z"}

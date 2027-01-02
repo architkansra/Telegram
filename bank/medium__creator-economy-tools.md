@@ -1,59 +1,25 @@
 # Creator economy tools
 
-# Stop Chasing Trends: How I Built a Sustainable Creator Income With Three Simple Tools
+**The Toolset I Use to Run a Sustainable Creator Practice**
 
-I used to spend half my week scrolling through TikTok to see what audio was trending. I’d rush to record a video, hope the algorithm liked it, and then spend the other half of the week trying to monetize that fleeting attention. It was exhausting, and the income was inconsistent.
+I’ve been selling access to my work directly for several years now, and the single biggest change came when I stopped trying to make one platform do everything and started stitching together a small, intentional set of tools that match how I actually work. Below is the setup I keep coming back to, the concrete steps I follow each month, and the one trade-off I’ve learned to live with.
 
-Last year, I decided to stop chasing trends and start building assets. I shifted my focus from "viral moments" to "evergreen value." I didn’t need a million followers; I needed a system that worked while I slept.
+### Idea capture & planning
+I keep a running list of post ideas in a single Notion database. Every entry has a one-sentence hook, a rough word count target, and a tag for format (newsletter, short-form, video script). I don’t over-structure the brainstorming phase—just enough so that when I sit down to write, I’m not staring at a blank page. I review the list once a week and pull three items into the current sprint.
 
-Here is the exact stack I use to create, distribute, and monetize content without burning out. These aren’t flashy new apps that will be obsolete in six months. They are reliable tools that let me focus on the craft of creation.
+### Distribution
+I publish the bulk of my writing on a platform that lets me own the subscriber list and export the full archive at any time. For shorter thoughts or quick updates, I cross-post to a microblogging service, always linking back to the main publication. I schedule each piece three days in advance using the platform’s built-in calendar, which gives me a buffer to proofread and make small tweaks without feeling rushed.
 
-## 1. Writing and Editing: Notion
+### Monetization
+For direct support, I use a membership setup with three tiers. The entry tier gives access to the most recent monthly essay. The mid tier adds a weekly digest of unpolished thoughts and behind-the-scenes links. The top tier includes a quarterly live Q&A and a share of the revenue from any collaborative projects I launch. I review the tier performance once a month and adjust the perks based on which level has the highest renewal rate.
 
-The biggest mistake creators make is trying to write in their head or in a messy Word document. I moved everything to Notion.
+### The numbers I track
+- **3** essays per month (one deep dive, two shorter pieces)
+- **Batch-write** every two weeks, aiming for ~1,200 words per deep dive
+- **Schedule** posts 72 hours before publication
+- **Review analytics** once per month (open rate, click-through, conversion to membership)
 
-Why Notion? Because it’s a database, not just a word processor. I keep a "Content Calendar" database with columns for:
-*   **Topic Idea**
-*   **Target Audience Pain Point**
-*   **Status** (Idea, Drafting, Editing, Published)
-*   **Monetization Angle** (Affiliate link, digital product, service)
+### The honest limitation
+The trade-off of owning your subscriber list and monetization setup is that you’re responsible for the full funnel—from discovery to payment processing. There’s no algorithm to lean on for reach, which means I invest a consistent amount of time each month in outreach, community engagement, and SEO-friendly headlines. If you’re not comfortable managing those mechanics yourself, the upfront learning curve can feel steep.
 
-When I sit down to write, I pull up the specific entry. I don’t have to remember what I want to say; the structure is already there. I write the first draft in Notion’s clean interface, then use its built-in "Export to PDF" or "Publish to Web" feature to get it into a shareable format.
-
-**The trade-off:** Notion can be slow if you have thousands of entries. I keep my active content database under 500 items. If it gets bigger, I archive old posts. It forces me to be selective about what I create.
-
-## 2. Visuals and Short-Form Video: Canva
-
-I’m not a graphic designer. I don’t have time to learn Photoshop. Canva is my safety net.
-
-I use Canva for two things:
-1.  **Thumbnails and Headers:** For Medium articles, YouTube videos, or LinkedIn posts. I have a custom template with my brand colors (a specific shade of blue and white) already set up. I just swap the text and image. This consistency builds recognition.
-2.  **Short-Form Video:** I create simple, text-based videos for Instagram Reels and TikTok. I use Canva’s "Animate" feature to make text appear on screen. It’s not fancy, but it’s readable.
-
-**The trade-off:** Canva’s free version has limited assets. I pay for the Pro version ($12/month) because it gives me access to my brand kit and background remover. Without that, I’d spend hours manually cutting out images. The cost is small compared to the time saved.
-
-## 3. Distribution and Analytics: Medium (with Substack Newsletter)
-
-I don’t try to be everywhere. I focus on two places:
-*   **Medium:** For long-form, evergreen articles. Medium’s algorithm still rewards quality writing. I publish directly to Medium and also use their Partner Program to earn based on reading time.
-*   **Substack:** For my newsletter. I repurpose my Medium articles into email format. This builds a direct relationship with my audience, which is crucial for selling digital products later.
-
-**The trade-off:** You don’t own your audience on Medium. If the platform changes its algorithm, your reach can drop. That’s why I always include a call-to-action to join my Substack newsletter. That’s the one asset I truly own.
-
-## The Workflow: How It All Comes Together
-
-Here’s a typical week:
-
-1.  **Monday:** I open Notion. I review my "Content Calendar." I pick three topics that solve common problems for my audience. I write the first draft for one article.
-2.  **Tuesday:** I finish the article. I create a thumbnail in Canva. I publish it to Medium.
-3.  **Wednesday:** I create a 30-second video summarizing the article’s key point. I post it to Instagram and TikTok, linking to the Medium article in my bio.
-4.  **Thursday:** I write the newsletter version of the article and send it to my Substack subscribers.
-5.  **Friday:** I review analytics. Which article got the most reads? Which video had the highest retention? I note what worked in Notion for next time.
-
-## One Honest Limitation
-
-This system works, but it requires discipline. Because I’m not chasing trends, my growth is slower in the beginning. I might go weeks without a viral hit. But when a piece of content performs well, it keeps performing for months. It’s a marathon, not a sprint.
-
-If you’re looking for quick fame, this might feel too slow. But if you want to build a sustainable income that doesn’t depend on the algorithm’s mood, this is the way to go.
-
-Start small. Pick one tool. Master it. Then add the next one. Consistency beats intensity every time.
+If you’re building your own toolset, I’d recommend starting with just the idea database and the membership platform, then adding a scheduling habit before layering in anything else. The goal isn’t to have the fanciest stack—it’s to have one that lets you create, publish, and get paid without constantly switching contexts.

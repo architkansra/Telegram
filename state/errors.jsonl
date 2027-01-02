@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2027-01-01T09:21:30Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2027-01-01T09:23:00Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: novak djokovic six kings slam) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-01T09:23:00Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2027-01-01T09:24:30Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: The Hidden Cost of 24/7 Automation: Why 73% of AI Systems Fa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:42:31Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:45:26Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:46:09Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T04:47:55Z"}
