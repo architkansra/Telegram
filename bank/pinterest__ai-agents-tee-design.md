@@ -1,49 +1,39 @@
 # AI agents tee design
 
-# Designing and Pinning High-Converting AI Agent T-Shirts
+# Designing and Pinning an AI Agent Tee Collection: Specs, Mockups, and Pin Mechanics
 
-I run an automated pipeline that converts niche technical subcultures into apparel sales. Within that ecosystem, AI agent-themed apparel—designs centered around autonomous loops, multi-agent frameworks, terminal output aesthetics, and recursive logic—carries higher order values and lower return rates than generic tech tees. 
+Tech apparel either looks like bad corporate conference swag or it looks like insider culture. When I build graphics around the concept of autonomous AI agents—task loops, sub-routine orchestrations, terminal outputs, and system architecture—I design exclusively for software engineers, automation builders, and computational researchers. If a design looks like clip-art robotics, it sits dead in a print-on-demand catalog. If it looks like raw configuration code or an elegant technical schematic, it moves units.
 
-The buyer profile here is distinct: software engineers, founders, and automation builders who appreciate technical accuracy over surface-level sci-fi tropes. Selling to this audience on Pinterest requires bridging the gap between raw technical schematics and visually arresting apparel mockups.
+Connecting that niche aesthetic to Pinterest requires a distinct visual strategy. Software developers do not search Pinterest the same way home decor buyers do; they browse for desk setups, developer aesthetics, retro-computing hardware, and minimalist apparel. 
 
-Here is the exact production and pin-design framework I use to take an AI agent apparel concept from code snippet to a live, automated pin asset.
-
----
-
-## 1. Concept Architecture and Design Generation
-
-Generic graphic tees feature robotic faces or vague neon circuits. High-converting AI agent designs focus on the mechanics of agency: tool calling, iterative loops, memory retrieval, and system prompts.
-
-### The Visual Styles That Convert
-* **The Retro Terminal Layout:** Green-screen or amber monochrome text displaying structured JSON payloads, CLI commands, or agent execution traces (e.g., `Thought -> Action -> Observation`).
-* **Technical Node Schematics:** Minimalist black-and-white architectural diagrams illustrating multi-agent handoffs, vector database retrieval paths, or state machines.
-* **Typographic Irony:** Clean Swiss typography pairing technical jargon with deadpan developer humor (e.g., infinite loop warnings, API rate-limit errors, context window exhaustion).
-
-### Asset Production Specs
-I generate the base illustrations through local diffusion workflows or vector illustration software, then bring them into a dedicated layout file configured to standard print-on-demand parameters:
-
-* **Canvas Size:** 4500 x 5400 pixels
-* **Color Profile:** sRGB (converted to CMYK proofing profiles for print checks)
-* **Resolution:** 300 DPI
-* **Background:** 100% transparent PNG
-
-When using machine generation for base visual elements (such as an isometric agent network), I run the output through a vector tracer to clean dirty pixel edges. Text is never left to generative engines; I manually set all typography using monospace typefaces (such as JetBrains Mono or Fira Code) to ensure syntax validity. A misplaced bracket or malformed JSON string destroys credibility with this demographic instantly.
+Here is the exact production and pin-generation framework I use to turn technical concepts into profitable graphic tees.
 
 ---
 
-## 2. Crafting the High-CTR Pinterest Pin
+## 1. The Design Blueprint: Rules for Technical Credibility
 
-A standard flat print file does not convert on Pinterest. The platform favors aspirational, lifestyle-contextualized imagery formatted strictly to vertical proportions.
+A shirt design targeting the autonomous software niche must look technically valid. Generic phrases like "Future Intelligence" perform terribly. Functional logic, recursive loop diagrams, and terminal typography perform consistently.
 
-### Pin Canvas Specs
-* **Dimensions:** 1000 x 1500 pixels (standard 2:3 vertical aspect ratio).
-* **Grid Hierarchy:**
-  * **Top 60%:** High-contrast lifestyle mockup or flat-lay product shot.
-  * **Middle 25%:** Clear, legible detail crop showing the print quality and technical typography.
-  * **Bottom 15%:** Text overlay indicating niche relevance, fit specs, or collection name, anchored by a discreet domain watermark.
+### Canvas and Print Specifications
+* **Base Resolution:** 4500 × 5400 pixels at 300 DPI.
+* **Color Mode:** RGB (converted via the printer's specific sRGB profile upon upload to avoid muddy grays).
+* **Color Restriction:** Three colors maximum per design. A solid 85% of purchases in this category are printed on Black, Vintage Black, or Dark Heather Grey heavy-cotton blanks (such as the Comfort Colors 1717 or Shaka Wear Max Heavyweight). Designs must be optimized for light ink on dark fabric.
 
-### Mockup Selection
-Skip sterile studio models on bright white backgrounds. For AI agent designs, use mockups showing the shirt in desk environments:
-* Desk setups featuring mechanical keyboards, dual vertical monitors, or ambient task lighting.
-* Flat lays paired with tech accessories: USB-C hubs, hardware tokens, notebooks with code annotations.
-* Dark-mode apparel mockups: Black, charcoal, and dark heather shirts dominate this subculture. White tees perform poorly
+### Typography and Asset Stack
+* **Monospace Fonts:** JetBrains Mono, IBM Plex Mono, or Berkeley Mono. Do not use standard Helvetica or display serif fonts. The text must read as code or system logs.
+* **Graphic Elements:** Flowchart logic nodes (diamonds, terminal pills, directional vector paths), ASCII art boundaries, and minimal wireframe meshes created directly in Adobe Illustrator.
+* **Core Themes that Sell:**
+  * Multi-agent execution cycles (e.g., orchestrator-to-worker architecture).
+  * Infinite recursive task prompts printed along the back spine or boxed neatly on a 4-inch chest pocket area.
+  * Brutalist system architecture diagrams rendered with razor-sharp 1.5pt vector strokes.
+
+---
+
+## 2. Generating the Pinterest Creative
+
+Pinterest is a visual search platform built on aspect ratios between 2:3 and 1:2. A flat 1:1 T-shirt mockup on a plain white square gets buried. To command screen real estate on mobile feeds, I standardise on a 1000 × 1500 pixel canvas.
+
+### The Split-Layout Pin Formula
+I use a two-tiered vertical layout that highlights both the shirt aesthetic and the design detail:
+
+1. **Top Tier (65% of vertical height):
