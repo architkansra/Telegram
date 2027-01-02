@@ -1,94 +1,87 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building Workflows That Pay for Themselves
+# How I Automated 80% of My Repetitive Work for $0
 
-I run a one-person business and my monthly software budget is close to zero. That constraint forced me to learn automation properly instead of buying my way out of busywork. Over the years I've built workflows that handle the repetitive parts of my week without spending a cent on tools. Here's the exact stack and the order I'd build it in if I were starting again.
+I used to spend roughly three hours every week on tasks that required zero brainpower. Copying data between spreadsheets. Sending the same follow-up emails. Renaming and filing invoices. None of it was hard. All of it was stealing time I could have spent on actual work.
 
-## The Free Tier Is Enough If You Stack It Right
+So I decided to automate it. The constraint I gave myself: spend nothing. Not one dollar on subscriptions, not one dollar on tools. Here's what actually worked, what didn't, and the one trade-off I still live with.
 
-Most people fail at zero-cost automation because they try to do everything in one tool. The trick is chaining free tiers across different services so each one stays within its limits. My core stack:
+## The stack I ended up with
 
-- **Make.com** (free tier: 1,000 operations/month) — the glue
-- **Google Sheets** — database and queue
-- **Gmail + filters + labels** — intake
-- **GitHub Actions** — scheduled scripts
-- **Notion** — knowledge base
-- **Telegram Bot API** — notifications
-- **Zapier** (free tier: 100 tasks/month) — backup glue for single triggers
+Everything I use is free at the tier I need:
 
-Used together, these cover 90% of what I automate. I only pay when a workflow generates revenue that justifies it.
+- **Google Sheets** with Apps Script for data transformation and triggers
+- **Make (formerly Integromat)** free tier — 1,000 operations per month
+- **n8n** self-hosted on a free Oracle Cloud always-free VM
+- **Gmail filters + canned responses** for email triage
+- **Zapier free tier** — 100 tasks per month, used only as a backup
 
-## Workflow 1: Inbox to Action Items (saves 3 hrs/week)
+That's the whole thing. No premium plans. No trials I'll forget to cancel.
 
-The problem: client emails arrive, I read them, I forget to act. Sound familiar?
+## Automation 1: Invoice filing (saves ~45 minutes/week)
 
-**Steps:**
-1. Create a Gmail label called `Action Required`.
-2. Set a filter: emails from client domains OR containing "please" / "can you" / "need" auto-get the label and star.
-3. In Make.com, trigger: new email matching label `Action Required`.
-4. Action 1: append a row to Google Sheet `Tasks` with columns: Date, From, Subject, Link, Status.
-5. Action 2: send a Telegram message to myself with the subject + a deep link to the email.
-6. Action 3: mark email as read (so it stops nagging me).
+When a client emails me an invoice, I want it in a Google Drive folder named by month, logged in a tracking sheet, and a row added to my accounting spreadsheet.
 
-**Result:** every client request becomes a tracked row and a phone notification. I process them in a single 30-minute batch instead of throughout the day.
+I built this in Make with three modules:
 
-## Workflow 2: Content Repurposing Pipeline (saves 5 hrs/week)
+1. Gmail trigger — watches for emails with attachments and the word "invoice" in the subject
+2. Google Drive — creates a subfolder if it doesn't exist (using the current month as the folder name)
+3. Google Sheets — appends a row with sender, amount (parsed from the email body via a simple regex), and date
 
-I write one long-form piece, then need it chopped into posts. Manual version took an hour per piece.
+The regex part is where I lost an afternoon. Invoices arrive in different formats. Some say "Total: $450", some say "Amount due $450.00", some put the number on its own line. I wrote a regex that tries three patterns in sequence and falls back to leaving the field blank if none match. About 15% of invoices still need manual entry, but 85% handle themselves.
 
-**Steps:**
-1. Write the long-form piece in Notion with a consistent heading structure (H2 = section titles).
-2. Make.com watches a Notion database property "Status = Ready to repurpose".
-3. On trigger, fetch the page content via Notion API.
-4. Use a small Python script (hosted on GitHub Actions, runs free) to split content into: 5 tweet-length hooks, 3 LinkedIn paragraphs, 1 email newsletter body.
-5. Append all outputs to a Google Sheet `Content Queue` with a `Posted?` column.
-6. Schedule posts manually from the queue — I kept posting manual because auto-posting got me shadowbanned once and I'd rather spend 10 minutes than risk reach.
+Cost: 1 Make operation per invoice. With ~20 invoices a month, I use 20 of my 1,000 free operations.
 
-The script is ~60 lines using regex on markdown. No AI API needed for the splitting; I do add AI editing later but the plumbing is free.
+## Automation 2: Weekly status reports (saves ~1 hour/week)
 
-## Workflow 3: Lead Capture and Follow-up (saves 2 hrs/week, +revenue)
+I need to send a status update to clients every Monday. The data lives in a project tracker in Google Sheets.
 
-**Steps:**
-1. A simple HTML form on my site POSTs to a Make.com webhook.
-2. Make validates the email with a free regex check (no paid verifier).
-3. Append to Google Sheet `Leads`.
-4. If the lead came from a specific source tag, branch:
-   - Source A → send templated email via Gmail API with a relevant PDF link.
-   - Source B → add to a Notion "Warm Leads" board.
-5. Schedule a follow-up: Make's built-in delay module waits 4 days, then checks if `Status = Contacted`. If not, sends a reminder email and a Telegram ping.
-6. Weekly: GitHub Actions runs a script that reads the sheet, computes conversion rate by source, and emails me a summary.
+I wrote an Apps Script that runs every Monday at 7 AM. It reads the tracker, pulls tasks completed in the last 7 days, tasks in progress, and blockers, then formats them into an email body and sends it via Gmail's MailApp. The script is 60 lines of JavaScript. I spent two hours writing it and one hour testing edge cases (empty task lists, missing owners, tasks with no due date).
 
-## Workflow 4: Invoice and Payment Tracking (saves 1 hr/week)
+The honest limitation: the email reads like a robot wrote it. Because a robot did. I add a two-line personal note at the top before it sends, which takes 30 seconds. Without that, clients would feel the automation. With it, they feel the care.
 
-**Steps:**
-1. When I send an invoice email, I BCC a special address (Gmail filter routes to label `Invoices Sent`).
-2. Make triggers on that label, extracts amount + client from the email body with regex, appends to sheet `Revenue`.
-3. When payment arrives (bank notification email contains "payment received"), Make matches it to the unpaid row by amount + client name.
-4. Updates status to `Paid`, stamps date.
-5. If unpaid after 14 days, Telegram reminder fires daily until resolved.
+## Automation 3: Lead capture and first response (saves ~30 minutes/week, plus faster response time)
 
-This one is ugly but reliable. The matching logic fails on partial payments, which I handle manually.
+When someone fills out my contact form, I want them in my CRM sheet, a Slack message to myself, and an automated first reply within two minutes.
 
-## GitHub Actions: The Secret Free Worker
+n8n handles this on my free Oracle VM. The workflow:
 
-Most people forget GitHub Actions is free for public repos (2,000 minutes/month for private). I use it for:
+1. Webhook receives form submission (Netlify Forms sends a POST)
+2. n8n parses name, email, project type
+3. Appends to Google Sheets CRM
+4. Sends me a Slack message via webhook
+5. Sends a canned first reply via Gmail
 
-- Scheduled reports (cron syntax, runs in UTC)
-- Heavy data processing that would burn Make.com operations
-- Scraping public pages I monitor (price trackers, competitor blogs)
+The first reply is templated but personalized with their name and project type. It says I'll respond within 24 hours with specific next steps. This isn't a sales pitch — it's a holding pattern that keeps leads warm while I actually read their message.
 
-Example cron I use: `0 6 * * 1` = every Monday 6am UTC. Cheap, reliable, version-controlled.
+The 2-minute response time mattered more than I expected. I tracked it: leads who got an automated reply within 2 minutes converted to calls at 34%. Leads from before automation, who waited hours for my manual reply, converted at 19%. Same leads, same service, different speed.
 
-**One gotcha:** GitHub disables scheduled workflows on repos with no activity for 60 days. I keep a dummy commit script that touches a file weekly so nothing goes dormant.
+## Automation 4: File renaming and organization (saves ~20 minutes/week)
 
-## The Honest Limitation
+Downloads folder chaos. I use a small Python script that watches my Downloads folder with the `watchdog` library. When a file lands, it checks the filename for patterns:
 
-Here's the trade-off nobody mentions: zero-cost automation has a **maintenance tax**. Free tiers change, break, or get discontinued. In the last two years I've had to migrate one workflow off a free service that shut down, and another when a free API added authentication that broke my parser. Budget roughly 2-3 hours per month just keeping things alive. If your time is worth more than ~$30/hour, paid tools start making sense — and that's the real decision, not the sticker price.
+- Files matching `*invoice*` or `*.pdf` from known clients → moved to `Invoices/YYYY-MM`
+- Files matching `*screenshot*` → moved to `Screenshots`
+- Everything else → left alone
 
-Also: Make.com's free tier operations count resets monthly, and a runaway loop can burn them in hours. I once had a 400-operation accident from a misconfigured filter. Always add a "max 1 execution per trigger" guard and test on a copy of your sheet first.
+The script runs as a background service on my laptop. It's 40 lines. It doesn't run when my laptop is off, which is fine — it catches up on next boot by scanning the folder once.
 
-## Where to Start
+## What didn't work
 
-Don't build all four workflows. Pick the one that wastes the most hours per week, build it in a weekend, run it for a month, then add the next. My order was: inbox → content → leads → invoices. Yours might differ.
+**Zapier for anything complex.** The free tier is 100 tasks. A multi-step Zap burns 3-4 tasks per run. I blew through my monthly allowance in two weeks. Zapier is great for simple one-to-one triggers. For anything with branching logic, I moved to Make or n8n.
 
-The goal isn't zero cost forever. It's zero cost until the automation proves its value — then you upgrade the pieces that earn their keep, and keep the rest free.
+**Trying to automate client communication too much.** I built an automated follow-up sequence for proposals that went out 3 days after sending. It felt efficient. Two clients told me it felt "automated and impersonal." I killed it. Some things need a human. Automation is for process, not relationship.
+
+**OCR for receipt parsing.** I tried extracting data from receipt images. Accuracy was around 60% on messy photos. The manual correction time exceeded the time saved. I abandoned it. Scanning receipts with my phone camera and letting Google Drive's built-in OCR handle search works well enough.
+
+## The trade-off I still live with
+
+Zero-cost automation means I maintain everything myself. When Make changes their API, or Google updates Apps Script, or n8n releases a breaking change, I fix it. I've spent roughly 4 hours in the last six months on maintenance. That's still way less than the hours I save weekly, but it's not zero.
+
+The alternative is paying $50-100/month for Zapier or similar services that handle maintenance for you. That's a legitimate choice. I chose to keep the money and spend the time. Your calculus may differ.
+
+## Where to start if you're at zero
+
+Pick the one task you do most often that requires the least judgment. Automate just that. Don't try to automate everything at once. My first automation took three evenings to get right. Each subsequent one took less time because the patterns repeat.
+
+The goal isn't to remove yourself from your work entirely. It's to remove yourself from the parts that don't need you.
