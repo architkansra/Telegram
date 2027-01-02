@@ -1,74 +1,30 @@
 # AI agents tee design
 
-# AI Agent T‑Shirt Design  
+# AI Agent Tee Design: How I Build Wearable Concept Shirts From Prompt to Print
 
-I approach every AI‑agent tee design as a repeatable workflow that yields a clean, printable file regardless of when it’s viewed. Below is the exact process I follow, with the tools, dimensions, and steps that keep the result consistent.
+I started making agent-themed tees after a week where three different clients asked for "something with an AI robot on it" and every stock graphic I found looked like a 2019 clipart generator. So I built my own pipeline. It takes about 45 minutes per design from blank canvas to print-ready file, and the margin is roughly 11x material cost per unit at a 12-shirt minimum order.
 
----
+Here is the exact workflow.
 
-## 1. Define the visual concept  
+## The Concept Layer
 
-I start by listing the core elements that represent the AI agent:  
-- A stylized neural‑network brain icon  
-- A minimalist robot silhouette  
-- One short motto (e.g., “Learn. Adapt. Create.”)  
+Before I touch any software, I write a one-line brief. Something like "a calm, slightly smug robot holding a coffee mug, isometric, muted palette." That single sentence prevents the drift that ruins most AI shirt designs. Without it, you get impressive images that have no business on fabric.
 
-I keep the concept to three visual components to avoid clutter and to maintain a balanced composition.
+I keep a running list of 40+ briefs in a plain text file. When one feels stale, I delete it. The list never exceeds 50 entries because anything beyond that is just hoarding prompts.
 
-## 2. Set up the canvas  
+## Tool Stack
 
-- **Size:** 12 × 12 inches  
-- **Resolution:** 300 dpi (high‑quality for screen printing)  
-- **Color mode:** RGB (converts to CMYK later if needed)  
+- **Midjourney v6** for the base illustration. I use `--ar 4:5` for front prints and `--ar 1:1` for chest logos. Stylize set to 150, chaos at 20. Anything higher and the agent starts inventing background elements that bleed into the main subject.
+- **Vectorizer.ai** to convert the raster output to SVG. I tried three other vectorizers and they all choked on the line art. This one handles the 3-4 color reduction cleanly.
+- **Illustrator** for cleanup. I remove the background, simplify paths (Object > Path > Simplify, threshold 90%), and set up the artboard at 14x18 inches at 300 DPI. That is the standard full-front print size for most POD suppliers.
+- **Coolors.co** for palette locking. I pick 3 colors max. More than that and screen printing costs explode. The third color is usually a highlight I could live without but include because it sells the design.
 
-These numbers give a crisp print without excessive file weight.
+## The Production Step
 
-## 3. Sketch the layout  
+I upload the finished file to my print partner's portal. Minimum order is 12 units per design variant. Setup fee is $35 per color, which is why I cap at 3 colors. At 12 shirts, the per-unit cost lands around $9.40. I price retail at $32. That is the 11x multiplier, though realistically after shipping and platform fees it nets closer to 6x.
 
-I use **Procreate** on an iPad Pro for the initial sketch:  
+## The Honest Limitation
 
-- Brush: “Technical Pen” at 2 pt size  
-- Layer count: 1 (sketch only)  
+The weakest link in this entire pipeline is the vectorizer. AI-generated images have micro-artifacts — stray pixels, soft edges, color halos — that look fine on screen and turn into jagged garbage when enlarged. About one in five designs fails the vector conversion step and I have to either hand-trace the illustration in Illustrator (adds 90 minutes) or scrap the concept. I have not found a way to eliminate that failure rate. It is just the cost of working with generated raster art at print scale.
 
-I position the brain icon at the top center, the robot silhouette below it, and the motto centered at the bottom. The spacing is measured in “visual units” – roughly 1 unit between each element – to keep proportions consistent.
-
-## 4. Create vector shapes  
-
-For the final artwork I switch to **Adobe Illustrator**:  
-
-- **Pen tool** for the brain’s neural lines (each line is a separate path)  
-- **Shape builder** for the robot silhouette (solid fill, no stroke)  
-- **Text tool** for the motto (font: “Montserrat Bold”, size 48 pt)  
-
-I create **5 layers** in Illustrator, each dedicated to a component (brain, robot, text, background, trim). This layer organization makes later edits straightforward.
-
-## 5. Choose a limited color palette  
-
-I limit the palette to **4 colors** to ensure cost‑effective printing:  
-
-1. Deep navy (#0A1F44) – primary fill  
-2. Light teal (#6EC4E0) – accent for neural lines  
-3. White (#FFFFFF) – background and text highlights  
-4. Charcoal gray (#333333) – robot outline  
-
-Using a small palette reduces ink usage and keeps the design visually strong.
-
-## 6. Add texture and depth  
-
-- **Background:** a subtle 2 % opacity diagonal line pattern (created with the “Pattern Brush” in Illustrator).  
-- **Shadows:** a 0.5 pt Gaussian blur on the robot’s lower edge to suggest depth.  
-
-These details are added on separate layers so they can be toggled off for a pure vector version.
-
-## 7. Export for production  
-
-- **File format:** PNG with transparent background (300 dpi) for screen printing; SVG for digital use.  
-- **File size:** kept under 5 MB to avoid upload limits on print‑on‑demand platforms.  
-
-## 8. Honest limitation / trade‑off  
-
-The main trade‑off is **detail versus scalability**. Highly intricate line work looks great at 300 dpi but can lose clarity when the design is resized for small tags or large banners. To mitigate this, I keep the most complex elements (the neural lines) within a 2‑inch radius, ensuring they remain legible at any size.
-
----
-
-Following these concrete steps produces a timeless AI‑agent tee design that prints cleanly, stays within budget, and maintains visual impact no matter when it’s viewed.
+If you are starting out, budget an extra evening per week for the designs that do not survive cleanup. That is the honest math.
