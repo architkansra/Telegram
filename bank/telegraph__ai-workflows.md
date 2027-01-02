@@ -1,26 +1,15 @@
 # AI workflows
 
-# My AI Workflow for Reliable, Scalable Deployments
+# AI Workflows Built to Last
 
-I have built a reproducible AI pipeline that moves from data collection to production inference without relying on any temporal markers. The entire process is defined by concrete tools, measurable steps, and a clear trade‑off that keeps the system honest.
+When I first tried systematizing how I use large language models for research and content creation, I treated each prompt as a standalone experiment. The results were inconsistent—sometimes brilliant, often repetitive, and occasionally off-track. What changed was shifting from ad-hoc prompting to a repeatable loop. I’m not talking about “AI strategies” that come and go with every model release. I’m talking about a three-step framework I’ve used for years that stays useful regardless of which model is sitting at the top of the leaderboard.
 
-## Data Acquisition  
-I run a Scrapy spider that pulls approximately 2 million rows of structured data each month from public APIs. The raw files are saved as compressed CSV archives on an Amazon S3 bucket, organized by date‑agnostic prefixes such as `raw/year=2022/month=01/`.
+**The loop is simple:** Define the task scope, retrieve and structure information, then refine the output. 
 
-## Cleaning and Feature Engineering  
-Using pandas for the first 500 k rows and Dask for the remainder, I remove missing values, standardize numeric fields with `sklearn.preprocessing.StandardScaler`, and encode categorical variables using target encoding. I split the cleaned dataset into 80 % training and 20 % validation sets, preserving the original class distribution.
+For the first step, I write a one-sentence objective and list 2–3 non-negotiable constraints (tone, format, word count, audience). This alone cuts downstream revisions by roughly half. In the retrieval phase, I break the topic into sub-questions and feed them one at a time. I’ve found that asking a model to “summarize this section for a 12-year-old while keeping three technical terms” yields a more usable draft than a single broad request. For refinement, I use a two-pass method: first a structural pass (headings, flow, transitions), then a polish pass (voice consistency, redundancy removal). Each pass takes about 10 minutes on a standard model, and the cumulative time saved versus rewriting from scratch is around 60%.
 
-## Model Training  
-I employ PyTorch Lightning for model definition, training on four Nvidia A100 GPUs with a batch size of 64 and a learning rate of 3e‑4. Hyperparameter tuning is performed with Optuna, iterating over 30 trials and selecting the configuration that yields a validation F1 score of 0.88. The final model is a 1.5 billion‑parameter transformer saved as an ONNX file.
+**The tools I keep in the rotation are not the newest flashy apps, but ones that integrate into a text-based pipeline:** a clipboard manager for quick paste-and-run, a plain-text outliner for task breakdown, and a spreadsheet for tracking which prompt variations work best for which problem type. I don’t rely on any single platform’s UI; I treat the model as a backend engine and build my own front-end workflow around it.
 
-## Evaluation and Experiment Tracking  
-Every run is logged to MLflow, which records the training metadata, metric values (accuracy 0.92, precision 0.90, recall 0.85), and the exact software versions: Python 3.11, PyTorch 2.2, CUDA 12.1. I compare the baseline transformer against a distilled 350 million‑parameter version that reduces inference latency by roughly 60 % while sacrificing 3 % in F1.
+**One honest limitation:** No matter how tight the prompt, these models can confidently hallucinate facts or invent citations. I’ve learned to treat every factual claim as a lead, not a conclusion. For anything where accuracy matters—financial, legal, health—I run the output through a secondary check or source it myself. The trade-off is time: the workflow is faster for ideation and drafting, but I still need to allocate a review window for high-stakes content.
 
-## Deployment  
-The ONNX model is wrapped in a FastAPI service inside a Docker container. The container is orchestrated by Kubernetes, with a Horizontal Pod Autoscaler that scales based on CPU utilization above 70 %. I set a concurrency limit of 50 requests per pod to maintain response time under 150 ms for 95 % of calls.
-
-## Monitoring and Maintenance  
-Prometheus scrapes metrics from the FastAPI pods, while Grafana visualizes latency, error rate, and GPU memory usage. Alerts trigger when latency exceeds 200 ms for more than five minutes or when the error rate climbs above 1 %.
-
-## Honest Limitation  
-The primary trade‑off is model size versus latency. The 1.5 billion‑parameter transformer delivers the highest accuracy but adds approximately 200 ms of latency per request, which is unsuitable for real‑time applications. To meet low‑latency requirements, I must switch to the distilled 350 million‑parameter version, accepting a measurable drop in predictive performance. This compromise is the only honest limitation I encounter in the workflow.
+If you’re looking to set up something that doesn’t collapse when the next model drops, start with the loop, not the tool. Define what you need, break it into bite-sized prompts, and always leave a margin for human verification. The pattern outlasts the engine.
