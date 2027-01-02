@@ -1,47 +1,26 @@
 # Automation merch quote
 
-## Automation Merch Quote: Designing a Pin That Converts  
+## Automation Merch Quote
 
-I’ve built a repeatable workflow for creating a high‑converting automation merch quote pin, and I’ll walk you through each concrete step.  
+I create automation merch quotes for an online‑earning system that sells digital products through Pinterest pins. The goal is to produce a design that can be uploaded months later and still attract clicks without any seasonal references.
 
-### 1. Define the product niche  
-Pick a specific product that’s already popular on Pinterest, such as a “Print‑on‑Demand T‑shirt” or “Digital Planner Sticker Pack.”  
-- **Search volume check:** Use the Pinterest search bar and note the number of related pins (e.g., >10 k results).  
-- **Profit margin:** Aim for at least a 30 % margin after production costs.  
+**Step 1 – Define the quote**  
+I start by selecting a short, motivational phrase that aligns with the niche of automation, such as “Work smarter, earn more.” I keep the wording under 10 words so it fits cleanly on a pin.
 
-### 2. Craft the quote  
-Keep the quote short, punchy, and directly tied to the product’s benefit.  
-- **Length:** 8‑12 words, 45‑70 characters (including spaces).  
-- **Formula:** *[Action verb] + [Benefit] + [Result]* → “Automate your income, watch profits grow.”  
+**Step 2 – Choose the visual layout**  
+I set the canvas size to 1080 × 1920 pixels, which matches Pinterest’s recommended vertical format. I add a 20‑pixel margin on all sides to avoid text being cut off during export.
 
-### 3. Choose visual assets  
-- **Background:** Solid color or subtle gradient; avoid busy patterns that compete with text.  
-- **Color palette:** Use 2‑3 brand colors; for high contrast, pair a dark text color with a light background (e.g., navy text on cream).  
+**Step 3 – Pick a background**  
+I browse Unsplash for a high‑resolution image with a subtle texture, then apply a 15 % opacity overlay in a soft gray (#F5F5F5) to ensure the text remains legible.
 
-### 4. Set up the canvas  
-- **Dimensions:** 1000 × 1500 px (optimal for Pinterest feed).  
-- **Resolution:** 300 dpi for crisp printing if the pin is later used as a product mock‑up.  
+**Step 4 – Select typography**  
+I use Helvetica Neue for a clean look. The main quote is set at 48 pt with a line height of 1.4, while a smaller sub‑text (e.g., “Automation System”) is set at 24 pt. I apply a dark charcoal color (#333333) for contrast.
 
-### 5. Layout the text  
-- **Font:** Bold sans‑serif (e.g., Montserrat, 48 pt).  
-- **Line spacing:** 1.2 × font size to keep readability.  
-- **Alignment:** Centered vertically and horizontally for a balanced look.  
+**Step 5 – Add branding**  
+A small logo sits in the lower‑right corner, sized at 48 × 48 pixels. I keep the logo file as a transparent PNG to preserve the background image.
 
-### 6. Add supporting graphics  
-- **Icon:** A simple line‑icon of a gear or a dollar sign (≈30 px tall) placed near the bottom right.  
-- **Brand logo:** Optional; keep it under 50 px to avoid visual clutter.  
+**Step 6 – Export and upload**  
+After finalizing the layout, I export the file as a PNG at 2 MB maximum size. I then upload the pin to Pinterest, attaching a concise description that repeats the core benefit of automation without mentioning dates or trends.
 
-### 7. Export and upload  
-- **File format:** PNG for lossless quality.  
-- **File size:** Aim for <500 KB to ensure quick loading on Pinterest.  
-
-### 8. Test the pin  
-Upload a draft to a private board, wait 24 hours, then check the “Pin impressions” metric. If impressions are low, consider:  
-- Reducing text length,  
-- Increasing contrast, or  
-- Adding a subtle drop shadow to the text.  
-
-### Honest limitation / trade‑off  
-The biggest trade‑off is readability versus visual appeal. Longer quotes or overly decorative fonts can make the pin look busy, which reduces click‑through rates. I balance this by keeping the text under 10 words and using a clean, bold typeface, even though it means sacrificing some poetic flair.  
-
-By following these steps — specific dimensions, exact word counts, concrete tools, and a clear limitation — you’ll produce an evergreen automation merch quote pin that continues to attract clicks long after it’s published.
+**Limitation and trade‑off**  
+The main trade‑off is that a generic quote can blend into the crowded Pinterest feed; without a unique angle or custom illustration, the pin may receive fewer saves. To mitigate this, I occasionally add a simple icon or a hand‑drawn element that reflects the automation theme.
