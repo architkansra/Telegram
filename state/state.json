@@ -98,11 +98,11 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI microlearning platforms that pay creators per minute watched",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "AI in govt orders: New guidelines from Telangana HC - The New Indian Express",
+    "until": 1798932154.214656,
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
