@@ -1,0 +1,94 @@
+namespace telegram_core
+
+pub struct DistillPair {
+    work: str,
+    content: str,
+}
+
+fn distill_truncate(text: str, limit: u64) -> str {
+    if limit == 0 {
+        return ""
+    }
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+fn distill_opening(content: str) -> str {
+    let trimmed = content.trim()
+    let dot = trimmed.find(".") ?? trimmed.len()
+    distill_truncate(trimmed[..dot].clone(), 110)
+}
+
+fn distill_has_digit(text: str) -> bool {
+    for i in 0..text.len() {
+        let byte = text.byte(i)
+        if byte >= '0' && byte <= '9' {
+            return true
+        }
+    }
+    false
+}
+
+pub fn distill_heuristic_lessons(pairs: Vec<DistillPair>) -> str {
+    if pairs.len() == 0 {
+        return ""
+    }
+    let total = 0u64
+    let nums = 0u64
+    let openings: Vec<str> = []
+    for pair in pairs {
+        let content = pair.content.trim().clone()
+        total = total + content.len()
+        if distill_has_digit(content) {
+            nums = nums + 1
+        }
+        let opening = distill_opening(content)
+        if !opening.is_empty() && !openings.contains(opening) && openings.len() < 4 {
+            openings.push(opening)
+        }
+    }
+    let avg = total / pairs.len()
+    let lessons: Vec<str> = [
+        "- Winning outputs average ${avg} chars — is range me likho.",
+        "- ${nums}/${pairs.len()} winners me pakka number/name tha — pehli line me concrete detail.",
+        "- Openings jo baar-baar pass hue: ${std.text.join(openings, " | ")}",
+        "- Structure: hook (concrete detail) → 1-2 body thoughts → takeaway. One idea per sentence.",
+    ]
+    distill_truncate(std.text.join(lessons, "\n"), 2400)
+}
+
+pub fn distill_knowledge_block(lessons: str, tech_brief: str, max_chars: u64) -> str {
+    let clean_lessons = lessons.trim().clone()
+    let clean_brief = tech_brief.trim().clone()
+    let parts: Vec<str> = []
+    if !clean_lessons.is_empty() {
+        parts.push("[DISTILLED LESSONS — gate-pass winners ki techniques, follow karo]\n${distill_truncate(clean_lessons, 700)}")
+    }
+    if !clean_brief.is_empty() {
+        parts.push("[TECH BRIEF — aaj ki duniya, isi context me likho]\n${distill_truncate(clean_brief, 400)}")
+    }
+    distill_truncate(std.text.join(parts, "\n\n"), max_chars)
+}
+
+test "distill heuristic lessons are bounded and deterministic" {
+    let pairs: Vec<DistillPair> = [
+        DistillPair { work: "devto", content: "First hook. Body 123" },
+        DistillPair { work: "social", content: "First hook. Body" },
+    ]
+    let lessons = distill_heuristic_lessons(pairs)
+    assert lessons.contains("average")
+    assert lessons.contains("First hook")
+    assert distill_heuristic_lessons([]).is_empty()
+}
+
+test "distill knowledge block assembles lessons and brief" {
+    let block = distill_knowledge_block("lesson one", "brief two", 200)
+    assert block.contains("DISTILLED LESSONS")
+    assert block.contains("TECH BRIEF")
+    assert block.contains("lesson one")
+    assert block.contains("brief two")
+    assert distill_knowledge_block("", "", 200).is_empty()
+}
