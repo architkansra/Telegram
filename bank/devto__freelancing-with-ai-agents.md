@@ -1,64 +1,39 @@
 # Freelancing with AI agents
 
-# How I Built a Freelance Practice Around AI Agents (Without Burning Out)
+# Freelancing With AI Agents: My Client Workflow
 
-I started treating AI agents like subcontractors instead of magic wands, and that shift is what made freelancing with them sustainable. Before that, I was spending more time fixing outputs than I saved. Now I run a small practice where agents handle the repetitive 60% of each project, and I spend my hours on strategy, judgment, and client communication.
+I started using AI agents to handle repeatable freelance work because I kept quoting flat fees for projects that involved the same manual steps every time. An agent, in my setup, is software that receives a goal, breaks it into steps, and executes those steps using tools like a web browser, a spreadsheet, or an API. It does not just chat; it acts.
 
-Here is the exact setup I use, what I charge for it, and where it still breaks.
+Here is how I run it.
 
-## The Core Offer
+## The stack I use
 
-My clients do not buy "AI." They buy finished work faster. I package services as outcomes:
+I build agents with LangGraph because it gives me explicit control over loops and human approval points. For browser work I use Playwright. I connect triggers and data movement with n8n. Clients communicate through Slack and email, and I send invoices through Stripe.
 
-- **Content systems** — blog clusters, email sequences, and repurposed social posts delivered in one sprint
-- **Research briefs** — competitor, keyword, and audience summaries with citations
-- **Asset packs** — ad variants, landing page copy, and FAQ sets
+I do not hand clients a raw chatbot. I hand them a small service that runs on a schedule or on demand, with me as the reviewer before anything reaches the client.
 
-I charge per deliverable, not per hour. A typical content system runs $1,200–$2,500 depending on volume. That framing matters because clients compare the price to agency quotes, not to "using ChatGPT themselves."
+## How a project moves
 
-## The Agent Stack I Actually Use
+First, I scope the work on a discovery call. I separate tasks into two buckets: agent-led and human-led. Agent-led tasks are rules-based and repetitive, such as building prospect lists, scraping public directories, drafting status reports, or reconciling line items in a CSV. Human-led tasks include strategy, final copy approval, and anything that requires a signature or legal responsibility.
 
-I keep the stack boring on purpose. Fewer moving parts means fewer 2 a.m. failures.
+Next, I build the agent in a sandbox. I give it three tools maximum for the first version. More tools mean more failure modes. I run it against dummy data until it produces the correct output five times in a row.
 
-- **Claude** for long-form drafting, restructuring, and tone matching against brand voice docs
-- **ChatGPT with custom GPTs** for templated outputs like product descriptions and FAQ generation
-- **Perplexity** for source-backed research before any drafting happens
-- **Make (Integromat)** to move drafts between Notion, Google Docs, and Slack
-- **Notion** as the single source of truth for client briefs, prompts, and revision logs
+Then I add a human-in-the-loop step. The agent drafts the output, saves it to a shared folder, and pings me in Slack. I review it, edit if needed, and forward it to the client. The client never sees unvetted agent output.
 
-I do not use fully autonomous "do everything" agents for client work. I use scoped agents with one job and one output format. A content agent does not also schedule posts. A research agent does not write copy. Narrow agents are predictable.
+Finally, I document the handoff. I record a short video showing where the agent lives, what triggers it, and what to do if it stops. I charge a separate line item for that documentation.
 
-## My Workflow for Every Project
+## Pricing and numbers
 
-**Step 1: Brief lock (30 minutes)**
-I run a 15-question intake. Non-negotiable fields: audience, offer, tone reference, forbidden phrases, and success metric. If a client skips these, I pause. Vague briefs produce expensive revisions.
+I charge $800 to $2,500 to build a single agent workflow, depending on tool complexity. I add $150 to $400 per month for maintenance, which covers API cost monitoring, selector changes on websites the agent scrapes, and prompt tuning.
 
-**Step 2: Research agent pass (45–90 minutes)**
-I feed Perplexity a structured query set and save raw outputs to a Notion page. I read every source. Agents hallucinate citations more often than people expect, so I verify before anything enters a draft.
+One agent typically handles 60 to 80 percent of the repetitive labor in a project. Across three active clients, I spend about five hours per week reviewing agent outputs. The rest of my time goes to client calls and building new workflows.
 
-**Step 3: Draft agent pass (2–4 hours)**
-I use a prompt template that includes the brief, voice rules, and 3 real examples of the client's past work. The agent produces a full draft. I never ship this version.
+## The honest limitation
 
-**Step 4: Human pass (1–3 hours)**
-This is where the value is. I cut fluff, fix claims, reorder for narrative, and inject specifics only a human would know. I also add the "so what" — the insight that connects facts to the client's business.
+Agents fail silently. A website changes a class name, an API returns an unexpected field, or the agent gets stuck in a loop, and it will keep running until I check the logs. I once billed a client for a week of "completed" lead enrichment before realizing the agent had been writing "N/A" into every email column. Now I set a hard rule: if an agent runs unattended for more than twenty-four hours, I review the logs regardless of whether anything looked wrong.
 
-**Step 5: QA and delivery**
-I run a checklist: brand voice match, factual claims verified, no placeholder text, formatting consistent, word count in range. Then I deliver with a short Loom explaining choices. That Loom is the thing clients remember; it makes the work feel custom even when agents did the heavy lifting.
+## What I tell new clients
 
-## Pricing That Reflects the Hybrid Model
+I do not sell them on AI. I sell them on outcome and turnaround time. If the agent cuts a ten-hour task down to thirty minutes of review, the client pays for the result, not the hours saved. I also make it clear in the contract that I am responsible for final quality, not the software.
 
-I price on a simple formula: human hours × $120 + agent cost. If a project takes me 4 hours of real work and $8 of API tokens, I quote around $500. I am transparent with repeat clients that agents are involved, but I do not lead with "AI" in proposals. Clients pay for judgment, speed, and accountability, not for the tool.
-
-I also keep a maintenance retainer option at $400/month for clients who want a monthly content drop. That is predictable revenue and keeps the agent prompts tuned to their voice over time.
-
-## Where This Still Breaks
-
-One honest limitation: agents are excellent at plausible text and poor at true insight. If a client needs a point of view that challenges conventional wisdom, I have to write it myself. I have learned to flag those sections in the brief as "human-only" so I do not waste a prompt on them. Treating agent output as a first draft rather than a final draft is the discipline that keeps quality high.
-
-Another trade-off: the setup time for a new client is real. Building the prompt library, voice samples, and QA checklist takes 3–5 hours before the first deliverable. I only take on clients where the project scope justifies that investment, which means I turn down small one-off jobs now.
-
-## What I Would Tell Someone Starting
-
-Do not sell "AI freelancing." Sell outcomes at a speed and price human-only freelancers cannot match, while keeping the parts that require taste and accountability in your own hands. Start with one narrow service, one agent, and one client. Measure hours saved honestly. Expand only when the workflow is stable.
-
-If you want, I can share the exact intake questionnaire and QA checklist I use. They are the two artifacts that made the biggest difference in consistency.
+If you are freelancing, start with one boring task you have done at least three times for different clients. Turn that into an agent. Everything else follows from there.
