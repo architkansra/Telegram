@@ -1,36 +1,70 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Actually Use AI to Ship Code Faster (Without Lying to Myself About It)
 
-I have integrated an AI pair‑programming tool into my daily workflow and observed measurable gains in speed and code quality. The setup is straightforward and the results are repeatable.
+I have been writing code professionally for long enough to know that every new productivity tool arrives with a press release and leaves with a pile of abandoned config files. AI coding assistants were supposed to be the exception. For me, they mostly were — but only after I stopped using them the way demos suggested and started using them the way my actual workflow demanded.
 
-**Tools I use**  
-- **VS Code** with the **GitHub Copilot** extension (the same steps apply to Tabnine, Cursor, or Amazon CodeWhisperer).  
-- **GitHub Actions** for continuous integration, ensuring that every AI‑generated snippet passes the test suite before merging.
+This is not a list of features. It is the specific setup that took my average PR cycle from roughly two days to under six hours, and the one place where I deliberately keep AI out of the loop.
 
-**Concrete steps**  
+## The Setup That Actually Moved the Needle
 
-1. **Installation** – Add the extension from the marketplace, sign in with your account, and enable the “suggest as you type” option.  
-2. **Configuration** – Map a keyboard shortcut (e.g., `Alt+Enter`) to trigger a suggestion, and set the “max suggestions” to 3 to keep the feedback manageable.  
-3. **Prompting** – Write a short comment that describes the intent, for example:  
-   ```python
-   # calculate factorial recursively
-   ```  
-   The AI then proposes a function body that matches the comment.  
-4. **Review** – Accept the suggestion only after a quick visual check; the IDE highlights any syntax errors before acceptance.  
-5. **Verification** – Run the associated unit tests or a linter. In my experience, this step catches roughly 15 % of the bugs that the AI introduces.  
-6. **Iterate** – If the first suggestion is incomplete, refine the comment (e.g., add “handle edge case for n = 0”) and request another suggestion.
+I work primarily in TypeScript and Python, across a monorepo with around forty services. The tools I use daily:
 
-**Results I have measured**  
+- **Cursor** as my editor, with Claude 3.5 Sonnet as the default model for chat and inline edits
+- **GitHub Copilot** inline completions, switched to "less aggressive" suggestion mode
+- **Aider** in a terminal pane for multi-file refactors I do not want to drive by hand
+- **An internal prompt file** — a plain markdown document — that I prepend to every non-trivial chat session
 
-- **Time saved**: On average, I reduce the time spent on boilerplate code by about 25 %.  
-- **Lines of code**: Repetitive patterns such as getters/setters or error‑handling blocks shrink by roughly 30 % after AI assistance.  
-- **Bug rate**: Post‑merge defects dropped by approximately 15 % when the AI suggestions were paired with automated tests.
+The prompt file is the piece most people skip, and it is the piece that mattered most. It contains: my team's naming conventions, the three frameworks we use most, a rule that all functions must have explicit return types, and a short list of anti-patterns I have personally watched colleagues ship. Roughly 400 tokens. That is it. But every answer I get back is shaped by it, which means I spend far less time re-prompting.
 
-**Limitation and trade‑off**  
+## Where I Use AI, and What It Actually Does
 
-The primary trade‑off is the need for **manual verification**. While the AI can generate syntactically correct snippets, it occasionally proposes logic that is subtly incorrect or insecure. This means I must spend additional time reviewing each suggestion, which can offset the time saved in generation. Moreover, the service sends code snippets to an external server, raising privacy concerns for proprietary projects; I mitigate this by using the self‑hosted version of the model where available.
+**Boilerplate and scaffolding.** When I need a new endpoint, I do not write the route, the validator, the service layer, and the test stubs by hand anymore. I describe the contract in one paragraph and get back a draft in about ninety seconds. I then spend five to ten minutes editing. Net time: roughly fifteen minutes instead of forty-five.
 
-**Bottom line**  
+**Test generation.** This is the highest-leverage use. I paste a function and ask for tests that cover the branches I can see plus edge cases I probably missed. I review every assertion. About one in five tests it generates is wrong or tests implementation detail rather than behavior, so I delete those. The remaining four out of five save me real time, and they catch regressions I would not have written myself.
 
-When used deliberately — pairing concise comments with rigorous testing — AI tools can consistently accelerate development without sacrificing reliability. The key is to treat the AI’s output as a draft, not a final answer, and to allocate time for the inevitable review step. This balanced approach keeps productivity high while maintaining code integrity, making the workflow resilient regardless of when the article is read.
+**Debugging unfamiliar code.** When I drop into a service I have not touched in months, I ask the assistant to explain the data flow before I make changes. This replaces the fifteen minutes of grep-and-read I used to do. I still read the code myself afterward, but now I know where to look.
+
+**Refactoring with Aider.** Renaming a concept across twelve files used to be an afternoon. Now it is a chat session and a review. Aider writes the changes, runs the tests, and loops until green. I review the diff. Total time: twenty minutes instead of three hours.
+
+## The Numbers I Actually Track
+
+I keep a simple log in a spreadsheet. Columns: task type, estimated time without AI, actual time with AI, number of re-prompts, whether the final code needed significant rework.
+
+Over the last six months of logging:
+
+- Boilerplate tasks: average 3x faster
+- Test writing: average 2.5x faster
+- Debugging unfamiliar code: roughly 2x faster
+- Refactors: 4-6x faster depending on spread
+- Pure logic I already understand: no meaningful difference, sometimes slower
+
+That last line is important. When I already know exactly what I want to write, the assistant adds friction. Typing is not my bottleneck. Thinking is. AI helps when the work is mechanical and bounded. It does not help when the work is novel and ambiguous.
+
+## The One Place I Keep AI Out
+
+I do not use AI to write code I cannot review. If I cannot read the diff and confidently say whether it is correct, I write it myself. This sounds obvious, but it is easy to violate on a Friday afternoon when a PR is blocking a release.
+
+The reason is concrete: I have twice shipped subtle bugs in code that an assistant generated, that I approved because it looked plausible, and that passed tests because the tests were also generated by the same flawed reasoning. The assistant agreed with itself. That is the failure mode that matters, and it is invisible until production.
+
+My rule is simple: AI writes the first draft, I write the judgment. If I cannot provide the judgment, I do not accept the draft.
+
+## The Honest Trade-Off
+
+The cost is attention. Using these tools well requires more active review, not less. I read more diffs now than I did before AI, because there are more diffs and they are longer. Some days I feel like a reviewer more than a developer. That is a real shift in the job, and not everyone wants it.
+
+The second cost is skill atrophy in specific, narrow areas. My memory for framework APIs has gotten worse because I reach for the assistant instead of the docs. I am aware of this. I occasionally force myself to write a feature without assistance, specifically to keep the muscle active. It is uncomfortable and useful.
+
+## What I Would Tell Someone Starting Tomorrow
+
+Write the prompt file first. Spend thirty minutes capturing your conventions and anti-patterns. It will do more for output quality than any model upgrade.
+
+Keep the assistant in a separate pane from your main editor when learning a new codebase. Ask it questions; do not let it write changes yet. Build trust in its explanations before you trust its edits.
+
+Log your own time for two weeks. Not to justify anything to anyone, but to find out where AI actually helps you specifically. My numbers are mine. Yours will differ, and the only way to know is to measure.
+
+And decide in advance which categories of code you will not delegate. Write it down. The decision is much easier to make on a calm Tuesday than on a panicked Thursday.
+
+## Closing
+
+AI did not make me a better programmer. It made me a faster one, on the parts of the job that were never the interesting part. The interesting part — deciding what to build, understanding the user, knowing when a system is too complex — that part is unchanged, and no assistant I have tried has touched it. That is not a complaint. It is the actual boundary, and working within it is where the real productivity is.
