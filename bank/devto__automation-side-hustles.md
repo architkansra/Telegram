@@ -1,54 +1,53 @@
 # Automation side hustles
 
-# The Automation Side Hustle That Paid My Rent Before It Paid Me Respect
+# Selling Small Automations as a Side Hustle
 
-The first automation I ever sold broke in production within two hours. A client's lead-capture form kept firing duplicate Slack messages because I had wired the webhook to both the form trigger and a scheduled poll. I spent the evening on a call, fixed it, refunded nothing, and learned more in that one failure than in three months of tutorials.
+I sell small automations to local businesses and solo operators as a side hustle. The work is repetitive by design: I find a manual process someone hates, connect two or three tools they already pay for, and charge a build fee plus a small monthly maintenance rate. I do not build enterprise platforms. I build narrow workflows that save someone five hours a week.
 
-That mistake became the blueprint for a side hustle that now brings in a steady four-figure income. Here is exactly how it works, what I charge, and where it still hurts.
+## The automations I actually sell
 
-## The work nobody glamorizes
+Most of my revenue comes from three repeatable templates:
 
-Automation consulting sounds like building robots. In practice, I move data between tools that do not talk to each other natively. A real estate agency wants every new Zillow lead to land in their CRM, trigger a personalized email, and create a follow-up task assigned to the agent on duty. A landscaping company wants invoices from QuickBooks to sync with a Google Sheet the owner actually reads. A therapist wants intake forms to populate a Notion database and send a welcome packet.
+1. **Lead intake to CRM.** A website form submission lands in Google Sheets, creates a record in Airtable, posts a Slack alert to the owner, and sends a confirmation email. I charge $400 to build it and $60 per month to keep it running.
+2. **Invoice follow-up.** When a payment status in a spreadsheet changes to "unpaid" for more than seven days, the system drafts a reminder email and logs a task in Google Calendar. Build fee is $500; maintenance is $80 per month.
+3. **Social comment capture.** Comments from an Instagram business account are pulled into a Google Sheet daily, tagged by keyword, and the owner gets a weekly digest email. Build fee is $350; maintenance is $50 per month.
 
-None of this requires machine learning. It requires patience, a tolerance for ugly APIs, and the discipline to ask "what happens when this fails?" before shipping.
+I use Make.com for most of the logic because the visual scenario builder makes handover easier for non-technical clients. For steps Make cannot handle, I write small Python scripts and run them on a $5-per-month virtual private server. I keep Airtable and Google Sheets as the "database" layer because clients can edit them without breaking the automation.
 
-## The stack I actually use
+## How I find clients
 
-I keep a deliberately small toolkit so I am not learning new tools mid-project.
+I do not advertise on job boards. I look for businesses that are already using a stack I recognize—usually Google Workspace, Slack, and some kind of form or scheduling tool—and I send a short, specific message.
 
-- **n8n** (self-hosted on a $5/month VPS) for complex, multi-step workflows with branching logic. It is open source, so I can version workflows in Git and run them on my own server.
-- **Make.com** for clients who want a visual builder they can peek at later. Scenarios are easier to hand off than code.
-- **Zapier** only when a client already pays for it and refuses to migrate. I price Zapier work higher because task limits punish lazy design.
-- **Python with requests and httpx** for anything needing custom parsing, pagination, or retry logic. I package these as small FastAPI services or cron jobs.
-- **Airtable, Notion, Google Sheets** as the "database" layer clients already understand.
+My outreach template looks like this:
 
-I avoid building custom frontends. If a client needs a UI, I hand them a form builder and wire the backend.
+> Hi [Name],
+>
+> I noticed you’re using [Tool] for [process]. I built a small automation that moves [data] from [Tool A] to [Tool B] and sends a Slack alert when [trigger happens]. It takes about ten minutes to set up and saves roughly five hours a week.
+>
+> I can show you a 3-minute video of it running. If it looks useful, I can build a version for your account.
+>
+> Best,
+> [My name]
 
-## A real build, start to finish
+I attach a Loom video of the automation running in a sandbox account. The video matters more than the text because it proves the thing works before we talk about money.
 
-Last quarter, a property manager with 140 units wanted automated rent-reminder texts and a dashboard of delinquencies. Scope:
+## Pricing and scope
 
-1. Pull open invoices from their accounting tool via its REST API every morning.
-2. Filter for invoices 3, 7, and 14 days past due.
-3. Send templated SMS through Twilio, logging each send.
-4. Write a summary row to Airtable with tenant, amount, days late, and SMS status.
-5. Slack the manager a digest at 9 a.m.
+I separate the build fee from the maintenance fee. The build fee covers discovery, building, testing, and one handover call. The maintenance fee covers monitoring, fixing breaks when an API changes, and minor tweaks. I do not offer unlimited edits for the monthly rate. If a client wants a new branch added to the workflow, that is a new build fee.
 
-Build time: about 11 hours across two evenings. Most of that was mapping fields and testing edge cases like partial payments and tenants with multiple units. The actual code was under 200 lines of Python plus an n8n wrapper for retries.
+I usually cap myself at three active maintenance clients. Any more than that and the side hustle starts feeling like a second job.
 
-Price: $650 flat. Maintenance retainer: $75/month for monitoring and one revision cycle. The client values the retainer because when the accounting tool changed an endpoint, I caught it before they noticed.
+## The handover process
 
-## Pricing that survives pushback
+Once the automation is built, I record a five-minute Loom video walking the client through:
 
-My rates evolved through painful undercharging. Current structure:
+- Where the data lives
+- What triggers each step
+- How to pause or turn it off
+- Who to email if something breaks
 
-- **Simple, single-trigger automation** (form to email plus CRM): $150-$250.
-- **Multi-step workflow with error handling and logging**: $400-$900.
-- **Integration requiring custom API work or pagination**: $900-$2,500.
-- **Monthly maintenance**: $50-$300 depending on criticality and included revisions.
+I also give them a read-only link to the Make scenario so they can see the logic without changing it. After the handover call, I transfer ownership of the scenario to their account if they have one, or I keep it under mine and bill them monthly for access.
 
-I quote flat fees, never hourly, because clients fixate on hours. I always include a written scope with explicit out-of-scope examples. The phrase that saves me most often: "If the source system changes its data format, that is a new project, not a bug fix."
+## One honest limitation
 
-## Finding clients without cold outreach theater
-
-I do not scrape LinkedIn or send 50
+The trade-off is that cheap monthly maintenance turns me into on-call support. When a third-party service changes its authentication or a webhook URL breaks, the client expects it fixed quickly for $
