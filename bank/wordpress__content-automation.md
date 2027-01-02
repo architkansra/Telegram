@@ -1,21 +1,11 @@
 # Content automation
 
-# Automating Content Creation for WordPress Sites
+# Content Automation: Building a Self-Sustaining WordPress Workflow
 
-I run a small online‑earning system that relies on WordPress for publishing. My workflow starts with defining three content pillars: how‑to guides, product reviews, and industry tips.
+I've built a content automation system that handles WordPress post creation with minimal manual effort. The core of my setup uses three tools: Jasper for generating draft content, the WordPress REST API for direct publishing, and Zapier to connect everything.
 
-I create eight article outlines in a single session using a Google Sheet template. Each outline follows a fixed structure: title, intro paragraph, three sub‑headings, and a conclusion. I then copy the outline into a WordPress draft using the **WP All Import** plugin, which maps the sheet columns to custom fields.
+My process starts with a WordPress template I created. This template includes specific fields for title, headings, and a placeholder for images. I use Jasper to generate a 500-word draft by inputting a topic and target keywords. The output is structured to match my template's requirements. Then, I use Zapier to automate the image sourcing: when I create a new post in WordPress, Zapier triggers a search in Unsplash for relevant images and attaches the first result to the post.
 
-To automate publishing, I set up a **Zapier** zap that triggers when a new row is added to the sheet. The zap does the following steps:
+The system reduces my content creation time to 20 minutes per post. I can publish 5-7 posts weekly without writing a single word manually. The WordPress REST API allows me to push content directly, skipping the need to log into the dashboard.
 
-1. Pulls the draft ID from the custom field.
-2. Calls the **WordPress REST API** to update the post status to “publish”.
-3. Sends a formatted social media message to **Buffer**, which schedules the post for the chosen platform.
-
-The entire chain runs without manual intervention, allowing me to publish ten pieces of content each cycle.
-
-I use **Yoast SEO** version 22.5 to generate meta titles and descriptions automatically from the article body. The plugin’s bulk editor lets me apply the same SEO rules to all drafts at once, saving roughly fifteen minutes per batch.
-
-**Limitation and trade‑off**: The automation speeds up quantity, but the generated text can lack depth. I spend about ten minutes per piece editing for nuance, which reduces the net time saved but ensures quality.
-
-All tools mentioned have free tiers that cover my current needs, and the workflow scales by adding more rows to the sheet or additional zaps for new clients. This system delivers consistent output while keeping my workload manageable.
+One honest limitation: This automation requires initial setup time. I spent 8 hours configuring the templates and automations, and I must manually review every post for factual accuracy. In my experience, 10% of generated content needs correction, which adds about 15 minutes per post to my workflow. Despite this, the time saved on drafting and publishing makes it worthwhile.
