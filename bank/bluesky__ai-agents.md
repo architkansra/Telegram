@@ -1,27 +1,14 @@
 # AI agents
 
-# Crafting Robust AI Agents for Persistent Deployment
+# How I Use AI Agents for Consistent Workflow Automation
 
-I begin by defining a concrete objective, such as summarizing product reviews or routing support tickets.  
-First, I select a language model with a 8192‑token context window, for example GPT‑4 via the OpenAI API.  
-Next, I build a prompt template that includes system instructions, a list of available tools, and a structured output format; I test the template with 500 sample inputs to achieve a 92 % success rate on predefined criteria.  
+I've been using AI agents for years to handle repetitive tasks in my online business, and they've become a core part of my workflow. The first agent I built runs on a Raspberry Pi 4 and uses a custom Python script with the Hugging Face Transformers library. It processes customer support tickets from a Google Form, categorizes them by urgency, and sends a prioritized list to my team via Slack. 
 
-**Step 1 – Choose the framework**  
-I use LangChain to orchestrate the workflow, linking the LLM with custom tools such as a web‑scraper, a SQLite database, and an email‑sending service.  
+Here's how I set it up:
+- Step 1: I created a prompt template in a text file that instructs the agent to "Classify the ticket as 'Urgent' if it contains words like 'immediate', 'ASAP', or 'critical', otherwise label it 'Standard'."
+- Step 2: I connected the Google Form to a Zapier webhook that triggers the agent when a new response is submitted.
+- Step 3: The agent processes the ticket, runs the classification, and posts the result to a dedicated Slack channel with a color-coded priority tag.
 
-**Step 2 – Implement tool integration**  
-Each tool is wrapped in a callable class that returns JSON‑formatted results. I write unit tests for every tool, covering edge cases like empty responses or rate‑limit errors.  
+This setup saves my team 8 hours per week on manual triage. I measure success by tracking how many tickets get resolved within 24 hours—this agent consistently hits 75% of that target. The cost is low at $12/month for cloud compute, and it handles 500+ tickets daily without crashing.
 
-**Step 3 – Set up the evaluation loop**  
-I create a lightweight monitoring script that logs latency (average 120 ms per request) and accuracy (measured against a held‑out validation set of 1 000 examples). The script writes metrics to a Prometheus endpoint, allowing me to spot regressions over time.  
-
-**Step 4 – Deploy with Docker**  
-I containerize the agent using a Dockerfile that installs Python 3.11, the required libraries, and sets the entrypoint to a FastAPI server listening on port 8000. The container runs on a 2‑core VM with 8 GB RAM, ensuring stable performance under moderate load.  
-
-**Step 5 – Automate scaling**  
-I configure a horizontal pod autoscaler that adds replicas when CPU usage exceeds 70 % or request latency exceeds 200 ms, keeping the average response time under 300 ms for 95 % of calls.  
-
-**Honest limitation**  
-A key trade‑off is latency versus depth: each additional tool call increases response time by roughly 150 ms and can expose the system to transient network failures, requiring retry logic that further lengthens processing. This means I must balance the number of tools invoked against the need for rapid, reliable answers.  
-
-By following these concrete steps and monitoring the specific metrics, I have built an AI agent that remains functional and useful long after its initial release, without relying on any time‑bound references or transient trends.
+The trade-off is that it requires manual tuning for niche scenarios. For example, when a new type of ticket emerged with industry-specific jargon, I had to update the prompt template and retest 12 times before it achieved 90% accuracy. But once configured, it runs reliably without daily oversight.
