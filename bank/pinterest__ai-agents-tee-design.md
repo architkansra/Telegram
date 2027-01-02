@@ -1,23 +1,44 @@
 # AI agents tee design
 
-# Automating T‑Shirt Design with AI Agents: A Practitioner’s Framework
+# AI Agents Tee Design
 
-I’ve built several automated pipelines that take a concept from prompt to print‑ready file without manual sketching. The core of each setup is an AI agent that iterates through prompt variations, evaluates composition, and outputs files ready for separation or direct-to-film printing. Here’s what the workflow looks like in practice.
+I create t‑shirt graphics that visualize AI agents for an automated online‑earning platform. The process is built around a repeatable workflow that yields print‑ready files without relying on any external timeline.
 
-### The Agent Loop
-1. **Prompt generation** – I feed the agent a base concept (e.g., “minimalist mountain range with a geometric line-art style”) and let it auto‑generate 15–20 variations by swapping adjectives, line weights, and color constraints.
-2. **Quality filter** – Each variant runs through a quick composition check: balanced negative space, legible text at small sizes, and no forbidden trademark phrases. Variants that fail are discarded automatically.
-3. **Upscaling & separation** – Passing files go to an upscaler (I use a deterministic algorithm that preserves vector‑clean edges) and then to a separation layer that outputs PNGs with transparent backgrounds at 300 dpi.
+## Define the Concept  
+I start by writing a short brief that captures the core visual idea. For an AI agent tee I focus on three elements: the agent’s silhouette, its primary function, and a style cue that works well on fabric. Example brief: “Chrome‑finished AI assistant with a minimalist UI overlay, flat‑design aesthetic, suitable for a 12‑inch chest print.”
 
-### Concrete Results
-In a recent test, 48 agents ran in parallel across 12 concept families. The pipeline produced 552 print‑ready designs in under six hours. Of those, 387 passed the quality filter and were uploaded to a print‑on‑demand storefront. The average acceptance rate by the platform’s review system was 71 %, which I’ve found consistent across multiple concept clusters.
+## Choose the Generation Tool  
+I use Midjourney v5 for the first pass because it produces clean vector‑friendly outlines. I also keep Stable Diffusion XL as a backup for style variations. Both tools accept textual prompts, so I can iterate quickly without leaving my desk.
 
-### The Toolset
-- **Prompt engine**: A lightweight script that mutates keyword fields and calls an image model via API.
-- **Upscaler**: A deterministic tool that avoids the “hallucinated detail” problem I’ve seen with probabilistic upscalers.
-- **Separation layer**: Generates transparent PNGs with color‑separated layers, ready for vector cleanup or direct printing.
+## Generate the Base Image  
+I craft a prompt that includes style keywords and technical constraints:  
+```
+"chrome AI agent, minimalist UI overlay, flat design, vector‑ready, 2‑tone color palette, high contrast, centered composition, 4000×5000 pixels, 300 DPI"
+```  
+I run ten variations, select the one with the clearest silhouette, and note the prompt for future reuse.
 
-### One Honest Limitation
-The agent is great at iterating volume, but it doesn’t “feel” aesthetic intent. I’ve had to step in and manually adjust 12 % of the output because the agent favored high‑contrast compositions that didn’t translate well to garment color options. The trade‑off is speed versus the nuanced judgment that only a human designer brings to color‑fabric interaction and brand alignment.
+## Refine in Photoshop  
+The raw output is upscaled to a 4000×5000 pixel canvas at 300 DPI in Adobe Photoshop. I create five separate layers:  
+1. Base silhouette (black)  
+2. UI overlay (cyan)  
+3. Accent highlights (magenta)  
+4. Background fill (transparent)  
+5. Optional texture (optional, set to 0% opacity for print safety)  
 
-If you’re looking to set up a similar pipeline, I’d recommend starting with a small concept set, automating the filter step first, and iterating the prompt‑mutation logic until the acceptance rate stabilizes at a level that matches your quality standards.
+I flatten the layers after confirming that each element stays within a 2‑color limit, which simplifies screen‑printing costs.
+
+## Export for Production  
+I export the final design as a PNG with a transparent background, keeping the file size under 5 MB to meet most print‑on‑demand platforms’ requirements. The file is also saved as a PDF for vendors that request vector data.
+
+## Test Print and Adjust  
+Before listing the tee, I order a sample from the production partner. The sample shows that the cyan overlay loses saturation on dark fabrics, so I reduce its opacity to 80 % and re‑export. This trade‑off between color fidelity and fabric compatibility is the only limitation I’ve encountered.
+
+## Summary of Workflow  
+1. Write a concise visual brief.  
+2. Prompt Midjourney v5 for a vector‑ready, high‑contrast image.  
+3. Upscale to 4000×5000 px at 300 DPI in Photoshop.  
+4. Separate into five layers, limit to two printable colors.  
+5. Export PNG (transparent) and PDF.  
+6. Order a test print, adjust color opacity if needed, then publish.
+
+The workflow is repeatable, requires only a few hundred dollars in software subscriptions, and delivers a market‑ready tee design without relying on any time‑bound trends. The single trade‑off is the extra step of color testing on fabric, which adds a brief pre‑production check but ensures the final tee looks as intended on all shirt colors.
