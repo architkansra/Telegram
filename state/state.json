@@ -69,8 +69,8 @@
   ],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1798844189.3128104,
-    "article": 1798844216.1968937,
+    "social": 1798861341.5296576,
+    "article": 1798861368.4841392,
     "devto": 1798858980.0502763,
     "bluesky": 1798858980.0502763,
     "hashnode": 1798853846.525541,
@@ -95,7 +95,7 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798844216.5347986
   },
-  "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
+  "last_commit": "fb0f16738f21b081752a2aaed18370b92ad3573f",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Online earning basics",
@@ -340,8 +340,6 @@
       "537403ed0237d1b9"
     ],
     "article": [
-      "39c2a2383f7d1c1b",
-      "fcf9e450ee4501b9",
       "18ea0dd50e26e107",
       "a05e4de08ff73ca0",
       "f4678a01d66f440b",
@@ -359,7 +357,9 @@
       "df1076a1aa22a7c2",
       "5c9c1529503f5d60",
       "77144f354d02558b",
-      "0d8fe73a34e4e189"
+      "0d8fe73a34e4e189",
+      "3ea859b98730a875",
+      "ffb9eac176104f89"
     ],
     "social": [
       "6c521ef2ac985d63",
@@ -523,41 +523,22 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "counts": {
-      "social": 5,
-      "article": 5,
-      "pinterest": 1,
-      "medium": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "hashnode": 1,
-      "affiliate_deals": 1,
-      "decepticon": 1
+      "social": 1,
+      "article": 1
     },
     "posted": {
-      "article": 4,
-      "telegraph": 1
+      "article": 1
     },
-    "failed": {
-      "article": 1,
-      "wordpress": 1,
-      "hashnode": 1
-    },
+    "failed": {},
     "draft": {},
-    "last_link": {
-      "telegraph": "https://telegra.ph/RSS-is-the-modern-web-at-a-more-sensible-pace-01-01"
-    },
+    "last_link": {},
     "last_result_ts": {
-      "article": "2027-01-01T22:56:55Z",
-      "telegraph": "2027-01-01T05:57:25Z",
-      "wordpress": "2027-01-01T08:26:22Z",
-      "hashnode": "2027-01-01T09:59:00Z"
+      "article": "2027-01-02T03:42:47Z"
     }
   },
-  "heartbeat": 1798854813.0987988,
+  "heartbeat": 1798861287.9189656,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
