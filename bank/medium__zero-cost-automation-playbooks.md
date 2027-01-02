@@ -1,76 +1,80 @@
 # Zero-cost automation playbooks
 
-# Zero‑Cost Automation Playbooks
+# Zero-Cost Automation Playbooks I Actually Run on Free Tools
 
-I keep a notebook of low‑cost automation ideas that I have built over time. The goal is to eliminate manual steps without spending money on tools.
+I run four automations that cost me nothing in software fees. Together they save roughly five hours a week of copying, reminding, and filing. None of them are clever. They are boring, repeatable workflows built from free tiers and a little discipline.
 
-## Playbook 1: Spreadsheet‑driven triggers  
+The trade-off is brittleness. Free automations break when an API changes, a token expires, or a vendor quietly lowers a limit. I spend about one hour per month repairing them, and I would not use this stack for anything that must never fail.
 
-I use Google Sheets as a lightweight database. I add a “status” column and a “timestamp” column. An Apps Script attached to the sheet watches for changes in the “status” column (onEdit trigger). When a row changes to “ready,” the script sends an email via Gmail or posts to a Slack webhook.  
+## Playbook 1: Lead Intake Without a CRM Subscription
 
-Steps:  
-1. Open the sheet, click Extensions → Apps Script.  
-2. Paste the following snippet:  
+**Tools:** Google Forms, Google Sheets, Gmail, Trello free board, and one automation tool free tier.
 
-```javascript
-function onEdit(e) {
-  const range = e.range;
-  if (range.getColumn() === 3 && range.getValue() === "ready") {
-    const row = range.getRow();
-    const name = e.source.getActiveSheet().getRange(row, 1).getValue();
-    GmailApp.sendEmail("me@example.com", "Task ready", `${name} is ready at ${new Date()}`);
-  }
-}
-```  
+**What it does:** Captures a lead, records it, sends a reply, and creates a follow-up card.
 
-3. Save and click the clock icon to create a simple trigger (no extra cost).  
+**Steps:**
 
-Result: I see a notification within seconds, and the manual check is cut by about 90 %.  
+1. Create a Google Form with name, email, company, and need.
+2. Link responses to a Google Sheet.
+3. Add columns for `status`, `owner`, and `next action`.
+4. Trigger an automation when a new row appears.
+5. Send a templated Gmail reply with a calendar link.
+6. Create a Trello card in the `New Leads` list with the email as the card title.
+7. Set the card due date to three business days out.
 
-**Limitation**: The free Apps Script quota caps the number of executions per month; heavy usage may require batching or a paid plan.
+**Guardrail:** Keep the form to five fields or fewer. Long forms reduce completion, and automation cannot fix a form people abandon.
 
-## Playbook 2: Serverless functions with free tiers  
+## Playbook 2: Invoice Follow-Up That Does Not Nag Manually
 
-I deploy a tiny Python function on GitHub Actions, which runs nightly without any hosting fee. The function pulls data from a public API, processes it, and writes results to a Google Sheet.  
+**Tools:** Google Sheets, Gmail, and an automation tool that supports delays.
 
-Steps:  
-1. Create a new repository, add a `main.py` file with the processing logic.  
-2. Add a workflow file `.github/workflows/nightly.yml`:
+**What it does:** Sends one polite reminder after an invoice ages, then escalates.
 
-```yaml
-name: Nightly run
-on:
-  schedule:
-    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
-  jobs:
-    run:
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v3
-        - name: Set up Python
-          uses: actions/setup-python@v4
-          with:
-            python-version: '3.11'
-        - name: Install requirements
-          run: pip install requests gspread oauth2client
-        - name: Run script
-          env:
-            GSPREAD_CREDENTIALS: ${{ secrets.GSPREAD_CREDENTIALS }}
-          run: python main.py
-```
+**Sheet columns:**
+- Client
+- Invoice number
+- Amount
+- Sent date
+- Due date
+- Status
+- Last reminder date
 
-3. Store the Google service‑account JSON in repository secrets (free).  
+**Steps:**
 
-Cost: $0 (GitHub Actions free tier provides 2,000 minutes per month, more than enough for a single nightly job).  
+1. Add a row when an invoice is sent.
+2. Set status to `sent`.
+3. Wait seven days after the due date.
+4. If status is still `sent` or `partial`, send reminder email one.
+5. Update `last reminder date`.
+6. Wait another seven days.
+7. If still unpaid, send reminder email two and move status to `escalated`.
+8. Create a Trello card or task for a personal call.
 
-**Trade‑off**: The free tier limits the number of concurrent executions; if many functions are needed, they must be staggered or moved to a paid plan.
+**Guardrail:** Never automate a third reminder. After two, I call. Tone matters more than cadence, and a human voice prevents a client from feeling processed.
 
-## Playbook 3: No‑code workflow builders  
+## Playbook 3: Content Repurposing Queue
 
-I set up three applets in IFTTT (free plan) that each connect two services:  
+**Tools:** Notion free workspace, Google Docs, Gmail.
 
-1. **Email → Google Drive** – when an email with subject “PDF” arrives, the attachment is saved to a specific Drive folder.  
-2. **Twitter → Notion** – each new tweet triggers a page creation in a Notion database.  
-3. **SMS → Trello** – an incoming SMS with a keyword creates a card in a Trello list.  
+**What it does:** Turns one finished article into a checklist of smaller assets.
 
-Each applet uses the built‑in “every 15 minutes” check, which is sufficient for low‑volume personal tasks.
+I do not auto-post to social platforms. I auto-create the work order.
+
+**Steps:**
+
+1. When a Google Doc is moved to a `Published` folder, trigger an automation.
+2. Create a Notion page in the `Repurpose Queue`.
+3. Pre-fill the page with:
+   - Source link
+   - Three headline options
+   - Five short post angles
+   - One email newsletter angle
+   - One short video script outline
+4. Assign the page to me with a due date one week out.
+5. Send myself an email with the Notion link and the phrase `Repurpose before archiving`.
+
+**Guardrail:** The automation creates drafts, not published posts. Final wording stays human because audience trust is more valuable than posting speed.
+
+## Playbook 4: Folder Backup With Naming Rules
+
+**Tools:**
