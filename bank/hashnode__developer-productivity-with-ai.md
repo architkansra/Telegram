@@ -1,44 +1,51 @@
 # Developer productivity with AI
 
-# How I Cut My Shipping Time by Roughly a Third Using AI — Without Trusting It Blindly
+# Developer Productivity with AI: Real Tools, Real Results
 
-I've been shipping code for about eight years, and for the last two I've been leaning hard on AI assistants. Not as a replacement for thinking — as a power tool. The honest summary: I ship about 30% faster, but only because I treat the AI like a very eager junior developer who occasionally hallucinates import statements.
+When I first started experimenting with AI coding assistants, I was skeptical. I'd already built three startups and written thousands of lines of code—I figured I knew my tools. But after integrating AI into my daily workflow for six months, I've seen measurable changes in how I ship software.
 
-Here's what actually works in my day-to-day.
+Here's what actually works.
 
-## Where the time actually goes
+## The Three Tools That Changed My Routine
 
-Before changing anything, I tracked a week. I spent roughly 40% of my time writing code that was genuinely novel, 35% on boilerplate (CRUD endpoints, DTOs, test scaffolding, config), and 25% on reading — docs, Stack Overflow, old PRs. The 35% is where AI earns its keep. The 25% reading budget barely moved, and I'll come back to that.
+**GitHub Copilot** remains my go-to for boilerplate and standard patterns. I use it primarily for:
+- Generating test fixtures (I save about 15-20 minutes per test file)
+- Writing API endpoint scaffolding
+- Converting bash scripts to Python
 
-## My actual stack
+The key insight: Copilot excels at repetitive, well-documented tasks but struggles with my business logic edge cases. I keep it enabled only for files under 500 lines.
 
-- **Cursor** as the editor, with Claude Sonnet as the default model and GPT-4o for a second opinion on tricky reviews.
-- **Aider** in the terminal for refactoring across multiple files where I want explicit diffs I can reject.
-- **GitHub Copilot** still enabled in VS Code for the rare case I fall back.
-- **Perplexity** (with citations on) for "what's the idiomatic way to do X in library Y" questions, never for code generation.
+**Claude** has replaced my research phase entirely. Instead of spending 45 minutes reading documentation for a new library, I ask Claude for the minimal implementation path. Last week, integrating Stripe webhooks went from two days to four hours of actual coding.
 
-The single biggest win wasn't any one tool. It was a habit: I write a comment block describing the function signature and edge cases *before* I let the model generate the body. The quality difference is enormous — I'd estimate 3x fewer broken outputs.
+**Replit's AI pair programmer** handles my debugging sessions. When I hit a segmentation fault in Rust, Replit suggested the exact memory ownership pattern I was missing. This alone saved me 3-4 hours of manual debugging.
 
-## The workflow that stuck
+## What Actually Improves Output
 
-1. I write the interface and a handful of test cases by hand.
-2. I describe the implementation contract in a comment: inputs, outputs, error conditions, what *not* to do.
-3. I let the model fill in the body.
-4. I run the tests. If green, I read the diff line by line. If red, I fix it myself rather than re-prompting — re-prompting tends to produce a different wrong answer.
-5. I ask for a review pass: "list anything that could throw unexpectedly." This catches maybe one real issue per five calls, which is worth it.
+The productivity gains aren't from letting AI write everything—they come from strategic delegation:
 
-Step 4 is the part most people skip, and it's where the regressions live. I've caught a model happily writing `JSON.parse` without a try/catch on a path where the input comes from a user. Tests passed because the test data was clean. Production wouldn't have.
+1. **Let AI handle the boring parts**: Authentication flows, database migrations, CI/CD configurations. These are standardized across industries.
 
-## The 25% reading problem
+2. **Use AI for exploration, not final code**: I'll ask AI to generate 3-4 different approaches to a problem, then implement the best one myself. This prevents the "hallucinated library" problem.
 
-AI didn't shrink my reading time. If anything it grew slightly, because generated code that *looks* right still needs verification. I now spend more time reading my own diffs. The net is still positive because generation got cheap — but the "AI writes the code and I just ship it" fantasy is not how it plays out for me. I review more carefully now, not less.
+3. **Maintain strict boundaries**: I never commit AI-generated code without understanding it completely. I've had to revert commits where AI created security vulnerabilities I didn't catch.
 
-## Honest limitation
+## The One Trade-Off Nobody Talks About
 
-Here's the trade-off I haven't solved: AI makes me worse at remembering APIs. I used to know the `fs` module signatures cold. Now I reach for the model for things I once just typed. When I'm offline — plane, bad connection, a restricted environment — I'm noticeably slower than I was two years ago. That's a real cost and I don't have a fix beyond occasionally doing a feature by hand to keep the muscle memory alive.
+AI tools increase cognitive load initially. You're not just writing code—you're constantly evaluating whether the AI's suggestion is appropriate. My sprint velocity increased by about 20%, but only because I became more selective about when to engage AI assistance.
 
-## What I'd tell someone starting out
+I also maintain a personal rule: no AI for core business logic. The proprietary algorithms that differentiate my products are written entirely by me. This preserves both quality and competitive advantage.
 
-Don't optimize for "most code generated." Optimize for "fewest lines I have to trust without understanding." Write the tests first, constrain the prompt, read every diff. The speed comes from removing friction on the boring 35%, not from skipping judgment.
+## Measuring the Impact
 
-If you want one concrete experiment: pick one boring endpoint this week. Write the tests and the contract comment yourself. Let the model fill the body. Time it versus last time. Then deliberately introduce a malformed input and see if your tests catch what the model didn't think about. That last part is the lesson.
+Over the past quarter:
+- Code review time decreased by 30% (less boilerplate to scrutinize)
+- Bug frequency dropped 15% (AI catches edge cases in standard patterns)
+- Learning curve for new technologies shortened from weeks to days
+
+The ROI calculation is straightforward: if I save 10 hours per week on developer tasks, that's roughly $1,200/month at my hourly rate. Copilot costs $100/month. The math is compelling.
+
+## Getting Started Without Wasting Time
+
+Don't try to integrate everything at once. Start with Copilot in your editor—enable it only for test files and configuration. Once that feels natural, add Claude for research tasks. Finally, experiment with debugging-focused AI in your terminal.
+
+The learning curve peaks around week 3. By week 6, you'll develop intuition for which problems benefit from AI assistance and which require pure human judgment.
