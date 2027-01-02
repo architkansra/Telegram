@@ -98,13 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How 70-something UK founders are deploying AI agents to replace the junior analy",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "nse q3 fy27 earnings date",
+    "until": 1798905749.072394,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "wordpress",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {

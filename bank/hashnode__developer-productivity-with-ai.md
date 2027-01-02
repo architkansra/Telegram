@@ -1,85 +1,70 @@
 # Developer productivity with AI
 
-# How I Use AI to Save 10 Hours of Engineering Time Every Week
+# AI in My Daily Developer Workflow
 
-When developers talk about AI productivity, the conversation usually focuses on code autocomplete. Having an editor guess the next five tokens of a function is convenient, but shaving three seconds off writing a `for` loop does not move the needle on real project velocity.
+I keep a side panel open in my editor while I write code. It is not a replacement for thinking; it is a filter for the parts of programming that repeat. Over the last year I have moved from treating AI as a curiosity to treating it as a specific tool in a specific part of my workflow. Here is how I use it, what I measure, and where I stop.
 
-Real leverage comes from delegating the cognitive grunt work: generating boilerplate, reverse-engineering unfamiliar codebases, building comprehensive test suites, and translating data structures.
+## 1. Boilerplate and Scaffolding
 
-Over the past few years of integrating language models into my local development setup, I have tracked my output and refined my workflows. By shifting low-context, high-friction tasks to local and cloud-based models, I consistently save between 8 and 12 hours of engineering time each week. 
+When I start a new feature, I write the interface first. Then I ask the AI to generate the implementation skeleton based on that interface.
 
-Here is the exact framework, tooling setup, and operational trade-offs I rely on.
-
----
-
-## 1. Test Scaffolding for Legacy and Edge Cases
-
-Writing tests is essential, but manually typing out mock objects, assertions, and boundary-value tests for edge cases is time-consuming. This is where models deliver the highest return on investment.
-
-Instead of writing tests from scratch, I feed the model my source function alongside the existing testing conventions of the project, then ask it to target edge cases specifically.
-
-### The Workflow
-
-Take this simple rate-limiter utility written in TypeScript:
+Example: I define a TypeScript interface for a payment provider.
 
 ```typescript
-export interface TokenBucketOptions {
-  capacity: number;
-  refillRatePerSecond: number;
-}
-
-export class TokenBucket {
-  private tokens: number;
-  private lastRefill: number;
-
-  constructor(private options: TokenBucketOptions) {
-    this.tokens = options.capacity;
-    this.lastRefill = Date.now();
-  }
-
-  public allowRequest(tokensRequested: number = 1): boolean {
-    this.refill();
-    if (this.tokens >= tokensRequested) {
-      this.tokens -= tokensRequested;
-      return true;
-    }
-    return false;
-  }
-
-  private refill(): void {
-    const now = Date.now();
-    const elapsedSeconds = (now - this.lastRefill) / 1000;
-    const tokensToAdd = elapsedSeconds * this.options.refillRatePerSecond;
-
-    this.tokens = Math.min(this.options.capacity, this.tokens + tokensToAdd);
-    this.lastRefill = now;
-  }
+interface PaymentProvider {
+  initialize(config: ProviderConfig): Promise<void>;
+  charge(amount: number, currency: string): Promise<Transaction>;
+  refund(transactionId: string): Promise<boolean>;
 }
 ```
 
-Instead of asking a generic "write tests for this," I use a structured prompt:
+I paste that into the chat pane and ask for a Stripe implementation. The AI returns a class with method signatures, error handling, and environment variable checks. I review it line by line. What used to take me forty minutes of copying from documentation now takes about five minutes of review.
 
-```text
-Act as a senior QA engineer using Vitest.
-Analyze the provided TokenBucket class.
-Write a suite of unit tests covering:
-1. Normal token consumption.
-2. Exhaustion when requests exceed capacity.
-3. Fractional refill rates over mocked time intervals.
-4. Edge cases: requests for 0 tokens, requests for negative tokens, and sudden large bursts.
-Do not explain the code. Output only runnable TypeScript.
-```
+I do not accept the output blindly. I run the type checker immediately. If the AI invents a method name that does not exist in the SDK, I catch it before I write a single test.
 
-The model spits out 80 lines of runnable tests using `@sinonjs/fake-timers` or Vitest’s built-in timers. I spend two minutes verifying the assertions rather than twenty minutes writing boilerplate setup code.
+## 2. Explaining Legacy Code
 
----
+I work with codebases that contain functions written before I joined the team. Some of them are two hundred lines long with no comments and three nested conditionals.
 
-## 2. Deterministic Schema and Contract Translation
+Instead of stepping through the debugger for an hour, I copy the function into the chat and ask for a plain-language explanation of the control flow. The AI returns a bullet list:
 
-Converting data contracts across boundaries—like transforming a PostgreSQL schema into TypeScript interfaces, Zod validation schemas, or Go structs—is tedious and prone to typos.
+- Input validation happens at lines 12 through 18.
+- The loop at line 22 retries up to three times on network failure.
+- Line 35 mutates the original array instead of returning a copy.
 
-Instead of hunting for an obscure CLI tool or writing manual mappings, I pass the raw schema directly to a model inside my terminal.
+I verify each bullet against the source. If the AI misreads a variable name, I correct it in my notes. This process turns opaque code into a map I can annotate.
 
-### Example Transformation
+## 3. Generating Tests
 
-**Input (SQL):**
+I write tests for the happy path and one error case myself. Then I ask the AI to generate edge cases.
+
+For a function that calculates shipping cost based on weight and destination, I ask for:
+
+- Zero weight
+- Negative weight
+- Weight above the maximum limit
+- Unsupported country code
+- Concurrent requests with the same payload
+
+The AI produces a test file. I run it. Usually two or three of the generated tests fail because they assume behavior I did not specify. I fix those failures and keep the rest. My test suite grows faster, and I spend less time inventing edge cases from scratch.
+
+I measure this loosely: a feature that previously required two hours of test writing now takes about forty-five minutes, including review of AI-generated tests.
+
+## 4. Refactoring and Code Review
+
+Before I open a pull request, I paste the diff into the chat and ask for three things:
+
+1. Identify variables with unclear names.
+2. Suggest one extraction that reduces nesting.
+3. Flag any obvious security issues, such as hardcoded secrets or unsanitized database inputs.
+
+The AI often suggests extracting a long conditional into a named function. I apply the suggestion if it makes the code easier to read. I ignore suggestions that add abstraction for abstraction's sake.
+
+During actual code review, I use the same lens on teammates' code. AI does not review for me; it gives me a second pass before I ask a human to look.
+
+## 5. My Repeatable Steps
+
+When I sit down to work on a ticket, I follow this order:
+
+1. Write the interface or API contract first.
+2. Ask the AI for an implementation draft based on that
