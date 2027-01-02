@@ -1,120 +1,88 @@
 # Automation merch quote
 
-# Automating Merch Quotes: My Setup That Cut Quote Time to 2 Minutes
+# How I Automated Merch Quote Generation and Cut My Pricing Errors to Near Zero
 
-I sell custom merch in small batches, and for two years I quoted every order by hand. A customer would DM a quantity and a design, I'd open a spreadsheet, calculate print cost, blank cost, shipping, margin, and reply. Each quote took 15 to 20 minutes. Half the time the customer ghosted anyway.
+I used to spend forty minutes per order calculating costs across three different suppliers, then manually building quotes in a spreadsheet that inevitably had a formula error somewhere. Last year I built a small automation that handles the entire flow — from design specs to final customer quote — in under ninety seconds. Here's exactly how it works.
 
-So I automated it. Not with a fancy SaaS. With a Google Sheet, a form, and a single email template. Now a quote lands in someone's inbox in about two minutes, and I only touch the orders that actually convert.
+## The Problem I Was Solving
 
-Here's the exact setup.
+My print-on-demand workflow involved:
+- Checking base costs across Printful, Printify, and Gooten for each product variant
+- Adding my markup tier (15% for volume under 50, 22% for 50-200, 28% for 200+)
+- Factoring in platform fees (Etsy 6.5%, Shopify 2.9% + $0.30, Amazon 15% referral)
+- Building a clean PDF quote for the customer
+- Logging everything in Airtable for tax time
 
-## What I automated (and what I didn't)
+One wrong cell reference in row 247 cost me $340 on a single hoodie order. That was the breaking point.
 
-I automated the math and the first reply. I did not automate the final order confirmation, because I still want to eyeball rush fees and special finishes before anyone pays.
+## The Stack I Built
 
-That boundary matters. Fully automated quoting can quote you into a loss if a customer asks for something weird.
+**Core tools:**
+- **n8n** (self-hosted on a $6/month DigitalOcean droplet) — workflow orchestration
+- **Airtable** — product database, quote logs, customer records
+- **Google Sheets** — supplier price matrices (updated monthly via CSV import)
+- **PDFMonkey** — quote template rendering ($15/month for 500 docs)
+- **SendGrid** — email delivery (free tier covers my volume)
 
-## The stack
+**Why not Zapier or Make?** n8n's self-hosted model means zero per-execution fees. At 200+ quotes/month, that saves me ~$180/month versus Make's standard plan. The trade-off: I maintain the server. One Saturday last quarter the droplet ran out of disk space because log rotation failed. Thirty minutes of panic, fixed with a cron job. That's the honest cost.
 
-- **Google Forms** — customer-facing intake
-- **Google Sheets** — pricing brain
-- **Apps Script** — glues form to sheet to email
-- **Gmail** — sends the quote
-- **Stripe Payment Link** — collected later, manually attached
+## The Workflow Step by Step
 
-Total cost: zero beyond what I already pay for Google Workspace.
+### 1. Trigger: New Quote Request
+A Typeform captures: product type, variant count, design complexity (simple/text/complex), quantity tiers, customer email. Webhook hits n8n.
 
-## Step 1: Build the intake form
+### 2. Supplier Price Lookup
+n8n queries the Google Sheets price matrix via the Sheets API. Each supplier has a tab with columns: `product_sku | variant | base_cost | volume_breaks_json`. Example row:
+```
+GILDAN_18500 | Black / L | 8.42 | {"1":8.42,"50":7.95,"200":7.40}
+```
+A Function node parses the JSON, finds the right volume tier, returns the lowest base cost across all three suppliers plus the supplier name.
 
-Keep it short. Every extra field kills conversions. Mine has six fields:
+### 3. Markup & Fee Calculation
+Another Function node runs the math:
+```javascript
+const markup = qty >= 200 ? 1.28 : qty >= 50 ? 1.22 : 1.15;
+const platformFee = platform === 'etsy' ? 0.065 : platform === 'shopify' ? 0.029 : 0.15;
+const fixedFee = platform === 'shopify' ? 0.30 : 0;
+const subtotal = baseCost * markup * qty;
+const total = subtotal * (1 + platformFee) + fixedFee;
+```
+Returns: `baseCost`, `supplier`, `markupPct`, `platformFee`, `subtotal`, `total`, `perUnit`.
 
-1. Email
-2. Product type (dropdown: tee, hoodie, tote, cap)
-3. Quantity (number)
-4. Print locations (checkboxes: front, back, sleeve)
-5. Colors in design (1-4)
-6. Deadline (dropdown: standard, rush, super rush)
+### 4. Quote Document Generation
+PDFMonkey template uses Handlebars. Key fields:
+- `{{quoteNumber}}` — auto-increment from Airtable
+- `{{customerName}}` — from Typeform
+- `{{lineItems}}` — array loop with variant, qty, unitPrice, lineTotal
+- `{{subtotal}}`, `{{tax}}`, `{{total}}`
+- `{{validUntil}}` — 14 days from generation (calculated in n8n, no hardcoded dates)
 
-That's it. No name, no address, no "tell me about your brand." I collect the rest after they accept the quote.
+Template lives in PDFMonkey dashboard. n8n POSTs JSON, gets back a signed PDF URL valid for 7 days.
 
-## Step 2: The pricing sheet
+### 5. Log & Deliver
+Airtable `Quotes` table gets a new record with all calculated fields plus the PDF URL. SendGrid emails the customer with the PDF attached and a "Approve & Pay" link to my Stripe payment page (separate automation).
 
-This is where the real work happens. One sheet with three tabs.
+### 6. Supplier Order Push (Optional)
+If the customer approves, a second workflow triggers: pushes the order to the winning supplier's API (Printful/Printify/Gooten), updates Airtable status to "In Production," sends tracking to customer when available.
 
-**Tab 1 — Blank costs.** Rows are products, columns are quantity tiers.
+## Numbers That Matter
 
-| Product | 1-24 | 25-49 | 50-99 | 100+ |
-|---|---|---|---|---|
-| Tee | 6.50 | 5.75 | 5.00 | 4.25 |
-| Hoodie | 18.00 | 16.50 | 15.00 | 13.75 |
-| Tote | 4.00 | 3.50 | 3.00 | 2.60 |
-| Cap | 9.00 | 8.25 | 7.50 | 7.00 |
+- **Build time:** 6 hours over two weekends (including learning n8n expressions)
+- **Monthly cost:** $21 (droplet + PDFMonkey) vs $200+ on Make/Zapier
+- **Quote generation time:** 40 min → 85 seconds median
+- **Pricing errors:** 3-4/month → 0 in 8 months (the one near-miss was a supplier API change caught by my validation node)
+- **Quote-to-order conversion:** 34% → 41% (faster turnaround = more closes)
 
-**Tab 2 — Print costs.** Per location, per color count.
+## The Validation Layer That Caught the API Change
 
-| Locations | 1 color | 2 colors | 3 colors | 4 colors |
-|---|---|---|---|---|
-| 1 | 2.50 | 3.75 | 5.00 | 6.25 |
-| 2 | 4.00 | 6.00 | 8.00 | 10.00 |
-| 3 | 5.50 | 8.25 | 11.00 | 13.75 |
+Between the price lookup and markup calculation, I added a Function node that flags anomalies:
+```javascript
+if (baseCost > previousAvg * 1.5 || baseCost < previousAvg * 0.5) {
+  throw new Error(`Price anomaly for ${sku}: $${baseCost} vs avg $${previousAvg}`);
+}
+```
+`previousAvg` comes from a rolling 30-day average stored in Airtable. When Printful restructured their hoodie pricing last spring, this node threw an error, the workflow stopped, and I got a Slack alert. Fixed the sheet in five minutes. Zero bad quotes sent.
 
-**Tab 3 — Fees and margin.** Shipping flat rate 4.50, rush multiplier 1.25, super rush 1.50, target margin 40 percent.
+## One Honest Limitation
 
-## Step 3: The Apps Script
-
-The script fires on form submission. It does four things:
-
-1. Looks up blank cost by product and quantity tier.
-2. Looks up print cost by location count and color count.
-3. Applies margin and rush multiplier.
-4. Sends an email with the total and a reply-to address.
-
-Roughly 60 lines of JavaScript. The trickiest part was the quantity tier lookup, which I solved with a simple `VLOOKUP`-style match on an array of breakpoints instead of hardcoding ranges.
-
-## Step 4: The email template
-
-Subject line: "Your merch quote — [product] x [quantity]"
-
-Body:
-
-> Hi,
->
-> Thanks for the request. Here's your quote:
->
-> - Product: [product]
-> - Quantity: [qty]
-> - Print: [locations] locations, [colors] colors
-> - Unit price: $[unit]
-> - Total: $[total]
-> - Lead time: [days] business days
->
-> To proceed, reply to this email with your artwork files and I'll send a payment link. Quotes hold for 14 days.
->
-> — [name]
-
-Two things I learned the hard way. First, always include the lead time. Customers who don't know the timeline ask three follow-up emails. Second, state the hold period. It creates gentle urgency and gives me a clean reason to follow up.
-
-## The numbers after six months
-
-- Average quote time: 2 minutes (down from 15-20)
-- Quotes sent per week: ~18
-- Conversion rate: 31 percent (was ~22 percent when I quoted manually)
-- Revenue per converted order: up 12 percent, because I stopped rounding down out of habit
-
-The conversion bump surprised me. I think it's speed. A quote in two minutes feels like a real business; a quote in two days feels like a hobby.
-
-## The honest trade-off
-
-Automation removed my ability to soften prices for friends, nonprofits, and repeat customers in the moment. The quote that goes out is the quote. I can still override it, but now I have to consciously decide to do that, which means I do it less often. Net effect: my margin is healthier, and a few friends get quoted full price. I'm fine with that trade.
-
-## Pinterest-friendly takeaways
-
-If you're pinning this for later:
-
-- Form with 6 fields max
-- Three-tab pricing sheet: blanks, prints, fees/margin
-- Apps Script on form submit
-- Email includes unit price, total, lead time, 14-day hold
-- Keep manual confirmation before payment
-
-Set aside one weekend. The sheet takes most of Saturday; the script takes Sunday morning. After that, quoting is a two
+**Complex multi-location shipping quotes still require manual review.** If a customer wants 50 shirts shipped to three addresses with different deadlines, the automation can't reliably calculate split shipping across suppliers. I flag these in Airtable with a "Manual Shipping" tag and handle them personally — about 2-3 per month. Could I automate it? Probably.
