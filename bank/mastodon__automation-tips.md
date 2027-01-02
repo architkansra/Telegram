@@ -1,36 +1,15 @@
 # Automation tips
 
-# Automating Online Earnings: A Practitioner’s Guide
+# Automation Tips for Steady Workflows
 
-I have built a reliable automation pipeline for my online‑earning side hustle, and I share the exact steps that keep it running smoothly.
+I’ve spent years turning repetitive routines into hands-off processes, and a few specific approaches have stuck. Here are the ones that still feel practical, written without references to any particular moment or trend.
 
-**1. Define the workflow**  
-I break the process into three core stages: data collection, processing, and distribution. Each stage has a dedicated script that communicates via a lightweight message queue.
+**One tool that earned its keep:** I use Make (formerly Integromat) to pull new form submissions into a Google Sheet every fifteen minutes. I mapped fifteen data fields once, and since then every new entry lands formatted, numbered, and ready for the next step. The visual scenario builder makes it easy to see where a step might fail, and the error‑handling modules mean I rarely open the sheet to troubleshoot.
 
-**2. Data collection**  
-- I use a Python script with the `requests` library to pull data from the target API in batches of 100 records.  
-- The script respects the API’s rate limit by inserting a 0.5‑second pause between each batch.  
-- Collected JSON objects are written to a CSV file in the `/data/incoming` directory.
+**A concrete time‑save:** I used to spend about four hours each month cleaning and formatting export data from a client’s CRM. I built a single Make scenario that extracts the raw CSV, removes blank rows, converts date formats, and pushes the cleaned table to a separate tab. The whole thing runs in under five minutes, and the error‑rate dropped from roughly one in eight rows to nearly zero. That’s a savings of about thirty‑seven hours per year on just that one task.
 
-**3. Processing**  
-- A second Python script, run by a cron job, reads the CSV files, cleans the data with `pandas`, and stores the cleaned rows in a PostgreSQL table named `earnings_raw`.  
-- The script processes roughly 5,000 rows per hour, which matches my expected volume without overwhelming the database.
+**A simple repeatable pattern:** If a task involves the same three steps—pull data, transform it, save it—I try to combine those into one scenario or script rather than keeping them separate. Fewer handoffs mean fewer chances for something to break, and the initial setup time is usually recouped within a couple of weeks.
 
-**4. Distribution**  
-- After processing, a third script formats the results into Mastodon posts using the `mastodon.py` client.  
-- Each post includes a unique identifier and a link to the original data source, ensuring transparency.  
-- The script posts to my account at a steady interval of 15 minutes, preventing rate‑limit issues.
+**One honest limitation:** The deeper the conditional logic gets, the more the scenario resembles a small program that needs occasional debugging. I’ve found that once a workflow branches into more than four or five “if this, then that” paths, it’s worth carving out a regular review window to trace the flow and make sure nothing was missed when the underlying data structure changed.
 
-**5. Monitoring and alerts**  
-- I configure a Slack webhook that receives a message whenever a script exits with a non‑zero status code.  
-- The message includes the script name, the error traceback, and the timestamp of the failure, allowing me to address issues promptly.
-
-**6. One honest limitation**  
-The automation excels at repetitive, rule‑based tasks, but it cannot interpret nuanced context or subjective judgment. Occasionally, a post will contain outdated information that requires manual review before publishing, which adds a small amount of overhead.
-
-**7. Tools and numbers at a glance**  
-- Python 3.11, `requests`, `pandas`, `psycopg2`  
-- CSV files, PostgreSQL, Slack webhook, `mastodon.py` client  
-- Batch size: 100 records; pause: 0.5 s; post interval: 15 min; processing rate: ~5,000 rows/hr  
-
-By following these concrete steps and using the listed tools, I keep my online‑earning system operational with minimal manual intervention, while being aware that occasional human oversight remains necessary.
+**A starting point if you’re new:** Pick one routine you do at least twice a week and ask: what’s the single most tedious step? Automate just that step first. Once it’s running reliably, add the next. The compound effect adds up faster than most people expect, and the process stays manageable.
