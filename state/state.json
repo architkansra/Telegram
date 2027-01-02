@@ -234,10 +234,10 @@
     "ai-companies-face-backlash-over-mishandling-of-user-data-wsj": 1798874096.9274108
   },
   "warmup": {
-    "last_run": "2027-01-02 07:33",
-    "spent": 40,
+    "last_run": "2027-01-02 08:14",
+    "spent": 36,
     "queue_posts": 13,
-    "bank_posts": 21
+    "bank_posts": 11
   },
   "posting_pause": false,
   "initial_fill_done": true,
