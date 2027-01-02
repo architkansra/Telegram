@@ -228,10 +228,10 @@
     "zero-cost-automation-playbooks": 1798847468.211678
   },
   "warmup": {
-    "last_run": "2027-01-01 23:51",
-    "spent": 40,
-    "queue_posts": 13,
-    "bank_posts": 11
+    "last_run": "2027-01-02 00:18",
+    "spent": 8,
+    "queue_posts": 11,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
