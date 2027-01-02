@@ -1,72 +1,77 @@
 # Automation side hustles
 
-# I Turn Small, Boring Business Tasks Into a Side Hustle With Automation (Here's the Playbook)
+# Automation Side Hustles I Actually Run (And What Broke)
 
-Most people chase side hustles that require an audience. I don't have one. What I have is a folder of Zapier flows, a Make.com account, and a list of businesses drowning in copy-paste work.
+I started treating small business workflows as a product about four years ago. Not a SaaS, not an agency—just scripts and glue. I charge a flat build fee plus a monthly retainer for maintenance. Three active clients right now, two on pause, one that fired me. Here is the honest version of how this works.
 
-My whole model is simple: find a manual task that costs someone 5–10 hours a week, automate it, charge a flat build fee plus a small monthly retainer. No content creation, no personal brand, no waiting for algorithms to like me.
+## The Three That Pay
 
-Here's exactly how it works.
+**1. Lead routing for a regional HVAC company**
 
-## The tasks nobody wants to automate (but will pay for)
+They were losing leads because technicians texted the office manager instead of logging them. I built a Twilio number that forwards texts to a small Flask app. The app parses the message, checks the sender against a Google Sheet of existing customers, creates a row if new, and pings the dispatcher in Slack with a formatted summary.
 
-I don't touch anything flashy. The money is in the boring stuff:
+- Build time: about 14 hours
+- Stack: Python 3.11, Flask, Twilio, Google Sheets API, Slack webhooks
+- Price: $900 build, $85/month maintenance
+- Net result: their response time dropped from hours to minutes, and they stopped double-booking
 
-- A real estate agent manually copying new leads from a form into a CRM, then texting them. Two hours a day.
-- A bookkeeper downloading bank CSVs and reformatting them to match their accounting tool's import template. Four hours a week.
-- A small e-commerce store owner copying order details into a Google Sheet for their fulfillment partner. Every single morning.
+The tricky part was parsing free-form texts. Technicians write "Mrs. Chen 4pm thurs unit dead" and expect magic. I gave up on NLP and used a simple regex for phone numbers plus a fallback that just dumps raw text into a "needs review" column. That fallback column is what makes the system survivable.
 
-These are invisible tasks. The owner doesn't think of them as "automation problems." They think of them as "just how we do things." That's your opening.
+**2. Invoice chasing for a freelance bookkeeper**
 
-## How I find the first client
+She had 40+ small clients and was spending a Friday every month on reminders. I wrote a script that runs nightly via cron on a $5 DigitalOcean droplet. It reads her QuickBooks export, finds invoices past 14 days, and sends a templated email from a dedicated Gmail account with a payment link. After 30 days it escalates to a different template mentioning late fees.
 
-I skip cold email. It's a numbers game and I don't have the patience.
+- Build time: about 10 hours
+- Stack: Python, smtplib, cron, QuickBooks CSV export
+- Price: $600 build, $50/month
+- Net result: she recovered roughly $4,200 in the first quarter that would have slipped
 
-Instead, I look for businesses with a specific fingerprint: a one-to-three person operation, an active social media presence, and a website with a contact form that clearly isn't integrated with anything else. If the form goes to an inbox and someone replies by hand, that's a candidate.
+I deliberately did not use the QuickBooks API. OAuth tokens expiring at 2 AM on a Sunday is a failure mode I did not want to debug at midnight. CSV export is dumb and reliable.
 
-My outreach is one message, usually on LinkedIn or via the contact form itself:
+**3. Report generation for a small e-commerce brand**
 
-> "I noticed your contact form and your booking calendar don't seem to talk to each other. I build small automations that connect tools like that. If you'd like, I can record a 3-minute video showing what I'd automate and what it would save you. No charge for the video."
+They wanted a weekly inventory and margin report emailed to the owner every Monday. I wired up a Python script that pulls from Shopify's REST API, joins against a supplier cost sheet in Google Sheets, computes margins, renders a PDF with ReportLab, and emails it.
 
-That's it. The video is the pitch. I use Loom, show their actual form, walk through the proposed flow, and state a price. Roughly one in four of these gets a "let's do it."
+- Build time: about 18 hours
+- Stack: Python, Shopify API, Google Sheets API, ReportLab, SMTP
+- Price: $1,200 build, $120/month
+- Net result: owner stopped manually exporting spreadsheets on Sunday nights
 
-## The stack I actually use
+## The One That Fired Me
 
-I keep tools to a minimum so I'm not debugging six platforms at 11pm.
+A real estate agent wanted me to scrape Zillow listings in her zip code daily and alert her to price drops. I quoted $1,500. She agreed. I delivered. Within six weeks Zillow changed their markup and the scraper broke. I fixed it twice. The third time she decided I was unreliable and cancelled the retainer.
 
-- **Make.com** for anything with branching logic, multiple apps, or data transformation. Cheaper per operation than Zapier and the scenario builder is visual enough to share with clients.
-- **Zapier** when the client already has an account and wants something simple and stable. I charge a premium for Zapier work because their pricing is aggressive and the client owns the bill.
-- **n8n** (self-hosted) for clients with volume or privacy concerns. One client processes ~4,000 records a week; running that on Zapier would cost more than my retainer.
-- **Airtable** as the glue database when a client has no real CRM. I've built three "CRMs" this way for under $50/month total.
+She was not wrong. Scraping is a maintenance trap. I no longer take scraping work unless the client understands it breaks and pays hourly for fixes. That single lesson probably saved me hundreds of hours.
 
-I do not touch custom code unless Make can't handle it. When I must, it's a single Python script on a cheap VPS, triggered by a webhook. I learned that lesson after maintaining a Node app for a client who then couldn't find anyone else to touch it. Keep it maintainable by a stranger.
+## Pricing That Survives
 
-## Pricing that doesn't make me hate my life
+My rule of thumb: charge 3-4x what you think the build is worth, because the real work is not the build. The real work is the 11 PM text when something stops. I price retainers based on how annoying the failure mode is, not how many lines of code exist. The HVAC lead router is 200 lines and pays $85/month. The invoice script is 90 lines and pays $50/month. Both are fair because the cost of them breaking is high for the client and low effort for me to fix.
 
-I tried hourly. It punished me for being fast.
+## Stack Defaults
 
-Now I price by outcome:
+I default to boring tools:
 
-- **Build fee:** $300–$900 depending on number of apps and complexity. A two-app "form to CRM plus auto-reply email" is the $300 end. Multi-branch approval flows with error handling land near $900.
-- **Monthly retainer:** $40–$120 for monitoring, small tweaks, and handling the inevitable moment a third-party API changes and breaks something. (This always happens. Plan for it.)
-- **One revision round** included in the build fee. Anything beyond that is a change request at $75/hour.
+- Python with requests, pandas, smtplib
+- Google Sheets as the database for anything under ~10k rows
+- Cron plus a $5 droplet for scheduling, not Zapier, because Zapier's pricing scales badly and clients hate recurring SaaS fees they do not understand
+- Flask only when I need a webhook endpoint
+- Playwright instead of BeautifulSoup when I actually have to click things
 
-The retainer is where the real business is. A client paying $80/month for two years is worth more than a $900 build, and I only have to answer the occasional "can we add this field?" email.
+I avoid AWS Lambda for client work. Cold starts and IAM policies turn a 2-hour job into a 2-day job, and explaining it to a non-technical client is impossible.
 
-## The build process I repeat every time
+## The Honest Limitation
 
-1. **Map the process on paper first.** Before touching any tool, I write out every step, every decision point, every failure mode. I ask the client to walk me through it twice, on a call, while screen-sharing. The second walkthrough always reveals something the first didn't.
-2. **Build the happy path only.** Get data flowing end to end. Don't add error handling yet.
-3. **Add the unhappy paths.** What if the email is blank? What if the API times out? What if someone submits twice? This is 40% of the work and where most automations die in production.
-4. **Run it in parallel for a week.** The client keeps doing the manual process while the automation runs alongside. Compare outputs. Fix discrepancies.
-5. **Cutover with a rollback plan.** I keep the manual process documented for 30 days in case we need to revert.
+Maintenance is the unglamorous half. APIs change, passwords expire, Gmail blocks senders, Google Sheets rate-limits, Shopify deprecates endpoints. Roughly 30% of my monthly hours go to fixing things that were not my fault. If you bill only for builds, this side hustle becomes a part-time job you hate. The retainer is not optional; it is the actual business model.
 
-## One honest limitation
+## Getting The First Client
 
-Automations rot. APIs change, fields get renamed, services shut down, and the client's business processes drift. An automation I built 18 months ago for a client broke three times last year — twice because the client changed their form fields without telling me, once because a vendor deprecated an endpoint with two weeks' notice.
+I did not cold pitch. I asked three friends who run small businesses what task they dreaded. Two gave me the same answer: chasing invoices and moving data between spreadsheets. I built the invoice chaser for one of them for free, recorded a 90-second Loom showing before and after, and she referred me to her bookkeeper friend. That referral became the $600 build plus retainer. The portfolio was one working script and one video.
 
-This is why the retainer matters, and it's also why I cap how many active clients I take. At around 12 active retainers, I'm spending a real chunk of my week on maintenance rather than new builds. I've stopped taking on new clients twice now to catch up on technical debt across existing flows. If you want this to stay a side hustle and not become a full-time support job, you have to be willing to say no.
+## What I Would Tell Myself Earlier
 
-## The numbers, honestly
+- Write a README for every client project. Future you will not remember why a regex has a special case for "LLC".
+- Put all credentials in a password manager, never in code. Rotate them on a schedule even if nothing breaks.
+- Charge for a kickoff call. Free calls attract people who want free advice.
+- Say no to scraping unless the client signs a maintenance agreement at hourly rates.
 
-After about 18 months of doing this part-time (evenings and one weekend morning), I have 11 active retainers averaging $70/month, plus roughly two new builds per month.
+If you already know Python and can tolerate other people's messy data, this is one of the most honest side hustles I have found. The ceiling is low compared to products, but the floor is high: one or two retainers cover a meaningful chunk of rent, and the work is genuinely useful to the people paying.
