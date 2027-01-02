@@ -1,75 +1,62 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Systems I Run for $0/Month
+# Zero-Cost Automation
 
-I run my entire solo operation on free tiers. Not because I'm cheap—because most paid automation tools are just wrappers around APIs that have generous free limits, and the real cost is the afternoon you spend wiring them together. This is the exact stack and the four automations I use, with the numbers that matter.
+I have built a system that moves data, triggers actions, and syncs services without spending a single cent. The following blueprint details the tools, steps, and trade‑offs I use to keep everything running on a zero‑cost basis.
 
-## What "zero-cost" actually means
+## Identify the repetitive tasks  
+I look for any manual step that occurs more than once a day, such as:
 
-It doesn't mean zero effort. It means zero recurring subscription. Every tool below has a free tier with a hard limit (API calls, executions, or rows). My automations stay under those limits by design, and I revisit them when I grow past a threshold. The trade-off is maintenance: free tiers change, and I check them quarterly.
+- Pulling new RSS feed items and storing them in a spreadsheet.  
+- Sending a notification when a new file lands in a cloud folder.  
+- Syncing form responses from a web page to a Google Sheet.  
 
-## The free stack
+These tasks repeat often enough to justify automation.
 
-- **n8n (self-hosted)** — runs on a free Oracle Cloud VM (Always Free tier: 1 OCPU, 1GB RAM). Unlimited executions, no per-task billing.
-- **Google Sheets** — database for small datasets (< 5,000 rows).
-- **Gmail + Google Apps Script** — email triggers and parsing.
-- **Buffer free plan** — 3 social channels, 10 scheduled posts per channel.
-- **Telegram Bot API** — free, unlimited messages to yourself.
-- **Make.com free tier** — 1,000 ops/month as a backup for quick wins.
-- **GitHub Actions** — 2,000 minutes/month on private repos.
+## Choose open‑source orchestration tools  
+I run **n8n** on a small virtual private server (VPS) that costs nothing because the provider offers a free tier. n8n’s visual workflow editor lets me connect nodes without writing code. Alternative tools I have tried include **Node‑RED** and **Apache Airflow**, both of which are also free to run.
 
-Total monthly cost: $0. The Oracle VM is the only piece that requires a credit card on file (for verification), but it bills $0.
+## Leverage free cloud services for triggers  
+- **GitHub Actions**: I enable the free tier for continuous integration pipelines. Each workflow run consumes a set amount of compute time, and I stay well below the 2,000‑minute monthly limit.  
+- **IFTTT**: The free plan allows unlimited applets that react to webhooks, email, or RSS updates.  
 
-## Automation 1: Email triage and auto-drafts
+## Write lightweight scripts in Python  
+I use **Python 3.11** with the **requests** library to call APIs. A typical script:
 
-**Problem:** ~40 emails/day, half need a one-line reply.
+```python
+import requests
+import json
 
-**Flow:** Gmail label "needs-reply" → Apps Script (runs every 15 min via trigger) → extracts sender, subject, snippet → POSTs to n8n webhook → n8n calls OpenAI API (paid per token, ~$0.02/day, technically not zero—I eat this cost; replace with local Ollama if you want true zero) → draft reply lands in Gmail Drafts → Telegram ping with link.
+def fetch_data():
+    resp = requests.get('https://api.example.com/items')
+    resp.raise_for_status()
+    return resp.json()
 
-**Time saved:** ~45 min/day. I still review every draft; nothing sends automatically.
+def save_to_sheet(data):
+    # Use a simple POST to a Google Apps Script web app
+    webhook_url = 'https://script.google.com/macros/s/…/exec'
+    requests.post(webhook_url, json=data)
 
-**Limit to respect:** Gmail API quota is 250 quota units/user/second. Polling every 15 min with label filtering stays well under.
+if __name__ == '__main__':
+    data = fetch_data()
+    save_to_sheet(data)
+```
 
-## Automation 2: Cross-posting one piece of content
+The script runs under **cron** on the same VPS that hosts n8n, executing a cycle every hour.
 
-**Problem:** Writing a post once and manually reformatting for 3 platforms.
+## Secure credentials  
+I store API keys and tokens in **GitHub Secrets** for Actions and in environment variables for the VPS. This avoids hard‑coding secrets in scripts and keeps them out of version control.
 
-**Flow:** I write in Notion (free). On status change to "Published", a Notion webhook → n8n → reformats per platform (LinkedIn: longer, 3 hashtags; X: 280 chars + thread splitter; Mastodon: full text) → Buffer API → scheduled slots.
+## Example workflow  
+1. An RSS feed updates with new articles.  
+2. n8n’s “RSS” node detects the new items and triggers a “Webhook” node.  
+3. The webhook calls the Python script above, which fetches article details and posts them to a Google Sheet via a webhook.  
+4. GitHub Actions runs a nightly job that checks the sheet for missing fields and sends an email alert if any are found.  
 
-**Time saved:** ~30 min/post. I publish 2–3x/week.
+Each cycle processes roughly **200 items**, resulting in about **1,000 API calls**.
 
-**Limit:** Buffer free = 10 queued posts per channel. I cap at 8 to leave headroom.
+## Honest limitation / trade‑off  
+The free tier of GitHub Actions caps total execution time at **2,000 minutes per month**. Complex pipelines that run many minutes per run can quickly approach this limit, forcing me to split workflows or accept slower processing. This is the primary trade‑off: simplicity and zero cost versus a hard ceiling on compute time.
 
-## Automation 3: Invoice and expense capture
-
-**Problem:** Receipts scattered across email and WhatsApp.
-
-**Flow:** Forward receipt email to a dedicated address → Apps Script parses amount, vendor, date via regex → appends row to Google Sheet → if amount > $50, Telegram alert. Monthly: a second script sums by category and writes a summary tab.
-
-**Time saved:** ~2 hours/month at tax time.
-
-**Limit:** Apps Script execution limit is 6 min/run. My parsing runs in ~4 seconds.
-
-## Automation 4: Content repurposing pipeline
-
-**Problem:** One long-form post should become 5 short assets.
-
-**Flow:** Paste URL into a Telegram command → n8n fetches the page → LLM splits into 5 angles → generates: 1 carousel outline, 2 short posts, 1 quote graphic text, 1 email newsletter snippet → drops all into a Google Sheet row → I review and schedule.
-
-**Time saved:** ~1.5 hours per long post.
-
-## The honest trade-off
-
-The maintenance tax is real. In one quarter I had: Oracle VM reboot after a kernel update (30 min to restore), Buffer API change breaking my scheduling (1 hour to fix), and Google Sheets API quota hit during a bulk import (had to add exponential backoff). That's ~3 hours of unplanned work.
-
-Paid tools like Zapier absorb that for you. If your time is worth >$30/hour and you run more than 5 automations, the math flips. I stay on free tiers because my automations are stable and I enjoy the tinkering—but I'd never recommend this to a client who needs reliability guarantees.
-
-## Getting started in one afternoon
-
-1. Spin up the Oracle Cloud free VM (budget 45 min for account verification).
-2. Install n8n via Docker: `docker run -d --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n`
-3. Pick ONE automation. I suggest email triage—it has the clearest before/after.
-4. Build it end-to-end before adding the next. Debugging 4 half-built flows is worse than 1 finished one.
-5. Set a monthly calendar reminder to check API status pages for your stack.
-
-Start small. The goal isn't a fancy dashboard; it's getting one hour back, permanently.
+## Summary  
+By combining a self‑hosted n8n instance, free cloud trigger services, lightweight Python scripts, and secure secret management, I achieve full automation without any monetary outlay. The only constraint is the compute‑time quota of the free cloud service, which I manage by keeping workflows lightweight and modular. This approach remains effective regardless of when the article is read.
