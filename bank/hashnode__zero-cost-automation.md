@@ -1,47 +1,27 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My Setup for Running Workflows Without Paid Tools
+# Zero-Cost Automation: Doing More Without Paying for Software
 
-I built my first zero-cost automation because I refused to pay a monthly fee just to move data between two apps. The workflow took one afternoon to assemble, and it now runs without me touching it.
+I first realized how much time I was losing to repetitive clicks about five years ago, when a simple data-entry task between a web form and a spreadsheet chewed up nearly six hours a week. I didn’t want to pay for another subscription, and I didn’t want to learn a full programming language just to move a few rows of data. What followed was a period of trial, error, and eventually, a handful of free tools that quietly reclaimed those hours without costing a cent.
 
-Here is the stack I use, the exact workflow I run, and the trade-off I accept to keep it free.
+Below is the exact workflow I use, the tools that made it possible, and the one honest trade-off I’ve learned to live with.
 
-## The tools I rely on
+### Start With the Repetitive Core
+Every automation I’ve built began by identifying the exact sequence of clicks or keystrokes I performed at least once a day. I wrote them down as if instructing someone else: “Open the tab, copy the cell, switch to the form, paste, submit.” This list became my blueprint.
 
-I only use tools with a genuine free tier or an open-source license I can self-host. My current stack is:
+### Tools That Stay Free
+- **Keyboard macros:** On Linux, I use `xmacro`; on Windows, PowerToys Run’s macro feature; on macOS, `Automator` with the “Quick Action” workflow. These record and replay keystrokes and mouse clicks with no installation cost and no recurring fee.
+- **Browser extensions:** I keep a lightweight extension (open-source, no “pro” upgrade prompt) that lets me run a JavaScript snippet on specific pages. It can fill forms, toggle settings, or scrape a table into CSV format.
+- **Spreadsheet scripts:** Google Sheets’ built-in Script Editor lets me write simple Apps Script functions. The free tier has generous quotas, and the code runs entirely on Google’s infrastructure. I once wrote a script that pulled a weekly report, formatted it, and emailed it to myself—all triggered by a single cell change.
 
-- **n8n** (self-hosted): A visual workflow builder. Running it on an old laptop or a Raspberry Pi means no seat fees and no cloud subscription.
-- **GitHub Actions**: Scheduled jobs that execute scripts on a timer. The free tier covers more than enough minutes for personal automation.
-- **Google Apps Script**: Free execution time inside a Google account. Useful for triggers tied to Sheets, Forms, and Gmail.
-- **Telegram Bot API**: Free to send and receive messages. I use it for alerts instead of paying for SMS or push notification services.
+### The Step-by-Step I Actually Use
+1. **Map the task.** Write the exact steps on paper or a text file. Keep it to under ten actions.
+2. **Choose the lowest-friction tool.** If it’s purely clicks, start with a macro. If it involves data, start with a spreadsheet script.
+3. **Record once, run often.** Record the macro or write the script once. Then, assign it to a keyboard shortcut (Ctrl+Alt+M on my setup, for example).
+4. **Test on a copy.** Never run an automation on live data the first time. Duplicate the spreadsheet or use a test account.
+5. **Monitor the first week.** I check the logs or the output once a day to catch any UI changes on the target site or sheet.
 
-## One workflow I actually run
+### One Honest Limitation
+The trade-off is maintenance. Free tools often depend on third-party interfaces—a button moves on a website, a menu label changes, or a script quota resets. When that happens, the automation breaks and requires a quick fix. I’ve learned to treat each macro or script as a “set it and forget it until it doesn’t” arrangement, and I budget about thirty minutes every couple of months to review and update the smallest details.
 
-I capture leads from a website form, log them, and notify myself without opening the form dashboard.
-
-**Step 1: Connect the form to a sheet**  
-A Google Form writes every submission into a linked Google Sheet. The sheet has columns for timestamp, name, email, and message.
-
-**Step 2: Trigger on new row**  
-I wrote a Google Apps Script bound to that sheet. It uses an installable trigger that fires `onFormSubmit`. The script grabs the latest row and packages it as a JSON payload.
-
-**Step 3: Send a Telegram alert**  
-The script sends a POST request to my Telegram bot with the submission details. My phone buzzes, and I can decide whether to reply immediately or later.
-
-**Step 4: Draft the follow-up email**  
-The same script creates a Gmail draft using a template. It inserts the lead's name and email, then leaves the draft in my Gmail Drafts folder. I review drafts once a day instead of watching the form in real time.
-
-## Numbers behind the setup
-
-- Setup time: roughly 90 minutes the first time, including bot creation and script debugging.
-- Monthly executions: about 400 across all my free-tier automations.
-- Direct cost: $0.
-- Time saved: approximately 4 hours per week of manual checking and copying.
-
-## The honest limitation
-
-Free tiers have rate limits and no guaranteed uptime. If my self-hosted n8n instance goes down or my GitHub Actions minutes run out, the workflow stops until I fix it. There is no support ticket to open. I trade convenience and reliability for the absence of a monthly bill.
-
-## How to start without spending money
-
-Pick one repetitive task you do manually at least once a week. Map the inputs and outputs. Choose a free tool that connects those two points. Build the smallest possible version first, test it with dummy data, and only then connect it to live traffic. Automation does not have to be complex to be useful, and it does not have to cost anything to start.
+If you’re facing a repetitive task and want to avoid another monthly charge, start by mapping just the first five steps. You’d be surprised how often a simple macro or a one-line script does the heavy lifting without costing anything beyond the time you invest upfront.
