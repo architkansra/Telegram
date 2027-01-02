@@ -1,9 +1,17 @@
 # AI agents tee design
 
-# Designing AI Agent T-Shirts That Sell Themselves
+## AI Agents Tee Design
 
-I design t-shirts for an automated online-earning system that sells AI agent-themed apparel. My process starts with a 5-minute brainstorm session where I list three core themes: "AI ethics," "data privacy," and "the joy of debugging." I avoid generic phrases and focus on specific, relatable concepts that resonate with developers.
+I start by defining the theme and target audience, then I use a prompt library that contains over 300 keyword combinations. For each concept I run the Midjourney API, which returns four variations in under two minutes per batch. I select the strongest image and open it in Photoshop, where I adjust contrast, saturation, and add a vector overlay using Illustrator. The final canvas is set to 3000 × 3000 pixels at 300 dpi, which ensures crisp printing on both standard and premium fabrics.
 
-For generation, I use MidJourney v6 with a 1:1 aspect ratio. My prompt template is: "minimalist [theme] illustration, flat design, 2 colors, no text, centered on white background." This yields four variations in 45 seconds. I select the strongest variation and import it into Adobe Illustrator at 300 DPI. I spend 15 minutes adjusting vector paths to ensure crisp edges for 1080x1080 pixel printing. I test the design on Placeit mockups for black and white shirts, noting that the blue (#007BFF) shifts to gray on dark fabric.
+My workflow is broken into three concrete steps:
 
-The trade-off is manual color calibration. I save 2 hours weekly on generation but spend 10 minutes per design adjusting hex codes for fabric dye variations. This ensures the teal (#008080) stays vibrant on navy shirts without compromising the AI agent's clean lines.
+1. **Prompt creation** – I write a one‑sentence description, then I feed it to the AI with modifiers such as “minimalist”, “vibrant colors”, and “flat design”. I keep a spreadsheet that logs the exact prompt text, the number of variations generated, and the rating I give each result on a scale of 1 to 5.
+
+2. **Iterative refinement** – I choose the top‑rated variation and run a second‑level prompt that adds specific elements (e.g., “add a stylized mountain silhouette”). This step typically produces 6 to 8 new options, each of which I evaluate in the same spreadsheet. On average I generate 12 viable designs per theme.
+
+3. **Final polishing** – I import the chosen raster image into Photoshop, convert it to a smart object, and apply layer masks to isolate the central graphic. I then export two versions: a PNG for digital mockups and a high‑resolution TIFF for print‑on‑demand services. The TIFF file is compressed to 15 MB to stay within the upload limits of most POD platforms.
+
+Throughout the process I track key metrics in a Google Sheet: number of prompts per day (average 8), average time per design (about 25 minutes), and conversion rate of designs that receive a purchase click (roughly 4 %). These numbers help me gauge efficiency and guide adjustments to prompt wording or tool settings.
+
+The main trade‑off I accept is that AI‑generated graphics can feel generic; they often lack the subtle quirks that hand‑drawn illustrations provide. To counter this, I always add a manual tweak — such as hand‑drawn line work or custom typography — that injects a unique touch while keeping the overall speed of the AI workflow.
