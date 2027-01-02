@@ -1,62 +1,105 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# How I Use AI Agents to Design T-Shirts (and What Actually Works)
 
-I've been building a workflow with AI agents for t-shirt design for over a year now, and I want to walk you through exactly how it works — the tools, the prompts, the bottlenecks, and the one thing that still trips me up every single time.
+I've been building a tee design workflow around AI agents for over a year now, and I want to walk you through exactly how it works — the tools, the prompts, the bottlenecks, and the one thing that still breaks every single time I try to automate it.
 
-## The Core Setup
+## The Setup That Matters
 
-I run three agents in sequence. Each one has a specific job, and I don't let them overlap. The moment I tried to make a single agent "do everything," output quality dropped hard.
+I'm not doing full "type a prompt and print a shirt" automation. That produces garbage. What I do instead is build a pipeline where an AI agent handles the ideation, prompt engineering, and iteration cycle while I stay in the loop for curation and final output.
 
-**Agent 1: The Niche Scout.** This one takes a broad product category — say, "gardening humor" — and surfaces 15 to 20 specific design angles. Not generic stuff like "cool gardening shirt." I mean specific, buyable concepts like "wilted plant empathy" or "compost turning metaphor for therapy." I feed it a system prompt that includes actual bestseller patterns from Merch by Amazon and Etsy. It scrapes titles and tags, looks for repeated structural patterns, and spits out angles ranked by specificity.
+Here are the tools in my stack:
 
-**Agent 2: The Prompt Architect.** This is where things get real. Agent 1's output goes into Agent 2, which translates each design concept into an image-generation prompt tuned for a specific AI image model — I primarily use Midjourney, but I've tested Stable Diffusion XL and DALL-E 3 for certain styles. Agent 2 doesn't just write "a funny cactus." It structures prompts with explicit art-style tags, composition notes, color palette constraints, and — critically — it bakes in instructions to avoid text rendering in the image, because AI-generated text on shirts is almost always garbage. I want clean illustrations I can overlay type on myself.
+- **GPT-4 or Claude** for concept generation and prompt refinement
+- **Midjourney** (v6) or **Ideogram** for image generation, depending on the design style
+- **Recraft** for vector-style graphics and text-heavy designs where clean edges matter
+- **Photopea** or **Affinity Photo** for final cleanup and print-ready file preparation
+- **Placeit** for mockups
 
-**Agent 3: The QA Filter.** This is a text-only agent. It takes the final image filenames and my design descriptions and checks them against a checklist: Does the concept avoid trademarked phrases? Is the visual metaphor clear at thumbnail size? Will the print file need more than three colors for screen printing? It's not creative — it's a gatekeeper. I set it up with a knowledge base of USPTO trademark databases and common rejection criteria from print-on-demand platforms.
+The agent layer — the thing that connects these tools and iterates — is where I use a custom GPT with a system prompt, or in more advanced setups, a Python script that chains API calls between an LLM and an image generation endpoint.
 
-## The Actual Design Workflow, Step by Step
+## The Workflow, Step by Step
 
-Here's what a single design cycle looks like on my end:
+### Step 1: Concept Generation
 
-1. I pick a niche and run it through Agent 1. Takes about 90 seconds. I get back a ranked list.
-2. I manually pick the 3 to 5 angles that make me react with an actual "yeah, someone would buy that" gut check. This step is not optional. The agents don't have taste. I do.
-3. Agent 2 generates 3 prompt variations per concept. So 9 to 15 prompts. I tweak a few by hand — usually adjusting art style references or simplifying compositions.
-4. I batch-generate in Midjourney using those prompts. Each batch is 4 images. I'm looking at roughly 36 to 60 raw outputs.
-5. I cull hard. Maybe 6 to 8 images survive. I upscale the keepers to 4500px at 300 DPI using Topaz Gigapixel AI.
-6. I open the upscaled files in Procreate on my iPad and add typography. This is where I spend the most time per design — usually 20 to 30 minutes per shirt for type placement, kerning, and layout.
-7. Agent 3 reviews everything before upload. Flags anything risky.
+I feed my agent a brief. Not a vague one. Something like:
 
-A full batch of 5 designs takes me about 3 to 4 hours end to end. Before I had this agent pipeline, the same batch took closer to 8 or 9 hours, mostly because I was burning time on ideation and prompt trial-and-error.
+> "Generate 10 t-shirt design concepts targeting left-handed musicians who also love hiking. Style: retro screen-print aesthetic. Color palette: muted earth tones with one accent color. No text in 5 of the 10, text-based in the other 5."
 
-## The Art Styles That Actually Work
+The agent returns concepts like:
 
-After hundreds of generations, I've found that certain aesthetic directions produce far more usable results than others:
+- A lefty guitar pick shaped like a mountain peak
+- A campfire scene where the marshmallow roast is happening but the guitarist is playing one-handed
+- A topographic map where the contour lines form the shape of a guitar neck
 
-- **Line art and single-weight ink illustrations.** These upscale cleanly, print well in one color, and the AI handles them with high consistency. Retro botanical, minimal animal outlines, simple geometric patterns — all reliable.
-- **Vintage distressed typography with illustrative elements.** I generate the illustration with AI, then handle the distressed type and texture overlays manually. Trying to get AI to produce convincing vintage lettering is a waste of generations.
-- **Flat-color vector-style graphics.** Bold shapes, limited palettes. These work especially well for niche humor designs where the image needs to read instantly at small sizes.
+This step alone saves me 2-3 hours per design batch. I used to sit there brainstorming niches and angles. Now the agent gives me 30-50 concepts in minutes and I pick the 5-8 that feel commercially viable.
 
-What doesn't work well: photorealistic renders (uncanny valley on shirts), watercolor styles (bleed issues in print), and anything with fine text baked into the image.
+### Step 2: Prompt Engineering for Image Generation
 
-## The Honest Limitation
+This is where the agent earns its keep. Raw concepts are not good Midjourney prompts. My agent takes a selected concept and translates it into a generation prompt with the right structure:
 
-AI agents are excellent at volume and variation, but they are genuinely bad at cultural timing and taste calibration. I've had Agent 1 suggest design angles that were technically clever but completely flat because the reference point was stale. I've had Agent 2 generate prompts that produced beautiful images with zero commercial instinct — technically impressive compositions that nobody would wear because they looked like art prints, not apparel.
+```
+Retro screen print illustration of a guitar pick shaped like a mountain summit, 
+limited color palette: olive green, burnt sienna, cream, with a single coral accent. 
+Thick outlines, halftone texture overlay, flat design, no gradients. 
+White background, centered composition, t-shirt graphic style --ar 4:5 --s 250
+```
 
-The irony detection, the visual punch, the "this is the kind of thing someone tags their friend in" factor — that still requires me. The agents handle the grind. They don't handle the judgment. If I try to fully automate the selection step, my conversion rate drops by what feels like half.
+The agent iterates on this. If I tell it "the composition feels too busy," it rewrites the prompt to simplify — removes secondary elements, tightens the focal point, adjusts the style weight. I've watched it go through 6-8 revisions on a single prompt, and the improvement curve is real.
 
-## File Prep and Print Specs I Stick To
+### Step 3: Generation and Selection
 
-Every design I upload goes through the same technical pipeline:
+I generate in batches. For Midjourney, that's 4 images per prompt. I feed the best ones back to the agent for self-critique:
 
-- **Canvas:** 4500 x 5400px, 300 DPI, transparent PNG
-- **Color mode:** RGB for print-on-demand, CMYK conversion if I'm doing local screen printing
-- **Minimum color separation:** 3 colors for DTG printing, unlimited for POD but I keep it under 6 for cost efficiency
-- **Text legibility check:** I shrink the design to 2 inches wide on screen. If the text is unreadable, it goes back to Procreate.
+- Are the edges clean enough for screen printing?
+- Is there unwanted detail that would muddy at 300 DPI?
+- Does the negative space work for placement on a chest or back print?
 
-I use a template PSD with safe-area guides so the design never bleeds into the shirt seam zones. Standard placement: 2 inches below the collar for center chest, or 1 inch below the shoulder seam for pocket prints.
+The agent flags issues. I make the final call.
 
-## What I'd Tell Someone Starting Today
+### Step 4: Print-Ready Output
 
-Build the agents one at a time. Get Agent 1 producing useful angles before you touch Agent 2. Get Agent 2 generating clean, text-free illustrations before you worry about Agent 3. Each agent needs its own iteration cycle.
+Once I've selected a design, I run it through cleanup:
 
-And resist the urge to skip the manual typography step. The shirts that perform best — the ones that get repeat buyers — are the ones where the type choice and layout feel intentional. AI can give you the illustration. The words and how they sit on the shirt? That's still a human job, and honestly it's the part I enjoy most.
+1. Upscale to 4500x5400px minimum (18x18 inches at 300 DPI for a large front print)
+2. Isolate the design from background
+3. Convert to the right color mode — spot colors if doing screen print, CMYK for DTG
+4. Check for minimum line weights (nothing thinner than 1pt)
+
+This is where Recraft shines over Midjourney for me. Its vector output gives me cleaner edges and actual scalable files. Midjourney gives me beautiful raster images that need more manual work.
+
+## What the Agent Still Can't Do
+
+**Text rendering.** Every single time. AI image generators still butcher typography. If my design needs "LEFTY FOR LIFE" in a specific font across the chest, the AI will misspell it, distort the letterforms, or generate uncanny pseudo-text.
+
+My workaround: I generate the graphic element only, then add text manually in Affinity Photo using fonts I own. The agent can suggest font pairings and layout hierarchy, but the actual text is always mine.
+
+This limitation kills full automation for maybe 40% of my designs, since text-based tees are a huge segment of what sells.
+
+## The Numbers
+
+For context on throughput:
+
+- **Before the agent workflow:** 3-5 designs per day, including research and iteration
+- **After:** 10-15 designs per day for graphic-only tees, 6-8 if text is involved
+- **Rejection rate:** About 60% of what I generate never makes it to a product listing. The agent helps me get to a viable candidate faster, but I'm still curating hard.
+
+My cost per design (API calls + generation credits) runs about $0.80-1.50. Not nothing, but cheaper than my time at any reasonable hourly rate.
+
+## The Honest Trade-Off
+
+Speed and volume went up. But the designs have a recognizable "AI texture" to them — a certain over-polished, slightly soulless quality that buyers can sometimes feel even if they can't articulate it. The designs that perform best are the ones where I've intervened heavily: tweaked the composition, added hand-drawn imperfections, chosen a more specific aesthetic direction than the agent would default to.
+
+If you let the agent run fully autonomous, you get generic. The human eye in the loop isn't optional. It's the thing that separates your store from the thousand other stores running the same prompts.
+
+## Getting Started
+
+If you want to try this:
+
+1. Pick one niche. One. "Funny cats" is dead. "Australian cattle station managers who fish" is a niche.
+2. Write a 200-word system prompt that defines your aesthetic constraints, color philosophy, and output format.
+3. Use a custom GPT or API chain to generate concepts, then refine prompts for your image tool of choice.
+4. Generate in batches of 20. Select ruthlessly.
+5. Always add text manually. Always.
+
+The workflow isn't magic. It's a force multiplier for someone who already understands design principles and knows what sells. If you don't have taste yet, the agent will amplify your bad taste at scale, and that's a waste of API credits.
