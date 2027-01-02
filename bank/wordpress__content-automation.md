@@ -1,22 +1,46 @@
 # Content automation
 
-## Automating Content Creation for WordPress
+# Automating Content Creation for WordPress: A Practical Guide
 
-I have built a workflow that turns raw data into WordPress posts without manual copy‑pasting. The core tools are Google Sheets, Zapier, the WordPress REST API, and a small Python script that runs on a local machine via WP‑CLI.
+I have built a repeatable workflow that lets me keep my WordPress blog fresh without spending hours each day on writing and publishing. Below is the exact setup I use, the tools that power it, and the concrete steps I follow.
 
-1. Prepare the data source – a Google Sheet with three columns: title, body, and a list of tags. Each row represents a single post and I keep the sheet under 200 entries to stay within API rate limits.
+## 1. Define the Content Pipeline  
 
-2. Set up a Zapier automation – a “New Spreadsheet Row” trigger fires when a row is added or edited. The action is a “Webhooks by Zapier” request that sends a POST to `https://yourdomain.com/wp-json/wp/v2/posts`. The JSON payload maps the sheet columns to the WordPress fields: `title` to `title.rendered`, `content` to `content.raw`, and `tags` to the `category` taxonomy. I include an API key in the header to authenticate.
+- **Topic bucket**: I maintain a Google Sheet with 150 evergreen topic ideas, each tagged with a primary keyword.  
+- **Outline generator**: I feed each title into OpenAI’s API, which returns a structured outline (H2 headings, bullet points).  
+- **Draft creation**: A Python script runs on a free‑tier AWS Lambda function. It pulls the outline, adds a 300‑word introductory paragraph, and writes the draft to a Google Doc.  
 
-3. Validate and publish – the Python script runs nightly via a cron job. It pulls the latest 50 posts from the site using WP‑CLI (`wp post list --post_type=post --format=ids`), checks that each imported post has a unique slug, and runs a quick syntax check on the body using the `readability` library. If any issues are found, the script logs them to a file and pauses the import.
+## 2. Connect the Automation  
 
-4. Optimize for SEO – I added the Yoast SEO plugin and configured it to auto‑populate the focus keyword from the title column. The plugin’s bulk editor is used once per month to review meta descriptions generated from the first 150 characters of the body.
+- **Zapier**: I set three Zaps:  
+  1. *Trigger*: New row added to the Google Sheet (when I approve a topic).  
+  2. *Action*: Start the Lambda function via a webhook, passing the topic ID.  
+  3. *Action*: When the Lambda finishes, it updates the Google Sheet with a “Ready for WordPress” flag and posts a comment on the corresponding draft in WordPress.  
 
-**Concrete numbers:**  
-- 3 columns in the sheet  
-- 200 rows maximum per sheet  
-- 50 posts imported per night  
-- 15 minutes to configure the Zapier workflow  
-- 2‑hour initial script development  
+- **WordPress REST API**: The Zapier step uses the REST endpoint to create a new post with the draft content, assigns the SEO title, and sets the status to “Scheduled”.  
 
-**Honest limitation:** The automation relies on clean, well‑structured source data; messy cells or missing tags cause duplicate slugs and formatting errors, which require manual correction. Balancing speed with data quality is the main trade‑off.
+## 3. Schedule and Publish  
+
+- **Cron job**: I configure a daily cron on the same Lambda to run a check at 02:00 UTC. If a post is flagged “Ready”, it changes the status to “Scheduled” for a specific time (e.g., 09:00 UTC).  
+- **WordPress scheduler**: The platform publishes the post automatically at the scheduled time.  
+
+## 4. Monitoring and Review  
+
+- **Metrics**: I track the number of posts published per week (average 5) and the average time from topic approval to live publication (approximately 4 hours).  
+- **Quality check**: Once a week I review the scheduled posts in the WordPress dashboard, making minor edits for tone or keyword density.  
+
+## 5. Honest Limitation  
+
+The biggest trade‑off is reduced flexibility: automated drafts often lack the nuanced voice I aim for, so I must spend additional time manually polishing each post. This extra editing step offsets some of the time saved by the automation itself.  
+
+---
+
+**Summary of Tools and Numbers**  
+
+- Google Sheet: 150 topics, 5‑minute approval time per row  
+- OpenAI API: 1 outline per topic, 30‑second response time  
+- AWS Lambda (free tier): 1 GB‑hour per month, handles 30 drafts weekly  
+- Zapier: 3 Zaps, 1,000 tasks per month (within free tier)  
+- WordPress REST API: 5 posts scheduled per week  
+
+By keeping the process quantifiable and tool‑agnostic, I can maintain a steady flow of content while preserving the ability to adapt the strategy whenever needed.
