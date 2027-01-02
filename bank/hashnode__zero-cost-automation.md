@@ -1,36 +1,56 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Guide
+# Zero-Cost Automation: Running Workflows Without a Monthly Bill
 
-I discovered that you can automate repetitive tasks without spending a dime by combining free tools and a bit of scripting. Below is the exact workflow I use, with the tools, steps, and numbers that keep everything running at zero cost.
+I stopped paying for automation when my monthly bill hit $47 for a workflow that took three minutes to run. It scraped a public page, compared two numbers, and sent me an email if they diverged. The logic fit in twenty lines of Python. The cost did not fit my budget. I moved it to a script on a machine I already owned, and the bill went to zero. It has stayed there since.
 
-## 1. Identify the repetitive task  
-I needed to copy new entries from an Evernote notebook into a Google Sheet each day. The manual copy‑paste step took about 15 minutes and was error‑prone.
+Zero-cost automation does not mean free trials that expire. It means tools and infrastructure where the ongoing cost is literally zero dollars, not "free for the first month." After hardware you already own, the only expense is time.
 
-## 2. Choose a free trigger platform  
-I used Google Apps Script because it is free with a Google account and can be attached directly to a Google Sheet. No subscription, no credit‑card required.
+## What zero-cost actually means
 
-## 3. Write the script  
-The script does the following:
+I divide zero-cost automation into three categories.
 
-1. Calls the Evernote RSS feed for the notebook (the feed is publicly accessible).  
-2. Parses each entry’s title and note‑body.  
-3. Appends a new row to the sheet with the timestamp, title, and body.
+**Self-hosted open source.** Software you install on hardware you control. n8n is my primary example. I run it in a Docker container on an old laptop that functions as a home server. The software license costs nothing. Electricity and hardware depreciation are sunk costs I already incur.
 
-The code is only 45 lines and runs entirely in the browser. I tested it with 10 sample entries and confirmed that the sheet updated correctly.
+**Generous permanent free tiers.** Services that offer a free plan without requiring a credit card and without an expiration date. GitHub Actions provides free build minutes for public repositories. Google Apps Script runs scripts tied to a Google account at no charge. The Telegram Bot API is free to use.
 
-## 4. Set the execution schedule  
-In the Apps Script UI I created a time‑driven trigger that runs **every hour**. Each run processes all new entries since the last execution. On average I see 20 new entries per hour, so the script handles roughly **480 entries per day**.
+**Scripts on existing infrastructure.** A Python file executed by cron on Linux or Task Scheduler on Windows. If the computer is already running, the marginal cost of another scheduled task is zero.
 
-## 5. Monitor and adjust  
-I added a simple log line that writes the number of rows added to a “Log” sheet. This lets me verify that the automation is active without opening the script editor. If a run fails, the log shows “0 rows added,” prompting me to check the RSS feed URL.
+## The stack I use
 
-### Concrete numbers  
-- **Rows added per month:** ~14,400 (480 × 30)  
-- **Execution time per run:** < 30 seconds (well under the 6‑minute free limit)  
-- **Tools used:** Google Account, Google Sheets, Google Apps Script (all free)
+These are the specific tools in my rotation:
 
-## Honest limitation  
-The free Apps Script environment limits each execution to **6 minutes**. If the notebook contains many entries (over 1,000), the script must be split into multiple runs or the RSS feed must be filtered to a smaller batch. I accept this trade‑off because it keeps the solution completely cost‑free; otherwise I would need a paid automation service.
+- **n8n (self-hosted):** Visual workflow builder. I use it for multi-step processes that involve conditional logic, such as "if a form submission contains an invoice, save the attachment to Google Drive and message me on Telegram." Self-hosting removes the per-execution pricing.
+- **Python + cron:** For scraping, file manipulation, and data transformation. A script with `requests` and `BeautifulSoup` handles most web-based tasks. Cron runs it on a schedule without me touching it.
+- **GitHub Actions:** For code-triggered automation. I use it to run checks on repositories and to execute small scripts on a schedule using `schedule` events. The free tier covers my volume.
+- **Google Apps Script:** For anything inside the Google ecosystem. I use it to move Gmail attachments to Drive and to update Sheets based on calendar events. It runs on Google's servers, so I do not manage uptime.
+- **Telegram Bot API:** For notifications. I created a bot with BotFather, saved the token, and send messages via HTTP POST. It replaces paid SMS or push notification services.
 
-By following these steps, you can set up a reliable, zero‑cost automation pipeline that runs continuously, requires no ongoing expense, and can be adapted to other free services such as GitHub Actions, IFTTT, or self‑hosted n8n instances. The only price you pay is the time spent configuring the script, which is a one‑time investment that pays off indefinitely.
+## A concrete example: price monitoring
+
+Here is a workflow I run for $0.
+
+**Step 1:** Write a Python script that fetches a product page, extracts the price with a CSS selector, and compares it to a value stored in a local JSON file.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+import json
+
+URL = "https://example.com/product"
+STATE_FILE = "price_state.json"
+BOT_TOKEN = "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11"
+CHAT_ID = "987654321"
+
+def get_price():
+    html = requests.get(URL, timeout=10).text
+    soup = BeautifulSoup(html, "html.parser")
+    price_text = soup.select_one(".price").get_text(strip=True)
+    return float(price_text.replace("$", "").replace(",", ""))
+
+def load_state():
+    try:
+        with open(STATE_FILE) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"
