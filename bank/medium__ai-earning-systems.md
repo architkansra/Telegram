@@ -1,32 +1,58 @@
 # AI earning systems
 
-# How I Build an AI‑Powered Earning System
+# How I Run an AI-Assisted Freelance Writing System
 
-I start by selecting a niche where AI can add clear value, such as rewriting product descriptions for an e‑commerce store. My first concrete step is to create a Google Sheet that lists the ASINs of 200 products I want to target. I then use a Python script that calls the Amazon Product Advertising API, pulling the current title and bullet points for each ASIN. The script stores the raw data in a CSV file that I keep in the same folder as the script.
+I spend about six hours a week maintaining a pipeline that turns raw ideas into paid articles. It is not fully automated, and it does not write itself while I sleep. What it does is remove the blank-page friction that used to eat my mornings.
 
-Next, I set up an OpenAI request using the “gpt‑3.5‑turbo” model. I define a prompt template that asks the model to rewrite the product description in a concise, SEO‑friendly style, keeping the original word count within ±10 %. I set the temperature to 0.2 to ensure consistency and the max tokens to 150 to control length. The script sends each row of the CSV to the API, receives the rewritten text, and writes the result back to a new CSV file.
+Here is the system I use, the tools I pay for, and the numbers behind it.
 
-After the rewriting step, I use a Zapier workflow to automate publishing. The workflow watches the new CSV for completed rows, then triggers a WordPress REST API call to update the corresponding product page with the fresh description. I configure the Zap to run only when the “status” column equals “ready”, which I set manually after verifying the AI output. This reduces manual copy‑pasting and ensures each change goes live within minutes of the script finish.
+## The setup
 
-The entire pipeline runs on a low‑cost DigitalOcean droplet that costs $5 and has 1 CPU with 1 GB RAM. I schedule the script with a cron job that executes at 02:00 UTC, but the exact timing is irrelevant because the job completes in under 30 seconds regardless of the hour.
+I work with three core tools:
 
-**Numbers and tools I rely on**
+- A large language model for drafting and outlining ($20 per month)
+- A note-taking app for idea storage and client briefs (free tier)
+- A simple invoicing tool for payments ($0 per month for basic use)
 
-- Google Sheet: 200 ASINs, 5 columns (ASIN, title, bullets, status, notes)  
-- Python 3.11 with libraries: requests, pandas, openai  
-- OpenAI API: gpt‑3.5‑turbo, $0.0008 per 1 000 tokens (average cost $1.20 per 1 500‑token batch)  
-- Zapier free tier: 100 tasks per month, enough for 200 product updates  
-- DigitalOcean droplet: $5 monthly, 1 CPU, 1 GB RAM  
+I do not use complex workflow automation. I copy and paste between apps. That keeps the system easy to repair when something breaks.
 
-**Steps in short**
+## The weekly workflow
 
-1. Compile ASIN list in Google Sheet.  
-2. Write Python script to fetch product data from Amazon API.  
-3. Create prompt template for rewriting and configure OpenAI call.  
-4. Run script, store rewritten text in CSV.  
-5. Set “status” to “ready” after manual review of a sample batch.  
-6. Zapier detects ready rows, calls WordPress REST API to replace description.  
+**Monday morning: capture ideas.**  
+I open my notes app and dump every article idea I have collected during the previous week. I aim for at least eight ideas. I label each one with a target client or publication type and a rough word count.
 
-**Honest limitation**
+**Tuesday: outline generation.**  
+I take one idea and paste it into the AI with this instruction: "Create a detailed outline for a 1,200-word article about [topic]. Include an introduction, five H2 sections, a conclusion, and a suggested word count for each section." I generate three outline variations and merge the best parts into one document. This takes about 15 minutes.
 
-The biggest trade‑off is the need for ongoing human oversight. The AI can produce grammatically correct text, but it sometimes inserts inaccurate claims or outdated pricing information. When that happens, the “status” column stays “needs review”, and I must manually correct the entry before the Zapier step can publish it. This extra review step adds about 5 minutes per 20 products, which limits the speed of scaling the system.
+**Wednesday through Friday: section-by-section drafting.**  
+I never ask the AI to write a full article in one prompt. The output is too generic. Instead, I feed it one section at a time:
+
+> Write the introduction for an article about [topic]. Tone: practical, first-person, no fluff. Word count: 150 words. Include one concrete example.
+
+I repeat this for each H2. A 1,200-word article usually takes me six to eight AI prompts. I spend roughly 45 minutes on drafting per article.
+
+**Saturday: human edit and fact-check.**  
+I read every line. I replace vague claims with specific numbers, delete repetitive transitions, and rewrite any sentence that sounds like it was generated by a bot. I also verify any statistics or names the AI mentioned. This is the most important step, and it cannot be skipped.
+
+**Sunday: delivery and invoicing.**  
+I paste the final draft into a Google Doc, share it with the client, and send an invoice for $150 per article. I target four articles per month, which brings in $600 monthly from this specific stream.
+
+## The numbers
+
+- Time per article from idea to delivery: about 90 minutes
+- Articles per month: 4
+- Monthly income from this system: $600
+- Monthly tool cost: $20
+- Hourly effective rate: roughly $40 after tool costs
+
+When I started, the same articles took me three to four hours each. The AI cut production time by more than half, but it did not eliminate my involvement.
+
+## The honest limitation
+
+The AI frequently invents sources, misattributes quotes, and smooths over nuance until an argument sounds plausible but empty. I save time on drafting, but I still spend at least 30 minutes per article verifying facts and rewriting robotic phrasing. If you are looking for a hands-off money machine, this is not it. It is a force multiplier for a writer who is still willing to edit.
+
+## Why it lasts
+
+The system works because it treats AI as a junior assistant, not a replacement. I handle the strategy, the client relationship, and the final quality check. The AI handles the first draft. As long as clients pay for human judgment and verified information, this division of labor remains viable.
+
+If you want
