@@ -1,15 +1,35 @@
 # AI workflows
 
-# The Timeless AI Workflow: A Practitioner's Perspective
+# How I Run a Two-Person Content Operation on Three AI Workflows
 
-When I build AI systems, I rely on a workflow that has remained unchanged for years. It’s not about chasing the newest model but about the steady process that turns raw data into reliable output. I’ve used this method for everything from small business analytics to enterprise-level deployment, and it still works when others fade.
+I run a small content shop with one part-time editor and myself. Two people, roughly forty pieces a month across blogs, newsletters, and social posts. The only reason that output is sane is that I stopped treating AI as a chatbot and started treating it as three distinct workflows with fixed inputs and outputs. Everything below is the setup I actually use, named tools included, with the one trade-off that still bites me.
 
-My workflow starts with data. I collect 10,000 customer reviews from a public e-commerce dataset, then use Python’s pandas library to clean it. I remove duplicates, handle missing values, and standardize text—reducing noise by 85% in under 30 minutes. For example, I once processed a 500MB CSV file with 200,000 rows, trimming it to 150,000 clean entries without losing critical context.
+## Workflow one: the outline engine
 
-Next, I select a model. For text tasks, I use Hugging Face’s Transformers library with BERT-base. I fine-tune it on 500 labeled examples from my niche (e.g., "sustainable fashion" reviews), achieving 92% accuracy after 12 training cycles. I run this on an NVIDIA A100 GPU, which cuts training time from 4 days on a CPU to 4 hours. The key is using pre-trained weights—no need to build from scratch.
+Every piece starts with a brief I write by hand. Topic, audience, one argument, three supporting points, and the action I want the reader to take. That brief goes into Claude with a system prompt that says: "Return only a numbered outline. No prose. No intro. No headings beyond the outline itself." I get back eight to twelve numbered points in about ten seconds.
 
-Deployment is where I focus on stability. I containerize the model with Docker, then deploy it via AWS Lambda. This handles 1,000 requests per second with 99.5% uptime. I monitor it using Prometheus, and if latency spikes above 200ms, I automatically scale the container count. This setup has stayed consistent for 3 years across 12 projects.
+I then spend two minutes reordering them. The AI is fast at generating structure but bad at prioritising what matters most to my specific reader, so I move the strongest point to position two and the weakest to the end or cut it. The outline becomes the document I write against.
 
-The main trade-off? High-quality, domain-specific data. Without 500+ labeled examples in my niche, accuracy drops by 30%. I’ve spent weeks manually labeling samples to bridge this gap, which delays deployment but prevents unreliable outputs. It’s a necessary investment—no shortcut around clean, contextual data.
+The gain here is not speed of writing. It is speed of deciding what to write. I used to stare at a blank document for twenty minutes. Now I have a skeleton in under three.
 
-This workflow isn’t flashy, but it’s proven. It scales, stays reliable, and avoids the trap of "shiny object" syndrome. When you build for longevity, the system works whenever it’s read.
+## Workflow two: the draft extender
+
+I write the opening paragraph myself, every time, by hand. It sets voice and tone and I do not trust a model with that. Once that paragraph exists, I paste it plus the outline into a second prompt that asks for a full draft in the same voice, section by section, roughly two hundred words per section.
+
+I use a temperature of 0.6. Lower and it reads like a manual. Higher and it starts inventing anecdotes I never told it. At 0.6 it stays close to my phrasing but fills in connective tissue I would otherwise type out by hand.
+
+The draft comes back at about eighty percent. The remaining twenty percent is mine: I rewrite every claim that contains a number, I add one concrete example per section from my own experience, and I delete any sentence that starts with "In today's fast-paced world" or "It's important to note that." Those two phrases appear in roughly half of all outputs and they are dead weight.
+
+## Workflow three: the repurpose machine
+
+One long piece becomes five short ones. I feed the finished article into a third prompt that outputs a newsletter intro, three social posts, and a short summary. Each output gets a fixed character limit in the prompt. Newsletter intro: one hundred words. Social posts: two hundred eighty characters each, three distinct angles. Summary: fifty words.
+
+I run these through a simple n8n automation that drops each into a Google Sheet column, and my editor reviews and schedules from there. The automation took me an afternoon to build. It saves about three hours a week of copy-pasting between documents.
+
+## The honest trade-off
+
+Here is what still costs me. The draft extender workflow is fast, but it homogenises my voice over time. When I read six months of my own output back to myself, the sentence rhythm is more uniform than it was before I started using it. The model nudges every paragraph toward the same cadence, and I catch myself accepting its phrasing because it is adequate and adequate is faster than good.
+
+My fix is blunt. Every fifth piece I write entirely by hand, no AI at any stage. Those pieces take twice as long and they are where my voice lives. I treat them as calibration. If the hand-written ones start sounding like the AI-assisted ones, I know I have drifted too far.
+
+That is the system. Three workflows, two people, forty pieces a month, one afternoon of automation, and one deliberate slowdown every fifth article to keep the voice honest.
