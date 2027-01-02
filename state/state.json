@@ -98,11 +98,11 @@
   "last_commit": "2653e5c39cdc6e7201eedf0af2a2ab11abcdf20c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The Hidden Cost of 24/7 Automation: Why 73% of AI Systems Fail Within 18 Months",
+    "topic": "\u0cb0\u0cbe\u0cb7\u0ccd\u0c9f\u0ccd\u0cb0\u0cc0\u0caf \u0cae\u0cbe\u0ca8\u0cb5 \u0cb9\u0c95\u0ccd\u0c95\u0cc1\u0c97\u0cb3 \u0c86\u0caf\u0ccb\u0c97",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
