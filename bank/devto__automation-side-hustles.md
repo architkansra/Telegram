@@ -1,43 +1,82 @@
 # Automation side hustles
 
-# The Automation Side Hustle That Actually Pays: Small, Boring Fixes for Small Businesses
+# The Automation Side Hustle I Actually Ran for a Year
 
-My first attempts at selling automation were embarrassing. I pitched "AI-powered workflow transformation" to a 40-person logistics company and spent three weeks building a demo that nobody asked for. They never replied to my follow-up. The problem wasn't the technology. It was that I was selling ambition to people who had paperwork to file before 5 p.m.
+I ran a small automation side hustle for about fourteen months before I quit my day job for it, and the part nobody tells you is that the money came from the boring stuff. Not AI agents, not flashy dashboards — invoice parsing, spreadsheet reconciliation, and the kind of email triage that makes small business owners want to throw their laptops out a window.
 
-What finally worked was the opposite approach: find one painful, repetitive task, fix it in a weekend, charge a few hundred dollars, and offer to maintain it for a monthly fee. This article is about that model, because it's the only automation side hustle I've run that produced predictable income without burning me out.
+Here's what worked, what didn't, and what I'd do differently.
 
-## Why Small Beats Clever
+## The Setup
 
-Small businesses don't need transformation. They need Tuesday to stop being chaotic. A dental office doesn't want a "digital transformation roadmap." They want the 90 minutes their receptionist spends copying insurance information from emails into their practice management software to disappear.
+I charged a flat monthly retainer: $150 to $400 per client, depending on how many workflows I maintained. I had six clients at peak. That's not a fortune, but it covered my rent and left evenings free.
 
-That task is boring, unglamorous, and extremely common. It also has three properties that make it ideal for a side hustle:
+My stack was intentionally boring:
 
-1. **The pain is recurring.** It happens every week, so the client feels it constantly.
-2. **The process is rule-based.** If this field, put it there. No machine learning required.
-3. **Failure is cheap.** If the automation breaks, a human can do the task manually that day. No one dies.
+- **n8n** self-hosted on a $6/month VPS for orchestration
+- **Make.com** (formerly Integromat) for clients who wanted a hosted UI they could click through
+- **Google Sheets** as the database of last resort — every client already had one
+- **OpenAI API** only where parsing unstructured text was genuinely necessary, never as the default
+- **Zapier** only when a client's IT department refused anything else
 
-Clever automation—document classification, predictive routing, natural language interfaces—fails on all three counts. It takes months to build, requires expensive infrastructure, and when it breaks, the client blames you for "breaking their business."
+I avoided custom code for the first six months. That was a mistake in one direction — I rebuilt three workflows from scratch when the no-code tools hit their limits. But it also meant I shipped fast and charged sooner.
 
-## A Concrete Example: Invoice Intake
+## The Workflow That Paid the Most
 
-Let me walk through one project I did for a landscaping company. They received 60-80 invoices per month from suppliers, mostly as PDF attachments in a dedicated email inbox. An office manager printed them, typed line items into a spreadsheet, and filed the PDFs in a shared drive. Two hours a day, minimum.
+A small accounting firm had three staff manually copying line items from supplier PDFs into their accounting software. Roughly twelve hours a week across the team.
 
-The automation I built:
+I built this:
 
-- **Trigger:** A Google Workspace filter labels incoming emails to `invoices@` and moves them to a folder.
-- **Extraction:** A Python script running on a $5/month VPS uses `pdfplumber` to pull vendor name, invoice number, date, and line items. For the two vendors who send scanned images instead of text PDFs, I routed those through Tesseract OCR with a confidence threshold check—if extraction confidence drops below 70%, the invoice gets flagged for manual review instead of silently failing.
-- **Output:** Parsed data lands in a Google Sheet via the Sheets API. The original PDF gets renamed with a consistent convention (`VendorName_InvoiceNumber_Date.pdf`) and moved to a Google Drive folder.
-- **Notification:** A Slack webhook posts a summary to the office manager's channel: "3 invoices processed, 1 flagged for review."
+1. Inbound email rule forwarded supplier PDFs to a dedicated address
+2. n8n caught the email, extracted the attachment
+3. PDF-to-text via a small Python script (the one place code earned its keep)
+4. GPT-4o parsed the text into structured JSON — vendor, date, line items, totals, tax
+5. A validation step checked totals against line items; mismatches flagged a Slack message instead of writing bad data
+6. Valid rows wrote to Google Sheets, which their accounting software already imported nightly
 
-Total build time: about 14 hours across a weekend. Tools cost: $5/month for the VPS, nothing else. I charged $600 for the build and $75/month for maintenance and monitoring.
+Total build time: about nine hours spread over two weekends. Monthly maintenance: maybe thirty minutes. Retainer: $350/month.
 
-That's not life-changing money. But I built three of these in a quarter, and two years later, two of those clients still pay the monthly fee. The third fired me after four months because their office manager quit and the new one didn't trust automation—honest outcome, and I'll come back to that.
+The validation step was the part that mattered. The first version skipped it and wrote garbage twice in the first week. The client nearly fired me. I added the check, and they never had a problem again.
 
-## The Stack I Actually Use
+## Pricing Lessons
 
-I've tried a lot of tools. Here's what stuck:
+I started too cheap. My first client paid $75/month and I spent four hours onboarding them. That's $18.75/hour for work that required judgment. I raised prices for the second client to $200 and nobody blinked.
 
-- **For simple trigger-action workflows:** Make (formerly Integromat). Zapier works too, but Make's pricing scales better once you exceed 1,000 operations per month, and its visual router handles branching logic without convoluted filter steps.
-- **For anything needing custom logic:** Python on a small VPS. I use DigitalOcean's basic droplet. Flask for any webhook endpoints, `requests` for API calls, `pandas` when the data needs cleaning before output.
-- **For the client-facing surface:** Google Sheets and Airtable. Clients already understand spreadsheets. Airtable is better when you need relational data or a nicer UI, but Sheets wins on "I don't need to teach anyone anything."
-- **For scraping or browser automation:** Playwright, not Selenium. Playwright's auto-waiting alone has saved me dozens of hours of debugging flaky tests. Apify is worth paying for when you need managed proxies or scheduling without maintaining a server
+The pricing rule I settled on:
+
+- **$150/month** for one or two simple triggers (new row → email, form → Slack)
+- **$300/month** for anything involving document parsing or multi-step logic
+- **$400+/month** for workflows I had to monitor weekly
+
+I also charged a one-time setup fee equal to one month's retainer. Clients who wouldn't pay setup fees were invariably the ones who churned in month two.
+
+## The Honest Limitation
+
+Here's the trade-off nobody advertises: **you're on call for other people's broken systems.**
+
+When a client's vendor changed their PDF layout, my workflow broke and I got the angry email. When Google Sheets hit its API rate limit during a busy morning, I got the angry email. When Make.com had an outage, I got the angry email. The retainer model means you're selling reliability, and reliability is invisible until it fails.
+
+I handled this by building alerts into everything — every workflow had a failure path that pinged me on Slack within sixty seconds. I also kept a "status page" — a single Google Sheet per client showing green/red per workflow. It took ten minutes a week to maintain and prevented roughly half the anxious client emails.
+
+But I still lost two clients because I was slow to respond during a vacation. If I were doing it again, I'd build in a backup operator from month one — another freelancer I trusted, with shared access, splitting on-call.
+
+## How to Start
+
+If you want to try this, don't pitch "automation." Pitch a specific fix.
+
+Don't say: "I automate business processes."
+
+Say: "I noticed your team copies invoice data by hand. I can have it done automatically for $200/month, and if it doesn't save you five hours a week, you pay nothing."
+
+Specificity closes deals. Guarantees remove risk. The first client is the hardest; after two or three, referrals do the work.
+
+Build your first workflow for free for someone you know. Document everything — screenshots, Loom videos, a one-page README. That documentation becomes your portfolio and your sales tool.
+
+And keep a changelog. When a client asks "what have you actually done for me this month," a dated list of fixes and improvements turns a cancellation conversation into a renewal.
+
+## The Number That Matters
+
+Track **hours per dollar** per client. Not revenue. Hours.
+
+I had one client paying $400/month who consumed eight hours a month in support. That's $50/hour. I had another paying $200/month who consumed forty minutes. That's $300/hour. The second client was worth ten times more, and I almost dropped them because the number looked small.
+
+Revenue is ego. Margin is the business.
