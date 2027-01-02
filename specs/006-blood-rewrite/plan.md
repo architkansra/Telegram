@@ -63,6 +63,9 @@ blood/
     ├── settings.blood
     ├── auditor.blood
     ├── audit_manager.blood
+    ├── skill_loader.blood
+    ├── llm_verdict.blood
+    ├── clip_pipeline.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood

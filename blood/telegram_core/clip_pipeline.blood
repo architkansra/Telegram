@@ -1,0 +1,182 @@
+namespace telegram_core
+
+pub fn clip_drawtext_escape(text: str) -> str {
+    let escaped = std.text.replace(text, "\\", "\\\\")
+    let escaped = std.text.replace(escaped, "'", "\\'")
+    let escaped = std.text.replace(escaped, ":", "\\:")
+    let escaped = std.text.replace(escaped, ",", "\\,")
+    std.text.replace(escaped, "\n", " ")
+}
+
+pub fn clip_hook(title: str) -> str {
+    let words = title.split_whitespace()
+    let selected = if words.len() > 8 { words.slice(0, 8) } else { words }
+    std.text.join(selected, " ")
+}
+
+pub fn clip_compliance_filters(supports_drawtext: bool, watermark_text: str, title: str) -> Vec<str> {
+    if !supports_drawtext {
+        return []
+    }
+    let filters = Vec.new()
+    filters.push("drawtext=text='#ad':x=90:y=280:fontsize=42:fontcolor=white:box=1:boxcolor=black@0.6:enable='lt(t,4)':expansion=none")
+    if !watermark_text.is_empty() {
+        let watermark = clip_drawtext_escape(watermark_text)
+        filters.push("drawtext=text='${watermark}':x=90:y=350:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.4:expansion=none")
+    }
+    let hook = clip_hook(title)
+    if !hook.is_empty() {
+        let escaped = clip_drawtext_escape(hook)
+        filters.push("drawtext=text='${escaped}':x=90:y=420:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.5:enable='lt(t,4)':expansion=none")
+    }
+    filters
+}
+
+fn clip_id_char(byte: u8) -> bool {
+    (byte >= 'a' && byte <= 'z') || (byte >= 'A' && byte <= 'Z')
+        || (byte >= '0' && byte <= '9') || byte == '_' || byte == '-'
+}
+
+pub fn clip_youtube_video_id(url: str) -> str {
+    let watch_marker = "youtube.com/watch?v="
+    let short_marker = "youtu.be/"
+    let watch = url.find(watch_marker) ?? url.len()
+    let short = url.find(short_marker) ?? url.len()
+    let start = if watch < short {
+        watch + watch_marker.len()
+    } else if short < url.len() {
+        short + short_marker.len()
+    } else {
+        return ""
+    }
+    let end_limit = std.num.min(url.len(), start + 20)
+    let end = end_limit
+    let count = loop (i: u64 = start, count: u64 = 0) {
+        if i >= end || !clip_id_char(url.byte(i)) {
+            break count
+        } else {
+            continue(i + 1, count + 1)
+        }
+    }
+    if count < 6 {
+        return ""
+    }
+    url[start..start + count].clone()
+}
+
+pub struct ClipStream {
+    url: str,
+    mime_type: str,
+    video_only: bool,
+    quality: str,
+}
+
+fn clip_quality_height(quality: str) -> i64 {
+    let p = quality.find("p") ?? return 0
+    let start = if p >= 4 { p - 4 } else { 0 }
+    let digits = quality[start..p]
+    if digits.len() < 3 {
+        return 0
+    }
+    let value = loop (i: u64 = 0, value: i64 = 0) {
+        if i >= digits.len() {
+            break value
+        }
+        let byte = digits.byte(i)
+        if byte < '0' || byte > '9' {
+            break 0
+        } else {
+            continue(i + 1, value * 10 + (byte - '0').to_i64())
+        }
+    }
+    value
+}
+
+pub struct ClipStreamCandidate {
+    height: i64,
+    url: str,
+}
+
+pub fn clip_piped_stream_url(streams: Vec<ClipStream>) -> str {
+    let candidates = Vec.new()
+    for stream in streams {
+        if stream.url.is_empty() || !stream.mime_type.contains("mp4") || stream.video_only {
+            continue
+        }
+        candidates.push(ClipStreamCandidate { height: clip_quality_height(stream.quality), url: stream.url.clone() })
+    }
+    let bounded = Vec.new()
+    for candidate in candidates {
+        if candidate.height <= 1080 {
+            bounded.push(candidate.clone())
+        }
+    }
+    let selected = if bounded.len() > 0 { bounded } else { candidates }
+    if selected.len() == 0 {
+        return ""
+    }
+    selected.sort_by { a, b => b.height.cmp(a.height) }
+    selected[0].url.clone()
+}
+
+pub struct ClipManifestEntry {
+    campaign: str,
+    video_id: str,
+    status: str,
+    valid: bool,
+}
+
+pub fn clip_ready_manifest(entries: Vec<ClipManifestEntry>, limit: Option<u64>) -> Vec<ClipManifestEntry> {
+    if limit is .Some(value) && value == 0 {
+        return []
+    }
+    let ready = Vec.new()
+    for i in 0..entries.len() {
+        let index = entries.len() - 1 - i
+        let entry = entries[index].clone()
+        if entry.status == "ready_to_post" && entry.valid {
+            ready.push(entry)
+            if limit is .Some(value) && ready.len() >= value {
+                break
+            }
+        }
+    }
+    ready
+}
+
+test "clip drawtext and hook helpers escape and bound text" {
+    assert clip_drawtext_escape("a:b,c") == "a\\:b\\,c"
+    assert clip_drawtext_escape("line\nnext") == "line next"
+    assert clip_hook("one two three four five six seven eight nine") == "one two three four five six seven eight"
+    assert clip_compliance_filters(false, "water", "title").len() == 0u64
+    let filters = clip_compliance_filters(true, "water:mark", "A title")
+    assert filters.len() == 3u64
+    assert filters[1].contains("water\\:mark")
+}
+
+test "clip YouTube IDs and Piped stream choices are deterministic" {
+    assert clip_youtube_video_id("https://www.youtube.com/watch?v=abc123XYZ") == "abc123XYZ"
+    assert clip_youtube_video_id("https://youtu.be/abc123XYZ") == "abc123XYZ"
+    assert clip_youtube_video_id("https://example.com/watch?v=abc123XYZ") == ""
+    assert clip_youtube_video_id("https://youtu.be/short") == ""
+    let streams: Vec<ClipStream> = [
+        ClipStream { url: "https://media/1080", mime_type: "video/mp4", video_only: false, quality: "1080p" },
+        ClipStream { url: "https://media/720", mime_type: "video/mp4", video_only: false, quality: "720p" },
+        ClipStream { url: "https://media/audio", mime_type: "audio/mp4", video_only: false, quality: "720p" },
+    ]
+    assert clip_piped_stream_url(streams) == "https://media/1080"
+}
+
+test "clip ready manifest reverses valid entries and honors limits" {
+    let entries: Vec<ClipManifestEntry> = [
+        ClipManifestEntry { campaign: "a", video_id: "1", status: "ready_to_post", valid: true },
+        ClipManifestEntry { campaign: "b", video_id: "2", status: "posted", valid: true },
+        ClipManifestEntry { campaign: "c", video_id: "3", status: "ready_to_post", valid: false },
+        ClipManifestEntry { campaign: "d", video_id: "4", status: "ready_to_post", valid: true },
+    ]
+    let ready = clip_ready_manifest(entries, .Some(1))
+    assert ready.len() == 1u64
+    assert ready[0].video_id == "4"
+    assert clip_ready_manifest(entries, .Some(0)).len() == 0u64
+    assert clip_ready_manifest(entries, .None).len() == 2u64
+}

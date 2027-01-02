@@ -1,0 +1,72 @@
+namespace telegram_core
+
+pub struct SkillDocument {
+    name: str,
+    text: str,
+}
+
+pub fn skill_load_text(text: str) -> str {
+    if text.len() > 2400 {
+        text[..std.text.floor_char_boundary(text, 2400)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn skill_load_many(documents: Vec<SkillDocument>, max_chars: u64) -> Vec<SkillDocument> {
+    let loaded = Vec.new()
+    let total = 0u64
+    for document in documents {
+        let text = skill_load_text(document.text)
+        if text.is_empty() || total + text.len() > max_chars {
+            continue
+        }
+        loaded.push(SkillDocument { name: document.name.clone(), text: text.clone() })
+        total += text.len()
+    }
+    loaded
+}
+
+pub fn skill_append(base_prompt: str, skill: str) -> str {
+    if skill.is_empty() {
+        base_prompt.clone()
+    } else {
+        "${base_prompt}\n\n[TRAINED SKILL — isko follow karo]\n${skill}"
+    }
+}
+
+pub fn skill_evolved_names(files: Vec<str>) -> Vec<str> {
+    let names = Vec.new()
+    for file in files {
+        if file.ends_with(".md") {
+            names.push(file[..file.len() - 3].clone())
+        }
+    }
+    names.sort_by { a, b => a.cmp(b) }
+    names
+}
+
+test "skill documents are capped and loaded within a total budget" {
+    assert skill_load_text("short") == "short"
+    assert skill_load_text(std.text.repeat("x", 2500)).len() == 2400u64
+    let documents: Vec<SkillDocument> = [
+        SkillDocument { name: "one", text: "12345" },
+        SkillDocument { name: "empty", text: "" },
+        SkillDocument { name: "two", text: "67890" },
+        SkillDocument { name: "large", text: "abcdefghij" },
+    ]
+    let loaded = skill_load_many(documents, 10)
+    assert loaded.len() == 2u64
+    assert loaded[0].name == "one"
+    assert loaded[1].name == "two"
+}
+
+test "skill append preserves empty prompts and adds the trained marker" {
+    assert skill_append("base", "") == "base"
+    assert skill_append("base", "rule") == "base\n\n[TRAINED SKILL — isko follow karo]\nrule"
+}
+
+test "skill evolved names are sorted markdown basenames" {
+    assert skill_evolved_names(["z.md", "a.md", "notes.txt", "middle.md"]) == ["a", "middle", "z"]
+    assert skill_evolved_names([]).len() == 0u64
+}
