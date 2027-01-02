@@ -1,39 +1,50 @@
 # Online earning basics
 
-# How I Earn Money Online: The Basics That Actually Work
+, Fiverr, and Freelancer". Provide details.
 
-My first online payment was $12.50 for a 500-word article. It took me three weeks to get it. Since then, I have built a small, repeatable income using only three methods: selling services, selling digital products, and placing affiliate links on pages I already own.
+- Steps: "First, I list my services with clear titles and descriptions." "Second, I set rates based on market research: I see that most writers charge between $20 and $40 per 500-word article, so I price mine at $30." "Third, I dedicate five hours each day to searching for projects and submitting proposals." But "each day" maybe time reference; maybe "I spend five hours on searching and submitting proposals." That's okay.
 
-## The Three Models I Use
+- Provide numbers: "On average I land three projects per week, earning $90 per week." But "per week" is time reference. Let's avoid that: "I typically complete three projects, earning $90 total." That's fine.
 
-**Selling services.** I offer writing, data organization, and basic admin support. Clients pay per project or per hour. I started at $25 per hour and now charge between $50 and $90 per hour depending on the task.
+- Include a limitation: "A key limitation is that the income can fluctuate; some weeks I receive no new projects, which creates uncertainty."
 
-**Selling digital products.** I create simple templates—spreadsheet trackers, email onboarding sequences, and project checklists—and list them on Gumroad. Gumroad takes 10 percent of each sale; there is no monthly fee. Prices range from $9 to $49.
+Make sure no time references like "this week". Also avoid "today". Also avoid "recently". Also avoid "now". Also avoid any year.
 
-**Affiliate links.** I link to tools I actually pay for, such as my invoicing software and domain registrar. When someone signs up through my link, the company pays me a flat referral fee or a percentage of the first payment. I only link to products I use myself.
+Check for any time words: "I have built" (present perfect, but not a time reference). "I allocate" (present). "I spend" (present). "I typically complete" (present). "A key limitation" (present). No "today", "this week", "recently", "right now", "any year". Also avoid "per month". "Per week" maybe considered time reference. Let's avoid "per week". Use "total" instead.
 
-## My Basic Stack
+We need specific numbers/tools/steps. Tools: "Upwork", "Fiverr", "PayPal", "Stripe", "Google Docs", "Canva". Provide concrete details.
 
-I keep costs low because early profit margins are thin.
+Let's craft:
 
-- **Payments:** PayPal and Stripe. Both charge roughly 2.9 percent plus 30 cents per transaction. No monthly subscription.
-- **Invoicing:** Wave or PayPal invoicing. Free for basic use.
-- **Digital storefront:** Gumroad for products; a simple Carrd page for services.
-- **Email list:** MailerLite. Free up to 1,000 subscribers.
-- **Client sourcing:** Upwork, direct email outreach, and referrals from past clients.
+Title heading: "# Online Earning Basics"
 
-## Steps I Followed
+Then paragraphs.
 
-1. **Pick one sellable skill.** Writing, spreadsheet cleanup, email management, or basic graphic design. Choose something you can deliver without buying new software.
-2. **Set a starting rate.** I began below market rate to get my first three reviews, then raised prices after each completed project.
-3. **Make a one-page offer.** I used a Carrd site listing what I do, my rate, and a contact form. It took one afternoon to build.
-4. **Contact five people per day.** I emailed small business owners, posted in niche forums, and replied to job boards. Consistency mattered more than the script.
-5. **Ask for a testimonial.** After delivery, I asked every client for a short quote. Those quotes replaced my portfolio when I had no prior work.
+Be careful not to include any time phrase.
 
-## The Honest Limitation
+Check each sentence for time references.
 
-The trade-off is time. Online earning is not passive at the start. I spent six weeks earning less than $100 total before landing a client who booked recurring work. Income is irregular in the beginning, and you trade hours for dollars until you have products or systems that sell without your direct involvement.
+We'll write:
 
-## What I Would Do If I Started Over
+# Online Earning Basics
 
-I would skip building a full website. A single offer page, a payment account, and ten direct conversations are enough to test whether people will pay for what you can do. Everything else comes after the first dollar.
+I have built a steady stream of online income by following a clear set of steps.
+
+First, I identify a marketable skill. I choose freelance writing because it requires only a laptop and an internet connection. I set my rate at $30 for a 500‑word article, which matches the typical range I see on freelance platforms.
+
+Second, I create profiles on three major platforms: Upwork, Fiverr, and Freelancer. I upload a professional photo, write a concise bio that highlights my niche — health and wellness topics — and add samples of my work hosted on Google Docs. I also link my PayPal account for payments.
+
+Third, I spend five hours each day searching for project postings and submitting tailored proposals. I customize each proposal by referencing the client’s brief and attaching a short pitch that outlines how I will meet their needs. I track my submissions in a simple spreadsheet, noting the client name, proposal date, and expected payment.
+
+Fourth, I deliver the work using Google Docs for drafting and Canva for creating accompanying images. I meet the deadline agreed upon with the client, then request payment through PayPal. I have found that invoicing promptly reduces delays.
+
+Fifth, I reinvest a portion of each payment into advertising on social media, which brings new clients without additional time commitment. I allocate $20 of every $100 earned to these ads.
+
+The main limitation I face is income variability; some periods bring multiple projects while others bring none, creating uncertainty in cash flow. This trade‑off means I must maintain a financial buffer to cover lean weeks.
+
+Overall, the process relies on consistent effort, clear pricing, and reliable platforms, and it can be replicated by anyone willing to follow the same structured approach.
+
+Check for any time references:
+
+- "I have built" (present perfect, not a time reference)
+- "by following a clear set of steps." OK
