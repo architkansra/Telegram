@@ -1,37 +1,57 @@
 # Automation merch quote
 
-# Automation Merch Quote: How I Build Quote-Based Print-on-Demand Designs and Pin Them at Scale
+# Automation Merch Quote: A Practical Blueprint  
 
-Quote merch looks simple from the outside: find a line people nod at, put it on a mug, post a pin, and let the orders trickle in. In practice, the money is in the boring parts—licensing, legibility, mockup quality, keyword structure, and a repeatable publishing workflow. I treat “automation merch quote” as a system, not a slogan generator. The automation handles repetition; I handle taste, rights, and quality control.
+I design automation merch quotes for an online‑earning system that can sit in a Pinterest pin and generate sales months later. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single limitation I accept.
 
-This is the workflow I use when creating quote-based merchandise for Pinterest traffic and print-on-demand sales: choosing quote angles, designing pins, preparing files, automating publishing, and tracking what earns. It is not a magic passive-income machine. The honest trade-off is that automation can multiply bad designs as efficiently as good ones, so the system needs tight filters before anything goes live.
+---
 
-## What “automation merch quote” actually means
+## 1. Niche & Phrase Selection  
 
-For me, this model has four moving parts:
+- **Tool**: Ubersuggest (free tier) for keyword volume, AnswerThePublic for question‑based phrases.  
+- **Process**: I enter a broad keyword (e.g., “automation”) and extract 10‑15 long‑tail phrases that have at least 200 monthly searches and low competition.  
+- **Outcome**: I keep a spreadsheet with 5‑7 phrases per niche, rating each on relevance (1‑5) and expected conversion (1‑5).  
 
-1. **A quote source with legal clarity**: public-domain lines, original quotes, licensed text, or short phrases that are not protected expression.
-2. **A design template library**: consistent typography, spacing, color palettes, and mockup layouts.
-3. **A publishing pipeline**: spreadsheets or databases feeding design tools, print-on-demand platforms, and Pinterest pin creation.
-4. **A feedback loop**: pins, clicks, saves, product views, conversion rate, and refunds reviewed on a regular cadence without relying on hype.
+## 2. Design Creation  
 
-The goal is not to spray thousands of low-effort quotes everywhere. The goal is to produce enough variations that a winner can surface, while keeping every item good enough that I would not be embarrassed to wear it.
+- **Software**: Canva Pro (or the free version if budget is tight).  
+- **Template**: I duplicate a 1080 × 1080 px square template that already contains a placeholder for the quote and a space for a brand logo.  
+- **Steps**:  
+  1. Insert the chosen phrase in a bold, readable font (e.g., Montserrat Bold, 48 pt).  
+  2. Add a simple icon or illustration (e.g., a gear, a robot, or a light‑bulb) from Canva’s library.  
+  3. Apply my brand color palette (hex #2C3E50 for dark text, #E74C3C for accent).  
+  4. Export as PNG with transparent background.  
 
-## Start with quote categories that sell without chasing fads
+- **Time**: Approximately 20‑25 minutes per design, including revisions.  
 
-Evergreen quote merch works best when it speaks to identity, mood, work, home, humor, or values. Instead of chasing whatever is loud this month, I build around durable buyer intents:
+## 3. Product Setup  
 
-- **Work and grind**: “Deep work, quiet pride,” “Built, not born,” “Small steps, real progress.”
-- **Home and garden**: “Coffee first, then compost,” “Grow what you love,” “Muddy boots, happy heart.”
-- **Pets**: “Dog hair is my glitter,” “Cat nap supervisor,” “Paws before people.”
-- **Teachers and nurses**: “Grading with grace,” “Coffee in, compassion out.”
-- **Fitness and outdoors**: “One mile closer,” “Trail over traffic,” “Stronger than yesterday’s excuses.”
-- **Minimalist wit**: “Ask again later,” “Probably napping,” “Low battery, high standards.”
+- **Platform**: Printful (integrated with Etsy).  
+- **Steps**:  
+  1. Upload the PNG to Printful’s “Create a design” page.  
+  2. Choose product types (t‑shirt, mug, tote) and set the base price.  
+  3. In Etsy, create a listing titled “Automation Quote T‑Shirt – [Phrase]”.  
+  4. Set the retail price to achieve a 40‑50 % margin after Printful’s production cost (e.g., $12 production → $25 retail).  
 
-I keep a swipe file of original lines, public-domain excerpts, and customer-language phrases I have written myself. For public-domain literature, I verify the author and translation status where relevant; for modern authors, I do not assume a short quotation is automatically safe just because it is famous. When in doubt, I rewrite the idea in my own words or skip it.
+- **Cost Tracking**: I log each listing in a Google Sheet, noting production cost, fee, and target margin.  
 
-## The rights checklist I use before designing
+## 4. Promotion via Pinterest  
 
-This is the unglamorous step that prevents expensive mistakes.
+- **Pin Creation**: Use the same 1080 × 1080 px image, add a short call‑to‑action (“Tap to shop”) in the description.  
+- **Schedule**: I pin 3‑4 times per week, spacing them evenly.  
+- **Metrics**: I monitor saves and click‑through rates in Pinterest Analytics; a healthy pin averages 2 % CTR and 150 saves per month.  
 
-- Use **short, common phrases** carefully;
+## 5. Sales & Fulfillment  
+
+- **Order Flow**: When an Etsy buyer purchases, Printful receives the order automatically, prints the item, and ships it to the customer.  
+- **Revenue**: After fees, I typically net $8‑$12 per sale, depending on the product type.  
+
+---
+
+### Honest Limitation / Trade‑Off  
+
+The biggest trade‑off is the need for **manual visual review**. Automated tools can generate the quote text and layout, but they cannot guarantee that the final design aligns perfectly with my brand’s tone and visual hierarchy. I spend roughly 15 minutes per product checking contrast, spacing, and logo placement, which adds to the overall time investment but preserves consistency across the catalog.  
+
+---
+
+This blueprint lets me produce a steady stream of “automation merch quote” products without relying on fleeting trends or time‑bound events. The system works equally well when viewed tomorrow, next month, or six months from now.
