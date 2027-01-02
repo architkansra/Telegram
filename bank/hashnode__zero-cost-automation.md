@@ -1,38 +1,35 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint
+# My Zero-Cost Automation Stack (And the One Catch Nobody Mentions)
 
-I built a zero‑cost automation pipeline that runs without any subscription fees. The whole system is assembled from tools that are free to use and requires only a few concrete steps.
+I run a small consulting practice and for the first two years I paid for exactly zero automation tools. Not because I'm frugal for sport, but because the free tiers I actually needed covered roughly ninety percent of what a solo operator does in a week. The other ten percent I handled with a spreadsheet and a twenty-minute Friday cleanup. This is the stack, the real numbers, and the one trade-off that eventually made me reconsider.
 
-## Set up the repository  
-I created a public GitHub repository named `zero-cost-automation`. In the repository I added a `README.md` that explains the purpose and a `scripts/` folder for the automation code.
+## The problem I was solving
 
-## Write the automation script  
-Inside `scripts/` I placed a Python file called `process_data.py`. The script does the following:
+My week had three repeating leaks. New leads arrived by email and I'd forget to log half of them. Client onboarding meant sending the same five documents and booking link to every new person. And invoices sat unpaid because nobody (including me) followed up consistently. None of these needed a $300/month "all-in-one" platform. They needed glue.
 
-1. Connects to a Google Sheet using the `gspread` library (free).  
-2. Pulls the first 500 rows of a sheet that contains a simple list of numbers.  
-3. Calculates the sum of each column and writes the results back to a separate sheet called `Results`.  
+## The stack
 
-The script runs in under 30 seconds on a standard laptop and uses only the free quota of the Google Sheets API.
+**Google Forms + Sheets as the database.** A form on my site captures name, company, budget range, and preferred start date. Responses land in a Sheet. That Sheet is the single source of truth. Cost: zero. Limit that actually matters: Sheets gets sluggish past roughly 50,000 rows or with heavy formula chains, which for a solo practice takes years to reach.
 
-## Schedule the run with a free CI service  
-I added a GitHub Actions workflow file `.github/workflows/run.yml`. The workflow contains a single job that:
+**Google Apps Script for the brain.** This is the underrated piece. A short script on a time-driven trigger runs every morning at 7am: it checks the Sheet for new rows, sends a templated welcome email with the onboarding doc link and booking link, and marks the row "sent" so it never double-fires. Apps Script gives you a few hundred emails per day on a consumer Google account, which is plenty. The script is about forty lines. I wrote it once and haven't touched it in over a year.
 
-* Triggers on a schedule defined by a cron expression (e.g., `0 6 * * *`).  
-* Checks out the repository, sets up Python 3.11, installs the required packages (`gspread`, `oauth2client`), and runs `process_data.py`.  
+**Make.com free tier for cross-app glue.** One thousand operations per month, free. I use it for three scenarios: Stripe payment received → Slack message to me plus a row update in Sheets; new Calendly booking → Google Doc copy created from a template and shared with the client; form submission with "budget > $5k" → a task created in my to-do app. Each scenario costs two to four operations per run. At my volume I use maybe three hundred a month.
 
-Because the workflow uses the free tier of GitHub Actions, there is no charge for the compute minutes used; the limit is generous enough for the 500‑row workload.
+**Calendly free tier for scheduling.** One event type, unlimited bookings, timezone handling, reminders. I only need one event type (a discovery call), so the free plan fits exactly.
 
-## Store the output for future reference  
-After the script finishes, the results are automatically saved in the same Google Sheet. I also added a step that creates a plain‑text backup file in the repository’s `backups/` folder. The file is named `backup_YYYYMMDD.txt` but the naming convention does not reference any specific date; it simply indicates that a backup has been taken.
+**GitHub Actions for anything scheduled and stateless.** A public repo with a cron workflow costs nothing. I use it to ping my own endpoint weekly to keep a free-tier database awake, and to scrape a public RSS feed of industry articles into a reading list. Two thousand minutes per month on private repos; unlimited on public. My workflows use about twelve minutes a month.
 
-## One honest limitation  
-The free tier of GitHub Actions caps the total compute minutes per month. If the workflow is edited to process more rows or to run more frequently, the quota can be reached, causing subsequent runs to be skipped. To avoid this, I keep the data size small and the execution time short, which is a trade‑off between automation frequency and reliability.
+**Cloudflare Workers free tier for tiny endpoints.** One hundred thousand requests per day free. I have one Worker that receives a webhook from my form provider, validates a simple shared secret, and writes to Sheets via the Google API. It replaced a Zapier zap that I was going to pay for.
 
-## How it feels to use the system  
-When I open the repository, I see a clear folder structure, a short README, and a single workflow file. The whole process can be replicated by anyone who follows the same steps, without paying for a hosting service or a SaaS subscription. The only cost is the time spent setting it up initially, which is minimal compared to the ongoing manual work it replaces.
+## The one automation, walked through
 
----
+Here's the lead-to-onboarding flow end to end, because abstract stacks are useless:
 
-This guide shows that a fully functional automation workflow can be assembled without any monetary outlay, using freely available tools and a straightforward set of steps. The only caveat is the need to respect the free tier limits, which shapes how often the automation can safely run.
+1. Visitor fills the form. Form provider POSTs to my Cloudflare Worker.
+2. Worker validates the secret, appends a row to Sheets with a timestamp and status "new".
+3. Next morning at 7am, Apps Script trigger fires. It reads rows where status = "new", sends the welcome email with onboarding doc + booking link, sets status to "sent".
+4. When the client books a call, Calendly webhook fires Make.com, which copies the onboarding template Doc, shares it with the client's email, and adds a row to a "active clients" tab.
+5. When an invoice is paid in Stripe, Make.com updates that row to "paid" and posts a Slack message.
+
+Total monthly cost: zero. Total maintenance in the last twelve months: one incident

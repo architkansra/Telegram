@@ -98,11 +98,11 @@
   "last_commit": "2653e5c39cdc6e7201eedf0af2a2ab11abcdf20c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "cbi bribery case union bank",
+    "topic": "auckland vs northern districts",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -227,7 +227,8 @@
     "wellington-phoenix-vs-newcastle-jets": 1798863848.2816286,
     "ghosh-haryana-governor-removal": 1798863899.1078205,
     "a-rust-gpu-driver-on-a-google-cloud-t4-gemma-4-at-the-speed-": 1798864296.0076296,
-    "cbi-bribery-case-union-bank": 1798864538.6840072
+    "cbi-bribery-case-union-bank": 1798864538.6840072,
+    "auckland-vs-northern-districts": 1798864790.8453462
   },
   "warmup": {
     "last_run": "2027-01-02 04:33",
