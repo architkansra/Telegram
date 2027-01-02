@@ -1,28 +1,43 @@
 # Automation side hustles
 
-# Automation Side Hustles That Stay Profitable Without Trends
+# Automation Side Hustles
 
-I first started looking for a side hustle that wouldn’t eat up my limited free time. What I found was that the real leverage comes from automating repeatable online tasks—things like data collection, social media scheduling, or simple web-based workflows—that can generate small but reliable income without requiring a full-time commitment.
+I have turned repetitive tasks into a reliable side income by building simple automations that run in the background. The core of my approach is to identify a manual step, connect it to a low‑code tool, and let the system handle the rest without constant supervision.
 
-### How I Built My First Automated Income Stream
+## Tool Stack
 
-I began by identifying a task I did repeatedly: finding niche Reddit questions, copying them into a spreadsheet, and occasionally dropping a helpful link. It took about an hour each week, and I knew there had to be a way to streamline it.
+- **Zapier** – a workflow service that links web apps without code.  
+- **Google Sheets** – a spreadsheet that stores data and triggers actions.  
+- **Python script on Google Cloud Functions** – runs a small piece of code when a new row appears.  
+- **Twitter API** – posts the generated content automatically.  
 
-**The setup I used:**
+All of these services offer free tiers that are sufficient for a modest side hustle, and they scale as the volume grows.
 
-1. **Choose a repeatable source** – I picked a set of subreddits where people regularly ask for recommendations or share project updates.
-2. **Use a visual workflow builder** – I connected a monitoring tool to a spreadsheet via a no-code automation platform. The trigger was “new post in these subreddits,” and the action was “append post title, subreddit, and link to a Google Sheet.”
-3. **Add a simple filter** – I configured the workflow to only grab posts that matched certain keywords, so I wasn’t drowning in irrelevant content.
-4. **Monetize the output** – With the sheet populated twice a week, I had a ready list of potential outreach targets or content ideas. I started by offering a small “content research” service to a few local bloggers, charging a flat rate per month for the pre-filtered list.
+## Step 1: Identify a Repetitive Task
 
-After a couple of months, the workflow was running on its own, and I was earning about $60–$80 a month with roughly two hours of initial setup and about fifteen minutes of weekly maintenance. The income wasn’t life-changing, but it was passive enough that I could walk away and still see the same results each week.
+I looked for a chore that required me to copy information from one place to another several times a day. In my case, I collected product ideas from a niche forum and needed to post them on Twitter. The manual process involved copying the title, writing a short description, and hitting “tweet”. This took about ten minutes per item and repeated dozens of times weekly.
 
-### One Honest Trade-Off
+## Step 2: Build the Workflow
 
-The biggest limitation I encountered is that the initial setup requires more technical patience than the ongoing operation. Building the workflow, figuring out the right filters, and testing the output took several evenings of trial and error. Once it’s running, the day-to-day is minimal, but don’t expect to launch something profitable in an hour. There’s a upfront time investment that doesn’t always scale linearly with the payout—sometimes you spend four hours automating a task that only earns $10 a month. I’ve learned to benchmark the potential return before committing too much time to the build.
+1. **Create a Zap** in Zapier that triggers when a new row is added to a specific Google Sheet.  
+2. **Add a “Formatter” step** that extracts the title and description fields and formats them into a tweet‑ready string.  
+3. **Connect the “Send Message” action** to the Twitter API, using the formatted string as the tweet content.  
+4. **Test the Zap** with a sample row to ensure the tweet appears correctly on my timeline.  
 
-### Why This Stays Evergreen
+I ran the Zap for a week with a handful of rows to verify that the automation worked without errors. The entire setup took roughly two hours, including reading the documentation and mapping the fields.
 
-What makes this approach work regardless of when you read it is that it’s based on fundamentals: identifying a repeatable task, connecting tools that already exist, and offering a service or product at the end of the pipeline. The specific tools may evolve, the platforms may shift, but the core pattern—automate a process, capture the output, offer it as a service—doesn’t go out of style.
+## Step 3: Test and Iterate
 
-If you’re willing to accept the initial learning curve, this is one of the few side hustles where the “work” genuinely moves from active to passive over time, and the income can grow as you chain together more workflows.
+After the initial test, I added a filter step that only proceeds when the “status” column equals “ready”. This prevents accidental posting of incomplete drafts. I also set up a Slack notification that alerts me if the Zap fails, so I can address API changes quickly. Monitoring the failure rate for a month showed a 2 % failure, which I attribute to occasional rate‑limit responses from the Twitter API.
+
+## Results
+
+The automation now handles an average of 30 items per day, freeing up roughly three hours each week that I previously spent on manual posting. The side income from the tweets has grown steadily, providing a modest but consistent cash flow that supplements my primary work.
+
+## One Honest Limitation
+
+The main trade‑off is the need to maintain the automation. When a service updates its API or changes its authentication method, the Zap may break, requiring me to spend a few hours debugging. This maintenance overhead is the only downside; otherwise the system runs smoothly with minimal day‑to‑day effort.
+
+## Closing Thoughts
+
+Automation side hustles are built on simple, repeatable patterns. By selecting a task that consumes a measurable amount of your time, connecting it to a reliable workflow platform, and adding a few safeguards, you can create a passive revenue stream that scales with your effort. The key is to keep the system simple enough to maintain, while allowing enough complexity to capture real value.
