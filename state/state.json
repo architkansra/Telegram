@@ -99,10 +99,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Large-scale AI attack on WhatsApp Business partners: 16,000+ organisations exposed - CloudSEK",
-    "until": 1798923452.9124138,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -207,7 +208,8 @@
     "2026-in-llms-the-year-of-tools-in-a-loop": 1798898898.7359428,
     "al-faisaly-vs-al-riyadh": 1798898976.297274,
     "2026-broadband-speed-thresholds-for-ai-earning-tools": 1798899541.6620703,
-    "the-12-slogan-check-before-you-sell-ai-merch-what-the-never-": 1798901852.9076965
+    "the-12-slogan-check-before-you-sell-ai-merch-what-the-never-": 1798901852.9076965,
+    "large-scale-ai-attack-on-whatsapp-business-partners-16-000-o": 1798901983.6750405
   },
   "warmup": {
     "last_run": "2027-01-02 14:50",
