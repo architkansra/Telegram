@@ -1,83 +1,62 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI: A Practical Playbook for Shipping Better Code
+# Developer Productivity With AI: A Field Guide That Holds Up
 
-I keep a small text file next to my editor called `friction.log`. Every time I stall on a task, I write down the reason: unclear requirement, flaky test, unfamiliar API, boilerplate, review waiting, environment drift. After a few weeks of notes, the pattern is hard to ignore: a lot of lost time is not hard thinking. It is translation work — turning intent into scaffolding, remembering syntax, hunting examples, writing the third nearly identical adapter.
+I stopped treating AI coding tools as magic and started treating them like a fast, occasionally overconfident junior teammate: useful for momentum, dangerous for judgment. The productivity gain is real when the workflow is designed around verification. It is mostly theater when the workflow is “ask the model, paste the diff, hope.”
 
-That is where AI assistance earns its place. Not as a magical senior engineer sitting beside you, and not as a replacement for judgment, but as a very fast pair of hands for the parts of software work that are mechanical, repetitive, or well-trodden. The gains are real when the workflow is disciplined. The losses are also real when teams let generated code flow straight into the codebase without ownership.
+This is the setup I use to make AI useful without outsourcing my engineering brain.
 
-This article is the setup I use to make AI useful without making the repository sloppy.
+## The uncomfortable premise
 
-## The mental model: use AI for compression, not abdication
+AI does not make you productive by writing code for you. It makes you productive by compressing the boring parts: scaffolding, translation, test outlines, doc drafts, regex, migrations, glue code, and the first pass at unfamiliar APIs. The judgment still belongs to you: what to build, what to reject, what to measure, and what to ship.
 
-The most reliable way I think about AI in development is compression. It compresses the distance between “I know what I want” and “there is a plausible implementation in front of me.” It does not compress accountability. If the code merges, you own it.
+The biggest mistake I see is measuring “lines accepted.” That rewards volume, not value. A 600-line generated diff that passes review and survives staging is worth more than a 60-line snippet that looks clever and hides a subtle bug.
 
-In practice, I split work into three buckets:
+## What actually gets faster
 
-1. **Mechanical**: DTOs, serializers, CRUD endpoints, migration sketches, test scaffolds, regex, shell one-liners, documentation drafts.
-2. **Interpretive**: refactoring a module, explaining a stack trace, comparing two designs, finding edge cases.
-3. **Judgment**: security posture, data modeling, product trade-offs, performance budgets, what not to build.
+These are the categories where AI tends to pay off reliably:
 
-AI is strongest in bucket one, useful in bucket two, and dangerous if asked to run bucket three unchecked. The productivity win comes from spending less time on bucket one so bucket three gets more attention.
+- **Boilerplate and scaffolding:** CRUD endpoints, DTOs, serializers, CLI flags, config files, Docker glue, CI steps.
+- **Test generation:** first-pass unit tests, edge-case enumeration, property-based test ideas, fixture factories.
+- **Codebase orientation:** “Explain this module,” “where is authentication enforced?”, “trace this request from controller to database.”
+- **Migrations:** framework upgrades, API renames, dependency replacements, config schema changes.
+- **Documentation:** README drafts, runbooks, ADRs, changelog summaries, onboarding notes.
+- **Debugging assistance:** hypothesis lists, log interpretation, “what could cause this stack trace?”
+- **Review prep:** “find risky parts of this diff,” “suggest missing tests,” “list assumptions this code makes.”
 
-## A concrete workflow that holds up
+These are not glamorous. That is the point. AI is excellent at reducing activation energy.
 
-Here is the loop I use for a typical feature.
+## What does not get magically faster
 
-### 1. Write the acceptance check before asking for code
+AI is weaker where the problem is ambiguous, political, or deeply contextual: architecture under constraints, product trade-offs, performance under real traffic, security boundaries, data modeling for future change, and anything requiring knowledge of why the system became weird.
 
-Before opening an AI tool, I write three lines in the issue or commit message:
+If the task begins with “it depends,” the model will still answer confidently. That confidence is not evidence.
 
-- What behavior changes.
-- What must not change.
-- How I will prove it works.
+## A concrete workflow that works
 
-Example: “Add retry with exponential backoff to the webhook sender. Do not change payload schema. Prove with a unit test that simulates 429 then success, and a test that stops after 5 attempts.”
+Here is the loop I use for AI-assisted implementation.
 
-That tiny specification dramatically improves the first suggestion. Vague prompts produce vague code; precise constraints produce reviewable code.
+### 1. Write the task in engineering terms, not vibes
 
-### 2. Ask for a plan, not just an implementation
+Bad prompt:
 
-For anything larger than a trivial edit, I first ask:
+> Build user settings page.
 
-> Given this module and these constraints, outline the change in 6 steps. List files you expect to touch and risks you see. Do not write code yet.
+Better prompt:
 
-This surfaces bad assumptions early. If the plan says “modify the auth middleware” when I expected “wrap the HTTP client,” I correct it before a single line is generated. This step costs two minutes and saves an hour of untangling.
+> Add a settings page for notification preferences. Stack: React, TypeScript, existing design system in `components/ui`, API client in `lib/api.ts`. Requirements: email digest toggle, product update toggle, save button disabled while pending, optimistic update with rollback on error, accessible labels, tests for save success and failure. Do not invent new dependencies. Follow patterns in `features/profile`.
 
-### 3. Generate small, compilable slices
+The quality of the output is mostly determined by the quality of constraints.
 
-I rarely accept a huge generated patch. I ask for one layer at a time: schema, then repository, then service, then transport, then tests. Each slice should compile or at least fail for an obvious reason. Small diffs keep review honest.
+### 2. Ask for a plan before code
 
-A useful prompt shape:
+I want the model to expose its assumptions before it generates a diff. Ask for:
 
-> Implement only the repository layer for `InvoiceStore`. Use the existing `db.QueryContext` pattern. Return typed errors. Do not touch handlers. Include table-driven tests for not-found and duplicate-key cases.
+- files it expects to touch
+- data flow
+- edge cases
+- test strategy
+- risks and unknowns
+- questions it cannot answer from the repo
 
-Specific file scope, specific pattern, specific tests, explicit “do not touch” boundaries. That is the difference between assistance and chaos.
-
-### 4. Make the tests adversarial
-
-Generated code often passes the happy path it imagined. I ask the model to attack its own output:
-
-> List 10 failure modes for this implementation. Then write tests for the 3 most likely to cause production incidents.
-
-This is one of the highest-value uses of AI. It is good at enumerating boring-but-real risks: null fields, timezone edges, retries after partial writes, idempotency keys, permission checks, off-by-one pagination, and error messages that leak internals.
-
-### 5. Review like you did not write it — because you did not, exactly
-
-My review checklist for AI-assisted code:
-
-- Does it match the existing error-handling style?
-- Are dependencies introduced for a real reason?
-- Are names consistent with the domain language?
-- Are edge cases handled or merely gestured at?
-- Could a junior engineer explain this in a design review?
-- Is there hidden network, filesystem, or clock access that breaks tests?
-
-If any answer is shaky, I rewrite that section by hand. Editing is often faster than negotiating with a bad suggestion.
-
-## Tooling that fits the loop
-
-I use a mix rather than one oracle:
-
-- **Editor completion** for boilerplate and obvious continuations.
-- **Chat over the codebase** for “
+If the plan is wrong,
