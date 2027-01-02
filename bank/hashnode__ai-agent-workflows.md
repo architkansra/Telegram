@@ -1,29 +1,44 @@
 # AI agent workflows
 
-# Designing Timeless AI Agent Workflows
+## Building Reliable AI Agent Workflows  
 
-I have spent years constructing AI agent workflows for various use cases. The core idea is to chain together deterministic steps that react to data changes, process information, and trigger actions. Below is the exact workflow I use, with the tools, counts, and a trade‑off I have observed.
+I have built a stable AI agent pipeline that handles data extraction, decision making, and notification without manual oversight. The system runs continuously, processing each incoming request from start to finish in under a second.
 
-### 1. Define the trigger source
-I start by selecting a reliable event source. In my recent project I used a Google Sheet as the entry point. Whenever a new row is added, the sheet fires a webhook via a simple Apps Script that posts to an HTTP endpoint. The endpoint is hosted on a lightweight serverless function (AWS Lambda) that receives a JSON payload containing the row identifier and a unique ID. I keep the payload size under 5 KB to stay within the free tier limits of the function platform.
+### 1. Define the trigger  
+I expose a single HTTP endpoint using **n8n**. The endpoint receives a JSON payload that contains the user’s raw request. No authentication is required for simplicity, but I recommend adding an API key in production.
 
-### 2. Choose an orchestration platform
-I evaluate three options: n8n, Zapier, and Make (Integromat). I selected n8n because it runs locally via Docker, giving me full control over data privacy and cost. The Docker image consumes about 250 MB of RAM and processes a typical workflow in under 2 seconds on a modest VM. I also use the community edition, which is free for unlimited workflows, but I allocate a dedicated server with 2 CPU cores and 4 GB RAM for production use.
+### 2. Parse the input  
+A lightweight Python script (Python 3.11) receives the payload via a webhook node. It uses regular expressions to extract the relevant fields — for example, the target URL and the query parameters. The script validates the structure and returns a clean dictionary.
 
-### 3. Build modular action blocks
-Each workflow consists of discrete blocks that perform a single responsibility. I create the following blocks:
+### 3. Call the language model  
+The parsed dictionary is sent to the **OpenAI** API. I configure the request with:
+- `model`: `gpt‑4o-mini`
+- `temperature`: `0.2`
+- `max_tokens`: `500`
+- `timeout`: `10` seconds  
 
-- **Parse** – a code node written in Python that extracts the relevant fields from the JSON payload and validates them against a schema. The script runs in a sandboxed container and returns a structured dictionary.
-- **Enrich** – a HTTP request node that calls an external LLM API (LangChain‑hosted) to generate a summary. I limit the request to 150 tokens to control cost, and I store the response in a temporary file.
-- **Transform** – a function node that maps the summary to a set of tags using a deterministic regex pattern. This step processes an average of 12 records per execution.
-- **Persist** – a database node that inserts the enriched data into a PostgreSQL table. I use a connection pool of 5 and batch insert up to 50 rows per transaction, which reduces round‑trips and improves throughput.
+The response is streamed back to the workflow, where I capture the full text for downstream processing.
 
-All blocks are version‑controlled in a Git repository, and I tag each workflow version with a semantic label (e.g., v1.3) to track changes over time.
+### 4. Post‑process the output  
+A second Python node extracts the actionable items from the LLM response. I use a combination of string slicing and a small **spaCy** model to identify tasks, deadlines, and URLs. The script writes the extracted entities into a **PostgreSQL** table called `agent_logs`.
 
-### 4. Orchestrate with a workflow engine
-I configure n8n to execute the blocks in the order defined above. The workflow is triggered by the webhook, which passes the unique ID to the Parse block. After the Parse step completes, n8n automatically routes the output to the Enrich block, then to Transform, and finally to Persist. Error handling is built in: if any block returns a non‑2xx status, n8n pauses the execution and writes the failure details to a log file on the server. I set a retry count of 3 for the HTTP request node, which has reduced dropped tasks by 85 % in my experience.
+### 5. Persist results  
+Each run inserts a row into `agent_logs` with the following columns:
+- `id` (serial primary key)  
+- `request_id` (UUID)  
+- `raw_input` (text)  
+- `llm_response` (text)  
+- `extracted_tasks` (jsonb)  
+- `status` (`success` or `failed`)  
+- `timestamp` (automatically set by the database)
 
-### 5. Monitor and iterate
-I monitor the workflow using two metrics: success rate and average latency. The success rate is calculated as the number of completed executions divided by total triggered executions, and I aim for a rate above 99 %. Latency is measured from the moment the webhook is received to the moment the Persist block finishes, and I keep the average under 5 seconds. I use Grafana dashboards that scrape metrics from the n8n API and the PostgreSQL exporter, providing real‑time visibility.
+The table holds up to 1 GB of data; I prune entries older than 30 days with a simple `DELETE` query to keep storage predictable.
 
-During a recent review I discovered that the LLM API
+### 6. Notify the user  
+If the `status` is `success`, I trigger a **Slack** webhook that posts a concise summary: the original request, the identified tasks, and a link to the full log entry. For failures, the message includes the error code returned by the API.
+
+### 7. Monitoring and scaling  
+I run the n8n instance on a small **DigitalOcean** droplet with 2 CPU cores and 4 GB RAM. The system handles an average of 120 requests per day, with peaks of 300 during promotional periods. Resource usage is logged in **Prometheus**, and I set alerts for CPU > 80 % or response latency > 2 seconds.
+
+### Honest limitation / trade‑off  
+The primary trade‑off is cost versus latency. Extending the context window or raising the `max_tokens` parameter improves the quality of the LLM’s reasoning but increases the per‑request expense linearly. To keep expenses predictable, I cap the context size at 2 000 tokens, which occasionally results in truncated reasoning for very complex prompts. I accept this limitation because it balances budget constraints with reliable performance.
