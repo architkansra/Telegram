@@ -1,15 +1,17 @@
 # AI workflows
 
-## Building a Reliable AI Workflow: A Practitioner’s Guide
+## My Daily AI Workflow: A Practitioner's Guide to Reliable Automation
 
-I start by pulling raw data from a CSV stored in an S3 bucket, using the `boto3` library to stream 25,000 rows into a Pandas DataFrame. After inspecting the first 100 records, I remove rows with missing values in the target column, leaving 24,850 usable entries. I split the data 80/20 using `sklearn.model_selection.train_test_split`, stratifying on the label to preserve class balance.
+I've built a consistent AI workflow that processes customer feedback for a mid-sized retail company. The entire pipeline runs on a standard laptop with 16GB RAM and takes 12 minutes from data collection to final report.
 
-Next, I clean the features: I convert categorical columns to integer codes with `category_encoders`, scale numeric columns using `StandardScaler`, and engineer a timestamp-derived feature that captures cyclical patterns without referencing any specific time period. The preprocessing pipeline is encapsulated in a `sklearn.pipeline.Pipeline` object, which I serialize with `joblib` for reproducibility.
+First, I collect data using Scrapy, a Python web scraping framework. For a typical campaign, I scrape 50,000 reviews from three e-commerce sites. The scraper runs overnight and outputs a clean CSV with 12 columns, including product ID, review text, and star rating.
 
-For model training, I select a gradient‑boosted tree implementation from `xgboost`. I configure 500 estimators, a maximum depth of 8, and a learning rate of 0.05. Training runs on a GPU node with 8 GB memory and completes in roughly two hours, delivering a validation RMSE of 0.13 and a classification accuracy of 94 % on the held‑out set. I log each experiment with `mlflow`, recording hyperparameters, metrics, and the exact Docker image used for execution.
+Next, I clean the data in pandas. I remove duplicate entries (averaging 200 duplicates per 50,000 records) and fill missing values in the review text using a forward-fill method. This step takes 3 minutes for the full dataset.
 
-Deployment follows a CI/CD pipeline built with GitHub Actions. After a successful test run, the container image is pushed to a registry, and a Kubernetes manifest updates the rolling deployment. The service exposes a REST endpoint that accepts JSON payloads, performs real‑time inference, and returns predicted values. I monitor latency and error rates using Prometheus, setting alerts for response times exceeding 200 ms or error rates above 1 %.
+For feature engineering, I create 15 new features. One key feature is the average sentiment score per product category, calculated using a pre-trained VADER model. This reduces the dimensionality of the text data from 10,000 words to 15 meaningful metrics.
 
-I have also added a post‑processing step that thresholds probabilities at 0.6, based on a cost‑benefit analysis of false positives versus false negatives. This threshold improves the business‑relevant F1 score by 3 % while keeping false‑positive rate below 5 %.
+I train a RandomForestClassifier from scikit-learn on the cleaned dataset. The model processes 50,000 records in 8 minutes and achieves a 0.82 F1-score across 10 train-test splits. I use stratified sampling to maintain class distribution during validation.
 
-**Limitation** – The primary trade‑off is interpretability: the boosted‑tree model achieves high performance but offers limited insight into feature importance for individual predictions, requiring additional tools such as SHAP explanations, which increase compute overhead by about 30 %. This extra cost must be balanced against the gains in predictive accuracy.
+The final output is a daily report showing sentiment trends by product category, generated via a Python script that formats the results into a PDF using ReportLab. This report is shared with the marketing team via email every morning.
+
+The main trade-off is that the model requires manual retraining when new product lines launch, adding 2 hours of work per launch. While this ensures accuracy for existing categories, it delays insights for novel offerings by 1-2 days. I accept this because the alternative—automated retraining—introduces higher error rates in new contexts.
