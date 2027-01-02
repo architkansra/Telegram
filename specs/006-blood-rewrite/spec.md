@@ -107,13 +107,16 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-055**: Port pure LLM consensus vote lists, majority, and sorted issue aggregation without model calls or debate execution.
 - **FR-056**: Port pure clip manifest mark-posted/reject transitions and lexical safe-delete path validation without manifest writes or file deletion.
 - **FR-057**: Port pure radar reverse-draft dedupe, limits, and optional age-cutoff selection without draft file reads or network fetches.
+- **FR-058**: Port pure approval proposal summaries and resolution outcomes without executor or Telegram calls.
+- **FR-059**: Port pure rewrite-candidate filtering, bounded menus, and election fallback without model calls.
+- **FR-060**: Port pure staggered retry and remake decisions without Telegram, publishing, or durable queue writes.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (183 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (189 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 

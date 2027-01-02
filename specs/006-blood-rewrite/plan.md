@@ -43,6 +43,7 @@ blood/
 ├── telegram_core/
     ├── package.blood
     ├── lib.blood
+    ├── approvals.blood
     ├── callback.blood
     ├── result.blood
     ├── scheduler.blood
@@ -73,10 +74,12 @@ blood/
     ├── campaign_compliance.blood
     ├── main_audit.blood
     ├── posting_schedule.blood
+    ├── posting_retry.blood
     ├── master.blood
     ├── skill_discovery.blood
     ├── llm_text.blood
     ├── llm_consensus.blood
+    ├── llm_candidates.blood
     ├── radar_drafts.blood
     ├── research.blood
     ├── quality.blood

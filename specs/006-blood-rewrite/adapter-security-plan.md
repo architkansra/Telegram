@@ -16,8 +16,8 @@ This plan does not claim that the live project has been completely rewritten in 
 
 | Area | Blood pure logic | Live adapter retained in Python |
 |---|---|---|
-| Telegram commands, approvals, and message routes | `lib.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
-| Research, AI, account watch, trends, prospects, and suggestions | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `llm_verdict.blood`, `llm_text.blood`, `llm_consensus.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood`, `suggestion.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, `suggestion_manager.py`, provider/link network calls |
+| Telegram commands, approvals, and message routes | `lib.blood`, `approvals.blood`, `callback.blood`, `router.blood` | `main.py` transport, owner checks, Telegram API, `router.py` persistence/delivery |
+| Research, AI, account watch, trends, prospects, and suggestions | `research.blood`, `quality.blood`, `result.blood`, `ai_adapter.blood`, `llm_verdict.blood`, `llm_text.blood`, `llm_consensus.blood`, `llm_candidates.blood`, `account_watch.blood`, `trend.blood`, `prospector.blood`, `suggestion.blood` | `radar.py`, `llm.py`, `account_watcher.py`, `trend_engine.py`, `prospector.py`, `suggestion_manager.py`, provider/link network calls |
 | Web radar | `web_radar.blood` | `web_radar.py`, public source fetches and cache writes |
 | Executor text helpers | `executors_text.blood` | `executors.py` and platform API clients |
 | Resume and text utilities | `text_tokens.blood`, `resume.blood` | `resume.py`, repository/state collection and file writes |
@@ -27,7 +27,7 @@ This plan does not claim that the live project has been completely rewritten in 
 | Skill loading | `skill_loader.blood` | `skill_loader.py`, skill file reads and cache writes |
 | Error and link monitoring | `errorbox.blood` | `errorbox.py`, ledger writes, link verification, and Telegram lane delivery |
 | Audit and manager oversight | `auditor.blood`, `audit_manager.blood`, `main_audit.blood` | `auditor.py`, `audit_manager.py`, `main_audit.py`, report/error-ledger reads and error recording |
-| Posting schedule and approvals | `posting_schedule.blood` | `posting_schedule.py`, Telegram approval and publishing adapters |
+| Posting schedule and approvals | `posting_schedule.blood`, `posting_retry.blood`, `approvals.blood` | `posting_schedule.py`, Telegram approval and publishing adapters |
 | State, synchronization, reminders, and settings | `state.blood`, `state_queue.blood`, `state_persistence.blood`, `state_guard.blood`, `reminder.blood`, `settings.blood` helpers | `state_store.py`, `reminder.py`, `settings.py`, full `state_guard.py` JSON/Git sync |
 | Publishing and live manager | `publishing.blood`, `manager.blood`, `live_manager.blood` | `executors.py`, `live_manager.py`, and platform API clients |
 | Posting, clips, alarms, and campaign updates | `posting.blood`, `clip.blood`, `clip_pipeline.blood`, `campaign_compliance.blood`, `clip_team.blood`, `campaign.blood`, `universal_video.blood`, `source_capture.blood`, `source_direct.blood`, `alarm.blood`, `campaign_update.blood` | `posting_schedule.py`, `clip_pipeline.py`, `clip_team.py`, `alarm.py`, `campaign_alarm.py`, media/audio tools |
