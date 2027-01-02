@@ -98,11 +98,11 @@
   "last_commit": "154654b1c6d9bec8e25e94499697a79aa7a5e3fd",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Maximum AI Solutions built for community needs by an Institution - India Book of Records",
+    "topic": "\u092c\u0949\u0930\u094d\u0921\u0930-\u0917\u093e\u0935\u0938\u094d\u0915\u0930 \u091f\u094d\u0930\u0949\u092b\u0940",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "hashnode",
     "used_by": [
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
