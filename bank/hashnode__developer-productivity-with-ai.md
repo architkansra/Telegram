@@ -1,44 +1,61 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI: A Practical Playbook for Shipping Better Code Without Losing Your Judgment
+# How I Actually Use AI to Ship Code Faster (Without Losing Understanding)
 
-My first useful AI productivity win was embarrassingly small: generating the boring middle 80% of a CRUD endpoint so I could spend my attention on the authorization rule that actually mattered. The code was not brilliant. It was not supposed to be. It was the same controller shape, the same request object, the same validation pattern, the same error mapping I had written many times before. Once I stopped asking AI to “build the feature” and started asking it to produce a draft inside my existing conventions, the whole workflow changed.
+I've been writing production software for about eight years, and for the last two I've used AI tools daily. My commit frequency hasn't changed. What changed is where my time goes — less boilerplate, more design decisions. That's the real productivity gain, and it took me a while to see it.
 
-This article is the setup I use when I want AI to make me faster without turning me into a spectator in my own codebase. It is less about magic prompts and more about where AI fits in the developer loop: understanding, drafting, verification, review, and maintenance.
+Here's what my actual workflow looks like, the tools I use, what I stopped doing, and the one trade-off I've accepted.
 
-## Start with a boring baseline, not a vibe
+## The 40-Minute Rule I Set for Myself
 
-Before you add any AI tool to your workflow, measure the work you already do. Pick three or four recurring tasks and time them honestly for a couple of weeks of normal work:
+Before any AI tool touches a task, I estimate it. If I think it'll take under forty minutes, I write it by hand. Above that, I reach for AI first.
 
-- Time from ticket pickup to first meaningful commit
-- Time to write a test for an existing bug
-- Time to understand an unfamiliar module
-- Time from PR opened to approved
-- Number of review comments per PR
-- Number of escaped defects found after merge
+The reason: small tasks are where you build context. Hand-writing a 30-line utility function keeps my mental model of the codebase current. Handing that to an AI saves five minutes but costs me familiarity that I'll need later when debugging something bigger.
 
-You do not need a perfect dashboard. A spreadsheet with 20 rows is enough. The point is to separate “AI feels fast” from “AI removed 18 minutes from a task I do every day.”
+Above forty minutes, the calculus flips. A database migration script, a test suite for a new endpoint, refactoring a module from callbacks to async/await — these are high-volume, low-creativity tasks where AI excels and my brain adds less value.
 
-A good baseline also keeps you from optimizing the wrong thing. If your bottleneck is unclear requirements, AI will not fix it. If your bottleneck is waiting for review, AI may make the queue worse by producing larger PRs. If your bottleneck is flaky tests, AI-generated code will just fail faster.
+## My Actual Tool Stack
 
-## Where AI genuinely helps
+I use three tools, each for a different job:
 
-The highest-leverage uses are usually not “write my app.” They are narrower, more mechanical, and easier to verify.
+**GitHub Copilot in VS Code** — inline completions. I keep it on for TypeScript and Python, off for Rust (the completions are unreliable enough to be distracting). My acceptance rate is around 35%. The key metric isn't acceptance rate though — it's how often I accept *and then modify*. That number is about 60%. The AI gives me a scaffold; I reshape it.
 
-**1. Orientation inside unfamiliar code.**  
-When I open a module I do not know, I ask the assistant to summarize the public surface, the main data flow, and the risky edges: “Explain what this service does, list the important functions, identify where errors are swallowed, and tell me what I should read first.” Then I verify against the actual files. This turns a 60-minute archaeological dig into a 15-minute map-making session.
+**Cursor for multi-file edits** — when I need to rename a concept across twelve files or extract a shared module, I use Cursor's composer. I write a precise prompt: "Extract the validation logic in `services/users.ts` and `services/orders.ts` into a new module `lib/validation.ts`, preserving all existing tests." Vague prompts produce vague diffs. Specific prompts produce reviewable diffs.
 
-**2. Boilerplate with your patterns, not generic patterns.**  
-Give the model examples of your house style: a controller, a service, a test, an error class, a migration. Ask for the next piece to match those examples. Specificity matters. “Write a repository method” produces average code. “Write it like `UserRepository.ts`, using the same result wrapper and the same transaction helper” produces something you can actually merge after review.
+**Claude for architecture and debugging** — I paste the failing test, the relevant source, and my hypothesis. I ask it to find the flaw in my reasoning, not to fix the bug. This distinction matters. If I ask "fix this," I get a patch I don't understand. If I ask "where is my assumption wrong," I get a pointer I can verify.
 
-**3. Test scaffolding.**  
-AI is good at producing the first draft of table-driven tests, edge-case matrices, and regression tests for a reported bug. I still decide what “correct” means, but I no longer start from a blank file. A useful prompt is: “Given this function and this bug report, list the cases that would have caught it, then generate the test skeletons. Do not invent business rules; mark assumptions explicitly.”
+## The Workflow That Actually Saves Time
 
-**4. Refactoring assistance.**  
-For mechanical refactors—renaming concepts, extracting helpers, converting callbacks to async flows, replacing repeated conditionals with a strategy map—AI can propose a sequence of small commits. I ask for the plan before the diff. Plans are cheap to reject; giant diffs are expensive to review.
+For a typical feature — say, adding a new API endpoint with validation, persistence, and tests — here's my sequence:
 
-**5. Review preparation.**  
-Before opening a PR, I paste the diff and ask for a hostile review: “Find correctness bugs, missing tests, migration risks, and places where this violates our existing patterns.” It will not catch everything, but it reliably catches the embarrassing category: unused variables, inconsistent naming, missing null checks, and forgotten call sites.
+1. **Write the interface first, by hand.** Function signatures, types, the shape of the response. This is design work. AI is bad at design because it doesn't know my system's constraints.
 
-**6. Documentation that stays close to code.**  
-I use AI to draft README updates, ADRs, runbooks, and on
+2. **Ask AI to implement the happy path.** I give it the interface and say "implement this. No error handling yet." I get back 80% of the code in seconds.
+
+3. **Hand-write the error handling.** This is where bugs live. AI generates plausible-looking error handling that misses edge cases I know about because I've been burned by them before.
+
+4. **Ask AI to write tests.** I review them ruthlessly. AI tests tend to test implementation, not behavior. I rewrite about half.
+
+5. **Run everything.** Fix what breaks. This step hasn't changed.
+
+Total time for a medium feature: roughly 90 minutes. Previously: about 3 hours. The 90 minutes I spend now is higher-quality time — more of it is decision-making, less is typing.
+
+## What I Stopped Doing
+
+I stopped asking AI to write commit messages. They're always too verbose and miss the "why." I stopped asking it to review my PRs — it catches style issues but misses logic bugs. I stopped using it for anything involving security-sensitive code (auth, token handling, crypto). The risk/reward isn't worth it, and I don't trust my own review of AI-generated security code enough.
+
+## The Honest Trade-Off
+
+Here's the limitation I live with: **I'm slower at code I haven't written.**
+
+When I hand-write a module, I build a mental model. I know where the sharp edges are. When AI writes it, I review it, I test it, it passes — but six weeks later when a bug surfaces, I'm starting from scratch. I don't have the implicit knowledge of *why* that code is shaped that way.
+
+My mitigation: I require myself to explain any AI-generated module in a comment block at the top before I merge it. If I can't explain it in three sentences, I rewrite it. This costs time. It's the trade-off I've accepted.
+
+The productivity gain is real. The understanding cost is real. Pretending otherwise is how you end up with a codebase nobody — including you — can debug.
+
+## The One Metric I Track
+
+I measure one thing: time from "start feature branch" to "PR ready for review." Before AI: average 4.2 hours. After: 1.8 hours. That's the number I believe in. Everything else — lines of code, acceptance rates, prompt counts — is vanity.
+
+If your number isn't moving, your AI usage is probably cargo-culting. You're accepting suggestions you don't understand to feel fast. Slow down, write more by hand, and the real gains show up.
