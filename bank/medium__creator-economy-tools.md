@@ -1,80 +1,55 @@
 # Creator economy tools
 
-# The Creator Economy Stack I'd Build From Scratch With $500
+# The Creator Economy Tools I Actually Use Every Week (and the Ones I Dropped)
 
-I spent three years testing tools so you don't have to. Here's what stays in the kit.
+I've been making content for revenue for about six years now. In that time I've signed up for, paid for, and abandoned more software than I care to count. The creator economy has no shortage of tools promising to "10x your workflow," and most of them are solving problems you don't actually have.
 
----
+So here's what I actually keep open in my browser and on my phone. Not a sponsored list. Not a roundup of everything that exists. Just the stack I'd rebuild tomorrow if my laptop died.
 
-When I started, I treated every creator tool like a rescue mission. If a platform promised to 10x my reach or automate my revenue, I signed up, entered my card, and forgot about it. At peak, I was paying $380/month across seventeen services and using maybe four of them daily. The rest were just guilt subscriptions.
+## Content Creation: CapCut and Descript
 
-Eventually I did what I should have done on day one: I audited everything by last-used date and deleted anything I hadn't opened in thirty days. That cut my stack to six tools and dropped my monthly cost to $47. Revenue didn't fall. If anything, it went up, because I had fewer dashboards to check and more time to make things.
+Video is where most of my revenue lives, so this is where I spend money without guilt.
 
-This is the stack I'd rebuild today with a $500 budget and a blank slate.
+CapCut Pro costs me $9.99/month. I use it for short-form content — reels, TikToks, YouTube Shorts. The auto-caption feature saves me roughly two hours per week, and the template library means I can produce a finished short in about 25 minutes. The one thing I dislike: the asset library pushes trends hard, and if you're not careful your content ends up looking like everyone else's. I ignore the templates entirely and build from scratch every time.
 
-## The Foundation: One Place to Publish
+Descript is my long-form editor at $24/month. The transcript-based editing is genuinely transformative. I can remove filler words, cut sections, and rearrange segments by editing text instead of scrubbing through a timeline. For a 20-minute video, this cuts my editing time from roughly four hours to about 90 minutes. The overdub feature — where it generates your voice to fix flubbed lines — works well enough that I use it maybe twice per video. It's not perfect, but it's good enough that I've stopped doing retakes.
 
-Everything starts with where your work lives. Not where it's distributed — where it *lives*.
+Total video stack: about $34/month.
 
-I use a simple static site generator (Hugo, paired with a $20/year domain and free Cloudflare Pages hosting) as my canonical home. Total cost: $20/year. Every essay, guide, and resource gets published there first. Then it gets repurposed into threads, clips, and newsletters.
+## Writing and Newsletters: Notion + Beehiiv
 
-The reason this matters: platforms die, algorithms shift, and accounts get suspended. I've lost two Instagram accounts to policy changes I had no control over. Owning your archive means you can point people somewhere that won't disappear. A static site also loads fast, scores well on search, and costs almost nothing to maintain.
+I write newsletters twice a week. My entire content calendar lives in Notion. I've built a simple database with fields for title, platform, status (idea, drafted, scheduled, published), publish date, and a link to the draft. That's it. I tried more elaborate systems with tagging, content pillars, and analytics dashboards. They broke within a month because I didn't maintain them. Simple wins.
 
-If you're not technical, Carrd or a simple Notion site works fine for the first year. Don't overthink this layer. The point is permanence, not perfection.
+Beehiiv runs my newsletter. I migrated from Substack about a year ago primarily for the analytics and the referral program. Beehiiv's growth tools — specifically the recommendation network and the referral system — have accounted for roughly 40% of my new subscribers. The free tier supports up to 2,500 subscribers. I'm on the Scale plan at $42/month, which unlocks custom domains, advanced analytics, and the ad network. The ad network is hit or miss depending on your niche, but in my case it covers about 60% of the subscription cost.
 
-## The Distribution Layer: Pick Two, Not Five
+One honest trade-off: Beehiiv's editor is not as clean as Substack's. The writing experience is slightly clunkier, and the formatting options are more limited. I've adapted, but if you care deeply about the writing experience itself, Substack still wins on that front.
 
-Here's where most creators burn money and attention. They maintain six social accounts, each with a different tone, and wonder why growth is flat.
+## Scheduling and Distribution: Buffer
 
-I run two distribution channels. That's it. For long-form and professional writing, I use a newsletter (Buttondown, $9/month for up to 1,000 subscribers). For short-form and conversation, I use one short-form platform.
+Buffer handles scheduling across five platforms: X, LinkedIn, Instagram, Facebook, and Threads. I use the Essentials plan at $6/month per channel, so roughly $30/month total. Buffer's interface is clean, the scheduling queue works reliably, and the analytics are good enough that I don't need a separate tool.
 
-Two channels means I can actually learn the rhythm of each. When I tried four, I posted everywhere and connected nowhere. When I cut to two, my per-platform engagement doubled within two months because I was present instead of broadcasting.
+I post three times a day across platforms, which means about 15 scheduled posts per day. Buffer's queue feature lets me bulk-schedule, and I spend about 45 minutes every Sunday loading the week. That's my entire social media management time. If I had to log in to each platform individually, I'd spend four hours minimum.
 
-The cost here is $9/month for the newsletter tool plus whatever your short-form platform costs (usually free). Budget: $108/year.
+I tried Hootsuite and Sprout Social. Both are more powerful and more expensive. Hootsuite's interface felt cluttered, and Sprout's pricing at $249/month was absurd for a solo creator. Buffer does 90% of what they do at a fraction of the cost.
 
-## The Monetization Layer: One Primary, One Backup
+## Monetization and Payments: Stripe + Gumroad
 
-I sell two things: a paid newsletter tier and a digital product (a 40-page guide). The paid tier runs through the newsletter platform's built-in payment integration. The guide runs through Gumroad, which takes a small percentage per sale plus a flat monthly fee on higher tiers.
+Stripe handles all my direct payments — course sales, consulting bookings, and one-off services. The fees are 2.9% + $0.30 per transaction. I've never had an issue with payouts or disputes, and the dashboard makes tax reporting straightforward.
 
-I don't use membership platforms, course builders, or tip jars. Not because they're bad — because I don't have the audience size to justify the complexity. A paid newsletter plus a single downloadable product is the simplest revenue model I've found, and simple means I actually maintain it.
+Gumroad handles my digital products — templates, guides, and small courses. I list products on Gumroad because the marketplace brings organic traffic. About 25% of my product sales come from Gumroad's internal discovery, not my own marketing. Gumroad takes 10% + $0.50 per sale, which is steeper than Stripe, but the built-in audience justifies the fee in my case. If you're only selling to your own audience, use Stripe directly and skip Gumroad's cut.
 
-Gumroad: roughly $10/month base. Newsletter payment processing: included in the $9/month. Total: $120/year.
+## Analytics: Plausible
 
-## The Production Layer: The Tools That Actually Touch Your Work
+I run Plausible Analytics on my personal site and landing pages. It costs $9/month for up to 10,000 pageviews. I chose it over Google Analytics because the dashboard takes about 30 seconds to understand, and I don't need to configure anything. Google Analytics is more powerful, but I was spending more time navigating GA4 than actually using the data.
 
-This is where I spend the most per tool, because it directly affects output quality.
+Plausible gives me pageviews, unique visitors, referral sources, top pages, and bounce rate. That's enough to make decisions about what content to produce and where to promote. Anything more granular and I'd be optimizing for metrics that don't move revenue.
 
-**Writing:** I draft in iA Writer ($50 one-time). It's distraction-free, syncs across devices, and exports clean Markdown. I've tried Notion, Obsidian, Google Docs, and Scrivener. Each has strengths, but iA Writer's speed and lack of features (counterintuitive, I know) keeps me moving. The lack of a feature list is the feature.
+## The Honest Accounting
 
-**Editing:** Grammarly's free tier catches typos and obvious errors. I don't pay for the premium version. For structural editing — cutting, reordering, tightening — I use a simple read-aloud pass. Hearing your own words spoken back reveals repetition and bloat that your eyes skip.
+My total monthly tool spend: roughly $130. That's $34 for video, $42 for newsletter, $30 for social scheduling, $9 for analytics, and $15 for miscellaneous (Canva Pro at $12.99 and a stock photo subscription at $2.99).
 
-**Design:** Canva Pro at $13/month. This is the one recurring expense I'm genuinely happy about. I use it for newsletter headers, social graphics, and simple PDF formatting. The brand kit feature alone saves me hours. Total: $156/year.
+The honest limitation: this stack works for me because I'm a solo creator with no team. If I were managing a team of five, I'd need collaborative tools, approval workflows, and role-based access that none of these provide well. The moment you add people, the stack changes entirely. Every tool I've mentioned is built for individuals, and they all get awkward fast when you try to share workflows.
 
-**Video/Audio:** I don't produce either. That's a deliberate choice, not a missing capability. Every creator doesn't need to be on video. If you do, Descript ($24/month) is the tool I'd pick based on what I've seen from peers — but I'm not speaking from deep personal use, so treat that as a recommendation to investigate, not a guarantee.
+The other trade-off: I pay for convenience. Could I edit video in free tools? Yes. Could I schedule posts manually? Yes. Could I self-host analytics? Yes. I've done all three. The time I recovered by paying for these tools is worth far more than $130/month. But that math only works if you're actually using them consistently. A tool you pay for and don't use is worse than no tool at all.
 
-## The Analytics Layer: Less Than You Think
-
-I check analytics once a week, not daily. The daily check is a trap — you'll over-optimize for short-term spikes and lose sight of what actually builds audience over months.
-
-I use Plausible ($9/month) for my site — privacy-friendly, simple, no cookie banner needed. For the newsletter, I use the built-in analytics from Buttondown. That's it. No heat maps, no funnel builders, no A/B testing suites.
-
-The metrics I track: unique visitors per week, newsletter open rate (trend over six weeks, not any single send), and conversion rate from visitor to subscriber. Three numbers. If you're tracking more than five, you're probably procrastinating.
-
-## The Full Budget
-
-Let's add it up:
-
-- Domain + hosting: $20/year
-- Newsletter (Buttondown): $108/year
-- Gumroad: $120/year
-- iA Writer: $50 one-time
-- Canva Pro: $156/year
-- Plausible: $108/year
-
-**Total first-year cost: $562** (with iA Writer's one-time fee pushed into year one). Subsequent years drop to $512 since the writing software is already paid.
-
-That's $47/month. Not $380. And the difference between those two numbers is the difference between a hobby that pays for itself and a business that's bleeding cash on tools you don't use.
-
-## The Honest Limitation
-
-Here's what this stack can't do: it won't scale gracefully past about 5,00
+If you're starting from zero, my recommendation is: pick one platform, pick one creation tool, and pick one distribution tool. Don't buy the full stack on day one. Add tools only when a specific bottleneck is costing you time or revenue that exceeds the tool's price. That's the filter I
