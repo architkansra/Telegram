@@ -1,57 +1,71 @@
 # AI agent workflows
 
-# The Agent Workflow That Stopped Breaking My Pipelines
+# I Built 14 AI Agent Workflows So You Don't Have To: Patterns That Actually Survive Production
 
-I spent three months watching my "agent" collapse the moment a tool call returned something unexpected. The fix wasn't a smarter model. It was a boring workflow shape: plan, execute, verify, repair. Here's the exact version I run now.
+I run a small consulting practice where I build AI agent workflows for clients who have already burned money on demos that looked great in a Loom video and fell apart on real inputs. This is the field guide I wish someone had handed me before I lost three weeks debugging an agent that kept re-querying the same API endpoint in a loop.
 
-## What I Mean by "Agent Workflow"
+## What "Agent" Means When You Stop Marketing
 
-Not a chatbot with tools. A workflow where a model decides the next step, calls a tool, observes the result, and decides again. The difference matters: chatbots answer, agents act. My rule is simple: if the system can change external state (write files, hit APIs, send emails), it's an agent and it needs the four-phase loop.
+Strip away the launch tweets. An agent workflow is a program where an LLM makes a decision about what to do next, performs an action through a tool, observes the result, and decides again. That loop — plan, act, observe, reflect — is the whole thing. Everything else is plumbing.
 
-## The Four-Phase Loop I Actually Use
+The moment you accept that definition, two consequences follow. First, determinism is gone; you are now running a probabilistic state machine. Second, the failure modes shift from "syntax error" to "quietly wrong for four hours before anyone notices."
 
-**1. Plan.** Before any tool fires, the model writes a numbered plan as plain text. Not JSON. Not a schema. Plain text. I store it in a `plan` field and show it to the user.
+I design every workflow around those two facts.
 
-Why plain text? Because I can read it. When something breaks at 2 AM, a JSON plan with seventeen nested keys is useless. A numbered list I can skim in ten seconds.
+## The Four Patterns I Actually Ship
 
-**2. Execute.** Each step runs one tool call. One. Not three in parallel "to save time." I tried parallel execution for a while and the failure modes multiplied: partial successes, ordering bugs, one tool's output feeding wrong into another. Sequential execution is slower and almost never breaks.
+After 14 workflows across six clients, I have settled on four patterns. Each one solves a specific shape of problem.
 
-**3. Verify.** After each tool call, a separate prompt asks: "Did this step achieve its stated goal? Answer YES or NO plus one sentence." This is the cheapest reliability gain I've ever bought. Roughly 8% of steps fail silently without it; with it, near zero, because the NO triggers a repair.
+### 1. The ReAct loop for bounded tasks
 
-**4. Repair.** On NO, the model gets the original plan, the failed step, and the tool output. It produces a revised single step. One retry. Not infinite loops. If repair fails, I surface to a human with full context.
+A single agent with three to six tools, a hard cap on iterations, and an explicit stop condition. I set `max_iterations=8` by default and require the model to return a structured `{"done": bool, "reason": str}` object every cycle. If it hits eight cycles without `done=true`, the workflow aborts and routes to a human queue.
 
-## Concrete Setup
+This pattern handles about 60% of what clients ask for: "read these 12 PDFs and extract a compliance table," "classify these 400 support tickets into our taxonomy," "find the three most relevant internal docs for this question."
 
-- Planner prompt: ~400 tokens, lists available tools with one-line descriptions.
-- Executor: routes one tool call per step, max 12 steps per run.
-- Verifier: separate small model call, ~120 tokens, forced `YES`/`NO` prefix.
-- Repair: full context, max one attempt.
+### 2. Planner-executor split for long tasks
 
-I cap at 12 steps because beyond that the plan drifts and the user loses the plot. If a task needs more, I split it into two runs with a handoff note.
+One expensive model writes a plan as a JSON array of steps. A cheaper model executes each step with its own tools. The planner runs once; the executor runs N times. On a 12-step research task, this cut my token bill from roughly $4.20 to $0.90 per run while keeping output quality within 5% on my eval set.
 
-## A Real Example: Weekly Research Digest
+The trick is making the plan steps atomic and independently verifiable. "Research competitor pricing" is a bad step. "Fetch pricing page for vendor X and extract the enterprise tier monthly rate" is a good step.
 
-Input: "Summarize the top 5 papers on retrieval-augmented generation from this week's arXiv batch."
+### 3. Map-reduce over documents
 
-Plan (generated):
-1. Fetch arXiv RAG papers from last 7 days.
-2. Filter to 5 most cited or discussed.
-3. Fetch abstracts.
-4. Summarize each in 3 sentences.
-5. Combine into digest email draft.
+For anything over 30 pages, I chunk, summarize each chunk in parallel with cheap calls, then reduce with one strong call. Chunk size matters more than people think. I use 1,800-token chunks with 200-token overlap. Below 1,200 tokens I lose too much context; above 2,500 tokens the per-chunk summaries start dropping specifics.
 
-Execution: step 1 calls arxiv search tool. Step 2 fails because "most discussed" has no metric. Verifier says NO. Repair rewrites step 2 to "sort by citation count desc, take 5." Done. Total cost: about $0.18 in API calls, 40 seconds wall time.
+### 4. Human-in-the-loop checkpoints
 
-Before this loop, the same task failed roughly one in four runs. Now it's closer to one in twenty, and the failure is always visible.
+Not a pattern so much as a discipline. Any action with external side effects — sending an email, writing to a database, posting to a CMS — passes through a checkpoint where a human approves a rendered preview. I build the preview as a plain text diff, not a chat message, because reviewers scan diffs faster than prose.
 
-## The Trade-Off I Live With
+## The Tool Layer That Survived
 
-Sequential execution costs time. A 12-step run that could finish in 8 seconds with parallel calls takes 25-30 seconds. For my use cases (digests, file organization, research), that's fine. For anything user-facing with latency expectations under 5 seconds, this shape doesn't fit. I've tried mitigating with streaming partial results, but honestly: if you need fast, use a single-shot pipeline with deterministic routing, not an agent.
+I have standardized on a boring stack because boring stacks page me less at 2 a.m.
 
-## One Honest Limitation
+- **Orchestration:** LangGraph for stateful loops, plain Python for linear pipelines. I stopped using AutoGen after two projects; the abstraction cost exceeded the benefit.
+- **Models:** Claude Sonnet for planning and synthesis, Claude Haiku for execution and classification, GPT-4o-mini as a fallback when a client is already on Azure. I pin model versions by string rather than using "latest" aliases. A `latest` alias silently changed behavior once and cost me a day.
+- **Tools:** Function calling with strict JSON schemas. Every tool returns `{"ok": bool, "data": ..., "error": str}`. No exceptions thrown across the boundary.
+- **Memory:** Postgres with pgvector for retrieval, Redis for short-term state. I tried three vector databases; Postgres won on operability.
+- **Observability:** LangSmith traces plus a custom logger that records every tool call, its arguments, and its result. When something breaks, I need the exact tool call, not a summary.
 
-The verifier is only as good as its prompt. I've seen it say YES to a step that technically completed but produced garbage output (empty search results, HTTP 200 with no data). I now add a rule: "If the tool output contains fewer than 50 characters or an empty array, answer NO." That catches most of it. Some slips through. Nothing is free.
+## The Eval Harness I Refuse to Skip
 
-## Takeaway
+Every workflow ships with an eval set of 40 to 120 cases before it touches production traffic. I build them by hand from real inputs, never from synthetic data. Synthetic evals measure whether the model can pass your imagination of the problem, which is not the problem.
 
-Agents don't fail because models are dumb. They fail because nobody checks the work between steps. Add the verify-and-repair phase, cap steps, keep plans readable, and you'll stop debugging phantom errors at midnight.
+Each case has an input, an expected output in structured form, and a grading function. For extraction tasks I use exact-match on normalized fields. For classification I use F1 per class. For open-ended synthesis I use an LLM judge with a rubric, calibrated against 20 human-graded examples until the judge agrees with me 90% of the time.
+
+I run the full eval set on every model change, every prompt change, and every tool schema change. A run takes roughly four minutes and costs about $3. I consider that the cheapest insurance I have ever bought.
+
+## The Honest Limitation
+
+Here is the trade-off I will not dress up. Agent workflows are hard to make deterministic, and your clients will ask you to make them deterministic. You cannot promise that. What you can promise is a bounded error rate measured on a held-out eval set, plus a checkpoint for anything destructive. I have walked away from two contracts where the buyer wanted 100% accuracy on open-ended extraction. That bar does not exist, and pretending otherwise is how consultants get fired.
+
+## A Checklist Before You Ship
+
+1. Hard cap on iterations, enforced in code not in the prompt.
+2. Every tool returns a structured result; the model never parses free text from a tool.
+3. Eval set built from real inputs, run before and after any change.
+4. Checkpoint before any external side effect.
+5. Pinned model versions.
+6. A human queue for failures, not a retry loop.
+7. A cost ceiling per run, enforced by aborting at a dollar threshold.
+
+Item seven is the one everyone skips. I skipped
