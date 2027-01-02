@@ -1,80 +1,39 @@
 # Online earning basics
 
-# What I Wish Someone Had Told Me Before I Started Earning Online
+# How I Earn Money Online: The Basics That Actually Work
 
-I made $47 my first month. Not $4,700. Forty-seven dollars.
+My first online payment was $12.50 for a 500-word article. It took me three weeks to get it. Since then, I have built a small, repeatable income using only three methods: selling services, selling digital products, and placing affiliate links on pages I already own.
 
-That was 2019. I'd quit a warehouse job, spent three weeks watching YouTube gurus promise "passive income while you sleep," and launched a dropshipping store selling phone cases. I lost $312 on Facebook ads before making a single sale. The guru courses never mentioned that part.
+## The Three Models I Use
 
-Here's what actually works, stripped of the hype.
+**Selling services.** I offer writing, data organization, and basic admin support. Clients pay per project or per hour. I started at $25 per hour and now charge between $50 and $90 per hour depending on the task.
 
-## The Three Models That Pay Real Money
+**Selling digital products.** I create simple templates—spreadsheet trackers, email onboarding sequences, and project checklists—and list them on Gumroad. Gumroad takes 10 percent of each sale; there is no monthly fee. Prices range from $9 to $49.
 
-After five years of trial and error, every legitimate online income stream I've seen falls into one of three buckets. Everything else is a variation or a scam.
+**Affiliate links.** I link to tools I actually pay for, such as my invoicing software and domain registrar. When someone signs up through my link, the company pays me a flat referral fee or a percentage of the first payment. I only link to products I use myself.
 
-**1. Service arbitrage** — You find clients who need work done, hire contractors to do it, and keep the difference. I know a guy clearing $8,000/month managing SEO for local dentists. He writes zero content. He manages two writers he found on Upwork at $0.04/word and charges clients $2,500/month retainers.
+## My Basic Stack
 
-**2. Digital products with zero marginal cost** — Courses, templates, presets, plugins. Build once, sell infinitely. My Notion template for freelance proposals took 40 hours to build. It's made $12,400 over two years. That's $310/hour *retroactively*, but $0/hour for the first six months.
+I keep costs low because early profit margins are thin.
 
-**3. Audience monetization** — Newsletter sponsorships, affiliate commissions, paid communities. Requires 12-18 months of consistent publishing before meaningful revenue. My friend's plumbing newsletter hit $3,200/month in sponsorships at 8,400 subscribers. He writes one issue every Sunday. Hasn't missed a week in three years.
+- **Payments:** PayPal and Stripe. Both charge roughly 2.9 percent plus 30 cents per transaction. No monthly subscription.
+- **Invoicing:** Wave or PayPal invoicing. Free for basic use.
+- **Digital storefront:** Gumroad for products; a simple Carrd page for services.
+- **Email list:** MailerLite. Free up to 1,000 subscribers.
+- **Client sourcing:** Upwork, direct email outreach, and referrals from past clients.
 
-## The Tools I Actually Use
+## Steps I Followed
 
-Not affiliate links. Just what's open in my browser tabs right now.
+1. **Pick one sellable skill.** Writing, spreadsheet cleanup, email management, or basic graphic design. Choose something you can deliver without buying new software.
+2. **Set a starting rate.** I began below market rate to get my first three reviews, then raised prices after each completed project.
+3. **Make a one-page offer.** I used a Carrd site listing what I do, my rate, and a contact form. It took one afternoon to build.
+4. **Contact five people per day.** I emailed small business owners, posted in niche forums, and replied to job boards. Consistency mattered more than the script.
+5. **Ask for a testimonial.** After delivery, I asked every client for a short quote. Those quotes replaced my portfolio when I had no prior work.
 
-**For service work:**
-- Upwork (yes, still) — 20% fee on first $500 with a client, drops to 10% then 5%. I've hired 14 contractors here. Three were disasters. Vet with a $50 paid test task first.
-- Notion — Project management, client portals, SOPs. Free plan covers 90% of what I need.
-- Loom — Async video updates replace 30-minute calls. Clients love it. $12.50/month.
+## The Honest Limitation
 
-**For digital products:**
-- Gumroad — 10% flat fee. No monthly cost. Handles EU VAT automatically. My template sells for $29.
-- ConvertKit — Email sequences, tagging, automations. $29/month up to 1,000 subscribers. Worth it for the visual automation builder alone.
-- Figma — Free for individual use. Build sales pages, course slides, template thumbnails.
+The trade-off is time. Online earning is not passive at the start. I spent six weeks earning less than $100 total before landing a client who booked recurring work. Income is irregular in the beginning, and you trade hours for dollars until you have products or systems that sell without your direct involvement.
 
-**For audience building:**
-- Substack — Free. They take 10% of paid subscriptions. Best discoverability for writers.
-- Hypefury — $29/month for tweet scheduling and auto-plugs. My Twitter grew from 400 to 11,000 followers in 14 months using their "evergreen" feature.
-- Google Search Console — Free. Shows exactly what people search to find you. I write articles targeting keywords with 50-200 monthly searches and zero competition.
+## What I Would Do If I Started Over
 
-## The Sequence That Worked For Me
-
-Month 1-3: Pick *one* model. Not "multiple streams of income." One. I chose service arbitrage — copywriting for SaaS companies. Charged $0.10/word. Wrote 40,000 words my first month. Made $4,000. Hated every minute.
-
-Month 4-6: Systematize. Document every step in Notion. Hire one contractor at 60% of your rate. Keep the 40% spread. My first hire was a stay-at-home mom in Ohio. She's still writing for me.
-
-Month 7-12: Build the digital product *from* the service. Turn your SOPs into a template. Turn your client frameworks into a course. Sell it to people who can't afford your service rates.
-
-Month 13+: Start the newsletter. Document the journey. Share numbers. The audience becomes its own asset.
-
-## The Honest Trade-Off
-
-You will work *more* hours than a 9-5 for the first 18 months. Not fewer. The "laptop lifestyle" photos are staged.
-
-I averaged 60 hours/week my first year. Weekends included. No paid vacation. No health insurance. When a client ghosted on a $3,000 invoice, I ate ramen for two weeks.
-
-The freedom comes *after* the systems are built. Not before.
-
-## What to Ignore
-
-- Anyone selling "the secret" for $997
-- Courses without a public track record you can verify
-- "Passive income" as a starting goal — it's an outcome, not a strategy
-- Platform dependency (TikTok Shop, Amazon FBA, Etsy) without an owned audience backup
-- Masterminds before you're making $5,000/month consistently
-
-## Start This Weekend
-
-1. List every skill someone has paid you for (even $20 counts)
-2. Pick the one you'd tolerate doing for 1,000 hours
-3. Find three people doing it successfully. Reverse-engineer their client acquisition
-4. Build a one-page Notion portfolio. One case study. Even if it's a fake project for a real company
-5. Send 20 personalized pitches. Track responses in a spreadsheet
-
-My first client came from pitch #17. She paid $800 for four blog posts. I rewrote them three times. She referred two more clients.
-
-That's the whole game. Not glamorous. Just repeatable.
-
----
-
-*Still building. Still learning. Still sending pitches.*
+I would skip building a full website. A single offer page, a payment account, and ten direct conversations are enough to test whether people will pay for what you can do. Everything else comes after the first dollar.

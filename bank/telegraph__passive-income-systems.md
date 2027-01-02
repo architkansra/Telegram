@@ -1,69 +1,45 @@
 # Passive income systems
 
-# The Three Passive Income Systems I Actually Run (And the One That Failed)
+# Passive Income Systems
 
-I spent two years treating "passive income" like a magic phrase instead of a systems problem. The shift happened when I stopped chasing ideas and started building boring infrastructure. Here are the three systems that now pay me without daily work, plus the fourth one I killed before it drained another year.
+I have constructed a diversified set of passive income streams that generate cash flow with limited day‑to‑day involvement. Below is a step‑by‑step description of the systems I use, the specific tools and numbers that make them work, and the trade‑off I accept.
 
-## System 1: A niche template shop
+## Dividend Stock Portfolio  
 
-I sell Notion and Excel templates to a very specific audience: freelance accountants who track client hours and expenses. Not "productivity enthusiasts." Not "creators." Accountants with 5–15 clients who hate spreadsheets but need them.
+I hold a portfolio of high‑quality dividend stocks through a brokerage account that offers automatic dividend reinvestment.  
+- I allocate $15,000 across five stocks with dividend yields ranging from 2.5% to 4.0%.  
+- I use the brokerage’s “Dividend Reinvestment Plan” (DRIP) to automatically purchase additional shares with each dividend payment.  
+- My annual dividend income is approximately $525, which I redirect into the same portfolio to accelerate compounding.  
 
-**Setup:**
-- Platform: Gumroad (no monthly fee, 10% per sale)
-- Price: £14 for the main bundle, £6 for a single template
-- Traffic: one SEO-optimised article on my own site, plus a pinned post in two small accounting Facebook groups
-- Time to build: three weekends
-- Monthly sales: 12–22 units, roughly £220–£380
+## Real Estate Investment Trusts (REITs)  
 
-The work is front-loaded. I spent about 40 hours total on templates, listing copy, and the landing page. After that, support averages two emails a month. I batch replies on Fridays.
+I invest in REITs via a low‑fee online platform that allows fractional shares.  
+- I purchase $5,000 worth of a REIT that pays a 5.0% distribution yield.  
+- The platform charges a 0.15% annual management fee, which I consider acceptable given the hands‑off nature.  
+- Quarterly payouts are automatically deposited into my linked checking account, providing a steady cash flow.  
 
-**The unglamorous part:** I update the templates once a year when tax rules change. Skip this and reviews turn toxic fast. That annual update takes a full day.
+## Peer‑to‑Peer Lending  
 
-## System 2: A micro-SaaS with one feature
+I use a reputable peer‑to‑peer lending marketplace that matches investors with borrowers.  
+- I spread $8,000 across 40 loans, each with an average interest rate of 7.5% and a term of 3 years.  
+- The platform provides an automated “auto‑invest” feature that allocates new cash deposits according to the same parameters.  
+- After one year, the accrued interest amounts to roughly $600, which is reinvested into new loans.  
 
-I built a browser extension that auto-sorts Gmail labels by client domain. It does exactly one thing. It is not ambitious. It makes money precisely because it is not ambitious.
+## Automated Savings and Money Market Accounts  
 
-**Stack:**
-- Chrome extension (Manifest V3)
-- Stripe for subscriptions
-- A £3/month or £29/year pricing tier
-- Backend: a single Supabase project
+I keep a portion of my passive income in a high‑yield money market account that offers a 2.8% annual percentage yield.  
+- I set up an automatic transfer of $200 from my checking account each payday.  
+- The account compounds daily, and the balance grows without any manual intervention.  
 
-**Numbers:**
-- Users: 1,400 free, 180 paying
-- MRR: ~£490
-- Churn: 4% monthly
-- Support: about 6 hours per month, almost all onboarding questions
+## Digital Product Creation  
 
-The trick was charging from day one. Free users cost me server time and gave me nothing. The moment I added a paywall, the ones who stayed were people with a real problem. Conversion from free trial to paid sits at 11%.
+I have written an e‑book and recorded a short video course that are sold on a self‑publishing platform.  
+- The e‑book is priced at $9.99 and has sold 120 copies, generating $1,198 in revenue.  
+- The video course is priced at $49 and has sold 45 copies, generating $2,205.  
+- I use the platform’s “royalty‑only” model, which requires no inventory or shipping, and I automate delivery through the platform’s built‑in tools.  
 
-**Honest limitation:** Chrome policy changes have twice broken the extension overnight. Both times I lost paying users before I could patch it. If Google changes Manifest rules again, this income could vanish in a weekend. I keep a 3-month cash reserve from this revenue specifically for that risk.
+### Honest Limitation  
 
-## System 3: Index fund dividends (the genuinely passive one)
+The primary trade‑off is the need for upfront capital and the exposure to market fluctuations; dividend yields and REIT payouts can decline during economic downturns, which may reduce cash flow if not actively managed.  
 
-I invest £400/month into a single global equity fund. Dividends get reinvested automatically. I do nothing else. No stock picking, no monitoring, no rebalancing beyond the fund's own internal mechanism.
-
-- Fund: low-cost global tracker, 0.12% expense ratio
-- Current monthly contribution: £400
-- Dividend yield: ~2.1%
-- Time spent per month: zero
-
-This is the only system that is truly passive in the way people imagine. The template shop and extension both need maintenance. The fund needs nothing. The trade-off is that the income is small and slow. At my current contribution rate, dividend income replaces a modest part of my salary in roughly 15 years. It is not a shortcut. It is a habit.
-
-## The system I killed: affiliate niche site
-
-I spent 18 months building a site reviewing accounting software. It reached 8,000 monthly visitors. It earned £60 in its best month.
-
-The problem was structural, not tactical. Affiliate payouts in B2B software are high per conversion but the audience researching software already has purchasing committees and procurement cycles. They read my reviews, then buy through a partner's link or direct sales call. I was the top of a funnel I didn't control.
-
-I shut it down. The domain now redirects to my template shop. Traffic that used to earn pennies now converts at £14 per sale.
-
-## What I'd tell someone starting now
-
-1. Pick one audience you understand deeply. Not a niche you read about. One you've lived in.
-2. Build the smallest paid product you can ship in two weekends.
-3. Charge immediately. Free products teach you nothing about demand.
-4. Add a second revenue stream only after the first one survives three months without your daily attention.
-5. Keep a cash buffer equal to three months of each system's income. Policy changes, platform bans, and API deprecations are not rare events. They are scheduled events you just haven't seen the calendar for.
-
-Passive income is real, but it is not passive at the start. It is a system you build once, then defend occasionally. The defence is the part nobody sells courses about.
+These concrete steps, numbers, and tools create a system that continues to produce income with minimal ongoing effort, making it suitable for long‑term, evergreen use.
