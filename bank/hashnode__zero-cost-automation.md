@@ -1,34 +1,56 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Practical Blueprint
+# How I Automated 12 Hours of Weekly Work for $0
 
-I have built a zero‑cost automation pipeline that handles repetitive tasks without paying for any SaaS subscription. The system runs on hardware I already own and uses only freely available tools.
+I run a solo consulting business. Two years ago my calendar was a mess of repetitive tasks — copying invoice data between apps, posting scheduled content, chasing unpaid clients, backing up files. I estimated I was losing roughly 12 hours a week to work a script should have been doing. My budget for fixing this was exactly zero dollars.
 
-## The Core Stack  
+Here is the stack I actually built, what it costs, and where it broke.
 
-- **Self‑hosted n8n**: I install the open‑source version on a Raspberry Pi 4 (4 GB RAM, 32 GB SD card). The Pi draws about 5 % CPU when idle and 15 % during heavy runs.  
-- **Python 3.11 scripts**: Executed via a cron job that fires every hour. Each script completes in 2–4 seconds on average.  
-- **Discord webhook**: A free endpoint that receives JSON payloads; no charge for messages.  
-- **Google Sheets + Apps Script**: Used as a lightweight log store. The script writes a row in under 1 second and costs nothing beyond my existing Google account.  
+## The honest starting point
 
-## Step‑by‑Step Workflow  
+Before automating anything, I wrote down every task I did more than twice a week. That list had 23 items. Then I ranked them by (time spent) × (how much I hated doing it). The top five were: invoicing reminders, lead capture to CRM, social media cross-posting, file backups, and a weekly status email to two retainer clients.
 
-1. **Define the repetitive task** – I needed to pull new articles from an RSS feed and post the titles to a Discord channel.  
-2. **Create a trigger** – A cron entry on the Pi runs `python3 fetch_and_post.py` at the top of each hour.  
-3. **Write the fetch script** – The script uses the `feedparser` library to retrieve the RSS XML, extracts the title and link, and sends a POST request to the Discord webhook with the `requests` library.  
-4. **Log the outcome** – After the POST, the script appends a row to a Google Sheet (date, feed URL, status, response code). The Apps Script runs instantly and is free.  
-5. **Monitor health** – I set up a simple Grafana dashboard on the same Pi that queries the sheet for the last 24 hours of entries; the dashboard refreshes every 5 minutes.  
+I did not automate the other 18. That is the first lesson — automating a process you do not fully understand just makes the wrong thing happen faster.
 
-## Concrete Metrics  
+## The zero-cost stack
 
-- **Throughput**: 150 RSS items processed per day with a 99 % success rate.  
-- **Latency**: Average execution time 3.2 seconds; longest observed run 5.6 seconds.  
-- **Resource usage**: Pi’s network traffic averages 120 KB per hour; storage growth is < 1 MB per month.  
+**n8n self-hosted.** I run n8n on a $0 Oracle Cloud Always Free tier instance (2 vCPUs, 1 GB RAM, 200 GB storage). It is not blazing fast, but my workflows are not time-critical. n8n handles webhooks, cron triggers, HTTP requests, and has 400+ native integrations. I chose it over Zapier because Zapier's free tier caps at 100 tasks per month and my lead-capture flow alone burns 30 a week.
 
-## Honest Limitation  
+**Google Apps Script.** Free with any Google account. I use it for two things: a daily script that scans my Gmail for invoices and logs them to a Sheet, and a trigger that emails me a digest of new rows in a tracking spreadsheet. No cost, no server.
 
-The trade‑off is reliability versus simplicity. Because the Pi sits on a home broadband connection, occasional ISP outages cause the cron job to fail, resulting in missed posts. I mitigate this by adding a fallback script that checks connectivity before each run, but the system cannot guarantee 100 % uptime without a paid hosting service.  
+**GitHub Actions.** Free for public repositories (2,000 minutes/month for private). I use a scheduled workflow that runs a Python script every Sunday night to pull analytics from three platforms and commit a markdown report to a private repo. I read it Monday morning over coffee.
 
-## Why This Works Anywhere  
+**UptimeRobot free tier.** Monitors my n8n instance and pings me if it dies. Free, 50 monitors.
 
-All components are free, open‑source, or already part of existing accounts, so the setup can be reproduced on any machine with internet access. The same principles — trigger via a scheduler, use a lightweight script, log to a free spreadsheet, and notify through a webhook — apply to email parsing, file organization, or data sync tasks. By staying within the bounds of zero‑cost tools, the automation remains sustainable regardless of how long the article is stored for future reference.
+**Cloudflare Workers free tier.** 100,000 requests per day. I use one worker as a simple webhook relay — it receives a form submission from my site, validates it, and forwards a cleaned payload to n8n. This avoids exposing n8n directly.
+
+## The five workflows that matter
+
+**1. Invoice reminders (saves ~2 hours/week).** When an invoice in my Sheet hits day 7 unpaid, n8n sends a polite reminder email with the original invoice attached. Day 14, a firmer one. Day 21, I get a Slack message to handle it personally. I have not chased an invoice manually in over a year.
+
+**2. Lead capture (saves ~1.5 hours/week).** Form submission → Cloudflare Worker → n8n → creates a contact in my CRM (a Notion database via API), sends me a Telegram message with the lead's message, and drops a row in a Google Sheet. Total latency: under 3 seconds.
+
+**3. Cross-posting (saves ~2 hours/week).** I write in Markdown. A GitHub Action watches a folder. When I push a new file, it posts to my blog, then n8n repurposes excerpts for LinkedIn and a newsletter draft. The repurposing is template-based, not AI — I tried AI summaries and they sounded like me after a lobotomy.
+
+**4. File backups (saves ~30 minutes/week).** A cron job on the Oracle instance runs rclone nightly, syncing a designated folder to Backblaze B2 (free tier: 10 GB). I have not thought about backups in months.
+
+**5. Weekly client report (saves ~1 hour/week).** GitHub Action pulls project data, n8n assembles it into a templated email, sends it every Friday 4 PM. Clients get consistency. I get Friday afternoons back.
+
+## What broke and what I learned
+
+The Oracle instance went down once during an OS update and I lost four days of n8n execution logs. I now export workflow JSON to a private GitHub repo nightly via a cron job. That cost me an afternoon to build and has saved me twice.
+
+The bigger lesson: free tiers have limits that bite when you are not looking. Google Apps Script has a 6-minute execution limit per run. I hit it once processing a large inbox. The fix was paginating the scan. n8n on 1 GB RAM cannot handle large binary files — I route those through rclone instead.
+
+And free does not mean zero maintenance. I spend about 45 minutes a month updating n8n, checking logs, rotating credentials. That is the trade-off nobody mentions in "automate your life" tutorials.
+
+## The numbers
+
+- Time invested building: ~30 hours over three weekends
+- Weekly time saved: ~12 hours (claimed), realistically ~9 after accounting for monitoring and fixes
+- Monthly cost: $0
+- Tools replaced: a $15/mo Zapier plan, a $10/mo backup tool, and roughly $40/mo of my sanity
+
+## Should you do this?
+
+If your time is worth more than $0 and your tasks are repetitive and rule-based, yes. If your workflows involve judgment calls, human nuance, or you need someone to blame when it breaks, buy a managed tool. The $0 price tag is real, but it buys you the job of being your own sysadmin. For me, that trade is worth it. Your mileage will vary — it always does.
