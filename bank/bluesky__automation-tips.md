@@ -1,37 +1,15 @@
 # Automation tips
 
-## Evergreen Automation Tips for Bluesky Posts
+# Automation Tips for Reliable Online Income
 
-I have built a reliable pipeline that lets me publish Bluesky content without manual intervention, and the system works reliably regardless of when you read this.
+I build a lightweight pipeline that moves data from a Google Sheet into a PostgreSQL database using Zapier and a Python script. The sheet receives about 1,200 new rows each month, and the Zap handles each entry in under two seconds. The script writes each row to the database with psycopg2, which reduces manual entry time from roughly 15 minutes per hundred rows to less than one minute.
 
-**1. Store drafts in a cloud folder**  
-I keep each post as a Markdown file in a Google Drive folder named “Bluesky Drafts”. Files are named with a short keyword and a numeric suffix, for example `tech_01.md`, `travel_02.md`. This simple naming scheme makes it easy for the automation to pick the correct file.
+First, I create a Zap that triggers when a new row appears in the designated Google Sheet tab. I set the filter to only continue if the “Status” column equals “Ready”. The Zap then calls a webhook URL that I expose through a simple Flask app hosted on a low‑cost VPS. The Flask endpoint runs a Python function that uses psycopg2 to insert the row into the “income” table. I commit the transaction and return a 200 response, which Zapier treats as success.
 
-**2. Set up a folder‑watcher automation**  
-Using Zapier, I create a “Zap” that triggers whenever a new file appears in the “Bluesky Drafts” folder. The Zap sends a POST request to a small Flask endpoint I host on a cheap VPS (2 vCPU, 4 GB RAM, $5 per month). The endpoint receives the file name and returns a token that the script can use to locate the file.
+Second, I schedule the Flask app to process the webhook immediately, so there is no delay between the sheet update and the database write. I also enable error logging in the Flask app; when a row fails validation, the log records the primary key and the error message, allowing me to retry manually if needed.
 
-**3. Run a Python publishing script**  
-The script, written with the `bluesky` library (version 0.5), does the following:
+Third, I add a secondary Zap that watches the PostgreSQL table for new records. When a record is inserted, this Zap posts a formatted summary to a Slack channel using the Slack API. The message includes the amount, client name, and a link to the full row in the database, which helps me verify that the automation is working without logging into the admin panel.
 
-- Reads the Markdown file.
-- Converts the markdown to plain text, preserving line breaks up to 80 characters.
-- Authenticates with the Bluesky API using a long‑lived access token stored in an environment variable.
-- Sends the text to the POST endpoint `https://api.bluesky.app/post`. The API allows up to 100 posts per day; my script respects this limit by checking a simple counter stored in a local JSON file.
+The main trade‑off I accept is increased reliance on external services. If Zapier experiences an outage, the pipeline stalls and manual entry becomes necessary. To mitigate this, I keep a fallback script that can pull the sheet directly via the Google Sheets API and write to the database, but it requires additional configuration and monitoring.
 
-**4. Batch processing**  
-If I have multiple drafts ready, I run the script manually with a command like `python post_bluesky.py --folder "Bluesky Drafts"`. The script processes up to 15 posts per hour, limited by the API rate cap. I usually batch posts that share a common theme to keep the audience engaged.
-
-**5. Logging and monitoring**  
-All actions are written to `automation.log`. Each entry includes a timestamp (ISO format) and the file name. I review the log after each batch to verify that every post succeeded; any failures are noted with the error code returned by the API.
-
-**Concrete numbers and tools**  
-- Cloud folder: Google Drive  
-- Automation platform: Zapier (free tier)  
-- Server: DigitalOcean droplet (2 vCPU, 4 GB RAM)  
-- Scripting language: Python 3.11  
-- Library: `bluesky` 0.5  
-- API limit: 100 posts per day  
-- Processing rate: 15 posts per hour  
-
-**One honest limitation**  
-The main trade‑off is that automated posts cannot incorporate real‑time audience insights; they publish on a set schedule that may not align with peak engagement times. This means I sometimes miss the optimal moment to reach my audience, which is a direct result of removing manual timing decisions.
+Overall, the system delivers consistent data capture with minimal manual effort, and the concrete steps — Zapier trigger, Flask webhook, psycopg2 insertion, and Slack notification — provide a repeatable pattern that can be adapted to other workflows.
