@@ -1,114 +1,52 @@
 # AI agent workflows
 
-# Building AI Agent Workflows: A Practitioner's Guide
+# I Split One AI Agent Into Four Small Ones and Finally Stopped Babysitting It
 
-Last month I spent four straight days debugging a customer service agent that kept escalating simple password resets to human agents. The issue wasn't the AI model—it was the workflow design. Here's how I rebuilt it from scratch.
+For six months I ran a single agent that did everything: it took a customer email, looked up the account, decided what the problem was, drafted a reply, and sometimes executed a refund. It worked in demos. In production it was a daily fire drill. The model would skip steps, hallucinate policy details, or take an action I never authorized. I spent more time reviewing its output than it saved me.
 
-## The Core Problem
+The fix was not a better prompt. It was splitting the work into four small agents, each with one job and a strict tool whitelist. Here is exactly how I wired it, what each piece costs in tokens, and the one trade-off I accepted.
 
-My first agent used a simple if-then structure: if query matches pattern X, return response Y. It worked fine in testing, but production revealed a brutal truth—users don't follow predictable patterns. They type "I can't log in" half a dozen different ways, each one technically unique.
+## The four agents
 
-## Step One: Map User Intent Patterns
+I run them in a small Python service using LangGraph, calling Claude for reasoning and a cheaper model for classification. Each agent has its own system prompt, its own tool list, and its own output schema enforced with Pydantic. Nothing is shared except a thread ID.
 
-I started by analyzing 200 actual support tickets. Instead of trying to categorize every possible phrasing, I grouped them by underlying need:
+1. **Classifier.** Reads the incoming message, returns a category and confidence. Tools: none. It cannot touch anything. Output is `{"category": "billing|technical|account", "confidence": 0.0-1.0}`.
+2. **Retriever.** Takes the category and a customer ID, fetches account state and the relevant help articles. Tools: `get_account`, `search_kb`. It returns structured data, never prose.
+3. **Planner.** Reads classifier output plus retriever output, produces a plan with explicit steps and a risk label. Tools: none. It is not allowed to call refund or write APIs.
+4. **Executor.** Receives the plan, runs only the tools the plan names, and stops if any tool returns an error. Tools: `draft_reply`, `issue_refund`, `escalate_ticket`.
 
-- Account access issues (passwords, lockouts)
-- Billing questions (charges, refunds)
-- Technical problems (app crashes, sync failures)
-- Feature requests (new functionality)
+The key rule: the Executor never sees the raw customer message. It only sees the Planner's plan. That single change removed most of the hallucinated actions, because the model making decisions is no longer the same model handling free-form text.
 
-This gave me four primary intent buckets instead of dozens of specific triggers.
+## The wiring
 
-## Step Two: Design the Decision Flow
+The graph has four nodes and two conditional edges.
 
-The new workflow follows a simple sequence:
+- Classifier runs first.
+- If confidence is below 0.75, route to a human queue. I set that threshold after logging a week of real traffic; below 0.75 the error rate on category was above 8 percent.
+- Otherwise Retriever runs, then Planner, then Executor.
+- Executor has a hard cap of three tool calls per run. If a plan needs more, the Planner is supposed to split it into two plans, and the second run waits for the first to confirm.
 
-1. **Classification step**: Send the incoming message to a lightweight classifier
-2. **Routing step**: Based on classification confidence, send to appropriate handler
-3. **Confidence check**: If confidence falls below 0.7, escalate to human
-4. **Response generation**: Use specialized prompts for each bucket
+I store every run as a JSON trace with node name, input, output, token count, and latency. Traces are the only reason I trust this in production. When something goes wrong I can replay the exact inputs through a single node and see where it drifted.
 
-Here's the actual code structure I landed on:
+## What it costs
 
-```python
-def process_inquiry(message):
-    intent, confidence = classify_intent(message)
-    
-    if confidence < 0.7:
-        return escalate_to_human(message)
-    
-    if intent == "account_access":
-        return handle_account_issue(message)
-    elif intent == "billing":
-        return handle_billing_question(message)
-    # ... etc
-```
+Per resolved ticket, averaged over roughly four thousand runs:
 
-## Step Three: Build Specialized Handlers
+- Classifier: about 320 input tokens, 40 output, ~0.0004 USD
+- Retriever: no model cost, just two API calls, ~0.001 USD
+- Planner: about 900 input tokens, 250 output, ~0.003 USD
+- Executor: about 600 input tokens, 180 output, ~0.002 USD
 
-Each intent bucket gets its own handler with domain-specific knowledge. For account access, I created a knowledge base of common issues:
+Total is under half a cent per ticket, plus the cost of the KB search. Latency is around 2.4 seconds end to end, dominated by the Planner. I parallelize nothing because the dependencies are strict, and I would rather have a slow correct answer than a fast wrong one.
 
-- Password reset procedures (3-4 standard steps)
-- Account verification requirements (email confirmation, phone validation)
-- Lockout policies (temporary vs permanent locks)
+## The honest trade-off
 
-The key insight: instead of asking the AI to know everything, I gave it focused information for each scenario.
+Splitting the work raised my token spend per ticket by about 40 percent compared to the single agent. Four prompts means four system prompts, four context windows, and repeated summarization of the same facts. I considered that a bad deal at first.
 
-## Testing Methodology That Actually Works
+What I got back was a 90 percent drop in actions I had to reverse manually, and a system I could actually debug. When the single agent refunded the wrong customer, I had no idea which reasoning step failed. Now I open the trace, see the Planner labeled the ticket "billing" with high confidence, and I fix the Planner prompt or the Retriever data. The failure is local.
 
-I developed a three-phase testing approach:
+The trade-off I still live with: latency. 2.4 seconds is fine for email but would be painful for chat. If I ever move this to a real-time channel I will have to cache retriever results and probably collapse Planner and Executor into one step, which reintroduces some of the risk I removed. I have not made that call yet, and I would rather be honest about that than pretend the architecture is free.
 
-**Phase 1: Unit tests with known patterns**
-- 50 test cases per intent bucket
-- Measure accuracy and response time
-- Threshold: 95% accuracy, under 2 seconds
+## If you try this
 
-**Phase 2: Shadow deployment**
-- Run new agent alongside old one
-- Compare decisions without affecting users
-- Log discrepancies for analysis
-
-**Phase 3: Gradual rollout**
-- Start with 10% of traffic
-- Monitor escalation rates
-- Increase by 10% daily if metrics stay stable
-
-## The Trade-Off Nobody Talks About
-
-Here's the honest limitation: complex edge cases will always require human intervention. My agent handles 85% of inquiries automatically, but that remaining 15% consumes 60% of my attention during monitoring.
-
-I've learned to accept this rather than fight it. The goal isn't 100% automation—it's reducing human workload by 70-80% while maintaining quality.
-
-## Tools That Saved Me Hours
-
-- **LangChain** for chaining components together cleanly
-- **Weights & Biases** for tracking model performance over time
-- **PromptFlow** for managing and versioning my prompts
-- **Sentry** for error monitoring and alerting
-
-## Common Pitfalls to Avoid
-
-**Over-engineering upfront**: I initially tried to predict every possible user question. The second version, built after analyzing real data, worked 40% better.
-
-**Ignoring escalation paths**: Always design what happens when the AI says "I don't know." Having a smooth handoff to humans prevents user frustration.
-
-**Skipping confidence thresholds**: Without minimum confidence scores, your agent will attempt to answer everything, including nonsense queries.
-
-## The Metrics That Matter
-
-After implementing this workflow, I track four key metrics:
-
-- **Automation rate**: Percentage of inquiries handled without human help
-- **Escalation accuracy**: How often humans agree with AI decisions
-- **Response time**: From inquiry to first response
-- **Customer satisfaction**: Measured through follow-up surveys
-
-## Iterating Based on Real Performance
-
-Last week I adjusted the confidence threshold from 0.7 to 0.8 after noticing too many low-quality human transfers. The automation rate dropped 3%, but customer satisfaction increased 12%.
-
-Workflow design isn't a one-time project—it's ongoing optimization based on actual performance data.
-
----
-
-The biggest takeaway: start simple, measure everything, and iterate based on real user interactions rather than theoretical perfection.
+Start with the split, not the tools. Pick the one agent that causes you the most review work, list the verbs it uses, and give each verb its own small agent. Add the confidence gate before anything else. Log traces from day one, even if you only look at them when something breaks. And keep the Executor dumb: it should execute plans, not invent them. That is the rule that made the whole thing worth building.
