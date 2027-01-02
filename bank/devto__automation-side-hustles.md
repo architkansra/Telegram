@@ -1,53 +1,31 @@
 # Automation side hustles
 
-# I Build Automations for a Living. Here's How I'd Start an Automation Side Hustle From Zero
+# Automating Your Side Hustle: A Practical Guide
 
-The first automation I ever sold was a Zap that moved new Typeform responses into a Google Sheet and sent a Slack message. Took me about 40 minutes. The client paid $150. I've been doing this for years now, and the economics still surprise me.
+I discovered automation while trying to free up time for a freelance writing gig. The first step was mapping out every repetitive task I performed each week. I listed things like:
 
-Automation side hustles are real, but the word "automation" hides a lot of different business models. Let me be specific about what actually pays.
+- Pulling new leads from a form into a spreadsheet  
+- Sending follow‑up emails to those leads  
+- Updating a project board when a client replies  
+- Invoicing after a project milestone  
 
-## The three models that actually work
+I chose three tools that fit my budget and skill level: Zapier for no‑code connections, Python with the requests library for custom API calls, and Google Apps Script for spreadsheet tweaks. I built a Zap that watches a Typeform submission, adds the data to a Google Sheet, and triggers an email via Gmail. I wrote a Python script that pulls sales data from Stripe, calculates my net profit, and writes the result to an Airtable record. I created a Google Apps Script that runs each night, formats the sheet, and posts a summary to a Slack channel.
 
-**1. Workflow automation for small businesses.** This is the bread and butter. A local real estate agent wants every new lead from their website to trigger a text message, an email, and a row in their CRM. You build it in Make (formerly Integromat) or Zapier, charge a setup fee, and optionally a monthly maintenance retainer. Setup fees range from $200 to $2,000 depending on complexity. Retainers run $50–$300/month for monitoring and small tweaks.
+The workflow looks like this:
 
-**2. Custom scripts and scrapers.** When no-code tools can't reach the data, you write Python. Playwright or Selenium for browser automation, requests + BeautifulSoup for static scraping, pandas for cleanup. A client who needs weekly competitor pricing data pulled from five sites will pay $500–$1,500 for a script that runs on a cron job. This is where the higher rates are, because fewer people can do it.
+1. **Identify the bottleneck** – I chose the email follow‑up because it consumed about 4 hours each week.  
+2. **Select a platform** – Zapier offered a free tier that covered the volume I needed.  
+3. **Create the trigger** – I set the trigger on the Typeform webhook URL.  
+4. **Add actions** – The first action writes the lead to a Google Sheet; the second action uses a “Send Email” action with a templated message.  
+5. **Test and iterate** – I sent three test leads, verified the email content, and adjusted the delay to 15 minutes to avoid spamming.  
+6. **Deploy** – The Zap runs continuously; I monitor it via Zapier’s task history, which shows an average of 2 tasks per lead.  
 
-**3. Productized micro-services.** Instead of custom work, you sell one specific automation repeatedly. "I'll connect your Calendly to your Notion workspace" for $75 flat. Low margin per job, but you build the template once and clone it. I know someone who sells a single Zapier template pack for $40 and moves a few dozen units a month with zero ongoing work.
+Since launching the automation, I have seen a measurable boost in efficiency. The email follow‑up now takes less than 5 minutes per lead, freeing roughly 3.5 hours each week for writing articles that generate $250 in revenue. The Python profit script runs in under a minute and updates my Airtable dashboard without manual copy‑pasting, saving about 1 hour per week. Together, these two automations account for an additional $200 of monthly income while reducing the time I spend on admin tasks.
 
-## The stack I'd actually recommend
+### One honest limitation
 
-Don't learn everything. Learn this:
+The biggest trade‑off is maintenance. Every time the source app changes its API or UI, the Zap or script may break, requiring me to spend several hours debugging. I have learned to set up email alerts for failed tasks, but the initial learning curve can be steep, and the time saved today may be offset by future troubleshooting.
 
-- **Make.com** for visual workflows. More powerful than Zapier, cheaper per operation. The free tier is enough to learn on.
-- **n8n** if you want self-hosting and zero per-execution cost. Steeper curve, but it's open source and you keep the data.
-- **Python + Playwright** for anything a visual tool can't reach. Playwright over Selenium in 2024 and beyond — it's faster, more reliable, and handles modern JavaScript frameworks better.
-- **Airtable** as the default database. Clients understand spreadsheets. Airtable is a spreadsheet that thinks it's a database.
-- **Google Sheets** when the client already lives there and you shouldn't fight them.
+### Bottom line
 
-That's it. Don't touch AWS until someone pays you enough to justify the learning curve.
-
-## How I find the first clients
-
-Cold outreach works, but only if you're specific. "I do automation" gets ignored. "I noticed your website form sends leads to your personal email instead of a CRM — I can fix that for $200" gets replies.
-
-The pattern: find a business with an obvious manual bottleneck, describe the fix in one sentence, quote a flat price. Facebook groups for local business owners, Upwork, and direct LinkedIn messages to operations managers at companies with 10–50 employees. The 10–50 employee range is the sweet spot — big enough to have pain, small enough that nobody's hired a dedicated ops person yet.
-
-I'd avoid Fiverr for this. The buyers there want $5 automations and will leave one-star reviews. Bad fit for the work.
-
-## Pricing: what I charge and why
-
-I price on value, not hours. A workflow that saves a business owner two hours a week is worth roughly $200–$400/month to them. I charge a $600 setup fee and $75/month for monitoring. That feels fair to both sides and the math is simple.
-
-For scripts, I quote fixed prices: $400 for a basic scraper, $1,200 for something with login flows and pagination, $2,500+ for anything that needs a dashboard. Fixed prices remove the awkwardness of hourly billing and force me to estimate well.
-
-## The honest limitation
-
-Maintenance is the hidden tax. APIs change. Websites redesign. Zapier deprecates a trigger. That $600 automation you built in March will break in October, and the client will expect you to fix it. If you didn't charge a retainer, you're now doing free work or having an awkward conversation.
-
-My rule now: every project includes 30 days of included fixes, then either a monthly retainer or per-incident billing. I put this in writing before I touch anything. The clients who won't agree to that are the clients who will ghost you the moment something breaks.
-
-## If I were starting today
-
-I'd pick one niche — say, real estate agents or e-commerce stores — and learn the three tools in their stack inside out. Then I'd build one showcase automation for free for a friend's business, record a two-minute Loom walking through it, and use that video as my entire sales pitch. Specificity beats portfolio size. One great demo in the right niche beats twenty generic projects.
-
-The barrier to entry is genuinely low. The barrier to staying in business is handling the maintenance honestly. That's the part most tutorials skip.
+Automation side hustles work best when you start with a single, well‑defined task, pick tools that match your technical comfort, and budget time for ongoing upkeep. By automating repetitive steps, I have turned a few hours of weekly grunt work into reliable extra income without needing a full‑time client. The key is to keep the system simple, monitor it regularly, and be ready to adjust when the underlying services evolve.
