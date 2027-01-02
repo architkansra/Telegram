@@ -1,58 +1,71 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: A Hands‑On Guide
+# Zero-Cost Automation: The Stack I Use to Run Five Workflows for $0
 
-I’ve built a reliable zero‑cost automation pipeline that runs continuously without any subscription fees. The core of the system is **n8n**, an open‑source workflow engine that I host on a free‑tier cloud instance. Below is the exact setup I use, the tools involved, and the concrete steps that let anyone replicate the process.
+I run five automations that save me roughly six hours a week, and my monthly bill for all of them is zero. That is not a trick or a coupon code. It is a set of free tiers, open-source tools, and one self-hosted app stitched together with a rule: automate the repeats, keep the humans for decisions.
 
-## The Stack
+This is the exact stack, the five workflows, and the one trade-off that makes "free" less free than it sounds.
 
-| Component | Why I chose it | Free‑tier details |
-|-----------|----------------|-------------------|
-| **n8n (self‑hosted)** | Full control over workflows, no usage caps, community‑maintained nodes for HTTP, email, Discord, etc. | Runs on a free‑tier VM (1 VCPU, 1 GB RAM, 25 GB SSD) provided by Oracle Cloud. |
-| **Python 3.11** | Simple scripts for data transformation, file handling, or custom HTTP calls that n8n nodes can’t cover. | Executed inside the same VM; no extra cost. |
-| **cron (system scheduler)** | Triggers the n8n workflow on a regular basis without needing a paid SaaS scheduler. | Built into the VM OS; zero monetary cost. |
-| **GitHub repository** | Stores workflow definitions as JSON files, enabling version control and easy rollback. | Free private repo with unlimited public and private storage. |
+## The Principle I Build Around
 
-## Step‑by‑Step Implementation
+Automation fails when it tries to replace judgment. So I only automate steps that are identical every time: moving data between tools, sending a templated message, checking a condition, copying a file. If a step requires taste, context, or a decision that could change the outcome, it stays manual. That single rule keeps my automations boring, reliable, and cheap.
 
-1. **Provision the VM**  
-   - Sign up for the Oracle Cloud Always Free tier.  
-   - Create a virtual machine with the specifications above.  
-   - Open port 5678 (the default n8n HTTP port) in the security list.
+## The Stack (and What Each Piece Actually Does)
 
-2. **Install n8n**  
-   - SSH into the VM.  
-   - Run the following commands:  
-     ```bash
-     sudo apt update
-     sudo apt install -y docker.io docker-compose
-     docker run -d --name n8n \
-       -p 5678:5678 \
-       -v ~/.n8n:/root/.n8n \
-       n8nio/n8n
-     ```  
-   - Verify the UI is reachable at `http://<VM_IP>:5678`.
+- **Google Apps Script** — free, runs inside Google Sheets/Docs/Gmail. I use it for anything involving Google data. Limits: 6 minutes per execution, 90 minutes per day total. Enough for my use.
+- **Make (free tier)** — 1,000 operations per month. I use it as the glue between non-Google apps (Airtable, Stripe, Mailchimp). One "operation" = one module run, so a 4-step scenario costs 4 operations per trigger.
+- **GitHub Actions (free tier)** — 2,000 minutes per month. I use it for scheduled jobs and small scripts in Python or Node.
+- **n8n self-hosted** — open source. I run it on a free Oracle Cloud Always Free ARM instance. No operation limits, but I own the uptime.
+- **cron-job.org** — free cron triggers for public URLs. Used to wake up endpoints or fire lightweight webhooks.
 
-3. **Create a Workflow**  
-   - In the n8n UI, add an **“Webhook”** node as the trigger (no schedule needed).  
-   - Append a **“Set”** node to define a static value (e.g., `{"source":"RSS"}`).  
-   - Add an **“RSS Feed”** node with the URL of a public feed you want to monitor.  
-   - Connect the RSS node to a **“Function”** node that extracts the title and link.  
-   - Finish with a **“Discord Webhook”** node that posts a formatted message (title + link).  
+## Workflow 1: Lead Capture to Sheet + Welcome Email
 
-4. **Export the Workflow**  
-   - Click the three‑dot menu on the workflow canvas → **Export**.  
-   - Save the JSON file to a local directory and push it to a GitHub repo.  
+Trigger: a form submission on my site (Tally, free tier).
+1. Tally webhook fires to a Make scenario.
+2. Make adds a row to Google Sheets with timestamp, name, email, source.
+3. Make checks the source field; if "newsletter", it adds the contact to my Mailchimp audience.
+4. Make sends a templated welcome email via Gmail.
 
-5. **Set Up the Trigger**  
-   - On the VM, edit the crontab:  
-     ```bash
-     crontab -e
-     ```  
-   - Add a line that calls the webhook endpoint once a day (replace `<VM_IP>` and the token):  
-     ```
-     0 0 * * * curl -X POST "http://<VM_IP>:5678/webhook/<unique_token>"
-     ```  
-   - This cron entry runs the workflow without any paid scheduling service.
+Cost: ~4 operations per lead. At 1,000 free operations, that's ~250 leads a month before I touch a paid plan.
 
-6. **Monitor
+## Workflow 2: Scheduled Content Checks
+
+Trigger: GitHub Actions cron, every morning at 06:00 UTC.
+1. A Python script pulls my published article URLs from a CSV.
+2. It checks HTTP status and flags anything returning non-200.
+3. Results push to a Slack webhook (free Slack workspace).
+4. If any URL is dead, the script opens a GitHub issue with the list.
+
+Cost: ~2 minutes of Actions time per run. Negligible against 2,000 free minutes.
+
+## Workflow 3: Invoice Reminder Sequence
+
+Trigger: Google Apps Script, time-driven, daily at 09:00.
+1. Script reads a "Invoices" sheet with columns: client, amount, due date, status.
+2. For rows where due date is 3 days away and status is "sent", it emails the client a reminder.
+3. For rows 7 days overdue, it emails me a escalation note.
+4. It updates the status column to "reminded" to prevent duplicate sends.
+
+This one paid for itself in recovered invoices within the first month. The script is 40 lines of JavaScript.
+
+## Workflow 4: Social Cross-Post with Manual Approval
+
+Trigger: new row in an Airtable "Publish queue" table.
+1. Make detects the new row.
+2. Make formats the post for X and LinkedIn and posts to a private Slack channel as a draft with buttons.
+3. I click "Approve" or "Edit" in Slack.
+4. On approve, Make publishes to both platforms.
+
+The approval step is the human checkpoint. I tried full auto-posting once and published a typo to 2,000 followers. Never again.
+
+## Workflow 5: Weekly Backup and Export
+
+Trigger: GitHub Actions, Sunday 02:00 UTC.
+1. Script exports my Airtable base to JSON via the Airtable API.
+2. Script exports my Google Sheet (invoices, leads) to CSV.
+3. Both are committed to a private GitHub repo with a dated commit message.
+4. A final step pings me on Slack: "Backup done, N files."
+
+Total: one commit per week, ~3 minutes of Actions time.
+
+## The Honest Trade-Off:
