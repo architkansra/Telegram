@@ -228,10 +228,10 @@
     "maximum-ai-solutions-built-for-community-needs-by-an-institu": 1798868297.127863
   },
   "warmup": {
-    "last_run": "2027-01-02 05:17",
-    "spent": 8,
-    "queue_posts": 6,
-    "bank_posts": 0
+    "last_run": "2027-01-02 05:57",
+    "spent": 39,
+    "queue_posts": 13,
+    "bank_posts": 14
   },
   "posting_pause": false,
   "initial_fill_done": true,
