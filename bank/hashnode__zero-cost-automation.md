@@ -1,29 +1,71 @@
 # Zero-cost automation
 
-# Zero-Cost Automation
+# Zero‑Cost Automation
 
-I automate repetitive work without spending a cent on software licences. The system runs on free tiers of public services and self‑hosted scripts that I maintain on a low‑cost virtual machine.
+I’ve built a reliable workflow that runs entirely on free services. Below is the exact setup I use, with the tools, steps, and numbers that make it work every time.
 
-## Identify the task
-I look for any manual step that repeats more than ten times a week. Typical examples are:
-- copying new form responses from a Google Form into a spreadsheet,
-- posting daily social‑media updates from a RSS feed,
-- syncing files between a local folder and a cloud storage bucket.
+## The core components
 
-## Choose a free tool
-For the spreadsheet workflow I use Google Sheets together with an Apps Script. The script lives in the same spreadsheet file, so there is no separate hosting cost. For the RSS‑to‑Twitter workflow I run n8n on a free‑tier Docker container on a low‑cost VPS; the container uses less than 200 MB of RAM and costs $0 per month.
+| Component | Free service | What it does | Key numbers |
+|-----------|--------------|--------------|-------------|
+| Data store | Google Sheets | Holds the trigger rows and status flags | Unlimited cells, 5 MB per file (more than enough for most lists) |
+| Event listener | Google Apps Script | Detects when a new row is added and runs a function | Execution time capped at 6 minutes per run |
+| Notification | Gmail (built‑in) | Sends an email when the script fires | No cost, up to 2 000 emails/day for personal accounts |
+| Optional push | Slack Incoming Webhook | Posts a short message to a channel | Free tier allows 10 000 messages/month |
 
-## Set up the trigger
-In the Apps Script editor I add a time‑driven trigger that fires every 15 minutes. The trigger runs a function that reads the latest form response ID from the form’s response sheet and appends the data to a master log sheet. For the n8n workflow I configure an RSS node to poll the feed URL every hour; the node then passes the article title and link to a Twitter node that posts the update.
+All of these services are free for standard personal or small‑team usage. No credit card is required.
 
-## Configure the action
-The Apps Script function uses the `SpreadsheetApp` service to open the target sheet by name and uses `appendRow` to add the new row. I count the rows before and after the call; the difference is always one, confirming that the action succeeds. In n8n, the Twitter node is set to “post as a tweet” and I limit the character count to 280, ensuring the tweet is accepted without modification.
+## Step‑by‑step implementation
 
-## Test and monitor
-I run a manual test once a week by adding a dummy form response and checking that the script adds the row correctly. I also add a simple log entry to a separate sheet that records the timestamp and the number of rows processed. The log shows that my script processes an average of 45 rows per run, well within the free quota of 20 000 cells per month.
+1. **Create the sheet**  
+   - Open Google Sheets and make a new spreadsheet called *Automation Log*.  
+   - Add columns: `Timestamp`, `Task`, `Status`, `Result`.  
+   - The `Timestamp` column will be filled automatically; the other columns are filled manually or by the script.
 
-## One honest limitation
-The free tier of the RSS‑to‑Twitter service imposes a limit of 1 000 API calls per month. If I exceed that, the workflow stops until the next month, which means I must keep the call count below the threshold by reducing the frequency of checks or consolidating multiple posts into a single tweet. This trade‑off forces me to balance freshness of content with reliability.
+2. **Open the script editor**  
+   - In the sheet, click **Extensions → Apps Script**.  
+   - Delete any starter code and paste the script below.
 
-## Why it works
-All components are free to use, and the only ongoing cost is the tiny amount of electricity my VPS consumes. By keeping the number of executions low and using built‑in quotas, I maintain a fully automated pipeline without any subscription fees. The system has been running for months, handling hundreds of repetitions without manual intervention.
+3. **Paste the script**  
+   ```javascript
+   function onFormSubmit(e) {
+     // e.range is the cell that triggered the function
+     var sheet = e.source.getActiveSheet();
+     var row = e.range.getRow();
+     
+     // Grab the task description from column B (adjust if needed)
+     var task = sheet.getRange(row, 2).getValue();
+     
+     // Example: send an email
+     MailApp.sendEmail({
+       to: "myname@example.com",
+       subject: "New task logged: " + task,
+       body: "A new row was added at " + sheet.getRange(row, 1).getValue() + ". Task: " + task
+     });
+     
+     // Mark the row as processed
+     sheet.getRange(row, 3).setValue("Done");
+   }
+   ```
+   - This function runs **automatically** whenever a new row is inserted (e.g., via a Google Form, a mobile app, or a manual entry).  
+   - Adjust the column indices if your layout differs.
+
+4. **Set the trigger**  
+   - In the Apps Script UI, click the clock icon (**Triggers**).  
+   - Choose **Add Trigger**, select `onFormSubmit` as the function, and set the event source to **From spreadsheet → On form submit**.  
+   - No time‑based schedule is needed; the trigger fires purely on the event.
+
+5. **Test it**  
+   - Add a new row manually or submit a test form.  
+   - Verify that you receive the email and that the “Status” column changes to “Done”.  
+
+6. **Optional: push to Slack**  
+   - Create an Incoming Webhook in your Slack workspace (Settings → Apps → Incoming Webhooks).  
+   - Copy the webhook URL.  
+   - Extend the script:
+
+   ```javascript
+   var webhookUrl = "https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX";
+   var payload = {
+     text: "New task: " + task
+   };
