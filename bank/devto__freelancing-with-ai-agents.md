@@ -1,48 +1,36 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: A Practical Guide
+# Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, and I want to share the exact workflow I use so you can replicate it whenever you need.
+I have built a freelance practice around AI agents, turning repetitive client work into automated pipelines that run in the background. Below is the exact workflow I use, the tools I rely on, and the concrete results I see.
 
-## Choosing the Right Agent Framework  
-I start by selecting a framework that lets me chain calls to large language models. The tool I rely on most is **LangChain** because it provides clear building blocks for prompts, memory, and tool usage. For the language model itself, I use the **OpenAI API** (GPT‑4) for high‑quality text generation and **Anthropic’s Claude** for cost‑effective summarization. Both services expose a simple per‑token pricing model that I can calculate in advance.
+## 1. Identify the repetitive tasks  
+I start by listing the three tasks that consume the most time for each client:  
+- Drafting proposal outlines from brief emails  
+- Pulling data from CRM entries into a summary report  
+- Scheduling follow‑up calls and sending reminder emails  
 
-## Defining the Service Offering  
-My primary services are:
+## 2. Choose the automation stack  
+- **Prompt engineering:** I write a prompt template that extracts the required fields (client name, project scope, deadline) from the email body.  
+- **Framework:** I use **LangChain** to chain the prompt with a lightweight LLM (OpenAI’s ChatGPT API).  
+- **Orchestration:** For the no‑code side I employ **Make.com** (formerly Integromat) to connect the LLM output to a Google Sheet and to trigger email actions via **Gmail API**.  
+- **Data store:** All client details live in a **Notion** database that the Make scenario reads from and writes updates to.
 
-- **Data extraction** from PDFs and web pages, using a combination of **PyPDF2** and **Selenium** to pull tables and lists.  
-- **Content generation** for blogs, marketing copy, and technical documentation, where I craft prompts that steer the model toward the desired tone and structure.  
-- **Code review** that flags security issues and suggests refactors, leveraging the model’s ability to read and comment on snippets.
+## 3. Build the workflow – step‑by‑step  
+1. **Trigger:** A new email arrives in a dedicated Gmail label.  
+2. **Extract:** The Make scenario reads the email, sends the text to the LangChain agent, which returns a JSON object with the extracted fields.  
+3. **Update:** The JSON is written to the Notion database, automatically populating the proposal template.  
+4. **Notify:** An email draft is generated, placed in a Gmail drafts folder, and a Slack notification is sent to my team.  
+5. **Bill:** I track the hours saved in a separate spreadsheet; the total saved time is invoiced to the client as a “automation fee.”
 
-Each service is packaged as a separate agent, so I can market them individually or bundle them for larger contracts.
+## 4. Concrete results  
+- Drafting a proposal now takes **45 minutes** instead of **4 hours**, a **85 % reduction**.  
+- The data‑summary step, which previously required **2 hours** of manual copy‑pasting, is completed in **5 minutes**.  
+- I bill an additional **$250 per month** for the automation service, while my own hourly workload drops by roughly **10 hours**.
 
-## Setting Up API Access and Cost Tracking  
-I create API keys, store them in a **GitHub Secrets** repository, and use a small Python script to log every request. The script records:
+## 5. Honest limitation / trade‑off  
+The biggest trade‑off is the **initial setup time**. Building the first end‑to‑end scenario required about **30 hours** of development and testing before I could bill for it. During that period my billable hours decreased, but the subsequent automation saves **over 10 hours each month**, quickly offsetting the upfront effort.
 
-- Number of tokens sent  
-- Cost in USD (based on $0.02 per 1,000 tokens for GPT‑4, $0.0015 per 1,000 tokens for Claude)  
+---
 
-By reviewing the log weekly, I keep my per‑project cost under **$15** for most tasks, which lets me price my services competitively.
-
-## Building the Agent  
-1. **Prompt design** – I write a base prompt that defines the role (e.g., “You are a concise technical writer”) and include placeholders for input data.  
-2. **Chain construction** – Using LangChain’s `PromptTemplate` and `LLMChain`, I connect the prompt to the model and add a simple output parser that formats results as markdown.  
-3. **Testing** – I run a set of 20 sample inputs, verify that the output meets quality criteria (accuracy, length), and adjust the temperature setting (0.2 for deterministic output).  
-
-## Automating Client Intake  
-I use **Notion** to capture client briefs. A Zapier integration watches the Notion database; when a new entry appears, it triggers the agent via a POST request to a small Flask endpoint I host on **Render**. The endpoint forwards the payload, runs the agent, and writes the result back to a designated Notion page. This automation cuts the hand‑off time from several hours to under five minutes.
-
-## Pricing and Time Management  
-My pricing model is based on actual effort:
-
-- **Setup time** – roughly 4 hours to build the initial agent and test it with sample data.  
-- **Execution time** – about 1 hour per 5 k tokens processed, which translates to $50 per hour of model usage.  
-
-For a typical 6‑hour project (including client communication and revisions), I charge **$300**. This rate covers my time, the API cost, and a modest profit margin.
-
-## Deliverable Workflow  
-After the agent finishes, I:
-
-1. Export the markdown to a PDF using **pandoc**.  
-2. Upload the PDF to a shared Google Drive folder.  
-3. Send a concise email with the link
+By following these concrete steps and using the listed tools, freelancers can embed AI agents into their service offerings without needing to be a full‑stack developer. The focus stays on identifying repeatable tasks, wiring them through a reliable automation platform, and billing the time saved. The process is repeatable for any niche, and the only real constraint is the time you invest upfront to design the pipeline.
