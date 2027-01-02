@@ -1,34 +1,36 @@
 # Content automation
 
-## Automating WordPress Content: A Practitioner’s Blueprint
+# How I Automated 80% of My Content Pipeline Without Losing the Human Voice
 
-I have built a repeatable system for generating WordPress posts that can sit in a backup queue and be published at any moment. The process is fully automated, yet it relies on a handful of concrete steps and tools that I use every time.
+I run a small niche site that publishes twelve posts a week. Two years ago I was writing every piece by hand, spending roughly twenty hours a week on drafting, formatting, and uploading. Today the same output takes about four hours, and the drop came from automating the mechanical parts while keeping editorial judgment manual.
 
-### 1. Define the evergreen seed
-I start with a broad topic that remains relevant regardless of trends. For example, “how to install a WordPress plugin.” I keep a spreadsheet of 30‑plus seed phrases, each representing a self‑contained tutorial.
+Here is the exact pipeline I use.
 
-### 2. Keyword research with a dedicated tool
-I feed each seed phrase into Ubersuggest. The tool returns a search volume number, a competition score, and a list of related questions. I record the volume and choose the phrase with at least 500 monthly searches and a competition score below 45.
+## The stack
 
-### 3. Generate an outline automatically
-Using a prompt that asks the AI to produce H2 headings and a brief bullet for each, I obtain a structured outline in under five minutes. The outline always follows the pattern: introduction, three subsections, and a conclusion.
+- **n8n** (self-hosted) as the glue. It connects everything without per-task fees.
+- **WordPress REST API** for posting, scheduling, and media uploads.
+- **An LLM API** for first drafts and meta descriptions.
+- **Google Sheets** as the editorial queue and approval log.
+- **ShortPixel** for automatic image compression on upload.
+- **Yoast** for SEO fields, filled via API.
 
-### 4. Draft the article with a template
-I copy the outline into a Google Doc that contains a pre‑written template. The template specifies a 500‑word target, a 2‑sentence intro, a 150‑word paragraph for each subsection, and a 100‑word conclusion. I let the AI fill each section, then I run the draft through Grammarly to correct grammar and improve readability.
+## The flow
 
-### 5. Optimize for SEO
-The draft is pasted into the Yoast SEO meta box. I set the focus keyword to the exact phrase selected in step 2, aim for a keyword density of 1 %, and push the readability score above 70. Yoast also suggests adding a meta description of 150 characters, which I generate automatically.
+1. **Idea capture.** I keep a running Google Sheet with columns for keyword, angle, target reader, and priority. A new row can be added from my phone in ten seconds.
+2. **Draft generation.** An n8n workflow triggers when a row's status flips to "ready." It sends the keyword, angle, and a style prompt to the LLM API and gets back a draft. The style prompt is the part I guard most carefully: it includes my voice rules, banned phrases, and a sample paragraph I wrote myself so the model has a concrete target.
+3. **Human review gate.** The draft lands in a "review" tab, not on the site. I read every piece, fix facts, rewrite intros, and approve. This step is non-negotiable. Automation writes; I edit.
+4. **Publishing.** On approval, n8n creates the WordPress post as a draft, sets categories and tags, uploads a featured image, fills Yoast title and meta, and schedules it for a slot from a predefined calendar. Nothing goes live without my final check.
+5. **Distribution.** The same workflow pings my newsletter tool and social scheduler with the post URL and a pre-written snippet.
 
-### 6. Insert internal links
-I open the WordPress editor, click “Insert Block,” and add three internal links to existing posts that relate to the topic. Each link uses descriptive anchor text rather than generic “click here.”
+## The numbers
 
-### 7. Publish on demand
-I enable the “Auto‑Publish” plugin, which queues the post for immediate release when I click the “Publish” button. Before queuing, I run a quick spell‑check and verify that the featured image is correctly attached.
+- Drafting time per post dropped from about ninety minutes to roughly fifteen minutes of editing.
+- Scheduling and formatting, which used to eat another thirty minutes each, now take near zero.
+- Monthly tooling cost stayed under fifteen dollars because n8n is self-hosted and image compression is pay-per-use.
 
-### 8. Monitor performance after publishing
-Once live, I check the post’s impressions in Google Search Console and the average time on page in the WordPress statistics panel. I note any drops in bounce rate and adjust future outlines accordingly.
+## The honest limitation
 
----
+Automation is excellent at structure and terrible at stakes. It will happily produce a confident paragraph about a claim nobody verified. I caught three factual errors in one week early on, all in sections I had skimmed instead of read. The fix was not better prompting; it was a checklist I now run on every draft: verify every number, every named entity, and every "studies show" claim against a primary source. That checklist adds five minutes per post and has eliminated the errors.
 
-#### Honest limitation
-The trade‑off is that automated drafts sometimes lack a distinctive voice; the AI‑generated prose can feel generic, requiring a manual read‑through to inject personal anecdotes or brand tone. This extra review step adds about 10 minutes per article, but it preserves authenticity.
+The other trade-off is voice drift. Even with a strong style prompt, the model defaults to generic transitions and tidy conclusions. My rule of thumb: if a paragraph could have been written by any competent writer, I rewrite it. The goal is not to sound like a robot who learned to sound human. It is to sound like me, faster.
