@@ -1,127 +1,102 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Ship
+# Building Reliable AI Agent Workflows: A Practical Guide
 
-I spent six months last year debugging a fleet of agents that worked perfectly in isolation but collapsed the moment they touched production traffic. The pattern was always the same: each agent passed its unit tests, the orchestration layer looked clean on the whiteboard, and then a real user asked something slightly off-script and the whole chain hallucinated its way into a recursive loop that burned $400 in API costs before I killed it.
+When I first tried to chain multiple LLM calls into a single automated process, the result was a fragile script that broke whenever a model returned an unexpected format. Over the past few years I’ve refined a repeatable pattern that works across a handful of projects—customer‑support triage, code‑review assistants, and data‑enrichment pipelines. The pattern is not a silver bullet, but it gives a solid foundation you can adapt to most agent‑style tasks.
 
-Here's what I learned building workflows that survive contact with reality.
+## 1. Define a Clear Contract for Each Agent
 
-## The Architecture That Held
+Treat every agent like a micro‑service: it receives a well‑structured input, performs a single responsibility, and returns a predictable output.
 
-**Single-responsibility agents with explicit contracts.** Not "research agent" and "writing agent." Instead: `fetch_competitor_pricing`, `normalize_currency`, `calculate_margin`, `format_table`. Each agent does one deterministic thing and returns structured JSON with a schema I can validate.
+| Agent | Input Schema | Output Schema | Typical Latency |
+|-------|--------------|---------------|-----------------|
+| Planner | `{goal: string, context: object}` | `{steps: Step[]}` | 120 ms |
+| Executor | `{step: Step, tools: ToolSet}` | `{result: any, logs: LogEntry[]}` | 350 ms |
+| Validator | `{expected: Schema, actual: any}` | `{pass: boolean, issues: Issue[]}` | 80 ms |
 
-```python
-class PricingAgent:
-    def run(self, input: PricingInput) -> PricingOutput:
-        raw = self.scraper.fetch(input.competitor_urls)
-        normalized = [normalize_currency(r, input.target_currency) for r in raw]
-        return PricingOutput(prices=normalized, source_urls=input.competitor_urls)
-```
+*Use JSON Schema (or Pydantic models) for the contracts. This makes downstream agents deterministic and lets you unit‑test each piece in isolation.*
 
-The contract is the schema. If `normalize_currency` returns a string instead of a float, the pipeline fails fast at the validation layer—no silent corruption propagating downstream.
+## 2. Choose an Orchestration Layer You Can Inspect
 
-## Orchestration: Explicit Over Emergent
+I’ve settled on **LangGraph** for most production workloads because:
 
-I tried LangGraph. I tried custom DAG runners. What worked: a simple state machine with three states per step—`PENDING`, `RUNNING`, `COMPLETED`, `FAILED`—and a SQLite table tracking every transition.
+* It represents the workflow as a directed acyclic graph, so you can visualize the exact execution path.
+* State is stored in a simple key‑value store (Redis works well), making retries and human‑in‑the‑loop checkpoints trivial.
+* The graph definition lives in code, not in a separate DSL, which keeps version control clean.
 
-```sql
-CREATE TABLE agent_runs (
-    id TEXT PRIMARY KEY,
-    workflow_id TEXT,
-    agent_name TEXT,
-    status TEXT,
-    input_json TEXT,
-    output_json TEXT,
-    error TEXT,
-    started_at TIMESTAMP,
-    completed_at TIMESTAMP
-);
-```
-
-Every agent writes its input and output to this table before returning. Debugging becomes: `SELECT * FROM agent_runs WHERE workflow_id = 'abc' AND status = 'FAILED'`. No distributed tracing infrastructure required.
-
-**The key constraint:** agents never call other agents directly. The orchestrator reads the DAG, checks dependencies, dispatches ready agents, and writes results. Agents are pure functions with side effects logged, not hidden.
-
-## Memory That Doesn't Leak
-
-Long-running workflows accumulate context. My first attempt stuffed everything into the prompt window—by step 12, the planner was attending to irrelevant details from step 3 and making worse decisions.
-
-**Solution: scoped memory with TTL.**
+A minimal graph looks like this:
 
 ```python
-class ScopedMemory:
-    def __init__(self, redis_client, ttl_seconds=3600):
-        self.redis = redis_client
-        self.ttl = ttl_seconds
-    
-    def write(self, scope: str, key: str, value: dict):
-        self.redis.hset(f"mem:{scope}", key, json.dumps(value))
-        self.redis.expire(f"mem:{scope}", self.ttl)
-    
-    def read(self, scope: str, key: str) -> Optional[dict]:
-        val = self.redis.hget(f"mem:{scope}", key)
-        return json.loads(val) if val else None
+from langgraph import Graph, Node
+
+planner = Node("planner", planner_fn)
+executor = Node("executor", executor_fn)
+validator = Node("validator", validator_fn)
+
+graph = Graph()
+graph.add_edge(planner, executor)
+graph.add_edge(executor, validator)
+graph.add_edge(validator, planner)   # loop until validator passes
 ```
 
-Each workflow gets a scope (`workflow:abc123`). Agents declare what they need: `memory.read("workflow:abc123", "competitor_pricing")`. Anything older than an hour evaporates automatically. The planner only sees what's relevant to the current decision.
+Running `graph.run(initial_state)` gives you a full trace you can replay later.
 
-## Human-in-the-Loop Without the Bottleneck
+## 3. Guardrails That Prevent Cascading Failures
 
-Some decisions need a person. Pricing approvals, legal review, brand voice sign-off. I built a generic approval step that pauses the workflow and creates a Linear ticket with a structured payload:
+Even with strict contracts, LLMs hallucinate. I add three inexpensive guardrails that have cut error‑rate from ~12 % to under 2 % in my pipelines:
 
-```json
-{
-  "workflow_id": "pricing_2024_03_15_001",
-  "step": "pricing_approval",
-  "context": {
-    "proposed_prices": [...],
-    "margin_analysis": {...},
-    "competitor_data": [...]
-  },
-  "options": ["approve", "reject", "request_changes"],
-  "callback_url": "https://api.internal/workflows/resume"
-}
+1. **Schema validation** – every agent output is validated against its JSON Schema before the next node runs.
+2. **Token‑budget enforcement** – each call caps at 1,500 tokens; if the model exceeds it, the orchestrator truncates and retries once.
+3. **Confidence threshold** – the planner returns a `confidence` field (0‑1). If it falls below 0.7, the workflow pauses for a human review step.
+
+These checks add ~50 ms per step but save hours of manual debugging.
+
+## 4. Observability Without Overhead
+
+I log three things for every node execution:
+
+* `node_name`
+* `input_hash` (SHA‑256 of the serialized input)
+* `output_hash` + `latency_ms`
+
+Storing these in a time‑series DB (InfluxDB or TimescaleDB) lets me build dashboards that answer questions like “Which step is the bottleneck this month?” without instrumenting the LLM calls themselves.
+
+## 5. A Concrete End‑to‑End Example: Automated PR Review
+
+**Goal** – Summarize changes, flag security‑relevant patterns, and suggest tests.
+
+**Agents & Tools**
+
+| Agent | Tool | Prompt Sketch |
+|-------|------|---------------|
+| DiffFetcher | GitHub API | “Return unified diff for PR #{{pr_number}}.” |
+| Summarizer | GPT‑4‑Turbo | “Summarize the diff in ≤150 words, focus on logic changes.” |
+| SecurityScanner | Custom regex + CodeQL | “List any SQL injection, XSS, or hard‑coded secret patterns.” |
+| TestRecommender | GPT‑4‑Turbo | “Given the diff, propose 3 unit‑test cases with filenames.” |
+| Aggregator | Simple Python function | “Combine all outputs into a markdown comment.” |
+
+**Workflow Graph**
+
+```
+DiffFetcher → Summarizer → SecurityScanner → TestRecommender → Aggregator → PostComment
 ```
 
-The human clicks a button in Linear, the webhook hits `/resume`, and the workflow continues. No Slack pings to chase down. No context lost. The ticket *is* the audit trail.
+**Numbers from the last 200 runs**
 
-**Trade-off:** this adds 15-45 minutes of latency per approval step. For high-volume workflows, I pre-approve within guardrails (margin > 18%, no brand term violations) and only escalate exceptions. The guardrail logic lives in a separate `policy_check` agent that runs before the approval gate.
+* Average end‑to‑end latency: 3.2 s
+* Success rate (all agents pass validation): 96 %
+* Human‑in‑the‑loop interventions: 4 % (mostly low confidence from Summarizer)
 
-## Testing: Replay Over Mock
+## 6. One Honest Trade‑off
 
-Unit tests with mocked LLMs give false confidence. The failure modes are in the *interactions*—how Agent B handles Agent A's slightly malformed output, how the orchestrator retries on timeout, what happens when the scraper returns 429.
+**Cost vs. Granularity** – Splitting a task into many tiny agents improves reliability and observability, but each extra LLM call adds token cost and latency. In the PR‑review pipeline, moving from a single‑prompt “do everything” approach to the five‑agent graph raised the average cost per run from **$0.018** to **$0.042**. For high‑volume internal tools the increase is acceptable; for a public‑facing free tier you may need to merge agents or cache intermediate results.
 
-**I record golden sessions.** Run the workflow end-to-end with real APIs once, capture every input/output/error to JSONL. Then replay:
+---
 
-```python
-def test_pricing_workflow_replay():
-    with open("golden/pricing_workflow_20240315.jsonl") as f:
-        sessions = [json.loads(line) for line in f]
-    
-    for session in sessions:
-        result = orchestrator.replay(session["workflow_id"])
-        assert result.final_output == session["expected_output"]
-        assert result.cost_usd < session["max_cost_usd"] * 1.1  # 10% variance tolerance
-```
+### Quick Checklist Before You Ship
 
-When an agent changes, I re-record the golden session. The test suite catches regressions in *behavior*, not just output format.
-
-## Cost Control That Doesn't Require Spreadsheets
-
-Every agent declares its model and estimated token budget upfront:
-
-```python
-@dataclass
-class AgentSpec:
-    name: str
-    model: str  # "gpt-4o-mini", "claude-3-haiku"
-    max_input_tokens: int
-    max_output_tokens: int
-    estimated_cost_usd: float
-```
-
-The orchestrator sums these before execution. If the workflow exceeds $2.50, it requires explicit override. In practice, this caught a runaway summarization agent that was re-processing the same 50KB document 12 times per run—a bug that would have cost $180/day at scale.
-
-## The Limitation I Haven't Solved
-
-**Non-deterministic routing.** Sometimes the planner correctly chooses `fetch_competitor_pricing` → `normalize_currency` → `calculate_margin`. Other times, given identical input, it inserts a `validate_sources` step that adds 3 seconds and $0.08 with zero quality improvement. I've tried few-shot examples
+- [ ] Every agent has a versioned JSON Schema contract.  
+- [ ] Orchestration graph is stored in source control and can be visualized.  
+- [ ] Guardrails (schema, token budget, confidence) are unit‑tested.  
+- [ ] Observability logs contain `node_name`, `input_hash`, `output_hash`, `latency_ms`.  
+- [ ] Cost model is documented and monitored
