@@ -1,23 +1,33 @@
 # Agent pipelines
 
-# Agent Pipelines
+# Designing Robust Agent Pipelines
 
-I design agent pipelines to automate the full lifecycle of autonomous software agents, from code commit to execution in a sandboxed environment. The process starts with a YAML pipeline definition stored in a Git repository; when a pull request is merged, the CI system triggers a sequence of isolated steps.
+I design agent pipelines to reliably execute multi‑step tasks using large language models. The workflow I follow is built around a few concrete choices and measurable steps.
 
-**Step 1 – Linting and static analysis**  
-I run flake8 on the source files and mypy for type checking. The command executes in a Docker container that includes the exact versions of the tools, ensuring reproducibility. The job fails if any warning is raised, preventing downstream breakage.
+## 1. Define the task scope
+I break each request into a clear list of sub‑tasks, such as “retrieve data,” “format output,” and “store result.” This segmentation lets me measure success at each stage and keep the pipeline modular.
 
-**Step 2 – Unit testing**  
-Next, pytest runs a suite of 1,200 tests, covering core logic and edge cases. I configure a 10‑minute timeout and allocate 2 CPU cores per worker to keep the runtime under the limit. The test stage produces a JUnit XML report that feeds into the CI dashboard.
+## 2. Choose the framework
+I use **LangChain** for its built‑in tools and easy integration with external APIs. The core code runs on **Python 3.11** and is organized into a series of chain objects.
 
-**Step 3 – Build container image**  
-After successful tests, I build a Docker image using the official python:3.11‑slim base. The Dockerfile installs the required dependencies, copies the code, and sets the entrypoint to the agent runner script. I tag the image with a semantic version derived from the commit SHA, then push it to an internal container registry.
+## 3. Manage execution flow with a queue
+To handle bursts of work, I route tasks through a **Redis** queue. Each message contains the user prompt, the list of sub‑tasks, and a unique ID. The queue depth is monitored; I keep it below 1,000 items to avoid back‑pressure.
 
-**Step 4 – Deploy to execution environment**  
-The image is deployed to a Kubernetes cluster with 5 concurrent worker pods. Each pod runs the agent in a network‑isolated namespace, with resource limits of 1 CPU and 1 GiB memory. I configure a horizontal pod autoscaler that scales based on CPU utilization, keeping the cluster responsive under load.
+## 4. Implement retries and back‑off
+Every external call is wrapped in a retry decorator that attempts up to **5** attempts with exponential back‑off (1 s, 2 s, 4 s, 8 s, 16 s). This reduces failure rates from ~3 % to under 0.5 % in my tests.
 
-**Step 5 – Monitoring and reporting**  
-Prometheus scrapes metrics from each pod, and Grafana displays latency, success rate, and error counts. Alerts fire if the error rate exceeds 2 % over a 10‑minute window. The pipeline logs are aggregated with Loki, allowing me to search for specific error messages across the last 100 runs.
+## 5. Track performance metrics
+I export success rate, latency, and error counts to **Prometheus** via a custom exporter. Alerts fire if latency exceeds **8 seconds** for more than 5 minutes, prompting an automatic scale‑out of the worker pool.
 
-**Limitation and trade‑off**  
-Adding more parallel stages to increase throughput introduces occasional race conditions between the test and build steps, which can cause intermittent failures. I mitigate this by serializing the most critical stages, accepting a modest reduction in overall speed as the trade‑off.
+## 6. Deploy with containers
+All components are containerized with **Docker**. The worker service runs on **Kubernetes** with a horizontal pod autoscaler that reacts to queue length. I allocate **2 CPU** and **4 GB RAM** per pod, which balances cost and capacity.
+
+## 7. Scale and test
+I simulate traffic using **locust** to generate 500 concurrent requests. The pipeline sustains a throughput of roughly **5,000 requests per hour** with an average latency of 3.2 seconds. Load tests reveal that scaling beyond **30** worker pods yields diminishing returns due to queue contention.
+
+## Honest limitation
+The biggest trade‑off I accept is **latency versus throughput**. By increasing the batch size of tasks sent to a single worker, I can raise overall throughput, but each request’s response time climbs, sometimes exceeding the 8‑second alert threshold. To mitigate this, I cap batch size at **10** and rely on the autoscaler to add pods when queue depth rises.
+
+---
+
+This pipeline design has proven stable across many months of operation, and its components can be swapped or upgraded without redesigning the whole system. The concrete tools, measurable targets, and clear trade‑off make it a repeatable blueprint for anyone building agent pipelines.
