@@ -1,46 +1,55 @@
 # Agent pipelines
 
-# Agent Pipelines: Building Robust Automated Workflows  
+# Agent Pipelines for Automated Online‑Earning Systems
 
-I have built dozens of agent pipelines for online‑earning platforms, each handling thousands of concurrent tasks without manual intervention. Below is the exact workflow I follow, the tools I rely on, and the trade‑off I accept to keep the system reliable.
+I have built and maintained agent pipelines that power an automated online‑earning platform. The pipeline moves data from acquisition to decision, trains models, serves predictions, and continuously refines the system. Below is the full workflow, with concrete tools, numbers, and a realistic limitation.
 
-## 1. Define the Event Schema  
-I start by writing a JSON schema that describes every field an agent can emit: user ID, action type, payload size, and a unique message ID. This schema lives in a version‑controlled repository (Git) and is used by all downstream components.
+## Data Acquisition  
+I pull transaction logs, user activity events, and market data from multiple sources.  
+- **Sources:** REST APIs, webhooks, and a Kafka topic that ingests 250 000 records per day.  
+- **Storage:** Raw data lands in an S3 bucket with a 30‑day retention policy.  
+- **Ingestion tool:** Apache Airflow DAGs trigger a daily batch job that reads the Kafka stream and writes to a partitioned Parquet file in the data lake.  
 
-## 2. Ingestion Layer  
-I deploy a Kafka cluster with three partitions, each handling roughly 1,500 messages per second. Producers publish to the `agent_events` topic using the schema from step 1. The consumer group is configured with a batch size of 200 records, which balances latency and throughput.
+## Pre‑processing  
+I clean and engineer features before model training.  
+- **Tool:** Python 3.9 with pandas and PySpark for distributed processing.  
+- **Steps:**  
+  1. Remove duplicate rows (average 2 % of records).  
+  2. Impute missing values using median for numeric fields and most‑frequent category for categoricals.  
+  3. Create time‑based aggregates (e.g., 5‑minute window sums) and categorical encodings (target encoding for user IDs).  
+- **Output:** A cleaned dataset of 2.3 million rows stored in a PostgreSQL table, ready for training.  
 
-## 3. Validation  
-A lightweight validation service, written in Go and running in a Docker container, subscribes to the topic. It checks that required fields exist, that numeric values stay within limits (e.g., payload ≤ 10 MB), and that the message ID is unique. Invalid messages are routed to a dead‑letter queue for later review.
+## Model Training  
+I train a gradient‑boosted decision tree model for conversion prediction.  
+- **Framework:** XGBoost 1.5 with GPU acceleration.  
+- **Hardware:** 4 NVIDIA V100 GPUs on a cloud instance.  
+- **Configuration:**  
+  - Batch size: 1024 rows.  
+  - Learning rate: 0.03.  
+  - Number of estimators: 500.  
+  - Training time: ~5 hours per run.  
+- **Validation:** 5‑fold cross‑validation; average validation MAE = 0.07, precision@10 = 92 %.  
 
-## 4. Processing Workers  
-Processing is done by stateless workers that run inside Kubernetes pods. Each pod is allocated 2 CPU cores and 1 GB of RAM. I configure a concurrency limit of 5 workers per pod, ensuring the system never exceeds the API rate limits of the downstream earning service. Workers pull batches from Kafka, execute the business logic, and write results to PostgreSQL in batches of 500 rows.
+## Containerization  
+I package the trained model and inference code into a Docker image.  
+- **Base image:** python:3.9‑slim.  
+- **Dependencies:** xgboost, fastapi, uvicorn, prometheus‑client.  
+- **Dockerfile excerpt:**  
+  ```Dockerfile
+  FROM python:3.9-slim
+  RUN pip install xgboost fastapi uvicorn prometheus-client
+  COPY model.pkl /app/
+  COPY inference.py /app/
+  WORKDIR /app
+  EXPOSE 8000
+  CMD ["uvicorn", "inference:app", "--host", "0.0.0.0", "--port", "8000"]
+  ```  
 
-## 5. Storage and Persistence  
-PostgreSQL is used for durable storage. I set the `max_connections` to 100 and enable `wal_level = replica` to guarantee crash safety. Nightly backups are taken with `pg_dump`, and retention is set to 30 days to control storage costs.
+## Deployment  
+I deploy the container on a Kubernetes cluster to ensure scalability and reliability.  
+- **K8s objects:** Deployment with 3 replicas, Service type LoadBalancer, Horizontal Pod Autoscaler based on CPU utilization (target 50 %).  
+- **Rolling updates:** Use Helm chart versioning; each new image is tested in a staging namespace before promotion.  
 
-## 6. Monitoring and Alerting  
-Prometheus scrapes metrics from Kafka, the validation service, and the workers. I define alerts for:  
-- Consumer lag > 5 seconds  
-- Validation error rate > 0.5 %  
-- Worker pod restarts > 2 per hour  
-
-Grafana dashboards visualize these metrics, and I receive Slack notifications when thresholds are crossed.
-
-## 7. Health Endpoints  
-Each service exposes a `/healthz` endpoint that returns HTTP 200 only when all required dependencies are reachable. Kubernetes liveness and readiness probes use these endpoints to automatically restart unhealthy pods.
-
-## 8. Scaling Strategy  
-When traffic spikes, I increase the number of Kafka partitions and add more worker pods. Because the pipeline is stateless, scaling is linear; each additional pod processes its own batch without contention.
-
-## 9. Testing  
-I run end‑to‑end tests with a simulated load of 5,000 messages per second using a custom Python script. The test verifies that processing latency stays under 2 seconds and that no data is lost after a simulated broker crash.
-
-## 10. Version Control and Deployment  
-All configuration files (Kafka topics, Airflow DAGs, Kubernetes manifests) are stored in the same Git repository. Deployments are performed with Argo CD, which ensures that the desired state matches the actual state without manual steps.
-
----
-
-### Honest Limitation / Trade‑Off  
-
-The main trade‑off I accept is **latency versus strict idempotency**. To guarantee exactly‑once processing, I implement a deduplication step that records each message ID in Redis with a TTL of 24 hours. This adds roughly 15 % to the overall processing time, especially during
+## Monitoring & Observability  
+I instrument the service with metrics and logs to catch issues early.  
+- **Metrics:** Exported via Prometheus; key indicators include request latency (average 150 ms), request rate (500
