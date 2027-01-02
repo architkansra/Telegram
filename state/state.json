@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "trending tool: tinydroid \u2014 An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in on",
+    "topic": "trending tool: wet-pixels \u2014 Pixel art, solved. With dynamic lighting. An AI agent skill and Python",
     "until": 0,
-    "started_by": "mastodon",
+    "started_by": "nostr",
     "used_by": [
-      "mastodon"
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -234,7 +234,8 @@
     "agent-pipelines": 1798872054.0701091,
     "ai-agents": 1798872233.6539779,
     "how-to-read-python-mlflow-expectations-in-typescript-without": 1798872381.745444,
-    "trending-tool-tinydroid-an-entire-android-emulator-in-50-mb-": 1798872425.9460027
+    "trending-tool-tinydroid-an-entire-android-emulator-in-50-mb-": 1798872425.9460027,
+    "trending-tool-wet-pixels-pixel-art-solved-with-dynamic-light": 1798872492.3475535
   },
   "warmup": {
     "last_run": "2027-01-02 06:32",
