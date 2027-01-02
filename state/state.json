@@ -98,11 +98,11 @@
   "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "AI won't seize power by force\u2014We will surrender our minds one delegated task at a time - ET Government",
+    "topic": "Ask HN: What tools are you using to avoid AI lock in?",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -219,7 +219,8 @@
     "a-i-coaxes-us-to-turn-off-our-brains-we-may-not-be-able-to-t": 1798855142.0316837,
     "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886,
     "cupid-tfci-baazar-style-drop": 1798859535.9034119,
-    "ai-won-t-seize-power-by-force-we-will-surrender-our-minds-on": 1798859809.095575
+    "ai-won-t-seize-power-by-force-we-will-surrender-our-minds-on": 1798859809.095575,
+    "ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in": 1798860292.4825027
   },
   "warmup": {
     "last_run": "2027-01-02 02:36",
