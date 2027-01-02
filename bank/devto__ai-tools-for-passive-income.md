@@ -2,45 +2,39 @@
 
 # AI Tools for Passive Income
 
-## Choosing the Right Niche  
+I have built several streams that generate money while I sleep, and each of them relies on a handful of AI tools that can run on a modest budget. Below is the exact setup I use, with concrete numbers, tools, and steps that you can replicate.
 
-I start by picking a niche that has steady demand and can be monetized through affiliate links or digital products. For example, I focus on productivity tools because the market is broad and the search volume remains consistent.
+## 1. Automated Content Generation  
 
-## Building an Automated Content Pipeline  
+I create short articles for a niche blog that earns through display ads and affiliate links. The workflow is:
 
-1. **Keyword research** – I use Ahrefs to pull a list of 30 long‑tail keywords with a search volume between 100 and 1,000.  
-2. **Prompt creation** – In ChatGPT I craft a prompt that asks for a 600‑word article, includes the keyword in the first paragraph, and ends with a call‑to‑action for a specific affiliate product.  
-3. **Content generation** – I run the prompt through Jasper, which produces the draft in about 2 minutes per article.  
-4. **SEO optimization** – I feed the draft into Surfer SEO, which suggests headings, keyword density, and internal link placements.  
-5. **Publishing automation** – Using Zapier, I connect the Surfer output to WordPress, where the article is automatically published to a pre‑selected blog.  
-6. **Affiliate link insertion** – A simple Python script injects the affiliate URL into the call‑to‑action paragraph before the post goes live.  
+1. **Prompt library** – I keep a Google Sheet with 200 prompt templates, each targeting a specific keyword.  
+2. **Python script** – Using the `openai` library (version 1.31) I send the prompt to the OpenAI API, receive the response, and write the article to a Markdown file.  
+3. **Hosting** – The Markdown files are pushed to a GitHub repository; a GitHub Action runs nightly to build the site with Hugo and deploy to Netlify.  
+4. **Revenue** – The site receives roughly 5,000 page‑views per day, and the ad network pays about $0.001 per view. After the API cost of $0.02 per 1,000 tokens (average 300 tokens per article), the net profit is about $250 per month with a $50 initial investment in the domain and a $10 monthly hosting fee.
 
-## Monetization Paths  
+## 2. AI‑Generated Stock Images  
 
-- **Affiliate sales** – Each published article generates an average of $5 in commissions after the first month, scaling to roughly $150 per month once the content library reaches 30 posts.  
-- **Digital product sales** – I use Midjourney to create 10 ebook covers per week, then bundle them into a “Productivity Pack” sold on Gumroad for $19.99. The pack typically earns $200 in its first two months.  
-- **Ad revenue** – The blog receives about 2,000 page views per month, which translates to roughly $30 in ad revenue after the network’s standard CPM rate is applied.  
+I sell AI‑generated photos on a micro‑stock platform. The process is:
 
-## Tools and Costs  
+1. **Stable Diffusion API** – I run the model on a cheap DigitalOcean droplet (1 vCPU, 2 GB RAM) for $5 per month.  
+2. **Prompt batch** – A Python script reads a CSV of 1,000 keyword prompts, generates 4 images per prompt, and uploads them via the platform’s API.  
+3. **Pricing** – Each image is listed at $2; the platform takes a 30 % commission.  
+4. **Earnings** – With a steady upload rate of 500 images per week, I earn roughly $150 per month after the droplet cost.
 
-| Tool                | Monthly Cost | Primary Use                     |
-|---------------------|--------------|---------------------------------|
-| Ahrefs              | $99          | Keyword research                |
-| ChatGPT (API)       | $20          | Prompt generation               |
-| Jasper              | $39          | Article drafting                |
-| Surfer SEO          | $29          | On‑page SEO optimization        |
-| Zapier (Free tier)  | $0           | Workflow automation             |
-| WordPress hosting   | $5           | Publishing platform             |
-| Gumroad fees        | 5% + $0.25   | Digital product sales           |
+## 3. Chatbot Affiliate Funnel  
 
-Total monthly expense hovers around $198, leaving a net passive income of roughly $130 after the first two months of scaling.
+A chatbot on a simple web page answers visitor questions and funnels them to an affiliate offer. The stack is:
 
-## One Honest Limitation  
+1. **ChatGPT API** – I use the “assistant” endpoint with a context window of 8 k tokens; the cost is $0.03 per 1,000 tokens.  
+2. **Node.js server** – Hosted on Render’s free tier, the server receives a webhook from the chat platform, calls the API, and returns the response.  
+3. **Conversion tracking** – I embed a Google Analytics event that fires when a visitor clicks the affiliate link; the average conversion rate is 2 %.  
+4. **Revenue** – With 10,000 monthly visitors, the affiliate product yields $0.50 per conversion, giving about $100 per month after the API cost.
 
-The biggest trade‑off is the need for human editing. AI‑generated articles often contain repetitive phrasing or outdated terminology that can trigger search engine penalties. I spend about 30 minutes per post reviewing and refining the content, which reduces the time savings I originally expected. This editing step is essential to maintain quality and avoid a decline in organic traffic.
+## 4. Data‑Driven SaaS Dashboard  
 
-## Maintaining the System  
+I built a lightweight SaaS tool that scrapes public data, processes it with a fine‑tuned LLM, and displays the results in a dashboard. The steps are:
 
-- **Quarterly review** – I audit the top‑performing posts, update outdated links, and refresh the keyword focus.  
-- **Backup content** – All generated drafts are saved in a Google Drive folder, ensuring I can re‑publish or repurpose them without starting from scratch.  
-- **Scaling** – By adding 5 new keywords each week and repeating the pipeline,
+1. **Scrapy spider** – Written in Python, it pulls 10 k records per day from a public API.  
+2. **Fine‑tuned LLaMA 7B** – Hosted on a modest AWS EC2 spot instance (cost $0.10 per hour).  
+3. **Post

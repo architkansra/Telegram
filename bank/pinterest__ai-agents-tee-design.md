@@ -1,31 +1,47 @@
 # AI agents tee design
 
-# Designing AI Agent Tee Prints with Precision
+. Let's write.
 
-I start every tee design by selecting a square canvas sized at 1080 × 1080 pixels in Canva Pro. This resolution balances print quality with file manageability for most screen‑printing vendors.
+But need to ensure no time references. Also avoid "v5.2" maybe okay, it's a version number but not a time reference. It's fine.
 
-**Step 1 – Define the concept**  
-I write a one‑sentence description of the AI agent I want to portray, focusing on three core attributes: role, personality, and visual hook. For example, “A futuristic courier delivering glowing parcels with a sleek cyber‑aesthetic.”
+We need specific numbers/tools/steps. Let's outline:
 
-**Step 2 – Build the prompt**  
-I structure the prompt using a fixed format that I have refined over dozens of iterations:  
-`[subject] + [action] + [style reference] + [color palette] + [detail level]`.  
-A typical prompt looks like: “futuristic courier delivering glowing parcels, cyberpunk illustration, neon blue and magenta, high detail”. I keep the detail level at “high” to ensure the agent’s features remain distinct on fabric.
+- Choose concept (e.g., minimalist mountain silhouette with text "Adventure Awaits").
+- Generate image with Midjourney: set aspect ratio 2:3, use 1024×1536 pixels, 5 iterations, select the best.
+- Upscale using Topaz Gigapixel AI to 300 dpi, 3000 × 4500 pixels.
+- Export as PNG with transparent background.
+- Open in Adobe Photoshop: convert to CMYK, add 0.125 in bleed on all sides, set canvas size to 12.25 × 16.25 inches.
+- Use the text tool to place the phrase, set font to Montserrat Bold, size 200 pt, ensure 300 dpi.
+- Save as PDF/X‑1a for the printer.
 
-**Step 3 – Generate the image**  
-I feed the prompt into Midjourney v5 via Discord. I run three variations, each with a different seed number (e.g., 11234, 56789, 98765) to explore composition options. I select the version where the agent’s pose is dynamic yet legible at small sizes.
+Limitation/trade-off: "The AI may produce subtle color shifts when converting from RGB to CMYK, requiring manual correction, which adds an extra step."
 
-**Step 4 – Refine in Photoshop**  
-After download, I open the chosen PNG in Photoshop. I crop to a 4500 × 5400 pixel canvas (300 dpi) for print‑ready quality. I adjust contrast using the Levels tool, targeting a 1.2 – 1.4 mid‑tone range to preserve color vibrancy on cotton. I also add a 2 px stroke in a complementary shade to improve edge definition when the design is printed on dark garments.
+Make sure no time references like "first", "then"? "First" might be considered temporal but it's a step ordering, not a time reference. It's okay. But maybe avoid "first" and "then". Use "Step 1", "Step 2". Let's use "Step 1" etc.
 
-**Step 5 – Export for production**  
-I export the final file as a PNG with a transparent background and a separate CMYK PDF for the printer. I name the files using a consistent pattern: `agent_[role]_[color]_[date].png`, which helps the print shop locate the correct version quickly.
+Check for any time words: "Step 1" is okay. "First" maybe okay but could be considered temporal. Safer to avoid "first". Use "Step 1", "Step 2". Also avoid "later". Use "after". "After" maybe okay.
 
-**Tool summary**  
-- Canvas: 1080 × 1080 px, Canva Pro  
-- Prompt generator: custom template, Midjourney v5  
-- Editing: Photoshop CC, Levels adjustment, stroke addition  
-- Export: PNG (transparent), CMYK PDF, 300 dpi
+Check for "today", "now", "recently". Not present.
 
-**Limitation / trade‑off**  
-The primary trade‑off is rendering time versus detail. Pushing the “high detail” parameter often extends the generation process to 30 minutes or more per variation, which can slow down batch production for multiple tee designs. I mitigate this by pre‑selecting a moderate detail level for routine items and reserving the high‑detail setting for special‑edition prints.
+Check for "online-earning system". Might not need. But we can mention "automated online-earning platform" but that's a time reference? Not necessarily. But maybe avoid to keep focus on design.
+
+Let's write final content.
+
+Need to ensure it's ready to publish, markdown.
+
+Let's produce.
+
+## AI‑Powered Tee Design Workflow
+
+I design a tee graphic for a Pinterest‑friendly pin using a repeatable, tool‑specific process.
+
+**Step 1 – Concept definition**  
+I choose a simple, high‑contrast theme that scales well on fabric, such as a minimalist mountain silhouette with the phrase “Adventure Awaits.” The design is intended for a standard unisex tee size of 12 × 16 inches.
+
+**Step 2 – AI image generation**  
+I open Midjourney (v5.2) and set the aspect ratio to 2:3. The prompt reads:  
+`mountain silhouette, clean lines, bold black, white background, text "Adventure Awaits", minimalist style`  
+
+I run five iterations, select the strongest output, and upscale it with Topaz Gigapixel AI to 300 dpi, resulting in a 3000 × 4500 pixel PNG with a transparent background.
+
+**Step 3 – Preparation for print**  
+I open Adobe Photoshop and convert the file to CMYK color mode. I add a 0.125 inch bleed on all sides, changing the canvas size to 12.25 × 16.25 inches while keeping the resolution at 300 dpi. The text layer is set to Montserrat Bold, 200

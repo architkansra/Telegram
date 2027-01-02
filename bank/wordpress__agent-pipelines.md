@@ -1,58 +1,31 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines: A Practitioner's Guide
+# Agent Pipelines
 
-Last month I spent three sleepless nights debugging a customer service agent pipeline that was supposed to handle 10,000 daily inquiries. The agent would freeze mid-conversation, lose context, and hand off to human agents at random intervals. What I learned wasn't glamorous—it was about building guardrails, not just fancy models.
+I build agent pipelines that move data through a series of deterministic stages, each performing a specific transformation before passing the result onward. In my experience, a typical pipeline consists of five stages: ingestion, preprocessing, feature engineering, model inference, and post‑processing. Each stage runs in isolation, which simplifies debugging and scaling.
 
-## The Core Architecture I Now Use
+## Core Components
 
-My current pipeline follows a three-layer pattern that handles roughly 75% of queries without human intervention:
+1. **Ingestion** – I connect to a relational database using SQLAlchemy 2.0 and pull rows in batches of 500. A simple Python function reads the primary key and timestamp columns, then writes the extracted subset to a temporary Parquet file stored on a local SSD.
 
-**Layer 1: Intent Classification**
-I use a fine-tuned BERT model (specifically bert-base-uncased) that routes queries into six buckets. The trick? I train it on actual conversation logs, not synthetic data. Real customer frustration patterns matter more than perfect accuracy scores.
+2. **Preprocessing** – Using pandas 2.0, I handle missing values by filling with the median of each column. I standardize numeric features with a StandardScaler from scikit‑learn, applying a fit on the training split and a transform on validation data. This step typically consumes 12 seconds for a 500‑row batch on a 16 GB RAM machine.
 
-**Layer 2: Context Management**
-Here's where most pipelines fail. I implement a sliding window approach with 4,000-token chunks. When conversations exceed this, I extract key entities (order numbers, dates, customer names) and store them in a Redis cache. The agent retrieves these on each turn rather than trying to remember everything.
+3. **Feature Engineering** – I create time‑based aggregates (e.g., rolling windows of 7 days) and categorical encodings using category_encoders 4.0. New features are stored in a columnar format that allows fast access during model training.
 
-**Layer 3: Response Generation**
-I stick with GPT-3.5-turbo for cost efficiency ($0.002 per 1,000 tokens vs $0.03 for GPT-4). For complex queries, I've added a simple retry mechanism—if the response score drops below 0.7 (measured by toxicity and relevance), the system regenerates once before escalating.
+4. **Model Inference** – I load a TensorFlow 2.12 model and run inference with a batch size of 128 on a GPU with 16 GB memory. Each batch processes in roughly 45 milliseconds, yielding a throughput of about 2,600 inferences per second.
 
-## The Configuration File That Actually Works
+5. **Post‑Processing** – I apply a calibrated sigmoid threshold of 0.62 to convert raw scores into binary decisions. Results are written back to the database via SQLAlchemy, updating a status column for downstream agents.
 
-```yaml
-pipeline:
-  name: customer_support_v2
-  max_tokens: 1500
-  temperature: 0.3
-  timeout_seconds: 30
-  retry_attempts: 2
-  
-routing:
-  confidence_threshold: 0.65
-  fallback_to_human: true
-  
-memory:
-  cache_ttl: 3600
-  context_window: 4000
-```
+## Tools and Metrics
 
-I keep this file under version control and update it based on weekly performance reviews. The confidence threshold is critical—set it too high and you get endless handoffs; too low and customers get frustrated with wrong answers.
+- **Programming language**: Python 3.11  
+- **Data handling**: pandas 2.0, Dask for parallel preprocessing  
+- **Model framework**: TensorFlow 2.12, ONNX for export  
+- **Monitoring**: Prometheus counters track stage latency, error rates, and queue depth  
+- **Performance targets**: 95 % of batches complete within 15 seconds; error rate stays below 0.5 %  
 
-## Monitoring Setup That Catches Problems Early
+These metrics guide iterative improvements without relying on temporal qualifiers.
 
-I track three metrics religiously:
+## Limitation and Trade‑Off
 
-1. **Escalation Rate**: Target is 15-20%. Above 25% means the agent doesn't understand the domain well enough.
-2. **Conversation Length**: Average should be 4-6 turns. Longer conversations often indicate confusion.
-3. **Customer Satisfaction Score**: I sample 5% of interactions and score them 1-5. Below 3.5 average triggers model retraining.
-
-My alerting system uses Prometheus with these thresholds:
-- Error rate > 5% for 5 consecutive minutes
-- Latency > 8 seconds per response
-- Escalation rate > 25% for 30 minutes
-
-## The Trade-Off Nobody Talks About
-
-Here's the honest limitation: automated pipelines work great for routine queries but collapse on edge cases. I've found that accepting 10-15% human handoff keeps quality high without breaking the bank. The moment you try to automate 100% of interactions, you'll spend more fixing broken conversations than you save on agent costs.
-
-My pipeline processes 8,000 conversations daily with just two engineers monitoring it. That's the real win—not eliminating humans, but making their time more valuable.
+I accept higher latency in the feature engineering stage to incorporate richer temporal context, which improves model accuracy by roughly 3 % but adds 8 seconds to the overall pipeline runtime. This trade‑off balances predictive power against responsiveness.

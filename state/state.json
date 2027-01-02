@@ -98,11 +98,11 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Large-scale AI attack on WhatsApp Business partners: 16,000+ organisations exposed - CloudSEK",
-    "until": 1798923452.9124138,
-    "started_by": "telegraph",
+    "topic": "Automation tips",
+    "until": 1798924737.3146703,
+    "started_by": "bluesky",
     "used_by": [
-      "telegraph"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -207,13 +207,16 @@
     "2026-in-llms-the-year-of-tools-in-a-loop": 1798898898.7359428,
     "al-faisaly-vs-al-riyadh": 1798898976.297274,
     "2026-broadband-speed-thresholds-for-ai-earning-tools": 1798899541.6620703,
-    "the-12-slogan-check-before-you-sell-ai-merch-what-the-never-": 1798901852.9076965
+    "the-12-slogan-check-before-you-sell-ai-merch-what-the-never-": 1798901852.9076965,
+    "large-scale-ai-attack-on-whatsapp-business-partners-16-000-o": 1798901983.6750405,
+    "agentic-ai-poses-new-threat-to-indian-banking-system-warns-m": 1798902867.125486,
+    "how-i-built-a-3k-mrr-notion-template-shop-using-claude-and-m": 1798902930.7302728
   },
   "warmup": {
-    "last_run": "2027-01-02 14:50",
-    "spent": 13,
-    "queue_posts": 8,
-    "bank_posts": 0
+    "last_run": "2027-01-02 15:19",
+    "spent": 33,
+    "queue_posts": 15,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,

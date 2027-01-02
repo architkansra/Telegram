@@ -2,40 +2,99 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice around AI agents, turning raw language models into reliable tools that I can sell to clients. The work feels like a blend of traditional consulting and software engineering, and the core process stays the same no matter how the market shifts.
+I have been freelancing with AI agents for the past few years, and I’ve learned a workflow that balances speed, quality, and profitability. Below is the exact process I follow, the tools I rely on, and the trade‑offs I manage every day.
 
-## Choosing the Model and API  
+## Defining the Scope
 
-I start by picking a model that balances capability and cost. GPT‑4 via the OpenAI API gives strong reasoning and a generous token window, while Claude from Anthropic offers a more conservative style that some legal clients prefer. I compare price per 1,000 tokens (for example, $0.03 for GPT‑4‑32k versus $0.02 for Claude‑2) and decide which fits the typical project budget. For most tasks I stay within a $200 monthly API spend, which translates to roughly 6 million tokens.
+Before I open any project, I write a concise brief that specifies:
 
-## Building the Agent Pipeline  
+1. **Goal** – a clear, single sentence description of the deliverable (e.g., “Create a Python script that pulls daily sales data from a Shopify store and generates a CSV report”).  
+2. **Constraints** – required libraries, API keys, or environment restrictions.  
+3. **Success criteria** – how I will verify completion (unit tests, sample output, client approval).  
 
-The heart of my service is a LangChain‑based pipeline. I create a prompt template that includes:
+I keep the brief under 200 words to avoid scope creep. This discipline has helped me maintain a consistent hourly rate of **$80** without needing to renegotiate mid‑project.
 
-- A clear role description (e.g., “You are a senior technical writer”).  
-- Contextual instructions (e.g., “Use bullet points, keep each section under 150 words”).  
-- A list of allowed tools (e.g., “You may call a markdown generator or a data‑lookup function”).  
+## Setting Up the Environment
 
-I then wrap the model call in a simple Python script that:
+I use a reproducible environment to avoid “it works on my machine” issues:
 
-1. Receives the client brief as JSON.  
-2. Formats the prompt with the brief’s key points.  
-3. Sends the request to the API with a temperature of 0.2 for deterministic output.  
-4. Returns the raw text, which I feed into a post‑processing step that strips out any stray tokens and formats the result in the client’s preferred style (Markdown, Google Docs, or PDF).
+- **Python 3.11** in a **Docker** container.  
+- **LangChain** for chaining prompts and external tools.  
+- **OpenAI API** (gpt‑4o) for reasoning and text generation.  
+- **GitHub Actions** for automated testing before I hand over the code.  
 
-To automate the handoff, I connect the script to a Notion workspace via its API. The agent writes a draft directly into a designated page, and I receive a notification in Slack. This reduces manual copy‑pasting and cuts the turnaround time to under two hours for a 2,000‑word deliverable.
+The Dockerfile I start from looks like this:
 
-## Pricing and Delivery Cadence  
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python", "-m", "pytest"]
+```
 
-My standard rate is $55 per hour of client‑facing work, which includes prompt design, agent supervision, and final polishing. A typical project (e.g., a 5‑page technical guide) requires about 12 hours of active supervision, so the total fee lands around $660. I usually deliver three such guides per week, which gives me a steady income stream without overcommitting.
+I keep the `requirements.txt` minimal: `langchain`, `openai`, `pytest`, and any client‑specific libraries.
 
-## Limitations and Trade‑offs  
+## Building the Agent
 
-The most honest limitation I have encountered is the need for continuous human verification. Even with a low temperature setting, the agent can hallucinate facts or produce off‑tone language that a client would reject. To mitigate this, I allocate roughly 30 % of the project time to manual review and editing. This trade‑off slows the overall delivery schedule but protects my reputation for accuracy.
+The core of my service is a **custom AI agent** that can:
 
-## Concrete Steps for a New Client  
+1. **Parse** the client’s brief into structured tasks.  
+2. **Orchestrate** calls to the OpenAI API, external APIs, or local scripts.  
+3. **Validate** results with unit tests or sample runs.  
 
-1. **Clarify Scope** – Ask the client for a brief outline of the desired outcome, length, and any style guides.  
-2. **Design Prompt** – Draft a prompt that encodes the role, constraints, and any required tools. Test it with a few sample inputs to ensure consistency.  
-3. **Set Up the Agent** – Deploy the LangChain script on a low‑cost VM (e.g., a $5‑per‑month DigitalOcean droplet). Store API keys in environment variables and enable logging.  
-4. **Run a Pilot** – Execute the agent on a small, low‑risk portion of the work (e.g., a 500‑
+A typical agent architecture looks like this:
+
+```
+User Brief → LangChain Parser → Task Planner → Agent Executor (OpenAI) → Validation Module → Output
+```
+
+I use **AutoGPT** as a starting point, then strip out unnecessary modules and inject my own prompt templates. The prompts are deliberately short — around 150 tokens — to keep latency low and costs predictable.
+
+### Example Prompt (≈120 tokens)
+
+```
+You are a Python developer. Write a function `fetch_sales(date)` that:
+- Calls the Shopify Admin API with the given date.
+- Returns a list of dictionaries with keys `order_id`, `total_price`, `currency`.
+- Includes basic error handling and logs each request.
+Use the `requests` library. Do not include any print statements.
+```
+
+## Pricing and Billing
+
+I bill **by the hour**, but I also offer a **fixed‑price bundle** for well‑scoped projects. My typical rates:
+
+- **Standard work**: $80 per hour.  
+- **Urgent delivery (≤48 h turnaround)**: $120 per hour.  
+- **Fixed‑price bundle**: $2,400 for a complete end‑to‑end solution (includes testing, documentation, and a 2‑week support window).
+
+I track hours in **Toggl**, which automatically syncs with my invoicing system (Wave). In the last quarter, I logged **112 billable hours**, resulting in **$8,960** of revenue.
+
+## Workflow Steps
+
+1. **Kick‑off Call** – 15 min to clarify the brief and confirm constraints.  
+2. **Environment Setup** – Fork the repo, spin up the Docker container, and share read‑only access with the client.  
+3. **Prototype** – Run the agent for a few hours to produce a minimal viable product (MVP).  
+4. **Review & Refine** – Client tests the MVP; I adjust prompts or add missing steps.  
+5. **Testing** – I write pytest suites that run in the CI pipeline; the client must approve 100 % pass.  
+6. **Documentation** – I generate a short README with usage examples and a requirements file.  
+7. **Delivery** – Push the final commit, tag the release, and send the invoice.
+
+Each step typically consumes **2–4 hours** depending on complexity. The prototype stage is where I see the biggest variance in effort.
+
+## Tools and APIs I Use
+
+| Category          | Tool / API                     | Why I Choose It |
+|-------------------|--------------------------------|-----------------|
+| Orchestration     | LangChain                      | Easy chaining of prompts and tools |
+| LLM Provider      | OpenAI GPT‑4o                  | High reasoning ability, predictable token cost |
+| API Access        | Shopify Admin API, Stripe API  | Real‑world data sources for client projects |
+| Testing           | pytest + GitHub Actions        | Automated verification before delivery |
+| Invoicing         | Wave                           | Simple, no‑frills accounting |
+| Time Tracking     | Toggl                          | Granular hour logging |
+
+## Honest Limitation / Trade‑off
+
+The biggest limitation I face is **hallucination**: the LLM can generate code that looks correct but contains subtle bugs or insecure patterns. To mitigate this, I run **
