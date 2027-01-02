@@ -98,11 +98,11 @@
   "last_commit": "9a6976bd26c5b85db099cb6c8ba46c55e3633b01",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "sydney fc vs brisbane roar",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "How 70-something UK founders are deploying AI agents to replace the junior analy",
+    "until": 1798903431.7492375,
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
