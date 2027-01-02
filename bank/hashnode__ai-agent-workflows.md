@@ -1,111 +1,99 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# How I Build AI Agent Workflows That Don't Fall Apart at Step Three
 
-When I first tried to chain multiple language‑model calls together, the process felt like debugging a distributed system without a monitoring stack. After a few months of trial‑and‑error I settled on a pattern that works for production‑grade tasks such as automated code review, research synthesis, and multi‑step data extraction. Below is the exact workflow I use, the tools that make it repeatable, and the one trade‑off I still negotiate.
+I have built around thirty agent workflows in the last two years, for myself and for clients. Most of them broke. The ones that survived all share a handful of patterns I wish someone had told me before I started.
 
-## 1. Define the agent contract
+Here is what actually works.
 
-Each agent gets a **single, well‑scoped responsibility** and a strict input/output schema expressed in JSON Schema. Example for a *Summarizer* agent:
+## Start with a state machine, not a chat loop
 
-```json
-{
-  "type": "object",
-  "properties": {
-    "source_text": { "type": "string", "maxLength": 8000 },
-    "max_tokens": { "type": "integer", "minimum": 100, "maximum": 2000 }
-  },
-  "required": ["source_text", "max_tokens"],
-  "additionalProperties": false
-}
+The first agent I built was a "just keep talking until it's done" loop. It worked on the happy path and panicked on everything else. The fix was to stop treating the agent as a conversation and treat it as a state machine with named states, allowed transitions, and explicit terminal conditions.
+
+A simple support-triage agent I shipped looks like this:
+
+```
+states:
+  - classify_intent
+  - fetch_account
+  - decide_action
+  - draft_reply
+  - verify_reply
+  - send_or_escalate
+
+transitions:
+  classify_intent -> fetch_account: always
+  fetch_account -> decide_action: if account_found
+  fetch_account -> escalate: if not account_found
+  decide_action -> draft_reply: if action in [reply, refund, escalate]
+  draft_reply -> verify_reply: always
+  verify_reply -> send_or_escalate: if checks_passed
+  verify_reply -> draft_reply: if checks_failed and attempts < 2
 ```
 
-The contract lives in a `contracts/` folder and is version‑controlled. Any change forces a CI check that runs the agent against a golden‑set of 50 test cases.
+That `attempts < 2` line is the single most important thing in the file. Without a bounded retry, an agent will happily loop on its own output forever, burning tokens and producing nothing. I cap retries at two everywhere. Past that, escalate to a human.
 
-## 2. Choose the orchestration layer
+## Tool descriptions matter more than the prompt
 
-I evaluated three frameworks and kept the one that gave me deterministic scheduling and built‑in retries:
+I used to spend hours polishing the system prompt and five minutes writing tool descriptions. That ratio was backwards. The model spends far more of its reasoning budget deciding *which tool to call* than deciding *what to say*. A vague tool description produces vague calls.
 
-| Framework | Reason for rejection | Chosen |
-|-----------|----------------------|--------|
-| **LangChain** (v0.2) | Implicit chaining makes debugging hard; no native DAG visualizer | |
-| **AutoGen** (0.9) | Good for conversational loops but heavy for pure data pipelines | |
-| **CrewAI** (1.3) | Explicit DAG definition, first‑class retry policy, OpenTelemetry hooks | ✅ |
+Bad:
 
-CrewAI lets me declare the graph in YAML:
-
-```yaml
-agents:
-  - name: fetcher
-    class: agents.FetcherAgent
-    retries: 3
-    timeout_seconds: 30
-  - name: cleaner
-    class: agents.CleanerAgent
-    retries: 2
-  - name: summarizer
-    class: agents.SummarizerAgent
-    retries: 1
-edges:
-  - from: fetcher
-    to: cleaner
-  - from: cleaner
-    to: summarizer
+```
+def search_orders(customer_id, query):
+    """Search orders."""
 ```
 
-The YAML is parsed at start‑up, producing a static execution plan that can be visualized with `crewai graph --output png`.
+Good:
 
-## 3. Implement idempotent agents
-
-Every agent writes its result to a **content‑addressable store** (I use SQLite with a `sha256` primary key). The key is the hash of the input payload plus the agent version. Before executing, the agent checks the store; a hit returns the cached output instantly.
-
-```python
-def run(self, payload: dict) -> dict:
-    key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
-    cached = self.store.get(key)
-    if cached:
-        return cached
-    result = self._core_logic(payload)
-    self.store.put(key, result)
-    return result
+```
+def search_orders(customer_id: str, query: str):
+    """Search a customer's order history. Use this when you need
+    to find a specific order by product name, date range, or status.
+    Do NOT use for refund eligibility checks (use check_refund_policy).
+    Returns list of {order_id, status, items, total, created_at}.
+    customer_id must be the internal UUID, not the email address."""
 ```
 
-This pattern eliminates duplicate LLM calls when the same document re‑enters the pipeline (common in incremental indexing jobs).
+The "do NOT use" sentence is not optional. Models will reach for a familiar tool even when a better one exists. Explicit negative guidance cuts misfires by roughly half in my experience.
 
-## 4. Observability and guardrails
+## Memory: three tiers, and only one should be long
 
-* **Metrics** – Each agent emits `duration_ms`, `token_usage`, and `retry_count` to Prometheus via the OpenTelemetry exporter that CrewAI ships.
-* **Guardrails** – A lightweight rule engine (≈200 lines) validates the output schema and enforces a maximum token budget per agent (e.g., summarizer ≤ 1,500 tokens). Violations raise a `GuardrailViolation` exception that triggers the retry policy.
-* **Human‑in‑the‑loop** – For any agent whose `confidence_score` (returned by the model) falls below 0.78, the workflow pauses and writes a task to a `review_queue` table. A reviewer can approve, edit, or reject; the decision is stored and the workflow resumes.
+I store agent memory in three tiers:
 
-## 5. Cost control
+1. **Working memory** — the current state object. Small, structured, overwritten every step. This is what the model actually sees as "context."
+2. **Session memory** — a running transcript of tool calls and results for the current run. Appended, never summarized mid-run. I keep the last 20 tool results raw.
+3. **Long-term memory** — a vector store of past resolutions, queried by intent. Only consulted at the start of a run, never injected blindly.
 
-Running 5 agents on a 12‑k token document typically consumes **≈ 0.018 USD** (GPT‑4‑Turbo pricing, 2024 rates). I enforce a hard ceiling of **0.05 USD per run** by:
+The mistake I made early was stuffing long-term memory into every prompt. Retrieval quality dropped because the model couldn't tell signal from noise. Now I fetch at most three past resolutions and require a similarity score above 0.82 before including them. If nothing clears the bar, the agent proceeds with no long-term context, which is fine.
 
-1. Summing `token_usage` after each agent.
-2. Aborting the pipeline and raising `BudgetExceeded` if the projection exceeds the ceiling.
-3. Falling back to a cheaper model (GPT‑3.5‑Turbo) for the remaining agents.
+## Always run a verification step that is not the same model
 
-The fallback is configured once in the YAML (`fallback_model: gpt-3.5-turbo`) and requires no code changes.
+This is the trade-off I accept: every agent run is roughly 40% more expensive because I run a separate verification pass. The verifier is a different model (I use a smaller, cheaper one) given only the draft output and the original task, with a prompt like: "Does this output satisfy the task? Answer only YES or NO. If NO, state the single most important problem."
 
-## 6. Deployment checklist
+The key is *different model*. When I used the same model to verify itself, it agreed with itself about 94% of the time, including when it was wrong. A different model catches a different failure distribution. My false-positive rate on "task complete" dropped from roughly 18% to about 4% after I added this.
 
-| Step | Command | Success criteria |
-|------|---------|------------------|
-| Lint contracts | `jsonschema -i contracts/*.json` | No errors |
-| Unit test agents | `pytest agents/ -q` | 100 % pass |
-| Integration test (full DAG) | `crewai run --graph workflow.yaml --fixtures fixtures/` | End‑to‑end latency < 12 s |
-| Deploy to Kubernetes | `kubectl apply -f k8s/` | All pods `Running` and `Ready` |
-| Smoke test production | `curl -X POST $ENDPOINT/run -d @sample.json` | Returns `status: completed` |
+## Idempotency on every side effect
 
-## 7. The honest limitation
+Any tool that mutates state — send email, issue refund, update record — must be idempotent. I pass a `run_id` into every mutating call and store it in a `processed_runs` table. If the agent retries (and it will), the second call returns the cached result instead of doing the thing twice.
 
-**Latency spikes** are the only unpredictable factor. Even with retries and caching, a single LLM call can occasionally take 8–12 seconds under heavy load, pushing the whole DAG past the 12‑second SLA I set for interactive use‑cases. The mitigation (fallback model, async queue) adds complexity and a small quality dip for the fallback path. If strict latency is non‑negotiable, you’ll need a dedicated inference endpoint or a smaller, fine‑tuned model—both of which increase operational overhead.
+I learned this the hard way when a flaky API caused a refund agent to double-issue three refunds in one afternoon. The fix took twenty minutes. The customer conversations took two hours.
 
----
+## What I don't do
 
-### TL;DR
+I don't use "autonomous" agents for anything with money or reputation attached. Agents are great at *drafting* and *triaging*; they are unreliable at *deciding*. Every workflow I run in production has a human gate at the final step for anything irreversible. The agent prepares the action, a person approves it. That is not a limitation I plan to remove.
 
-1. **Contract‑first** agents with JSON Schema.  
-2. **CrewAI** for explicit DAG, retries, and OpenTelemetry.  
-3. **Idempotent,
+## The checklist I actually use
+
+Before shipping a new agent, I verify:
+
+- State machine has named states and bounded retries
+- Every tool description includes at least one "do not use" sentence
+- Mutating tools are idempotent and keyed on run_id
+- Verification uses a different model than generation
+- Long-term memory is gated on similarity score
+- There is a human gate before any irreversible action
+
+If any of those six is missing, the workflow is not ready. I have shipped workflows missing items on this list. They all broke eventually. The ones with all six have run for months without a single incident requiring a code change.
+
+That is the whole thing. None of it is clever. It is just discipline applied consistently.
