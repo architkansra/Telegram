@@ -1,16 +1,56 @@
 # Automation side hustles
 
-# My Top 3 Timeless Automation Side Hustles
+# The Quiet Automation Side Hustle That Replaced My Freelance Gigs
 
-I've built three automation side hustles that run steadily without constant attention. Each generates meaningful passive income while requiring minimal ongoing effort. Here's exactly how I set them up and what I've learned.
+I automate boring business processes for small companies. No AI hype, no “prompt engineering.” Just connecting tools so humans stop copy-pasting between tabs. It started as a way to escape hourly freelance work and turned into a steadier income stream than any client project I’d had before.
 
-## 1. Automated Social Media Content System
-I use a Google Sheets template with columns for platform, content type, draft status, and scheduling date. When I add a new row, Zapier triggers two actions: it creates a draft post in Buffer and sets the scheduling date. Buffer then publishes automatically across LinkedIn, Twitter, and Instagram. This system handles 15 posts weekly with zero daily input. The initial setup took 3 hours, and now it saves me 6 hours every week. I earn $150 monthly from affiliate links embedded in the scheduled content. The trade-off? Building the spreadsheet template requires upfront discipline, but once live, it runs completely hands-off.
+## What I Actually Sell
 
-## 2. Niche Data Aggregation Service
-I scrape pricing data from 3 e-commerce sites (e.g., outdoor gear, home goods, and kitchen tools) using ParseHub. The tool extracts current prices and stock status, exporting to a Google Sheet. I set up a weekly Zapier automation that emails formatted reports to 50 subscribed users via ConvertKit. Each report takes 10 minutes to generate but sells for $25. This hustle brings in $1,250 monthly with only 2 hours of weekly maintenance. My limitation is that site structure changes can break scrapes – I now dedicate 30 minutes monthly to verify data accuracy.
+Businesses don’t buy “automation.” They buy back their Fridays. The offers that land consistently are narrow:
 
-## 3. Email List Warmup Automation
-I use Mailchimp to run a 5-email sequence for new leads. When someone joins via a free "SEO checklist" opt-in on my Carrd.co page, Zapier adds them to Mailchimp and triggers the sequence. The emails include personalized examples (e.g., "Here's how I applied this to my own site") and take 1 hour to create initially. Now it converts 22% of leads into $300 monthly retainers. The key constraint is list quality – I only accept subscribers who complete the checklist, which reduces volume but ensures 85% relevance. This means I spend 15 minutes weekly nurturing instead of chasing unqualified leads.
+- Lead routing: form submission → CRM record → Slack alert → calendar invite
+- Invoice follow-ups: unpaid invoice at day 7, 14, 30 with escalating tone
+- Reporting: nightly pull from three sources into one spreadsheet emailed to the owner
+- Onboarding: signed contract → welcome email → task creation → invoice
 
-These hustles prove automation creates real leverage when built with specific tools and clear workflows. The common thread? Upfront setup time pays off through recurring time savings. My biggest lesson: focus on systems that require less than 2 hours weekly to maintain, or the automation loses its value. All three generate consistent income while I sleep, write, or hike – no daily firefighting needed. The real win is reclaiming time for high-impact work, not just making money passively.
+I charge a setup fee plus a small monthly retainer. A typical build is 4–8 hours. Setup runs $300–$800 depending on complexity. Retainers run $50–$150 per month for monitoring and small tweaks.
+
+## The Stack I Use
+
+I keep it deliberately boring so I can debug at 11 p.m. without crying.
+
+- **n8n** (self-hosted on a $5 VPS) for anything with branching logic or custom code
+- **Make** when the client wants a visual editor they can poke at
+- **Python** for scraping, PDF generation, or anything the no-code tools choke on
+- **Airtable** as a lightweight database and admin panel
+- **Stripe** for billing my own retainers
+
+One workflow I’m proud of: a client’s new Stripe payment creates an Airtable row, generates a receipt PDF with Puppeteer, emails it, and posts a summary to their team Slack. They reclaimed roughly five hours a week of manual work.
+
+## How I Find Clients
+
+Cold outreach rarely works for me. What does:
+
+1. **A free 20-minute audit call** where I screen-share and watch them do the task by hand
+2. **A one-page diagnosis doc** ($99, credited toward the build) listing the steps, failure points, and estimated hours saved
+3. **The build**, delivered with a Loom walkthrough
+4. **A retainer**, framed as “I’ll babysit this so you don’t have to”
+
+I also post short before/after clips on LinkedIn showing a cursor doing tedious work versus the same result appearing automatically. Those posts outperform anything I’ve written about strategy.
+
+## Pricing That Survives Scope Creep
+
+I learned the hard way that “just one more field” is where margins die. My rules now:
+
+- Fixed scope doc signed before I touch a node
+- Change requests go into a backlog priced per item
+- Retainer covers monitoring and bug fixes, not new features
+- Anything touching a new third-party API gets a separate quote
+
+## The Honest Trade-off
+
+The limitation nobody mentions: you become the on-call janitor for other people’s brittle processes. When a vendor changes their API or a client’s Zap silently breaks, the angry email lands in your inbox. I mitigate it with error monitoring, versioned workflows, and a clear SLA that says “business hours only.” But the emotional tax is real, and it’s the reason I cap myself at a small number of active retainers instead of scaling aggressively.
+
+## Start Small
+
+Pick one process you personally hate doing. Automate it for yourself first. If it saves you real time, package it. Your first client will probably be someone who watched you do it badly for years and finally wants it done right. That’s enough to begin.
