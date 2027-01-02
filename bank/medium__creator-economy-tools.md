@@ -1,80 +1,59 @@
 # Creator economy tools
 
-# The Creator Economy Stack I'd Build From Scratch With $500
+# Stop Chasing Trends: How I Built a Sustainable Creator Income With Three Simple Tools
 
-I spent three years testing tools so you don't have to. Here's what stays in the kit.
+I used to spend half my week scrolling through TikTok to see what audio was trending. I’d rush to record a video, hope the algorithm liked it, and then spend the other half of the week trying to monetize that fleeting attention. It was exhausting, and the income was inconsistent.
 
----
+Last year, I decided to stop chasing trends and start building assets. I shifted my focus from "viral moments" to "evergreen value." I didn’t need a million followers; I needed a system that worked while I slept.
 
-When I started, I treated every creator tool like a rescue mission. If a platform promised to 10x my reach or automate my revenue, I signed up, entered my card, and forgot about it. At peak, I was paying $380/month across seventeen services and using maybe four of them daily. The rest were just guilt subscriptions.
+Here is the exact stack I use to create, distribute, and monetize content without burning out. These aren’t flashy new apps that will be obsolete in six months. They are reliable tools that let me focus on the craft of creation.
 
-Eventually I did what I should have done on day one: I audited everything by last-used date and deleted anything I hadn't opened in thirty days. That cut my stack to six tools and dropped my monthly cost to $47. Revenue didn't fall. If anything, it went up, because I had fewer dashboards to check and more time to make things.
+## 1. Writing and Editing: Notion
 
-This is the stack I'd rebuild today with a $500 budget and a blank slate.
+The biggest mistake creators make is trying to write in their head or in a messy Word document. I moved everything to Notion.
 
-## The Foundation: One Place to Publish
+Why Notion? Because it’s a database, not just a word processor. I keep a "Content Calendar" database with columns for:
+*   **Topic Idea**
+*   **Target Audience Pain Point**
+*   **Status** (Idea, Drafting, Editing, Published)
+*   **Monetization Angle** (Affiliate link, digital product, service)
 
-Everything starts with where your work lives. Not where it's distributed — where it *lives*.
+When I sit down to write, I pull up the specific entry. I don’t have to remember what I want to say; the structure is already there. I write the first draft in Notion’s clean interface, then use its built-in "Export to PDF" or "Publish to Web" feature to get it into a shareable format.
 
-I use a simple static site generator (Hugo, paired with a $20/year domain and free Cloudflare Pages hosting) as my canonical home. Total cost: $20/year. Every essay, guide, and resource gets published there first. Then it gets repurposed into threads, clips, and newsletters.
+**The trade-off:** Notion can be slow if you have thousands of entries. I keep my active content database under 500 items. If it gets bigger, I archive old posts. It forces me to be selective about what I create.
 
-The reason this matters: platforms die, algorithms shift, and accounts get suspended. I've lost two Instagram accounts to policy changes I had no control over. Owning your archive means you can point people somewhere that won't disappear. A static site also loads fast, scores well on search, and costs almost nothing to maintain.
+## 2. Visuals and Short-Form Video: Canva
 
-If you're not technical, Carrd or a simple Notion site works fine for the first year. Don't overthink this layer. The point is permanence, not perfection.
+I’m not a graphic designer. I don’t have time to learn Photoshop. Canva is my safety net.
 
-## The Distribution Layer: Pick Two, Not Five
+I use Canva for two things:
+1.  **Thumbnails and Headers:** For Medium articles, YouTube videos, or LinkedIn posts. I have a custom template with my brand colors (a specific shade of blue and white) already set up. I just swap the text and image. This consistency builds recognition.
+2.  **Short-Form Video:** I create simple, text-based videos for Instagram Reels and TikTok. I use Canva’s "Animate" feature to make text appear on screen. It’s not fancy, but it’s readable.
 
-Here's where most creators burn money and attention. They maintain six social accounts, each with a different tone, and wonder why growth is flat.
+**The trade-off:** Canva’s free version has limited assets. I pay for the Pro version ($12/month) because it gives me access to my brand kit and background remover. Without that, I’d spend hours manually cutting out images. The cost is small compared to the time saved.
 
-I run two distribution channels. That's it. For long-form and professional writing, I use a newsletter (Buttondown, $9/month for up to 1,000 subscribers). For short-form and conversation, I use one short-form platform.
+## 3. Distribution and Analytics: Medium (with Substack Newsletter)
 
-Two channels means I can actually learn the rhythm of each. When I tried four, I posted everywhere and connected nowhere. When I cut to two, my per-platform engagement doubled within two months because I was present instead of broadcasting.
+I don’t try to be everywhere. I focus on two places:
+*   **Medium:** For long-form, evergreen articles. Medium’s algorithm still rewards quality writing. I publish directly to Medium and also use their Partner Program to earn based on reading time.
+*   **Substack:** For my newsletter. I repurpose my Medium articles into email format. This builds a direct relationship with my audience, which is crucial for selling digital products later.
 
-The cost here is $9/month for the newsletter tool plus whatever your short-form platform costs (usually free). Budget: $108/year.
+**The trade-off:** You don’t own your audience on Medium. If the platform changes its algorithm, your reach can drop. That’s why I always include a call-to-action to join my Substack newsletter. That’s the one asset I truly own.
 
-## The Monetization Layer: One Primary, One Backup
+## The Workflow: How It All Comes Together
 
-I sell two things: a paid newsletter tier and a digital product (a 40-page guide). The paid tier runs through the newsletter platform's built-in payment integration. The guide runs through Gumroad, which takes a small percentage per sale plus a flat monthly fee on higher tiers.
+Here’s a typical week:
 
-I don't use membership platforms, course builders, or tip jars. Not because they're bad — because I don't have the audience size to justify the complexity. A paid newsletter plus a single downloadable product is the simplest revenue model I've found, and simple means I actually maintain it.
+1.  **Monday:** I open Notion. I review my "Content Calendar." I pick three topics that solve common problems for my audience. I write the first draft for one article.
+2.  **Tuesday:** I finish the article. I create a thumbnail in Canva. I publish it to Medium.
+3.  **Wednesday:** I create a 30-second video summarizing the article’s key point. I post it to Instagram and TikTok, linking to the Medium article in my bio.
+4.  **Thursday:** I write the newsletter version of the article and send it to my Substack subscribers.
+5.  **Friday:** I review analytics. Which article got the most reads? Which video had the highest retention? I note what worked in Notion for next time.
 
-Gumroad: roughly $10/month base. Newsletter payment processing: included in the $9/month. Total: $120/year.
+## One Honest Limitation
 
-## The Production Layer: The Tools That Actually Touch Your Work
+This system works, but it requires discipline. Because I’m not chasing trends, my growth is slower in the beginning. I might go weeks without a viral hit. But when a piece of content performs well, it keeps performing for months. It’s a marathon, not a sprint.
 
-This is where I spend the most per tool, because it directly affects output quality.
+If you’re looking for quick fame, this might feel too slow. But if you want to build a sustainable income that doesn’t depend on the algorithm’s mood, this is the way to go.
 
-**Writing:** I draft in iA Writer ($50 one-time). It's distraction-free, syncs across devices, and exports clean Markdown. I've tried Notion, Obsidian, Google Docs, and Scrivener. Each has strengths, but iA Writer's speed and lack of features (counterintuitive, I know) keeps me moving. The lack of a feature list is the feature.
-
-**Editing:** Grammarly's free tier catches typos and obvious errors. I don't pay for the premium version. For structural editing — cutting, reordering, tightening — I use a simple read-aloud pass. Hearing your own words spoken back reveals repetition and bloat that your eyes skip.
-
-**Design:** Canva Pro at $13/month. This is the one recurring expense I'm genuinely happy about. I use it for newsletter headers, social graphics, and simple PDF formatting. The brand kit feature alone saves me hours. Total: $156/year.
-
-**Video/Audio:** I don't produce either. That's a deliberate choice, not a missing capability. Every creator doesn't need to be on video. If you do, Descript ($24/month) is the tool I'd pick based on what I've seen from peers — but I'm not speaking from deep personal use, so treat that as a recommendation to investigate, not a guarantee.
-
-## The Analytics Layer: Less Than You Think
-
-I check analytics once a week, not daily. The daily check is a trap — you'll over-optimize for short-term spikes and lose sight of what actually builds audience over months.
-
-I use Plausible ($9/month) for my site — privacy-friendly, simple, no cookie banner needed. For the newsletter, I use the built-in analytics from Buttondown. That's it. No heat maps, no funnel builders, no A/B testing suites.
-
-The metrics I track: unique visitors per week, newsletter open rate (trend over six weeks, not any single send), and conversion rate from visitor to subscriber. Three numbers. If you're tracking more than five, you're probably procrastinating.
-
-## The Full Budget
-
-Let's add it up:
-
-- Domain + hosting: $20/year
-- Newsletter (Buttondown): $108/year
-- Gumroad: $120/year
-- iA Writer: $50 one-time
-- Canva Pro: $156/year
-- Plausible: $108/year
-
-**Total first-year cost: $562** (with iA Writer's one-time fee pushed into year one). Subsequent years drop to $512 since the writing software is already paid.
-
-That's $47/month. Not $380. And the difference between those two numbers is the difference between a hobby that pays for itself and a business that's bleeding cash on tools you don't use.
-
-## The Honest Limitation
-
-Here's what this stack can't do: it won't scale gracefully past about 5,00
+Start small. Pick one tool. Master it. Then add the next one. Consistency beats intensity every time.
