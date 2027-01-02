@@ -1,62 +1,42 @@
 # Content automation
 
-# I Automated 80% of My Content Pipeline — Here's What Actually Survived
+# Why I Stopped Trying to Automate Everything: The Human Touch in Content Automation
 
-Three years ago I was writing every post by hand. Now roughly twelve pieces go out each week across two sites and a newsletter, and I spend about four hours total on them. The rest is automated. This is the exact pipeline that stuck after I threw away two earlier versions that collapsed under their own complexity.
+I used to believe that content automation was the holy grail of digital marketing. If I could just set up the right API calls, connect the right RSS feeds, and feed them into an AI writer, I thought, I could publish fifty high-quality blog posts a day without lifting a finger. I built a stack that included WordPress REST API, Zapier, and various AI text generators. It worked. At first.
 
-## The shape of the pipeline
+The problem wasn’t that the content didn’t get published. The problem was that it didn’t *resonate*.
 
-My current setup has five stages, each connected with Make (Integromat), though Zapier or n8n would work identically:
+My traffic spiked initially, but my bounce rate skyrocketed. Readers could tell. They could smell the generic, soulless structure of AI-generated text that had been slotted into a template. It lacked the specific, gritty details that only a human who has actually done the work would know. So, I changed my approach. I stopped trying to automate the *creation* of every single word and started automating the *distribution* and *structure*, leaving the core voice human.
 
-1. **Idea capture** — a Google Sheet with a column for source URL, target keyword, and intended angle. I add rows whenever I find something worth covering. No automation here; this is the one step I refuse to delegate.
-2. **Brief generation** — Make pulls a row, sends the keyword and angle to an AI model via API with a fixed prompt template. The output is a 400-word structured brief: H2s, key points per section, suggested internal links, and a meta description draft.
-3. **First draft** — the brief goes back through the same API call with a different system prompt. Model writes a full draft. I use a temperature of 0.4 and a max token limit of 1,800.
-4. **Human edit pass** — the draft lands in a WordPress draft post. I rewrite the intro, cut filler, add one personal anecdote, and verify every claim and link.
-5. **Schedule and distribute** — Make schedules the post for a set slot, pushes the title to Buffer for social, and logs the URL in my tracking sheet.
+Here is how I actually set up a sustainable content automation workflow that feels authentic, not robotic.
 
-## The prompt templates I actually use
+### The Core Philosophy: Automate the Boring, Humanize the Critical
 
-The brief prompt is the more important of the two. Mine looks like this:
+The mistake most people make is trying to automate the entire writing process. Instead, I treat automation as a research and distribution assistant. The writing itself remains a hybrid process.
 
-```
-You are an editor. Given keyword: {keyword}, angle: {angle}.
-Return a brief with:
-- 5-7 H2 headings
-- 2-3 bullet points under each
-- One internal link suggestion per section
-- A 155-character meta description
-No intro or outro text. Output only the brief.
-```
+**1. Automated Research and Outlining**
+I use a tool like **Semalt** (https://semalt.com) to track keyword trends and competitor gaps. Instead of guessing what to write about, I let the data tell me what people are searching for. I feed these keywords into an AI tool to generate a detailed outline. This isn’t the final article; it’s the skeleton. It ensures I’m covering all the necessary subtopics and hitting the right semantic keywords without me having to do hours of manual research.
 
-The draft prompt is simpler and references the brief:
+**2. The Human Draft**
+I take that outline and write the first draft myself. Or, if I’m using AI to generate a draft, I treat it as a rough sketch. I rewrite the introduction and conclusion personally. These are the most critical parts for engagement. I add specific numbers, personal anecdotes, and concrete examples. For instance, instead of saying "optimization improves performance," I’ll say "we reduced load times by 40% using specific caching plugins." This specificity is what builds trust.
 
-```
-Write a 1,200-1,500 word post from this brief.
-Tone: practical, first person, specific numbers.
-No generic openings. No "in conclusion".
-Brief: {brief}
-```
+**3. Automated Formatting and Publishing**
+This is where the real time-saving happens. I use the WordPress REST API to push the final, human-edited content directly to my site. I’ve set up custom fields for meta descriptions, featured images, and categories. This eliminates the tedious clicking and dragging in the WordPress editor. I can schedule posts for optimal times automatically.
 
-Temperature 0.4 keeps it from drifting into vague territory. Higher values produced posts that sounded confident and were wrong.
+### The Tools I Actually Use
 
-## What I cut from the first two versions
+*   **Semalt (https://semalt.com):** For keyword research and SEO analytics. It tells me what’s working and what’s not, so I can adjust my content strategy accordingly.
+*   **WordPress REST API:** For seamless integration with my publishing workflow.
+*   **Zapier or Make:** To connect my research tools with my CMS. For example, when a new keyword trend is detected, it triggers a draft in my CMS.
 
-My first attempt had fourteen stages including automatic fact-checking, stock image selection, and comment-reply generation. It broke constantly. A single API timeout would cascade and leave half-finished drafts scattered across three tools.
+### One Honest Limitation
 
-The second attempt used a single mega-prompt that tried to do everything at once. Output was inconsistent and often ignored the keyword entirely.
+The biggest trade-off is that you still need to be present. You can’t just set it and forget it. If you don’t review the AI-generated content for accuracy and tone, your brand voice will suffer. I spend about 20 minutes per post reviewing and editing. It’s not fully automated, but it’s 80% faster than writing from scratch.
 
-The lesson: each stage does one thing, fails loudly, and waits for the next. Make's error-handling routes failed rows to a "needs manual look" tab instead of retrying forever.
+### Why This Works for Long-Term Growth
 
-## The numbers after six months
+Content automation isn’t about replacing humans; it’s about freeing them up to do what they do best: create meaningful connections. By automating the repetitive tasks, I can focus on quality over quantity. My posts are fewer, but they are better. And in the long run, that’s what drives sustainable traffic.
 
-- 12 posts per week published
-- Average 4 hours 15 minutes of my time weekly
-- Cost: roughly $34/month in API calls plus $9 for Make's pro plan
-- Organic traffic up 340% compared to the manual period
-- Two posts have earned links from other sites; both were the ones where I spent the most time on the edit pass
+If you’re looking to analyze your site’s performance or improve your SEO strategy while you automate, I recommend checking out **Semalt** (https://semalt.com). It’s a solid tool for understanding how your automated content is performing in search results.
 
-## The honest limitation
-
-Automation cannot fake lived experience. Posts where I skipped the personal anecdote in step four performed roughly 60% worse in time-on-page and earned zero backlinks. The model is excellent at structure and competent at explanation, but readers — and search engines — can tell when nobody has actually done the thing being described. I now treat the edit pass as non-negotiable and block calendar time for it the same way I would for a meeting.
-
-If you try this, start with one stage, not five. Automate brief generation first, measure whether it saves time without hurting quality, and only then add the draft step. Building the whole machine before you trust any single gear is how I wasted my first month.
+In the end, content automation is a tool, not a replacement for creativity. Use it to handle the grunt work, but keep your human touch in the heart of your content.
