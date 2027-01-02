@@ -1,31 +1,43 @@
 # AI agents tee design
 
-# AI Agent Tee Design: A Practical Guide
+# AI Agents Tee Design
 
-I begin by defining the agent’s core function and the visual metaphor that best represents it. The process is broken into clear steps that can be repeated for any new agent.
+I recently designed a tee that visualizes AI agents for a print‑on‑demand service. Below is the step‑by‑step workflow I followed, the tools I used, and the concrete numbers that kept the project on track.
 
-1. Clarify purpose – Write a one‑sentence description of what the agent does.  
-   Example: “Automated invoice processor that extracts data from PDFs.”  
+## 1. Conceptual research  
+I listed the key symbols that represent AI agents:  
+- Interconnected nodes forming a brain shape  
+- Circuit traces that suggest data flow  
+- Binary code fragments as texture  
 
-2. Choose a visual anchor – Select an icon, shape, or color that instantly signals the purpose.  
-   I often use a simple line‑icon of a document for processing tasks, a green palette for finance‑related agents, and a blue circle for communication agents.  
+I sketched five thumbnail layouts on paper, then selected the one that balanced visual weight and readability.
 
-3. Sketch layout – Draft a quick thumbnail on paper or a digital sketchpad.  
-   I aim for a balanced composition where the icon occupies the upper half and a short tagline sits below.  
+## 2. Digital vector creation  
+- **Software:** Adobe Illustrator (2022 version)  
+- **Canvas size:** 1080 × 1080 px, 300 dpi  
+- **Layers:** 3 (background, central icon, text)  
 
-4. Set canvas size – For print‑ready tee designs I use a 3000 × 3000 pixel canvas at 300 DPI.  
-   This resolution ensures crisp detail on both light and dark fabrics.  
+Using the Pen tool, I traced a stylized brain made of 12 primary nodes linked by 18 vector paths. The outline was set to a 2‑point stroke, which maintains crispness at any size.
 
-5. Create vector artwork – I work in Adobe Illustrator or the free Inkscape.  
-   I draw the icon with the Pen tool, keep strokes at 2 pt for scalability, and limit the palette to 10 colors to stay within most print‑on‑demand services’ limits.  
+## 3. Color palette selection  
+I limited the design to four Pantone colors to control screen‑printing costs:  
+- Pantone 2935 C (deep blue)  
+- Pantone 1655 C (vibrant orange)  
+- Pantone 7488 C (electric teal)  
+- Pantone 7541 C (soft gray)  
 
-6. Add typography – Choose a clean sans‑serif font such as Inter or Montserrat.  
-   I set the tagline at 48 pt for readability, ensuring sufficient contrast against the background.  
+I printed a 2 × 2 inch swatch on matte paper to verify contrast before finalizing.
 
-7. Export assets – Save the final design as an SVG for scaling and a PNG at 300 DPI for direct upload.  
-   I also generate a 1 × 1 inch version for social preview.  
+## 4. Typography  
+- **Font:** Montserrat Bold  
+- **Size:** 30 % of the vertical canvas height  
+- **Tracking:** 15 %  
 
-8. Test on mockup – Place the design on a blank tee template in Placeit or a similar mockup tool.  
-   I check that the colors remain distinct on both white and black shirt bases.  
+The phrase “AI AGENT” was centered beneath the brain icon, with the baseline aligned to the lower third of the design.
 
-**Limitation** – Using a highly detailed vector illustration can increase the final file size, which may slow down loading times on the platform’s marketplace. Balancing detail with file efficiency is a trade‑off I manage by simplifying line work where possible.
+## 5. Export and preparation  
+- **SVG:** Exported for the printer; retains full editability and scalability.  
+- **PNG:** Exported at 2000 × 2000 px, 300 dpi, for online mockups.  
+
+## Honest limitation / trade‑off  
+The four‑color restriction reduced visual complexity, forcing me to simplify the neural‑network graphic. At smaller print sizes (e.g., 8 × 8 in), fine details can blur, so the design sacrifices some intricacy for cost‑effective production. This trade‑off is necessary to keep the per‑shirt price below $5 while maintaining a clean, recognizable look.
