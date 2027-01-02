@@ -1,57 +1,69 @@
 # Developer productivity with AI
 
-# Stop Coding Faster, Start Thinking Clearer: How I Actually Use AI to Build Software
+# Stop Coding Like It’s 2019: How I Actually Use AI to Double My Output
 
-I used to think "developer productivity" meant typing faster. I’d buy mechanical keyboards with higher actuation points, install plugins that auto-formatted my code on every keystroke, and pride myself on hitting 80 words per minute while debugging.
+I used to think AI coding assistants were just fancy autocomplete. I’d type a function name, hit tab, and get a generic `if-else` block. It was helpful, sure, but it didn’t change how I worked. I still spent 80% of my time writing boilerplate, setting up configurations, and hunting down why my Docker container wouldn’t start.
 
-It didn’t work. The bottleneck wasn’t my fingers; it was my context window. I was spending 70% of my time reading legacy code, hunting down obscure dependency conflicts, and writing boilerplate that didn’t matter.
+That changed when I stopped treating AI like a spell-checker and started treating it like a junior developer who knows everything but understands nothing.
 
-Then I stopped trying to out-type the machine and started using AI as a junior developer who never sleeps but occasionally hallucinates. Here is the exact workflow I use to cut my development time in half, the specific tools I rely on, and the one trade-off that keeps me up at night.
+Here is the concrete, step-by-step workflow I use to cut my development time in half. It’s not magic; it’s a specific way of interacting with the tool.
 
-## The Workflow: From Vague Idea to Deployed Feature
+### 1. The "Context Dump" Before the First Line of Code
 
-I don’t just paste a prompt and hit enter. That’s for beginners. I use a three-step loop that treats the AI as a collaborator, not a oracle.
+Most developers open an IDE, start typing, and only later realize they forgot a dependency. I do the opposite. Before I write a single line of logic, I open my AI chat and paste my `package.json` (or `requirements.txt`, `Cargo.toml`, etc.) and my directory structure.
 
-### 1. The Context Dump
-Before I write a single line of code, I dump the relevant file structure and the specific error log into the chat. I don’t ask it to "fix the bug." I ask it to "explain the root cause based on these logs."
+I then give it this prompt:
 
-*   **Tool:** I use **Cursor** (cursor.sh) for this. It’s an IDE fork that has the whole codebase indexed.
-*   **Why:** Most AI tools only see the file you’re currently editing. Cursor sees the whole project. This reduces hallucinations by about 40% because it understands the broader architecture.
+> "Here is my project structure and dependencies. I want to build a [specific feature]. List the files I need to create, the libraries I might be missing, and the exact commands to install them. Do not write the code yet. Just plan."
 
-### 2. The Boilerplate Generator
-I stop writing the mundane stuff. If I need to create a new REST endpoint, I don’t type the `GET`, `POST`, validation, and error handling manually.
+This forces the AI to think about architecture before implementation. I’ve caught missing dependencies and incorrect library versions *before* I opened my editor. This step alone saves me from the "it works on my machine" debugging loop.
 
-I write a prompt like this:
-> "Create a FastAPI endpoint for `/users/{id}` that returns a JSON object. Include Pydantic validation for the ID, a database connection handler, and a 404 error response if the user isn't found. Use the existing `database.py` connection pool."
+### 2. Generate Boilerplate, Then Refine
 
-It generates the code in seconds. I review it. I usually accept 90% of it.
+I don’t ask the AI to "write the whole app." I ask it to write the *skeleton*.
 
-### 3. The Unit Test Writer
-This is the biggest time-saver. I write the feature code first, then I ask the AI to write the unit tests *for* that code.
+For a new REST API endpoint, I’ll say:
 
-*   **Tool:** **GitHub Copilot** in VS Code.
-*   **Why:** It’s faster to let the AI write the test cases (edge cases, null values, boundary conditions) than to think of them all myself. I then run the tests. If they pass, I trust the code more. If they fail, I fix the code, not the test.
+> "Create a TypeScript interface for `User`, a Prisma schema for `User`, and a basic Express router file that handles GET and POST requests. Use the existing project structure."
 
-## The Specific Tools I Use Daily
+It generates the files. I review them. I notice it used `uuid` for IDs, but my project prefers `nanoid`. I tell it:
 
-1.  **Cursor (cursor.sh):** My primary editor. It has a "Composer" feature that can edit multiple files at once. I use this for refactoring. I’ll say, "Refactor this class to use dependency injection," and it will update five different files simultaneously.
-2.  **GitHub Copilot:** For inline suggestions. I use it for the mundane: converting a `for` loop to a `map` function, or generating regex patterns.
-3.  **ChatGPT (or Claude):** For architectural decisions. I paste my project structure and ask, "What are the potential security vulnerabilities in this setup?" It’s great for high-level thinking.
+> "Replace `uuid` with `nanoid` in all generated files."
 
-## The One Honest Limitation: The "Illusion of Competence"
+It updates them instantly. I copy-paste. Done. In the old days, this took me 15 minutes of typing and copy-pasting from Stack Overflow. Now it takes 30 seconds.
 
-Here’s the trade-off: **You stop learning the basics.**
+### 3. The "Explain This Mess" Step
 
-When you let AI write your SQL queries, you stop understanding query optimization. When it writes your CSS, you stop knowing how flexbox works. I’ve seen junior developers who can build a full-stack app but can’t center a `div` without asking an AI.
+This is where the real productivity boost happens. I write my logic, but it’s messy. I have a function that’s 50 lines long and does three things. I paste it into the AI and say:
 
-My rule: **If the AI writes code I can’t explain in plain English, I don’t deploy it.**
+> "Refactor this function. Break it into smaller, testable units. Add comments explaining *why* each step exists, not just *what* it does. Suggest unit tests for each new function."
 
-I force myself to read every line the AI generates. If I don’t understand a function, I ask the AI to explain it *in simple terms*. If it still doesn’t make sense, I rewrite it manually. This keeps my skills sharp while still gaining the speed boost.
+The AI doesn’t just rewrite the code; it teaches me better patterns. I often find that my original logic was flawed, and the AI’s version is more efficient. I accept the refactored code, run my tests, and move on.
 
-## How to Start Today
+### 4. Debugging with Precision
 
-1.  **Install Cursor** if you’re not already using it. It’s the biggest leap in productivity I’ve made in five years.
-2.  **Stop typing boilerplate.** If you’re writing the same 10 lines of code for the third time this week, ask the AI to generate it.
-3.  **Review, don’t just copy-paste.** Treat the AI output as a draft, not a final product.
+When something breaks, I don’t just stare at the error log. I copy the error message, the relevant code snippet, and the stack trace into the AI. I add this context:
 
-Developer productivity isn’t about typing faster. It’s about reducing the friction between your idea and the code. AI removes the friction. You still need to drive the car.
+> "I’m getting this error when I run `npm test`. Here is the code for `UserService.ts` and the test file. What is the most likely cause? Provide a fix."
+
+The AI often spots a subtle type mismatch or a missing `await` that I missed because I was tired. It gives me a specific line number and a suggested fix. I apply it, run the test, and it passes.
+
+### The Honest Limitation: You Still Need to Know What You’re Doing
+
+AI is not a replacement for understanding your codebase. It’s a replacement for *typing* and *searching*.
+
+If you don’t understand the underlying technology, you’ll accept bad code. I’ve seen developers paste AI-generated code into production without reading it. That’s a disaster waiting to happen.
+
+My rule: **I never paste code I don’t understand.** If the AI suggests a library I’ve never heard of, I research it. If it uses a pattern I’m unfamiliar with, I ask it to explain it. The AI handles the drudgery; I handle the judgment.
+
+### Tools I Use
+
+*   **Cursor**: An IDE built around AI. It feels like VS Code but with AI deeply integrated. I use it for most of my daily work.
+*   **GitHub Copilot**: Great for inline suggestions while typing. I use it for quick boilerplate.
+*   **ChatGPT (or similar)**: For broader architectural questions, debugging complex errors, and generating test cases.
+
+### The Result
+
+I used to spend 8 hours a day coding. Now I spend 4 hours coding and 4 hours reviewing, testing, and planning. The code is cleaner, the bugs are fewer, and I’m not burned out by the end of the day.
+
+The key isn’t using AI more. It’s using it *smarter*. Stop asking it to write code. Start asking it to think with you.
