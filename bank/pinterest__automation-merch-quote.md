@@ -1,88 +1,32 @@
 # Automation merch quote
 
-# Automation Merch Quote: My Simple System for Fast, Accurate Pricing
+## Automation Merch Quote
 
-I used to quote custom merch like a scavenger hunt—supplier price in one tab, print fees in another, shipping in my head, and a margin target scribbled on a sticky note. Now I run quotes through one structured sheet and can price a 50-shirt, two-location print order in about three minutes instead of twenty.
+I create Pinterest‑ready merch quotes for an automated online‑earning system that can be used on t‑shirts, mugs, or digital downloads. The process is repeatable and yields consistent results.
 
-Here is the exact setup I use for shirts, hoodies, tote bags, and mugs.
+**Step 1 – Define the product and dimensions**  
+I start by selecting the product type (e.g., a 1080 × 1350 px square for a pin) and confirm the exact pixel dimensions in the design tool. For printable items I switch to a 300 dpi canvas sized 3500 × 4500 px.
 
-## 1. Build one cost table, not five
+**Step 2 – Gather keyword data**  
+I use a keyword‑research tool such as Ahrefs to pull the top three phrases that describe automation earnings (e.g., “passive income automation”, “automated earnings system”, “digital profit dashboard”). I note the exact search volume numbers for reference.
 
-I keep a single tab named `Costs` with these columns:
+**Step 3 – Draft the quote text**  
+I write a concise statement that includes a clear benefit and a call‑to‑action. Example: “Earn $500 per day with automated earnings – no manual work required.” I keep the character count under 30 to ensure readability on mobile.
 
-- Product
-- Supplier base cost
-- Blank shipping allocation
-- Print fee per location
-- Packaging
-- Platform or payment fee percentage
-- Target margin percentage
+**Step 4 – Choose a layout**  
+I open Canva and select a “minimalist quote” template. I set the font to Montserrat Bold, size 48 pt for the main line and 28 pt for the secondary line. I align the text centrally and leave a 100 px margin on all sides.
 
-Every quote starts from this table. If a supplier raises the blank cost by $0.75, I change it once and every future quote updates automatically.
+**Step 5 – Apply brand colors**  
+My brand palette consists of deep teal (#006D77) for the background and bright orange (#FF6F3C) for the text. I apply the teal as a solid fill and overlay the orange text with a subtle drop shadow to improve contrast.
 
-## 2. Use quantity tiers instead of flat pricing
+**Step 6 – Export and optimize**  
+I export the design as a PNG with a transparent background, then run it through TinyPNG to reduce file size to under 500 KB without losing quality. This ensures fast loading on Pinterest.
 
-Flat per-unit pricing breaks down fast. A 12-shirt order and a 144-shirt order should not carry the same unit cost. I use four tiers:
+**Step 7 – Upload to Pinterest**  
+I upload the PNG to my Pinterest board, add a description that repeats the three keyword phrases, and schedule the pin for a time when my audience is most active (based on historic analytics). The description includes a link to the landing page for the automated system.
 
-- 1–24 units
-- 25–49 units
-- 50–99 units
-- 100+ units
+**Step 8 – Track performance**  
+After 48 hours, I review the pin’s impressions and saves using Pinterest Analytics. I note the click‑through rate (CTR) and adjust the quote wording or color contrast if the CTR falls below 2 %.
 
-Each tier has a discount multiplier. For example, 25–49 units might reduce the print fee by 8%, while 100+ units reduces it by 18%. The multiplier lives in a separate `Tiers` tab so I can test pricing without touching the cost table.
-
-## 3. Let the sheet do the quote math
-
-On my `Quote` tab, I select the product and quantity tier from dropdowns. The unit price formula is:
-
-```text
-=ROUND((base_cost + print_fee + packaging + shipping_allocation) / (1 - platform_fee - target_margin), 2)
-```
-
-Then the line total is:
-
-```text
-=unit_price * quantity
-```
-
-I also add a small complexity buffer for orders with more than one print location:
-
-```text
-=IF(print_locations > 1, line_total * 1.07, line_total)
-```
-
-That 7% buffer covers extra setup, test prints, and the fact that multi-location jobs always take longer than planned.
-
-## 4. Save the quote as a reusable template
-
-I do not send raw spreadsheet rows to customers. I copy the final numbers into a simple quote template with:
-
-- Item description
-- Quantity
-- Unit price
-- Line total
-- Turnaround window
-- Deposit requirement
-- Expiration date for the quote
-
-I keep the template in the same folder as the sheet so the handoff takes under a minute.
-
-## 5. Track what actually got accepted
-
-I log every quote in a `Quote Log` tab with these fields:
-
-- Date sent
-- Customer type
-- Product
-- Quantity
-- Quoted total
-- Outcome: won, lost, or pending
-- Notes
-
-After a few months of this, I can see patterns. For me, the biggest signal is not price alone. Quotes with a clear deposit request and a defined expiration date close more often, even when the total is higher.
-
-## My honest limitation
-
-Automation is great for standard blanks, standard print locations, and predictable quantities. It is not great for edge cases. If an order has custom packaging, specialty inks, unusual placements, or more than three print locations, I still review it manually. The sheet gives me a fast starting number; it does not replace judgment on weird jobs.
-
-If I had to keep only one part of this system, it would be the single cost table. Everything else can be rebuilt, but scattered pricing
+**Limitation / Trade‑off**  
+The main limitation is that high‑contrast color schemes can appear harsh on certain background images, requiring a manual tweak to the shade or opacity. This extra step adds roughly 5 minutes per design but improves visual harmony on diverse pin backgrounds.
