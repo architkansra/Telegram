@@ -230,10 +230,10 @@
     "ai-can-assist-not-replace-human-mind-rules-telangana-hc-the-": 1798870957.1841114
   },
   "warmup": {
-    "last_run": "2027-01-02 06:08",
-    "spent": 20,
-    "queue_posts": 11,
-    "bank_posts": 1
+    "last_run": "2027-01-02 06:32",
+    "spent": 40,
+    "queue_posts": 13,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,
