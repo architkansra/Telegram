@@ -1,58 +1,19 @@
 # Passive income systems
 
-# The Passive Income System That Took Me Four Years to Build (and Three Months to Break)
+# The Quiet Mechanics Behind My Passive Income Systems
 
-I started writing about money online in 2014. For the first three years I earned exactly nothing beyond the occasional sponsored post worth a few hundred pounds. The turning point came when I stopped chasing "passive income" as a concept and started treating it as an engineering problem.
+I have spent the better part of a decade building income streams that do not require my daily presence, and the most useful thing I can tell you is this: none of them were truly passive at the start. The word "passive" is a marketing term. What actually happens is you front-load labour into something that later pays out with minimal maintenance. Understanding that distinction saved me years of chasing shortcuts.
 
-Here is the system I eventually built, what it actually costs in time and money, and where it still leaks.
+My first system was a digital product shop on Gumroad. I created a set of Notion templates for project management, priced them at £14 each, and spent roughly forty hours on design, documentation, and a short tutorial video. That shop now earns between £300 and £600 per month. I spend perhaps two hours a month answering buyer questions and updating the files. The effective hourly rate, calculated across the first year, was poor. Calculated across year three and beyond, it is excellent. That is the core arithmetic of passive income: you are trading present effort for future optionality.
 
-## The Foundation: One Asset, One Channel
+The second system was a small portfolio of dividend-paying index funds held inside a stocks and shares ISA. I automated monthly contributions of £250 through a platform called Vanguard, selecting a global all-cap fund with an ongoing charge of 0.15 per cent. The dividends reinvest automatically. I do not pick stocks. I do not read earnings reports. The only maintenance is an annual rebalance and a glance at the fee structure. Last year the yield was modest, roughly 1.8 per cent, but the compounding effect on total return is where the value accumulates. The honest limitation here is patience. You will not feel wealthy in year two. The system rewards people who can leave it alone for a decade.
 
-Every passive income system I have seen fail has the same root cause. The creator tries to monetise five things at once — a newsletter, a course, an affiliate site, a YouTube channel, and a book — before any single one earns a pound.
+The third was content licensing. I wrote a library of articles on evergreen topics and licensed them to publishers and niche websites through a platform called Textbroker. Each article paid £25 to £80 depending on length and complexity. I wrote roughly sixty articles over four months, then stopped. Residual payments trickle in quarterly as pieces get republished. It is not glamorous money, but it arrives without further input and required no audience building.
 
-I did the opposite. I built one asset (a 12,000-word guide on a narrow topic) and one channel (search traffic). Nothing else until that guide earned £1,000 in a month.
+What I learned from running these systems in parallel is that diversification of mechanism matters more than diversification of topic. A digital product, a financial instrument, and a licensing arrangement each respond differently to market conditions. When one underperforms, the others rarely move in tandem.
 
-The guide took six weeks to research and write. I used Ahrefs (£79/month at the time) to find a keyword cluster with roughly 4,000 monthly searches and a keyword difficulty under 20. The topic was specific enough that a generalist would not bother competing.
+I track everything in a simple spreadsheet with four columns: system name, setup hours invested, monthly maintenance hours, and net monthly revenue. That spreadsheet is what keeps me honest. It prevents me from romanticising a system that earns £40 a month but demands five hours of upkeep. It also reveals when a system has matured enough to justify replication.
 
-## The Conversion Layer
+One trade-off I must mention: passive income systems make you fragile if you treat them as your only plan. I kept my primary freelance income for three years after the first system launched. The psychological safety of that base income let me make better long-term decisions about the side systems. If I had depended on template sales immediately, I would have optimised for short-term cash rather than durability.
 
-Traffic without a conversion mechanism is just ego. I added two things:
-
-1. **An email capture at 40% scroll depth** — not a popup on entry. Popup-on-entry converts at roughly 1.2% in my niche. Scroll-depth capture converts at 3.8%. The difference is friction.
-
-2. **A three-email automated sequence** — delivered over five days. Email one delivers the promised resource. Email two tells a story about a mistake I made (the mistake is always real; readers can smell fiction). Email three makes an offer.
-
-The offer was a £29 template pack. No upsell, no order bump, no urgency countdown. Just £29.
-
-## The Numbers After Twelve Months
-
-- Monthly organic traffic: 6,200 visits
-- Email list growth: 340 subscribers/month
-- Template pack conversion rate: 4.1% of email subscribers
-- Monthly revenue from templates: £405
-- Monthly revenue from affiliate links in the guide: £180
-- Total monthly: £585
-
-Not life-changing. But £585 in a month where I did zero work is a different psychological category than £585 from client work. The first feels like a system. The second feels like a job.
-
-## The Scaling Mistake I Made
-
-At month eighteen I tried to add a £199 course. I spent four months recording it. It sold eleven copies in the first quarter. The problem was not the course quality. The problem was that my email list had been built to expect £29 solutions. The jump to £199 was a fivefold price increase with no intermediate trust-building step.
-
-I should have added a £79 product first. Then the £199 product. The gap between £29 and £79 is uncomfortable but survivable. The gap between £29 and £199 is a cliff.
-
-## The Maintenance Reality
-
-"Passive" is the wrong word. The system requires roughly four hours per month: checking broken links, updating statistics in the guide, replying to reader emails that need a human response, and reviewing affiliate programmes for commission changes. I had one affiliate programme silently drop its commission from 30% to 8% — I did not notice for eleven weeks. That cost me approximately £220.
-
-The other hidden cost is platform risk. My guide ranks for its primary keyword partly because of a backlink from a site that later changed ownership and removed the link. Traffic dropped 23% overnight. Recovery took three months of outreach to rebuild equivalent links.
-
-## The Honest Trade-Off
-
-The system works. It generates income while I sleep, travel, or work on other things. But it required roughly 300 hours of unpaid labour before it earned its first pound, and it demands ongoing attention that is easy to neglect. If you cannot commit to six months of work with no revenue, this is not the right model. Freelancing pays faster. This pays longer.
-
-## What I Would Do Differently
-
-Start with a smaller asset. My 12,000-word guide was overbuilt. A 3,000-word guide with a tighter scope would have ranked faster and let me iterate sooner. I also would have surveyed my email list before building the course — a single question ("What would you pay for?") would have prevented four wasted months.
-
-The system is not magic. It is a content asset, a traffic source, an email list, and a product, connected by automations that you check manually. That is all. But "all" is still a lot, and it is worth doing once, well, rather than three times badly.
+If you are starting, pick one mechanism, commit to sixty days of focused building, and measure ruthlessly. The compounding will do the rest.
