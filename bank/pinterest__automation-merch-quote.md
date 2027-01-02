@@ -1,44 +1,35 @@
 # Automation merch quote
 
-# Automation Merch Quote: Designing Passive Income Pins
+# How I Automate Merch Quote Pins for Pinterest
 
-I design automation merch quotes for a Pinterest‑focused print‑on‑demand system that generates a steady stream of passive earnings. Below is the exact workflow I follow, the tools I rely on, and the concrete numbers that keep the process efficient.
+I run a print-on-demand shop that sells quote-based apparel, and most of my traffic comes from Pinterest design pins. Instead of designing each pin by hand, I built a repeatable system that turns a single quote into a batch of scheduled pins across multiple boards. Here is exactly how I do it, with the tools and numbers I use.
 
-## 1. Choose a High‑Impact Quote  
-- **Research**: I browse best‑selling automation quotes on Etsy, Redbubble, and Amazon Merch. The most repeatable phrases include “Automation is the new hustle,” “Work smarter, automate more,” and “Automation pays the bills.”  
-- **Validate**: I copy the top‑performing phrase into a spreadsheet and note the average monthly sales (typically 30‑50 units) and the price point ($19.99‑$24.99). This data confirms that short, punchy statements with a clear benefit perform best.
+## 1. Build a quote spreadsheet first
 
-## 2. Set Up the Canvas  
-- **Dimensions**: For Pinterest pins I use 1080 × 1080 px (1:1 ratio). This size displays correctly in both feed and board views.  
-- **Resolution**: I export at 300 dpi for print‑on‑demand platforms like Printful, ensuring crisp text on mugs and shirts.  
-- **Software**: I start in Canva (free tier) for rapid layout, then fine‑tune in Adobe Photoshop if I need custom typography or layer effects.
+I keep a simple spreadsheet with three columns: quote text, author, and niche. Right now I track about 120 quotes across categories like fitness, stoicism, nursing, and dog ownership. I never design a pin without a quote already approved in that sheet. This prevents me from staring at a blank canvas wondering what to write.
 
-## 3. Design the Quote  
-- **Typography**: I pair a bold sans‑serif (e.g., Montserrat Bold) for the main phrase with a lighter sans‑serif (e.g., Montserrat Regular) for a short tagline underneath.  
-- **Color Palette**: I stick to 2‑3 colors that match the brand of my niche (e.g., navy, teal, and white). High contrast improves readability on mobile screens.  
-- **Spacing**: I allocate at least 20 % of the canvas to margin space; this prevents text from being cut off during the printing process.  
-- **Mockup**: I place the design on a mockup template (Printful’s PSD files) to verify that the text remains legible on a shirt front and a mug side.
+## 2. Design one master template in Canva
 
-## 4. Optimize for Pinterest SEO  
-- **File Name**: I name the exported PNG “automation‑quote‑design‑1080‑1080.png” – the keywords are embedded in the filename.  
-- **Alt Text**: When uploading to Pinterest, I write a concise description: “Minimalist automation quote graphic for merch, 1080 × 1080 px, printable on shirts and mugs.” This boosts discoverability without relying on dated hashtags.  
-- **Pin Description**: I include a short call‑to‑action: “Download the design, upload to your print‑on‑demand store, and start earning passive income.” The description stays under 500 characters, keeping it readable on all devices.
+I use Canva Pro and create one master template sized at 1000 x 1500 pixels, which is the standard vertical Pinterest pin ratio. I set up two text boxes: one for the quote in a bold serif font, and one for the attribution in a smaller sans-serif font. I leave a clean margin at the bottom where I later add a small product mockup.
 
-## 5. Pricing and Profit Calculation  
-- **Production Cost**: Printful’s base cost for a white t‑shirt is $12.00; a ceramic mug is $7.50.  
-- **Selling Price**: I set the t‑shirt price at $22.99 and the mug at $19.99.  
-- **Margin**: After deducting production cost and Pinterest ads (if any), the net profit per t‑shirt is roughly $10.00, and per mug about $12.50.  
-- **Break‑Even**: Selling 15 t‑shirts covers the $30 design time I invest, achieving a break‑even point within two weeks of launch.
+I duplicate that master file 20 times and plug in 20 different quotes from my spreadsheet. Changing only the text and the background color takes me about 45 minutes for a full batch of 20 pins.
 
-## 6. One Honest Limitation  
-The main trade‑off is **saturation**. Because the same short automation phrases appear across dozens of stores, the design can blend into the background. To counter this, I occasionally add a unique visual element — such as a subtle gear icon or a handwritten‑style accent — that differentiates my pin without increasing production complexity.
+## 3. Connect the design to a product
 
-## 7. Final Checklist Before Publishing  
-- ☐ Canvas size 1080 × 1080 px, 300 dpi  
-- ☐ Text legible at 100 % zoom on mobile  
-- ☐ File saved as PNG with descriptive filename  
-- ☐ Alt text and pin description drafted  
-- ☐ Mockup verified on both apparel and drinkware templates  
-- ☐ Pricing set to achieve ≥ $10 profit per item  
+For each quote, I pair it with a matching product in my print-on-demand catalog. If the quote is about running, I use a lightweight tee mockup. If it is about coffee, I use a mug. I export the pin as a PNG and upload the design to my print-on-demand provider.
 
-Following this exact sequence lets me produce an automation merch quote that remains relevant and sellable months after the initial creation, providing a reliable backup asset for the automated online‑earning system.
+My pricing rule is simple: I take the base cost of the item, add $10 for profit, and set that as the retail price. For example, if a t-shirt base cost is $18, I list it at $28. After platform fees and shipping, my actual take-home is usually between $6 and $9 per sale.
+
+## 4. Schedule pins in batches
+
+I upload the finished pins to Pinterest using the native scheduler. I schedule three pins per day to five different boards. Each board is niche-specific, so a stoic quote goes to a philosophy board, not a general humor board.
+
+I write titles like "Minimalist Stoic Quote T-Shirt" and descriptions that include two or three keyword phrases someone might actually search, such as "daily stoic reminder" or "minimalist workout apparel." I do not stuff keywords; I write one or two sentences that sound like a human describing the product.
+
+## 5. Track what repeats
+
+I check my Pinterest analytics once a month and look at outbound clicks and saves. If a quote style gets saved repeatedly, I make five more variations of that same style with new quotes. If a board gets zero clicks after 60 days, I stop pinning to it and move those designs to a better-performing board.
+
+## The honest limitation
+
+This system is not passive from day one. Pinterest can take weeks or months to surface a new pin, and print-on-demand margins are thin. You will spend upfront time designing templates and writing descriptions before you see consistent sales, and a single underperforming niche can waste an entire batch of 20 pins.
