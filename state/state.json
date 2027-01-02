@@ -98,11 +98,11 @@
   "last_commit": "55d10bb939ea0eba665c988e03b57a8e0aac1ea9",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Grok TOU Claims Irrevocable Right to Use, Reproduce, and Redistribute Your Work",
+    "topic": "Install Jenkins on EC2 Amazon Linux 2023 with User Data [jenkins]",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -208,7 +208,8 @@
     "how-i-built-a-3k-mrr-notion-template-shop-using-claude-and-m": 1798902930.7302728,
     "the-future-of-ai-in-web-development-building-smarter-faster-": 1798906328.6693969,
     "automation-tips": 1798906731.293413,
-    "grok-tou-claims-irrevocable-right-to-use-reproduce-and-redis": 1798906795.4194872
+    "grok-tou-claims-irrevocable-right-to-use-reproduce-and-redis": 1798906795.4194872,
+    "install-jenkins-on-ec2-amazon-linux-2023-with-user-data-jenk": 1798906926.3331106
   },
   "warmup": {
     "last_run": "2027-01-02 15:40",
