@@ -1,76 +1,53 @@
 # Zero-cost automation playbooks
 
-# Zero‑Cost Automation Playbooks
+# Zero-Cost Automation Playbooks: Four Systems I Built Without Paying for Software
 
-I have built a handful of zero‑cost automations that run without any manual steps. They keep data in sync, generate reports, and move files between services without paying for a subscription. Below is the full process I follow, with concrete tools, numbers, and a realistic limitation.
+I used to copy-paste form submissions into a spreadsheet every Monday morning. It took twenty minutes, and I always forgot one row. After the third time a client asked about a missing entry, I wrote a fifteen-line script that did the work in three seconds. That was my first zero-cost automation, and it changed how I think about repetitive work.
 
-## 1. Identify a repetitive task  
+The rule I follow now is simple: if a task repeats more than twice a week and follows a predictable pattern, it should not require my hands. The tools to handle it are already free. You do not need a paid subscription to start automating.
 
-The first step is to list tasks that require the same manual actions more than three times a week. In my workflow I focus on:
+Here are four playbooks I have run personally, with the exact steps and tools I used.
 
-* Pulling a CSV export from a public website and storing it in a spreadsheet.  
-* Sending a daily summary email to a team mailing list.  
-* Moving files from a cloud folder to a backup location.
+## Playbook 1: The Invoice Tracker
 
-Each of these tasks consumes roughly 30‑45 minutes of my time if done manually.
+**Tools:** Google Forms, Google Sheets, Google Apps Script  
+**Time to build:** 15 minutes  
+**Monthly time saved:** 90 minutes
 
-## 2. Choose a free tool  
+I created a Google Form where clients submit payment confirmations. Responses land in a linked Google Sheet. Then I opened the Apps Script editor inside the sheet and added a trigger that runs whenever a new form response arrives. The script checks the payment status column, and if it says "Paid," it sends a confirmation email to the client and moves the row to a separate archive tab.
 
-I evaluate each task against three criteria: cost, ease of integration, and available triggers.
+The code lives entirely in Google’s ecosystem, so there is nothing to install and no server to maintain. The only cost is the time it took to write the script.
 
-| Task                     | Free tool used | Reason for selection |
-|--------------------------|----------------|----------------------|
-| CSV download → Sheet     | Google Apps Script | Runs inside Google Sheets, no external account needed |
-| Daily summary email      | Gmail + Google Apps Script | Uses the same account, no extra service |
-| File move (cloud → backup) | rclone (open‑source) | Command‑line tool, works with multiple providers, zero cost |
+## Playbook 2: The Content Distributor
 
-All tools listed have a free tier that does not require a credit card.
+**Tools:** IFTTT, RSS feed, social media accounts  
+**Time to build:** 10 minutes  
+**Monthly time saved:** 60 minutes
 
-## 3. Build the workflow  
+Whenever I publish a new article, I want it shared on two social platforms without logging into each one separately. I connected my blog’s RSS feed to IFTTT and created two applets: one that posts the title and link to Twitter, and another that posts the same to LinkedIn.
 
-### 3.1 CSV download → Sheet  
+The setup requires no code. I authorized each platform once, selected “New feed item” as the trigger, and chose “Create post” as the action. Now a single publication pushes to both channels automatically.
 
-1. Open the Google Sheet where the data will live.  
-2. Click **Extensions → Apps Script**.  
-3. Paste the following script (the numbers are concrete):
+## Playbook 3: The File Sorter
 
-```javascript
-function fetchAndStore() {
-  var url = "https://examplepublicdata.org/export.csv"; // replace with actual URL
-  var response = UrlFetchApp.fetch(url, {muteHttpExceptions: true});
-  var csv = response.getContentText();
-  var rows = csv.split("\n");
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("RawData");
-  sheet.clearContents();
-  sheet.getRange(1, 1, rows.length, rows[0].split(",").length).setValues(rows.map(r => r.split(",")));
-}
-```
+**Tools:** Google Drive, Google Apps Script  
+**Time to build:** 20 minutes  
+**Monthly time saved:** 45 minutes
 
-4. Set a **time‑driven trigger** that fires every hour (the trigger type is “Clock trigger”, frequency “Hourly”).  
-5. Save and run once manually to grant permissions.  
+Downloads tend to pile up in one Drive folder. I wrote a script that scans a specific folder every hour, looks at each filename, and moves PDFs containing the word “invoice” into an Invoices subfolder, and CSVs containing “report” into a Reports subfolder.
 
-**Result:** The sheet is refreshed automatically, eliminating the 30‑minute manual download. I have measured a time saving of about 3 hours per week.
+The script runs on a time-driven trigger. It does not require a paid workspace, and it keeps the main folder clean without manual dragging and dropping.
 
-### 3.2 Daily summary email  
+## Playbook 4: The Lead Notifier
 
-1. In the same Apps Script project, add:
+**Tools:** Typeform (free tier), Zapier free tier, Gmail  
+**Time to build:** 12 minutes  
+**Monthly time saved:** 30 minutes
 
-```javascript
-function sendSummary() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("RawData");
-  var data = sheet.getDataRange().getValues();
-  var lastRow = data.length;
-  var total = data.slice(1).reduce((sum, row) => sum + Number(row[2]), 0); // assuming column 3 holds the metric
-  var body = "Daily summary:\nTotal records: " + (lastRow - 1) + "\nMetric value: " + total;
-  MailApp.sendEmail({
-    to: "team@example.com",
-    subject: "Daily automation report",
-    body: body
-  });
-}
-```
+When someone fills out a contact form on my site, I want to know immediately. I connected Typeform to Zapier’s no-cost tier and set up a zap: new form entry triggers an email to my inbox with the lead’s name, email, and message.
 
-2. Add a **time‑driven trigger** that runs at 07:00 (the exact hour is irrelevant; the schedule repeats daily).  
-3. Authorize the script when prompted.  
+The free tier limits the number of tasks per month, which is enough for low-volume lead flow. If volume grows, the system still works; it just hits the cap and waits until the next billing cycle, at which point I decide whether the volume justifies a paid plan or whether I should move the logic to a self-hosted tool.
 
-**Result:** The team receives a concise email each day without me opening any client. The email generation
+## The Honest Limitation
+
+Zero-cost automation shifts the burden from money to maintenance. Free tools change their limits, break connections, or deprecate features
