@@ -72,7 +72,7 @@
     "social": 1798844189.3128104,
     "article": 1798844216.1968937,
     "devto": 1798842624.9841006,
-    "bluesky": 1798842624.9841006,
+    "bluesky": 1798858533.7518542,
     "hashnode": 1798853846.525541,
     "mastodon": 1798842624.9841006,
     "nostr": 1798842624.9841006,
@@ -95,18 +95,17 @@
     "mini_app": 1797635381.6259906,
     "decepticon": 1798844216.5347986
   },
-  "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
+  "last_commit": "d2836c02c5ece795303b079d00d294a41bae307d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "cupid tfci baazar style drop",
-    "until": 1798878919.2515304,
-    "started_by": "hashnode",
+    "topic": "OpenAI releases AI agent wedding photos and investigation findings - Mashable",
+    "until": 1798880197.5510633,
+    "started_by": "mastodon",
     "used_by": [
-      "hashnode"
+      "mastodon"
     ]
   },
   "topic_blocklist": {
-    "the-ai-graveyard-a-running-list-of-projects-and-startups-tha": 1798772398.9757302,
     "what-do-people-do-all-day": 1798774903.5244095,
     "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
     "monthly-dev-report-grand-finale-discuss": 1798777176.7424893,
@@ -218,7 +217,17 @@
     "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923,
     "stale-feature-flags-seven-tills-took-10-off-one-took-it-pers": 1798854593.833239,
     "a-i-coaxes-us-to-turn-off-our-brains-we-may-not-be-able-to-t": 1798855142.0316837,
-    "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886
+    "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886,
+    "cupid-tfci-baazar-style-drop": 1798858273.225444,
+    "ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in": 1798858359.6253645,
+    "mumbai-ahmedabad-high-speed-rail-corridor": 1798858401.4882832,
+    "ink-diff-your-ai-moved-the-code-your-map-didn-t-ai": 1798858426.5013912,
+    "how-to-read-python-mlflow-expectations-in-typescript-without": 1798858471.9683256,
+    "dev-opportunity-radar-32-500k-yc-funding-ai-safety-fellowshi": 1798858533.7484097,
+    "trending-tool-tinydroid-an-entire-android-emulator-in-50-mb-": 1798858567.8982053,
+    "trending-tool-wet-pixels-pixel-art-solved-with-dynamic-light": 1798858597.0144243,
+    "pradhan-mantri-viksit-bharat-rozgar-yojana": 1798858840.7298903,
+    "cmkamal-up-gov-in-portal": 1798858843.3157663
   },
   "warmup": {
     "last_run": "2027-01-02 02:36",
@@ -265,7 +274,8 @@
       "2f64ed380eba17da",
       "c25c2ed06cfa00cc",
       "3184a8e347d76797",
-      "13e0447211626146"
+      "13e0447211626146",
+      "18c23a8157d48cd0"
     ],
     "hashnode": [
       "58eb837d27368645",
@@ -361,6 +371,9 @@
     ],
     "nostr": [
       "264b1ea4ad8672a0"
+    ],
+    "mastodon": [
+      "b6ebc83c639723ec"
     ]
   },
   "posted_slugs": {
@@ -369,7 +382,8 @@
       "freelancing-with-ai-agents",
       "ai-tools-for-passive-income",
       "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
-      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed"
+      "bring-third-party-guardrails-to-your-ai-agents-in-amazon-bed",
+      "why-is-everyone-making-the-same-game"
     ],
     "hashnode": [
       "zero-cost-automation",
@@ -434,15 +448,13 @@
     ],
     "nostr": [
       "sam-altman-proposes-a-new-federal-agency-says-ai-safety-requ"
+    ],
+    "mastodon": [
+      "openai-releases-ai-agent-wedding-photos-and-investigation-fi"
     ]
   },
   "ready_queue": {
     "devto": [
-      {
-        "topic": "Why is everyone making the same game?",
-        "content": "# Why Is Everyone Making the Same Game? (And How to Break the Homogeneity)\n\nScroll through Steam, itch.io, or the App Store for the last six months and you\u2019ll spot the pattern: isometric pixel-art RPGs, \"cozy\" farming sims with different colors, hyper-casual puzzles with identical mechanics. It\u2019s a feedback loop, not coincidence.\n\nI\u2019ve shipped three titles and watched two fail. The pressure to minimize risk in a saturated market has created creative stagnation. The tools to break out are accessible if you know where to look.\n\n## The \"Safe Bet\" Trap\n\nData-driven design has replaced intuition. Publishers and investors use analytics to predict success. When *Stardew Valley* or *Hades* perform well, the market floods with clones. This isn\u2019t lazy design; it\u2019s risk mitigation. Customer acquisition costs (CAC) are skyrocketing, so deviating from a proven formula feels dangerous.\n\nHomogeneity breeds indifference. Players are tired of the same mechanics in different skins. They want novelty, even if it\u2019s risky.\n\n## How to Stand Out in a Sea of Sameness\n\n### 1. **Subvert the Genre, Don\u2019t Just Clone It**\nDon\u2019t make another farming sim. Try farming with a twist. What if crops are mutated in a post-apocalyptic world? What if the \"farm\" is a spaceship? Keep the core loop (planting, harvesting, selling) but change the context or stakes.\n\n### 2. **Leverage AI for Unique Assets, Not Just Content**\nTools like Midjourney or DALL-E generate art that doesn\u2019t look like stock assets. Don\u2019t just slap AI art on a generic game. Use AI to generate mechanics. Create dynamic dialogue trees that respond to player choices in real-time for a more personalized experience.\n\n### 3. **Focus on Niche Communities**\nTarget a specific niche instead of the mass market. Are there fans of 19th-century naval warfare who are underserved? Players who love *roguelike* mechanics but hate combat? Build for them. Niche communities are loyal and spread the word.\n\n### 4. **Transparency and Storytelling**\nPlayers connect with developers, not just games. Share your journey. Show your failures. Be honest about your limitations. This builds trust and makes your game feel human in an automated world.\n\n## The Honest Limitation\n\nBreaking the mold takes more time and money. Sticking to a proven formula lets you prototype faster. Innovating means spending more time on design iteration and marketing to explain your unique value proposition. You need to be prepared for a longer development cycle and a steeper learning curve.\n\n## Tools to Help You Break Free\n\nIf you\u2019re ready to stop making the same game, use these tools to stand out:\n\n- **Unity or Unreal Engine**: Both offer robust asset stores and community plugins to prototype unique mechanics quickly.\n- **Midjourney or DALL-E**: For generating unique art styles that don\u2019t look like stock assets.\n- **Twine**: For prototyping narrative-driven games with unique dialogue systems.\n- **Itch.io**: For releasing niche games to a community that values innovation over polish.\n\n## Final Thoughts\n\nThe game industry is at a crossroads. We can keep churning out safe bets or take a risk and create something new. The tools are there. The audience is waiting. The question is: will you?\n\nIf you\u2019re looking for a way to track your game\u2019s performance and find your niche, I recommend using **Semalt** (https://semalt.com) for SEO and analytics. It\u2019s a great tool for understanding your audience and optimizing your marketing strategy.\n\nWhat\u2019s your take? Are you tired of the same old games? Let me know in the comments.",
-        "slug": "why-is-everyone-making-the-same-game"
-      },
       {
         "topic": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto - WSJ",
         "content": "# North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto\n\nStrong passwords no longer guarantee your digital identity is safe. A recent *Wall Street Journal* investigation found that North Korean state-sponsored hackers are leveraging American AI tools to fabricate identities, steal files, and drain cryptocurrency wallets with precision.\n\nThis represents a new phase of cyber warfare where AI is the weapon and your personal data is the battlefield.\n\n## How the Heist Worked\n\nThe attack relied on generative AI rather than sophisticated malware. North Korean hackers, often linked to the Lazarus Group, turned American AI into a theft tool through these steps:\n\n1.  **Data Harvesting:** Hackers stole large datasets of personal information, including photos, names, and biometric data from compromised servers.\n2.  **AI-Generated Identities:** They fed this data into American AI models to create synthetic identities. These profiles were generated using deep learning techniques to mimic human behavior and appearance, allowing them to pass initial verification checks.\n3.  **Social Engineering:** Using these synthetic identities, hackers posed as legitimate users, colleagues, or friends to gain trust and access to sensitive systems.\n4.  **File and Crypto Theft:** Once inside, they used AI to analyze network traffic and identify high-value targets, specifically cryptocurrency wallets and proprietary files. The AI helped them navigate complex systems faster than human operators.\n\n## Why This Matters to You\n\nThe scale of this operation suggests that anyone with a digital footprint is vulnerable.\n\n*   **Dynamic Identity Theft:** Traditional identity theft relies on static data like your SSN or birth date. AI-driven theft creates dynamic identities that evolve and adapt, making them harder to detect.\n*   **Cryptocurrency Risk:** If you hold crypto, your private keys are only as secure as the device and network you use. AI-powered hackers can exploit vulnerabilities in real-time, draining wallets before you notice.\n*   **Corporate Espionage:** Companies using AI for security might be blindsided by AI-powered attackers. The defenders are often playing catch-up.\n\n## The Honest Limitation\n\nAI is a tool, not a shield. While American AI helped North Korean hackers steal, it can also help you detect these attacks. However, the technology is moving faster than our ability to regulate it. Most consumers lack access to the same AI-driven security tools as large corpor",
@@ -517,48 +529,23 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "counts": {
-      "social": 5,
-      "article": 5,
-      "pinterest": 1,
-      "medium": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "hashnode": 1,
-      "affiliate_deals": 1,
-      "decepticon": 1
+      "bluesky": 1
     },
-    "posted": {
-      "article": 4,
-      "telegraph": 1
-    },
-    "failed": {
-      "article": 1,
-      "wordpress": 1,
-      "hashnode": 1
-    },
+    "posted": {},
+    "failed": {},
     "draft": {},
-    "last_link": {
-      "telegraph": "https://telegra.ph/RSS-is-the-modern-web-at-a-more-sensible-pace-01-01"
-    },
-    "last_result_ts": {
-      "article": "2027-01-01T22:56:55Z",
-      "telegraph": "2027-01-01T05:57:25Z",
-      "wordpress": "2027-01-01T08:26:22Z",
-      "hashnode": "2027-01-01T09:59:00Z"
-    }
+    "last_link": {}
   },
-  "heartbeat": 1798854813.0987988,
+  "heartbeat": 1798857407.179384,
   "pending_reminders": {},
   "retry_after": {
     "nostr": 1798792029.0641656,
-    "bluesky": 1798417112.8035438,
     "telegram_channel": 1798798260.799936,
-    "devto": 1798416692.7976503,
-    "mastodon": 1798791609.0176368,
-    "itchio": 1798792689.0113585
+    "devto": 1798858588.224569,
+    "mastodon": 1798859248.1554425,
+    "itchio": 1798792689.0113585,
+    "social": 1798858168.1657233
   }
 }
