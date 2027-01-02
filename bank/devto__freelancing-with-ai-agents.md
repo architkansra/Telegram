@@ -1,15 +1,25 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# I Run a Solo Freelance Practice With Three AI Agents. Here's the Stack and the Real Math.
 
-I have built a freelance practice around AI agents by treating each project as a modular pipeline. First, I identify a repeatable task such as drafting blog outlines, generating product descriptions, or creating data summaries. I then select a model that balances quality and cost; for example, I use the GPT‑4 API at roughly $0.03 per 1,000 tokens, which lets me keep margins healthy while delivering high‑quality text.
+I'm a solo freelance developer. Three AI agents now carry roughly half of my billable work. My hours per week dropped from about forty-five to about twenty-eight, revenue stayed flat, and my stress did not. That last part is the honest bit, and I'll get to it.
 
-My workflow begins with a clear prompt template stored in a version‑controlled file. I use LangChain to load the template, inject the client’s brief, and run the model through a single API call. The output is passed to a validation script written in Python that checks word count, keyword density, and plagiarism using Copyscape. If the script flags any issues, I adjust the prompt and rerun the cycle, typically within an hour.
+This is the setup I actually use, the numbers behind it, and the one limitation that almost made me quit the whole thing.
 
-Automation is a key part of my operation. I connect the validation script to Make.com, which triggers the API call, runs the checks, and emails the final draft to the client automatically. This end‑to‑end pipeline reduces manual hand‑offs and lets me handle multiple clients simultaneously without extra hours.
+## What counts as an "agent" here (and what doesn't)
 
-Pricing is straightforward. I charge a flat rate of $80 for a 1,200‑word article, which translates to about $6.70 per 1,000 tokens after accounting for the model cost and my time. For larger projects, I quote a per‑page rate of $12, which covers the additional QA steps required.
+I draw a hard line. A code-completion tool that finishes my line while I type is not an agent. An agent, in my workflow, is a program that takes a goal, uses tools in a loop, and produces an artifact I review before it ships. Three things have to be true:
 
-A concrete example: a recent client needed 10 product descriptions, each 250 words. I generated the drafts in 45 minutes, ran the validation script, and delivered the final files via Dropbox. The total cost to me was $3.60 for the model usage, and I invoiced $800, netting a 99% margin after my time.
+1. It reads real context (repo, issue, tests), not just my prompt.
+2. It acts in a loop (call tool, observe, decide next step).
+3. Its output is a draft I approve, not a final answer.
 
-One honest limitation is the need for careful prompt engineering. Crafting prompts that consistently produce on‑brand copy takes upfront effort, and small wording changes can affect output quality. This trade‑off means I spend extra time upfront to avoid costly revisions later, which can slow the first delivery but improves overall reliability.
+If a tool doesn't meet all three, it's a productivity aid, not an agent. I have plenty of those too. They're just not in this post.
+
+## Agent 1: the scoping agent
+
+This one has the highest leverage and the lowest risk, so it's where I'd tell anyone to start.
+
+It's a small Python script built on the Anthropic API with tool use. It takes a client repo URL and an issue description. Its tools: list the file tree, read a file, search the codebase, run the existing test suite, open a draft PR with a spec. It loops until it has enough context, then writes a markdown spec with acceptance criteria, affected files, and a rough estimate.
+
+On a typical ticket, scoping used to take me two hours of reading. Now it takes about fifteen minutes of review. The agent is wrong about estimates maybe one in four times, but the spec itself is usually solid, and the estimate is just a starting point for my
