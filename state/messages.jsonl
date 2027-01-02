@@ -1,16 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T07:14:15Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T07:14:15Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI Companies Face Backlash Over Mishandling of Use - 6h window, sab content works isko use karenge", "ts": "2027-01-02T07:14:27Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T07:14:56Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2285 -> 2275 chars)", "ts": "2027-01-02T07:14:56Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: AI Companies Face Backlash Over Mishandling of User Data - W) - post BLOCK", "ts": "2027-01-02T07:14:56Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Companies Face Backlash Over Mishandling of Use", "ts": "2027-01-02T07:14:56Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Companies Face Backlash Over Mishandling of Use", "ts": "2027-01-02T07:14:56Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T07:15:16Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: కింజరాపు అచ్చెన్నాయుడు - 6h window, sab content works isko use karenge", "ts": "2027-01-02T07:15:16Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T07:15:30Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T07:15:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1840 -> 1588 chars)", "ts": "2027-01-02T07:15:47Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: కింజరాపు అచ్చెన్నాయుడు) - post BLOCK", "ts": "2027-01-02T07:15:47Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: కింజరాపు అచ్చెన్నాయుడు", "ts": "2027-01-02T07:15:47Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): కింజరాపు అచ్చెన్నాయుడు", "ts": "2027-01-02T07:15:47Z"}
@@ -398,3 +385,16 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T09:36:14Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/40, queue total 14, bank total 5", "ts": "2027-01-02T09:36:36Z"}
 {"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 1/6", "ts": "2027-01-02T09:37:01Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2027-01-02T09:58:11Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-02T09:58:11Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T09:58:11Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T09:58:12Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: How 70-something UK founders are deploying AI agen", "ts": "2027-01-02T09:58:22Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2027-01-02T09:58:50Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T09:58:54Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4938 -> 4920 chars)", "ts": "2027-01-02T09:58:54Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: How 70-something UK founders are deploying AI agents to repl) - post BLOCK", "ts": "2027-01-02T09:59:31Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How 70-something UK founders are deploying AI agen", "ts": "2027-01-02T09:59:31Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How 70-something UK founders are deploying AI agen", "ts": "2027-01-02T09:59:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T09:59:49Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2027-01-02T09:59:49Z"}

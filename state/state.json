@@ -99,18 +99,15 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "How 70-something UK founders are deploying AI agents to replace the junior analy",
-    "until": 1798903431.7492375,
+    "until": 0,
     "started_by": "telegraph",
     "used_by": [
       "telegraph",
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "novak-djokovic-six-kings-slam": 1798795380.1636105,
-    "australian-cricket-team": 1798795760.7882106,
-    "from-voluntary-guidelines-to-binding-rules-the-future-of-ai-": 1798795969.270233,
-    "codex-desktop-sends-raw-git-diffs-to-analytics-with-analytic": 1798796194.67053,
     "icici-bank-holidays-2027": 1798798403.6349194,
     "samsung-galaxy-s27-ultra-price": 1798801047.9861808,
     "100": 1798801214.5770662,
@@ -222,7 +219,8 @@
     "ai-mob-bosses-and-the-first-kill-by-a-robot-2027-s-most-trou": 1798878982.03422,
     "ai-and-the-search-for-abortion-care-in-india-orfonline-org": 1798879196.4887297,
     "8th-pay-commission-gold-oil-rupee-ai-spending-interest-rates": 1798881435.7910042,
-    "sydney-fc-vs-brisbane-roar": 1798881559.5398495
+    "sydney-fc-vs-brisbane-roar": 1798881559.5398495,
+    "how-70-something-uk-founders-are-deploying-ai-agents-to-repl": 1798883971.7752376
   },
   "warmup": {
     "last_run": "2027-01-02 09:36",

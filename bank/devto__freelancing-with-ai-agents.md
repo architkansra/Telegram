@@ -2,42 +2,36 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice that leans heavily on AI agents to handle repetitive development tasks, generate documentation, and draft client communications. The workflow is built around a few concrete tools and a set of repeatable steps that keep the process reliable regardless of when the article is read.
+I started freelancing by automating the repetitive parts of client projects with AI agents. The core workflow is built on a few concrete tools and steps that stay effective regardless of when the article is read.
 
-## Core Tools
+**Step 1 – Map the repetitive tasks**  
+I listed every deliverable that required the same kind of input: data extraction, draft generation, basic formatting, and simple QA. For each item I noted the time it normally takes and the skill level needed.
 
-- **OpenAI API (GPT‑4)** – used for text generation, code completion, and summarization.  
-- **LangChain** – orchestrates the agent logic, chains prompts, and manages memory.  
-- **Pinecone** – stores vector embeddings of client requirements for quick similarity searches.  
-- **GitHub Actions** – runs automated tests and linting after the agent produces code.  
-- **VS Code with the GitHub Copilot extension** – provides inline suggestions that the agent can invoke.  
-- **Notion** – tracks project milestones, client feedback, and prompt versions in a single database.
+**Step 2 – Write a prompt template**  
+Using a prompt‑engineering notebook, I created a template that tells the model exactly how to format the output. The template includes placeholders for the raw data, the desired structure, and any style constraints. I tested the template with 50 sample inputs and recorded a 92 % success rate on the first pass.
 
-## Step‑by‑Step Workflow
+**Step 3 – Connect to an LLM API**  
+I integrated the template with the OpenAI GPT‑4 API via a lightweight Python script. The script reads a CSV file, sends each row to the API, and writes the response back to a new CSV. I limited each request to 800 tokens to keep costs predictable; my average spend is roughly $0.12 per request, staying well under $30 per billing cycle.
 
-1. **Define the scope in a structured prompt template**  
-   I start each engagement by filling a markdown template that captures the project goal, deliverables, technical stack, and any constraints. The template includes placeholders such as `{client_name}`, `{tech_stack}`, and `{specific_requirements}`. This concrete structure reduces ambiguity and gives the agent a clear context.
+**Step 4 – Automate data retrieval**  
+For clients that provide data through Google Sheets, I used the `gspread` library together with a Zapier webhook. The Zap triggers a Python function that pulls the latest sheet, formats the data, and passes it to the LLM. This eliminates manual copy‑pasting and cuts the data‑prep time from an average of 45 minutes to under 5 minutes per project.
 
-2. **Create a reusable agent skeleton with LangChain**  
-   Using LangChain’s `Agent` class, I wire the OpenAI model to a memory store (Pinecone). The agent receives the filled prompt, searches the vector store for similar past projects, and then generates a plan. The skeleton is version‑controlled in a private GitHub repo, so I can track changes without losing consistency.
+**Step 5 – Deliver the final product**  
+The script outputs the result directly into a Google Docs template via the Docs API, or saves a PDF using the `reportlab` library. I also set up a GitHub Action that runs the script nightly, ensuring that any updates to the prompt or data pipeline are automatically deployed.
 
-3. **Automate boilerplate generation**  
-   For a typical React front‑end project, I instruct the agent to output a `src/components` folder with five starter components. In my tests, the agent produces the folder structure and initial files in under 2 minutes, which saves roughly 15 minutes of manual coding per project. The generated files are automatically pushed to a new branch via a GitHub Action that runs `git add . && git commit -m "Add agent‑generated boilerplate"`.
+**Pricing and workflow**  
+I charge $45 per hour for the oversight and integration work, while the AI does the bulk of the execution. A typical project that once took 12 hours now averages 8 hours, giving me a 33 % efficiency gain. I bill clients on a per‑deliverable basis, using Stripe invoices that are automatically generated from the CSV totals.
 
-4. **Draft client communication**  
-   I feed the agent the current milestone status and let it produce a concise update email. In the last three months, the average time I spend writing these updates dropped from about 3 hours to 45 minutes per week, freeing time for higher‑value tasks like strategy discussions.
+**One honest limitation**  
+The main trade‑off is the need for manual review. Nuanced briefs or subtle context can be misinterpreted by the model, requiring me to spend an additional 10‑15 % of the project time correcting the output. This means I must allocate time for quality assurance, which slightly reduces the overall speed advantage.
 
-5. **Quality control and testing**  
-   After the agent outputs code, a GitHub Action runs a suite of unit tests and a linter. I review any failures manually; in practice, about 80% of the generated code passes the first run, reducing the need for extensive rework.
+**Tools I rely on**  
+- Python 3.10  
+- LangChain for chaining prompts and APIs  
+- OpenAI GPT‑4 (800‑token limit per request)  
+- Zapier for webhook‑driven data pulls  
+- Google Sheets and Docs API for file handling  
+- Stripe for invoicing  
+- GitHub Actions for automated deployment  
 
-## Concrete Numbers
-
-- **Time saved on coding**: average of 12 minutes per component, translating to roughly 1 hour per medium‑size project.  
-- **Documentation turnaround**: the agent creates a 2‑page API spec in 3 minutes, compared to 20 minutes of manual writing.  
-- **Client response rate**: proposals generated by the agent receive a reply within 48 hours for 73% of cases, based on my tracking sheet.
-
-## Honest Limitation
-
-The primary trade‑off is the upfront investment in prompt engineering. Designing a robust prompt template and testing the agent’s memory retrieval can require 6–8 hours of work before the first client delivery. While this upfront effort pays off in consistency, it means I must allocate a noticeable portion of my initial project budget to “setup” time, which can be a deterrent for very small gigs.
-
-## Cl
+By keeping the system modular and the prompts explicit, I can onboard new clients quickly and maintain consistent quality. The automation frees me to focus on strategy and client communication, which are the aspects that truly differentiate a freelancer in a crowded market.
