@@ -1,62 +1,61 @@
 # Developer productivity with AI
 
-# Developer Productivity With AI: A Field Guide That Holds Up
+# Developer Productivity with AI: A Practical Playbook for Shipping Better Code Faster
 
-I stopped treating AI coding tools as magic and started treating them like a fast, occasionally overconfident junior teammate: useful for momentum, dangerous for judgment. The productivity gain is real when the workflow is designed around verification. It is mostly theater when the workflow is “ask the model, paste the diff, hope.”
+I used to think AI coding tools were either a magic wand or a gimmick. After using them across side projects, production services, and messy legacy repositories, my honest take is simpler: AI is a force multiplier for developers who already know how to think, and a confusion amplifier for developers who outsource thinking.
 
-This is the setup I use to make AI useful without outsourcing my engineering brain.
+The useful framing is not “AI replaces programmers.” It is “AI changes where developer time goes.” Less typing. More specification, review, testing, integration, and judgment. That trade can be very good if you set the workflow up deliberately.
 
-## The uncomfortable premise
+## Where AI Actually Helps
 
-AI does not make you productive by writing code for you. It makes you productive by compressing the boring parts: scaffolding, translation, test outlines, doc drafts, regex, migrations, glue code, and the first pass at unfamiliar APIs. The judgment still belongs to you: what to build, what to reject, what to measure, and what to ship.
+The biggest wins are not in heroic greenfield architecture. They are in the boring middle of software work: turning vague intent into a first draft, explaining unfamiliar code, generating tests, and reducing context-switching.
 
-The biggest mistake I see is measuring “lines accepted.” That rewards volume, not value. A 600-line generated diff that passes review and survives staging is worth more than a 60-line snippet that looks clever and hides a subtle bug.
+In my workflow, AI is strongest at five jobs:
 
-## What actually gets faster
+1. **Boilerplate and scaffolding**: CRUD handlers, DTOs, migration skeletons, CLI flags, config parsing, basic React components, Terraform modules.
+2. **Codebase explanation**: “Explain this module, its entry points, data flow, and failure modes.” This saves hours when inheriting a service.
+3. **Test generation**: Unit tests around pure functions, edge cases I forgot, table-driven tests, and characterization tests before refactoring.
+4. **Mechanical refactors**: Rename across files, convert callback style to async/await, migrate an API client, normalize error handling.
+5. **Documentation drafts**: README sections, runbooks, ADRs, changelog entries, onboarding notes.
 
-These are the categories where AI tends to pay off reliably:
+The pattern is consistent: AI performs well when the task is local, the context is available, and success is easy to verify. It performs poorly when the task depends on unstated business intent, hidden production constraints, or taste that only comes from operating the system.
 
-- **Boilerplate and scaffolding:** CRUD endpoints, DTOs, serializers, CLI flags, config files, Docker glue, CI steps.
-- **Test generation:** first-pass unit tests, edge-case enumeration, property-based test ideas, fixture factories.
-- **Codebase orientation:** “Explain this module,” “where is authentication enforced?”, “trace this request from controller to database.”
-- **Migrations:** framework upgrades, API renames, dependency replacements, config schema changes.
-- **Documentation:** README drafts, runbooks, ADRs, changelog summaries, onboarding notes.
-- **Debugging assistance:** hypothesis lists, log interpretation, “what could cause this stack trace?”
-- **Review prep:** “find risky parts of this diff,” “suggest missing tests,” “list assumptions this code makes.”
+## Where It Wastes Time
 
-These are not glamorous. That is the point. AI is excellent at reducing activation energy.
+AI is not a good substitute for deciding what should exist. I avoid handing it open-ended prompts like “build me a scalable platform.” That produces impressive-looking output with weak judgment.
 
-## What does not get magically faster
+I also do not let it own:
 
-AI is weaker where the problem is ambiguous, political, or deeply contextual: architecture under constraints, product trade-offs, performance under real traffic, security boundaries, data modeling for future change, and anything requiring knowledge of why the system became weird.
+- Security-sensitive authorization logic without human review
+- Database migrations with irreversible data changes
+- Concurrency code I cannot test deterministically
+- Performance-critical paths without profiling
+- Compliance, privacy, or legal decisions
+- Architecture choices that depend on team skill and operational maturity
 
-If the task begins with “it depends,” the model will still answer confidently. That confidence is not evidence.
+A useful rule: if the cost of being subtly wrong is high, AI can propose, but it cannot approve.
 
-## A concrete workflow that works
+## The Setup That Matters More Than the Model
 
-Here is the loop I use for AI-assisted implementation.
+People obsess over which assistant is best. The bigger lever is context quality. A mediocre model with excellent context often beats a strong model staring at a blank prompt.
 
-### 1. Write the task in engineering terms, not vibes
+My baseline setup:
 
-Bad prompt:
+- **Repository instructions**: a `CONTRIBUTING.md` or tool-specific rules file describing architecture, naming, testing, logging, error handling, and “do not touch” areas.
+- **A short system brief**: language version, framework, package manager, test command, lint command, style constraints, and forbidden patterns.
+- **Small tasks**: one function, one endpoint, one migration, one test file at a time.
+- **Verification commands ready**: `npm test`, `pytest -q`, `go test ./...`, `cargo test`, `make lint`, or equivalent.
+- **A review checklist**: correctness, security, observability, rollback, tests, and maintainability.
 
-> Build user settings page.
+Example prompt I use constantly:
 
-Better prompt:
+> You are working in a TypeScript service using Fastify, Prisma, and PostgreSQL. Follow the existing error-handling pattern in `src/http/errors.ts`. Implement `POST /v1/invoices/:id/void`. Requirements: only draft invoices can be voided; write an audit event; return 409 for invalid state; add unit tests for success, not-found, forbidden, and invalid-state cases. Do not change unrelated files. Show the diff plan before editing.
 
-> Add a settings page for notification preferences. Stack: React, TypeScript, existing design system in `components/ui`, API client in `lib/api.ts`. Requirements: email digest toggle, product update toggle, save button disabled while pending, optimistic update with rollback on error, accessible labels, tests for save success and failure. Do not invent new dependencies. Follow patterns in `features/profile`.
+That prompt works because it names the stack, the constraints, the edge cases, and the acceptance criteria. Compare it with “add void invoice endpoint,” which invites the tool to invent product rules.
 
-The quality of the output is mostly determined by the quality of constraints.
+## A Repeatable Workflow
 
-### 2. Ask for a plan before code
+This is the loop I recommend:
 
-I want the model to expose its assumptions before it generates a diff. Ask for:
-
-- files it expects to touch
-- data flow
-- edge cases
-- test strategy
-- risks and unknowns
-- questions it cannot answer from the repo
-
-If the plan is wrong,
+1. **Write the acceptance criteria first**. Three to seven bullets. If you cannot state done, the model cannot infer it.
+2. **Ask for a plan, not code**
