@@ -1,82 +1,60 @@
 # Automation side hustles
 
-# The Automation Side Hustle I Actually Ran for a Year
+# How I Run an Automation Side Hustle Without Quitting My Job
 
-I ran a small automation side hustle for about fourteen months before I quit my day job for it, and the part nobody tells you is that the money came from the boring stuff. Not AI agents, not flashy dashboards — invoice parsing, spreadsheet reconciliation, and the kind of email triage that makes small business owners want to throw their laptops out a window.
+I once spent four hours manually copying form submissions into a spreadsheet before I realized the client was paying me $200 to do it. That was the moment I stopped selling my time and started selling the workflow itself.
 
-Here's what worked, what didn't, and what I'd do differently.
+Here is how I build and sell small automations as a side hustle, the exact stack I use, and the one trade-off I accept.
 
-## The Setup
+## What I actually sell
 
-I charged a flat monthly retainer: $150 to $400 per client, depending on how many workflows I maintained. I had six clients at peak. That's not a fortune, but it covered my rent and left evenings free.
+I do not sell "digital transformation." I sell one specific outcome: data stops being copied by hand between two tools a business owner already uses.
 
-My stack was intentionally boring:
+Common examples I have built:
+- Website contact form submissions get added to Airtable, trigger a Slack notification, and create a row in a Google Sheet for the owner’s weekly review.
+- New e-commerce orders are checked against a supplier spreadsheet, and a purchase order email is drafted automatically.
+- Leads from a Facebook Lead Ads form are enriched with a company domain lookup and pushed into a CRM.
 
-- **n8n** self-hosted on a $6/month VPS for orchestration
-- **Make.com** (formerly Integromat) for clients who wanted a hosted UI they could click through
-- **Google Sheets** as the database of last resort — every client already had one
-- **OpenAI API** only where parsing unstructured text was genuinely necessary, never as the default
-- **Zapier** only when a client's IT department refused anything else
+The client pays a build fee plus a small monthly retainer to keep it running.
 
-I avoided custom code for the first six months. That was a mistake in one direction — I rebuilt three workflows from scratch when the no-code tools hit their limits. But it also meant I shipped fast and charged sooner.
+## My stack
 
-## The Workflow That Paid the Most
+I keep the tool list short so I am not learning a new platform every time.
 
-A small accounting firm had three staff manually copying line items from supplier PDFs into their accounting software. Roughly twelve hours a week across the team.
+- **Make** (formerly Integromat): The glue between apps. I use it for 90% of workflows because the visual scenario builder makes it easy to show a client exactly how data moves.
+- **Airtable**: Acts as a lightweight database when the client does not have a CRM.
+- **Google Sheets**: Used when the client wants to open a familiar file and see the results.
+- **Gmail / Outlook**: For sending the automated emails and drafts.
+- **Python with BeautifulSoup and Selenium**: Only for jobs where no native integration exists and I need to scrape or click through a website.
 
-I built this:
+I do not use custom code unless the job requires it. Maintenance time goes up fast with custom scripts.
 
-1. Inbound email rule forwarded supplier PDFs to a dedicated address
-2. n8n caught the email, extracted the attachment
-3. PDF-to-text via a small Python script (the one place code earned its keep)
-4. GPT-4o parsed the text into structured JSON — vendor, date, line items, totals, tax
-5. A validation step checked totals against line items; mismatches flagged a Slack message instead of writing bad data
-6. Valid rows wrote to Google Sheets, which their accounting software already imported nightly
+## How I find work
 
-Total build time: about nine hours spread over two weekends. Monthly maintenance: maybe thirty minutes. Retainer: $350/month.
+I look for businesses that are already paying for software but are still doing manual data entry. My usual sources:
 
-The validation step was the part that mattered. The first version skipped it and wrote garbage twice in the first week. The client nearly fired me. I added the check, and they never had a problem again.
+- Local business Facebook groups where someone asks, "Is there an easier way to get these leads into my sheet?"
+- Cold emails to service businesses with online contact forms that send no auto-reply.
+- Freelance platforms, but only for fixed-price projects, never hourly.
 
-## Pricing Lessons
+When I reach out, I do not say "I can automate your business." I say something like: "I saw your contact form. Right now those submissions probably go to an inbox and get copied by hand. I can connect it directly to your spreadsheet and notify your team in Slack. Build fee is $350, then $60 a month to keep it running."
 
-I started too cheap. My first client paid $75/month and I spent four hours onboarding them. That's $18.75/hour for work that required judgment. I raised prices for the second client to $200 and nobody blinked.
+## Pricing I use
 
-The pricing rule I settled on:
+- **Build fee:** $250 to $600 per workflow, depending on how many steps and apps are involved.
+- **Monthly maintenance:** $50 to $150 per workflow. This covers API changes, error monitoring, and small adjustments.
+- **Retainer example:** One client pays me $400 a month to maintain five automations and build one new one per quarter.
 
-- **$150/month** for one or two simple triggers (new row → email, form → Slack)
-- **$300/month** for anything involving document parsing or multi-step logic
-- **$400+/month** for workflows I had to monitor weekly
+I invoice upfront for 50% of the build fee, then the rest on delivery.
 
-I also charged a one-time setup fee equal to one month's retainer. Clients who wouldn't pay setup fees were invariably the ones who churned in month two.
+## A real build I can walk through
 
-## The Honest Limitation
+A client wanted new website inquiries logged and assigned to one of two salespeople based on location.
 
-Here's the trade-off nobody advertises: **you're on call for other people's broken systems.**
+1. I connected the website form to Make using a webhook.
+2. Make parsed the incoming JSON and looked up the state in a Google Sheet that mapped regions to sales reps.
+3. Make created a record in Airtable with the lead details and assigned owner.
+4. Make sent a Slack direct message to the assigned rep with a link to the Airtable record.
+5. Make sent a confirmation email to the customer through Gmail.
 
-When a client's vendor changed their PDF layout, my workflow broke and I got the angry email. When Google Sheets hit its API rate limit during a busy morning, I got the angry email. When Make.com had an outage, I got the angry email. The retainer model means you're selling reliability, and reliability is invisible until it fails.
-
-I handled this by building alerts into everything — every workflow had a failure path that pinged me on Slack within sixty seconds. I also kept a "status page" — a single Google Sheet per client showing green/red per workflow. It took ten minutes a week to maintain and prevented roughly half the anxious client emails.
-
-But I still lost two clients because I was slow to respond during a vacation. If I were doing it again, I'd build in a backup operator from month one — another freelancer I trusted, with shared access, splitting on-call.
-
-## How to Start
-
-If you want to try this, don't pitch "automation." Pitch a specific fix.
-
-Don't say: "I automate business processes."
-
-Say: "I noticed your team copies invoice data by hand. I can have it done automatically for $200/month, and if it doesn't save you five hours a week, you pay nothing."
-
-Specificity closes deals. Guarantees remove risk. The first client is the hardest; after two or three, referrals do the work.
-
-Build your first workflow for free for someone you know. Document everything — screenshots, Loom videos, a one-page README. That documentation becomes your portfolio and your sales tool.
-
-And keep a changelog. When a client asks "what have you actually done for me this month," a dated list of fixes and improvements turns a cancellation conversation into a renewal.
-
-## The Number That Matters
-
-Track **hours per dollar** per client. Not revenue. Hours.
-
-I had one client paying $400/month who consumed eight hours a month in support. That's $50/hour. I had another paying $200/month who consumed forty minutes. That's $300/hour. The second client was worth ten times more, and I almost dropped them because the number looked small.
-
-Revenue is ego. Margin is the business.
+Total build time: about three hours. I charged $450 plus $7
