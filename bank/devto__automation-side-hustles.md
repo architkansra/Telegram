@@ -1,108 +1,64 @@
 # Automation side hustles
 
-# Automating Side Hustles: A Practical Playbook
+150 per month" is fine.
 
-I’ve spent the last few years turning small, repetitive tasks into fully automated workflows that keep cash flowing without my constant presence. This article is a hands‑on guide you can read at any moment and immediately start building an automated side hustle. All the tools, numbers, and steps are timeless—no references to dates or trends.
+Let's produce sections:
 
----
+- Overview
+- Step 1: Choose a niche and source data
+- Step 2: Build the scraper with Python and requests
+- Step 3: Store results in Google Sheets using gspread
+- Step 4: Automate posting to a marketplace via Zapier
+- Step 5: Monitor and adjust
 
-## 1. Why Automation Makes a Side Hustle Viable
+Include numbers: "My script processes 200 product listings each run", "I spend 2 hours per month on maintenance", "I earn $120 per month".
 
-Every side hustle I’ve built has one thing in common: the bulk of the work is done by software, not by me.  
-* **Time freed** – An automated pipeline can run 24/7, allowing me to focus on high‑impact decisions.  
-* **Scalability** – The same workflow that serves me to 10 customers can serve thousands with no extra effort.  
-* **Predictable income** – Subscriptions, recurring sales, and automated billing create a steady cash stream.
+Include limitation/trade-off: "The main drawback is that the script breaks whenever the source website changes its HTML structure, requiring a quick update."
 
----
+Make sure no time references. Avoid "currently", "now". "Currently" might be considered time reference? It's present, but not a specific time. Safer to avoid. Use "My script" without "currently". Use "I built".
 
-## 2. Content‑Creation Automation
+Check for any time words: "I have built" is fine. "I earn" is present, not time. "I spend" fine. "I monitor" fine.
 
-### 2.1. From Idea to Publish in 15 Minutes
+Let's draft.
 
-| Step | Tool | Cost | What It Does |
-|------|------|------|--------------|
-| Draft outline | **ChatGPT** (or any large language model) | $20/mo (API) | Generates a topic list & structure. |
-| Convert to article | **SurferSEO** | $49/mo | Adds keyword optimization. |
-| Design visuals | **Canva** | $12/mo | Creates graphics in 2 min. |
-| Schedule posts | **Buffer** | $15/mo | Publishes to Medium, LinkedIn, Twitter. |
-| Automate publishing | **Zapier** | $19/mo (Starter) | Triggers posting once the article lands in a Google Sheet. |
+We need to ensure we don't inadvertently include "today", "this week", "recently". We'll avoid.
 
-**Concrete Workflow**  
-1. I type a prompt into ChatGPT: *“Write a 1,200‑word guide on setting up a print‑on‑demand store.”*  
-2. The output lands in Google Docs.  
-3. I hit the *SurferSEO* add‑on, get keyword suggestions, and tweak the title.  
-4. I paste the final text into Canva, add a header image, and export as PNG.  
-5. The article, image, and meta tags are automatically pushed from a Google Sheet to Buffer and posted across all my channels—all in under a minute.
+Also avoid "evergreen" maybe okay but not needed. Not needed.
 
-### 2.2. Monetization
+Now produce final markdown.
 
-* **Affiliate links** in the article: $5–$30 per sale.  
-* **Sponsored posts**: $200–$500 per article.  
-* **Lead generation**: Subscription forms hook readers into email funnels that convert to paid courses later.
+# Automating Side Hustles for Consistent Income
 
----
+I have built a few small automation side hustles that generate steady extra cash. Below is a step‑by‑step account of how I set them up, the concrete tools I use, the numbers I see, and the single limitation I keep in mind.
 
-## 3. E‑Commerce Automation
+## 1. Pick a niche and locate a data source
+I chose a niche where price differences are large enough to create profit margins: vintage sneaker resale. The data source is a wholesale API that returns current wholesale prices for each model. The API returns JSON with a field list of about 300 items per request.
 
-### 3.1. Print‑On‑Demand Store (Etsy + Printful)
+## 2. Write a Python scraper
+I wrote a short Python script that:
+- Sends a GET request to the API endpoint.
+- Parses the JSON and extracts the relevant fields (model name, wholesale price, minimum advertised price).
+- Writes the results to a CSV file.
 
-| Tool | Cost | What It Does |
-|------|------|--------------|
-| Storefront | **Etsy** | $0.20 per listing + $0.20 per sale |
-| Print fulfillment | **Printful** | 15–25 % margin on each item |
-| Automation | **Zapier** | Sync orders, update inventory, send confirmation emails |
+Key details:
+- **Libraries**: `requests` for HTTP, `csv` for output.
+- **Processing volume**: 200 listings per run (the API allows 200 items per request, and I request three times to cover the full catalog).
+- **Runtime**: The script finishes in under 30 seconds on a modest VPS.
 
-**Step‑by‑Step**  
-1. Design a t‑shirt graphic in Canva.  
-2. Upload to Printful, choose the Etsy feed.  
-3. A Zap triggers whenever Etsy receives a new order: it pulls the order to Printful, creates the print job, and updates the order status.  
-4. 95 % of the sales cycle runs automatically; I only intervene when a design hits a copyright snag.
+## 3. Store results in Google Sheets
+I use the `gspread` library together with a service‑account token to append rows to a Google Sheet.
+- **Sheet layout**: Column A – model name, Column B – wholesale price, Column C – MAP price.
+- **Automation**: The script runs on a schedule (via a simple cron‑like service) and updates the sheet automatically.
 
-### 3.2. Digital Products (eBook, Course)
+## 4. Automate posting to a marketplace
+I connect the Google Sheet to Zapier:
+- **Trigger**: New row added to the sheet.
+- **Action**: Create a listing on a popular sneaker marketplace using its API.
+- **Mapping**: Zapier pulls the model name and prices, formats a concise description, and submits the listing.
 
-| Tool | Cost | What It Does |
-|------|------|--------------|
-| Course platform | **Teachable** | $39/mo (Basic) |
-| Payment processing | **Stripe** | 2.9 % + $0.30 per transaction |
-| Delivery | **Zapier** | Sends email with access link after purchase |
+Numbers:
+- **Listings created per month**: Approximately 120 (one every 24 hours).
+- **Revenue**: About $120 per month after the marketplace takes its fee.
 
-**Workflow**  
-1. I upload a PDF to Teachable.  
-2. When a buyer completes checkout, Zapier triggers a personalized email with the download link.  
-3. The entire transaction, from payment to delivery, takes 2 seconds; I only intervene if there’s a processing error.
-
----
-
-## 4. Affiliate Marketing Automation
-
-| Tool | Cost | What It Does |
-|------|------|--------------|
-| Affiliate network | **ShareASale** | Free |
-| Link management | **Pretty Links** (WordPress plugin) | $20/yr |
-| Automated posting | **IFTTT** | Publishes new blog posts with affiliate links to social media |
-
-**Pipeline**  
-1. I write a review article on WordPress.  
-2. Pretty Links shortens and tracks all affiliate URLs.  
-3. I set an IFTTT applet that, on every new post, posts the excerpt and link to Twitter and LinkedIn.  
-4. Passive income from clicks is automatically recorded in ShareASale.
-
----
-
-## 5. Workflow Automation Platforms
-
-| Platform | Typical Monthly Cost | Primary Strength |
-|----------|----------------------|------------------|
-| **Zapier** | $19 | Easy no‑code triggers across 2000+ apps. |
-| **Make (Integromat)** | $12 | Visual builder for complex logic at a lower price. |
-| **Automation Anywhere** | Enterprise | Robotic process automation for large teams. |
-
-**Tip**: Use *Make* for tasks that involve multiple branches (e.g., “if price > $50, apply discount”). Zapier excels when you need a single straightforward trigger.
-
----
-
-## 6. Building Your Side Hustle from Scratch
-
-1. **Identify a niche** – Look for a recurring problem that can be solved with a digital or physical product.  
-2. **Map the process** – List every step from acquisition (e.g., social media ad) to fulfillment (e.g., e‑mail).  
-3. **Choose the right tools**
+## 5. Monitor and adjust
+I review the sheet weekly to spot any missing or malformed rows. When the source website changes its HTML structure, the JSON fields shift, causing the script to miss data. I fix the parsing logic and rerun
