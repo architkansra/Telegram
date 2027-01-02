@@ -98,11 +98,11 @@
   "last_commit": "1d98814a2865af7a8dd8bc6a80c2703077c0c782",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u0c2a\u0c4d\u0c30\u0c27\u0c3e\u0c28 \u0c2e\u0c02\u0c24\u0c4d\u0c30\u0c3f \u0c15\u0c3f\u0c38\u0c3e\u0c28\u0c4d \u0c38\u0c2e\u0c4d\u0c2e\u0c3e\u0c28\u0c4d \u0c28\u0c3f\u0c27\u0c3f",
-    "until": 0,
-    "started_by": "wordpress",
+    "topic": "Stale Feature Flags: Seven Tills Took 10% Off. One Took It Personally [discuss]",
+    "until": 1798875818.7822654,
+    "started_by": "devto",
     "used_by": [
-      "wordpress"
+      "devto"
     ]
   },
   "topic_blocklist": {
