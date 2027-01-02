@@ -1,0 +1,75 @@
+namespace telegram_core
+
+pub fn queue_bounded(items: Vec<str>, value: str, limit: u64, unique: bool) -> Vec<str> {
+    let output = items.clone()
+    if unique && output.contains(value) {
+        return output
+    }
+    output.push(value.clone())
+    if limit == 0 || output.len() <= limit {
+        return output
+    }
+    let drop_count = output.len() - limit
+    let trimmed: Vec<str> = []
+    for i in drop_count..output.len() {
+        trimmed.push(output[i].clone())
+    }
+    trimmed
+}
+
+pub fn queue_resend(items: Vec<str>, value: str) -> Vec<str> {
+    queue_bounded(items, value, 20, true)
+}
+
+pub fn queue_repost(items: Vec<str>, value: str) -> Vec<str> {
+    queue_bounded(items, value, 10, true)
+}
+
+pub struct StateQueueConsumption {
+    items: Vec<str>,
+    consumed: bool,
+}
+
+pub fn consume_string(items: Vec<str>, value: str) -> StateQueueConsumption {
+    let output = items.clone()
+    for i in 0..output.len() {
+        if output[i] == value {
+            let remaining: Vec<str> = []
+            for j in 0..output.len() {
+                if j != i {
+                    remaining.push(output[j].clone())
+                }
+            }
+            return StateQueueConsumption { items: remaining, consumed: true }
+        }
+    }
+    StateQueueConsumption { items: output, consumed: false }
+}
+
+pub fn consume_repost(items: Vec<str>, value: str) -> StateQueueConsumption {
+    consume_string(items, value)
+}
+
+test "bounded queues preserve uniqueness and trim oldest entries" {
+    assert queue_bounded(["a", "b"], "a", 2, true) == ["a", "b"]
+    assert queue_bounded(["a", "b"], "c", 2, true) == ["b", "c"]
+    assert queue_bounded(["a"], "a", 2, false) == ["a", "a"]
+    assert queue_bounded(["a"], "b", 0, true) == ["a", "b"]
+    let many: Vec<str> = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    let repost = queue_repost(many, "11")
+    assert repost.len() == 10u64
+    assert repost[0] == "2"
+    assert repost[9] == "11"
+}
+
+test "repost consumption removes only the first matching entry" {
+    let first = consume_repost(["a", "b", "a"], "a")
+    assert first.consumed
+    assert first.items == ["b", "a"]
+    let second = consume_repost(first.items, "a")
+    assert second.consumed
+    assert second.items == ["b"]
+    let missing = consume_repost(second.items, "missing")
+    assert !missing.consumed
+    assert missing.items == ["b"]
+}

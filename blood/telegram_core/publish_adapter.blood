@@ -1,0 +1,93 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum PublishMode { Draft, Live }
+
+@derive(Copy, std.Eq, std.Show)
+pub enum PublishDecision { Draft, Allow, Denied }
+
+pub struct PublishRequest {
+    mode: PublishMode,
+    content: str,
+    target_url: str,
+    requires_approval: bool,
+    owner_approved: bool,
+}
+
+pub fn safe_publish_url(url: str) -> bool {
+    url.starts_with("https://")
+        && url.len() > 8
+        && url == url.trim()
+        && !url.contains("@")
+        && !url.contains(" ")
+        && !url.contains("\t")
+        && !url.contains("\n")
+        && !url.contains("\r")
+}
+
+pub fn publish_decision(request: PublishRequest) -> PublishDecision {
+    if request.content.trim().is_empty() {
+        return .Denied
+    }
+    if !request.target_url.is_empty() && !safe_publish_url(request.target_url) {
+        return .Denied
+    }
+    if request.mode == .Draft {
+        .Draft
+    } else if request.requires_approval && !request.owner_approved {
+        .Denied
+    } else {
+        .Allow
+    }
+}
+
+test "publishing guard preserves drafts and approval gates" {
+    assert publish_decision(PublishRequest {
+        mode: .Draft,
+        content: "dummy draft",
+        target_url: "",
+        requires_approval: true,
+        owner_approved: false,
+    }) == .Draft
+    assert publish_decision(PublishRequest {
+        mode: .Live,
+        content: "dummy post",
+        target_url: "",
+        requires_approval: true,
+        owner_approved: false,
+    }) == .Denied
+    assert publish_decision(PublishRequest {
+        mode: .Live,
+        content: "dummy post",
+        target_url: "",
+        requires_approval: true,
+        owner_approved: true,
+    }) == .Allow
+    assert publish_decision(PublishRequest {
+        mode: .Live,
+        content: "dummy automatic report",
+        target_url: "",
+        requires_approval: false,
+        owner_approved: false,
+    }) == .Allow
+}
+
+test "publishing guard rejects empty content and unsafe URLs" {
+    assert publish_decision(PublishRequest {
+        mode: .Live,
+        content: "",
+        target_url: "",
+        requires_approval: false,
+        owner_approved: false,
+    }) == .Denied
+    assert safe_publish_url("https://example.com/post")
+    assert !safe_publish_url("http://example.com/post")
+    assert !safe_publish_url("https://user:pass@example.com/post")
+    assert publish_decision(PublishRequest {
+        mode: .Live,
+        content: "dummy post",
+        target_url: "http://example.com/post",
+        requires_approval: false,
+        owner_approved: false,
+    }) == .Denied
+}

@@ -1,0 +1,49 @@
+namespace telegram_core
+
+pub struct RadarDraft {
+    topic: str,
+    ts: Option<f64>,
+}
+
+pub fn radar_draft_topics(entries: Vec<RadarDraft>, limit: u64, now: f64, max_age: Option<f64>) -> Vec<str> {
+    let out = Vec.new()
+    for i in 0..entries.len() {
+        let index = entries.len() - 1 - i
+        let entry = entries[index].clone()
+        if max_age is .Some(maximum) {
+            let .Some(ts) = entry.ts else { continue }
+            if now - ts > maximum {
+                break
+            }
+        }
+        let topic = entry.topic.trim()
+        if !topic.is_empty() && !out.contains(topic.clone()) {
+            out.push(topic.clone())
+        }
+        if out.len() >= limit {
+            break
+        }
+    }
+    out
+}
+
+test "radar draft topics reverse dedupe and honor limits" {
+    let entries: Vec<RadarDraft> = [
+        RadarDraft { topic: "A", ts: .Some(100.0) },
+        RadarDraft { topic: "B", ts: .Some(200.0) },
+        RadarDraft { topic: "A", ts: .Some(300.0) },
+        RadarDraft { topic: "C", ts: .Some(400.0) },
+    ]
+    assert radar_draft_topics(entries, 2, 1000.0, .None) == ["C", "A"]
+    assert radar_draft_topics(entries, 5, 1000.0, .None) == ["C", "A", "B"]
+}
+
+test "radar age cutoff stops at old rows and skips invalid timestamps" {
+    let entries: Vec<RadarDraft> = [
+        RadarDraft { topic: "old", ts: .Some(100.0) },
+        RadarDraft { topic: "new", ts: .Some(900.0) },
+        RadarDraft { topic: "invalid", ts: .None },
+    ]
+    assert radar_draft_topics(entries, 5, 1000.0, .Some(500.0)) == ["new"]
+    assert radar_draft_topics([RadarDraft { topic: "old", ts: .Some(100.0) }], 5, 1000.0, .Some(500.0)).len() == 0u64
+}

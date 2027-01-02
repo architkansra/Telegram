@@ -1,0 +1,88 @@
+namespace telegram_core
+
+pub enum SettingsValue { Text(str), Number(f64), Bool(bool) }
+
+pub struct SettingsEntry {
+    job: str,
+    key: str,
+    value: SettingsValue,
+}
+
+pub fn settings_get(entries: Vec<SettingsEntry>, job: str, key: str) -> Option<SettingsValue> {
+    for entry in entries {
+        if entry.job == job && entry.key == key {
+            return .Some(entry.value.clone())
+        }
+    }
+    .None
+}
+
+pub fn settings_set(mut entries: Vec<SettingsEntry>, job: str, key: str, value: SettingsValue) {
+    for i in 0..entries.len() {
+        if entries[i].job == job && entries[i].key == key {
+            entries[i].value = value.clone()
+            return
+        }
+    }
+    entries.push(SettingsEntry { job: job.clone(), key: key.clone(), value: value.clone() })
+}
+
+pub fn settings_number_or(entries: Vec<SettingsEntry>, job: str, key: str, fallback: f64) -> f64 {
+    if settings_get(entries, job, key) is .Some(value) {
+        if value is .Number(number) {
+            number
+        } else {
+            fallback
+        }
+    } else {
+        fallback
+    }
+}
+
+pub fn settings_text_or(entries: Vec<SettingsEntry>, job: str, key: str, fallback: str) -> str {
+    if settings_get(entries, job, key) is .Some(value) {
+        if value is .Text(text) {
+            text
+        } else {
+            fallback
+        }
+    } else {
+        fallback
+    }
+}
+
+pub fn settings_bool_or(entries: Vec<SettingsEntry>, job: str, key: str, fallback: bool) -> bool {
+    if settings_get(entries, job, key) is .Some(value) {
+        if value is .Bool(boolean) {
+            boolean
+        } else {
+            fallback
+        }
+    } else {
+        fallback
+    }
+}
+
+test "settings overrides update existing keys without duplicates" {
+    let entries = Vec.new()
+    settings_set(mut entries, "clips", "interval_seconds", .Number(3600.0))
+    settings_set(mut entries, "clips", "brand", .Text("Test"))
+    settings_set(mut entries, "clips", "enabled", .Bool(true))
+    assert entries.len() == 3u64
+    settings_set(mut entries, "clips", "interval_seconds", .Number(5400.0))
+    assert entries.len() == 3u64
+    assert settings_number_or(entries, "clips", "interval_seconds", 0.0) == 5400.0
+    assert settings_text_or(entries, "clips", "brand", "") == "Test"
+    assert settings_bool_or(entries, "clips", "enabled", false)
+}
+
+test "settings typed fallbacks handle missing and wrong values" {
+    let entries = Vec.new()
+    settings_set(mut entries, "clips", "interval_seconds", .Text("bad"))
+    settings_set(mut entries, "clips", "count", .Number(1.0))
+    assert settings_number_or(entries, "clips", "interval_seconds", 60.0) == 60.0
+    assert settings_number_or(entries, "missing", "interval_seconds", 42.0) == 42.0
+    assert settings_text_or(entries, "clips", "count", "fallback") == "fallback"
+    assert !settings_bool_or(entries, "clips", "interval_seconds", false)
+    assert settings_get(entries, "clips", "missing") is .None
+}

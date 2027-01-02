@@ -1,0 +1,115 @@
+namespace telegram_core
+
+pub fn final_text_safe(raw: str) -> str {
+    std.text.join(raw.split_whitespace(), " ")
+}
+
+pub fn live_text_excerpt(text: str) -> str {
+    if text.len() > 2200 {
+        text[..std.text.floor_char_boundary(text, 2200)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn live_text_ready(text: str) -> bool {
+    live_text_excerpt(text).len() >= 80
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum LiveDeletePlatform { Unsupported, Telegram, Bluesky }
+
+pub fn live_delete_platform(url: str) -> LiveDeletePlatform {
+    if url.contains("t.me/") {
+        .Telegram
+    } else if url.contains("bsky.app/") {
+        .Bluesky
+    } else {
+        .Unsupported
+    }
+}
+
+pub fn live_flag_escalates(flag_count: u64) -> bool {
+    flag_count >= 2
+}
+
+pub fn live_repeat_delete_allowed(url: str, flag_count: u64) -> bool {
+    live_flag_escalates(flag_count) && live_delete_platform(url) != .Unsupported
+}
+
+pub fn live_suppression_days(flag_count: u64) -> u64 {
+    if flag_count >= 4 {
+        30
+    } else {
+        1
+    }
+}
+
+pub fn live_suppress_until(now: f64, flag_count: u64) -> f64 {
+    now + live_suppression_days(flag_count).to_f64() * 86400.0
+}
+
+pub fn live_pick_works(works: Vec<str>, cursor: u64) -> Vec<str> {
+    if works.len() == 0 {
+        return []
+    }
+    let start = cursor % works.len()
+    let count = std.num.min(6, works.len())
+    let picked = Vec.new()
+    for i in 0..count {
+        picked.push(works[(start + i) % works.len()].clone())
+    }
+    picked
+}
+
+pub fn live_next_cursor(works: Vec<str>, cursor: u64) -> u64 {
+    if works.len() == 0 {
+        0
+    } else {
+        (cursor % works.len()) + live_pick_works(works, cursor).len()
+    }
+}
+
+test "live manager normalizes text and enforces excerpt readiness" {
+    assert final_text_safe("  hello \n world\t") == "hello world"
+    assert !live_text_ready("short")
+    let long_text = ""
+    for i in 0..2300 {
+        long_text.push("x")
+    }
+    assert live_text_excerpt(long_text).len() == 2200u64
+    assert live_text_ready(long_text)
+}
+
+test "live manager repeat delete requires escalation and a supported platform" {
+    assert live_delete_platform("https://t.me/channel/123") == .Telegram
+    assert live_delete_platform("https://bsky.app/profile/a/post/b") == .Bluesky
+    assert live_delete_platform("https://example.com/post") == .Unsupported
+    assert live_repeat_delete_allowed("https://t.me/channel/123", 2)
+    assert live_repeat_delete_allowed("https://bsky.app/profile/a/post/b", 4)
+    assert !live_repeat_delete_allowed("https://t.me/channel/123", 1)
+    assert !live_repeat_delete_allowed("https://example.com/post", 4)
+}
+
+test "live manager suppression lasts one day or thirty days" {
+    assert live_suppression_days(0) == 1u64
+    assert live_suppression_days(3) == 1u64
+    assert live_suppression_days(4) == 30u64
+    assert live_suppress_until(1000.0, 1) == 1000.0 + 86400.0
+    assert live_suppress_until(1000.0, 4) == 1000.0 + 30.0 * 86400.0
+}
+
+test "live manager work rotation is bounded and cursor safe" {
+    let works: Vec<str> = ["a", "b", "c", "d"]
+    assert live_pick_works(works, 1) == ["b", "c", "d", "a"]
+    assert live_next_cursor(works, 1) == 5u64
+    assert live_pick_works(works, 6) == ["c", "d", "a", "b"]
+    assert live_next_cursor(works, 6) == 6u64
+    assert live_pick_works([], 4).len() == 0u64
+    assert live_next_cursor([], 4) == 0u64
+    let many = Vec.new()
+    for i in 0..8 {
+        many.push("work${i}")
+    }
+    assert live_pick_works(many, 0).len() == 6u64
+}

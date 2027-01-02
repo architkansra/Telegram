@@ -1,0 +1,144 @@
+namespace telegram_core
+
+pub fn normalize_route_lane(raw: str) -> str {
+    std.text.ascii_lower_str(raw.trim())
+}
+
+pub fn route_lane_valid(raw: str) -> bool {
+    let lane = normalize_route_lane(raw)
+    lane == "clips"
+        || lane == "posts"
+        || lane == "fails"
+        || lane == "errors"
+        || lane == "manual"
+        || lane == "suggestions"
+        || lane == "money"
+        || lane == "status"
+}
+
+pub fn route_lanes() -> Vec<str> {
+    ["clips", "posts", "fails", "errors", "manual", "suggestions", "money", "status"]
+}
+
+pub struct RouteBinding {
+    chat_id: i64,
+    title: str,
+    ts: str,
+}
+
+pub struct RouteTable {
+    bindings: Map<str, RouteBinding>,
+}
+
+pub fn RouteTable.new() -> RouteTable {
+    RouteTable { bindings: Map.new() }
+}
+
+pub fn set_route(mut table: RouteTable, raw_lane: str, chat_id: i64, title: str, ts: str) -> bool {
+    let lane = normalize_route_lane(raw_lane)
+    if !route_lane_valid(lane) {
+        return false
+    }
+    table.bindings.insert(lane, RouteBinding { chat_id, title: title.clone(), ts: ts.clone() })
+    true
+}
+
+pub fn clear_route(mut table: RouteTable, raw_lane: str) -> bool {
+    let lane = normalize_route_lane(raw_lane)
+    if !route_lane_valid(lane) {
+        return false
+    }
+    table.bindings.remove(lane).is_some()
+}
+
+pub fn get_route(table: RouteTable, raw_lane: str) -> Option<i64> {
+    let lane = normalize_route_lane(raw_lane)
+    if !route_lane_valid(lane) {
+        return .None
+    }
+    if table.bindings.lookup(lane) is .Some(binding) {
+        if binding.chat_id != 0 {
+            .Some(binding.chat_id)
+        } else {
+            .None
+        }
+    } else {
+        .None
+    }
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum RouteSendStatus { Drop, SkipMissingToken, Send }
+
+@derive(Copy)
+pub struct RouteSendDecision {
+    status: RouteSendStatus,
+    chat_id: i64,
+}
+
+pub fn route_send_decision(
+    table: RouteTable,
+    raw_lane: str,
+    fallback_chat: i64,
+    token_present: bool,
+) -> RouteSendDecision {
+    if !route_lane_valid(raw_lane) {
+        return RouteSendDecision { status: .Drop, chat_id: 0 }
+    }
+    let routed = get_route(table, raw_lane)
+    let chat_id = if routed is .Some(id) {
+        id
+    } else {
+        fallback_chat
+    }
+    if chat_id == 0 {
+        RouteSendDecision { status: .Drop, chat_id: 0 }
+    } else if !token_present {
+        RouteSendDecision { status: .SkipMissingToken, chat_id }
+    } else {
+        RouteSendDecision { status: .Send, chat_id }
+    }
+}
+
+test "route lanes are normalized and restricted" {
+    assert route_lane_valid("  POSTS ")
+    assert route_lane_valid("clips")
+    assert route_lane_valid("suggestions")
+    assert !route_lane_valid("unknown")
+    assert !route_lane_valid("")
+    assert route_lanes().len() == 8u64
+}
+
+test "route bindings can be set read and cleared" {
+    let table = RouteTable.new()
+    assert set_route(mut table, " Posts ", -100123, "News", "2026-12-30T00:00:00Z")
+    assert get_route(table, "posts") == .Some(-100123)
+    if table.bindings.lookup("posts") is .Some(binding) {
+        assert binding.title == "News"
+        assert binding.ts == "2026-12-30T00:00:00Z"
+    }
+    assert !set_route(mut table, "invalid", 1, "", "")
+    assert clear_route(mut table, "POSTS")
+    assert get_route(table, "posts") == .None
+    assert !clear_route(mut table, "posts")
+    assert !clear_route(mut table, "invalid")
+}
+
+test "route send decisions use fallback and fail closed" {
+    let table = RouteTable.new()
+    let fallback = route_send_decision(table, "manual", 42, true)
+    assert fallback.status == .Send
+    assert fallback.chat_id == 42
+    let missing_token = route_send_decision(table, "manual", 42, false)
+    assert missing_token.status == .SkipMissingToken
+    assert missing_token.chat_id == 42
+    let dropped = route_send_decision(table, "manual", 0, true)
+    assert dropped.status == .Drop
+    assert dropped.chat_id == 0
+    let invalid = route_send_decision(table, "invalid", 42, true)
+    assert invalid.status == .Drop
+    assert set_route(mut table, "posts", -100123, "", "")
+    let routed = route_send_decision(table, "posts", 42, true)
+    assert routed.status == .Send
+    assert routed.chat_id == -100123
+}

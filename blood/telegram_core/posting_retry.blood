@@ -1,0 +1,104 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum PostingRetryAction { Idle, Wait, DropUnapproved, DropInvalid, Posted, DropMaxRetries, Retry }
+
+@derive(Copy)
+pub struct PostingRetryInput {
+    pending: bool,
+    approved: bool,
+    due_valid: bool,
+    due: bool,
+    gap_elapsed: bool,
+    posted: bool,
+    retries: u64,
+    retry_max: u64,
+}
+
+@derive(Copy)
+pub struct PostingRetryDecision {
+    action: PostingRetryAction,
+    pending: bool,
+    retries: u64,
+}
+
+pub fn posting_retry_decision(input: PostingRetryInput) -> PostingRetryDecision {
+    if !input.pending {
+        PostingRetryDecision { action: .Idle, pending: false, retries: input.retries }
+    } else if !input.approved {
+        PostingRetryDecision { action: .DropUnapproved, pending: false, retries: input.retries }
+    } else if !input.due_valid {
+        PostingRetryDecision { action: .DropInvalid, pending: false, retries: input.retries }
+    } else if !input.due || !input.gap_elapsed {
+        PostingRetryDecision { action: .Wait, pending: true, retries: input.retries }
+    } else if input.posted {
+        PostingRetryDecision { action: .Posted, pending: false, retries: input.retries }
+    } else if input.retries + 1 >= input.retry_max {
+        PostingRetryDecision { action: .DropMaxRetries, pending: false, retries: input.retries }
+    } else {
+        PostingRetryDecision { action: .Retry, pending: true, retries: input.retries + 1 }
+    }
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum PostingRemakeAction { Idle, Wait, Retry, Success, DropFailed }
+
+@derive(Copy)
+pub struct PostingRemakeInput {
+    queued: bool,
+    not_before_reached: bool,
+    made: bool,
+    attempts: u64,
+}
+
+@derive(Copy)
+pub struct PostingRemakeDecision {
+    action: PostingRemakeAction,
+    queued: bool,
+    attempts: u64,
+}
+
+pub fn posting_remake_decision(input: PostingRemakeInput) -> PostingRemakeDecision {
+    if !input.queued {
+        PostingRemakeDecision { action: .Idle, queued: false, attempts: input.attempts }
+    } else if !input.not_before_reached {
+        PostingRemakeDecision { action: .Wait, queued: true, attempts: input.attempts }
+    } else {
+        let attempts = input.attempts + 1
+        if input.made {
+            PostingRemakeDecision { action: .Success, queued: false, attempts }
+        } else if attempts >= 3 {
+            PostingRemakeDecision { action: .DropFailed, queued: false, attempts }
+        } else {
+            PostingRemakeDecision { action: .Retry, queued: true, attempts }
+        }
+    }
+}
+
+test "retry decisions wait drop invalid entries and stop at retry limits" {
+    let base = PostingRetryInput { pending: true, approved: true, due_valid: true, due: true, gap_elapsed: true, posted: false, retries: 0, retry_max: 3 }
+    let waiting = posting_retry_decision(PostingRetryInput { due: false, ..base })
+    assert waiting.action == .Wait && waiting.pending
+    let retry = posting_retry_decision(base)
+    assert retry.action == .Retry && retry.pending && retry.retries == 1u64
+    let unapproved = posting_retry_decision(PostingRetryInput { approved: false, ..base })
+    assert unapproved.action == .DropUnapproved && !unapproved.pending
+    let invalid = posting_retry_decision(PostingRetryInput { due_valid: false, ..base })
+    assert invalid.action == .DropInvalid && !invalid.pending
+    let posted = posting_retry_decision(PostingRetryInput { posted: true, ..base })
+    assert posted.action == .Posted && !posted.pending
+    let exhausted = posting_retry_decision(PostingRetryInput { retries: 2, ..base })
+    assert exhausted.action == .DropMaxRetries && !exhausted.pending
+}
+
+test "remake decisions consume success and drop after three failed attempts" {
+    let waiting = posting_remake_decision(PostingRemakeInput { queued: true, not_before_reached: false, made: false, attempts: 0 })
+    assert waiting.action == .Wait && waiting.queued
+    let retry = posting_remake_decision(PostingRemakeInput { queued: true, not_before_reached: true, made: false, attempts: 0 })
+    assert retry.action == .Retry && retry.queued && retry.attempts == 1u64
+    let success = posting_remake_decision(PostingRemakeInput { queued: true, not_before_reached: true, made: true, attempts: 1 })
+    assert success.action == .Success && !success.queued
+    let failed = posting_remake_decision(PostingRemakeInput { queued: true, not_before_reached: true, made: false, attempts: 2 })
+    assert failed.action == .DropFailed && !failed.queued && failed.attempts == 3u64
+    assert posting_remake_decision(PostingRemakeInput { queued: false, not_before_reached: true, made: false, attempts: 0 }).action == .Idle
+}

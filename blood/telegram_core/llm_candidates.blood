@@ -1,0 +1,178 @@
+namespace telegram_core
+
+pub struct LlmCandidate {
+    name: str,
+    text: str,
+}
+
+fn llm_candidate_clean(text: str) -> str {
+    std.text.replace(std.text.replace(text, "```markdown", ""), "```", "").trim().clone()
+}
+
+fn llm_candidate_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn llm_rewrite_candidates(voters: Vec<str>, responses: Vec<LlmCandidate>) -> Vec<LlmCandidate> {
+    let out = Vec.new()
+    for i in 0..voters.len() {
+        let voter = voters[i].clone()
+        for j in 0..responses.len() {
+            let response = responses[j].clone()
+            if response.name == voter {
+                let text = llm_candidate_clean(response.text)
+                if text.len() >= 200 {
+                    out.push(LlmCandidate { name: voter.clone(), text })
+                }
+                break
+            }
+        }
+    }
+    out
+}
+
+pub fn llm_candidate_menu(candidates: Vec<LlmCandidate>) -> str {
+    let lines = Vec.new()
+    for i in 0..candidates.len() {
+        let candidate = candidates[i].clone()
+        lines.push("CANDIDATE ${i + 1} (by ${candidate.name}):\n${llm_candidate_truncate(candidate.text, 1200)}")
+    }
+    std.text.join(lines, "\n\n")
+}
+
+pub fn llm_election_winner(candidates: Vec<LlmCandidate>, votes: Vec<u64>) -> Option<LlmCandidate> {
+    if candidates.len() == 0 {
+        return .None
+    }
+    let best_index = 0u64
+    let best_count = 0u64
+    for i in 0..candidates.len() {
+        let count = 0u64
+        for j in 0..votes.len() {
+            if votes[j] == i + 1 {
+                count = count + 1
+            }
+        }
+        if count > best_count {
+            best_index = i
+            best_count = count
+        }
+    }
+    if best_count == 0 {
+        .Some(candidates[0].clone())
+    } else {
+        .Some(candidates[best_index].clone())
+    }
+}
+
+fn llm_vote_json(text: str) -> Option<str> {
+    let start = text.find("{") ?? text.len()
+    let end = text.rfind("}") ?? 0
+    if start >= end || end >= text.len() {
+        return .None
+    }
+    let candidate = text[start..end + 1].clone()
+    if candidate.contains("\"pick\"") {
+        .Some(candidate)
+    } else {
+        .None
+    }
+}
+
+fn llm_json_pick(candidate: str, candidate_count: u64) -> Option<u64> {
+    let parsed = try {
+        std.json.Value.parse(candidate)?
+    } catch { std.json.Bad { .. } => return .None }
+    let .Some(pick_view) = parsed.get_view("pick") else { return .None }
+    let pick = pick_view.to_owned()
+    let number = pick.as_f64() ?? return .None
+    if number >= 1.0 && number <= candidate_count.to_f64() && number.floor() == number {
+        return .Some(number.to_i64().to_u64())
+    }
+    .None
+}
+
+fn llm_digit_pick(text: str, candidate_count: u64) -> Option<u64> {
+    let value = 0u64
+    let seen = false
+    for i in 0..text.len() {
+        let byte = text.byte(i)
+        if byte >= '0' && byte <= '9' {
+            if !seen {
+                seen = true
+                value = 0
+            }
+            if value > 1000000 {
+                return .None
+            }
+            value = value * 10 + (byte - '0').to_u64()
+        } else if seen {
+            break
+        }
+    }
+    if seen && value >= 1 && value <= candidate_count {
+        .Some(value)
+    } else {
+        .None
+    }
+}
+
+pub fn llm_pick_vote(text: str, candidate_count: u64) -> Option<u64> {
+    if llm_vote_json(text) is .Some(candidate) {
+        llm_json_pick(candidate, candidate_count)
+    } else {
+        llm_digit_pick(text, candidate_count)
+    }
+}
+
+test "rewrite candidates follow voters clean fences and enforce minimum length" {
+    let long = std.text.repeat("a", 220)
+    let short = "too short"
+    let candidates = llm_rewrite_candidates(
+        ["second", "first"],
+        [
+            LlmCandidate { name: "first", text: "```markdown\n${short}\n```" },
+            LlmCandidate { name: "second", text: "```markdown\n${long}\n```" },
+        ],
+    )
+    assert candidates.len() == 1u64
+    assert candidates[0].name == "second"
+    assert candidates[0].text == long
+}
+
+test "candidate menu truncates entries and election falls back without valid votes" {
+    let candidates: Vec<LlmCandidate> = [
+        LlmCandidate { name: "a", text: std.text.repeat("x", 1300) },
+        LlmCandidate { name: "b", text: "second" },
+    ]
+    let menu = llm_candidate_menu(candidates)
+    assert menu.contains("CANDIDATE 1 (by a):")
+    assert menu.contains("CANDIDATE 2 (by b):\nsecond")
+    assert menu.len() < 1400u64
+    let winner = llm_election_winner(candidates, [2, 2, 1])
+    if winner is .Some(value) {
+        assert value.name == "b"
+    } else {
+        assert false
+    }
+    let fallback = llm_election_winner(candidates, [99, 0])
+    if fallback is .Some(value) {
+        assert value.name == "a"
+    } else {
+        assert false
+    }
+    assert llm_election_winner([], [1]).is_none()
+}
+
+test "rewrite vote parser accepts bounded JSON and digit fallback only" {
+    assert llm_pick_vote("```json\n{\"pick\":2}\n```", 3) == .Some(2)
+    assert llm_pick_vote("candidate 1 is best", 3) == .Some(1)
+    assert llm_pick_vote("{\"pick\":4}", 3).is_none()
+    assert llm_pick_vote("{\"pick\":1.5}", 3).is_none()
+    assert llm_pick_vote("no vote", 3).is_none()
+    assert llm_pick_vote("0", 3).is_none()
+}

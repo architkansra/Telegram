@@ -1,0 +1,119 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ProcessStep { Okay, Recovered, Violation, Seeded }
+
+pub struct ProcessAuditInput {
+    work: str,
+    stale_ts: Option<f64>,
+    no_draft_ts: Option<f64>,
+    last_draft: f64,
+    has_link: bool,
+    has_fingerprint: bool,
+    fingerprint_seeded: bool,
+    dupe_details: Vec<str>,
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub struct ProcessAuditResult {
+    research: ProcessStep,
+    draft: ProcessStep,
+    dupe_check: ProcessStep,
+    dupe_violation: bool,
+    clean: bool,
+}
+
+pub fn process_audit_dupe_violation(work: str, details: Vec<str>) -> bool {
+    for detail in details {
+        if detail.contains(work) {
+            return true
+        }
+    }
+    false
+}
+
+pub fn process_audit_work(input: ProcessAuditInput) -> ProcessAuditResult {
+    let research = if input.stale_ts is .Some(ts) {
+        if ts > input.last_draft {
+            ProcessStep.Violation
+        } else {
+            ProcessStep.Recovered
+        }
+    } else {
+        ProcessStep.Okay
+    }
+    let draft = if input.no_draft_ts is .Some(ts) {
+        if ts > input.last_draft {
+            ProcessStep.Violation
+        } else {
+            ProcessStep.Recovered
+        }
+    } else {
+        ProcessStep.Okay
+    }
+    let dupe_check = if input.has_link && !input.has_fingerprint {
+        if input.fingerprint_seeded {
+            ProcessStep.Seeded
+        } else {
+            ProcessStep.Violation
+        }
+    } else {
+        ProcessStep.Okay
+    }
+    let dupe_violation = process_audit_dupe_violation(input.work, input.dupe_details)
+    let clean = research != ProcessStep.Violation && draft != ProcessStep.Violation
+        && dupe_check != ProcessStep.Violation && !dupe_violation
+    ProcessAuditResult { research, draft, dupe_check, dupe_violation, clean }
+}
+
+test "process audit flags unrecovered research and draft failures" {
+    let result = process_audit_work(ProcessAuditInput {
+        work: "clips",
+        stale_ts: .Some(200.0),
+        no_draft_ts: .Some(300.0),
+        last_draft: 100.0,
+        has_link: false,
+        has_fingerprint: true,
+        fingerprint_seeded: false,
+        dupe_details: [],
+    })
+    assert result.research == .Violation
+    assert result.draft == .Violation
+    assert !result.clean
+}
+
+test "process audit accepts recovered steps and seeded legacy fingerprints" {
+    let result = process_audit_work(ProcessAuditInput {
+        work: "clips",
+        stale_ts: .Some(150.0),
+        no_draft_ts: .Some(150.0),
+        last_draft: 200.0,
+        has_link: true,
+        has_fingerprint: false,
+        fingerprint_seeded: true,
+        dupe_details: ["other work duplicate"],
+    })
+    assert result.research == .Recovered
+    assert result.draft == .Recovered
+    assert result.dupe_check == .Seeded
+    assert !result.dupe_violation
+    assert result.clean
+}
+
+test "process audit flags missing fingerprints and duplicate details" {
+    let result = process_audit_work(ProcessAuditInput {
+        work: "clips",
+        stale_ts: .Some(300.0),
+        no_draft_ts: .Some(300.0),
+        last_draft: 100.0,
+        has_link: true,
+        has_fingerprint: false,
+        fingerprint_seeded: false,
+        dupe_details: ["clips duplicate"],
+    })
+    assert result.research == .Violation
+    assert result.draft == .Violation
+    assert result.dupe_check == .Violation
+    assert result.dupe_violation
+    assert !result.clean
+}

@@ -1,0 +1,140 @@
+namespace telegram_core
+
+pub struct AuditorWork {
+    name: str,
+    interval: f64,
+    last_run: f64,
+}
+
+pub fn auditor_overdue_works(works: Vec<AuditorWork>, now: f64) -> Vec<str> {
+    let out = Vec.new()
+    for work in works {
+        if work.interval <= 0.0 {
+            continue
+        }
+        if work.last_run == 0.0 {
+            out.push("${work.name} (kabhi nahi)")
+        } else if now - work.last_run > work.interval * 1.5 {
+            let hours = ((now - work.last_run) / 3600.0).to_i64()
+            out.push("${work.name} (${hours}h)")
+        }
+    }
+    out
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AuditorManagerStatus { Corrupt, Stale, Lazy, Ok }
+
+pub fn auditor_manager_status(reported: i64, actual: i64, age: f64) -> AuditorManagerStatus {
+    if reported < 0 {
+        .Corrupt
+    } else if age > 5400.0 {
+        .Stale
+    } else if reported < actual {
+        .Lazy
+    } else {
+        .Ok
+    }
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AuditorFreshness { Missing, Fresh, Stale }
+
+pub fn auditor_freshness(age: Option<f64>, limit: f64) -> AuditorFreshness {
+    if age is .Some(value) {
+        if value > limit {
+            .Stale
+        } else {
+            .Fresh
+        }
+    } else {
+        .Missing
+    }
+}
+
+pub fn auditor_frozen_checkout(watchdog_age: Option<f64>, process_age: f64) -> bool {
+    if watchdog_age is .Some(value) {
+        value <= process_age + 300.0
+    } else {
+        false
+    }
+}
+
+pub struct AuditorLedgerError {
+    work: str,
+    ts: Option<f64>,
+}
+
+pub struct AuditorCount {
+    work: str,
+    count: u64,
+}
+
+fn auditor_increment(mut counts: Vec<AuditorCount>, work: str) {
+    for i in 0..counts.len() {
+        if counts[i].work == work {
+            counts[i].count += 1
+            return
+        }
+    }
+    counts.push(AuditorCount { work: work.clone(), count: 1 })
+}
+
+pub fn auditor_error_counts_until(errors: Vec<AuditorLedgerError>, until: Option<f64>) -> Vec<AuditorCount> {
+    let counts = Vec.new()
+    for error in errors {
+        if until is .Some(limit) {
+            if error.ts is .Some(ts) {
+                if ts > limit - 1.0 {
+                    continue
+                }
+            }
+        }
+        auditor_increment(mut counts, error.work)
+    }
+    counts
+}
+
+test "auditor overdue works preserve never and hour labels" {
+    let works: Vec<AuditorWork> = [
+        AuditorWork { name: "a", interval: 100.0, last_run: 0.0 },
+        AuditorWork { name: "b", interval: 100.0, last_run: 100.0 },
+        AuditorWork { name: "disabled", interval: 0.0, last_run: 0.0 },
+        AuditorWork { name: "ontime", interval: 1000.0, last_run: 9000.0 },
+    ]
+    assert auditor_overdue_works(works, 10000.0) == ["a (kabhi nahi)", "b (2h)"]
+}
+
+test "auditor manager status prioritizes corrupt stale and lazy" {
+    assert auditor_manager_status(-1, 0, 100.0) == .Corrupt
+    assert auditor_manager_status(0, 1, 100.0) == .Lazy
+    assert auditor_manager_status(0, 1, 5401.0) == .Stale
+    assert auditor_manager_status(0, 1, 5400.0) == .Lazy
+    assert auditor_manager_status(2, 1, 100.0) == .Ok
+}
+
+test "auditor freshness and frozen checkout guards are fail closed" {
+    assert auditor_freshness(.None, 75.0) == .Missing
+    assert auditor_freshness(.Some(75.0), 75.0) == .Fresh
+    assert auditor_freshness(.Some(75.1), 75.0) == .Stale
+    assert auditor_frozen_checkout(.Some(100.0), 0.0)
+    assert !auditor_frozen_checkout(.Some(301.0), 0.0)
+    assert !auditor_frozen_checkout(.None, 0.0)
+}
+
+test "auditor ledger counts honor cutoff and invalid timestamps" {
+    let errors: Vec<AuditorLedgerError> = [
+        AuditorLedgerError { work: "a", ts: .Some(100.0) },
+        AuditorLedgerError { work: "a", ts: .Some(200.0) },
+        AuditorLedgerError { work: "b", ts: .None },
+        AuditorLedgerError { work: "c", ts: .Some(300.0) },
+    ]
+    let until = auditor_error_counts_until(errors, .Some(200.0))
+    assert until.len() == 2u64
+    assert until[0].work == "a" && until[0].count == 1u64
+    assert until[1].work == "b" && until[1].count == 1u64
+    let all = auditor_error_counts_until(errors, .None)
+    assert all.len() == 3u64
+    assert all[0].count == 2u64
+    assert all[2].count == 1u64
+}

@@ -1,0 +1,163 @@
+namespace telegram_core
+
+pub fn master_trend(current: i64, previous: Option<i64>) -> str {
+    if previous is .Some(value) {
+        if current > value {
+            " ↑"
+        } else if current < value {
+            " ↓"
+        } else {
+            " →"
+        }
+    } else {
+        ""
+    }
+}
+
+@derive(Copy)
+pub struct MasterEngineInput {
+    heartbeat_age: f64,
+    fill_age: Option<f64>,
+    posting_pause: bool,
+}
+
+pub struct MasterEngine {
+    line: str,
+    actions: Vec<str>,
+}
+
+pub fn master_engine(input: MasterEngineInput) -> MasterEngine {
+    let actions = Vec.new()
+    let heartbeat_minutes = (input.heartbeat_age / 60.0).to_i64()
+    if input.heartbeat_age > 150.0 * 60.0 {
+        actions.push("bot engine soya hai (${heartbeat_minutes}m se heartbeat nahi)")
+    }
+    let fill_text = if input.fill_age is .Some(age) {
+        let minutes = (age / 60.0).to_i64()
+        if age > 60.0 * 60.0 {
+            actions.push("fill engine soya hai (${minutes}m se fill run nahi)")
+        }
+        "${minutes}m"
+    } else {
+        "?"
+    }
+    let posting = if input.posting_pause { "posting PAUSE" } else { "posting ON" }
+    MasterEngine {
+        line: "🧾 Engines: bot ${heartbeat_minutes}m | fill ${fill_text} | ${posting}",
+        actions,
+    }
+}
+
+pub struct MasterError {
+    kind: str,
+    heal: str,
+    ts: f64,
+}
+
+pub struct MasterProblemCount {
+    kind: str,
+    count: u64,
+    heal: str,
+}
+
+fn master_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+fn master_problem_increment(mut counts: Vec<MasterProblemCount>, kind: str, heal: str) {
+    for i in 0..counts.len() {
+        if counts[i].kind == kind {
+            counts[i].count += 1
+            if counts[i].heal.is_empty() && !heal.is_empty() {
+                counts[i].heal = heal.clone()
+            }
+            return
+        }
+    }
+    counts.push(MasterProblemCount { kind: kind.clone(), count: 1, heal: heal.clone() })
+}
+
+pub fn master_problem_lines(errors: Vec<MasterError>, cutoff: f64, max_items: u64) -> Vec<str> {
+    let counts = Vec.new()
+    for error in errors {
+        if error.ts < cutoff {
+            continue
+        }
+        let kind = master_truncate(error.kind, 24)
+        let heal = master_truncate(error.heal, 60)
+        master_problem_increment(mut counts, kind, heal)
+    }
+    counts.sort_by { a, b => b.count.cmp(a.count) }
+    let lines = Vec.new()
+    for i in 0..std.num.min(max_items, counts.len()) {
+        let heal = if counts[i].heal.is_empty() {
+            "agle run pe auto-heal try hota hai"
+        } else {
+            counts[i].heal.clone()
+        }
+        lines.push("   • [${counts[i].kind}] ${counts[i].count}x/24h - ${heal}")
+    }
+    lines
+}
+
+pub fn master_boss_green(posted: u64, queue_total: u64, fresh: u64, warmup_last: str) -> str {
+    "✅ POSTING SAFE: ${posted} posts aaj live, fill engine chal raha hai (last ${warmup_last}) - tank queue ${queue_total} + bank ${fresh} fresh"
+}
+
+pub struct MasterReminder {
+    title: str,
+    done: bool,
+}
+
+pub fn master_tera_haath(items: Vec<MasterReminder>, max_items: u64) -> Vec<str> {
+    let lines = Vec.new()
+    for item in items {
+        if item.done {
+            continue
+        }
+        if lines.len() >= max_items {
+            break
+        }
+        lines.push("${lines.len() + 1}) ${master_truncate(item.title, 70)}")
+    }
+    lines
+}
+
+test "master trend and engine actions match thresholds" {
+    assert master_trend(3, .Some(2)) == " ↑"
+    assert master_trend(2, .Some(3)) == " ↓"
+    assert master_trend(2, .Some(2)) == " →"
+    assert master_trend(2, .None) == ""
+    let engine = master_engine(MasterEngineInput { heartbeat_age: 9001.0, fill_age: .Some(3601.0), posting_pause: true })
+    assert engine.line.contains("bot 150m")
+    assert engine.line.contains("fill 60m")
+    assert engine.line.contains("posting PAUSE")
+    assert engine.actions.len() == 2u64
+}
+
+test "master problem grouping sorts counts and preserves heal fallback" {
+    let errors: Vec<MasterError> = [
+        MasterError { kind: "timeout", heal: "retry", ts: 100.0 },
+        MasterError { kind: "timeout", heal: "", ts: 101.0 },
+        MasterError { kind: "auth", heal: "refresh", ts: 102.0 },
+        MasterError { kind: "old", heal: "old", ts: 1.0 },
+    ]
+    let lines = master_problem_lines(errors, 50.0, 2)
+    assert lines.len() == 2u64
+    assert lines[0].contains("[timeout] 2x/24h - retry")
+    assert lines[1].contains("[auth] 1x/24h - refresh")
+}
+
+test "master boss helpers format green and manual action lists" {
+    assert master_boss_green(2, 3, 4, "2026-01-01 10:00") == "✅ POSTING SAFE: 2 posts aaj live, fill engine chal raha hai (last 2026-01-01 10:00) - tank queue 3 + bank 4 fresh"
+    let items: Vec<MasterReminder> = [
+        MasterReminder { title: "one", done: false },
+        MasterReminder { title: "two", done: true },
+        MasterReminder { title: "three", done: false },
+    ]
+    assert master_tera_haath(items, 1) == ["1) one"]
+}

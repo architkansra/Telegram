@@ -1,0 +1,62 @@
+namespace telegram_core
+
+fn valid_method(method: str) -> bool {
+    if method.is_empty() {
+        return false
+    }
+    for i in 0..method.len() {
+        let b = method.byte(i)
+        let alpha = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
+        let digit = b >= '0' && b <= '9'
+        if i == 0 && !alpha {
+            return false
+        }
+        if !alpha && !digit && b != '_' {
+            return false
+        }
+    }
+    true
+}
+
+pub fn telegram_url(base: str, method: str) -> Option<str> {
+    if base != "https://api.telegram.org" && base != "https://api.telegram.org/" {
+        return .None
+    }
+    if !valid_method(method) {
+        return .None
+    }
+    .Some("https://api.telegram.org/${method}")
+}
+
+pub fn telegram_message_allowed(text: str) -> bool {
+    let length = std.text.char_count(text)
+    length > 0 && length <= 4096
+}
+
+@derive(Copy)
+pub struct TelegramResponse {
+    status: u16,
+    ok: bool,
+}
+
+pub fn telegram_response_allowed(response: TelegramResponse) -> bool {
+    response.ok && response.status >= 200 && response.status < 300
+}
+
+test "Telegram URL builder allows only the official host and valid methods" {
+    assert telegram_url("https://api.telegram.org", "getMe") == .Some("https://api.telegram.org/getMe")
+    assert telegram_url("https://api.telegram.org/", "sendMessage") == .Some("https://api.telegram.org/sendMessage")
+    assert telegram_url("https://example.com", "getMe").is_none()
+    assert telegram_url("https://api.telegram.org", "../getMe").is_none()
+    assert telegram_url("https://api.telegram.org", "get Me").is_none()
+    assert telegram_url("https://api.telegram.org", "1getMe").is_none()
+}
+
+test "Telegram message and response guards" {
+    assert telegram_message_allowed("hello")
+    assert !telegram_message_allowed("")
+    assert !telegram_message_allowed(std.text.repeat("x", 4097))
+    assert telegram_response_allowed(TelegramResponse { status: 200, ok: true })
+    assert !telegram_response_allowed(TelegramResponse { status: 500, ok: false })
+    assert !telegram_response_allowed(TelegramResponse { status: 200, ok: false })
+}

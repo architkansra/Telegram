@@ -1,0 +1,47 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ManagerKind { Autofix, Manual, Escalate }
+
+pub struct ManagerDecision {
+    kind: ManagerKind,
+    duty: str,
+}
+
+pub fn classify(detail: str) -> ManagerDecision {
+    let low = std.text.ascii_lower_str(detail)
+    if low.contains("key missing") || low.contains("setup") || low.contains("secret")
+        || low.contains("token missing") || low.contains("not configured")
+        || low.contains("add secret") || low.contains("no_")
+        || low.contains("unauthorized") || low.contains("unable to authenticate")
+        || low.contains("invalid oauth") || low.contains("401") || low.contains("http 403") {
+        ManagerDecision { kind: .Manual, duty: "key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual" }
+    } else if low.contains("rate limit") || low.contains("429") || low.contains("quota")
+        || low.contains("too many") || low.contains("cooldown") {
+        ManagerDecision { kind: .Autofix, duty: "pace slow karunga (interval badha)" }
+    } else if low.contains("timeout") || low.contains("timed out") || low.contains("connection")
+        || low.contains("network") || low.contains("502") || low.contains("503")
+        || low.contains("504") || low.contains("ssl") || low.contains("temporarily") {
+        ManagerDecision { kind: .Autofix, duty: "transient - agle run me auto-retry hoga" }
+    } else {
+        ManagerDecision { kind: .Escalate, duty: "unknown reason - over to human/manual deep-check" }
+    }
+}
+
+pub fn next_interval(current: u64) -> u64 {
+    let increased = (current.checked_mul(3) ?? std.u64.MAX) / 2
+    std.num.min(increased, 86400)
+}
+
+test "manager classification fails closed for setup errors" {
+    assert classify("key missing: TOKEN").kind == .Manual
+    assert classify("rate limit 429").kind == .Autofix
+    assert classify("connection timeout").kind == .Autofix
+    assert classify("unknown failure").kind == .Escalate
+}
+
+test "manager pace fix is bounded" {
+    assert next_interval(100) == 150
+    assert next_interval(80000) == 86400
+    assert next_interval(86400) == 86400
+}

@@ -1,0 +1,101 @@
+namespace telegram_core
+
+pub struct TopicBucket {
+    source: str,
+    topics: Vec<str>,
+}
+
+pub struct TopicCount {
+    key: str,
+    count: u64,
+}
+
+pub fn topic_key(topic: str) -> str {
+    let lower = std.text.ascii_lower_str(topic)
+    let end = std.num.min(60, lower.len())
+    lower[..std.text.floor_char_boundary(lower, end)].clone()
+}
+
+fn increment_count(mut counts: Vec<TopicCount>, key: str) -> bool {
+    for i in 0..counts.len() {
+        if counts[i].key == key {
+            counts[i].count += 1
+            return true
+        }
+    }
+    false
+}
+
+pub fn score_topics(buckets: Vec<TopicBucket>) -> Vec<str> {
+    let counts = Vec.new()
+    for bucket in buckets {
+        for topic in bucket.topics {
+            let key = topic_key(topic)
+            if !increment_count(mut counts, key) {
+                counts.push(TopicCount { key, count: 1 })
+            }
+        }
+    }
+    counts.sort_by { a, b => b.count.cmp(a.count) }
+    let seen = Vec.new()
+    let ordered = Vec.new()
+    for item in counts {
+        for bucket in buckets {
+            for topic in bucket.topics {
+                if topic_key(topic) == item.key && !seen.contains(topic.clone()) {
+                    seen.push(topic.clone())
+                    ordered.push(topic.clone())
+                }
+            }
+        }
+    }
+    for bucket in buckets {
+        for topic in bucket.topics {
+            if !seen.contains(topic.clone()) && ordered.len() < 18 {
+                seen.push(topic.clone())
+                ordered.push(topic.clone())
+            }
+        }
+    }
+    if ordered.len() > 15 {
+        ordered.slice(0, 15)
+    } else {
+        ordered
+    }
+}
+
+pub fn is_topic_blocked(blocks: Map<str, f64>, slug: str, now: f64) -> bool {
+    if blocks.lookup(slug) is .Some(at) {
+        now - at < 86400.0
+    } else {
+        false
+    }
+}
+
+test "topic ranking prefers repeated sources" {
+    let buckets: Vec<TopicBucket> = [
+        TopicBucket { source: "news", topics: ["AI tools", "Other topic"] },
+        TopicBucket { source: "hn", topics: ["AI tools", "Second topic"] },
+    ]
+    let ranked = score_topics(buckets)
+    assert ranked.get_cloned(0) == .Some("AI tools")
+    assert ranked.len() == 3
+}
+
+test "topic ranking normalizes and limits results" {
+    let topics = Vec.new()
+    for i in 0..20 {
+        topics.push("Topic ${i}")
+    }
+    let buckets: Vec<TopicBucket> = [TopicBucket { source: "news", topics }]
+    assert score_topics(buckets).len() == 15
+    assert topic_key("  AI Tools  ") == "  ai tools  "
+}
+
+test "topic blocklist expires after twenty four hours" {
+    let blocks = Map.new()
+    blocks.insert("ai-tools", 1000.0)
+    assert is_topic_blocked(blocks, "ai-tools", 1000.0 + 86399.0)
+    assert !is_topic_blocked(blocks, "ai-tools", 1000.0 + 86400.0)
+    assert !is_topic_blocked(blocks, "missing", 1000.0)
+}

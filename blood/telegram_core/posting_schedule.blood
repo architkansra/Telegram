@@ -1,0 +1,164 @@
+namespace telegram_core
+
+pub struct PostingApprovalText {
+    campaign: str,
+    title: str,
+    video_id: str,
+    quality_url: str,
+}
+
+pub fn posting_approval_text(approval: PostingApprovalText) -> str {
+    let video = if !approval.title.is_empty() {
+        approval.title.clone()
+    } else if !approval.video_id.is_empty() {
+        approval.video_id.clone()
+    } else {
+        "?"
+    }
+    let lines = Vec.new()
+    lines.push("🎬 POST APPROVAL REQUIRED")
+    lines.push("🏷️ Campaign: ${approval.campaign}")
+    lines.push("🎬 Video: ${video}")
+    lines.push("✅ Yes = post allowed | ❌ No = reason + improved remake")
+    lines.push("Post owner approval ke bina kabhi nahi hoga.")
+    if !approval.quality_url.is_empty() {
+        lines.push("🔗 Campaign / PPSY quality check: ${approval.quality_url}")
+    }
+    std.text.join(lines, "\n")
+}
+
+pub struct PostingCallbackData {
+    approve: str,
+    reject: str,
+}
+
+pub fn posting_callback_data(id: str) -> PostingCallbackData {
+    PostingCallbackData { approve: "clipapprove:${id}", reject: "clipreject:${id}" }
+}
+
+pub struct PostingCanPost {
+    allowed: bool,
+    reason: str,
+}
+
+@derive(Copy)
+pub struct PostingReadiness {
+    available: bool,
+    already_posted: bool,
+    gap_elapsed: bool,
+}
+
+pub fn posting_can_post(readiness: PostingReadiness) -> PostingCanPost {
+    if !readiness.available {
+        PostingCanPost { allowed: false, reason: "campaign unavailable" }
+    } else if readiness.already_posted {
+        PostingCanPost { allowed: false, reason: "campaign already posted today" }
+    } else if !readiness.gap_elapsed {
+        PostingCanPost { allowed: false, reason: "gap" }
+    } else {
+        PostingCanPost { allowed: true, reason: "" }
+    }
+}
+
+pub struct PostingUrls {
+    join_url: str,
+    ppsy_url: str,
+    quality_check_url: str,
+}
+
+pub fn posting_quality_url(urls: PostingUrls) -> str {
+    if !urls.ppsy_url.is_empty() {
+        urls.ppsy_url.clone()
+    } else if !urls.quality_check_url.is_empty() {
+        urls.quality_check_url.clone()
+    } else {
+        urls.join_url.clone()
+    }
+}
+
+pub struct PostingLink {
+    platform: str,
+    url: str,
+}
+
+pub struct PostingSuccessResult {
+    brand: str,
+    platforms: str,
+    quality_check_url: str,
+    join_url: str,
+    links: Vec<PostingLink>,
+}
+
+pub fn posting_success_text(result: PostingSuccessResult) -> str {
+    let lines = Vec.new()
+    lines.push("✅ APPROVED POST LIVE")
+    lines.push("🏷️ Campaign: ${result.brand}")
+    lines.push("📱 Platforms: ${result.platforms}")
+    for i in 0..result.links.len() {
+        let link = result.links[i].clone()
+        if !link.url.is_empty() {
+            lines.push("🔗 ${std.text.ascii_upper_str(link.platform)} post: ${link.url}")
+        }
+    }
+    let quality_url = if !result.quality_check_url.is_empty() {
+        result.quality_check_url.clone()
+    } else {
+        result.join_url.clone()
+    }
+    if !quality_url.is_empty() {
+        lines.push("🔗 PPSY / quality check + campaign availability: ${quality_url}")
+    }
+    let availability = if quality_url.is_empty() { "n/a" } else { "pending_quality_check" }
+    lines.push("📊 Campaign availability: ${availability} (ledger update)")
+    std.text.join(lines, "\n")
+}
+
+pub fn posting_reject_message(brand: str, deleted: bool) -> str {
+    let options: Vec<str> = ["1. Remake with improved quality — frame/glitch check + re-encode", "2. Delete old clip and auto-start remake"]
+    let option_text = std.text.join(options, "\n")
+    let clip_note = if deleted {
+        "Old clip delete ho gaya; auto-remake queue me hai."
+    } else {
+        "Old clip already missing; auto-remake queue me hai."
+    }
+    "❌ POST REJECTED — ${brand}\nReason: Owner ne post approval deny kiya\nOptions:\n${option_text}\n${clip_note}"
+}
+
+test "posting approval text and callback data preserve owner gate" {
+    let text = posting_approval_text(PostingApprovalText {
+        campaign: "Brand",
+        title: "",
+        video_id: "video-1",
+        quality_url: "https://example.com/quality",
+    })
+    assert text.contains("Campaign: Brand")
+    assert text.contains("Video: video-1")
+    assert text.contains("quality check")
+    let callbacks = posting_callback_data("clip-1")
+    assert callbacks.approve == "clipapprove:clip-1"
+    assert callbacks.reject == "clipreject:clip-1"
+}
+
+test "posting can-post and success text preserve reasons and links" {
+    assert !posting_can_post(PostingReadiness { available: false, already_posted: false, gap_elapsed: true }).allowed
+    assert posting_can_post(PostingReadiness { available: false, already_posted: false, gap_elapsed: true }).reason == "campaign unavailable"
+    assert posting_can_post(PostingReadiness { available: true, already_posted: true, gap_elapsed: true }).reason == "campaign already posted today"
+    assert posting_can_post(PostingReadiness { available: true, already_posted: false, gap_elapsed: false }).reason == "gap"
+    assert posting_can_post(PostingReadiness { available: true, already_posted: false, gap_elapsed: true }).allowed
+    assert posting_quality_url(PostingUrls { join_url: "join", ppsy_url: "", quality_check_url: "quality" }) == "quality"
+    let text = posting_success_text(PostingSuccessResult {
+        brand: "Brand",
+        platforms: "instagram",
+        quality_check_url: "",
+        join_url: "join",
+        links: [PostingLink { platform: "instagram", url: "https://example.com/post" }],
+    })
+    assert text.contains("INSTAGRAM post: https://example.com/post")
+    assert text.contains("pending_quality_check")
+}
+
+test "posting rejection message distinguishes deleted and missing clips" {
+    assert posting_reject_message("Brand", true).contains("Old clip delete ho gaya")
+    assert posting_reject_message("Brand", false).contains("Old clip already missing")
+    assert posting_reject_message("Brand", true).contains("Remake with improved quality")
+}

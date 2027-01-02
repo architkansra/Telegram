@@ -1,0 +1,35 @@
+name: blood-live-getme
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  getme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang lld libssl-dev
+      - name: Install Blood 0.0.27
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/blood-toolchain
+          gh release download v0.0.27 --repo anomalyco/blood --pattern 'blood-0.0.27-linux-x86_64.tar.gz' --dir /tmp/blood-toolchain
+          tar -xzf /tmp/blood-toolchain/blood-0.0.27-linux-x86_64.tar.gz -C /tmp/blood-toolchain
+      - name: Fetch Blood packages
+        working-directory: blood
+        run: /tmp/blood-toolchain/blood pkg fetch
+      - name: Check token is configured
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: test -n "$TELEGRAM_BOT_TOKEN"
+      - name: Run controlled getMe
+        working-directory: blood
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: /tmp/blood-toolchain/blood run telegram_live.main

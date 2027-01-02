@@ -1,0 +1,43 @@
+namespace telegram_core
+
+pub struct AnythingRow {
+    title: str,
+}
+
+pub fn anything_titles(rows: Vec<AnythingRow>, ok: bool, cap: u64) -> Vec<str> {
+    if !ok || cap == 0 {
+        return []
+    }
+    let out = Vec.new()
+    for row in rows {
+        let raw = row.title.trim()
+        let title = if raw.starts_with("Title: ") { raw[7..].trim() } else { raw }
+        if !title.is_empty() {
+            out.push(title.clone())
+        }
+        if out.len() >= cap {
+            break
+        }
+    }
+    out
+}
+
+pub fn anything_radar_line(site: str, title: str) -> str {
+    "anything ${site}: ${title}"
+}
+
+test "anything titles require success strip prefixes and honor caps" {
+    let rows: Vec<AnythingRow> = [
+        AnythingRow { title: " Title: First topic " },
+        AnythingRow { title: "" },
+        AnythingRow { title: "Second topic" },
+        AnythingRow { title: "Third topic" },
+    ]
+    assert anything_titles(rows, true, 2) == ["First topic", "Second topic"]
+    assert anything_titles(rows, false, 2).len() == 0u64
+    assert anything_titles(rows, true, 0).len() == 0u64
+}
+
+test "anything radar lines retain source labels" {
+    assert anything_radar_line("hacker-news", "AI tools") == "anything hacker-news: AI tools"
+}

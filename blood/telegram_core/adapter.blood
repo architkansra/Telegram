@@ -1,0 +1,75 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AdapterMode { Offline, Live }
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AdapterCapability { Telegram, AI, Publishing, State, Media, CryptoTls }
+
+@derive(Copy, std.Eq, std.Show)
+pub enum AdapterDecision { Offline, Live, Denied }
+
+@derive(Copy, std.Eq, std.Show)
+pub struct AdapterRequest {
+    mode: AdapterMode,
+    capability: AdapterCapability,
+    owner_approved: bool,
+    credentials_configured: bool,
+}
+
+pub fn adapter_decision(request: AdapterRequest) -> AdapterDecision {
+    if request.capability == .CryptoTls {
+        .Denied
+    } else if request.mode == .Offline {
+        .Offline
+    } else if request.owner_approved && request.credentials_configured {
+        .Live
+    } else {
+        .Denied
+    }
+}
+
+test "offline adapter policy has no live side effects" {
+    assert adapter_decision(AdapterRequest {
+        mode: .Offline,
+        capability: .Telegram,
+        owner_approved: false,
+        credentials_configured: false,
+    }) == .Offline
+}
+
+test "live adapter requires owner approval and credentials" {
+    assert adapter_decision(AdapterRequest {
+        mode: .Live,
+        capability: .Telegram,
+        owner_approved: true,
+        credentials_configured: true,
+    }) == .Live
+    assert adapter_decision(AdapterRequest {
+        mode: .Live,
+        capability: .AI,
+        owner_approved: false,
+        credentials_configured: true,
+    }) == .Denied
+    assert adapter_decision(AdapterRequest {
+        mode: .Live,
+        capability: .Publishing,
+        owner_approved: true,
+        credentials_configured: false,
+    }) == .Denied
+}
+
+test "crypto and TLS adapters are denied" {
+    assert adapter_decision(AdapterRequest {
+        mode: .Offline,
+        capability: .CryptoTls,
+        owner_approved: true,
+        credentials_configured: true,
+    }) == .Denied
+    assert adapter_decision(AdapterRequest {
+        mode: .Live,
+        capability: .CryptoTls,
+        owner_approved: true,
+        credentials_configured: true,
+    }) == .Denied
+}

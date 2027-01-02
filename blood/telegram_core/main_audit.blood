@@ -1,0 +1,72 @@
+namespace telegram_core
+
+@derive(Copy)
+pub struct MainAuditResult {
+    ok: bool,
+    findings: u64,
+    issues: u64,
+    problems: u64,
+}
+
+@derive(Copy)
+pub struct MainAuditSummary {
+    ok_count: u64,
+    total: u64,
+}
+
+pub fn main_audit_summary(results: Vec<MainAuditResult>) -> MainAuditSummary {
+    let ok_count = 0u64
+    for result in results {
+        if result.ok {
+            ok_count += 1
+        }
+    }
+    MainAuditSummary { ok_count, total: results.len() }
+}
+
+pub fn main_audit_report(status_lines: Vec<str>, results: Vec<MainAuditResult>, updated_ist: str) -> str {
+    let summary = main_audit_summary(results)
+    let suffix = if summary.ok_count == summary.total { "" } else { " — fail wale pe bombs lage" }
+    let lines = Vec.new()
+    lines.push("# 🛡️ MAIN AUDIT — SAARE MANAGERS EK CHHAT KE NEECHE")
+    lines.push("")
+    lines.push("Updated: ${updated_ist} IST | Managers theek: ${summary.ok_count}/${summary.total} | Har kona bomb-wrapped")
+    lines.push("")
+    lines.push("Managers: ${summary.total} is chhat ke neeche (auditor, process-audit, account-watcher, live-peek) — suggestion manager alag khada hai")
+    lines.push("Status: ${summary.ok_count}/${summary.total} theek${suffix}")
+    lines.push("")
+    lines.push("━━━━━━━━━━━━━━━━━━━━")
+    lines.push("")
+    lines.push("## Is round ka hisaab")
+    lines.push("")
+    for line in status_lines {
+        lines.push("- ${line}")
+    }
+    lines.push("")
+    std.text.join(lines, "\n")
+}
+
+test "main audit summary counts healthy and failed managers" {
+    let results: Vec<MainAuditResult> = [
+        MainAuditResult { ok: true, findings: 2, issues: 0, problems: 0 },
+        MainAuditResult { ok: false, findings: 0, issues: 0, problems: 0 },
+        MainAuditResult { ok: true, findings: 0, issues: 1, problems: 0 },
+    ]
+    let summary = main_audit_summary(results)
+    assert summary.ok_count == 2u64
+    assert summary.total == 3u64
+}
+
+test "main audit report includes counts status lines and failure suffix" {
+    let results: Vec<MainAuditResult> = [
+        MainAuditResult { ok: true, findings: 0, issues: 0, problems: 0 },
+        MainAuditResult { ok: false, findings: 0, issues: 0, problems: 0 },
+    ]
+    let report = main_audit_report(["✅ Auditor chala", "❌ Live Peek FAIL"], results, "10:00")
+    assert report.contains("Managers theek: 1/2")
+    assert report.contains("- ✅ Auditor chala")
+    assert report.contains("- ❌ Live Peek FAIL")
+    assert report.contains("fail wale pe bombs lage")
+    let clean = main_audit_report([], [MainAuditResult { ok: true, findings: 0, issues: 0, problems: 0 }], "10:00")
+    assert !clean.contains("fail wale pe bombs lage")
+}

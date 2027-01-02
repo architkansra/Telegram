@@ -1,0 +1,64 @@
+namespace telegram_core
+
+pub struct ApprovalProposal {
+    id: str,
+    job: str,
+    title: str,
+}
+
+pub fn proposal_summary(job: str, title: str, body: str) -> str {
+    let content = if body.len() > 3500 {
+        "${body[..std.text.floor_char_boundary(body, 3500)]}\n\n... (truncated)"
+    } else {
+        body.clone()
+    }
+    "[${std.text.ascii_upper_str(job)}] ${title}\n\n${content}"
+}
+
+pub struct ApprovalExecution {
+    registered: bool,
+    output: str,
+    error: Option<str>,
+}
+
+pub struct ApprovalOutcome {
+    handled: bool,
+    message: str,
+}
+
+pub fn approval_resolve(proposal: Option<ApprovalProposal>, approved: bool, execution: ApprovalExecution) -> ApprovalOutcome {
+    let .Some(item) = proposal else {
+        return ApprovalOutcome { handled: false, message: "This proposal expired or was already handled." }
+    }
+    if !approved {
+        return ApprovalOutcome { handled: true, message: "Rejected: ${item.title}" }
+    }
+    if !execution.registered {
+        return ApprovalOutcome { handled: true, message: "Approved but no executor registered for job '${item.job}'." }
+    }
+    if execution.error is .Some(error) {
+        return ApprovalOutcome { handled: true, message: "Approved but execution failed: ${error}" }
+    }
+    ApprovalOutcome { handled: true, message: "Done: ${item.title}\n\n${execution.output}" }
+}
+
+test "proposal summaries bound body length and preserve job heading" {
+    assert proposal_summary("article", "Title", "Body") == "[ARTICLE] Title\n\nBody"
+    let long = proposal_summary("article", "Title", std.text.repeat("x", 3600))
+    assert long.contains("... (truncated)")
+    assert long.len() < 3600u64
+}
+
+test "approval resolution handles expiry rejection executor and execution outcomes" {
+    let expired = approval_resolve(.None, true, ApprovalExecution { registered: true, output: "", error: .None })
+    assert !expired.handled
+    let proposal = ApprovalProposal { id: "p1", job: "article", title: "Title" }
+    let rejected = approval_resolve(.Some(proposal), false, ApprovalExecution { registered: true, output: "", error: .None })
+    assert rejected.handled && rejected.message == "Rejected: Title"
+    let no_executor = approval_resolve(.Some(ApprovalProposal { id: "p1", job: "article", title: "Title" }), true, ApprovalExecution { registered: false, output: "", error: .None })
+    assert no_executor.message.contains("no executor registered")
+    let done = approval_resolve(.Some(ApprovalProposal { id: "p1", job: "article", title: "Title" }), true, ApprovalExecution { registered: true, output: "live", error: .None })
+    assert done.message == "Done: Title\n\nlive"
+    let failed = approval_resolve(.Some(ApprovalProposal { id: "p1", job: "article", title: "Title" }), true, ApprovalExecution { registered: true, output: "", error: .Some("boom") })
+    assert failed.message == "Approved but execution failed: boom"
+}

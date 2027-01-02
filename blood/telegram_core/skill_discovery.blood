@@ -1,0 +1,108 @@
+namespace telegram_core
+
+pub fn skill_query(text: str) -> str {
+    let query = std.text.join(text.split_whitespace(), " ")
+    if query.len() > 120 {
+        query[..std.text.floor_char_boundary(query, 120)].clone()
+    } else {
+        query
+    }
+}
+
+pub fn skill_query_valid(query: str) -> bool {
+    query.len() >= 3
+}
+
+pub fn skill_cache_valid(at: f64, now: f64) -> bool {
+    now - at < 21600.0
+}
+
+pub struct SkillCandidateInput {
+    id: str,
+    name: str,
+    source: str,
+    installs: u64,
+}
+
+pub struct SkillCandidate {
+    name: str,
+    source: str,
+    url: str,
+    installs: u64,
+}
+
+pub fn skill_candidates(inputs: Vec<SkillCandidateInput>, limit: u64) -> Vec<SkillCandidate> {
+    let candidates = Vec.new()
+    for i in 0..std.num.min(limit, inputs.len()) {
+        let item = inputs[i].clone()
+        let id = item.id.trim()
+        let supplied_name = item.name.trim()
+        let name = if supplied_name.is_empty() { id.clone() } else { supplied_name.clone() }
+        if id.is_empty() || name.is_empty() {
+            continue
+        }
+        candidates.push(SkillCandidate {
+            name,
+            source: item.source.trim().clone(),
+            url: "https://skills.sh/${id}",
+            installs: item.installs,
+        })
+    }
+    candidates
+}
+
+fn skill_has_whitespace(text: str) -> bool {
+    for i in 0..text.len() {
+        let byte = text.byte(i)
+        if byte == ' ' || byte == '\t' || byte == '\n' || byte == '\r' {
+            return true
+        }
+    }
+    false
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum SkillInstallDecision { ApprovalRequired, InvalidTarget, Allowed }
+
+pub fn skill_install_decision(approved: bool, source: str, skill: str) -> SkillInstallDecision {
+    if !approved {
+        return .ApprovalRequired
+    }
+    let clean_source = source.trim()
+    let clean_skill = skill.trim()
+    if clean_source.is_empty() || clean_skill.is_empty() || skill_has_whitespace("${clean_source}${clean_skill}") {
+        return .InvalidTarget
+    }
+    .Allowed
+}
+
+test "skill query normalization and cache TTL are bounded" {
+    assert skill_query("  download   video  ") == "download video"
+    assert skill_query(std.text.repeat("x", 130)).len() == 120u64
+    assert skill_query_valid("abc")
+    assert !skill_query_valid("ab")
+    assert skill_cache_valid(1000.0, 1000.0 + 21599.0)
+    assert !skill_cache_valid(1000.0, 1000.0 + 21600.0)
+}
+
+test "skill candidates preserve raw limit and build safe URLs" {
+    let inputs: Vec<SkillCandidateInput> = [
+        SkillCandidateInput { id: "one", name: "First", source: " github ", installs: 4 },
+        SkillCandidateInput { id: "", name: "Missing", source: "x", installs: 0 },
+        SkillCandidateInput { id: "two", name: "", source: "y", installs: 2 },
+    ]
+    let candidates = skill_candidates(inputs, 2)
+    assert candidates.len() == 1u64
+    assert candidates[0].name == "First"
+    assert candidates[0].source == "github"
+    assert candidates[0].url == "https://skills.sh/one"
+    let fallback = skill_candidates([SkillCandidateInput { id: "two", name: "", source: "y", installs: 2 }], 5)
+    assert fallback[0].name == "two"
+}
+
+test "skill install decisions require approval and whitespace-free targets" {
+    assert skill_install_decision(false, "github", "skill") == .ApprovalRequired
+    assert skill_install_decision(true, "", "skill") == .InvalidTarget
+    assert skill_install_decision(true, "git hub", "skill") == .InvalidTarget
+    assert skill_install_decision(true, "github", "skill") == .Allowed
+}
