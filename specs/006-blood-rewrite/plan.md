@@ -73,6 +73,9 @@ blood/
     ├── campaign_compliance.blood
     ├── main_audit.blood
     ├── posting_schedule.blood
+    ├── master.blood
+    ├── skill_discovery.blood
+    ├── llm_text.blood
     ├── research.blood
     ├── quality.blood
     ├── warmup.blood
