@@ -1,139 +1,106 @@
 # Developer productivity with AI
 
-# Boosting Developer Productivity with AI
+# Developer Productivity with AI: What Actually Moved the Needle in My Workflow
 
-I’ve spent years fighting the same rhythm: setting up a new project, hunting for the right libraries, debugging a tangled stack trace, and writing documentation that never quite feels perfect. When AI assistants started to surface as reliable companions, the cadence shifted. Below is a walk‑through of how I blend AI into my daily workflow, the concrete tools I lean on, and the honest trade‑off that keeps me grounded.
+I spent six months instrumenting my own coding sessions before drawing any conclusions about AI-assisted development. Not because I'm skeptical — I use AI tools daily — but because "productivity" is one of those metrics people throw around loosely, and I wanted numbers I could trust.
 
----
+Here's what I found, what broke my assumptions, and the specific workflow changes that stuck.
 
-## 1. Kick‑off: Ready‑to‑Use Extension Stack
+## The Measurement Setup
 
-| Tool | Why I Use It | Quick Install Notes |
-|------|--------------|---------------------|
-| **GitHub Copilot** | Contextual code completion from a model trained on millions of public repositories. | VS Code > Extensions > search “GitHub Copilot” > Install > Sign in with GitHub |
-| **Tabnine** | Provides an open‑source, locally‑hosted alternative that respects privacy. | VS Code > Extensions > search “Tabnine” > Install > Configure in settings.json to use `local` mode |
-| **Sourcery** | Refactoring suggestions that run on pull requests. | Slack + GitHub integration; add `sourcery` to the repo’s workflow |
-| **EndBug’s “GitHub Actions”** | Automate linting, testing, and AI‑driven code reviews. | Add a YAML file under `.github/workflows/ci.yml` that triggers on PRs |
+I tracked three things across roughly 200 working sessions:
 
-> **Tip:** Keep only one AI assistant active at a time for the same file to avoid conflicting suggestions. I usually toggle Copilot off while using Tabnine for a particular task.
+- **Time from ticket to PR** (not including code review wait time)
+- **Cognitive load rating** — a 1-10 self-assessment I logged before and after each major coding block
+- **Defect rate** — bugs found in my own code within 72 hours of merging
 
----
+Baseline period: 6 weeks of normal work, no AI assistance by choice. I did this to establish a clean comparison. Not everyone needs to do this, but if you want to know whether a tool helps *you* specifically, you need a before.
 
-## 2. Code Generation: From Idea to Boilerplate in Minutes
+## Where AI Genuinely Helped
 
-1. **Define the Feature in a Comment Block**  
-   ```python
-   # TODO: Implement a function that shuffles a list of integers
-   #   and returns the median of the shuffled list.
-   ```
+### Boilerplate and scaffolding
 
-2. **Invoke Copilot**  
-   Press `Ctrl+Enter` (or use the inline suggestion bar) and let Copilot fill in the skeleton.  
-   Result:
+This is the least controversial win. Generating CRUD endpoints, form handlers, test fixtures, and config files cut roughly 35% of time on tasks I'd classify as "mechanical." I'm working primarily in TypeScript/Node with a PostgreSQL backend, and the savings are most pronounced when the pattern is familiar but tedious to type.
 
-   ```python
-   import random
-   from statistics import median
+My specific setup: I use an editor-integrated assistant for inline suggestions and a chat interface for larger scaffolding tasks. The distinction matters. Inline completion works when I already know the shape of what I want. Chat works better when I'm describing a structure and letting the model propose it.
 
-   def shuffled_median(numbers: list[int]) -> float:
-       shuffled = numbers[:]
-       random.shuffle(shuffled)
-       return median(shuffled)
-   ```
+### Test coverage gaps
 
-3. **Refine with Tabnine**  
-   Highlight the function, press `Ctrl+Space`, and Tabnine will offer type hints or suggest a more efficient algorithm if possible.
+I started prompting for test cases in a specific way that worked well:
 
-> **Concrete Gain:** In a recent sprint, the average time to scaffold a new utility module dropped from 12 minutes to 3 minutes—an 80 % reduction.
+```
+Given this function [paste code], write edge-case tests 
+for: null inputs, boundary values, and error paths. 
+Use [test framework] with [assertion style].
+```
 
----
+This produced tests that covered roughly 80% of what I'd have written manually, in about a quarter of the time. The remaining 20% — tests that encode business logic assumptions or domain-specific invariants — still required my judgment. AI doesn't know your domain rules unless you tell it.
 
-## 3. Debugging With AI: “What’s Wrong?” in Seconds
+### Debugging with context
 
-- **Use Copilot’s “Explain” Feature**  
-  Place the cursor on an error line, then press `Ctrl+Shift+E`. Copilot generates a short explanation.
+When I paste a stack trace plus the relevant code into a chat interface, I get a useful hypothesis within seconds. Not always the correct diagnosis, but usually a reasonable starting point that saves me from opening six files I didn't need to look at. The key is providing enough context — the full error, the function, and what I expected to happen. Vague inputs produce vague help.
 
-  ```python
-  # Error: NameError: name 'median' is not defined
-  ```
-  Copilot answer: “The `median` function is part of the `statistics` module; import it or use `numpy.median`.”
+### Code review preparation
 
-- **ChatGPT Code Review Bot**  
-  In a PR, comment `@ChatGPT Review this change` and let the bot annotate potential bugs or performance issues.
+Before submitting a PR, I run my diff through a model with a specific prompt: "Review this diff for logic errors, naming inconsistencies, and missing error handling. Don't suggest style changes — focus on correctness." This catches maybe 2-3 real issues per PR that I would have missed. It's not a replacement for human review, but it's a useful first pass.
 
-  ```diff
-  - def quick_sort(arr):
-  + def quick_sort(arr: list[int]) -> list[int]:
-  ```
+## Where It Didn't Help (or Made Things Worse)
 
-  The bot flags missing type hints and suggests adding `List[int]`.
+### Architecture decisions
 
----
+I tried using AI to explore system design trade-offs. The output was fluent and confident, but it consistently missed constraints specific to my situation — existing infrastructure, team skill levels, legacy system dependencies. I found myself spending more time correcting and filtering suggestions than I would have spent thinking through the problem myself. Architecture remains stubbornly human work.
 
-## 4. Documentation: Auto‑Generate README Stubs
+### Complex debugging with multiple interacting systems
 
-1. **Write a Docstring**  
-   ```python
-   """
-   Calculates the Fibonacci sequence up to `n` terms.
-   Parameters:
-       n (int): The number of terms.
-   Returns:
-       List[int]: Sequence of Fibonacci numbers.
-   """
-   ```
+When a bug spans a frontend state manager, an API layer, a caching layer, and a database trigger, AI assistance became a liability. The model would confidently identify one component as the source, I'd chase that lead, find nothing, and lose 20-30 minutes. Manual debugging with breakpoints and logging remained faster for these cross-cutting issues.
 
-2. **Prompt the AI**  
-   `Generate a README section that explains usage with examples.`
+### Learning unfamiliar codebases
 
-3. **Paste the Output**  
-   The AI produces:
+I tested whether AI could help me navigate a new large codebase by asking questions about its structure. The answers sounded plausible but contained subtle hallucinations — function names that didn't exist, relationships between modules that were wrong. I ended up trusting grep and the call graph more than AI-generated explanations.
 
-   ```markdown
-   ## Fibonacci Calculator
+## The Workflow I Settled On
 
-   This module provides a simple function to compute the Fibonacci sequence.
+After the measurement period, my stable workflow looks like this:
 
-   ### Usage
+**Start of session:** I describe the task to myself in a comment block before touching code. This is non-negotiable. Without this step, I use AI to generate code I don't fully understand, and the defect rate climbs.
 
-   ```python
-   from fib import fibonacci
-   print(fibonacci(10))
-   # Output: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
-   ```
-   ```
+**During implementation:**
+1. I write the function signature and docstring myself — this forces me to commit to an interface
+2. I use inline completion for the implementation body
+3. I review every suggestion character by character before accepting
+4. I write tests myself for business logic; I use AI for edge cases and fixtures
 
-> **Efficiency:** A single function’s docstring and README can be auto‑generated in under 30 seconds, cutting documentation lag by more than half.
+**Before committing:**
+1. I run my diff through a review prompt
+2. I check that I can explain every line of generated code to a colleague without notes
+3. If I can't explain it, I rewrite it
 
----
+This last rule is the one that matters most. If code appears in my PR that I can't defend, it doesn't belong in my PR.
 
-## 5. Code Review: AI as an Extra Pair of Eyes
+## The Honest Trade-Off
 
-- **Sourcery** runs on every PR and surfaces suggestions like:
+The thing nobody tells you about AI-assisted coding: it shifts your bottleneck from *typing* to *reviewing*. You produce code faster, but you spend more mental energy evaluating whether that code is correct. For me, the cognitive load rating during coding actually increased by about 1.5 points on average, even though time-to-PR decreased by 25-30%.
 
-  - Inline variable renaming for clarity.
-  - Replacing a `for` loop with a comprehension.
-  - Detecting dead code.
+What this means practically: I need more recovery time between coding blocks. I used to be able to do 4-5 hours of focused implementation work in a day. Now I cap it at 3 hours, because the reviewing and validating is genuinely tiring in a different way than writing was.
 
-- **Copilot Chat** can answer reviewer questions on the spot, e.g., “Why did you use `@staticmethod` here?” giving a reasoning snippet.
+This isn't a dealbreaker for me — the throughput gain is real, and the defect rate stayed flat (meaning I'm not shipping more bugs just to move faster). But if your work already feels cognitively saturated, adding AI assistance might not feel like a gift. It might just change *what* exhausts you.
 
-By delegating surface‑level review tasks to AI, human reviewers free up roughly 25 % of their time for architectural decisions.
+## Specific Tools and Prompts Worth Stealing
 
----
+For anyone reading this who wants to experiment:
 
-## 6. Workflow Integration: Seamless AI in the Day
+- **Scaffolding prompt:** "Create a [framework] module that handles [specific responsibility]. Include input validation, error types, and a factory function for testing. No business logic — just structure."
 
-| Task | Tool | Integration |
-|------|------|-------------|
-| Code Completion | Copilot | VS Code built‑in |
-| Refactoring | Sourcery | GitHub PR checklist |
-| Linting | Black + Flake8 | GitHub Actions |
-| Unit Test Generation | Tabnine | VS Code snippet |
+- **Test prompt:** "Write tests for [function] covering these specific cases: [list them]. Assert exact return values, not truthy checks. Mock external dependencies at [boundary]."
 
-I maintain a `.devcontainer.json` that pre‑installs all extensions, so any new machine starts with the same AI stack.
+- **Review prompt:** "This diff is going to production. Find: (1) logic errors, (2) unhandled error paths, (3) variable names that don't match their contents, (4) missing null checks on external data."
 
----
+- **Debug prompt:** "Here is the error: [paste]. Here is the function: [paste]. Here is what I expected: [describe]. What are the 3 most likely causes, ranked by probability?"
 
-## 7. Honest Limitation: Trust, but Verify
+## What I'd Tell Someone Starting Out
 
-AI can generate code that *looks* correct but harbors subtle bugs or security flaws. In one instance, Copilot suggested using an `eval()` call on user input for a simple
+If you're beginning to integrate AI into your development workflow:
+
+Start with the lowest-risk, highest-reward use case — boilerplate generation and test fixtures. Measure your time on these tasks for two weeks before and after. Be honest about whether you're actually faster or just feel faster.
+
+Build the habit of explaining generated
