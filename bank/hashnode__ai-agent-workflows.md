@@ -1,72 +1,64 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Practical Guide to Orchestration
+# Building AI Agent Workflows That Actually Work
 
-When I first started building AI agents, I treated them like magic boxes. You fed them a prompt, and out came a perfect answer. It worked for simple chatbots, but when I tried to build an agent that could actually *do* things—like reading an email, extracting the key dates, and updating a CRM database—the system fell apart. The agent would hallucinate a date, or forget to save the record, or get stuck in an infinite loop trying to fix a minor formatting error.
+I used to think that "AI agents" were just fancy chatbots with a memory. I was wrong. An agent is a system that perceives its environment, makes a decision, takes an action, and observes the result. When you string these together into a workflow, you stop asking the AI to "write a blog post" and start asking it to "research five competitors, summarize their pricing, and draft a comparison table."
 
-The shift from simple chat to reliable workflow was the hardest part of my journey. It wasn’t about finding a smarter model; it was about changing how the model interacts with the world. I stopped asking the AI to "do the job" and started designing a workflow where the AI performs one specific, verifiable step at a time.
+The difference is execution. Here is how I build reliable AI agent workflows, the tools I use, and the one trade-off that keeps me up at night.
 
-Here is how I structure AI agent workflows to ensure they are robust, traceable, and actually useful for business operations.
+### The Core Concept: Perception, Decision, Action
 
-## 1. Decompose the Goal into Atomic Steps
+Most people start with a prompt. I start with a loop.
 
-The biggest mistake developers make is giving an agent a complex, multi-step instruction in a single prompt. LLMs are probabilistic, not deterministic. If you ask an agent to "Find the top 5 competitors, analyze their pricing, and write a summary report," the model might skip the analysis or invent data to fill the gap.
+1.  **Perception:** The agent gathers data. This could be reading a file, querying a database, or scraping a webpage.
+2.  **Decision:** The agent analyzes that data against a set of rules or a large language model (LLM) to determine the next step.
+3.  **Action:** The agent performs a task. This could be sending an email, updating a spreadsheet, or calling an API.
+4.  **Observation:** The agent checks the result of the action. Did it work? If not, it loops back.
 
-Instead, I break the goal down into atomic actions. For a competitive analysis agent, the workflow looks like this:
+This loop is what separates a simple script from an agent.
 
-1.  **Search:** Query a search engine or database for competitor names.
-2.  **Retrieve:** Fetch the pricing page URL for each competitor.
-3.  **Extract:** Parse the HTML or text to find specific price points.
-4.  **Validate:** Check if the extracted data matches a expected format (e.g., a number).
-5.  **Synthesize:** Compile the validated data into a final report.
+### My Toolkit
 
-By separating these steps, I can isolate failures. If the extraction fails, I don’t need to re-run the search; I just retry the extraction step. This modularity is the backbone of any reliable agent workflow.
+I don’t use one tool for everything. I layer them.
 
-## 2. Use Structured Output for Inter-Step Communication
+*   **Orchestration:** I use **LangGraph** or **AutoGen** for complex multi-agent conversations. For simpler, linear workflows, **LangChain** is still the standard. It handles the chaining of prompts and tools.
+*   **Execution:** I run these on **Python** scripts. You need code to handle errors, manage state, and call external APIs.
+*   **Memory:** I use **Vector Databases** like **Pinecone** or **ChromaDB** to store context. Without this, the agent forgets everything between turns.
+*   **Tools:** I expose functions as tools. For example, a `get_weather()` function or a `send_slack_message()` function. The LLM decides *when* to call these tools based on the user’s request.
 
-When one part of the workflow hands data to the next, you need a strict contract. If I let the agent output free-form text, the next step might fail to parse the data. I enforce structured output, usually JSON, at every stage.
+### A Concrete Example: The Research Agent
 
-For example, in the extraction step above, I define a schema:
+Here is a workflow I built for market research. It’s not magic; it’s just structured code.
+
+1.  **Input:** The user provides a list of 10 competitor URLs.
+2.  **Step 1: Scraping.** The agent uses a tool like `BeautifulSoup` or `Playwright` to fetch the HTML of each URL. It extracts the pricing table and feature list.
+3.  **Step 2: Summarization.** The agent sends the extracted text to an LLM (like GPT-4 or Claude) with a prompt: "Summarize the key features and pricing tiers for each competitor."
+4.  **Step 3: Comparison.** The agent takes the summaries and formats them into a Markdown table.
+5.  **Step 4: Output.** The agent saves the table to a CSV file and emails it to the user.
+
+If step 2 fails (e.g., the LLM returns a malformed response), the agent retries with a stricter prompt. If step 1 fails (e.g., the URL is down), the agent logs the error and moves to the next URL.
+
+### The One Honest Limitation: Hallucination in Tool Use
+
+The biggest challenge isn’t the LLM’s intelligence; it’s **tool selection**.
+
+An LLM might decide to call the `send_email` tool when it should have called `update_database`. This is called "hallucination of action." To mitigate this, I use **structured output**. Instead of letting the LLM guess the parameters, I force it to return a JSON object with specific fields. For example:
 
 ```json
 {
-  "competitor_name": "string",
-  "pricing_tier": "string",
-  "price_usd": "number",
-  "currency": "string"
+  "action": "send_email",
+  "recipient": "user@example.com",
+  "subject": "Research Complete",
+  "body": "Here is the report."
 }
 ```
 
-The agent is instructed: "Output *only* valid JSON matching this schema. Do not include markdown formatting or explanatory text." This ensures that the subsequent synthesis step receives clean, predictable data. If the agent fails to produce valid JSON, the workflow can trigger a retry or flag the error for human review, rather than propagating garbage data downstream.
+Then, my code validates this JSON before executing the action. If the JSON is invalid, the agent retries. This adds latency but increases reliability.
 
-## 3. Implement Human-in-the-Loop for Critical Actions
+### Why This Matters
 
-AI agents are great at processing information, but they are risky when it comes to taking irreversible actions. I never let an agent send an email or delete a database record without a confirmation step.
+Most AI tutorials show you how to chat with a bot. They don’t show you how to make the bot *do* things. Agent workflows turn AI from a conversational partner into a worker.
 
-In my workflow, I use a "review gate" for high-stakes actions. The agent prepares the action (e.g., drafts an email response based on customer sentiment) and presents it to a human operator via a simple interface. The human clicks "Approve" or "Edit." Only then does the agent execute the final action.
+The trade-off? Complexity. A simple prompt is easy to debug. A multi-step agent workflow with memory, tool calling, and error handling is hard to debug. You need to log every step, every tool call, and every LLM response. But when it works, it works at scale.
 
-This doesn’t slow down the process significantly, but it builds trust. It also provides a rich dataset for fine-tuning later, as I can see exactly where the agent’s judgment diverged from human judgment.
-
-## 4. Handle Errors with Explicit Retry Logic
-
-AI models are not perfect. They might miss a key detail or produce an invalid response. A robust workflow must anticipate failure. I implement explicit retry logic with exponential backoff for transient errors.
-
-If an API call fails, the agent waits a few seconds and tries again. If the LLM returns an invalid JSON structure, the agent parses the error, corrects the prompt slightly (e.g., "You missed a comma"), and retries. I limit the number of retries to prevent infinite loops. If the agent fails after three attempts, it logs the error and passes control to a human supervisor.
-
-## 5. The Trade-Off: Latency vs. Accuracy
-
-The main downside of this structured approach is latency. A simple chat response takes a second. A multi-step workflow with validation, retries, and human review can take minutes. You are trading speed for reliability.
-
-For real-time customer support, this might be too slow. But for tasks like monthly reporting, data enrichment, or complex research, the trade-off is worth it. You get accurate, verifiable results instead of a fast but potentially flawed guess.
-
-## Tools I Use
-
-I don’t build these workflows from scratch every time. I use orchestration platforms that handle the state management, retry logic, and tool calling. My go-to tools are:
-
-*   **LangGraph:** For building stateful, multi-actor applications with fine-grained control over the flow.
-*   **LangChain:** For connecting models to tools and managing prompts.
-*   **Docker:** To containerize the agent environment, ensuring consistent dependencies.
-
-## Conclusion
-
-Building AI agents is less about prompting and more about engineering. By decomposing tasks, enforcing structure, and building in error handling, you create workflows that are not just clever, but dependable. Start small, validate each step, and always keep a human in the loop for critical decisions. That’s how you move from AI experiments to AI products.
+Start small. Build one agent that does one thing well. Then add memory. Then add more tools. Don’t try to build a general-purpose assistant on day one.
