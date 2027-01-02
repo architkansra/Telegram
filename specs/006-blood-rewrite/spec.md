@@ -88,13 +88,14 @@ The safe hybrid boundary keeps existing Python live adapters for network, AI, du
 - **FR-036**: Port pure suggestion focus rotation, market-fetch gating, cursor advancement, and bounded report text without LLM or file writes.
 - **FR-037**: Port pure clip-team running-key guard, alternate-video filtering, and query selection without search, LLM, skill installation, or clipping execution.
 - **FR-038**: Port pure settings typed override get/set, duplicate-free updates, and typed fallbacks without JSON file writes.
+- **FR-039**: Port pure auditor overdue-work, manager freshness/status, frozen-checkout, and ledger-count helpers without file reads or error recording.
 
 ## Success Criteria
 
 ### Measurable Outcomes
 
 - **SC-001**: `blood check` and `blood lint` pass.
-- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (132 tests).
+- **SC-002**: All current Blood tests pass with `blood test --engine native --offline` (136 tests).
 - **SC-003**: The existing Python regression suite passes, including offline Git/state-sync and AI/publishing/media/workflow adapter tests.
 - **SC-004**: The change is delivered through the existing focused draft pull request without merging PR #68.
 
