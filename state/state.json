@@ -221,8 +221,8 @@
     "stale-feature-flags-seven-tills-took-10-off-one-took-it-pers": 1798854593.833239
   },
   "warmup": {
-    "last_run": "2027-01-02 01:08",
-    "spent": 9,
+    "last_run": "2027-01-02 01:53",
+    "spent": 17,
     "queue_posts": 11,
     "bank_posts": 1
   },
