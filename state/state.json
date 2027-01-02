@@ -98,11 +98,11 @@
   "last_commit": "2653e5c39cdc6e7201eedf0af2a2ab11abcdf20c",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "auckland vs northern districts",
+    "topic": "The Hidden Cost of 24/7 Automation: Why 73% of AI Systems Fail Within 18 Months",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -228,7 +228,8 @@
     "ghosh-haryana-governor-removal": 1798863899.1078205,
     "a-rust-gpu-driver-on-a-google-cloud-t4-gemma-4-at-the-speed-": 1798864296.0076296,
     "cbi-bribery-case-union-bank": 1798864538.6840072,
-    "auckland-vs-northern-districts": 1798864790.8453462
+    "auckland-vs-northern-districts": 1798864790.8453462,
+    "the-hidden-cost-of-24-7-automation-why-73-of-ai-systems-fail": 1798864951.2916214
   },
   "warmup": {
     "last_run": "2027-01-02 04:33",
