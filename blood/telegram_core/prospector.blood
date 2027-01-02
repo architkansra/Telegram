@@ -1,0 +1,98 @@
+namespace telegram_core
+
+pub fn prospect_domain_banned(domain: str) -> bool {
+    let low = std.text.ascii_lower_str(domain)
+    low.contains("crypto")
+        || low.contains("betting")
+        || low.contains("casino")
+        || low.contains("gambling")
+        || low.contains("porn")
+        || low.contains("adult")
+}
+
+pub fn prospect_seed_keywords(query: str) -> str {
+    let words = Vec.new()
+    for word in query.split_whitespace() {
+        let cleaned = word.trim_matches("\"")
+        if !cleaned.is_empty() && !cleaned.starts_with("site:") {
+            words.push(cleaned.clone())
+        }
+    }
+    let joined = std.text.join(words, " ")
+    if joined.len() > 80 {
+        joined[..std.text.floor_char_boundary(joined, 80)].clone()
+    } else {
+        joined
+    }
+}
+
+pub fn prospect_cursor(index: u64, seeds_total: u64) -> u64 {
+    index % std.num.max(seeds_total, 1)
+}
+
+pub fn prospect_budget_allows(deadline: f64, now: f64, budget: i64) -> bool {
+    now <= deadline && budget > 0
+}
+
+pub fn prospect_score_clamped(score: i64) -> i64 {
+    std.num.min(100, std.num.max(0, score))
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ProspectScoreDecision { Retry, Known, Add }
+
+pub fn prospect_score_decision(score: i64, min_score: i64) -> ProspectScoreDecision {
+    if score < 0 {
+        .Retry
+    } else if score < min_score {
+        .Known
+    } else {
+        .Add
+    }
+}
+
+pub fn prospect_contact(email: str) -> str {
+    if email.is_empty() {
+        "dm-or-form"
+    } else {
+        "email"
+    }
+}
+
+test "prospector banned domains fail closed" {
+    assert prospect_domain_banned("Crypto.example")
+    assert prospect_domain_banned("betting.example")
+    assert prospect_domain_banned("casino.example")
+    assert prospect_domain_banned("gambling.example")
+    assert prospect_domain_banned("porn.example")
+    assert prospect_domain_banned("adult.example")
+    assert !prospect_domain_banned("example.com")
+}
+
+test "prospector seed keywords remove operators quotes and bound length" {
+    assert prospect_seed_keywords("  \"AI tools\" site:example.com \"free automation\"  ") == "AI tools free automation"
+    assert prospect_seed_keywords("site:example.com") == ""
+    let long_query = ""
+    for i in 0..20 {
+        long_query.push("word ")
+    }
+    assert prospect_seed_keywords(long_query).len() <= 80u64
+}
+
+test "prospector cursor and budget rules are bounded" {
+    assert prospect_cursor(7, 3) == 1u64
+    assert prospect_cursor(7, 0) == 0u64
+    assert prospect_budget_allows(1000.0, 1000.0, 1)
+    assert !prospect_budget_allows(1000.0, 1001.0, 1)
+    assert !prospect_budget_allows(1000.0, 1000.0, 0)
+}
+
+test "prospector score and contact decisions preserve retry behavior" {
+    assert prospect_score_clamped(-5) == 0
+    assert prospect_score_clamped(150) == 100
+    assert prospect_score_decision(-1, 60) == .Retry
+    assert prospect_score_decision(59, 60) == .Known
+    assert prospect_score_decision(60, 60) == .Add
+    assert prospect_contact("") == "dm-or-form"
+    assert prospect_contact("owner@example.com") == "email"
+}

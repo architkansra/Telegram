@@ -1,0 +1,26 @@
+namespace telegram_core
+
+pub fn normalized_duplicate(existing: Vec<str>, candidate: str) -> bool {
+    let normalized = normalize_content(candidate)
+    for item in existing {
+        if normalize_content(item) == normalized {
+            return true
+        }
+    }
+    false
+}
+
+pub fn ready_slot_duplicate(posted_slugs: Vec<str>, content_hashes: Vec<str>, slug: str, fingerprint: str) -> bool {
+    posted_slugs.contains(slug) || content_hashes.contains(fingerprint)
+}
+
+test "normalized content duplicates are rejected" {
+    assert normalized_duplicate(["Hello   world"], " hello\nWORLD ")
+    assert !normalized_duplicate(["hello world"], "different content")
+}
+
+test "ready slots reject posted slugs and supplied fingerprints" {
+    assert ready_slot_duplicate(["slug-1"], ["fp-1"], "slug-1", "fp-2")
+    assert ready_slot_duplicate([], ["fp-1"], "slug-2", "fp-1")
+    assert !ready_slot_duplicate([], [], "slug-2", "fp-2")
+}

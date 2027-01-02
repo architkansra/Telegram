@@ -1,0 +1,80 @@
+namespace telegram_core
+
+pub struct LlmVote {
+    name: str,
+    approved: bool,
+    issues: str,
+}
+
+pub struct LlmVoteLists {
+    yes: Vec<str>,
+    no: Vec<str>,
+}
+
+pub fn llm_vote_lists(votes: Vec<LlmVote>) -> LlmVoteLists {
+    let yes = Vec.new()
+    let no = Vec.new()
+    for vote in votes {
+        if vote.approved {
+            yes.push(vote.name.clone())
+        } else {
+            no.push(vote.name.clone())
+        }
+    }
+    LlmVoteLists { yes, no }
+}
+
+fn llm_consensus_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn llm_consensus_issues(votes: Vec<LlmVote>, approved: bool) -> str {
+    if approved {
+        return ""
+    }
+    let unique = Vec.new()
+    for vote in votes {
+        if !vote.approved && !vote.issues.is_empty() && !unique.contains(vote.issues.clone()) {
+            unique.push(vote.issues.clone())
+        }
+    }
+    unique.sort_by { a, b => a.cmp(b) }
+    llm_consensus_truncate(std.text.join(unique, "; "), 500)
+}
+
+pub fn llm_consensus_majority(votes: Vec<LlmVote>) -> bool {
+    let lists = llm_vote_lists(votes)
+    lists.yes.len() >= lists.no.len()
+}
+
+pub fn llm_consensus_empty_block() -> str {
+    "saare brains down - koi voting nahi ho payi, post BLOCK"
+}
+
+test "LLM consensus lists and majority preserve tie approval" {
+    let votes: Vec<LlmVote> = [
+        LlmVote { name: "a", approved: true, issues: "" },
+        LlmVote { name: "b", approved: false, issues: "unsafe" },
+    ]
+    let lists = llm_vote_lists(votes)
+    assert lists.yes == ["a"]
+    assert lists.no == ["b"]
+    assert llm_consensus_majority(votes)
+    assert llm_consensus_issues(votes, false) == "unsafe"
+    assert llm_consensus_issues(votes, true) == ""
+}
+
+test "LLM consensus issues are sorted unique and empty rounds fail closed" {
+    let votes: Vec<LlmVote> = [
+        LlmVote { name: "a", approved: false, issues: "z" },
+        LlmVote { name: "b", approved: false, issues: "a" },
+        LlmVote { name: "c", approved: false, issues: "z" },
+    ]
+    assert llm_consensus_issues(votes, false) == "a; z"
+    assert llm_consensus_empty_block().contains("post BLOCK")
+    assert llm_vote_lists([]).yes.len() == 0u64
+}

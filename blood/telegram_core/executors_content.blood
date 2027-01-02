@@ -1,0 +1,119 @@
+namespace telegram_core
+
+fn executor_content_marker(byte: u8) -> bool {
+    byte == '#' || byte == '*' || byte == '-' || byte == ' '
+}
+
+fn executor_content_lstrip(text: str) -> str {
+    loop (i: u64 = 0) {
+        if i >= text.len() || !executor_content_marker(text.byte(i)) {
+            break text[i..].clone()
+        } else {
+            continue(i + 1)
+        }
+    }
+}
+
+fn executor_content_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub struct ExecutorContentNode {
+    tag: str,
+    children: Vec<str>,
+}
+
+pub fn executor_markdown_nodes(content: str) -> Vec<ExecutorContentNode> {
+    let nodes = Vec.new()
+    for block in content.lines() {
+        let line = executor_content_lstrip(block.trim()).trim()
+        if !line.is_empty() {
+            nodes.push(ExecutorContentNode { tag: "p", children: [line.clone()] })
+        }
+    }
+    if nodes.len() == 0 {
+        nodes.push(ExecutorContentNode { tag: "p", children: [executor_content_truncate(content, 200)] })
+    }
+    nodes
+}
+
+fn executor_tweet_clean(content: str) -> str {
+    let cleaned = std.text.replace(content, "*", "")
+    let cleaned = std.text.replace(cleaned, "_", "")
+    let cleaned = std.text.replace(cleaned, "`", "")
+    let cleaned = std.text.replace(cleaned, "#", "")
+    std.text.replace(cleaned, ">", "").trim().clone()
+}
+
+pub fn executor_split_tweets(content: str, limit: u64) -> Vec<str> {
+    let text = executor_tweet_clean(content)
+    if text.is_empty() || limit == 0 {
+        return []
+    }
+    let parts: Vec<str> = if text.contains("---") { text.split("---") } else { [text.clone()] }
+    let tweets = Vec.new()
+    for part_value in parts {
+        let part = part_value.trim().clone()
+        if part.is_empty() {
+            continue
+        }
+        while !part.is_empty() && tweets.len() < limit {
+            if part.len() <= 270 {
+                tweets.push(part.clone())
+                part = ""
+            } else {
+                let hard_cut = std.text.floor_char_boundary(part, 270)
+                let prefix = part[..hard_cut].clone()
+                let found = prefix.rfind(" ") ?? 0
+                let cut = if found > 80 { found } else if hard_cut > 0 { hard_cut } else { part.len() }
+                tweets.push(part[..cut].trim().clone())
+                part = part[cut..].trim().clone()
+            }
+        }
+        if tweets.len() >= limit {
+            break
+        }
+    }
+    if tweets.len() > 0 {
+        let last = tweets[tweets.len() - 1].clone()
+        if !last.contains("t.me/saanchitagents") {
+            let cta = "🤖 AI automation system: https://t.me/saanchitagents"
+            if last.len() + cta.len() + 2 <= 280 {
+                let index = tweets.len() - 1
+                tweets[index] = "${last}\n\n${cta}"
+            } else {
+                tweets.push(cta)
+            }
+        }
+    }
+    tweets
+}
+
+test "Markdown nodes strip block markers and retain a bounded fallback" {
+    let nodes = executor_markdown_nodes("# Hello\n* world\n\n")
+    assert nodes.len() == 2u64
+    assert nodes[0].tag == "p"
+    assert nodes[0].children[0] == "Hello"
+    assert nodes[1].children[0] == "world"
+    let fallback = executor_markdown_nodes(" \n# ")
+    assert fallback.len() == 1u64
+    assert fallback[0].children[0] == " \n# "
+}
+
+test "tweet splitting cleans markup bounds parts and appends the channel CTA" {
+    let tweets = executor_split_tweets("# Hello *world*\n\n---\nSecond", 5)
+    assert tweets.len() == 2u64
+    assert tweets[0] == "Hello world"
+    assert tweets[1].contains("Second")
+    assert tweets[1].contains("https://t.me/saanchitagents")
+    assert executor_split_tweets("", 5).len() == 0u64
+    assert executor_split_tweets("hello", 0).len() == 0u64
+    let long = executor_split_tweets(std.text.repeat("x", 600), 2)
+    assert long.len() == 3u64
+    assert long[0].len() <= 270u64
+    assert long[1].len() <= 270u64
+}

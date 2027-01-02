@@ -1,0 +1,57 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ResultStatus { Posted, Failed, Draft }
+
+pub fn result_status(result: str) -> ResultStatus {
+    let text = std.text.lower(result)
+    if text.contains("review karo") || text.contains("queue ho gaya") {
+        .Draft
+    } else if text.contains("execution failed")
+        || text.contains("key missing")
+        || text.contains("no executor")
+        || text.contains("nahi mila")
+        || text.contains("nahi hua")
+        || text.contains("chat not found")
+        || text.contains("draft safe")
+        || text.contains("available nahi tha")
+        || text.contains("invalid_grant") {
+        .Failed
+    } else if (text.contains("live:")
+        || text.contains("post live")
+        || text.contains("posted")
+        || text.contains("published")
+        || text.contains("done:"))
+        && (text.contains("http://") || text.contains("https://")) {
+        .Posted
+    } else if text.contains("fail") || text.contains("error") || text.contains("not found") {
+        .Failed
+    } else {
+        .Posted
+    }
+}
+
+pub fn should_retry(status: ResultStatus, result: str, attempts: u64) -> bool {
+    if status != .Failed || attempts >= 3 {
+        return false
+    }
+    let text = std.text.lower(result)
+    !(text.contains("credits depleted")
+        || text.contains("payment required")
+        || text.contains("rate limit")
+        || text.contains("too many requests")
+        || text.contains("quota"))
+}
+
+test "classifies execution results" {
+    assert result_status("Done: https://example.com/post") == .Posted
+    assert result_status("execution failed: missing key") == .Failed
+    assert result_status("Draft ready (review karo)") == .Draft
+}
+
+test "retries failures except quota errors" {
+    assert should_retry(.Failed, "execution failed", 1)
+    assert !should_retry(.Failed, "rate limit exceeded", 1)
+    assert !should_retry(.Failed, "execution failed", 3)
+    assert !should_retry(.Posted, "execution failed", 1)
+}

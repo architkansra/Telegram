@@ -1,0 +1,214 @@
+namespace telegram_core
+
+pub struct SourceDirectVideo {
+    video_id: str,
+    title: str,
+    published: str,
+    url: str,
+    kind: str,
+    clip: Option<SourceClipRange>,
+}
+
+fn source_id_after(
+    text: str,
+    from_at: u64,
+    min_len: u64,
+    max_len: u64,
+    digits_only: bool,
+) -> Option<str> {
+    let finish_at = from_at
+    for i in from_at..text.len() {
+        if i - from_at >= max_len {
+            finish_at = i
+            break
+        }
+        let b = text.byte(i)
+        let digit = b >= '0' && b <= '9'
+        let word = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
+            || digit || b == '_' || b == '-'
+        if (digits_only && !digit) || (!digits_only && !word) {
+            finish_at = i
+            break
+        }
+        finish_at = i + 1
+    }
+    if finish_at - from_at < min_len {
+        return .None
+    }
+    .Some(text[from_at..finish_at].clone())
+}
+
+fn source_marker_id(
+    url: str,
+    lower: str,
+    marker: str,
+    min_len: u64,
+    max_len: u64,
+    digits_only: bool,
+) -> Option<str> {
+    let at = lower.find(marker) ?? lower.len()
+    if at >= lower.len() {
+        return .None
+    }
+    source_id_after(url, at + marker.len(), min_len, max_len, digits_only)
+}
+
+fn source_direct_id(url: str) -> str {
+    let out = ""
+    for i in 0..url.len() {
+        let b = url.byte(i)
+        let valid = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z')
+            || (b >= '0' && b <= '9') || b == '_' || b == '-'
+        if valid {
+            out.push(std.text.from_scalar(b.to_u32()))
+        } else {
+            out.push("_")
+        }
+    }
+    if out.len() > 80 {
+        let start = std.text.floor_char_boundary(out, out.len() - 80)
+        out[start..out.len()].clone()
+    } else {
+        out
+    }
+}
+
+struct SourceDirectMeta {
+    kind: str,
+    fallback_title: str,
+}
+
+fn source_direct_make(
+    id: str,
+    title: str,
+    url: str,
+    meta: SourceDirectMeta,
+) -> SourceDirectVideo {
+    let actual_title = if title.is_empty() { meta.fallback_title.clone() } else { title.clone() }
+    SourceDirectVideo {
+        video_id: id.clone(),
+        title: actual_title,
+        published: "",
+        url: url.clone(),
+        kind: meta.kind.clone(),
+        clip: source_time_range(title),
+    }
+}
+
+pub fn source_direct_video(url: str, title: str) -> Option<SourceDirectVideo> {
+    let lower = std.text.ascii_lower_str(url)
+    let twitch = source_marker_id(url, lower, "twitch.tv/videos/", 1, 20, true)
+    if twitch is .Some {
+        let .Some(id) = twitch else { return .None }
+        let fallback = "Twitch ${id}"
+        return .Some(source_direct_make(id, title, url, SourceDirectMeta { kind: "twitch", fallback_title: fallback }))
+    }
+
+    let youtube = if lower.contains("youtube.com/watch?v=") {
+        source_marker_id(url, lower, "youtube.com/watch?v=", 6, 20, false)
+    } else if lower.contains("youtu.be/") {
+        source_marker_id(url, lower, "youtu.be/", 6, 20, false)
+    } else {
+        Option<str>.None
+    }
+    if youtube is .Some {
+        let .Some(id) = youtube else { return .None }
+        let fallback = id.clone()
+        return .Some(source_direct_make(id, title, url, SourceDirectMeta { kind: "youtube", fallback_title: fallback }))
+    }
+
+    if lower.contains("tiktok.com/@") {
+        let handle_at = lower.find("tiktok.com/@") ?? lower.len()
+        let video_at = lower.find("video/") ?? lower.len()
+        if handle_at >= lower.len() || video_at >= lower.len() || video_at <= handle_at {
+            return .None
+        }
+        let id = source_id_after(url, video_at + 6, 1, 20, true)
+        if id is .Some {
+            let .Some(value) = id else { return .None }
+            let fallback = value.clone()
+            return .Some(source_direct_make(value, title, url, SourceDirectMeta { kind: "tiktok", fallback_title: fallback }))
+        }
+    }
+
+    let instagram = if lower.contains("instagram.com/p/") {
+        source_marker_id(url, lower, "instagram.com/p/", 1, 80, false)
+    } else if lower.contains("instagram.com/reel/") {
+        source_marker_id(url, lower, "instagram.com/reel/", 1, 80, false)
+    } else {
+        Option<str>.None
+    }
+    if instagram is .Some {
+        let .Some(id) = instagram else { return .None }
+        let fallback = id.clone()
+        return .Some(source_direct_make(id, title, url, SourceDirectMeta { kind: "instagram", fallback_title: fallback }))
+    }
+
+    if lower.contains("x.com/") || lower.contains("twitter.com/") {
+        let x = if lower.contains("/statuses/") {
+            source_marker_id(url, lower, "/statuses/", 1, 30, true)
+        } else if lower.contains("/status/") {
+            source_marker_id(url, lower, "/status/", 1, 30, true)
+        } else {
+            Option<str>.None
+        }
+        if x is .Some {
+            let .Some(id) = x else { return .None }
+            let fallback = id.clone()
+            return .Some(source_direct_make(id, title, url, SourceDirectMeta { kind: "x", fallback_title: fallback }))
+        }
+    }
+
+    if lower.ends_with(".mp4") || lower.contains(".mp4?") {
+        let id = source_direct_id(url)
+        return .Some(source_direct_make(id, title, url, SourceDirectMeta { kind: "direct", fallback_title: "Direct video" }))
+    }
+    .None
+}
+
+test "direct source URLs preserve IDs titles and clip ranges" {
+    if source_direct_video("https://twitch.tv/videos/123456", "Clip (00:01:00 - 00:02:00)") is .Some(video) {
+        assert video.video_id == "123456"
+        assert video.title == "Clip (00:01:00 - 00:02:00)"
+        assert video.kind == "twitch"
+        assert video.clip is .Some
+    } else {
+        assert false
+    }
+    if source_direct_video("https://youtu.be/abcDEF_123-", "") is .Some(video) {
+        assert video.video_id == "abcDEF_123-"
+        assert video.title == "abcDEF_123-"
+        assert video.kind == "youtube"
+    } else {
+        assert false
+    }
+    if source_direct_video("https://www.tiktok.com/@user/video/98765", "") is .Some(video) {
+        assert video.video_id == "98765"
+        assert video.kind == "tiktok"
+    } else {
+        assert false
+    }
+}
+
+test "direct source parser handles social and direct video fallbacks" {
+    if source_direct_video("https://instagram.com/reel/abc_123-", "") is .Some(video) {
+        assert video.video_id == "abc_123-"
+        assert video.kind == "instagram"
+    } else {
+        assert false
+    }
+    if source_direct_video("https://x.com/user/status/123456789", "") is .Some(video) {
+        assert video.video_id == "123456789"
+        assert video.kind == "x"
+    } else {
+        assert false
+    }
+    if source_direct_video("https://example.com/media/file.mp4?download=1", "") is .Some(video) {
+        assert video.kind == "direct"
+        assert video.title == "Direct video"
+        assert !video.video_id.is_empty()
+    } else {
+        assert false
+    }
+    assert source_direct_video("https://example.com/not-video", "").is_none()
+}

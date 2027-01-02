@@ -1,0 +1,84 @@
+namespace telegram_core
+
+fn jsonl_days_from_civil(year: i64, month: i64, day: i64) -> i64 {
+    let adjusted_year = if month <= 2 { year - 1 } else { year }
+    let era = (if adjusted_year >= 0 { adjusted_year } else { adjusted_year - 399 }) / 400
+    let year_of_era = adjusted_year - era * 400
+    let month_prime = if month > 2 { month - 3 } else { month + 9 }
+    let day_of_year = (153 * month_prime + 2) / 5 + day - 1
+    let day_of_era = year_of_era * 365 + year_of_era / 4 - year_of_era / 100 + day_of_year
+    era * 146097 + day_of_era - 719468
+}
+
+fn jsonl_iso_epoch(text: str) -> Option<f64> {
+    let source = text.trim()
+    if !iso_timestamp_valid(source) { return .None }
+    let year = std.num.parse_i64(source[0..4]) ?? 0
+    let month = std.num.parse_i64(source[5..7]) ?? 0
+    let day = std.num.parse_i64(source[8..10]) ?? 0
+    let days = jsonl_days_from_civil(year, month, day)
+    if source.len() == 10 {
+        return .Some((days * 86400).to_f64())
+    }
+    let hour = std.num.parse_i64(source[11..13]) ?? 0
+    let minute = std.num.parse_i64(source[14..16]) ?? 0
+    let second = if source.len() >= 19 { std.num.parse_i64(source[17..19]) ?? 0 } else { 0 }
+    .Some((days * 86400 + hour * 3600 + minute * 60 + second).to_f64())
+}
+
+fn jsonl_event_timestamp(row: std.json.Value) -> Option<f64> {
+    if !(row is .Object) { return .None }
+    let .Some(timestamp) = object_member(row, "ts") else { return .None }
+    let .Some(number) = timestamp.as_f64() else {
+        let .Some(text) = timestamp.as_str() else { return .None }
+        return jsonl_iso_epoch(text)
+    }
+    .Some(number)
+}
+
+@derive(Copy, std.Eq, std.Ord)
+struct JsonlEventSortKey {
+    valid: bool,
+    timestamp: f64,
+    index: u64,
+}
+
+fn jsonl_trim_event_rows(path: str, rows: Vec<std.json.Value>) -> Vec<std.json.Value> {
+    let .Some(name) = std.path.file_name_view(path) else { return rows.clone() }
+    if name != "messages.jsonl" && name != "errors.jsonl" { return rows.clone() }
+    if rows.len() <= 400 { return rows.clone() }
+    let keys: Vec<JsonlEventSortKey> = []
+    for i in 0..rows.len() {
+        let timestamp = jsonl_event_timestamp(rows[i])
+        let valid = timestamp is .Some
+        let value = timestamp ?? 0.0
+        keys.push(JsonlEventSortKey { valid, timestamp: value, index: i })
+    }
+    keys.sort()
+    let start = keys.len() - 400
+    let output: Vec<std.json.Value> = []
+    for i in start..keys.len() {
+        output.push(rows[keys[i].index].clone())
+    }
+    output
+}
+
+test "JSONL ISO timestamps convert to UTC epoch seconds" {
+    assert jsonl_iso_epoch("1970-01-01T00:00:00Z") == .Some(0.0)
+    assert jsonl_iso_epoch("1970-01-02 00:00:00Z") == .Some(86400.0)
+    assert jsonl_iso_epoch("not-a-date").is_none()
+}
+
+test "JSONL event trim keeps the latest 400 rows by timestamp" {
+    let rows: Vec<std.json.Value> = []
+    for i in 0..405u64 {
+        let builder = std.json.object()
+        builder.push("ts", std.json.Value.from_u64((i * 37u64) % 405u64))
+        builder.push("n", std.json.Value.from_u64(i))
+        rows.push(builder.finish())
+    }
+    let trimmed = jsonl_trim_event_rows("state/messages.jsonl", rows)
+    assert trimmed.len() == 400u64
+    assert trimmed[0].get("ts")?.as_u64() == .Some(5u64)
+    assert trimmed[399].get("ts")?.as_u64() == .Some(404u64)
+}

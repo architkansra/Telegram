@@ -1,0 +1,83 @@
+namespace telegram_core
+
+pub fn web_query_from(text: str) -> str {
+    let stop: Vec<str> = ["this", "that", "with", "from", "your", "about", "into", "write", "make", "content", "post", "article", "karo", "banao", "please", "using", "should"]
+    let selected = Vec.new()
+    for word in ascii_words_lower(text, 4) {
+        if !stop.contains(word.clone()) {
+            selected.push(word.clone())
+        }
+        if selected.len() == 6 {
+            break
+        }
+    }
+    std.text.join(selected, " ")
+}
+
+pub fn web_query_valid(query: str) -> bool {
+    !query.is_empty() && query.len() >= 6
+}
+
+pub fn web_cache_valid(at: f64, now: f64) -> bool {
+    now - at < 1800.0
+}
+
+fn web_bullets(items: Vec<str>, limit: u64) -> str {
+    let lines = Vec.new()
+    for i in 0..std.num.min(limit, items.len()) {
+        lines.push("- ${items[i]}")
+    }
+    std.text.join(lines, "\n")
+}
+
+fn web_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn web_context_block(wiki: str, news: Vec<str>, hn: Vec<str>, reddit: Vec<str>, max_chars: u64) -> str {
+    let parts = Vec.new()
+    if !wiki.is_empty() {
+        parts.push("FACT (Wikipedia): ${wiki}")
+    }
+    if news.len() > 0 {
+        let bullets = web_bullets(news, 4)
+        parts.push("AAJ KI NEWS:\n${bullets}")
+    }
+    if hn.len() > 0 {
+        let bullets = web_bullets(hn, 3)
+        parts.push("TECH DISCUSSION (HN):\n${bullets}")
+    }
+    if reddit.len() > 0 {
+        let bullets = web_bullets(reddit, 3)
+        parts.push("COMMUNITY (Reddit):\n${bullets}")
+    }
+    if parts.len() == 0 {
+        return ""
+    }
+    let body = std.text.join(parts, "\n\n")
+    let block = "[FRESH WEB CONTEXT — public sources se abhi liya gaya. In facts ko use karo, kuch invent mat karo, aur content me specific detail banao:]\n${body}"
+    web_truncate(block, max_chars)
+}
+
+test "web radar query extraction removes stop words and bounds terms" {
+    assert web_query_from("Please write an article about AI automation tools for content") == "automation tools"
+    assert web_query_from("alpha beta gamma delta epsilon zeta eta theta") == "alpha beta gamma delta epsilon zeta"
+    assert web_query_valid("automation")
+    assert !web_query_valid("ai")
+    assert web_cache_valid(1000.0, 1000.0 + 1799.0)
+    assert !web_cache_valid(1000.0, 1000.0 + 1800.0)
+}
+
+test "web context block formats source limits and empty fail-safe" {
+    assert web_context_block("", [], [], [], 1600) == ""
+    let block = web_context_block("A fact", ["n1", "n2"], ["h1"], ["r1"], 1600)
+    assert block.contains("FACT (Wikipedia): A fact")
+    assert block.contains("AAJ KI NEWS:\n- n1\n- n2")
+    assert block.contains("TECH DISCUSSION (HN):\n- h1")
+    assert block.contains("COMMUNITY (Reddit):\n- r1")
+    assert web_context_block("A fact", [], [], [], 20).len() <= 20u64
+}

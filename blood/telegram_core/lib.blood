@@ -1,0 +1,182 @@
+namespace telegram_core
+
+@derive(std.Eq, std.Show)
+pub enum Command {
+    Start,
+    Pending,
+    AddTopic { topic: str },
+    SetInterval { job: str, seconds: u64 },
+    Routes,
+    RouteHere,
+    RouteOff,
+    AlarmOff,
+    Schedule,
+    ClipHere,
+    InstallSkill { skill: str },
+    Unknown { text: str },
+}
+
+pub fn parse_command(raw: str) -> Command {
+    let text = raw.trim()
+    let words = text.split_whitespace()
+    let name = words.get_cloned(0) ?? ""
+    if name == "/start" {
+        .Start
+    } else if name == "/pending" {
+        .Pending
+    } else if name == "/routes" {
+        .Routes
+    } else if name == "/routehere" {
+        .RouteHere
+    } else if name == "/routeoff" {
+        .RouteOff
+    } else if name == "/alarmoff" {
+        .AlarmOff
+    } else if name == "/schedule" {
+        .Schedule
+    } else if name == "/cliphere" {
+        .ClipHere
+    } else if name == "/addtopic" {
+        let topic = std.text.join(words.slice(1, words.len()), " ").trim()
+        if topic.is_empty() { .Unknown { text: raw.clone() } } else { .AddTopic { topic } }
+    } else if name == "/setinterval" {
+        let job = words.get_cloned(1) ?? ""
+        let seconds = std.num.parse_u64(words.get_cloned(2) ?? "") ?? 0
+        if job.is_empty() || seconds == 0 {
+            .Unknown { text: raw.clone() }
+        } else {
+            .SetInterval { job, seconds }
+        }
+    } else if name == "/installskill" {
+        let skill = std.text.join(words.slice(1, words.len()), " ").trim()
+        if skill.is_empty() { .Unknown { text: raw.clone() } } else { .InstallSkill { skill } }
+    } else {
+        .Unknown { text: raw.clone() }
+    }
+}
+
+@derive(std.Eq, std.Show)
+pub struct Proposal {
+    id: str,
+    job: str,
+    title: str,
+    body: str,
+    payload: str,
+    requires_approval: bool,
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum Decision { Approve, Reject }
+
+@derive(std.Eq, std.Show)
+pub struct Resolution {
+    proposal: Proposal,
+    decision: Decision,
+}
+
+pub struct ApprovalQueue {
+    pending: Map<str, Proposal>,
+}
+
+pub fn ApprovalQueue.new() -> ApprovalQueue {
+    ApprovalQueue { pending: Map.new() }
+}
+
+pub fn ApprovalQueue.add(mut queue: ApprovalQueue, proposal: Proposal) {
+    let id = proposal.id.clone()
+    queue.pending.insert(id, proposal.clone())
+}
+
+pub fn ApprovalQueue.pending_count(queue: ApprovalQueue) -> u64 {
+    queue.pending.len()
+}
+
+pub fn ApprovalQueue.resolve(mut queue: ApprovalQueue, id: str, decision: Decision) -> Option<Resolution> {
+    let found = queue.pending.remove(id)
+    if found is .Some(proposal) {
+        .Some(Resolution { proposal, decision })
+    } else {
+        .None
+    }
+}
+
+pub fn redact_line(line: str) -> str {
+    let colon = line.find(":") ?? line.len()
+    let equals = line.find("=") ?? line.len()
+    let at = if colon < equals { colon } else { equals }
+    if at >= line.len() {
+        return line.clone()
+    }
+    let key = std.text.ascii_lower_str(line[..at].trim())
+    let normalized = key.trim_matches("\"'")
+    let sensitive = normalized.contains("token")
+        || normalized.contains("secret")
+        || normalized.contains("password")
+        || normalized.contains("cookie")
+        || normalized == "key"
+        || normalized == "apikey"
+        || normalized.ends_with("_key")
+        || normalized.ends_with("-key")
+        || normalized == "authorization"
+    if sensitive {
+        let prefix = line[..at + 1]
+        "${prefix} [REDACTED]"
+    } else {
+        line.clone()
+    }
+}
+
+pub fn redact_credentials(text: str) -> str {
+    let lines = text.lines()
+    let out = ""
+    for i in 0..lines.len() {
+        if i > 0 {
+            out.push("\n")
+        }
+        out.push(redact_line(lines[i]))
+    }
+    out
+}
+
+test "parses Telegram commands" {
+    assert parse_command("/start") == .Start
+    assert parse_command("/pending") == .Pending
+    assert parse_command("/addtopic AI news") == .AddTopic { topic: "AI news" }
+    assert parse_command("/setinterval article 1800") == .SetInterval { job: "article", seconds: 1800 }
+    assert parse_command("/installskill blog") == .InstallSkill { skill: "blog" }
+}
+
+test "rejects malformed commands" {
+    assert parse_command("/addtopic") == .Unknown { text: "/addtopic" }
+    assert parse_command("/setinterval article nope") == .Unknown { text: "/setinterval article nope" }
+    assert parse_command("hello") == .Unknown { text: "hello" }
+}
+
+test "approval queue resolves once" {
+    let queue = ApprovalQueue.new()
+    queue.add(Proposal {
+        id: "p1",
+        job: "article",
+        title: "Title",
+        body: "Body",
+        payload: "{}",
+        requires_approval: true,
+    })
+    assert queue.pending_count() == 1
+    if queue.resolve("p1", .Approve) is .Some(resolution) {
+        assert resolution.decision == .Approve
+        assert resolution.proposal.id == "p1"
+    } else {
+        assert false
+    }
+    assert queue.pending_count() == 0
+    assert queue.resolve("p1", .Reject).is_none()
+}
+
+test "redacts credential assignments" {
+    let redacted = redact_credentials("\"TOKEN\": \"abc123\"\napi_key='xyz'\nmonkey=banana")
+    assert !redacted.contains("abc123")
+    assert !redacted.contains("xyz")
+    assert redacted.contains("[REDACTED]")
+    assert redacted.contains("monkey=banana")
+}

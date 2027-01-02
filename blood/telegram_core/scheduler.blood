@@ -1,0 +1,52 @@
+namespace telegram_core
+
+pub fn overdue_seconds(name: str, interval_seconds: f64, last_run: Map<str, f64>, now: f64) -> f64 {
+    now - (last_run.lookup(name) ?? 0.0) - interval_seconds
+}
+
+pub fn is_due(name: str, interval_seconds: f64, last_run: Map<str, f64>, retry_after: Map<str, f64>, now: f64) -> bool {
+    let retry_at = retry_after.lookup(name) ?? 0.0
+    if retry_at > now {
+        false
+    } else {
+        overdue_seconds(name, interval_seconds, last_run, now) >= 0.0
+    }
+}
+
+pub fn defer_timeout(mut retry_after: Map<str, f64>, name: str, interval_seconds: f64, now: f64) -> f64 {
+    let interval = std.num.max(0.0, interval_seconds)
+    let backoff = std.num.min(300.0, std.num.max(30.0, interval))
+    let retry_at = now + backoff
+    retry_after.insert(name.clone(), retry_at)
+    retry_at
+}
+
+pub fn clear_timeout(mut retry_after: Map<str, f64>, name: str) {
+    let _ = retry_after.remove(name.clone())
+}
+
+test "scheduler defers and clears timeout" {
+    let last_run = Map.new()
+    last_run.insert("social", 0.0)
+    let retry_after = Map.new()
+    assert is_due("social", 3600.0, last_run, retry_after, 10000.0)
+    let retry_at = defer_timeout(mut retry_after, "social", 3600.0, 10000.0)
+    assert retry_at == 10300.0
+    assert !is_due("social", 3600.0, last_run, retry_after, 10200.0)
+    assert is_due("social", 3600.0, last_run, retry_after, 10300.0)
+    clear_timeout(mut retry_after, "social")
+    assert retry_after.len() == 0
+}
+
+test "scheduler bounds short interval backoff" {
+    let retry_after = Map.new()
+    assert defer_timeout(mut retry_after, "article", 60.0, 500.0) == 560.0
+    assert defer_timeout(mut retry_after, "article", 10000.0, 500.0) == 800.0
+}
+
+test "scheduler orders overdue work" {
+    let last_run = Map.new()
+    last_run.insert("social", 100.0)
+    last_run.insert("article", 500.0)
+    assert overdue_seconds("social", 300.0, last_run, 1000.0) > overdue_seconds("article", 300.0, last_run, 1000.0)
+}

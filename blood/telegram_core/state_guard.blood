@@ -1,0 +1,103 @@
+namespace telegram_core
+
+pub fn has_conflict_markers(text: str) -> bool {
+    for line in text.lines() {
+        if line.starts_with("<<<<<<< ") || line.starts_with(">>>>>>> ") || line == "=======" {
+            return true
+        }
+    }
+    false
+}
+
+pub fn merge_timestamp(local: Option<f64>, remote: Option<f64>) -> Option<f64> {
+    if local is .Some(left) {
+        if remote is .Some(right) {
+            .Some(std.num.max(left, right))
+        } else {
+            .None
+        }
+    } else {
+        .None
+    }
+}
+
+pub fn merge_usage(base: f64, local: f64, remote: f64) -> f64 {
+    if local < base || remote < base {
+        std.num.max(local, remote)
+    } else {
+        local + remote - base
+    }
+}
+
+pub fn merge_cooldown(local: Option<f64>, remote: Option<f64>) -> Option<f64> {
+    if local is .Some(left) {
+        if remote is .Some(right) {
+            .Some(std.num.max(left, right))
+        } else {
+            .Some(left)
+        }
+    } else {
+        remote
+    }
+}
+
+pub fn merge_update_offset(local: i64, remote: i64) -> i64 {
+    std.num.max(local, remote)
+}
+
+pub fn campaign_until(value: f64) -> f64 {
+    std.num.max(0.0, value)
+}
+
+@derive(Copy)
+pub struct CampaignIdentity {
+    same_topic: bool,
+    same_starter: bool,
+}
+
+pub fn merge_campaign_until(local: f64, remote: f64, identity: CampaignIdentity) -> Option<f64> {
+    let left = campaign_until(local)
+    let right = campaign_until(remote)
+    if left == right && !(identity.same_topic && identity.same_starter) {
+        .None
+    } else {
+        .Some(std.num.max(left, right))
+    }
+}
+
+pub fn merge_manifest_status(local: str, remote: str) -> Option<str> {
+    if local == remote {
+        .Some(local.clone())
+    } else if (local == "ready_to_post" && remote == "posted")
+        || (local == "posted" && remote == "ready_to_post") {
+        .Some("posted")
+    } else if (local == "ready_to_post" && remote == "rejected")
+        || (local == "rejected" && remote == "ready_to_post") {
+        .Some("rejected")
+    } else {
+        .None
+    }
+}
+
+test "state guard detects conflict markers" {
+    assert has_conflict_markers("ok\n<<<<<<< HEAD\nlocal")
+    assert has_conflict_markers(">>>>>>> remote")
+    assert has_conflict_markers("=======\n")
+    assert !has_conflict_markers("normal state")
+}
+
+test "state guard merge rules fail closed on ambiguity" {
+    assert merge_timestamp(.Some(100.0), .Some(200.0)) == .Some(200.0)
+    assert merge_timestamp(.Some(100.0), .None).is_none()
+    assert merge_usage(10.0, 12.0, 15.0) == 17.0
+    assert merge_usage(10.0, 5.0, 15.0) == 15.0
+    assert merge_update_offset(10, 20) == 20
+    assert merge_campaign_until(100.0, 100.0, CampaignIdentity { same_topic: false, same_starter: true }).is_none()
+    assert merge_campaign_until(100.0, 200.0, CampaignIdentity { same_topic: false, same_starter: false }) == .Some(200.0)
+}
+
+test "manifest status merge is restricted" {
+    assert merge_manifest_status("ready_to_post", "posted") == .Some("posted")
+    assert merge_manifest_status("ready_to_post", "rejected") == .Some("rejected")
+    assert merge_manifest_status("posted", "rejected").is_none()
+}

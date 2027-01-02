@@ -1,0 +1,145 @@
+namespace telegram_core
+
+fn llm_word_byte(byte: u8) -> bool {
+    (byte >= 'a' && byte <= 'z') || (byte >= 'A' && byte <= 'Z')
+        || (byte >= '0' && byte <= '9') || byte == '_'
+}
+
+fn llm_think_tag_at(lower: str, at: u64) -> bool {
+    if !lower[at..].starts_with("<think") {
+        return false
+    }
+    let after = at + 6
+    if after >= lower.len() {
+        return false
+    }
+    let byte = lower.byte(after)
+    byte == '>' || byte == 'i' || byte == ' ' || byte == '\t' || byte == '\n' || byte == '\r'
+}
+
+fn llm_remove_thinking(text: str) -> str {
+    let lower = std.text.ascii_lower_str(text)
+    let start = loop (i: u64 = 0) {
+        if i >= lower.len() {
+            break lower.len()
+        }
+        if llm_think_tag_at(lower, i) {
+            break i
+        } else {
+            continue(i + 1)
+        }
+    }
+    if start >= lower.len() {
+        return text.clone()
+    }
+    let _open_end = lower[start..].find(">") ?? return text.clone()
+    let thinking = lower[start..].starts_with("<thinking")
+    let close_tag = if thinking { "</thinking>" } else { "</think>" }
+    let close = lower.find(close_tag) ?? lower.len()
+    let after = if close < lower.len() { close + close_tag.len() } else { lower.len() }
+    let combined = "${text[..start]}${text[after..]}"
+    llm_remove_thinking(combined)
+}
+
+fn llm_harmony_prefix(line: str) -> str {
+    let lower = std.text.ascii_lower_str(line)
+    let prefix = "assistantfinal"
+    if !lower.starts_with(prefix) {
+        return line.clone()
+    }
+    let end = prefix.len()
+    if end < line.len() && llm_word_byte(line.byte(end)) {
+        return line.clone()
+    }
+    line[end..].clone()
+}
+
+fn llm_remove_harmony(text: str) -> str {
+    let lines = Vec.new()
+    for line in text.split("\n") {
+        lines.push(llm_harmony_prefix(line))
+    }
+    std.text.join(lines, "\n")
+}
+
+pub fn llm_scrub_reasoning(text: str) -> str {
+    if text.is_empty() {
+        return ""
+    }
+    let without = llm_remove_thinking(text)
+    llm_remove_harmony(without).trim().clone()
+}
+
+fn llm_count_occurrences(text: str, needle: str) -> u64 {
+    loop (i: u64 = 0, count: u64 = 0) {
+        if i >= text.len() {
+            break count
+        }
+        let at = i + (text[i..].find(needle) ?? break count)
+        continue(at + needle.len(), count + 1)
+    }
+}
+
+fn llm_is_opener(line: str) -> bool {
+    let lower = std.text.ascii_lower_str(line.trim_start())
+    let openers: Vec<str> = ["the user", "we must", "we need", "we should", "okay", "alright", "let's", "i need to"]
+    for opener in openers {
+        if lower.starts_with(opener) {
+            let end = opener.len()
+            if end >= lower.len() || !llm_word_byte(lower.byte(end)) {
+                return true
+            }
+        }
+    }
+    false
+}
+
+pub fn llm_is_scratchpad(text: str) -> bool {
+    if text.is_empty() {
+        return false
+    }
+    let lines = text.trim().split("\n")
+    let openers = 0u64
+    for i in 0..std.num.min(8, lines.len()) {
+        if llm_is_opener(lines[i]) {
+            openers += 1
+        }
+    }
+    let prefix = text[..std.num.min(2000, text.len())].clone()
+    let lower = std.text.ascii_lower_str(prefix)
+    let verbs = llm_count_occurrences(lower, "let's verify")
+        + llm_count_occurrences(lower, "let's check")
+        + llm_count_occurrences(lower, "let's compute")
+        + llm_count_occurrences(lower, "let's see")
+        + llm_count_occurrences(lower, "let's think")
+        + llm_count_occurrences(lower, "we need to")
+        + llm_count_occurrences(lower, "we must to")
+        + llm_count_occurrences(lower, "we should to")
+        + llm_count_occurrences(lower, "let us verify")
+        + llm_count_occurrences(lower, "let us check")
+        + llm_count_occurrences(lower, "let us compute")
+    openers >= 2 || verbs >= 3 || (openers >= 1 && verbs >= 2)
+}
+
+pub fn llm_final_text(text: str) -> str {
+    let cleaned = llm_scrub_reasoning(text)
+    if llm_is_scratchpad(cleaned) {
+        ""
+    } else {
+        cleaned
+    }
+}
+
+test "LLM reasoning cleanup removes thought tags and harmony prefixes" {
+    assert llm_scrub_reasoning("<think>secret</think>Hello") == "Hello"
+    assert llm_scrub_reasoning("<thinking>reason</thinking>assistantfinal\nAnswer") == "Answer"
+    assert llm_scrub_reasoning("<think>unclosed") == ""
+    assert llm_scrub_reasoning("assistantfinalize stays") == "assistantfinalize stays"
+}
+
+test "LLM scratchpad heuristic drops reasoning instead of content" {
+    assert llm_is_scratchpad("the user\nwe must\nlet's verify\nlet us check")
+    assert llm_final_text("the user\nwe must\nlet's verify\nlet us check") == ""
+    assert llm_final_text("This is final content.") == "This is final content."
+    assert !llm_is_scratchpad("")
+}

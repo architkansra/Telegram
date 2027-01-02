@@ -1,0 +1,39 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ExpiryStatus { Expired, Soon, Planned, Ok, Unknown }
+
+pub fn expiry_status(expires_at: Option<f64>, now: f64) -> ExpiryStatus {
+    if expires_at is .Some(timestamp) {
+        let left = timestamp - now
+        if left < 0.0 {
+            .Expired
+        } else if left < 172800.0 {
+            .Soon
+        } else if left < 2592000.0 {
+            .Planned
+        } else {
+            .Ok
+        }
+    } else {
+        .Unknown
+    }
+}
+
+pub fn expiry_action_required(status: ExpiryStatus) -> bool {
+    status == .Expired || status == .Soon || status == .Planned
+}
+
+test "key expiry classification and action thresholds" {
+    let now = 1000000.0
+    assert expiry_status(.Some(now - 1.0), now) == .Expired
+    assert expiry_status(.Some(now + 172799.0), now) == .Soon
+    assert expiry_status(.Some(now + 172800.0), now) == .Planned
+    assert expiry_status(.Some(now + 2592000.0), now) == .Ok
+    assert expiry_status(.None, now) == .Unknown
+    assert expiry_action_required(.Expired)
+    assert expiry_action_required(.Soon)
+    assert expiry_action_required(.Planned)
+    assert !expiry_action_required(.Ok)
+    assert !expiry_action_required(.Unknown)
+}

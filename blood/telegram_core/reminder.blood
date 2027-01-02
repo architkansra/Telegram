@@ -1,0 +1,189 @@
+namespace telegram_core
+
+pub struct ReminderDetails {
+    title: str,
+    category: str,
+    since: str,
+}
+
+pub struct ReminderItem {
+    id: str,
+    title: str,
+    category: str,
+    since: str,
+    last_reminded: f64,
+    status: str,
+    parked: bool,
+    done_at: str,
+}
+
+fn reminder_title(title: str) -> str {
+    if title.len() > 150 {
+        title[..std.text.floor_char_boundary(title, 150)].clone()
+    } else {
+        title.clone()
+    }
+}
+
+fn reminder_index(items: Vec<ReminderItem>, id: str) -> Option<u64> {
+    for i in 0..items.len() {
+        if items[i].id == id {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+pub fn reminder_ensure(mut items: Vec<ReminderItem>, id: str, details: ReminderDetails) -> bool {
+    let existing = reminder_index(items, id)
+    if existing is .Some(index) {
+        if items[index].status == "done" && details.category != "approval" {
+            return false
+        }
+        if !items[index].parked {
+            items[index].status = "open"
+        }
+        if !details.title.is_empty() {
+            items[index].title = reminder_title(details.title)
+        }
+        return false
+    }
+    items.push(ReminderItem {
+        id: id.clone(),
+        title: reminder_title(details.title),
+        category: details.category.clone(),
+        since: details.since.clone(),
+        last_reminded: 0.0,
+        status: "open",
+        parked: false,
+        done_at: "",
+    })
+    true
+}
+
+pub fn reminder_open_count(items: Vec<ReminderItem>) -> u64 {
+    let count = 0
+    for i in 0..items.len() {
+        if items[i].status != "done" && !items[i].parked {
+            count += 1
+        }
+    }
+    count
+}
+
+pub fn reminder_due_items(items: Vec<ReminderItem>, now: f64) -> Vec<ReminderItem> {
+    let due = Vec.new()
+    for i in 0..items.len() {
+        if items[i].status == "done" || items[i].parked {
+            continue
+        }
+        if now - items[i].last_reminded >= 86400.0 {
+            due.push(items[i].clone())
+        }
+    }
+    due
+}
+
+pub fn reminder_digest_allowed(last_digest: f64, now: f64) -> bool {
+    now - last_digest >= 10800.0
+}
+
+pub fn reminder_mark_due(mut items: Vec<ReminderItem>, due_ids: Vec<str>, now: f64) {
+    for i in 0..items.len() {
+        if items[i].status != "done" && due_ids.contains(items[i].id.clone()) {
+            items[i].last_reminded = now
+        }
+    }
+}
+
+pub fn reminder_done_item(mut items: Vec<ReminderItem>, query: str, done_ts: str) -> str {
+    let target = reminder_index(items, query)
+    if target is .None {
+        let low = std.text.ascii_lower_str(query)
+        for i in 0..items.len() {
+            if std.text.ascii_lower_str(items[i].title).contains(low) {
+                target = .Some(i)
+                break
+            }
+        }
+    }
+    if target is .Some(index) {
+        items[index].status = "done"
+        items[index].done_at = done_ts.clone()
+        items[index].title.clone()
+    } else {
+        ""
+    }
+}
+
+test "reminder ensure creates and updates items without resetting history" {
+    let items = Vec.new()
+    assert reminder_ensure(mut items, "key:article:TOKEN", ReminderDetails {
+        title: "Missing key",
+        category: "key",
+        since: "2026-12-30T00:00:00Z",
+    })
+    assert items.len() == 1u64
+    assert items[0].status == "open"
+    assert items[0].last_reminded == 0.0
+    assert !reminder_ensure(mut items, "key:article:TOKEN", ReminderDetails {
+        title: "Updated key",
+        category: "key",
+        since: "2026-12-31T00:00:00Z",
+    })
+    assert items.len() == 1u64
+    assert items[0].title == "Updated key"
+    assert items[0].since == "2026-12-30T00:00:00Z"
+    items[0].status = "done"
+    assert !reminder_ensure(mut items, "key:article:TOKEN", ReminderDetails {
+        title: "Should not reopen",
+        category: "key",
+        since: "2026-12-31T00:00:00Z",
+    })
+    assert items[0].title == "Updated key"
+    assert reminder_ensure(mut items, "approval:p1", ReminderDetails {
+        title: "Approval",
+        category: "approval",
+        since: "2026-12-30T00:00:00Z",
+    })
+}
+
+test "reminder due and open counts exclude done and parked items" {
+    let items: Vec<ReminderItem> = [
+        ReminderItem { id: "a", title: "A", category: "key", since: "2026-12-30", last_reminded: 0.0, status: "open", parked: false, done_at: "" },
+        ReminderItem { id: "b", title: "B", category: "key", since: "2026-12-30", last_reminded: 13601.0, status: "open", parked: false, done_at: "" },
+        ReminderItem { id: "c", title: "C", category: "key", since: "2026-12-30", last_reminded: 0.0, status: "done", parked: false, done_at: "2026-12-30" },
+        ReminderItem { id: "d", title: "D", category: "key", since: "2026-12-30", last_reminded: 0.0, status: "open", parked: true, done_at: "" },
+    ]
+    assert reminder_open_count(items) == 2u64
+    let due = reminder_due_items(items, 100000.0)
+    assert due.len() == 1u64
+    assert due[0].id == "a"
+    assert reminder_digest_allowed(0.0, 10800.0)
+    assert !reminder_digest_allowed(0.0, 10799.0)
+}
+
+test "reminder marks only due open items" {
+    let items: Vec<ReminderItem> = [
+        ReminderItem { id: "a", title: "A", category: "key", since: "2026-12-30", last_reminded: 0.0, status: "open", parked: false, done_at: "" },
+        ReminderItem { id: "b", title: "B", category: "key", since: "2026-12-30", last_reminded: 10.0, status: "open", parked: false, done_at: "" },
+        ReminderItem { id: "c", title: "C", category: "key", since: "2026-12-30", last_reminded: 0.0, status: "done", parked: false, done_at: "2026-12-30" },
+    ]
+    reminder_mark_due(mut items, ["a", "c"], 5000.0)
+    assert items[0].last_reminded == 5000.0
+    assert items[1].last_reminded == 10.0
+    assert items[2].last_reminded == 0.0
+}
+
+test "reminder done resolves exact id then case insensitive title" {
+    let items: Vec<ReminderItem> = [
+        ReminderItem { id: "user:1", title: "Missing key", category: "key", since: "2026-12-30", last_reminded: 0.0, status: "open", parked: false, done_at: "" },
+        ReminderItem { id: "user:2", title: "Token expiry", category: "expiry", since: "2026-12-30", last_reminded: 0.0, status: "open", parked: false, done_at: "" },
+    ]
+    assert reminder_done_item(mut items, "user:1", "2026-12-30T01:00:00Z") == "Missing key"
+    assert items[0].status == "done"
+    assert items[0].done_at == "2026-12-30T01:00:00Z"
+    assert reminder_done_item(mut items, "token", "2026-12-30T02:00:00Z") == "Token expiry"
+    assert items[1].status == "done"
+    assert reminder_done_item(mut items, "unknown", "2026-12-30T03:00:00Z") == ""
+}

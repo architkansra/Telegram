@@ -1,0 +1,133 @@
+namespace telegram_core
+
+@derive(Copy, std.Eq, std.Show)
+pub enum LlmDecision { Approve, Reject }
+
+pub struct LlmVerdict {
+    decision: LlmDecision,
+    issues: str,
+}
+
+fn llm_member(value: std.json.Value, key: str) -> Option<std.json.Value> {
+    let .Some(member) = value.get_view(key) else { return .None }
+    .Some(member.to_owned())
+}
+
+fn llm_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+fn llm_json_value(text: str) -> Option<std.json.Value> {
+    let cleaned = std.text.replace(std.text.replace(text, "```json", ""), "```", "")
+    let start = cleaned.find("{") ?? cleaned.len()
+    let end = cleaned.rfind("}") ?? 0
+    if start >= end || end >= cleaned.len() {
+        return .None
+    }
+    let candidate = cleaned[start..end + 1].clone()
+    let parsed = try {
+        std.json.Value.parse(candidate)?
+    } catch { std.json.Bad { .. } => return .None }
+    .Some(parsed)
+}
+
+fn llm_issues(value: std.json.Value) -> str {
+    let .Some(issues) = llm_member(value, "issues") else { return "" }
+    if issues is .List {
+        let .List { items } = issues else { return "" }
+        let parts = Vec.new()
+        for i in 0..items.len() {
+            let item = items.get(i).clone()
+            if item is .Str {
+                let .Some(text) = item.as_str() else { continue }
+                parts.push(text)
+            } else {
+                parts.push(item.encode())
+            }
+        }
+        return llm_truncate(std.text.join(parts, "; "), 400)
+    }
+    if issues is .Str {
+        let .Some(text) = issues.as_str() else { return "" }
+        return llm_truncate(text, 400)
+    }
+    llm_truncate(issues.encode(), 400)
+}
+
+pub fn llm_parse_verdict(text: str) -> Option<LlmVerdict> {
+    if text.is_empty() {
+        return .None
+    }
+    let cleaned = std.text.replace(std.text.replace(text, "```json", ""), "```", "")
+    if llm_json_value(cleaned) is .Some(data) {
+        let verdict_value = llm_member(data, "verdict")
+        let verdict = if verdict_value is .Some(value) {
+            value.as_str() ?? ""
+        } else {
+            ""
+        }
+        let low = std.text.ascii_lower_str(verdict)
+        let issues = llm_issues(data)
+        if low.contains("reject") {
+            return .Some(LlmVerdict { decision: .Reject, issues })
+        }
+        if low.contains("approve") || low == "ok" || low == "yes" {
+            return .Some(LlmVerdict { decision: .Approve, issues })
+        }
+    }
+    let low = std.text.ascii_lower_str(cleaned)
+    if low.contains("reject") {
+        return .Some(LlmVerdict { decision: .Reject, issues: llm_truncate(cleaned, 200) })
+    }
+    if low.contains("approve") {
+        return .Some(LlmVerdict { decision: .Approve, issues: "" })
+    }
+    .None
+}
+
+test "LLM verdict parser handles fenced JSON and issue lists" {
+    let approved = llm_parse_verdict("```json\n{\"verdict\":\"approve\",\"issues\":[\"bad\",\"worse\"]}\n```")
+    if approved is .Some(value) {
+        assert value.decision == .Approve
+        assert value.issues == "bad; worse"
+    } else {
+        assert false
+    }
+    let rejected = llm_parse_verdict("{\"verdict\":\"reject\",\"issues\":[\"unsafe\"]}")
+    if rejected is .Some(value) {
+        assert value.decision == .Reject
+        assert value.issues == "unsafe"
+    } else {
+        assert false
+    }
+    let ok = llm_parse_verdict("{\"verdict\":\"ok\"}")
+    if ok is .Some(value) {
+        assert value.decision == .Approve
+    } else {
+        assert false
+    }
+}
+
+test "LLM verdict parser uses plain text fallback and fails closed" {
+    let rejected = llm_parse_verdict("please reject this")
+    if rejected is .Some(value) {
+        assert value.decision == .Reject
+        assert value.issues == "please reject this"
+    } else {
+        assert false
+    }
+    let approved = llm_parse_verdict("approve this")
+    if approved is .Some(value) {
+        assert value.decision == .Approve
+        assert value.issues == ""
+    } else {
+        assert false
+    }
+    assert llm_parse_verdict("not a verdict").is_none()
+    assert llm_parse_verdict("").is_none()
+    assert llm_parse_verdict("```json\n{bad}\n```").is_none()
+}

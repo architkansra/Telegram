@@ -1,0 +1,149 @@
+namespace telegram_core
+
+pub struct ComplianceAssessment {
+    required_hashtags: Vec<str>,
+    required_mentions: Vec<str>,
+    required_links: Vec<str>,
+    watermark_text: str,
+    conflicts: Vec<str>,
+}
+
+pub fn compliance_conflicts(rules: str, description: str) -> Vec<str> {
+    let text = std.text.ascii_lower_str("${rules}\n${description}")
+    let disclosure = text.contains("don't make it feel like an ad")
+        || text.contains("don’t make it feel like an ad") || text.contains("no #ad")
+        || text.contains("skip the disclosure") || text.contains("skip disclosure")
+        || text.contains("hide the ad") || text.contains("without a disclosure")
+        || text.contains("without disclosure") || text.contains("make it look organic")
+    let bought = text.contains("bought views") || text.contains("engagement group")
+        || text.contains("vpn tricks") || text.contains("vpn use") || text.contains("location trick")
+    let conflicts = Vec.new()
+    if disclosure {
+        conflicts.push("Brief disclosure conflict; brand approval ya skip chahiye")
+    }
+    if bought {
+        conflicts.push("Bought engagement rules; campaign skip karo")
+    }
+    conflicts
+}
+
+pub fn compliance_caption_extras(assessment: ComplianceAssessment, caption: str) -> str {
+    let lowered = std.text.ascii_lower_str(caption)
+    let missing = Vec.new()
+    for i in 0..assessment.required_hashtags.len() {
+        let tag = assessment.required_hashtags[i].clone()
+        if !lowered.contains(std.text.ascii_lower_str(tag)) {
+            missing.push(tag)
+        }
+    }
+    for i in 0..assessment.required_mentions.len() {
+        let mention = "@${assessment.required_mentions[i]}"
+        if !caption.contains(mention) {
+            missing.push(mention)
+        }
+    }
+    for i in 0..assessment.required_links.len() {
+        let link = assessment.required_links[i].clone()
+        if !caption.contains(link) {
+            missing.push(link)
+        }
+    }
+    std.text.join(missing, " ")
+}
+
+pub fn compliance_validate_caption(assessment: ComplianceAssessment, caption: str) -> Vec<str> {
+    let errors = assessment.conflicts.clone()
+    if !std.text.ascii_lower_str(caption.trim_start()).starts_with("#ad") {
+        errors.push("Caption #ad se shuru nahi hota")
+    }
+    let missing = compliance_caption_extras(assessment, caption)
+    if !missing.is_empty() {
+        errors.push("Missing required items: ${missing}")
+    }
+    let lowered = std.text.ascii_lower_str(caption)
+    if lowered.contains("not an ad") || lowered.contains("organic") {
+        errors.push("Caption me 'not an ad'/'organic' wording nahi honi chahiye")
+    }
+    errors
+}
+
+pub fn compliance_checklist(assessment: ComplianceAssessment) -> str {
+    let lines = Vec.new()
+    lines.push("Campaign compliance checklist:")
+    if assessment.required_hashtags.len() > 0 {
+        lines.push("- Hashtags: ${std.text.join(assessment.required_hashtags, ", ")}")
+    }
+    if assessment.required_mentions.len() > 0 {
+        let mentions = Vec.new()
+        for i in 0..assessment.required_mentions.len() {
+            mentions.push("@${assessment.required_mentions[i]}")
+        }
+        lines.push("- Mentions: ${std.text.join(mentions, ", ")}")
+    }
+    if assessment.required_links.len() > 0 {
+        lines.push("- Links: ${std.text.join(assessment.required_links, ", ")}")
+    }
+    if !assessment.watermark_text.is_empty() {
+        lines.push("- Watermark/logo text: ${assessment.watermark_text}")
+    }
+    lines.push("- Caption #ad se shuru ho aur paid disclosure on-screen ho")
+    for i in 0..assessment.conflicts.len() {
+        lines.push("- ${assessment.conflicts[i]}")
+    }
+    std.text.join(lines, "\n")
+}
+
+@derive(Copy, std.Eq, std.Show)
+pub enum ComplianceDuration { Unknown, TooShort, BelowTarget, Okay }
+
+pub fn compliance_duration_status(duration: Option<f64>) -> ComplianceDuration {
+    if duration is .Some(value) {
+        if value < 30.0 {
+            .TooShort
+        } else if value < 60.0 {
+            .BelowTarget
+        } else {
+            .Okay
+        }
+    } else {
+        .Unknown
+    }
+}
+
+test "compliance conflicts and caption validation fail closed" {
+    let conflicts = compliance_conflicts("don't make it feel like an ad", "bought views")
+    assert conflicts.len() == 2u64
+    let assessment = ComplianceAssessment {
+        required_hashtags: ["#AI"],
+        required_mentions: ["creator"],
+        required_links: ["https://example.com"],
+        watermark_text: "Logo",
+        conflicts,
+    }
+    assert compliance_caption_extras(assessment, "#ad hello") == "#AI @creator https://example.com"
+    let errors = compliance_validate_caption(assessment, "hello organic")
+    assert errors.len() >= 3u64
+}
+
+test "compliance checklist includes requirements and conflicts" {
+    let assessment = ComplianceAssessment {
+        required_hashtags: ["#AI", "#tools"],
+        required_mentions: ["creator"],
+        required_links: ["https://example.com"],
+        watermark_text: "Logo",
+        conflicts: ["Brief disclosure conflict; brand approval ya skip chahiye"],
+    }
+    let checklist = compliance_checklist(assessment)
+    assert checklist.contains("#AI, #tools")
+    assert checklist.contains("@creator")
+    assert checklist.contains("Watermark/logo text: Logo")
+    assert checklist.contains("Brief disclosure conflict")
+}
+
+test "compliance duration thresholds distinguish errors warnings and unknown" {
+    assert compliance_duration_status(.None) == .Unknown
+    assert compliance_duration_status(.Some(29.9)) == .TooShort
+    assert compliance_duration_status(.Some(30.0)) == .BelowTarget
+    assert compliance_duration_status(.Some(59.9)) == .BelowTarget
+    assert compliance_duration_status(.Some(60.0)) == .Okay
+}

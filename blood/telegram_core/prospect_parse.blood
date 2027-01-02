@@ -1,0 +1,138 @@
+namespace telegram_core
+
+fn prospect_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+fn prospect_collapse(text: str, limit: u64) -> str {
+    prospect_truncate(std.text.join(text.split_whitespace(), " "), limit)
+}
+
+fn prospect_remove_block(html: str, open: str, close: str) -> str {
+    let remaining = html.clone()
+    while true {
+        let lower = std.text.ascii_lower_str(remaining)
+        let start = lower.find(open) ?? remaining.len()
+        if start >= remaining.len() {
+            break
+        }
+        let content_start = start + open.len()
+        let close_relative = lower[content_start..].find(close) ?? (remaining.len() - content_start)
+        if content_start + close_relative >= remaining.len() {
+            remaining = remaining[..start].clone()
+            break
+        }
+        let close_end = content_start + close_relative + close.len()
+        remaining = "${remaining[..start]} ${remaining[close_end..]}"
+    }
+    remaining.clone()
+}
+
+fn prospect_strip_tags(html: str) -> str {
+    let without_script = prospect_remove_block(html, "<script", "</script>")
+    let without_style = prospect_remove_block(without_script, "<style", "</style>")
+    let pieces = without_style.split("<")
+    let out = ""
+    for i in 0..pieces.len() {
+        if i == 0 {
+            out.push(pieces[i].clone())
+        } else {
+            let piece = pieces[i].clone()
+            let end = piece.find(">") ?? piece.len()
+            if end < piece.len() {
+                out.push(" ")
+                out.push(piece[end + 1..].clone())
+            } else {
+                out.push(piece)
+            }
+        }
+    }
+    out
+}
+
+fn prospect_title(html: str) -> str {
+    let lower = std.text.ascii_lower_str(html)
+    let start = lower.find("<title") ?? return ""
+    let open_end = lower[start..].find(">") ?? return ""
+    let content_start = start + open_end + 1
+    let close_relative = lower[content_start..].find("</title>") ?? return ""
+    prospect_collapse(html[content_start..content_start + close_relative].clone(), 120)
+}
+
+pub struct ProspectSnippet {
+    title: str,
+    text: str,
+}
+
+pub fn prospect_page_snippet(html: str) -> ProspectSnippet {
+    ProspectSnippet {
+        title: prospect_title(html),
+        text: prospect_collapse(prospect_strip_tags(html), 600),
+    }
+}
+
+fn prospect_number_after(text: str, start: u64) -> i64 {
+    let value = 0i64
+    let seen = false
+    for i in start..text.len() {
+        let byte = text.byte(i)
+        if byte >= '0' && byte <= '9' {
+            if !seen {
+                seen = true
+            }
+            value = value * 10 + (byte - '0').to_i64()
+            if i - start > 12 {
+                break
+            }
+        } else if seen {
+            break
+        }
+    }
+    value
+}
+
+pub struct ProspectScoreText {
+    score: i64,
+    angle: str,
+}
+
+pub fn prospect_parse_score_text(text: str) -> ProspectScoreText {
+    let score = 0i64
+    let angle = ""
+    for line in text.lines() {
+        let lower = std.text.ascii_lower_str(line)
+        if lower.contains("score") {
+            let start = lower.find("score") ?? 0
+            score = prospect_number_after(line, start + 5)
+        }
+        if lower.contains("angle") {
+            let start = lower.find("angle") ?? 0
+            let rest = line[start + 5..].trim()
+            let rest = if rest.starts_with(":") || rest.starts_with("-") { rest[1..].trim() } else { rest }
+            angle = prospect_truncate(rest, 200)
+        }
+    }
+    ProspectScoreText { score: std.num.min(100, std.num.max(0, score)), angle }
+}
+
+test "page snippets remove scripts styles tags and bound title text" {
+    let snippet = prospect_page_snippet("<html><head><title>  AI   tools </title><style>bad</style></head><body><script>bad</script><p>Hello <b>world</b></p></body></html>")
+    assert snippet.title == "AI tools"
+    assert snippet.text == "AI tools Hello world"
+    let bounded = prospect_page_snippet("<title>${std.text.repeat("x", 150)}</title><p>${std.text.repeat("y", 700)}</p>")
+    assert bounded.title.len() <= 120u64
+    assert bounded.text.len() <= 600u64
+}
+
+test "score text parsing clamps values and bounds angles" {
+    let parsed = prospect_parse_score_text("SCORE: 85\nANGLE: personalized outreach")
+    assert parsed.score == 85
+    assert parsed.angle == "personalized outreach"
+    assert prospect_parse_score_text("SCORE: 150\nANGLE: ${std.text.repeat("z", 250)}").score == 100
+    assert prospect_parse_score_text("nothing useful").score == 0
+    assert prospect_parse_score_text("SCORE: 85\nANGLE: ${std.text.repeat("z", 250)}").angle.len() == 200u64
+}

@@ -1,0 +1,159 @@
+namespace telegram_core
+
+fn executor_devto_tag(word: str) -> str {
+    if word == "ai" || word == "artificialintelligence" || word == "agents" || word == "agent"
+        || word == "chatgpt" || word == "llm" || word == "gpt" {
+        "ai"
+    } else if word == "automation" || word == "automate" || word == "workflow" {
+        "automation"
+    } else if word == "productivity" || word == "tools" {
+        "productivity"
+    } else if word == "money" || word == "earning" || word == "income"
+        || word == "freelancing" || word == "career" {
+        "career"
+    } else if word == "beginners" || word == "beginner" || word == "basics" {
+        "beginners"
+    } else if word == "tutorial" || word == "guide" || word == "howto" {
+        "tutorial"
+    } else if word == "python" {
+        "python"
+    } else if word == "javascript" || word == "webdev" {
+        "javascript"
+    } else if word == "programming" || word == "coding" || word == "code" {
+        "programming"
+    } else {
+        ""
+    }
+}
+
+pub fn executor_devto_tags(topic: str) -> Vec<str> {
+    let tags = Vec.new()
+    for word in ascii_words_lower(topic, 1) {
+        let tag = executor_devto_tag(word)
+        if !tag.is_empty() && !tags.contains(tag.clone()) {
+            tags.push(tag)
+        }
+        if tags.len() == 4 {
+            break
+        }
+    }
+    if tags.len() == 0 {
+        ["ai", "automation"]
+    } else {
+        tags
+    }
+}
+
+pub fn executor_tee_tags(topic: str) -> Vec<str> {
+    let stop: Vec<str> = ["the", "a", "an", "for", "of", "and", "to", "in", "on", "with", "is", "are"]
+    let tags = Vec.new()
+    for word in ascii_alnum_words_lower(topic, 1) {
+        if !stop.contains(word.clone()) && word.len() > 2 {
+            tags.push(word.clone())
+        }
+        if tags.len() == 10 {
+            break
+        }
+    }
+    for extra in ["ai", "funny", "tech", "quote", "gift"] {
+        if tags.len() >= 15 {
+            break
+        }
+        if !tags.contains(extra) {
+            tags.push(extra.clone())
+        }
+    }
+    if tags.len() == 0 {
+        ["ai", "quote", "funny"]
+    } else {
+        tags
+    }
+}
+
+pub fn executor_with_channel_cta(text: str) -> str {
+    let suffix = if text.len() > 300 { text[text.len() - 300..].clone() } else { text.clone() }
+    if suffix.contains("FREE chapter") || text.contains("FREE' likh") {
+        return text.clone()
+    }
+    "${text.trim_end()}\n\n🎁 FREE chapter: hamare bot ko 'FREE' likh bhejo — Zero-Cost AI Earning Guide ka pehla chapter turant DM me."
+}
+
+fn executor_marker(byte: u8) -> bool {
+    byte == '#' || byte == '*' || byte == '-' || byte == ' '
+}
+
+fn executor_lstrip_markers(text: str) -> str {
+    loop (i: u64 = 0) {
+        if i >= text.len() || !executor_marker(text.byte(i)) {
+            break text[i..].clone()
+        } else {
+            continue(i + 1)
+        }
+    }
+}
+
+pub fn executor_rapidapi_items(body: str) -> Vec<str> {
+    let items = Vec.new()
+    for line in body.lines() {
+        let item = executor_lstrip_markers(line.trim()).trim()
+        if item.len() > 25 {
+            items.push(item.clone())
+        }
+        if items.len() == 10 {
+            break
+        }
+    }
+    items
+}
+
+fn executor_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn executor_devto_description(text: str) -> str {
+    let cleaned = std.text.replace(text, "#", " ")
+    let cleaned = std.text.replace(cleaned, "*", " ")
+    let cleaned = std.text.replace(cleaned, "`", " ")
+    let cleaned = std.text.replace(cleaned, "_", " ")
+    let cleaned = std.text.replace(cleaned, "[", " ")
+    let cleaned = std.text.replace(cleaned, "]", " ")
+    let cleaned = std.text.replace(cleaned, "(", " ")
+    let cleaned = std.text.replace(cleaned, ")", " ")
+    let cleaned = std.text.replace(cleaned, ">", " ")
+    let cleaned = std.text.replace(cleaned, "!", " ")
+    let cleaned = std.text.replace(cleaned, "-", " ")
+    let cleaned = std.text.replace(cleaned, "\\", " ")
+    executor_truncate(std.text.join(cleaned.split_whitespace(), " "), 140)
+}
+
+test "executor devto and TeePublic tags follow whitelist limits" {
+    assert executor_devto_tags("AI automation python unknown") == ["ai", "automation", "python"]
+    assert executor_devto_tags("unknown") == ["ai", "automation"]
+    assert executor_devto_tags("ai agents automation workflow productivity tools") == ["ai", "automation", "productivity"]
+    let tags = executor_tee_tags("the AI tools for creators")
+    assert tags.contains("ai")
+    assert tags.contains("tools")
+    assert !tags.contains("the")
+    assert tags.len() <= 15u64
+}
+
+test "executor channel CTA is duplicate safe and trims trailing space" {
+    let text = executor_with_channel_cta("Hello   ")
+    assert text.starts_with("Hello")
+    assert text.contains("FREE chapter")
+    assert executor_with_channel_cta(text) == text
+    assert executor_with_channel_cta("FREE' likh this") == "FREE' likh this"
+}
+
+test "executor RapidAPI items and devto description are bounded" {
+    let body = "# short\n## This is a sufficiently long item\n- Another sufficiently long item\n"
+    let items = executor_rapidapi_items(body)
+    assert items.len() == 2u64
+    assert items[0] == "This is a sufficiently long item"
+    assert executor_devto_description("# Hello **world**\nNext-line") == "Hello world Next line"
+    assert executor_devto_description(std.text.repeat("x", 200)).len() == 140u64
+}

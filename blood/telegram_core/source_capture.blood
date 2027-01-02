@@ -1,0 +1,86 @@
+namespace telegram_core
+
+pub struct SourceClipRange {
+    clip_start: str,
+    clip_end: str,
+}
+
+fn source_clock_valid(value: str) -> bool {
+    let parts: Vec<str> = value.split(":")
+    if parts.len() != 3 || parts[0].is_empty() || parts[0].len() > 2
+        || parts[1].len() != 2 || parts[2].len() != 2 {
+        return false
+    }
+    for i in 0..value.len() {
+        let b = value.byte(i)
+        if b != ':' && (b < '0' || b > '9') {
+            return false
+        }
+    }
+    true
+}
+
+pub fn source_time_range(title: str) -> Option<SourceClipRange> {
+    let pieces: Vec<str> = title.split("(")
+    for i in 1..pieces.len() {
+        let piece = pieces[i]
+        let close = piece.find(")") ?? continue
+        let inside = piece[..close]
+        let dash = inside.find("-") ?? continue
+        let start = inside[..dash].trim()
+        let end = inside[dash + 1..inside.len()].trim()
+        if source_clock_valid(start) && source_clock_valid(end) {
+            return .Some(SourceClipRange { clip_start: start.clone(), clip_end: end.clone() })
+        }
+    }
+    .None
+}
+
+pub struct SourceVideo {
+    video_id: str,
+    title: str,
+    published: str,
+    url: str,
+    kind: str,
+    status: str,
+}
+
+pub fn source_ready_videos(entries: Vec<SourceVideo>, limit: u64) -> Vec<SourceVideo> {
+    let reversed = entries.clone()
+    reversed.reverse()
+    let output: Vec<SourceVideo> = []
+    for entry in reversed {
+        if entry.status != "ready" || (entry.video_id.is_empty() && entry.url.is_empty()) {
+            continue
+        }
+        output.push(entry.clone())
+        if output.len() >= limit {
+            break
+        }
+    }
+    output
+}
+
+test "source clip ranges are parsed and invalid ranges are rejected" {
+    if source_time_range("Intro (bad) Video (00:01:02 - 00:03:04)") is .Some(range) {
+        assert range.clip_start == "00:01:02"
+        assert range.clip_end == "00:03:04"
+    } else {
+        assert false
+    }
+    assert source_time_range("No range").is_none()
+    assert source_time_range("bad (1:2:3)").is_none()
+}
+
+test "ready source videos are reversed filtered and bounded" {
+    let entries: Vec<SourceVideo> = [
+        SourceVideo { video_id: "v1", title: "One", published: "", url: "https://example.com/1", kind: "youtube", status: "ready" },
+        SourceVideo { video_id: "v2", title: "Two", published: "", url: "https://example.com/2", kind: "youtube", status: "draft" },
+        SourceVideo { video_id: "", title: "Empty", published: "", url: "", kind: "youtube", status: "ready" },
+        SourceVideo { video_id: "v3", title: "Three", published: "", url: "https://example.com/3", kind: "youtube", status: "ready" },
+    ]
+    let ready = source_ready_videos(entries, 2)
+    assert ready.len() == 2u64
+    assert ready[0].video_id == "v3"
+    assert ready[1].video_id == "v1"
+}

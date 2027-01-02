@@ -1,0 +1,123 @@
+namespace telegram_core
+
+pub struct UniversalVideoMetadata {
+    video_id: str,
+    title: str,
+    published: str,
+    url: str,
+    kind: str,
+}
+
+fn universal_domain_match(host: str, domain: str) -> bool {
+    host == domain || host.ends_with(".${domain}")
+}
+
+fn universal_host(url: str) -> str {
+    let rest = url[8..url.len()]
+    let slash = rest.find("/") ?? rest.len()
+    let query = rest.find("?") ?? rest.len()
+    let fragment = rest.find("#") ?? rest.len()
+    let end = std.num.min(slash, std.num.min(query, fragment))
+    rest[..end].clone()
+}
+
+pub fn universal_video_url_allowed(url: str) -> bool {
+    if !url.starts_with("https://") || url.len() <= 8 || url != url.trim() {
+        return false
+    }
+    for i in 0..url.len() {
+        let b = url.byte(i)
+        if b == '@' || b == ' ' || b == '\t' || b == '\n' || b == '\r' || b == 92 {
+            return false
+        }
+    }
+    let host = universal_host(url)
+    universal_domain_match(host, "facebook.com")
+        || universal_domain_match(host, "vimeo.com")
+        || universal_domain_match(host, "dailymotion.com")
+        || universal_domain_match(host, "reddit.com")
+        || universal_domain_match(host, "streamable.com")
+        || universal_domain_match(host, "odysee.com")
+        || universal_domain_match(host, "rumble.com")
+        || universal_domain_match(host, "vm.tiktok.com")
+}
+
+pub fn universal_probe_command(url: str) -> Vec<str> {
+    [
+        "yt-dlp",
+        "--skip-download",
+        "--print",
+        "%(id)s\t%(title)s\t%(upload_date)s\t%(webpage_url)s",
+        "--no-warnings",
+        url.clone(),
+    ]
+}
+
+fn universal_na_text(value: str, fallback: str) -> str {
+    if value.is_empty() || value == "NA" {
+        fallback.clone()
+    } else {
+        value.clone()
+    }
+}
+
+pub fn parse_universal_probe_output(output: str, fallback_url: str) -> Option<UniversalVideoMetadata> {
+    for line in output.lines() {
+        let parts: Vec<str> = line.split("\t")
+        if parts.len() < 4 {
+            continue
+        }
+        if parts[0].is_empty() || parts[0] == "NA" || parts[1].is_empty() || parts[1] == "NA" {
+            continue
+        }
+        return .Some(UniversalVideoMetadata {
+            video_id: parts[0].clone(),
+            title: parts[1].clone(),
+            published: universal_na_text(parts[2], ""),
+            url: universal_na_text(parts[3], fallback_url),
+            kind: "universal",
+        })
+    }
+    .None
+}
+
+test "universal video URL validation is allowlisted and fail closed" {
+    assert universal_video_url_allowed("https://vimeo.com/12345")
+    assert universal_video_url_allowed("https://vm.tiktok.com/abc")
+    assert !universal_video_url_allowed("https://example.com/video")
+    assert !universal_video_url_allowed("https://vimeo.com.evil.com/video")
+    assert !universal_video_url_allowed("https://user:pass@vimeo.com/video")
+    assert !universal_video_url_allowed("http://vimeo.com/video")
+}
+
+test "universal probe command and metadata parser match the Python contract" {
+    let command = universal_probe_command("https://vimeo.com/12345")
+    assert command.len() == 6u64
+    assert command[1] == "--skip-download"
+    assert command[5] == "https://vimeo.com/12345"
+
+    let metadata = parse_universal_probe_output(
+        "NA\tignored\t20260101\thttps://vimeo.com/ignored\nvimeo123\tVimeo Video\t20260101\thttps://vimeo.com/12345\n",
+        "https://vimeo.com/fallback",
+    )
+    if metadata is .Some(video) {
+        assert video.video_id == "vimeo123"
+        assert video.title == "Vimeo Video"
+        assert video.published == "20260101"
+        assert video.url == "https://vimeo.com/12345"
+        assert video.kind == "universal"
+    } else {
+        assert false
+    }
+
+    let fallback = parse_universal_probe_output(
+        "vimeo123\tVimeo Video\tNA\tNA\n",
+        "https://vimeo.com/fallback",
+    )
+    if fallback is .Some(video) {
+        assert video.published.is_empty()
+        assert video.url == "https://vimeo.com/fallback"
+    } else {
+        assert false
+    }
+}

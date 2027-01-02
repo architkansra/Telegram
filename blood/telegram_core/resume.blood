@@ -1,0 +1,67 @@
+namespace telegram_core
+
+@derive(Copy)
+pub struct ResumeTaskCounts {
+    total: u64,
+    done: u64,
+}
+
+pub fn resume_task_counts(entries: Vec<bool>) -> ResumeTaskCounts {
+    let done = 0u64
+    for entry in entries {
+        if entry {
+            done += 1
+        }
+    }
+    ResumeTaskCounts { total: entries.len(), done }
+}
+
+pub fn resume_checkpoint_sections(lines: Vec<str>, limit: u64) -> Vec<str> {
+    let sections = Vec.new()
+    for line in lines {
+        if line.starts_with("## ") {
+            sections.push(redact_credentials(line))
+            if sections.len() >= limit {
+                break
+            }
+        }
+    }
+    sections
+}
+
+pub fn resume_fenced(text: str, language: str) -> str {
+    let longest = loop (i: u64 = 0, longest: u64 = 0, run: u64 = 0) {
+        if i >= text.len() {
+            break std.num.max(longest, run)
+        }
+        if text.byte(i) == '`' {
+            continue(i + 1, longest, run + 1)
+        } else {
+            continue(i + 1, std.num.max(longest, run), 0)
+        }
+    }
+    let fence = std.text.repeat("`", std.num.max(3, longest + 1))
+    "${fence}${language}\n${text}\n${fence}"
+}
+
+test "resume task counts include checked and unchecked entries" {
+    let counts = resume_task_counts([true, false, true, true])
+    assert counts.total == 4u64
+    assert counts.done == 3u64
+    assert resume_task_counts([]).total == 0u64
+}
+
+test "resume checkpoint sections are redacted and bounded" {
+    let sections = resume_checkpoint_sections(["# title", "## One", "text", "## TOKEN=abc", "### nested"], 1)
+    assert sections.len() == 1u64
+    assert sections[0] == "## One"
+    let redacted = resume_checkpoint_sections(["## TOKEN=abc"], 40)
+    assert !redacted[0].contains("abc")
+}
+
+test "resume fenced blocks grow beyond embedded backticks" {
+    assert resume_fenced("hello", "markdown") == "```markdown\nhello\n```"
+    let fenced = resume_fenced("```", "text")
+    assert fenced.starts_with("````text\n")
+    assert fenced.ends_with("\n````")
+}
