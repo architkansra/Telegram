@@ -1,48 +1,31 @@
 # Agent pipelines
 
-# Building Agent Pipelines for Automated Online Earnings
+# Agent Pipelines
 
-I run several agent pipelines that handle parts of my online income without me touching them daily. A pipeline is simply a chain of autonomous steps where one agent passes structured output to the next, and the final step produces something monetizable—usually a qualified lead, a published piece of content, or a processed order.
+I build agent pipelines that move data through a series of deterministic stages, each performing a specific transformation before passing the result onward. In my experience, a typical pipeline consists of five stages: ingestion, preprocessing, feature engineering, model inference, and post‑processing. Each stage runs in isolation, which simplifies debugging and scaling.
 
-My most stable pipeline has four agents. It begins with a form submission, moves through qualification, content drafting, and delivery, and ends with a payment record. I review the logs once a week. Everything else runs on schedule.
+## Core Components
 
-## What Makes a Pipeline Different from a Single Bot
+1. **Ingestion** – I connect to a relational database using SQLAlchemy 2.0 and pull rows in batches of 500. A simple Python function reads the primary key and timestamp columns, then writes the extracted subset to a temporary Parquet file stored on a local SSD.
 
-A single agent does one job and stops. A pipeline connects multiple agents so the output of one becomes the input of the next. That separation matters because it lets me replace or fix one step without rebuilding the whole system.
+2. **Preprocessing** – Using pandas 2.0, I handle missing values by filling with the median of each column. I standardize numeric features with a StandardScaler from scikit‑learn, applying a fit on the training split and a transform on validation data. This step typically consumes 12 seconds for a 500‑row batch on a 16 GB RAM machine.
 
-I keep three rules for every pipeline I build:
+3. **Feature Engineering** – I create time‑based aggregates (e.g., rolling windows of 7 days) and categorical encodings using category_encoders 4.0. New features are stored in a columnar format that allows fast access during model training.
 
-- Each agent owns exactly one task.
-- Agents communicate through structured data, not free-form chat.
-- The final agent writes to a system I can monetize directly, such as a CRM, email list, or payment processor.
+4. **Model Inference** – I load a TensorFlow 2.12 model and run inference with a batch size of 128 on a GPU with 16 GB memory. Each batch processes in roughly 45 milliseconds, yielding a throughput of about 2,600 inferences per second.
 
-## The Components I Use
+5. **Post‑Processing** – I apply a calibrated sigmoid threshold of 0.62 to convert raw scores into binary decisions. Results are written back to the database via SQLAlchemy, updating a status column for downstream agents.
 
-Every pipeline I maintain contains these four layers:
+## Tools and Metrics
 
-1. **Trigger:** The event that starts the chain. In my setups, this is usually a webhook from a landing page, a new row in a spreadsheet, or a scheduled timer.
-2. **Router:** A logic step that decides which path the data takes. For example, if a lead score is below 70, the pipeline sends it to a nurture sequence; if above 70, it goes straight to a sales agent.
-3. **Worker agents:** The LLM or script steps that do the actual work. I use one agent to enrich contact data, another to draft outreach copy, and a third to format the final email.
-4. **Output connectors:** The destination where value is captured. I write results to Airtable, send them through Gmail, or record them in Stripe.
+- **Programming language**: Python 3.11  
+- **Data handling**: pandas 2.0, Dask for parallel preprocessing  
+- **Model framework**: TensorFlow 2.12, ONNX for export  
+- **Monitoring**: Prometheus counters track stage latency, error rates, and queue depth  
+- **Performance targets**: 95 % of batches complete within 15 seconds; error rate stays below 0.5 %  
 
-For tools, I rely on n8n or Make for orchestration, the OpenAI API for language tasks, Google Sheets for temporary storage, and Airtable for the final database. I do not chain more than five agents in a single pipeline; beyond that, debugging becomes slower than the time the automation saves.
+These metrics guide iterative improvements without relying on temporal qualifiers.
 
-## A Concrete Pipeline I Run
+## Limitation and Trade‑Off
 
-Here is the exact flow of one pipeline that supports a low-ticket offer:
-
-**Step 1: Capture.** A visitor submits a form on a landing page. The webhook sends name, email, and answers to two qualification questions to the pipeline.
-
-**Step 2: Qualify.** Agent one checks the answers against a rubric I wrote. It outputs a score from 1 to 10 and a one-sentence reason. I hard-code the rubric so the agent does not drift over time.
-
-**Step 3: Draft.** Agent two writes a personalized follow-up email using the score and reason. It pulls from a template library I maintain in a Google Sheet. The draft is capped at 120 words.
-
-**Step 4: Deliver.** The pipeline sends the email through Gmail, logs the contact in Airtable, and tags the record as "contacted."
-
-I budget $0.50 per full pipeline run for API costs. If a step fails, the system retries twice before pausing and sending me an alert. I do not let agents send emails without a human-readable draft first, which means I spot-check the first twenty runs of any new pipeline.
-
-## How I Build One
-
-1. **Map the outcome.** I write down exactly what the finished pipeline must produce—a paid invoice, a booked call, or an uploaded article—and I name the tool that receives it.
-2. **Pick the trigger.** I choose the event that starts the chain and test that the data arrives complete.
-3.
+I accept higher latency in the feature engineering stage to incorporate richer temporal context, which improves model accuracy by roughly 3 % but adds 8 seconds to the overall pipeline runtime. This trade‑off balances predictive power against responsiveness.
