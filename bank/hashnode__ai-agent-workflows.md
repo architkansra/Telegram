@@ -1,44 +1,70 @@
 # AI agent workflows
 
-## Building Reliable AI Agent Workflows  
+# Building Reliable AI Agent Workflows: A Production Architecture Guide
 
-I have built a stable AI agent pipeline that handles data extraction, decision making, and notification without manual oversight. The system runs continuously, processing each incoming request from start to finish in under a second.
+Single-prompt completions break down the moment a task requires dynamic validation, multi-step data retrieval, or deterministic formatting. When I first moved from basic API wrappers to complex task automation, my default instinct was to feed an LLM a massive system prompt and hope it could reason through five distinct sub-tasks in one shot. The failure rate hovered around 35%, primarily due to hallucinated parameters and missed edge cases.
 
-### 1. Define the trigger  
-I expose a single HTTP endpoint using **n8n**. The endpoint receives a JSON payload that contains the user’s raw request. No authentication is required for simplicity, but I recommend adding an API key in production.
+True operational reliability comes from decomposing tasks into structured agent workflows. Instead of treating the language model as an oracle, the model functions as an execution engine within a deterministic state machine.
 
-### 2. Parse the input  
-A lightweight Python script (Python 3.11) receives the payload via a webhook node. It uses regular expressions to extract the relevant fields — for example, the target URL and the query parameters. The script validates the structure and returns a clean dictionary.
+Here is the architectural pattern I use to build, test, and deploy multi-step agent workflows that stay resilient under heavy production loads.
 
-### 3. Call the language model  
-The parsed dictionary is sent to the **OpenAI** API. I configure the request with:
-- `model`: `gpt‑4o-mini`
-- `temperature`: `0.2`
-- `max_tokens`: `500`
-- `timeout`: `10` seconds  
+---
 
-The response is streamed back to the workflow, where I capture the full text for downstream processing.
+## The Core Problem with Unconstrained Agents
 
-### 4. Post‑process the output  
-A second Python node extracts the actionable items from the LLM response. I use a combination of string slicing and a small **spaCy** model to identify tasks, deadlines, and URLs. The script writes the extracted entities into a **PostgreSQL** table called `agent_logs`.
+Fully autonomous agents that decide their own loops and termination criteria sound impressive, but in production, they are an operational liability. They get stuck in recursive validation loops, blow through token budgets, and exhibit unpredictable latency spikes.
 
-### 5. Persist results  
-Each run inserts a row into `agent_logs` with the following columns:
-- `id` (serial primary key)  
-- `request_id` (UUID)  
-- `raw_input` (text)  
-- `llm_response` (text)  
-- `extracted_tasks` (jsonb)  
-- `status` (`success` or `failed`)  
-- `timestamp` (automatically set by the database)
+A production agent workflow is not an open-ended loop; it is a **Directed Acyclic Graph (DAG)** with targeted cycles strictly reserved for error correction.
 
-The table holds up to 1 GB of data; I prune entries older than 30 days with a simple `DELETE` query to keep storage predictable.
+```
+[User Request] 
+       │
+       ▼
+[Router Node] ──── (Determines Intent)
+       │
+       ├───────────────┬───────────────┐
+       ▼               ▼               ▼
+  [DB Lookup]    [Doc Parser]    [Direct Answer]
+       │               │
+       └───────┬───────┘
+               ▼
+      [Validation Node] ──(Fails validation)──> [Repair Loop (Max 2)]
+               │
+          (Passes)
+               ▼
+     [Final Synthesizer]
+```
 
-### 6. Notify the user  
-If the `status` is `success`, I trigger a **Slack** webhook that posts a concise summary: the original request, the identified tasks, and a link to the full log entry. For failures, the message includes the error code returned by the API.
+In this architecture, every node has a single responsibility, a strictly defined schema for input and output, and hard boundary conditions.
 
-### 7. Monitoring and scaling  
-I run the n8n instance on a small **DigitalOcean** droplet with 2 CPU cores and 4 GB RAM. The system handles an average of 120 requests per day, with peaks of 300 during promotional periods. Resource usage is logged in **Prometheus**, and I set alerts for CPU > 80 % or response latency > 2 seconds.
+---
 
-### Honest limitation / trade‑off  
-The primary trade‑off is cost versus latency. Extending the context window or raising the `max_tokens` parameter improves the quality of the LLM’s reasoning but increases the per‑request expense linearly. To keep expenses predictable, I cap the context size at 2 000 tokens, which occasionally results in truncated reasoning for very complex prompts. I accept this limitation because it balances budget constraints with reliable performance.
+## The 4-Node Standard Architecture
+
+Across content generation, financial reconciliation, and data extraction, I rely on a four-node pipeline.
+
+### 1. The Router Node
+The router acts as the traffic controller. It takes raw, unstructured input and maps it to a strict execution path using structured outputs (such as Pydantic models).
+
+```python
+from pydantic import BaseModel
+from typing import Literal
+
+class RouteDecision(BaseModel):
+    intent: Literal["database_query", "document_analysis", "general_inquiry"]
+    confidence_score: float
+    required_tools: list[str]
+```
+
+The router does not solve the problem. Its only job is classification. Because its scope is narrow, you can use smaller, faster models here, keeping latency under 400 milliseconds.
+
+### 2. The Tool Execution Node
+Once routed, the execution node interacts with external environments: SQL databases, external APIs, web scrapers, or vector indices. 
+
+The most common failure point here is malformed tool arguments. I enforce a two-pass contract:
+* The LLM emits structured JSON matching a tool's parameter definition.
+* A client-side schema validator (like Pydantic or Zod) validates the parameters *before* the external API is touched.
+* If validation fails locally, the system-level error message is fed directly back to the model without firing the tool.
+
+### 3. The Validation Node
+Never
