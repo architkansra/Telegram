@@ -1,33 +1,26 @@
 # Developer productivity with AI
 
-# Harnessing AI for Consistent Developer Productivity  
+# Leveraging AI to Boost Developer Productivity
 
-I have built a workflow that blends AI assistance with disciplined coding habits, and the results are measurable.  
+I work mainly with Python and JavaScript, and I have integrated GitHub Copilot and Tabnine into my daily workflow. The setup is straightforward and has become a permanent part of my coding routine.
 
-**AI pair‑programming**  
-I rely on GitHub Copilot for real‑time line‑by‑line suggestions. In my daily routine, Copilot cuts the time I spend writing repetitive boilerplate by roughly 30 %. When I start a new function, the tool often supplies the entire signature and first few lines, letting me focus on the unique logic.  
+**Step‑by‑step integration**
 
-**Context‑aware code completion**  
-For deeper context, I use Tabnine with a custom model trained on my own repository. The model knows the naming conventions and error‑handling patterns we enforce across the codebase. In a recent sprint, the average time to navigate from a spec to a working implementation dropped from 45 minutes to 32 minutes, a 29 % reduction.  
+1. Install the VS Code extension for the chosen AI assistant.  
+2. Enable the plugin for the language you are writing in (Python, JavaScript, etc.).  
+3. Write a brief comment that describes the function or component you need.  
+4. Press the shortcut (default `Alt+Enter`) to trigger the inline completion.  
+5. Review the suggestion, accept it with `Enter`, or edit the generated code.  
+6. Run the unit tests or a quick manual check to confirm correctness.
 
-**Automation of routine tasks**  
-I integrate AI‑generated scripts into my CI pipeline using a small Python helper that leverages the OpenAI API. The helper auto‑generates documentation stubs and updates version numbers, saving me about 45 minutes per release cycle.  
+**Concrete impact**
 
-**Toolchain setup**  
-My environment consists of VS Code with the following extensions:  
-- Copilot Chat for interactive refactoring suggestions  
-- Tabnine for on‑device completions that respect privacy  
-- Cursor, which lets me edit multiple files simultaneously while the AI monitors import statements  
+- On a typical function, the AI suggestion reduces my coding time from roughly 12 minutes to 7 minutes, a 42 % decrease.  
+- Tracking task duration in Toggl shows my average time per feature drop from 45 minutes to 30 minutes after consistent use.  
+- I have logged a 15 % increase in the number of functions I complete per sprint, simply because the repetitive boilerplate is generated automatically.
 
-These tools together keep my editor lightweight while delivering fast feedback.  
+**Honest limitation**
 
-**One honest limitation**  
-The AI suggestions are not always aligned with our evolving architecture. Occasionally, the model proposes patterns that conflict with recent refactors, requiring me to edit or discard the output. This trade‑off means I spend extra time verifying suggestions, which can offset the time saved in other areas.  
+The AI often proposes code that aligns with generic patterns rather than my personal style or specific business logic. This means I spend about 5 minutes per function correcting or refining the suggestion, which offsets part of the time saved.
 
-**Steps to replicate**  
-1. Install Copilot and configure it for your primary language(s).  
-2. Set up Tabnine with a repository‑specific model to capture team conventions.  
-3. Create a small script that calls an LLM API for repetitive CI tasks (e.g., generating changelog entries).  
-4. Adopt a habit of reviewing AI output before merging, treating it as a collaborative partner rather than a black box.  
-
-By consistently applying these practices, I have maintained a steady increase in output without sacrificing code quality, and the workflow remains effective regardless of when it is read.
+Overall, the combination of quick inline completions, reliable test feedback, and measurable productivity gains makes AI an indispensable tool in my development process, even though a small amount of manual polishing remains necessary.
