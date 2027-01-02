@@ -1,29 +1,65 @@
 # Automation side hustles
 
-# Leveraging Automation for Financial Freedom
+# Automation Side Hustles
 
-As I delved into the world of side hustles, I discovered the power of automation in generating passive income. At first, I thought it would be a daunting task to integrate technology into my business, but the results have been nothing short of astonishing. In this article, I'll share my experiences and provide actionable steps to help you get started with your own automation side hustle.
+I have turned repetitive digital tasks into a steady side income by building small automated services. Below is the workflow I follow, the tools I use, the numbers I see, and the trade‑off I manage.
 
-## Why Automation Matters
+## Identify a repeatable task  
+The first step is to find a manual process that takes at least 30 minutes per day and involves data movement, notifications, or simple web interactions. Examples include:
 
-Automation allows you to focus on high-leverage activities while minimizing the time spent on tedious tasks. It's the key to creating a scalable side hustle that can continue to generate income even when you're not actively working. By automating repetitive tasks, you can increase productivity, reduce errors, and ultimately, boost your earnings.
+- Pulling daily sales numbers from a CSV and updating a Google Sheet.  
+- Sending follow‑up emails to new leads from a form.  
+- Posting a short social media update using a content calendar.  
 
-## Tools of the Trade
+## Choose the right toolset  
+I match the task to a platform that balances ease of use and control:
 
-To get started, you'll need a few essential tools. Here are some of my top recommendations:
+| Task type | Preferred tool | Why |
+|-----------|----------------|-----|
+| Data extraction & transformation | Python (pandas, schedule) + Google Sheets API | Full control, can handle large datasets |
+| No‑code workflow automation | Make (formerly Integromat) | Visual builder, many integrations, free tier sufficient |
+| Web interaction (login, scraping) | Python + Selenium or Playwright | Handles dynamic pages, can be scheduled |
+| Email follow‑ups | Gmail API + Python script or Zapier Email step | Direct integration, reliable delivery |
 
-*   **Automator software**: This is a powerful tool that allows you to automate repetitive tasks on your computer. I recommend using IFTTT (If This Then That) or Automator, which offer a wide range of customizable options.
-*   **Project management software**: Tools like Trello, Asana, or ClickUp can help you stay organized and focused on your project. These platforms allow you to create boards, lists, and cards to visualize your workflow and set deadlines.
-*   **Online marketplace platforms**: Websites like Amazon FBA, Etsy, or Upwork provide a platform to sell your products or services. These platforms handle the logistics, marketing, and customer service, allowing you to focus on creating and promoting your products.
+## Build the automation (step‑by‑step)  
 
-## My Automation Journey
+1. **Define the trigger** – schedule a cron‑like job (e.g., every 6 hours) or watch a folder for new files.  
+2. **Write the script** – I start with a Python file that imports the needed libraries, reads the source data, performs the transformation, and writes the result to the target location. Example snippet:  
 
-I started by automating tasks on my computer, such as data entry, email marketing, and social media management. As I gained more experience, I expanded to online marketplaces, where I began selling handmade products and offering freelance services. The results have been impressive: I've been able to generate a steady income stream while working on a part-time basis.
+```python
+import pandas as pd
+import schedule
+import time
+from googleapiclient.discovery import build
 
-## Trade-Offs and Limitations
+def update_sheet():
+    df = pd.read_csv('sales_raw.csv')
+    df['total'] = df['quantity'] * df['price']
+    service = build('sheets', 'v4', credentials=creds)
+    request = service.spreadsheets().values().update(
+        spreadsheetId='1A2B3C4D5E6F7G8H9I0J',
+        range='Data!A2:C',
+        valueInputOption='RAW',
+        body={'values': df[['date','quantity','price','total']].values.tolist()}
+    )
+    request.execute()
 
-While automation has been a game-changer for my side hustle, there's one limitation I'd like to share: the need for ongoing maintenance. As your automation systems grow, so does the complexity of maintaining them. Be prepared to invest time and effort into keeping your systems up-to-date, ensuring they continue to generate income for you.
+schedule.every(6).hours.do(update_sheet)
+while True:
+    schedule.run_pending()
+    time.sleep(30)
+```
 
-## Conclusion
+3. **Test in a sandbox** – run the script manually with a small dataset, verify the output, and handle errors with try/except blocks.  
+4. **Deploy** – host the script on a low‑cost VPS (e.g., DigitalOcean droplet $5/month) or use a serverless option (AWS Lambda free tier). Set up a simple systemd service or a cron job to keep it alive.  
+5. **Monitor** – add a Slack webhook or email alert that fires when the script fails, so I can intervene before a client notices.
 
-Leveraging automation has revolutionized my side hustle, allowing me to work smarter and not harder. By understanding the power of automation and selecting the right tools, you can create a scalable and passive income stream that will free you to pursue your passions. So why wait? Start automating today and watch your finances flourish.
+## Pricing and client acquisition  
+I charge a flat monthly fee based on the volume of data or number of contacts processed. Typical rates:
+
+- **Data sync**: $25 per month for up to 10 k rows, $50 for 25 k rows.  
+- **Email follow‑up automation**: $30 per month for 500 leads, $60 for 1 k leads.  
+
+I acquire clients through:
+
+- Posting a short case study on a niche forum (e.g., a marketing subreddit) with screenshots of the workflow
