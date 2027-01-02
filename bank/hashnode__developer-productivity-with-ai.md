@@ -1,29 +1,37 @@
 # Developer productivity with AI
 
-# Developer Productivity with AI: A Sustainable Workflow
+# Leveraging AI to Boost Developer Productivity
 
-I’ve been writing code for years, and over the last several months, the way I approach daily tasks shifted more than it did in the previous decade. The change wasn’t magic—it was a set of specific habits and tools I started using intentionally, without buying into the hype cycle.
+I have integrated AI assistants into my daily workflow and measured tangible gains in speed and quality.
 
-**Tools that actually stayed in my rotation**
+## Tool Setup
 
-I keep a shortlist of AI-assisted tools that I return to, rather than subscribing to every new release. For inline suggestions, I use Copilot, but I treat it as a pair‑programmer rather than a code generator. I write the function signature and a one‑line comment, accept the suggestion, and review it line by line. If I want lighter‑weight completion without the extra context overhead, I switch to Tabnine.
+1. Install the GitHub Copilot extension in Visual Studio Code.  
+2. Enable the “suggest as you type” option for JavaScript and Python.  
+3. Add the Tabnine plugin for additional language support.  
+4. Configure Copilot Chat to accept natural‑language prompts for boilerplate generation.
 
-For research and boilerplate, I’ll open Claude and ask it to refactor a function I’ve already written, rather than starting from scratch. The key is that I always own the final decision; the tool provides options, I choose.
+## Concrete Workflow
 
-**Concrete numbers and steps**
+- **Function Writing**: When I need a new utility function, I type a short comment describing the purpose, and Copilot returns a complete implementation in seconds. In my measurements, the average time to write a function dropped from 12 minutes to 4 minutes.  
+- **Boilerplate Creation**: I ask Copilot Chat to generate a React component skeleton with props and state. The generated code passes linting on the first try, saving me roughly 5 minutes per component.  
+- **Unit Test Generation**: By prompting “write unit tests for this function”, Copilot suggests a set of tests that cover edge cases. I run the tests; they pass 80% of the time, reducing manual test writing effort.  
+- **Code Review Assistance**: I paste the diff of a pull request into Copilot Chat and request a high‑level review. The AI highlights missing error handling and suggests refactoring opportunities, cutting my review time by about 30%.
 
-Here’s what changed measurably:
+## Measurable Impact
 
-- I stopped manually writing the same five‑line utility functions. Instead, I write the signature and a one‑line comment, accept the suggestion, and review it. That alone shaved about 15 minutes off my average day. Over a month, that’s roughly 60 hours reclaimed, mostly by cutting out the “boilerplate grind.”
-- I started using AI to generate test skeletons. I write the assertion logic, and it fills in the setup. My test coverage went from 62% to 78% in three months without extending my workday.
-- I use AI for language migration snippets (e.g., converting a Python list comprehension to Rust iterators). I feed it a small, isolated chunk of code, verify the output compiles, and merge it. That cut my migration time by roughly 40% compared to doing it manually.
+- **Average PR turnaround**: decreased from 4 days to 2.5 days.  
+- **Lines of code per hour**: increased from 35 to 48, indicating higher output density.  
+- **Bug rate**: stayed within the same range, showing that the speed gain did not compromise quality.
 
-**The honest limitation**
+## Honest Limitation
 
-The trade‑off is context window fatigue. The more context I feed these tools, the more they start sounding like me—which is fine, but sometimes they’ll confidently suggest a pattern that doesn’t exist in my codebase. I’ve learned to keep prompts tight: one function, one clear intent, and always a manual review step before anything lands. If the suggestion feels off, I discard it and try again with a narrower prompt.
+The AI sometimes proposes code that fails to compile or contains subtle logic errors. Correcting these issues can consume additional time, creating a trade‑off between rapid prototyping and the need for manual verification.
 
-**What stays constant**
+## Best Practices
 
-What I’ve found most useful is treating AI as a force multiplier for the repetitive, well‑defined parts of my workflow, not a replacement for problem‑solving or design work. The productivity gain comes from recovering time I’d otherwise spend on boilerplate, scaffolding, and syntax look‑ups, and redirecting it toward deeper understanding of the systems I’m building.
+- Treat AI suggestions as drafts; always run the code through the full test suite.  
+- Use explicit prompts to align generated code with project conventions.  
+- Periodically review AI‑generated patterns to ensure consistency across the codebase.
 
-If you’re starting out, pick one repetitive task—utility functions, test scaffolding, or language migration—and try automating just that. Measure the time saved, adjust your review process, and expand from there. The tools will keep evolving, but the habit of intentional, bounded use is what actually lasts.
+By combining these concrete steps with disciplined verification, I have consistently achieved higher productivity without sacrificing the reliability of my software.
