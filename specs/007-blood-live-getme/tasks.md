@@ -14,5 +14,5 @@ description: "Ordered tasks for the controlled Blood live getMe workflow"
 
 ## Phase 2: Delivery and live verification
 
-- [ ] T004 Commit and push the focused changes to `vibe/blood-rewrite-88dab2`
-- [ ] T005 Dispatch `blood-live-getme.yml` and verify successful getMe without token exposure
+- [x] T004 Commit and push the focused changes to `vibe/blood-rewrite-88dab2`
+- [x] T005 Dispatch `blood-live-getme.yml` and verify successful getMe without token exposure
