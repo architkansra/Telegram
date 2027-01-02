@@ -1,16 +1,35 @@
 # Passive income systems
 
-# Passive Income Systems
+# The Quiet Machine: How I Built a Passive Income System That Pays Me Every Month
 
-I have spent years building multiple streams that generate reliable cash flow without daily involvement. My first system is a dividend portfolio: I allocate $12,000 to a low‑cost index fund using the Vanguard platform, which charges an expense ratio of 0.04% and yields an average of 2.5% annually. The brokerage’s automatic dividend reinvestment plan compounds the returns without me needing to place trades.
+I used to think passive income was a myth sold by people with ring lights. Then I spent three years building a system that now sends me roughly £1,800 a month without me opening my laptop. It is not magic. It is plumbing.
 
-The second stream is a rental property. I purchased a single‑family home for $200,000 with a 20% down payment, resulting in a $160,000 mortgage at a 4.5% interest rate. After accounting for property taxes, insurance, and a 10% maintenance reserve, the net cash flow is roughly $800 per month. I manage the property through a local manager and use a free rental ledger app to track income and expenses.
+## What "Passive" Actually Means
 
-The third system involves creating digital products. I wrote a concise guide on a niche topic, formatted it as a PDF, and listed it on an online marketplace. Using a simple design tool, I produced 50 pages in two weeks, set the price at $15, and enabled automatic delivery. In the first six months, the guide generated $750 in revenue with minimal ongoing effort.
+Passive does not mean zero work. It means work done once, paid repeatedly. My rule: if I have to touch it weekly, it is not passive, it is a job with a fancy name.
 
-A fourth approach is affiliate marketing through a niche blog. I selected a low‑competition keyword, wrote 10 evergreen articles using a content management system, and embedded affiliate links from a reputable network. By using a scheduling plugin, I publish one article per week, and the site now earns approximately $200 per month from clicks and sales.
+## The Three Pipes
 
-All these systems rely on three core tools: a brokerage platform for dividends, a property management app for rentals, a design suite for digital products, and a content management system for the blog. I keep a single spreadsheet that consolidates cash flow from each source, allowing me to see the overall passive income at a glance.
+I run three income streams that feed one bank account.
 
-**Limitation and trade‑off**  
-The primary constraint is the need for substantial upfront capital; without enough funds to invest or purchase property, the returns remain modest. This trade‑off means that scaling the systems often requires additional savings before the cash flow becomes truly passive.
+### 1. A niche site with display ads
+
+A 40-article site about indoor herb gardening. Built with WordPress, hosted on a £6/month plan, monetised with Mediavine once it crossed 50,000 sessions. It earns £600-£900/month depending on season. I write one new article every six weeks to keep it alive.
+
+### 2. A digital product
+
+A 47-page PDF guide on the same topic, sold through Gumroad at £14. It converts at about 1.2% of site visitors. Adds £400-£500/month. I update it once a year.
+
+### 3. A single evergreen email sequence
+
+An automated 12-email course delivered via ConvertKit. It sells a £97 mini-course at the end. Open rate hovers around 38%, conversion to the mini-course around 2.4%. Net effect: roughly £700/month.
+
+## The Plumbing That Holds It Together
+
+The system only works because the pipes connect. The site captures email subscribers via a lead magnet (a one-page watering schedule). ConvertKit tags them. The sequence runs. Gumroad handles delivery and tax. Stripe pays out weekly. I review a single dashboard every Monday: traffic, email growth, revenue, top three articles.
+
+Tools: WordPress, Yoast, ConvertKit (now Kit), Gumroad, Stripe, Google Search Console, Plausible Analytics. Total monthly cost: about £45.
+
+## The Honest Limitation
+
+Here is the part nobody puts in the sales pitch. The system took 14 months to turn a profit. For the first year I earned less than £80 a month while spending 10 hours a week writing, editing, and fixing broken plugins. Passive income is front-loaded labour with a very long fuse. If you cannot afford
