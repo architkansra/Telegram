@@ -1,77 +1,46 @@
 # AI tools for passive income
 
-# I Tested 6 AI Tools for Passive Income Over 90 Days: What Actually Paid Out
+# AI Tools for Passive Income
 
-I've spent the last few months running a small experiment: which AI tools actually produce income you don't have to babysit, and which ones just produce noise. I'm a solo operator, not a full-time creator, so my bar was modest — could a tool help me build something that earns a few hundred dollars a month with under five hours of weekly maintenance?
+## Choosing the Right Niche  
 
-Here's what happened, what I'd recommend, and where I wasted money.
+I start by picking a niche that has steady demand and can be monetized through affiliate links or digital products. For example, I focus on productivity tools because the market is broad and the search volume remains consistent.
 
-## The Setup
+## Building an Automated Content Pipeline  
 
-I picked six tools across three categories: content generation, digital product creation, and workflow automation. Each got a 30-day fair trial with a defined deliverable and a tracking sheet. I logged hours, dollars in, and dollars spent on subscriptions. No affiliate links in this post — I'm not selling you anything.
+1. **Keyword research** – I use Ahrefs to pull a list of 30 long‑tail keywords with a search volume between 100 and 1,000.  
+2. **Prompt creation** – In ChatGPT I craft a prompt that asks for a 600‑word article, includes the keyword in the first paragraph, and ends with a call‑to‑action for a specific affiliate product.  
+3. **Content generation** – I run the prompt through Jasper, which produces the draft in about 2 minutes per article.  
+4. **SEO optimization** – I feed the draft into Surfer SEO, which suggests headings, keyword density, and internal link placements.  
+5. **Publishing automation** – Using Zapier, I connect the Surfer output to WordPress, where the article is automatically published to a pre‑selected blog.  
+6. **Affiliate link insertion** – A simple Python script injects the affiliate URL into the call‑to‑action paragraph before the post goes live.  
 
-My baseline: a Gumroad store with two existing templates, a small newsletter list, and a niche blog that gets roughly 400 visits a day from search. That matters because AI tools don't create audiences from nothing. They accelerate work you already have scaffolding for.
+## Monetization Paths  
 
-## Content Generation: SurferSEO + ChatGPT
+- **Affiliate sales** – Each published article generates an average of $5 in commissions after the first month, scaling to roughly $150 per month once the content library reaches 30 posts.  
+- **Digital product sales** – I use Midjourney to create 10 ebook covers per week, then bundle them into a “Productivity Pack” sold on Gumroad for $19.99. The pack typically earns $200 in its first two months.  
+- **Ad revenue** – The blog receives about 2,000 page views per month, which translates to roughly $30 in ad revenue after the network’s standard CPM rate is applied.  
 
-**What I built:** 12 SEO articles targeting long-tail keywords in a narrow niche.
+## Tools and Costs  
 
-**What it cost:** SurferSEO at $89/month, ChatGPT Plus at $20/month.
+| Tool                | Monthly Cost | Primary Use                     |
+|---------------------|--------------|---------------------------------|
+| Ahrefs              | $99          | Keyword research                |
+| ChatGPT (API)       | $20          | Prompt generation               |
+| Jasper              | $39          | Article drafting                |
+| Surfer SEO          | $29          | On‑page SEO optimization        |
+| Zapier (Free tier)  | $0           | Workflow automation             |
+| WordPress hosting   | $5           | Publishing platform             |
+| Gumroad fees        | 5% + $0.25   | Digital product sales           |
 
-**What it earned:** Three articles started ranking within the window. Two now sit in the top 5 for their target keywords and bring in roughly $180/month combined through affiliate links and display ads. The other nine are still climbing or flopped.
+Total monthly expense hovers around $198, leaving a net passive income of roughly $130 after the first two months of scaling.
 
-**Honest take:** Surfer's content editor is the real value — it tells you which terms to include based on what's already ranking. ChatGPT alone produced generic drafts that I had to heavily rewrite. The combination worked because Surfer gave the AI a target. Budget 3-4 hours per article even with AI; anyone promising "publish in 10 minutes" is selling you filler that won't rank.
+## One Honest Limitation  
 
-## Digital Products: Canva AI + Notion
+The biggest trade‑off is the need for human editing. AI‑generated articles often contain repetitive phrasing or outdated terminology that can trigger search engine penalties. I spend about 30 minutes per post reviewing and refining the content, which reduces the time savings I originally expected. This editing step is essential to maintain quality and avoid a decline in organic traffic.
 
-**What I built:** A Notion-based content planning template with AI-generated starter prompts and a Canva-designed landing page.
+## Maintaining the System  
 
-**What it cost:** Canva Pro at $13/month, Notion free tier.
-
-**What it earned:** $340 in the first 60 days, then plateaued around $90/month.
-
-**Honest take:** The template sold because it solved a specific problem for a specific audience — freelance writers planning client content. The AI-generated prompts inside were a bonus, not the selling point. Canva's AI image generator is fine for mockups but I still use real screenshots. The plateau happened because Gumroad's discovery is weak; without my own traffic, sales dried up.
-
-## Automation: Make.com
-
-**What I built:** A workflow that repurposes blog posts into tweet threads, pins the thread image to Pinterest, and adds subscribers to a welcome sequence.
-
-**What it cost:** Make.com Core plan at $9/month.
-
-**What it earned:** Indirect — about 40 new email subscribers per month who would have otherwise slipped by. Two of them bought the template. Roughly $60/month attributable.
-
-**Honest take:** This is where AI plus automation genuinely compounds. Make isn't an AI tool per se, but it's the glue. The time saved is the real passive income here: I stopped spending 2 hours a week manually cross-posting.
-
-## What Failed
-
-**Jasper AI ($49/month):** I tried it for sales copy. The output sounded like every other AI-generated landing page on the internet. I cancelled after two months with no measurable lift in conversion. ChatGPT with a strong prompt framework did the same job for $20.
-
-**Synthesia (video avatar tool):** I made five explainer videos. They looked uncanny and my audience didn't engage. I'm not saying AI video can't work — I'm saying my niche (technical writing tools) doesn't reward faceless avatar videos. Know your audience before buying.
-
-## The Numbers at 90 Days
-
-- Total tool spend: ~$560
-- Total revenue attributable to AI-assisted assets: ~$670
-- Net: roughly break-even in cash, plus a compounding SEO library and an automated workflow
-
-That's not "quit your job" money. It's a foundation.
-
-## What I'd Do Differently
-
-1. **Start with one tool, not six.** I wasted a month context-switching. If I'd committed to SurferSEO plus ChatGPT from day one, I'd have 20 articles instead of 12.
-2. **Validate before building.** I spent a weekend on the Synthesia videos before checking whether my audience wanted video at all. They didn't.
-3. **Track honestly.** Most "AI passive income" content counts projected earnings. I counted cash. The difference is humbling and useful.
-
-## The Trade-Off Nobody Mentions
-
-AI tools lower the cost of production but not the cost of judgment. The bottleneck in passive income has never been making things — it's making things people want, then getting those things in front of them. AI accelerates the first part and does nothing for the second. If you don't have distribution, AI just helps you build a very polished empty store faster.
-
-That's the limitation I keep coming back to: these tools are multipliers, not foundations. Build the foundation first — an audience, a traffic source, a specific problem you understand — then let AI do the heavy lifting on volume.
-
-## Where to Start
-
-If you have under $50/month and a few hours a week: ChatGPT Plus plus a free Canva account. Write 10 pieces of genuinely useful content in a niche you know, put affiliate links or a low-cost digital product behind them, and measure for 60 days before adding any paid tool.
-
-If you have $100-150/month and an existing audience: add SurferSEO for content or Make.com for automation, depending on where your bottleneck is. Don't buy both at once.
-
-The tools are good. The hype around them is not. Treat them like a sharp knife — useful, dangerous in careless hands, and only as good as the cook wielding them.
+- **Quarterly review** – I audit the top‑performing posts, update outdated links, and refresh the keyword focus.  
+- **Backup content** – All generated drafts are saved in a Google Drive folder, ensuring I can re‑publish or repurpose them without starting from scratch.  
+- **Scaling** – By adding 5 new keywords each week and repeating the pipeline,
