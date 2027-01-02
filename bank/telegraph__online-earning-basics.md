@@ -2,52 +2,79 @@
 
 # What I Wish Someone Had Told Me Before I Started Earning Online
 
-I made my first £8.50 online selling a Notion template I'd built for myself on a Tuesday evening. I remember the notification because I was mid-conversation with my mum and nearly dropped my phone. That was the moment I understood that online income wasn't theoretical — it was just slow, uneven, and deeply unglamorous.
+I made $47 my first month. Not $4,700. Forty-seven dollars.
 
-Here's what I'd tell anyone starting out.
+That was 2019. I'd quit a warehouse job, spent three weeks watching YouTube gurus promise "passive income while you sleep," and launched a dropshipping store selling phone cases. I lost $312 on Facebook ads before making a single sale. The guru courses never mentioned that part.
 
-## The Four Categories That Actually Exist
+Here's what actually works, stripped of the hype.
 
-Forget the listicles promising "25 ways to make money online." After four years, I've found that real online earning falls into four buckets. Everything else is a variation.
+## The Three Models That Pay Real Money
 
-**1. Selling your own digital products.** Templates, presets, mini-courses, swipe files. You build once, sell repeatedly. My best seller is still that Notion template, now priced at £12, making roughly £140–£260 a month depending on the season.
+After five years of trial and error, every legitimate online income stream I've seen falls into one of three buckets. Everything else is a variation or a scam.
 
-**2. Service-based freelancing.** Writing, design, admin, video editing. You trade time for money, but location becomes irrelevant. I started at £15/hour doing blog edits; I now charge £45/hour for content strategy. The ramp took about fourteen months.
+**1. Service arbitrage** — You find clients who need work done, hire contractors to do it, and keep the difference. I know a guy clearing $8,000/month managing SEO for local dentists. He writes zero content. He manages two writers he found on Upwork at $0.04/word and charges clients $2,500/month retainers.
 
-**3. Affiliate and referral income.** You recommend tools you already use and earn a commission. I use three affiliate programmes and earn between £60 and £180 monthly — modest, but genuinely passive once set up.
+**2. Digital products with zero marginal cost** — Courses, templates, presets, plugins. Build once, sell infinitely. My Notion template for freelance proposals took 40 hours to build. It's made $12,400 over two years. That's $310/hour *retroactively*, but $0/hour for the first six months.
 
-**4. Platform-based work.** Surveys, user testing, micro-tasks. I include this honestly: I still do user testing through two platforms and earn £20–£40 most months. It's not a business. It's pocket money that occasionally pays for dinner.
-
-## What I'd Do Differently If Starting Tomorrow
-
-**Pick one category and ignore the rest for 90 days.** I wasted my first six months juggling four income streams simultaneously. Each got 25% of my attention. None grew. When I finally committed to digital products alone for three months, my income went from £0 to £310.
-
-**Set a "minimum viable income" number before anything else.** Mine was £200/month. Not a living wage — just proof of concept. Having that target stopped me chasing shiny methods and kept me focused on what actually converted.
-
-**Track time, not just money.** I use a simple spreadsheet with three columns: date, activity, minutes spent. After a month, you'll see where your hours actually go. Mine revealed I was spending 40% of my "work" time on social media engagement that generated zero revenue. Brutal, but useful.
+**3. Audience monetization** — Newsletter sponsorships, affiliate commissions, paid communities. Requires 12-18 months of consistent publishing before meaningful revenue. My friend's plumbing newsletter hit $3,200/month in sponsorships at 8,400 subscribers. He writes one issue every Sunday. Hasn't missed a week in three years.
 
 ## The Tools I Actually Use
 
-Nothing fancy. Gumroad for product delivery (£0/month plus transaction fees). Google Sheets for tracking. A free Calendly link for freelance calls. Notion for organisation. That's it. I've spent under £60 total on tools in four years, and most of that was optional.
+Not affiliate links. Just what's open in my browser tabs right now.
 
-I've tried expensive course platforms, premium email software, and funnel builders. None of them increased my income. The constraint of free tools actually forced me to focus on the product and the audience rather than the infrastructure.
+**For service work:**
+- Upwork (yes, still) — 20% fee on first $500 with a client, drops to 10% then 5%. I've hired 14 contractors here. Three were disasters. Vet with a $50 paid test task first.
+- Notion — Project management, client portals, SOPs. Free plan covers 90% of what I need.
+- Loom — Async video updates replace 30-minute calls. Clients love it. $12.50/month.
 
-## The Honest Trade-off
+**For digital products:**
+- Gumroad — 10% flat fee. No monthly cost. Handles EU VAT automatically. My template sells for $29.
+- ConvertKit — Email sequences, tagging, automations. $29/month up to 1,000 subscribers. Worth it for the visual automation builder alone.
+- Figma — Free for individual use. Build sales pages, course slides, template thumbnails.
 
-Here's what nobody puts in the headline: **online earning is front-loaded with unpaid work.** My first product took roughly 35 hours to build and earned nothing for the first three weeks. I had zero audience, no email list, and no marketing budget. The early phase feels like shouting into a void, because it largely is one.
+**For audience building:**
+- Substack — Free. They take 10% of paid subscriptions. Best discoverability for writers.
+- Hypefury — $29/month for tweet scheduling and auto-plugs. My Twitter grew from 400 to 11,000 followers in 14 months using their "evergreen" feature.
+- Google Search Console — Free. Shows exactly what people search to find you. I write articles targeting keywords with 50-200 monthly searches and zero competition.
 
-The trade-off is time for location independence. I can work from anywhere with Wi-Fi, set my own hours, and choose my clients. But the first eight months were unpaid labour with no guarantee of return. If you need income within 30 days, this isn't the path. If you can afford to build slowly, the compounding is real.
+## The Sequence That Worked For Me
 
-## A Starting Point for This Week
+Month 1-3: Pick *one* model. Not "multiple streams of income." One. I chose service arbitrage — copywriting for SaaS companies. Charged $0.10/word. Wrote 40,000 words my first month. Made $4,000. Hated every minute.
 
-Skip the "find your niche" exercises. Instead:
+Month 4-6: Systematize. Document every step in Notion. Hire one contractor at 60% of your rate. Keep the 40% spread. My first hire was a stay-at-home mom in Ohio. She's still writing for me.
 
-1. List three things you already know how to do that someone else struggles with.
-2. Pick the one with the most overlap between your skill and a visible problem.
-3. Create the smallest possible version of a solution — a checklist, a template, a 15-minute Loom walkthrough.
-4. Put it on Gumroad or a similar platform at £5–£15.
-5. Share it where your audience already gathers. Not five platforms. One.
+Month 7-12: Build the digital product *from* the service. Turn your SOPs into a template. Turn your client frameworks into a course. Sell it to people who can't afford your service rates.
 
-Then wait. The first sale might take a week. It might take a month. But it will tell you something no amount of research can: whether someone will actually pay for what you made.
+Month 13+: Start the newsletter. Document the journey. Share numbers. The audience becomes its own asset.
 
-That first £8.50 still sits in my Gumroad balance. I've never withdrawn it. It's the most valuable money I've ever earned.
+## The Honest Trade-Off
+
+You will work *more* hours than a 9-5 for the first 18 months. Not fewer. The "laptop lifestyle" photos are staged.
+
+I averaged 60 hours/week my first year. Weekends included. No paid vacation. No health insurance. When a client ghosted on a $3,000 invoice, I ate ramen for two weeks.
+
+The freedom comes *after* the systems are built. Not before.
+
+## What to Ignore
+
+- Anyone selling "the secret" for $997
+- Courses without a public track record you can verify
+- "Passive income" as a starting goal — it's an outcome, not a strategy
+- Platform dependency (TikTok Shop, Amazon FBA, Etsy) without an owned audience backup
+- Masterminds before you're making $5,000/month consistently
+
+## Start This Weekend
+
+1. List every skill someone has paid you for (even $20 counts)
+2. Pick the one you'd tolerate doing for 1,000 hours
+3. Find three people doing it successfully. Reverse-engineer their client acquisition
+4. Build a one-page Notion portfolio. One case study. Even if it's a fake project for a real company
+5. Send 20 personalized pitches. Track responses in a spreadsheet
+
+My first client came from pitch #17. She paid $800 for four blog posts. I rewrote them three times. She referred two more clients.
+
+That's the whole game. Not glamorous. Just repeatable.
+
+---
+
+*Still building. Still learning. Still sending pitches.*
