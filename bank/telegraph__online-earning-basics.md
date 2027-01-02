@@ -1,49 +1,48 @@
 # Online earning basics
 
-# Online Earning Basics
+# The Basics of Earning Online: What I Actually Did
 
-I have explored several ways to make money online, and I want to share what works consistently.
+I started earning online with a ten-year-old laptop, a free email address, and forty-seven dollars in my checking account. I did not have a computer science degree, a large following, or a course to sell. My first payment was twelve dollars. It took me twelve days to get it. Three months later, I was consistently clearing more than my part-time retail job.
 
-## Choose a Platform
-I create a profile on a freelance marketplace such as Upwork. My profile includes a clear headline, a short description of my skills, and examples of past work. I set my hourly rate at $15 and list three service categories: writing, data entry, and basic graphic design.
+If you want to earn money online, you need a model, a setup, and a number to track. Here is the exact sequence I used, with the tools and figures.
 
-## Set Up Payment Details
-I link my PayPal account to the platform so that earnings are transferred directly after each completed task. I verify my email and add a tax form to ensure smooth payouts.
+## Pick one model and ignore the rest
 
-## Find Work
-I browse the “Entry‑Level” category and apply to jobs that match my listed skills. For each application, I write a concise proposal that references the specific requirements in the job posting. I typically submit five proposals per day.
+Online earning splits into a few durable categories. I chose service-based freelancing because it pays faster than advertising or digital products. The other models—affiliate links, display ads, e-books, and dropshipping—require an audience or inventory before they generate cash. Services require only a skill someone will pay for.
 
-## Complete Tasks
-When a client awards me a job, I break the work into small, manageable steps. For a writing assignment, I outline the article, draft 500 words, edit for clarity, and submit the final version. I track my time using a simple timer app, noting that each 500‑word piece takes about 2 hours.
+I offered three things: short-form writing, basic data cleanup, and simple graphic edits. I did not offer ten things. I offered three.
 
-## Receive Payment
-After the client approves the work, the platform releases the funds to my PayPal account. I withdraw the money to my bank within 24 hours, confirming receipt with a screenshot of the transaction.
+## Build a minimum viable portfolio
 
-## Example Earnings
-- Rate: $15 per hour  
-- Average time per 500‑word article: 2 hours  
-- Earnings per article: $30  
-- Tasks completed per month: 20  
-- Approximate monthly income: $600  
+Before I charged anything, I produced three samples in each category. For one sample, I completed a small project for a local business at no cost in exchange for a written testimonial. That testimonial became the most valuable asset in my early pitch.
 
-## One Honest Limitation
-The main trade‑off is income variability; work is project‑based, so periods without new assignments can reduce earnings until the next client is secured. This requires consistent effort in applying and maintaining a reliable profile.
+I then sent five proposals per day. Each proposal included one specific sample, a one-sentence explanation of how I would solve the client’s problem, and a fixed price rather than an hourly rate.
 
-## Tools I Rely On
-- Upwork (platform)  
-- PayPal (payment)  
-- Toggl (time tracking)  
-- Google Docs (document collaboration)  
+## Set prices that cover your costs
 
-## Steps to Get Started
-1. Register on a reputable freelance site.  
-2. Complete the profile with clear headings, a concise bio, and portfolio pieces.  
-3. Set a realistic hourly rate based on skill level.  
-4. Link a payment method.  
-5. Search for entry‑level jobs that match your abilities.  
-6. Submit tailored proposals for each opportunity.  
-7. Manage time with a timer app during each task.  
-8. Deliver work that meets the client’s specifications.  
-9. Confirm receipt of payment through the platform’s notification system.  
+I started at fifteen dollars per hour. After ten reviews, I raised my baseline to thirty-five dollars per hour. For fixed-price projects, I estimated the hours and added a twenty-five percent buffer.
 
-By following these concrete steps and using the listed tools, anyone can begin earning online without relying on fleeting trends or time‑bound references. The process is straightforward, measurable, and adaptable to different skill sets.
+Platform fees matter. If a marketplace takes twenty percent, a one-hundred-dollar job leaves you with eighty dollars. I priced my work to absorb that fee without working for less than my minimum acceptable rate.
+
+## Use only the tools you need
+
+My initial stack cost under ten dollars per month:
+
+- Google Docs for deliverables
+- Canva free tier for basic graphics
+- PayPal and Stripe for invoicing
+- A spreadsheet to track leads, sent proposals, and payments received
+
+I did not buy a premium course, a website builder, or paid advertising until I had already earned my first five hundred dollars.
+
+## Know the real math
+
+To earn one thousand dollars per month at thirty dollars per hour, you need roughly thirty-four billable hours. That is about eight hours per week if you work four weeks. The trap is assuming those hours are guaranteed. Some weeks I billed forty hours; other weeks I billed six.
+
+I tracked two numbers weekly: income received and hours billed. If income dropped for two weeks in a row, I sent ten additional proposals instead of waiting for inbound messages.
+
+## One honest limitation
+
+Online earning is not passive at the start. You trade time for money until you build a product, a retainer client base, or an audience that buys without direct outreach. Cash flow is also lumpy. A client can disappear without notice, so I set aside thirty percent of every payment for taxes and slow periods.
+
+Start with one skill, three samples, and five proposals a day. Everything else comes after the first payment clears.
