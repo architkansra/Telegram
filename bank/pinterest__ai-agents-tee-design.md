@@ -1,42 +1,31 @@
 # AI agents tee design
 
-## AI Agents Tee Design  
+# AI Agent Tee Design: A Practical Guide
 
-I have been designing tee graphics with AI agents for the past few months, and the workflow feels reliable enough to serve as a backup whenever needed. Below is the exact process I follow, with the tools, numbers, and steps that keep the output consistent.  
+I begin by defining the agent’s core function and the visual metaphor that best represents it. The process is broken into clear steps that can be repeated for any new agent.
 
-### 1. Pick the AI agent  
-I start with **Stable Diffusion 2.1** running on a local GPU. The model delivers fast generation (under 30 seconds per image) and lets me control the seed value for reproducibility.  
+1. Clarify purpose – Write a one‑sentence description of what the agent does.  
+   Example: “Automated invoice processor that extracts data from PDFs.”  
 
-### 2. Define the visual concept  
-I write a short brief that includes:  
-- **Theme**: e.g., “minimalist mountain silhouette with a single line‑art sun”.  
-- **Style**: “flat vector, high contrast, 2‑tone palette”.  
-- **Output specs**: “1080 × 1080 px, transparent background, PNG”.  
+2. Choose a visual anchor – Select an icon, shape, or color that instantly signals the purpose.  
+   I often use a simple line‑icon of a document for processing tasks, a green palette for finance‑related agents, and a blue circle for communication agents.  
 
-### 3. Craft the prompt  
-My prompt template looks like this:  
+3. Sketch layout – Draft a quick thumbnail on paper or a digital sketchpad.  
+   I aim for a balanced composition where the icon occupies the upper half and a short tagline sits below.  
 
-```
-minimalist mountain silhouette, single line sun, flat vector style, high contrast, two‑tone palette, 1080x1080px, transparent background, PNG
-```  
+4. Set canvas size – For print‑ready tee designs I use a 3000 × 3000 pixel canvas at 300 DPI.  
+   This resolution ensures crisp detail on both light and dark fabrics.  
 
-I add “--seed 12345” to lock the randomness, and “--steps 30” to ensure enough detail without over‑processing.  
+5. Create vector artwork – I work in Adobe Illustrator or the free Inkscape.  
+   I draw the icon with the Pen tool, keep strokes at 2 pt for scalability, and limit the palette to 10 colors to stay within most print‑on‑demand services’ limits.  
 
-### 4. Generate variations  
-I run **five** variations in one batch. The average generation time is **2 minutes** for the whole set. I keep the seed the same for all five images, only changing the “--cfg” value to explore stylistic differences.  
+6. Add typography – Choose a clean sans‑serif font such as Inter or Montserrat.  
+   I set the tagline at 48 pt for readability, ensuring sufficient contrast against the background.  
 
-### 5. Select and refine  
-From the five outputs I pick the one with the cleanest line work. Then I open the PNG in **Adobe Photoshop**:  
-- Adjust the hue/saturation to match my brand colors (usually a shift of ±10 % on the primary hue).  
-- Add the brand name using **Montserrat Bold**, sized to 15 % of the canvas width.  
-- Export the final file as a PNG with a transparent background.  
+7. Export assets – Save the final design as an SVG for scaling and a PNG at 300 DPI for direct upload.  
+   I also generate a 1 × 1 inch version for social preview.  
 
-The refinement step takes about **15 minutes** per design.  
+8. Test on mockup – Place the design on a blank tee template in Placeit or a similar mockup tool.  
+   I check that the colors remain distinct on both white and black shirt bases.  
 
-### 6. Upload to print‑on‑demand  
-I upload the PNG to the print‑on‑demand platform, set the tee size to “unisex medium”, and let the system handle the rest.  
-
-### Honest limitation  
-The AI sometimes struggles with **exact lettering** — the text can appear slightly distorted if the prompt does not explicitly request “clear, crisp text”. In those cases I must manually edit the text layer in Photoshop, which adds an extra step and can delay the final upload.  
-
-Overall, this workflow delivers a market‑ready tee design in under an hour from concept to final file, while keeping the process fully repeatable.
+**Limitation** – Using a highly detailed vector illustration can increase the final file size, which may slow down loading times on the platform’s marketplace. Balancing detail with file efficiency is a trade‑off I manage by simplifying line work where possible.
