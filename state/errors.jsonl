@@ -1,4 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2027-01-01T17:55:05Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 17)", "heal": "manual rebase resolution zaroori", "ts": "2027-01-01T17:55:27Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 18)", "heal": "manual rebase resolution zaroori", "ts": "2027-01-01T17:55:58Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 19)", "heal": "manual rebase resolution zaroori", "ts": "2027-01-01T17:56:17Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Automation tips) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T16:18:51Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Grok TOU Claims Irrevocable Right to Use, Reproduce, and Red) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T16:19:55Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Install Jenkins on EC2 Amazon Linux 2023 with User Data [jen) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T16:22:06Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: My 2027 Goals: Better Side Projects, 10 Research Papers and ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2027-01-02T16:26:54Z"}
