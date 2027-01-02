@@ -1,11 +1,3 @@
-{"type": "survival_bake", "id": "telegraph", "work": "telegraph", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Online earning basics", "ts": "2027-01-02T03:25:56Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T03:26:17Z"}
-{"type": "survival_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "hard-gate fail: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo", "ts": "2027-01-02T03:26:17Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: pradhan mantri viksit bharat rozgar yojana - 6h window, sab content works isko use karenge", "ts": "2027-01-02T03:26:17Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T03:26:33Z"}
-{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T03:27:12Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2027-01-02T03:27:12Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: pradhan mantri viksit bharat rozgar yojana) - post BLOCK", "ts": "2027-01-02T03:27:12Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: pradhan mantri viksit bharat rozgar yojana", "ts": "2027-01-02T03:27:12Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): pradhan mantri viksit bharat rozgar yojana", "ts": "2027-01-02T03:27:12Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T03:27:26Z"}
@@ -398,3 +390,11 @@
 {"type": "survival_bake", "id": "medium", "work": "medium", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Zero-cost automation playbooks", "ts": "2027-01-02T04:49:52Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:50:38Z"}
 {"type": "survival_bake", "id": "medium", "work": "medium", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI earning systems", "ts": "2027-01-02T04:50:38Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T04:51:23Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:51:40Z"}
+{"type": "offline_brain_used", "id": "extractive_brain", "work": "extractive_brain", "detail": "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya", "ts": "2027-01-02T04:52:21Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2027-01-02T04:52:21Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ) - post BLOCK", "ts": "2027-01-02T04:52:21Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ರಾಷ್ಟ್ರೀಯ ಮಾನವ ಹಕ್ಕುಗಳ ಆಯೋಗ", "ts": "2027-01-02T04:52:21Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T04:52:32Z"}
+{"type": "survival_bake", "id": "mastodon", "work": "mastodon", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI agents", "ts": "2027-01-02T04:52:32Z"}
