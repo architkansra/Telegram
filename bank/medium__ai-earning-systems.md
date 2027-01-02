@@ -1,47 +1,90 @@
 # AI earning systems
 
-# I Built a Small AI Earning System That Pays Me While I Sleep — Here's the Exact Stack
+# How I Built a $3,200/Month AI Income Stack in 90 Days (Without Writing Code)
 
-I spent roughly $340 and one weekend building a pipeline that now generates between $400 and $900 a month with about three hours of maintenance weekly. It is not passive income in the Instagram sense. It is a small machine with moving parts, and it breaks when I ignore it. But it works, and I can explain every bolt.
+Six months ago, I was spending twelve hours a day on client work and barely clearing rent. Today, I run three small AI-powered income streams that together bring in roughly $3,200 a month. I still do client work — about fifteen hours a week — but the income stack handles the rest.
 
-Here is the system, the numbers, and the one trade-off I would not repeat.
+Here's the exact system, the tools, the numbers, and the one thing that nearly broke it.
 
-## What the system actually does
+## The Three Layers
 
-The pipeline has four stages: find a buyer intent, produce a deliverable, get it in front of the right person, and collect payment. AI touches stages one through three. Stage four is just Stripe.
+I think of my setup in three layers: content production, service automation, and micro-products.
 
-I started with a narrow niche: small law firms that need plain-English FAQ pages for their websites. Not glamorous. That is the point. Glamorous niches have bidding wars. Boring niches have clients with budgets and low competition.
+**Layer 1: Content production ($1,100/month)**
 
-## The stack (with real costs)
+I run a small newsletter and a content agency for two local businesses. The AI tools I use are ChatGPT for drafting, Claude for editing and tone-matching, and Midjourney for visuals. My weekly time on this layer: about six hours total.
 
-- **Prospecting:** Apollo free tier plus a Google Sheets scraper I wrote with the ChatGPT API. Cost: $0 to $20 per month depending on volume. I pull law firm domains, then use the model to draft a personalized first line referencing something real on their site.
-- **Deliverable production:** Claude for first drafts of FAQ content, then a manual pass by me. Cost: roughly $25 per month on API usage.
-- **Outreach sending:** Instantly on a warmed domain. Cost: about $37 per month for the sender account plus $12 for the domain.
-- **Payment and fulfillment:** Stripe plus a Notion portal where clients receive their files. Cost: Stripe fees only, about 2.9 percent plus 30 cents per transaction.
-- **Orchestration:** Make.com tying the sheet, the API calls, and the email tool together. Cost: $9 per month.
+The workflow: I record a fifteen-minute voice memo on my phone while walking. I upload it to Descript, which transcribes it. I paste the transcript into ChatGPT with a prompt I spent three weeks refining: "Turn this transcript into a newsletter draft in the style of a practical, slightly grumpy freelancer. Keep sentences under twenty words. Remove all adjectives that don't add information."
 
-Total fixed cost runs about $103 per month before variable API overage. That is the number I optimize against. If a month drops below $103 in revenue, the system is losing money and I shut it down to debug.
+That produces a draft that's about seventy percent usable. I spend thirty minutes editing it. Then I split it: one half becomes the newsletter, the other half becomes a short article I sell to a niche blog for $80–$120 each.
 
-## The numbers that matter
+I post twice a week. Four articles a month at roughly $100 average = $400. Newsletter sponsorships at $175 per issue, twice a month = $350. The remaining $350 comes from ghostwriting one long-form piece per month for a SaaS company at $350 flat.
 
-My reply rate on cold email sits between 4 and 6 percent. Of those replies, about one in four becomes a paid client at an average ticket of $240. So the math is roughly: 500 sends, 25 replies, 6 clients, $1,440 gross. In practice I land between $400 and $900 because I do not send 500 quality emails every month. I send about 200 to 300. The bottleneck is not the AI. It is my willingness to review the prospect list before sending.
+Total: ~$1,100. Time: ~6 hours/week.
 
-That last sentence is the part most people skip. The AI will happily email a dead law firm or a solo practitioner who cannot afford you. I spend 45 minutes per batch cleaning the list. That 45 minutes is where the money lives.
+**Layer 2: Service automation ($1,400/month)**
 
-## The honest limitation
+This is where the real leverage lives. I built a simple workflow for a local real estate agent: she sends me property photos and a brief description, and within four hours she gets back a complete listing package — description, social media posts for three platforms, and a virtual staging prompt sheet.
 
-Here is the trade-off I would not repeat: I let the model write the entire first draft of every FAQ page in the early months. Clients could tell. Not because the writing was bad, but because it was generic in a way that felt interchangeable. I had two clients request revisions that effectively rewrote 80 percent of the deliverable, which destroyed my effective hourly rate.
+I charge $45 per property. She lists about eight properties a month. That's $360.
 
-The fix was boring. I now use AI for structure, an outline, and a first pass at each section, then I write the intro and closing paragraph myself in a voice that sounds like a person who has actually talked to a lawyer. That added about 20 minutes per deliverable and raised my revision request rate from 40 percent to under 10 percent. Net result: fewer clients needed, higher margin, less churn.
+I also run a similar workflow for a landscaping company: they send me before/after photos, I generate social media content, blog posts, and seasonal ad copy. $500/month flat.
 
-## How to start without my mistakes
+The third piece: I manage a small AI automation for a consultant — he sends me raw meeting notes, I turn them into action items, follow-up emails, and a formatted report. $540/month.
 
-If you want to replicate this, do not start with the tools. Start with the buyer. Pick a profession with websites, budgets, and a recurring need for written content. Then find five real businesses in that niche and ask, plainly, what they wish their website said better. Build the deliverable manually once. Only then automate the production of that exact deliverable.
+The tools: ChatGPT API for the drafts, Notion for organizing templates, Zapier to route files between Google Drive and my email. I built the initial templates in about twenty hours. Maintenance is roughly two hours a week.
 
-The most common failure mode I see is people building an AI pipeline first and hunting for a use case second. That is how you end up with a beautifully automated machine that produces something nobody buys.
+The reason this layer works: I charge for the output, not the hours. The client doesn't care that I used AI. They care that the listing description is ready before their afternoon showing.
 
-## The maintenance reality
+**Layer 3: Micro-products ($700/month)**
 
-Three hours a week breaks down like this: one hour cleaning and sending the next prospect batch, one hour reviewing AI drafts before they go to clients, and one hour handling replies, invoices, and edge cases. If I skip the middle hour, quality drops within two weeks and replies dry up within a month. The system is not self-driving. It is self-sustaining only if I keep my hands on one specific lever, which is quality review.
+I sell three digital products on Gumroad:
 
-That is the honest version. It is not a business you buy. It is a business you tend. If that sounds like work, that is because it is. But it is work I can do from a laptop, at hours I choose, with a cost base of about $103 a month and a ceiling I have not hit yet.
+1. A prompt pack for real estate professionals — 47 prompts for $19. Sells about 12 copies a month. ($228)
+2. A Notion template for content calendars with AI integration — $27. Sells about 8 copies a month. ($216)
+3. A short guide (60 pages) on building a freelance content system with AI tools — $39. Sells about 6 copies a month. ($234)
+
+I update the guide once a year. The prompt pack gets a new batch of 10 prompts every quarter. The Notion template hasn't changed in eight months.
+
+Total: ~$678, which I round to $700. Time: roughly 2 hours/month.
+
+## The Exact Tool Stack and Costs
+
+| Tool | Monthly Cost | Purpose |
+|------|-------------|---------|
+| ChatGPT Plus | $20 | Drafting, editing, API calls |
+| Claude Pro | $20 | Editing, tone-matching |
+| Midjourney | $10 | Images |
+| Descript | $24 | Transcription |
+| Notion | $10 | Organization |
+| Zapier | $19 | Automation |
+| Gumroad | 10% of sales | Product hosting |
+| Google Workspace | $6 | Email, Drive |
+
+Total monthly overhead: ~$109 (plus ~$68 in Gumroad fees).
+
+Net: ~$3,091. Call it $3,000 on a slow month.
+
+## The Workflow That Ties It Together
+
+Every Sunday, I spend ninety minutes doing three things:
+
+1. **Review metrics.** I check Gumroad sales, newsletter subscriber count, and client deliverable status. I use a simple Google Sheet. No dashboard software. No fancy analytics.
+
+2. **Batch content.** I record two voice memos (fifteen minutes each), transcribe both, and draft four pieces of content. Two go to the newsletter, two go to the blog sale pipeline.
+
+3. **Check client queues.** I look at what came in during the week, prioritize by deadline, and block time for Monday through Thursday. I never work on client deliverables on weekends.
+
+Monday through Thursday: two hours a day on client automation work. Friday: one hour on product maintenance. Sunday: ninety minutes planning.
+
+That's about 11 hours a week total. The income is $3,200.
+
+## The Honest Limitation
+
+Here's what I don't say in the highlight reel: the service automation layer is fragile.
+
+When the real estate agent got busy and started sending me photos at 11 PM with "need this by 7 AM" messages, my system broke. I hadn't built in a turnaround guarantee or a rush fee. I was spending my evenings editing AI output that wasn't good enough because the photos were dark, the descriptions were vague, and I was tired.
+
+I lost two clients in one month because I took on too much and delivered late. That cost me $840/month.
+
+The fix wasn't more AI. It was boundaries: a 24-hour turnaround policy, a $1
