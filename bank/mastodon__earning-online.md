@@ -1,9 +1,18 @@
 # Earning online
 
-# Earning Online: A Practitioner's Take
+## My Online Income Stack: What Actually Pays
 
-I've spent 14 months building a side income stream from freelance writing and small digital products. The honest math: the first 3 months earned $0, month 4 hit $120, and by month 10 I was averaging $890/month. Tools that actually moved the needle: Notion for client tracking, Stripe for payments, and a ConvertKit list that grew to 340 subscribers.
+I run four small revenue streams. The numbers:
 
-The step most people skip: writing 10 specific cold emails per week instead of posting on social media and hoping. I sent 120 emails, got 9 replies, and closed 4 clients at $200–$400 each.
+- Freelance writing: $800–$1,200/mo on Upwork. ~15 hrs/week.
+- Digital templates: $200–$350/mo via Gumroad. ~40 hours to build the initial catalog.
+- Affiliate links in a niche newsletter: $150–$250/mo. 1,100 subscribers.
+- Consulting calls: $400/mo (two 1-hr sessions at $200 each).
 
-Trade-off: the income is lumpy. One month $1,200, the next $340. If you need predictable rent money, this won't replace a salary soon—it took me 9 months to beat my part-time retail pay. No "passive income" promise here, just a real log of effort versus payout.
+Total: roughly $1,550–$2,200/mo. Predictable but not passive.
+
+Tools: Notion for client tracking, Stripe for payments, Calendly for booking, Gumroad for templates.
+
+The honest trade-off: template income looks passive but needs a refresh when fonts change or links break. If you can batch-update in one sitting, it works. If not, skip it.
+
+What's your stack?
