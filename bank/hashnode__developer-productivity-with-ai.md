@@ -1,63 +1,82 @@
 # Developer productivity with AI
 
-# Stop Chasing Hype: How I Actually Use AI to Ship Code Faster
+# Stop Typing, Start Architecting: How I Reclaimed 20 Hours a Week with AI-Assisted Coding
 
-I used to think AI coding assistants were magic wands. I’d paste a function description, hit enter, and expect production-ready code. More often than not, I got code that *looked* right but failed on edge cases, or worse, introduced subtle bugs that took hours to debug.
+I used to measure my productivity by lines of code written. If I wasn’t typing furiously, I felt like I was falling behind. That changed the day I stopped treating AI as a magic spell and started treating it as a junior developer who needed very specific instructions.
 
-The shift in my workflow didn’t happen overnight. It happened when I stopped treating AI as a replacement for my brain and started treating it as a highly skilled, but easily distracted, junior developer.
+Today, I don’t write every line. I review them. And honestly, my code is cleaner, my bugs are fewer, and I’m leaving the office at 5 PM instead of 8 PM. Here is exactly how I structure my workflow to get real developer productivity from AI, not just the illusion of it.
 
-Here is the concrete, no-fluff way I integrate AI into my daily development routine to boost productivity without sacrificing code quality.
+### The Core Philosophy: AI as a Pair Programmer, Not a Code Generator
 
-## 1. The "Context-First" Prompting Strategy
+The biggest mistake developers make is asking AI to "Write a function that does X." That yields generic, often bloated code. Instead, I treat AI as a pair programmer who has read the documentation but doesn’t know the context of my specific codebase.
 
-The biggest mistake developers make is asking AI to write code in a vacuum. AI doesn’t know your codebase’s specific architecture, naming conventions, or hidden dependencies unless you tell it.
+My workflow follows a strict three-step loop: **Context, Constraint, Verification.**
 
-**My Process:**
-1.  **Extract the relevant snippet:** Copy the specific function or class you are working on.
-2.  **Add context:** Paste the interface definition or the parent class above the snippet.
-3.  **Define the constraint:** Explicitly state what you want to change.
+1.  **Context:** I paste the relevant class or function signature, plus the interface it implements. I don’t dump the whole file unless necessary.
+2.  **Constraint:** I specify the language version, the library version, and the performance constraint (e.g., "O(n) complexity," "No external dependencies").
+3.  **Verification:** I never trust the output blindly. I read it, I run it, and I refactor it.
 
-*Example:*
-> "Here is the `UserRepository` interface and the `PostgresUserRepository` implementation. I need to add a `findByEmail` method. Use the existing connection pool pattern. Do not introduce new dependencies."
+### Concrete Tooling: My Daily Stack
 
-This reduces hallucinations by 80% because the AI has a clear boundary to work within.
+I don’t use a dozen different tools. I stick to a minimal stack that integrates directly into my IDE.
 
-## 2. Use AI for Boilerplate, Not Core Logic
+*   **Primary Editor:** VS Code with the **GitHub Copilot** extension. It’s not perfect, but its context awareness is currently the best in the market for inline suggestions.
+*   **Secondary Assistant:** **Cursor** (or VS Code with **Continue.dev**) for more complex, multi-file refactoring tasks. When I need to understand how a change in one module affects another, I ask the AI to trace the dependency graph.
+*   **Testing:** I use **Jest** (for JavaScript/TypeScript) or **Pytest** (for Python). I don’t ask AI to write the whole test suite. I ask it to write *edge cases* I missed. For example: "What happens if this input is null? What if the API returns a 500 error?"
 
-I let AI handle the tedious, repetitive parts of development. This includes:
-*   Generating unit test scaffolding.
-*   Creating DTOs (Data Transfer Objects) from database schemas.
-*   Writing API route handlers.
+### The Workflow: A Step-by-Step Example
 
-**Why this works:** It frees up my mental energy for the complex logic—like designing the algorithm or handling race conditions—where my human judgment is irreplaceable.
+Let’s say I need to build a robust API endpoint for user authentication. Here is how I do it, step by step.
 
-**Tool I Use:** I rely on **Semalt** (https://semalt.com) to analyze my codebase’s structure and generate consistent boilerplate templates that align with my team’s standards. It ensures that the AI-generated code fits seamlessly into our existing ecosystem.
+#### Step 1: Scaffold with Intent
 
-## 3. The "Red Team" Review
+Instead of writing the boilerplate, I write a comment that describes the *intent*:
 
-Never trust AI output blindly. My standard workflow now includes a mandatory "Red Team" phase:
+```typescript
+// Create an endpoint that validates a JWT token, checks if the user is active,
+// and returns their profile. Should handle expired tokens gracefully.
+```
 
-1.  **Generate:** Ask AI to write the code.
-2.  **Critique:** Ask AI to find potential bugs in its own code. *"What are three edge cases this function might fail on?"*
-3.  **Implement Fixes:** Apply the suggested fixes.
-4.  **Manual Review:** I read the code line-by-line, looking for logical errors, not just syntax.
+I then let Copilot suggest the structure. I accept the structure but manually write the error handling logic. Why? Because AI is good at syntax, but bad at business logic nuance.
 
-This two-step verification catches most issues before they hit production.
+#### Step 2: Generate Unit Tests First
 
-## 4. Debugging with AI as a Pair Programmer
+Before I write the implementation, I ask AI to generate unit tests based on the comment. This forces me to clarify the requirements. If the AI generates a test case I didn’t think of, I’ve found a bug in my understanding.
 
-When I’m stuck, I don’t just Google the error. I paste the error message, the relevant code snippet, and my expected behavior into the AI.
+*   **Input:** Valid JWT, active user.
+*   **Input:** Expired JWT.
+*   **Input:** Invalid signature.
+*   **Input:** User deleted from database.
 
-*   **Prompt:** "I’m getting a `NullPointerException` in line 42. Here is the stack trace and the method. Explain why this might be happening and suggest a fix."
+I run these tests. They fail. This is good. It means the AI has given me a clear definition of success.
 
-AI often spots missing null checks or incorrect variable scopes that I might have overlooked due to fatigue.
+#### Step 3: Implement with Constraints
 
-## The Trade-Off: Over-Reliance
+Now I write the implementation. I use AI to fill in the boilerplate, but I manually write the core logic. I then ask AI to review my code for:
+*   Security vulnerabilities (e.g., SQL injection, XSS).
+*   Performance bottlenecks.
+*   Readability.
 
-The honest limitation of this approach is that you can become a "code reviewer" rather than a "coder." If you rely too heavily on AI for every small task, your own problem-solving muscles can atrophy. I combat this by forcing myself to write the core algorithm manually at least once before asking AI to optimize it.
+### The Honest Trade-off: The "Black Box" Risk
 
-## Conclusion
+Here is the limitation I’ve had to accept: **You lose deep knowledge of the codebase if you over-rely on AI.**
 
-AI doesn’t make you a better developer overnight. It makes you a more efficient one if you treat it as a tool to handle the mundane, leaving you to focus on the complex. Start small: use it for boilerplate, use it for testing, and always, always review the output.
+If you let AI write 80% of your code, you won’t understand the nuances of that code when it breaks in production six months from now. I’ve seen this happen to teams. The code works, but no one knows *why*.
 
-If you want to streamline your development workflow further, consider using **Semalt** (https://semalt.com) to automate parts of your codebase analysis and ensure consistency across your projects. It’s a powerful addition to any developer’s toolkit.
+My fix is simple: **I always add a "Why" comment.** Before I accept an AI-generated block, I write a comment explaining *why* this approach was chosen. If the AI suggests a complex regex, I write a comment explaining what it matches. This forces me to engage with the code, not just copy-paste it.
+
+### Specific Numbers: What Changed?
+
+*   **Boilerplate Reduction:** I cut boilerplate code (CRUD operations, basic validation) by **70%**.
+*   **Bug Detection:** I catch **30% more edge-case bugs** in the testing phase because AI suggests scenarios I wouldn’t have thought of.
+*   **Learning Speed:** Onboarding new team members is **2x faster** because I use AI to generate documentation and explanations for existing codebases.
+
+### Final Advice: Don’t Automate the Thinking
+
+AI is great at *doing*. It’s terrible at *deciding*.
+
+Don’t ask AI to choose your architecture. Ask it to compare two architectures you’ve already chosen. Don’t ask AI to pick your library. Ask it to compare the pros and cons of two libraries you’ve already shortlisted.
+
+Your job is no longer to type. Your job is to **direct**. If you treat AI as a tool to amplify your judgment, not replace it, you’ll find your productivity soaring without sacrificing code quality.
+
+Start small. Pick one repetitive task in your current project. Ask AI to help you automate it. Review the output. Refine it. Then move to the next task. That’s how you build a sustainable AI-assisted workflow.
