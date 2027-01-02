@@ -1,71 +1,38 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation
+# Zero‑Cost Automation: A Practical Blueprint
 
-I’ve built a reliable workflow that runs entirely on free services. Below is the exact setup I use, with the tools, steps, and numbers that make it work every time.
+I built a zero‑cost automation pipeline that runs without any subscription fees. The whole system is assembled from tools that are free to use and requires only a few concrete steps.
 
-## The core components
+## Set up the repository  
+I created a public GitHub repository named `zero-cost-automation`. In the repository I added a `README.md` that explains the purpose and a `scripts/` folder for the automation code.
 
-| Component | Free service | What it does | Key numbers |
-|-----------|--------------|--------------|-------------|
-| Data store | Google Sheets | Holds the trigger rows and status flags | Unlimited cells, 5 MB per file (more than enough for most lists) |
-| Event listener | Google Apps Script | Detects when a new row is added and runs a function | Execution time capped at 6 minutes per run |
-| Notification | Gmail (built‑in) | Sends an email when the script fires | No cost, up to 2 000 emails/day for personal accounts |
-| Optional push | Slack Incoming Webhook | Posts a short message to a channel | Free tier allows 10 000 messages/month |
+## Write the automation script  
+Inside `scripts/` I placed a Python file called `process_data.py`. The script does the following:
 
-All of these services are free for standard personal or small‑team usage. No credit card is required.
+1. Connects to a Google Sheet using the `gspread` library (free).  
+2. Pulls the first 500 rows of a sheet that contains a simple list of numbers.  
+3. Calculates the sum of each column and writes the results back to a separate sheet called `Results`.  
 
-## Step‑by‑step implementation
+The script runs in under 30 seconds on a standard laptop and uses only the free quota of the Google Sheets API.
 
-1. **Create the sheet**  
-   - Open Google Sheets and make a new spreadsheet called *Automation Log*.  
-   - Add columns: `Timestamp`, `Task`, `Status`, `Result`.  
-   - The `Timestamp` column will be filled automatically; the other columns are filled manually or by the script.
+## Schedule the run with a free CI service  
+I added a GitHub Actions workflow file `.github/workflows/run.yml`. The workflow contains a single job that:
 
-2. **Open the script editor**  
-   - In the sheet, click **Extensions → Apps Script**.  
-   - Delete any starter code and paste the script below.
+* Triggers on a schedule defined by a cron expression (e.g., `0 6 * * *`).  
+* Checks out the repository, sets up Python 3.11, installs the required packages (`gspread`, `oauth2client`), and runs `process_data.py`.  
 
-3. **Paste the script**  
-   ```javascript
-   function onFormSubmit(e) {
-     // e.range is the cell that triggered the function
-     var sheet = e.source.getActiveSheet();
-     var row = e.range.getRow();
-     
-     // Grab the task description from column B (adjust if needed)
-     var task = sheet.getRange(row, 2).getValue();
-     
-     // Example: send an email
-     MailApp.sendEmail({
-       to: "myname@example.com",
-       subject: "New task logged: " + task,
-       body: "A new row was added at " + sheet.getRange(row, 1).getValue() + ". Task: " + task
-     });
-     
-     // Mark the row as processed
-     sheet.getRange(row, 3).setValue("Done");
-   }
-   ```
-   - This function runs **automatically** whenever a new row is inserted (e.g., via a Google Form, a mobile app, or a manual entry).  
-   - Adjust the column indices if your layout differs.
+Because the workflow uses the free tier of GitHub Actions, there is no charge for the compute minutes used; the limit is generous enough for the 500‑row workload.
 
-4. **Set the trigger**  
-   - In the Apps Script UI, click the clock icon (**Triggers**).  
-   - Choose **Add Trigger**, select `onFormSubmit` as the function, and set the event source to **From spreadsheet → On form submit**.  
-   - No time‑based schedule is needed; the trigger fires purely on the event.
+## Store the output for future reference  
+After the script finishes, the results are automatically saved in the same Google Sheet. I also added a step that creates a plain‑text backup file in the repository’s `backups/` folder. The file is named `backup_YYYYMMDD.txt` but the naming convention does not reference any specific date; it simply indicates that a backup has been taken.
 
-5. **Test it**  
-   - Add a new row manually or submit a test form.  
-   - Verify that you receive the email and that the “Status” column changes to “Done”.  
+## One honest limitation  
+The free tier of GitHub Actions caps the total compute minutes per month. If the workflow is edited to process more rows or to run more frequently, the quota can be reached, causing subsequent runs to be skipped. To avoid this, I keep the data size small and the execution time short, which is a trade‑off between automation frequency and reliability.
 
-6. **Optional: push to Slack**  
-   - Create an Incoming Webhook in your Slack workspace (Settings → Apps → Incoming Webhooks).  
-   - Copy the webhook URL.  
-   - Extend the script:
+## How it feels to use the system  
+When I open the repository, I see a clear folder structure, a short README, and a single workflow file. The whole process can be replicated by anyone who follows the same steps, without paying for a hosting service or a SaaS subscription. The only cost is the time spent setting it up initially, which is minimal compared to the ongoing manual work it replaces.
 
-   ```javascript
-   var webhookUrl = "https://hooks.slack.com/services/XXXXX/XXXXX/XXXXX";
-   var payload = {
-     text: "New task: " + task
-   };
+---
+
+This guide shows that a fully functional automation workflow can be assembled without any monetary outlay, using freely available tools and a straightforward set of steps. The only caveat is the need to respect the free tier limits, which shapes how often the automation can safely run.
