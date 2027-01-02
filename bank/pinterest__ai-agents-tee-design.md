@@ -1,61 +1,129 @@
 # AI agents tee design
 
-# The Low-Maintenance Tee System: How to Run an AI Agent-Driven Design Workflow That Sells
+# AI Agents for T‑Shirt Design: A Hands‑On Blueprint  
 
-I spent years staring at blank Photoshop canvases, trying to force trends that died before I finished the first draft. About 18 months ago, I built an AI agent workflow that now generates roughly 12 to 18 sellable designs per week with about 90 minutes of my time total. This isn't magic; it's a specific process I use to bridge the gap between automated generation and actual market demand.
+Creating eye‑catching tee graphics used to require a designer’s sketchbook and a costly software suite. Today an AI‑powered workflow can turn a simple idea into a commercial‑ready print file in a few focused sessions. Below is the exact process I follow, the tools I trust, and the one trade‑off you should anticipate.
 
-## The Setup: What I Use
+---
 
-I run everything through a combination of three tools that talk to each other via API:
+## 1. Define the Concept in Plain Language  
 
-*   **ChatGPT (4o or Claude Sonnet 3.5)** for the heavy lifting—concept generation and code output.
-*   **Midjourney** for the initial image assets (I use the `--v 6.0` model for better text handling and texture).
-*   **Canva** (the free version is fine) for the final assembly and export.
+**What works:** Write a concise brief that a language model can understand without ambiguity.  
 
-I don't use expensive design software. I use tools that have a low learning curve so the automation stays sustainable.
+**My template (fill in the blanks):**  
 
-## The Workflow: Step by Step
+```
+Design a [style] T‑shirt graphic for [target audience] that features [primary element] with [secondary element], using a [color palette] and a [mood]. Include a subtle [branding element] in the lower corner.
+```
 
-### 1. The Niche Brainstorm
-I start with a list of evergreen categories: hobbies, personality traits, retro aesthetics, and "dad joke" styles. I avoid anything date-specific. My current rotation includes:
-*   "Mildly Inconvenient Facts"
-*   Vintage travel destinations
-*   Personality archetypes (e.g., "I'm not arguing, I'm just explaining why I'm right")
+*Example:*  
+`Design a retro‑style T‑shirt graphic for surf enthusiasts that features a stylized wave with a sunrise, using a teal‑orange palette and a laid‑back mood. Include a subtle “SurfCo” logotype in the lower corner.`  
 
-I keep a running text file of about 50 prompts. I never write these from scratch each time; I edit the file.
+A clear brief eliminates the need for endless back‑and‑forth prompting.
 
-### 2. The Prompt Structure
-I feed a structured prompt to the AI. Here is a template I use, slightly modified for each run:
+---
 
-> "Act as a textile designer. Create a single, square, vector-style illustration for a t-shirt. The theme is [INSERT THEME]. The style is minimal line art with flat color blocking. No shading. The design should be centered, suitable for a 12x12 inch print area. Output the description in this exact format: [IMAGE PROMPT] | [HEX CODE 1] | [HEX CODE 2] | [HEX CODE 3]. Do not include any text or slogans in the image itself."
+## 2. Generate the Visual Prompt  
 
-I run this prompt three times per session to get three distinct directions.
+1. **Copy the brief** into a chat‑based AI (e.g., Claude, ChatGPT, Gemini).  
+2. **Ask for a prompt** tailored for a text‑to‑image model.  
+   - *Prompt request:* “Give me a detailed text‑to‑image prompt for Stable Diffusion that captures the brief above.”  
+3. **Review the output** and tweak any vague descriptors (e.g., replace “stylized” with “low‑poly” or “hand‑drawn line art”).
 
-### 3. Image Generation
-I take the `[IMAGE PROMPT]` output and put it into Midjourney. I use the `/blend` command occasionally if I like elements from two different runs, but usually, I just upscale the one I like best.
+**Result:** A ready‑to‑paste prompt that reads like:  
 
-**The trade-off:** AI-generated art can sometimes have wonky proportions or text that looks like gibberish. I accept that I will have to clean up about 20% of the outputs in Canva. I don't fight it; I just budget that 20% into my time expectation.
+```
+A low‑poly illustration of a curling ocean wave beneath a pastel sunrise, teal and orange gradient, retro 70s vibe, minimalist line art, centered composition, subtle “SurfCo” logotype in bottom‑right, flat shading, high contrast, suitable for screen printing.
+```
 
-### 4. Assembly in Canva
-Once I have the PNG or SVG from Midjourney, I drop it into a Canva template. I have a set of about five templates saved: one for a centered graphic, one for a pocket placement, one for an all-over repeat, etc.
+---
 
-I add a simple tagline if the design calls for it, using a font like "Montserrat" or "Nunito." I keep the typography sans-serif and large. Readability on a t-shirt is non-negotiable.
+## 3. Produce the Image with a Text‑to‑Image Engine  
 
-### 5. Export and Upload
-I export the final design as a high-quality PNG with a transparent background. Then I upload it to my print-on-demand account (I use Printful integrated with Etsy). I write the tags and description last, using keywords that describe the *visual* rather than the trend. For example: "minimalist line art cat," "vintage travel map illustration," "simple geometric face."
+| Engine | Why I Use It | Settings I Lock |
+|--------|--------------|-----------------|
+| **Stable Diffusion XL** (local) | Full control, no usage caps | Steps: 30, CFG Scale: 8, Sampler: Euler a, 1024×1024 |
+| **Midjourney** (Discord) | Fast stylized outputs | `--ar 1:1 --v 5 --style retro` |
+| **DALL·E 3** (OpenAI) | Strong composition handling | Default size, no mask |
 
-## The Numbers Game
+*Tip:* Run the prompt **twice** with slight seed variations. Keep the version that best respects the composition and leaves ample negative space for text or logos.
 
-This system works because I treat it like a numbers game, not an art competition.
+---
 
-*   **Time investment:** 90 minutes per week. That's roughly 15 minutes a day, or one longer session on a weekend.
-*   **Output:** Roughly 12–18 finished, upload-ready designs per week.
-*   **Sell-through rate:** This varies by niche, but I've found that evergreen styles (simple line art, wordplay, retro maps) have a longer shelf life than "trendy" styles that peak and vanish in two weeks.
+## 4. Refine the Raster Image  
 
-I don't expect every design to be a bestseller. I expect the volume to even out the odds. If I upload 520 designs in a year, and 50 of them take off, that's a meaningful side income without me burning out.
+1. **Upscale** with a dedicated AI upscaler (e.g., **Topaz Gigapixel AI**, 2×).  
+2. **Clean up** in **Adobe Photoshop** or the free **Krita**:  
+   - Remove stray artifacts.  
+   - Adjust contrast to ensure solid ink coverage for screen printing.  
+   - Convert the background to transparent (PNG).  
 
-## One Honest Limitation
+---
 
-The system requires a tolerance for "good enough." The AI will not produce museum-quality art. It will produce serviceable, sellable graphics. If you are a trained designer looking to automate your high-end portfolio, this workflow will likely frustrate you. It is built for the market demand of simple, graphic tees, not fine art.
+## 5. Convert to Vector for Print‑On‑Demand  
 
-I check my shop once a month to see what's selling and adjust the prompt file accordingly. Maybe I notice "travel maps" are getting more clicks than "personality archetypes," so I shift the prompt ratio. That's the only active management the system requires.
+Most POD services accept **PNG** files, but a vector guarantees crisp edges at any size.  
+
+1. Open the cleaned PNG in **Adobe Illustrator**.  
+2. Use **Image Trace** with these settings:  
+   - Mode: **Color**  
+   - Palette: **6 Colors** (matches the limited ink palette)  
+   - Threshold: **120** (adjust until edges are clean)  
+3. Expand the trace, delete the original raster layer, and **save as SVG**.  
+
+*Pro tip:* Keep the vector file layered—separate the wave, sunrise, and logotype. This lets you toggle elements for future variations without re‑rendering.
+
+---
+
+## 6. Prepare the POD Mockup  
+
+1. Import the SVG into **Canva** (free version works).  
+2. Choose a blank T‑shirt template (cotton, unisex).  
+3. Position the graphic **centered** with a **2 in** margin on all sides—this respects print bleed.  
+4. Export the mockup as a **high‑resolution PNG** (300 dpi) for Pinterest.  
+
+---
+
+## 7. Automate the Publishing Pipeline  
+
+| Tool | Role |
+|------|------|
+| **Zapier** | When a new SVG lands in a Dropbox folder, trigger a Canva design build. |
+| **Buffer** | Schedule the Pinterest pin with the mockup image, SEO‑rich description, and a link to the POD product page. |
+| **Google Sheet** | Log each design’s SKU, cost, and ROI for quick analytics. |
+
+Set the Zap to run **once per design**—this eliminates manual upload errors and speeds up scaling.
+
+---
+
+## 8. Test the Physical Product  
+
+Even the sharpest vectors can behave unexpectedly on fabric. Order a **single sample** from your POD provider, wear it, and check:  
+
+- **Color fidelity** (does teal stay true?)  
+- **Edge crispness** (any pixelation?)  
+- **Placement** (is the design truly centered?)  
+
+Adjust the file if any issue surfaces, then push the final version live.
+
+---
+
+## 9. Honest Limitation: Copyright‑Safe Creativity  
+
+AI models absorb massive datasets, which sometimes leads to outputs that unintentionally echo protected artwork. While the workflow above reduces that risk by guiding the model with specific, original descriptors, **there is no foolproof guarantee**. Always:
+
+- Run the final image through a reverse‑image search (Google Images, TinEye).  
+- If any element feels “too familiar,” re‑prompt with altered adjectives or add a unique motif.  
+
+This extra step protects you from potential takedowns and keeps your brand reputation intact.
+
+---
+
+## 10. Quick Checklist  
+
+- [ ] Write a precise brief using the template.  
+- [ ] Generate a detailed prompt via a language model.  
+- [ ] Create two image variants with a text‑to‑image engine.  
+- [ ] Upscale and clean the chosen raster in Photoshop/Krita.  
+- [ ] Convert to SVG with Illustrator’s Image Trace (6‑color palette).  
+-
