@@ -1,20 +1,16 @@
 # Automation tips
 
-# Automation tips I actually use
+# Automating the Hand-Off, Not the Creation
 
-I run 4 small side projects. Here's what I automate versus what I deliberately don't.
+I run a small digital product funnel that earns while I’m offline, but I didn’t build it by chaining ten apps together. My rule is simple: automate the delivery after the sale, never the product itself.
 
-**Automate the boring stuff:**
-- Invoice reminders via Stripe + Zapier. 12 minutes to set up, saves roughly 4 hours a month of chasing.
-- A weekly analytics digest piped to a Slack channel so I never open 3 dashboards manually.
-- A tiny shell script that renames downloaded files as `YYYYMMDD-source-originalname` so I stop losing screenshots.
+Here is the exact stack I use:
 
-**Don't automate judgment:**
-I tried auto-replying to support emails with a classification model. Bad idea. It misread tone, over-promised on one ticket, and I lost a client I'd had for 18 months. The $20/month I saved wasn't worth it.
+1. Gumroad hosts the product and delivers the file automatically after payment.
+2. Zapier watches for new sales and adds the buyer to a ConvertKit email sequence.
+3. That sequence sends three messages: a receipt, a getting-started tip, and a soft upsell to a related template.
+4. Make copies each sale row into a Google Sheet so I have a backup ledger outside the marketplace.
 
-**The order that worked for me:**
-1. Zapier or n8n for glue between apps
-2. Shell scripts for local repetitive tasks
-3. Cron only after the first two break twice
+I review that ledger at set intervals. Everything else runs without me.
 
-**The honest trade-off:** automating the predictable 80% takes one afternoon. Automating the judgment-heavy 20% costs trust you can't buy back. I automate until a human decision is needed, then I stop the chain with a review step. Every automation I build ends in a "confirm?" gate somewhere.
+The honest trade-off is control. I no longer write the welcome email by hand for every buyer, so if the email platform delays, the customer waits. I accepted that delay because answering sales manually used to consume about five hours of my week. Automation bought back that time, but it also removed the chance to say thank you in real time.

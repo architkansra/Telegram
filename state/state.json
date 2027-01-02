@@ -98,14 +98,11 @@
   "last_commit": "16e2c5519274a46bbfe1e30e6d6b680cae5bd779",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "nse q3 fy27 earnings date",
+    "topic": "HLL becomes first healthcare CPSE to launch AI Charter - BusinessLine",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "bluesky",
     "used_by": [
-      "hashnode",
-      "telegraph",
-      "devto",
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -210,7 +207,8 @@
     "sydney-fc-vs-brisbane-roar": 1798881559.5398495,
     "how-70-something-uk-founders-are-deploying-ai-agents-to-repl": 1798883971.7752376,
     "power-availability-grid-infrastructure-emerge-as-major-const": 1798894068.0504587,
-    "nse-q3-fy27-earnings-date": 1798894159.2302644
+    "nse-q3-fy27-earnings-date": 1798894159.2302644,
+    "hll-becomes-first-healthcare-cpse-to-launch-ai-charter-busin": 1798894332.5873704
   },
   "warmup": {
     "last_run": "2027-01-02 12:25",
