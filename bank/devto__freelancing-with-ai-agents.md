@@ -1,39 +1,98 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Client Workflow
+# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I started using AI agents to handle repeatable freelance work because I kept quoting flat fees for projects that involved the same manual steps every time. An agent, in my setup, is software that receives a goal, breaks it into steps, and executes those steps using tools like a web browser, a spreadsheet, or an API. It does not just chat; it acts.
+I resisted AI agents for six months. The demos looked impressive—autonomous loops, tool use, memory—but every time I tried to hand off real client work, something broke. Context got lost. Tone drifted. A deliverable went out with a hallucinated statistic.
 
-Here is how I run it.
+Then I stopped treating agents like junior developers and started treating them like specialized contractors with very narrow scopes.
 
-## The stack I use
+## The Setup That Actually Works
 
-I build agents with LangGraph because it gives me explicit control over loops and human approval points. For browser work I use Playwright. I connect triggers and data movement with n8n. Clients communicate through Slack and email, and I send invoices through Stripe.
+I run three persistent agents through a local orchestration layer (LangGraph + Ollama for privacy, but the pattern works with any framework). Each agent has one job:
 
-I do not hand clients a raw chatbot. I hand them a small service that runs on a schedule or on demand, with me as the reviewer before anything reaches the client.
+**Research Agent** — Pulls documentation, API specs, competitor pricing, and technical constraints. Feeds me a structured brief with citations. I verify the citations; the agent doesn't.
 
-## How a project moves
+**Drafting Agent** — Takes my approved brief + my voice samples (about 50k words of my past newsletters, proposals, and code comments) and produces a first pass. Not final. First pass.
 
-First, I scope the work on a discovery call. I separate tasks into two buckets: agent-led and human-led. Agent-led tasks are rules-based and repetitive, such as building prospect lists, scraping public directories, drafting status reports, or reconciling line items in a CSV. Human-led tasks include strategy, final copy approval, and anything that requires a signature or legal responsibility.
+**Review Agent** — Runs a checklist I wrote: client requirements met? Tone consistent? No unverified claims? Formatting matches the style guide? Flags issues but doesn't fix them.
 
-Next, I build the agent in a sandbox. I give it three tools maximum for the first version. More tools mean more failure modes. I run it against dummy data until it produces the correct output five times in a row.
+I do the fixing. That's the boundary.
 
-Then I add a human-in-the-loop step. The agent drafts the output, saves it to a shared folder, and pings me in Slack. I review it, edit if needed, and forward it to the client. The client never sees unvetted agent output.
+## Concrete Numbers From the Last 12 Projects
 
-Finally, I document the handoff. I record a short video showing where the agent lives, what triggers it, and what to do if it stops. I charge a separate line item for that documentation.
+| Task Type | Time Before | Time With Agents | My Time Now |
+|-----------|-------------|------------------|-------------|
+| Technical proposal (2-3 pages) | 3.5 hrs | 45 min | 25 min |
+| API integration research | 2 hrs | 20 min | 10 min |
+| Newsletter draft (1,500 words) | 2.5 hrs | 35 min | 20 min |
+| Code review summary | 1 hr | 15 min | 8 min |
 
-## Pricing and numbers
+The "My Time Now" column is what I actually spend: reviewing, correcting, adding the judgment calls agents can't make. The rest is parallelized.
 
-I charge $800 to $2,500 to build a single agent workflow, depending on tool complexity. I add $150 to $400 per month for maintenance, which covers API cost monitoring, selector changes on websites the agent scrapes, and prompt tuning.
+## The Prompt Architecture That Keeps Things Grounded
 
-One agent typically handles 60 to 80 percent of the repetitive labor in a project. Across three active clients, I spend about five hours per week reviewing agent outputs. The rest of my time goes to client calls and building new workflows.
+Each agent gets a system prompt with four non-negotiable sections:
 
-## The honest limitation
+```markdown
+## Role
+[One sentence. "You are a technical researcher specializing in B2B SaaS API documentation."]
 
-Agents fail silently. A website changes a class name, an API returns an unexpected field, or the agent gets stuck in a loop, and it will keep running until I check the logs. I once billed a client for a week of "completed" lead enrichment before realizing the agent had been writing "N/A" into every email column. Now I set a hard rule: if an agent runs unattended for more than twenty-four hours, I review the logs regardless of whether anything looked wrong.
+## Constraints
+- Never invent statistics. Mark every claim with [VERIFY] or [SOURCE: URL].
+- If confidence < 80%, return "UNCERTAIN" instead of guessing.
+- Output format: [exact JSON schema or markdown structure]
 
-## What I tell new clients
+## Voice Reference
+[3-5 paragraphs of my writing on similar topics. Rotated per project.]
 
-I do not sell them on AI. I sell them on outcome and turnaround time. If the agent cuts a ten-hour task down to thirty minutes of review, the client pays for the result, not the hours saved. I also make it clear in the contract that I am responsible for final quality, not the software.
+## Escalation Triggers
+Return control to me immediately if:
+- Client-specific context contradicts general knowledge
+- Request involves legal/compliance interpretation
+- You've looped more than 3 times on the same subtask
+```
 
-If you are freelancing, start with one boring task you have done at least three times for different clients. Turn that into an agent. Everything else follows from there.
+The escalation triggers are the most important part. They prevent the "confident wrongness" that burns client trust.
+
+## Where This Breaks Down
+
+**Creative strategy.** Agents can't tell you *why* a client should choose Approach A over Approach B when both are technically valid. They can list trade-offs I've fed them, but they can't weigh the client's unspoken politics, budget anxiety, or internal dynamics.
+
+I learned this the hard way on a $40k migration project. The agent produced a flawless technical comparison. The client chose the "worse" option because their CTO's cousin built it. The agent had no access to that context. I did.
+
+**Relationship repair.** When a deliverable misses the mark, the agent can't hop on a call, read the room, and rebuild trust. That's still 100% me.
+
+## The Workflow in Practice
+
+1. **Client brief arrives** → I paste it into the Research Agent with any proprietary docs (NDA-safe, local only)
+2. **Research brief returns** → I spend 10 minutes verifying sources, adding context the agent missed
+3. **Approved brief → Drafting Agent** → First draft lands in my editor
+4. **I edit heavily** → Voice, judgment, client-specific nuance
+5. **Edited draft → Review Agent** → Checklist pass/fail
+6. **Final polish → Client**
+
+Steps 2 and 4 are where the value lives. The agents compress the mechanical middle.
+
+## Tools I Actually Use (Not Just Tested)
+
+- **Orchestration:** LangGraph (self-hosted) — handles state, loops, human-in-the-loop checkpoints
+- **Models:** Llama 3.1 70B for research/drafting, Phi-3.5-mini for review (fast, cheap, good at checklist following)
+- **Voice training:** 50k words split into 5 "voice profiles" (proposal, newsletter, technical, conversational, executive summary)
+- **Context store:** SQLite + vector index (Chroma) for project-specific memory that persists across sessions
+- **Verification:** Custom script that flags [VERIFY] tags and checks citation URLs return 200
+
+Total monthly cost: ~$40 in electricity for local inference. Zero API fees.
+
+## One Honest Trade-off
+
+**Setup time is real.** The first project with this system took *longer* than doing it manually. Building the voice profiles, tuning the escalation triggers, debugging the orchestration graph—probably 15 hours upfront.
+
+Project 2 saved 2 hours. Project 5 saved 6. Project 12 saves the 40% you see in the table.
+
+If you bill hourly, this math only works if you reinvest the time into higher-rate work (strategy, architecture, client acquisition) or take on more volume. If you just want to work less, the economics get murky.
+
+## What I'd Tell My Past Self
+
+Start with one agent. One narrow task. Write the escalation triggers first. Don't build a framework—build a solution for the specific thing eating your Tuesday afternoons.
+
+The agents don't replace the work that makes you expensive. They clear the brush so you can see the work that does.

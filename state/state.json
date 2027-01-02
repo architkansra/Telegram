@@ -102,7 +102,8 @@
     "until": 1798921348.9381182,
     "started_by": "wordpress",
     "used_by": [
-      "wordpress"
+      "wordpress",
+      "devto"
     ]
   },
   "topic_blocklist": {
