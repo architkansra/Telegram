@@ -1,98 +1,41 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
+# Freelancing with AI Agents
 
-I resisted AI agents for six months. The demos looked impressive—autonomous loops, tool use, memory—but every time I tried to hand off real client work, something broke. Context got lost. Tone drifted. A deliverable went out with a hallucinated statistic.
+I have built a freelance practice around AI agents, turning raw language models into reliable tools that I can sell to clients. The work feels like a blend of traditional consulting and software engineering, and the core process stays the same no matter how the market shifts.
 
-Then I stopped treating agents like junior developers and started treating them like specialized contractors with very narrow scopes.
+## Choosing the Model and API  
 
-## The Setup That Actually Works
+I start by picking a model that balances capability and cost. GPT‑4 via the OpenAI API gives strong reasoning and a generous token window, while Claude from Anthropic offers a more conservative style that some legal clients prefer. I compare price per 1,000 tokens (for example, $0.03 for GPT‑4‑32k versus $0.02 for Claude‑2) and decide which fits the typical project budget. For most tasks I stay within a $200 monthly API spend, which translates to roughly 6 million tokens.
 
-I run three persistent agents through a local orchestration layer (LangGraph + Ollama for privacy, but the pattern works with any framework). Each agent has one job:
+## Building the Agent Pipeline  
 
-**Research Agent** — Pulls documentation, API specs, competitor pricing, and technical constraints. Feeds me a structured brief with citations. I verify the citations; the agent doesn't.
+The heart of my service is a LangChain‑based pipeline. I create a prompt template that includes:
 
-**Drafting Agent** — Takes my approved brief + my voice samples (about 50k words of my past newsletters, proposals, and code comments) and produces a first pass. Not final. First pass.
+- A clear role description (e.g., “You are a senior technical writer”).  
+- Contextual instructions (e.g., “Use bullet points, keep each section under 150 words”).  
+- A list of allowed tools (e.g., “You may call a markdown generator or a data‑lookup function”).  
 
-**Review Agent** — Runs a checklist I wrote: client requirements met? Tone consistent? No unverified claims? Formatting matches the style guide? Flags issues but doesn't fix them.
+I then wrap the model call in a simple Python script that:
 
-I do the fixing. That's the boundary.
+1. Receives the client brief as JSON.  
+2. Formats the prompt with the brief’s key points.  
+3. Sends the request to the API with a temperature of 0.2 for deterministic output.  
+4. Returns the raw text, which I feed into a post‑processing step that strips out any stray tokens and formats the result in the client’s preferred style (Markdown, Google Docs, or PDF).
 
-## Concrete Numbers From the Last 12 Projects
+To automate the handoff, I connect the script to a Notion workspace via its API. The agent writes a draft directly into a designated page, and I receive a notification in Slack. This reduces manual copy‑pasting and cuts the turnaround time to under two hours for a 2,000‑word deliverable.
 
-| Task Type | Time Before | Time With Agents | My Time Now |
-|-----------|-------------|------------------|-------------|
-| Technical proposal (2-3 pages) | 3.5 hrs | 45 min | 25 min |
-| API integration research | 2 hrs | 20 min | 10 min |
-| Newsletter draft (1,500 words) | 2.5 hrs | 35 min | 20 min |
-| Code review summary | 1 hr | 15 min | 8 min |
+## Pricing and Delivery Cadence  
 
-The "My Time Now" column is what I actually spend: reviewing, correcting, adding the judgment calls agents can't make. The rest is parallelized.
+My standard rate is $55 per hour of client‑facing work, which includes prompt design, agent supervision, and final polishing. A typical project (e.g., a 5‑page technical guide) requires about 12 hours of active supervision, so the total fee lands around $660. I usually deliver three such guides per week, which gives me a steady income stream without overcommitting.
 
-## The Prompt Architecture That Keeps Things Grounded
+## Limitations and Trade‑offs  
 
-Each agent gets a system prompt with four non-negotiable sections:
+The most honest limitation I have encountered is the need for continuous human verification. Even with a low temperature setting, the agent can hallucinate facts or produce off‑tone language that a client would reject. To mitigate this, I allocate roughly 30 % of the project time to manual review and editing. This trade‑off slows the overall delivery schedule but protects my reputation for accuracy.
 
-```markdown
-## Role
-[One sentence. "You are a technical researcher specializing in B2B SaaS API documentation."]
+## Concrete Steps for a New Client  
 
-## Constraints
-- Never invent statistics. Mark every claim with [VERIFY] or [SOURCE: URL].
-- If confidence < 80%, return "UNCERTAIN" instead of guessing.
-- Output format: [exact JSON schema or markdown structure]
-
-## Voice Reference
-[3-5 paragraphs of my writing on similar topics. Rotated per project.]
-
-## Escalation Triggers
-Return control to me immediately if:
-- Client-specific context contradicts general knowledge
-- Request involves legal/compliance interpretation
-- You've looped more than 3 times on the same subtask
-```
-
-The escalation triggers are the most important part. They prevent the "confident wrongness" that burns client trust.
-
-## Where This Breaks Down
-
-**Creative strategy.** Agents can't tell you *why* a client should choose Approach A over Approach B when both are technically valid. They can list trade-offs I've fed them, but they can't weigh the client's unspoken politics, budget anxiety, or internal dynamics.
-
-I learned this the hard way on a $40k migration project. The agent produced a flawless technical comparison. The client chose the "worse" option because their CTO's cousin built it. The agent had no access to that context. I did.
-
-**Relationship repair.** When a deliverable misses the mark, the agent can't hop on a call, read the room, and rebuild trust. That's still 100% me.
-
-## The Workflow in Practice
-
-1. **Client brief arrives** → I paste it into the Research Agent with any proprietary docs (NDA-safe, local only)
-2. **Research brief returns** → I spend 10 minutes verifying sources, adding context the agent missed
-3. **Approved brief → Drafting Agent** → First draft lands in my editor
-4. **I edit heavily** → Voice, judgment, client-specific nuance
-5. **Edited draft → Review Agent** → Checklist pass/fail
-6. **Final polish → Client**
-
-Steps 2 and 4 are where the value lives. The agents compress the mechanical middle.
-
-## Tools I Actually Use (Not Just Tested)
-
-- **Orchestration:** LangGraph (self-hosted) — handles state, loops, human-in-the-loop checkpoints
-- **Models:** Llama 3.1 70B for research/drafting, Phi-3.5-mini for review (fast, cheap, good at checklist following)
-- **Voice training:** 50k words split into 5 "voice profiles" (proposal, newsletter, technical, conversational, executive summary)
-- **Context store:** SQLite + vector index (Chroma) for project-specific memory that persists across sessions
-- **Verification:** Custom script that flags [VERIFY] tags and checks citation URLs return 200
-
-Total monthly cost: ~$40 in electricity for local inference. Zero API fees.
-
-## One Honest Trade-off
-
-**Setup time is real.** The first project with this system took *longer* than doing it manually. Building the voice profiles, tuning the escalation triggers, debugging the orchestration graph—probably 15 hours upfront.
-
-Project 2 saved 2 hours. Project 5 saved 6. Project 12 saves the 40% you see in the table.
-
-If you bill hourly, this math only works if you reinvest the time into higher-rate work (strategy, architecture, client acquisition) or take on more volume. If you just want to work less, the economics get murky.
-
-## What I'd Tell My Past Self
-
-Start with one agent. One narrow task. Write the escalation triggers first. Don't build a framework—build a solution for the specific thing eating your Tuesday afternoons.
-
-The agents don't replace the work that makes you expensive. They clear the brush so you can see the work that does.
+1. **Clarify Scope** – Ask the client for a brief outline of the desired outcome, length, and any style guides.  
+2. **Design Prompt** – Draft a prompt that encodes the role, constraints, and any required tools. Test it with a few sample inputs to ensure consistency.  
+3. **Set Up the Agent** – Deploy the LangChain script on a low‑cost VM (e.g., a $5‑per‑month DigitalOcean droplet). Store API keys in environment variables and enable logging.  
+4. **Run a Pilot** – Execute the agent on a small, low‑risk portion of the work (e.g., a 500‑
