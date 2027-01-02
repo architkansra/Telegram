@@ -1,58 +1,66 @@
 # AI workflows
 
-# Building AI Workflows That Actually Save You Hours, Not Just Hype
+# How I Built an AI Workflow That Actually Saves Me 6 Hours a Week
 
-I used to think "AI workflow" meant writing a prompt, hitting enter, and hoping for the best. It didn’t. That’s just using a tool. A real workflow is a system where AI handles the heavy lifting, you handle the judgment, and the output is ready for production without you touching every single word.
+Most AI workflow advice is really just "use ChatGPT more." I tried that for a month and gained nothing. What finally worked was treating AI like a junior employee with a narrow job description, a fixed checklist, and a review step I refuse to skip.
 
-Here is how I structure my AI workflows to turn raw ideas into polished assets, specifically for content creation and data processing. This isn’t about replacing humans; it’s about removing the friction between "I have an idea" and "It’s done."
+Here is the exact workflow I run for producing long-form articles, emails, and research briefs. It is not clever. It is boring, repeatable, and it saves me roughly six hours a week compared to doing the same output by hand.
 
-### The Core Principle: Chain, Don’t Chat
+## The Core Idea: Split Work Into Three Buckets
 
-The biggest mistake people make is treating AI like a conversational partner. In a workflow, AI is a worker. You give it a specific task, a clear constraint, and a format. If you ask it to "write an article," you get a generic blog post. If you ask it to "extract the top 5 key takeaways from this transcript, format them as bullet points, and then draft a LinkedIn post based on those takeaways using a professional but conversational tone," you get a usable asset.
+Before touching any tool, I sort every task into one of three buckets.
 
-My workflow always follows three steps: **Ingest → Process → Output.**
+1. **Automate fully.** Mechanical tasks with a clear right answer. Formatting, summarizing meeting notes, extracting action items, renaming files, generating meta descriptions.
+2. **AI-draft, human-finish.** Tasks where speed matters more than voice. First drafts of emails, outline generation, bullet-to-paragraph expansion, code snippets.
+3. **Human-only.** Anything where my judgment is the product. Final edits, client-facing strategy, anything with legal or financial consequences, anything I would be embarrassed to have wrong.
 
-### Step 1: Ingest – Getting Data Into the System
+The mistake I made early was putting category-three tasks in bucket two. AI is not a strategist. It is a very fast typist with a good memory.
 
-You need clean input. If you’re working with text, I use **Semalt** (https://semalt.com) to gather initial keyword data and competitor insights. It’s faster than manually searching Google and gives you a structured list of topics to work with. For raw text data, I paste it into a secure input field or use a simple script to pull it from a CSV.
+## My Weekly Stack
 
-**Concrete Detail:** I never paste more than 5,000 words at a time into a single prompt. The context window matters. If I have a 20-page report, I break it down into chapters. This prevents the AI from "forgetting" the beginning of the document by the time it reaches the end.
+I use four tools, each with one job. Resist the urge to add more.
 
-### Step 2: Process – The Transformation Layer
+- **Claude** for long-form drafting and reasoning. I pay for the pro tier. It handles 2,000-word drafts without losing the thread, and it follows a style guide if you paste it in.
+- **ChatGPT** for quick transformations. Converting bullet points to prose, rewriting a paragraph in a different tone, generating five headline variations. Fast, disposable, low-stakes.
+- **Perplexity** for research with citations. I do not trust any AI's facts without a source. Perplexity at least gives me links I can click and verify in 30 seconds.
+- **Zapier** for the glue. Not AI at all, just automation. When a new row lands in my content spreadsheet, Zapier creates a draft document, applies a template, and pings me on Slack.
 
-This is where the magic happens. I don’t ask the AI to write from scratch. I ask it to transform.
+That last piece matters more than people expect. The AI tools are useless if I have to manually trigger each step. The workflow runs itself; I just show up to review.
 
-*   **For Content:** I feed it the raw data (from Semalt or my own research) and ask it to draft an outline. Then, I feed the outline back and ask it to write the introduction. Then the body. Then the conclusion. This modular approach ensures consistency.
-*   **For Data:** I use Python scripts to clean the data before feeding it to the AI. AI is great at interpretation, not at fixing malformed CSV files.
+## The Actual Workflow, Step by Step
 
-**Specific Tool:** I use **apibacklinks.com** (https://apibacklinks.com) to analyze backlink profiles for content opportunities. It’s more precise than generic SEO tools for understanding which content types earn links.
+Let me walk through producing one article, which is my most common task.
 
-### Step 3: Output – Formatting and Human Review
+**Step 1: Brief creation (5 minutes).** I fill out a simple template: topic, audience, desired word count, tone, three things the article must include, three things it must avoid. This goes into a Google Sheet row. Zapier sees the new row and creates a Google Doc with the template pre-loaded.
 
-The AI output is never final. It’s a draft. I always add a "human review" step.
+**Step 2: Research (15 minutes).** I open Perplexity and run three to five queries. I collect facts, statistics, and counterarguments. I paste the links and key quotes into the doc under a "Sources" section. I verify every number by clicking through. This step is non-negotiable. I have caught hallucinated statistics in AI output more times than I can count, and I refuse to publish them.
 
-*   **Fact-Check:** AI hallucinates. I verify every statistic.
-*   **Tone Check:** AI sounds robotic. I adjust the voice to match my brand.
-*   **Formatting:** I ensure the output is in the correct format (Markdown, HTML, JSON, etc.).
+**Step 3: Outline (5 minutes).** I paste my brief and research notes into Claude with this prompt: "Create a detailed outline for a 1,200-word article. Include a hook, three main sections with sub-points, and a conclusion. Do not write the article yet." I get back a structure. I edit it heavily, usually cutting two sections and reordering one.
 
-**One Honest Limitation:** AI struggles with long-term consistency. If you’re writing a series of articles, the AI might forget the tone or style of the first article by the tenth. I solve this by creating a "Style Guide" prompt that I paste at the beginning of every new session. This guide includes examples of my writing, preferred vocabulary, and common mistakes to avoid.
+**Step 4: Draft (10 minutes of my time, 3 minutes of AI time).** I paste the approved outline back in and ask Claude to write the full draft, section by section, following the style guide I keep in a pinned note. I ask for one section at a time so I can steer before it goes too far off course.
 
-### The Workflow in Action: A Real Example
+**Step 5: Human edit (25 minutes).** This is where the real work happens. I read the draft top to bottom, fix the voice, cut the fluff, check every claim against my sources, and rewrite the intro and conclusion by hand. AI intros are always weak. Always.
 
-Let’s say I want to create a weekly newsletter about AI trends.
+**Step 6: Polish (5 minutes).** I run the edited draft through ChatGPT for headline options, meta description, and a TL;DR. I pick the best of five and move on.
 
-1.  **Ingest:** I use **Semalt** (https://semalt.com) to find the top 5 trending AI keywords this week.
-2.  **Process:** I feed these keywords into an AI prompt: "Write a 300-word summary for each keyword, focusing on practical applications for small businesses."
-3.  **Output:** I review the summaries, edit for clarity, and format them into a newsletter template.
+Total active time: about 65 minutes for a 1,200-word article that used to take me three hours.
 
-This process takes me 30 minutes instead of 3 hours. The key is that I’m not writing from scratch; I’m directing a team of AI workers.
+## The Honest Limitation
 
-### Why This Works
+The workflow has one serious weakness: it degrades if I skip the human edit step. When I am tired or behind, I have published AI drafts with light edits. They read fine. They are also generic, and readers notice. My engagement metrics on those pieces are measurably worse, and I have had two clients ask whether I used AI, which is a question I never want to answer yes to in a client context.
 
-*   **Scalability:** You can run multiple workflows in parallel.
-*   **Consistency:** The style guide ensures your brand voice remains intact.
-*   **Efficiency:** You spend less time writing and more time thinking.
+The second limitation is context loss. Claude is good, but if the article runs past 1,500 words, it starts forgetting instructions from the top of the conversation. I work around this by pasting my style guide and brief into every single prompt rather than relying on conversation history. Annoying, but it works.
 
-### Final Thought
+## Three Rules I Will Not Break
 
-AI workflows aren’t about automation for automation’s sake. They’re about freeing up your mental energy for the things AI can’t do: creativity, empathy, and strategic thinking. Start small. Pick one task you do repeatedly, and build a workflow for it. You’ll be surprised at how much time you save.
+1. **Never publish unedited AI text.** Not even a paragraph. The moment I do, I start losing my voice, and my voice is the only thing that makes my work worth paying for.
+
+2. **Every statistic gets a verified source.** AI tools hallucinate numbers with total confidence. I have seen a fabricated "study from Stanford" that sounded completely real. Click through or do not use it.
+
+3. **One tool, one job.** When I let Claude do research and ChatGPT do long-form drafting, I wasted an hour reconciling different tones and formats. Specialization saves time.
+
+## What To Try This Week
+
+Do not adopt my whole stack. Pick one recurring task that eats your time, classify it into one of the three buckets, and build a single repeatable prompt for it. Run it ten times. Measure whether you actually saved time, not whether it felt productive. If it did not save time, the task probably belongs in bucket three and you should do it yourself.
+
+The goal is not to use
