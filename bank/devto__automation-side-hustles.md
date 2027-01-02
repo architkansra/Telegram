@@ -1,31 +1,46 @@
 # Automation side hustles
 
-# Automating Your Side Hustle: A Practical Guide
+# Automation Side Hustles: A Practical Guide
 
-I discovered automation while trying to free up time for a freelance writing gig. The first step was mapping out every repetitive task I performed each week. I listed things like:
+I have built a modest side income by automating repetitive tasks for small businesses and freelancers. Below is the step‑by‑step workflow I follow, the tools I rely on, the numbers that matter, and the single limitation that shapes every project.
 
-- Pulling new leads from a form into a spreadsheet  
-- Sending follow‑up emails to those leads  
-- Updating a project board when a client replies  
-- Invoicing after a project milestone  
+## Identify the repetitive task  
+The first concrete step is to watch a client’s workflow for a few cycles and note every manual action that repeats. Common candidates include:
 
-I chose three tools that fit my budget and skill level: Zapier for no‑code connections, Python with the requests library for custom API calls, and Google Apps Script for spreadsheet tweaks. I built a Zap that watches a Typeform submission, adds the data to a Google Sheet, and triggers an email via Gmail. I wrote a Python script that pulls sales data from Stripe, calculates my net profit, and writes the result to an Airtable record. I created a Google Apps Script that runs each night, formats the sheet, and posts a summary to a Slack channel.
+- Adding new leads from a web form to a spreadsheet and sending a welcome email.  
+- Pulling daily sales data from an e‑commerce platform and updating a dashboard.  
+- Syncing contact information between a CRM and an email marketing list.
 
-The workflow looks like this:
+## Choose the automation platform  
+I match the complexity of the task to a tool:
 
-1. **Identify the bottleneck** – I chose the email follow‑up because it consumed about 4 hours each week.  
-2. **Select a platform** – Zapier offered a free tier that covered the volume I needed.  
-3. **Create the trigger** – I set the trigger on the Typeform webhook URL.  
-4. **Add actions** – The first action writes the lead to a Google Sheet; the second action uses a “Send Email” action with a templated message.  
-5. **Test and iterate** – I sent three test leads, verified the email content, and adjusted the delay to 15 minutes to avoid spamming.  
-6. **Deploy** – The Zap runs continuously; I monitor it via Zapier’s task history, which shows an average of 2 tasks per lead.  
+| Task Complexity | Preferred Tool | Reason |
+|-----------------|----------------|--------|
+| Simple, single‑app workflows | **Zapier** (free tier) | Quick setup, visual UI, no coding. |
+| Multi‑step, conditional logic | **Make** (formerly Integromat) | Handles routers and aggregators without extra code. |
+| Custom data manipulation | **Python** scripts on **Google Cloud Functions** or **AWS Lambda** | Full language freedom, can process large files. |
+| Spreadsheet‑centric tasks | **Google Apps Script** | Direct access to Google Sheets and Drive APIs. |
 
-Since launching the automation, I have seen a measurable boost in efficiency. The email follow‑up now takes less than 5 minutes per lead, freeing roughly 3.5 hours each week for writing articles that generate $250 in revenue. The Python profit script runs in under a minute and updates my Airtable dashboard without manual copy‑pasting, saving about 1 hour per week. Together, these two automations account for an additional $200 of monthly income while reducing the time I spend on admin tasks.
+## Build the workflow  
+1. **Create a trigger** – e.g., “New row added in Google Sheet”.  
+2. **Add actions** – e.g., “Create a row in Airtable”, “Send an email via Gmail”.  
+3. **Insert a filter** – only continue if the lead’s status is “New”.  
+4. **Test with a sample record** – verify that the downstream steps fire correctly.  
+5. **Document the steps** in a short Markdown file for future reference.
 
-### One honest limitation
+## Price and volume  
+I charge a flat fee of **$150** for a complete workflow that handles up to **200 actions per month**. Clients typically see a reduction of **five hours** of manual work each time the automation runs. I maintain a personal usage limit of **200 tasks** on the free tier; when I exceed that, I upgrade to the paid plan at **$20 per month**, which still keeps my overhead low.
 
-The biggest trade‑off is maintenance. Every time the source app changes its API or UI, the Zap or script may break, requiring me to spend several hours debugging. I have learned to set up email alerts for failed tasks, but the initial learning curve can be steep, and the time saved today may be offset by future troubleshooting.
+## Marketing the service  
+I promote the offering on niche forums, through a simple landing page built with **Carrd**, and by sharing short case studies on **LinkedIn**. The key message is always the same: “Spend less time on repetitive clicks, focus on growth.”
 
-### Bottom line
+## The honest limitation  
+The biggest trade‑off is the **initial learning curve**. Mastering the nuances of each automation platform can take several weeks, which delays the first paid gig. While I can execute a basic Zap in a day, achieving reliable, error‑free multi‑step scenarios often requires deeper study and repeated testing.
 
-Automation side hustles work best when you start with a single, well‑defined task, pick tools that match your technical comfort, and budget time for ongoing upkeep. By automating repetitive steps, I have turned a few hours of weekly grunt work into reliable extra income without needing a full‑time client. The key is to keep the system simple, monitor it regularly, and be ready to adjust when the underlying services evolve.
+## Quick checklist for getting started  
+- List three repetitive actions you perform weekly.  
+- Pick the simplest tool that covers the task.  
+- Build a prototype, test with one data point, and iterate.  
+- Draft a one‑page description of the service and set a clear price.  
+
+By following this framework, I have turned a handful of manual chores into a sustainable side revenue stream, and the same approach can be replicated by anyone willing to invest the initial time to learn the tools.
