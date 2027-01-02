@@ -1,105 +1,75 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts (and What Actually Works)
+# How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've been building a tee design workflow around AI agents for over a year now, and I want to walk you through exactly how it works — the tools, the prompts, the bottlenecks, and the one thing that still breaks every single time I try to automate it.
+I've been running a print-on-demand shop for years, and somewhere along the line I stopped designing every tee by hand and started building AI agent workflows that handle everything from concept to mockup. Here's exactly how it works, what tools I use, and where the process still falls short.
 
-## The Setup That Matters
+## The Core Idea
 
-I'm not doing full "type a prompt and print a shirt" automation. That produces garbage. What I do instead is build a pipeline where an AI agent handles the ideation, prompt engineering, and iteration cycle while I stay in the loop for curation and final output.
+Instead of opening one tool and staring at a blank canvas, I chain multiple AI agents together — each handling a specific job — so that a single prompt can produce a publishable, niche-targeted t-shirt design in under fifteen minutes. The agents don't replace my taste. They replace my bottleneck.
 
-Here are the tools in my stack:
+## The Agent Stack
 
-- **GPT-4 or Claude** for concept generation and prompt refinement
-- **Midjourney** (v6) or **Ideogram** for image generation, depending on the design style
-- **Recraft** for vector-style graphics and text-heavy designs where clean edges matter
-- **Photopea** or **Affinity Photo** for final cleanup and print-ready file preparation
-- **Placeit** for mockups
+I run four agents in sequence. Each one takes the output of the previous agent as its input.
 
-The agent layer — the thing that connects these tools and iterates — is where I use a custom GPT with a system prompt, or in more advanced setups, a Python script that chains API calls between an LLM and an image generation endpoint.
+**Agent 1: Niche Research & Hook Generation**
 
-## The Workflow, Step by Step
+This agent pulls keyword data and audience pain points from my product research spreadsheet (a Google Sheet I update manually). I feed it a broad category — say, "outdoor hobbies" — and it returns ten specific audience micro-niches with a one-sentence hook for each. Example output: *"Hikers who carry too much gear — the 'heavy pack, light jokes' crowd."*
 
-### Step 1: Concept Generation
+I use Claude for this step because it handles structured prompts well and doesn't hallucinate market data when I supply the source data myself.
 
-I feed my agent a brief. Not a vague one. Something like:
+**Agent 2: Design Concept Writer**
 
-> "Generate 10 t-shirt design concepts targeting left-handed musicians who also love hiking. Style: retro screen-print aesthetic. Color palette: muted earth tones with one accent color. No text in 5 of the 10, text-based in the other 5."
+This agent takes the winning hook and produces three design concepts. Each concept includes:
 
-The agent returns concepts like:
+- A visual description (style, layout, color palette)
+- The exact text to place on the shirt (headline + subtext, max 8 words combined)
+- A target aesthetic reference (e.g., "70s national park poster" or "minimalist line-art")
 
-- A lefty guitar pick shaped like a mountain peak
-- A campfire scene where the marshmallow roast is happening but the guitarist is playing one-handed
-- A topographic map where the contour lines form the shape of a guitar neck
+I run this through GPT-4 with a system prompt that forces it to avoid cliché phrases like "life is good" or "explore everything." If the output uses any of my banned phrases (a list I maintain), the agent regenerates.
 
-This step alone saves me 2-3 hours per design batch. I used to sit there brainstorming niches and angles. Now the agent gives me 30-50 concepts in minutes and I pick the 5-8 that feel commercially viable.
+**Agent 3: Image Generation Prompt Builder**
 
-### Step 2: Prompt Engineering for Image Generation
+This is the agent most people skip, and it's the one that matters most. Rather than typing a prompt into Midjourney or DALL·E directly, I have an agent that converts the design concept into a polished generation prompt with specific parameters — aspect ratio, style tokens, negative prompts, and composition instructions.
 
-This is where the agent earns its keep. Raw concepts are not good Midjourney prompts. My agent takes a selected concept and translates it into a generation prompt with the right structure:
+My prompt template looks like this:
 
 ```
-Retro screen print illustration of a guitar pick shaped like a mountain summit, 
-limited color palette: olive green, burnt sienna, cream, with a single coral accent. 
-Thick outlines, halftone texture overlay, flat design, no gradients. 
-White background, centered composition, t-shirt graphic style --ar 4:5 --s 250
+[subject description], [art style], [color constraint], 
+flat vector illustration, white background, 
+no gradients, no photorealism, centered composition, 
+suitable for screen printing --ar 4:5 --no photographic, blurry, text
 ```
 
-The agent iterates on this. If I tell it "the composition feels too busy," it rewrites the prompt to simplify — removes secondary elements, tightens the focal point, adjusts the style weight. I've watched it go through 6-8 revisions on a single prompt, and the improvement curve is real.
+The agent fills in the bracketed sections based on the concept. I generate in Midjourney v6.1 and pick the strongest of four outputs.
 
-### Step 3: Generation and Selection
+**Agent 4: Mockup Assembler**
 
-I generate in batches. For Midjourney, that's 4 images per prompt. I feed the best ones back to the agent for self-critique:
-
-- Are the edges clean enough for screen printing?
-- Is there unwanted detail that would muddy at 300 DPI?
-- Does the negative space work for placement on a chest or back print?
-
-The agent flags issues. I make the final call.
-
-### Step 4: Print-Ready Output
-
-Once I've selected a design, I run it through cleanup:
-
-1. Upscale to 4500x5400px minimum (18x18 inches at 300 DPI for a large front print)
-2. Isolate the design from background
-3. Convert to the right color mode — spot colors if doing screen print, CMYK for DTG
-4. Check for minimum line weights (nothing thinner than 1pt)
-
-This is where Recraft shines over Midjourney for me. Its vector output gives me cleaner edges and actual scalable files. Midjourney gives me beautiful raster images that need more manual work.
-
-## What the Agent Still Can't Do
-
-**Text rendering.** Every single time. AI image generators still butcher typography. If my design needs "LEFTY FOR LIFE" in a specific font across the chest, the AI will misspell it, distort the letterforms, or generate uncanny pseudo-text.
-
-My workaround: I generate the graphic element only, then add text manually in Affinity Photo using fonts I own. The agent can suggest font pairings and layout hierarchy, but the actual text is always mine.
-
-This limitation kills full automation for maybe 40% of my designs, since text-based tees are a huge segment of what sells.
+Once I have a clean PNG design, this agent places it on a t-shirt mockup template using a script I wrote that calls the Placeit API. It generates front-view and back-view mockups, adds the product title and bullet points to my listing draft, and outputs everything into a folder ready for upload to Merch by Amazon or Etsy.
 
 ## The Numbers
 
-For context on throughput:
+Before automation, I could produce about 3 designs per day with quality output. With this agent pipeline, I produce 15–20 per day. I still review each one — I'm not publishing blindly — but the review takes me 90 seconds per design instead of 20 minutes of creation time.
 
-- **Before the agent workflow:** 3-5 designs per day, including research and iteration
-- **After:** 10-15 designs per day for graphic-only tees, 6-8 if text is involved
-- **Rejection rate:** About 60% of what I generate never makes it to a product listing. The agent helps me get to a viable candidate faster, but I'm still curating hard.
+My acceptance rate is roughly 40%. That means from 20 generated designs, about 8 go live. Six of those 8 typically earn under $2/month. One or two gain traction. That's normal for POD.
 
-My cost per design (API calls + generation credits) runs about $0.80-1.50. Not nothing, but cheaper than my time at any reasonable hourly rate.
+## Where It Still Fails
 
-## The Honest Trade-Off
+Text rendering. No image generation tool I've tested places readable, well-kerned text on a shirt reliably enough to use directly. Every design still gets its text added in Canva or Illustrator after the AI generates the illustration layer. This is the single biggest time cost remaining — about 3–4 minutes per approved design just to handle typography.
 
-Speed and volume went up. But the designs have a recognizable "AI texture" to them — a certain over-polished, slightly soulless quality that buyers can sometimes feel even if they can't articulate it. The designs that perform best are the ones where I've intervened heavily: tweaked the composition, added hand-drawn imperfections, chosen a more specific aesthetic direction than the agent would default to.
+I've tried having the image generator include text in the prompt. It never works cleanly. Letters merge, spacing goes wrong, or the model invents extra words. The workaround is to prompt with `no text` and add type separately. It's not elegant, but it's reliable.
 
-If you let the agent run fully autonomous, you get generic. The human eye in the loop isn't optional. It's the thing that separates your store from the thousand other stores running the same prompts.
+## My Setup for Replicating This
 
-## Getting Started
+- **Orchestration:** I run the agents through a simple Python script using the Anthropic and OpenAI APIs. Each agent is a function call with a fixed system prompt and the previous output injected as context.
+- **Image generation:** Midjourney via Discord (I batch my prompts Sunday nights to manage queue time).
+- **Mockups:** Placeit API at $15/month for the premium tier.
+- **Listing copy:** A separate lightweight agent (GPT-4o-mini) that writes titles and bullet points from the design concept — costs me fractions of a cent per listing.
 
-If you want to try this:
+Total monthly tool cost: around $65–80 depending on Midjourney usage.
 
-1. Pick one niche. One. "Funny cats" is dead. "Australian cattle station managers who fish" is a niche.
-2. Write a 200-word system prompt that defines your aesthetic constraints, color philosophy, and output format.
-3. Use a custom GPT or API chain to generate concepts, then refine prompts for your image tool of choice.
-4. Generate in batches of 20. Select ruthlessly.
-5. Always add text manually. Always.
+## What I'd Tell Someone Starting Out
 
-The workflow isn't magic. It's a force multiplier for someone who already understands design principles and knows what sells. If you don't have taste yet, the agent will amplify your bad taste at scale, and that's a waste of API credits.
+Don't try to build all four agents at once. Start with the concept writer. Get good at prompting it so that the hooks and design briefs are genuinely specific and niche — not generic "live laugh love" garbage. Once your concept output is strong, everything downstream gets easier because the image prompts and listings inherit that specificity.
+
+The agents handle volume and consistency. You handle taste and final judgment. That division is the whole point.
