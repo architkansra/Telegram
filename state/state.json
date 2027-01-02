@@ -98,15 +98,14 @@
   "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u092a\u0940\u090f\u092e \u0915\u093f\u0938\u093e\u0928 \u0938\u092e\u094d\u092e\u093e\u0928 \u0928\u093f\u0927\u093f",
+    "topic": "AI takes on the task of scrutinising government records - The New Indian Express",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "devto",
     "used_by": [
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "river-ai-releases-cutting-edge-river-1-base-model-developed-": 1798770340.3653822,
     "the-ai-graveyard-a-running-list-of-projects-and-startups-tha": 1798772398.9757302,
     "what-do-people-do-all-day": 1798774903.5244095,
     "sindarov-gukesh-chess-match-respect": 1798777049.0316284,
@@ -218,7 +217,8 @@
     "zero-cost-automation-playbooks": 1798847468.211678,
     "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923,
     "stale-feature-flags-seven-tills-took-10-off-one-took-it-pers": 1798854593.833239,
-    "a-i-coaxes-us-to-turn-off-our-brains-we-may-not-be-able-to-t": 1798855142.0316837
+    "a-i-coaxes-us-to-turn-off-our-brains-we-may-not-be-able-to-t": 1798855142.0316837,
+    "ai-takes-on-the-task-of-scrutinising-government-records-the-": 1798856833.3965886
   },
   "warmup": {
     "last_run": "2027-01-02 02:17",
