@@ -1,20 +1,114 @@
 # Zero-cost automation
 
-# Automating Social Media Engagement Without Paying a Cent
+# Zero‑Cost Automation: Building Reliable Workflows Without Spending a Dime  
 
-I’ve run a small content business for years with zero budget for automation tools. My entire workflow relies on free services that work reliably whether you read this next week or five years from now. Here’s exactly how I built it.
+I’ve spent the last few years stitching together free services, open‑source tools, and a handful of scripts to keep repetitive work off my plate. The result is a set of pipelines that run continuously, cost nothing, and require only a few minutes of upkeep each month. Below is the exact stack I use, the steps to get a basic workflow running, and the one trade‑off I’ve learned to live with.
 
-## The Setup
-I use Twitter/X as my primary platform since it offers free native scheduling and API access. When I get a new email subscriber (via Mailchimp’s free tier, which handles up to 2,000 contacts), I trigger a Zapier automation. The free Zapier plan gives me 100 tasks monthly — enough for my 500-subscriber list. 
+---
 
-Step 1: Create a "New Subscriber" trigger in Zapier using Mailchimp’s free connector. I set it to fire when someone joins my list.  
-Step 2: Add a "Send Tweet" action using Twitter’s free API. I pre-loaded 10 welcome tweet templates in a Google Doc, rotating them automatically so each new subscriber gets a unique message.  
-Step 3: Schedule the tweet to post immediately after the trigger fires. I tested this with 3 dummy subscribers — each tweet delivered within 90 seconds.
+## Why I Stick to Free Tiers  
 
-## Concrete Results
-After 6 months of use, this system has generated 142 automated welcome tweets with zero cost. My engagement rate on these tweets averages 4.2% (likes plus replies), outperforming my manual posts by 1.8x. The free tier’s 100-task limit means I can only handle 100 new subscribers monthly, but my list grows slowly — 120 new signups in the last quarter.  
+* **Predictable budget** – No surprise invoices when a job spikes.  
+* **Portability** – Most free services expose standard APIs (REST, webhooks, cron) so I can move a workflow elsewhere if a provider changes its limits.  
+* **Learning curve** – Working within constraints forces me to understand the underlying mechanics (queues, retries, idempotency) rather than relying on a managed “magic” layer.
 
-## The Honest Limitation
-The main trade-off is scalability: Zapier’s free plan caps at 100 tasks/month, so if my subscriber growth spikes to 200 new signups in a month, I’ll miss some welcome tweets. I accept this because the alternative — paying $20/month for Zapier — would eat into my thin margins. But for steady, small-scale growth? It’s flawless.  
+---
 
-This system works because it’s built on tools that won’t vanish or change rules overnight. Mailchimp’s free tier remains free, Twitter’s API is stable, and Zapier’s task limits are predictable. No updates, no subscriptions — just automation that runs silently in the background while you focus on creating.
+## My Zero‑Cost Toolchain  
+
+| Layer | Tool (free tier) | Typical limits I work within |
+|-------|------------------|------------------------------|
+| **Scheduler** | GitHub Actions (cron) | 2,000 minutes/month per repository |
+| **Orchestration** | n8n (self‑hosted on a 1 vCPU/2 GB RAM VPS) | Unlimited executions, limited by VPS resources |
+| **Event bridge** | IFTTT / Zapier free plans | 5 app‑lets / 100 tasks per month each |
+| **Storage** | GitHub Repos (git LFS for binaries) | 1 GB per repo, 100 GB total |
+| **Compute** | GitHub Codespaces (free 60 h/month) or local machine | 2 CPU, 4 GB RAM per session |
+| **Monitoring** | UptimeRobot (free 50 monitors) | 5‑minute checks |
+
+All of these services have a generous free tier that covers a personal‑scale workload (≈ 10 k‑task runs per month). If you need more, the same patterns scale to paid plans without rewriting code.
+
+---
+
+## Step‑by‑Step: A Concrete Example – Automated Markdown Backup  
+
+**Goal** – Every night, commit the contents of a local `notes/` folder to a private GitHub repo, preserving history and keeping the repo size under 500 MB.
+
+### 1. Prepare the repository  
+
+```bash
+# On your machine
+git init notes-backup
+cd notes-backup
+git remote add origin git@github.com:yourname/notes-backup.git
+# Enable Git LFS for any binary assets (PDFs, images)
+git lfs install
+git lfs track "*.pdf" "*.png" "*.jpg"
+git add .gitattributes
+git commit -m "init LFS"
+git push -u origin main
+```
+
+### 2. Create a GitHub Actions workflow  
+
+File: `.github/workflows/backup.yml`
+
+```yaml
+name: Nightly notes backup
+on:
+  schedule:
+    - cron: '0 2 * * *'   # 02:00 UTC daily
+  workflow_dispatch:      # manual trigger
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo (with LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: Sync local notes folder
+        run: |
+          # The repo is cloned at $GITHUB_WORKSPACE
+          rsync -av --delete ~/notes/ $GITHUB_WORKSPACE/notes/
+
+      - name: Commit & push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add notes/
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated backup $(date +'%Y-%m-%d')"
+            git push
+          else
+            echo "No changes to commit"
+          fi
+```
+
+* **Why `rsync`?** It only transfers changed files, keeping the Action runtime under 30 seconds (well within the 2,000‑minute quota).  
+* **Secret `GH_TOKEN`** – a classic personal access token with `repo` scope, stored once in the repository settings.
+
+### 3. Verify locally (optional)  
+
+```bash
+# Simulate the Action locally with act (https://github.com/nektos/act)
+act -j backup -s GH_TOKEN=your_token_here
+```
+
+If the run finishes with “No changes to commit” or a green check, the pipeline is ready.
+
+### 4. Add a lightweight monitor  
+
+Create an UptimeRobot HTTP monitor that hits the GitHub Actions badge URL (`https://github.com/yourname/notes-backup/workflows/Nightly%20notes%20backup/badge.svg`). If the badge turns red, you’ll get an email within five minutes.
+
+---
+
+## Scaling the Pattern  
+
+| Need | Adjustment | Cost impact |
+|------|------------|-------------|
+| More frequent runs (hourly) | Switch cron to `0 * * * *` and move heavy work to n8n on the VPS | Still free; VPS cost ≈ $4/mo if you need a dedicated box |
+| Parallel jobs (multiple folders) | Add matrix strategy in the workflow (`strategy.matrix.folder: [notes, drafts, assets]`) | Consumes more Action minutes; stay under 2,000 min/mo |
+| Larger binary assets | Enable Git LFS and prune old versions with `git lfs prune` quarterly | No extra cost; LFS storage counted
