@@ -1,30 +1,39 @@
 # Automation side hustles
 
-# Automating My Side Hustle: A Timeless Guide
+# I Made $340/Month Automating a Boring Task Nobody Wanted to Do
 
-I've built a small but reliable side income stream through automation that requires minimal ongoing effort. The core idea is taking repetitive digital tasks and making them run themselves. This approach has worked consistently for years without relying on fleeting trends or seasonal opportunities.
+Six months ago I was manually checking a competitor's pricing page every morning. It took about twelve minutes. I finally automated it on a Saturday afternoon with a forty-line Python script and a cron job. The script emails me a diff whenever something changes. That's not the side hustle — the side hustle is that I now do the same thing for three small e-commerce shops, and they pay me $90–$150 a month each to keep the feeds running.
 
-## The Core Setup
+This is the pattern I've found works: find a repetitive, low-drama task that a business already pays a human to do, replace the human part with a script, and charge a fraction of the labor cost. Automation side hustles aren't about building the next SaaS. They're about being the person who already has the script.
 
-My current automation handles data aggregation for niche freelance clients. Specifically, I scrape public government records (like property liens and business filings) using Python with BeautifulSoup and Requests libraries. The script runs on a $5/month AWS EC2 instance and processes data every 48 hours. 
+## The Three Shapes That Actually Work
 
-I package the cleaned data into custom PDF reports using ReportLab. A local small business owner pays $75 per report, which takes her 3 hours to manually compile. The automation saves her 6+ hours weekly. Setup took 8 hours total: 4 hours writing the scraper, 2 hours testing with sample data, and 2 hours configuring the server. 
+**Price and inventory monitoring.** Retailers need to know when a supplier changes stock or price. I use `httpx` + `BeautifulSoup` (or Playwright when the site is JavaScript-rendered), store the previous snapshot in a SQLite file, and diff on each run. Cron triggers it every four hours. Delivery is a plain email or a Slack webhook. Charge per monitored URL: $15–$40/month. Margin is basically 100% after setup.
 
-## Concrete Steps I Followed
+**Lead list enrichment.** A small agency gave me a CSV of 2,000 companies and wanted LinkedIn employee counts and tech-stack hints appended. I wrote a script using a scraping API (ScrapingBee, $49/mo plan) plus a cached company domain lookup. Took me a weekend. Billed $0.15 per row. That's $300 for roughly nine hours of work, and I reused 70% of the code for two more clients.
 
-1. **Identify the bottleneck**: My client spent 3+ hours weekly manually checking 5 government portals for business license renewals. 
-2. **Build the scraper**: Wrote a Python script that navigates each portal's search interface, extracts key fields (business name, status, expiration date), and saves to CSV. Used Selenium for sites with anti-scraping measures.
-3. **Automate delivery**: Set up a cron job to run the script nightly. On completion, the script emails the CSV to me, which triggers a second script to convert it to PDF via ReportLab.
-4. **Monetize**: Created a simple Gumroad page with payment links. The client receives the PDF automatically after payment clears.
+**Scheduled reporting.** One client wanted a weekly PDF of their Shopify sales broken down by channel, emailed to the founder every Monday at 7am. I used the Shopify Admin API, `pandas` for aggregation, and `reportlab` for the PDF. Took four hours to build. They pay $120/month. I haven't touched it in five months.
 
-The system now runs with near-zero maintenance. I spend 15 minutes monthly checking server logs and updating the script when a portal changes its HTML structure (which happens quarterly).
+## My Actual Stack
+
+- **Python 3.11** for everything. Not Node, not Go. Python because most of the libraries I need already exist and the debugging is fast.
+- **n8n** (self-hosted on a $5 VPS) for the glue work: cron triggers, email delivery, Slack messages, retry logic. I switched from Zapier because at 15+ zaps the pricing gets painful. n8n is free and the visual editor means I can hand a workflow to a client and they can see what it does.
+- **Playwright** when the target site needs JavaScript. Slower, heavier, but it works.
+- **SQLite** for state. I resisted Postgres for these small jobs and I was right. Each client gets their own `.db` file. Backups are a `cp` command.
+- **systemd timers** or **cron** for scheduling. Nothing fancy.
+
+## How I Find Clients
+
+I don't cold-email. I post in two places: local business Facebook groups and a niche Slack community for indie e-commerce operators. My pitch is one sentence: *"I automate the boring recurring task you're currently paying someone $15/hour to do, and I charge a flat monthly fee."* That's it. I've gotten four clients from that sentence. Two came from referrals after the first one worked.
+
+## The Pricing Rule I Use
+
+Charge 30–40% of what the manual task costs them in labor. If a human spends six hours a week at $18/hour, that's ~$430/month. I charge $150. The client feels like they're getting a deal. I feel like I'm getting paid to maintain a script. Everyone wins, and the gap is my margin.
 
 ## The Honest Limitation
 
-The biggest trade-off is scalability. This model works for hyper-specific tasks where clients have clear pain points, but it won't generate major income. My $75/report revenue caps at about $300 monthly because I can only handle 4 clients before the scraping volume becomes unmanageable on my current server. More clients would require either upgrading infrastructure ($20+/month) or splitting tasks across multiple servers, which adds complexity. For context: I've turned down higher-paying requests because they involved scraping social media platforms with heavy anti-bot measures, which would require constant maintenance and violate their terms of service.
+The part nobody warns you about: **sites change.** A client's supplier redesigned their product page in March and my selector broke silently for eleven days. Nobody noticed because the email still sent — it just said "no changes." I now run a health check that verifies each scrape returns a non-empty payload and alerts me if it fails twice in a row. Maintenance is the real job. Budget roughly two hours per client per month for breakage, and price accordingly. If you price at $30/month for a scraper you'll hate your life.
 
-## Why This Works Long-Term
+## Where to Start This Weekend
 
-This isn't a "get rich quick" scheme. It's about solving tiny, persistent problems others ignore. The work is mundane but consistent - exactly what automation excels at. Anyone with basic coding skills can replicate this by identifying a local business pain point that eats up repetitive hours. The tools are free (Python, open-source libraries) or low-cost (AWS free tier for small usage). 
-
-The real value isn't the money - it's the time freedom. I now use those 6+ hours I saved my client for higher-value work like writing code for new automation projects. That's the true side hustle win: building systems that pay you while you sleep, without burning out chasing trends.
+Pick one task you already do manually. Write the script. Run it for yourself for two weeks. If it saves you time, that's your proof of concept and your sales demo. Then find one person who has the same problem and offer to set it up for free for the first month. After that, charge. The whole thing can be live in a weekend. The first $100 is the hardest; after that it compounds.
