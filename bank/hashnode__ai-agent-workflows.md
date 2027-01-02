@@ -1,52 +1,51 @@
 # AI agent workflows
 
-# I Split One AI Agent Into Four Small Ones and Finally Stopped Babysitting It
+# The Agent Workflow I Actually Ship: From Vague Request to Delivered Brief
 
-For six months I ran a single agent that did everything: it took a customer email, looked up the account, decided what the problem was, drafted a reply, and sometimes executed a refund. It worked in demos. In production it was a daily fire drill. The model would skip steps, hallucinate policy details, or take an action I never authorized. I spent more time reviewing its output than it saved me.
+Six months ago I stopped calling things "agents." The word had become a costume. What I actually build are workflows with decision points, and the single most useful one I've shipped is a research brief pipeline: you give it a company name and a one-line question, and it returns a one-page brief with sources, a confidence score, and a list of things it couldn't verify. That last part is the feature people thank me for.
 
-The fix was not a better prompt. It was splitting the work into four small agents, each with one job and a strict tool whitelist. Here is exactly how I wired it, what each piece costs in tokens, and the one trade-off I accepted.
+Here's the whole thing, with the numbers I run it at.
 
-## The four agents
+## What the workflow actually does
 
-I run them in a small Python service using LangGraph, calling Claude for reasoning and a cheaper model for classification. Each agent has its own system prompt, its own tool list, and its own output schema enforced with Pydantic. Nothing is shared except a thread ID.
+Input: company name + question (e.g., "Stripe — how do they price international cards?"). Output: a ~600 word brief, 5-8 cited sources, a confidence score 1-5, and an "unverified" list. Average runtime: 45 seconds. Average cost per run: $0.18 using GPT-4o for the heavy step and a cheaper model for triage. I run about 40 of these a week for my own research and for a couple of clients.
 
-1. **Classifier.** Reads the incoming message, returns a category and confidence. Tools: none. It cannot touch anything. Output is `{"category": "billing|technical|account", "confidence": 0.0-1.0}`.
-2. **Retriever.** Takes the category and a customer ID, fetches account state and the relevant help articles. Tools: `get_account`, `search_kb`. It returns structured data, never prose.
-3. **Planner.** Reads classifier output plus retriever output, produces a plan with explicit steps and a risk label. Tools: none. It is not allowed to call refund or write APIs.
-4. **Executor.** Receives the plan, runs only the tools the plan names, and stops if any tool returns an error. Tools: `draft_reply`, `issue_refund`, `escalate_ticket`.
+The workflow has four stages. I'll give the steps as I actually built them, not as a whiteboard version.
 
-The key rule: the Executor never sees the raw customer message. It only sees the Planner's plan. That single change removed most of the hallucinated actions, because the model making decisions is no longer the same model handling free-form text.
+## Stage 1: Plan, not search
 
-## The wiring
+The first call is to a planner. I give it the company and question and ask for 3-5 sub-questions, each answerable by a single web search. The prompt explicitly forbids "research the company history" type tasks and demands sub-questions like "Stripe international card pricing 2024 percentage fee" — keyword-shaped, not prose.
 
-The graph has four nodes and two conditional edges.
+I parse the planner output strictly: if it returns fewer than 3 sub-questions or any sub-question longer than 12 words, I retry once with a stricter prompt, then fall back to a templated set. This retry happens about 8% of the time. The strictness matters because the next stage's quality is bounded by question quality, and a vague sub-question produces a vague search.
 
-- Classifier runs first.
-- If confidence is below 0.75, route to a human queue. I set that threshold after logging a week of real traffic; below 0.75 the error rate on category was above 8 percent.
-- Otherwise Retriever runs, then Planner, then Executor.
-- Executor has a hard cap of three tool calls per run. If a plan needs more, the Planner is supposed to split it into two plans, and the second run waits for the first to confirm.
+## Stage 2: Parallel search, then dedup
 
-I store every run as a JSON trace with node name, input, output, token count, and latency. Traces are the only reason I trust this in production. When something goes wrong I can replay the exact inputs through a single node and see where it drifted.
+Each sub-question goes to a search API in parallel. I use Tavily, but Bing or Serper would work. I request 5 results per query. Then comes the step most people skip: dedup by URL domain, keeping one result per domain, preferring pages that look like documentation or pricing pages over blog posts. I score "looks like documentation" with a tiny heuristic — URL contains `/docs`, `/pricing`, `/help`, or the page title contains the company name. Crude, but it cut my source noise roughly in half.
 
-## What it costs
+If after dedup I have fewer than 4 distinct domains, I run one more search with a rephrased query generated by the planner. If still thin, I flag the brief as low-confidence in stage 4 and move on. I do not loop forever. Infinite loops in agents are not a theoretical problem; I've watched one burn $14 on a single company.
 
-Per resolved ticket, averaged over roughly four thousand runs:
+## Stage 3: Extract, then write
 
-- Classifier: about 320 input tokens, 40 output, ~0.0004 USD
-- Retriever: no model cost, just two API calls, ~0.001 USD
-- Planner: about 900 input tokens, 250 output, ~0.003 USD
-- Executor: about 600 input tokens, 180 output, ~0.002 USD
+For each surviving URL, I fetch and extract text. I cap each page at 3000 characters and total context at 12000 characters. If a page fails to fetch (40% of the time for one client's internal URLs), I drop it and note the failure.
 
-Total is under half a cent per ticket, plus the cost of the KB search. Latency is around 2.4 seconds end to end, dominated by the Planner. I parallelize nothing because the dependencies are strict, and I would rather have a slow correct answer than a fast wrong one.
+Then one LLM call does both extraction and writing. I tried splitting these into two calls and saw no quality gain, plus an extra round-trip. The prompt asks for: a 2-sentence summary of the answer, bullet points with inline citations, a "what I couldn't verify" section, and a confidence score. I give it a concrete example brief in the prompt — few-shot beats instructions every time here.
 
-## The honest trade-off
+Citations are just domain names in brackets, like [stripe.com]. I tried full URLs and they made the output harder to read without adding trust, since the reader can search the domain.
 
-Splitting the work raised my token spend per ticket by about 40 percent compared to the single agent. Four prompts means four system prompts, four context windows, and repeated summarization of the same facts. I considered that a bad deal at first.
+## Stage 4: A second model checks the work
 
-What I got back was a 90 percent drop in actions I had to reverse manually, and a system I could actually debug. When the single agent refunded the wrong customer, I had no idea which reasoning step failed. Now I open the trace, see the Planner labeled the ticket "billing" with high confidence, and I fix the Planner prompt or the Retriever data. The failure is local.
+This is the step that earns its keep. A second model (cheaper, I use Haiku) receives the brief and the raw extracted text and answers three questions: Are any claims unsupported by the sources? Is the confidence score justified? Are there contradictions between sources? Its output is appended as a "reviewer notes" section, and if it finds unsupported claims, I downgrade the confidence score by one.
 
-The trade-off I still live with: latency. 2.4 seconds is fine for email but would be painful for chat. If I ever move this to a real-time channel I will have to cache retriever results and probably collapse Planner and Executor into one step, which reintroduces some of the risk I removed. I have not made that call yet, and I would rather be honest about that than pretend the architecture is free.
+This caught a real error last month: the writer claimed Stripe charges 1% for international cards; the source said 1% plus a fixed fee. The reviewer flagged it. Without this step that number would have shipped.
 
-## If you try this
+## Where it breaks
 
-Start with the split, not the tools. Pick the one agent that causes you the most review work, list the verbs it uses, and give each verb its own small agent. Add the confidence gate before anything else. Log traces from day one, even if you only look at them when something breaks. And keep the Executor dumb: it should execute plans, not invent them. That is the rule that made the whole thing worth building.
+Two places, consistently.
+
+First, paywalled sources. About 30% of pricing pages for B2B tools sit behind a login or a "contact sales" gate. The workflow can't read them, and it will happily write a confident brief from the 70% it can see. My mitigation: if fewer than 2 of the final sources are from the company's own domain, I force confidence to 2 or below and say so. It's not great, but it's honest.
+
+Second, stale data. The workflow reads what's on the page today. If a company changed pricing last week and the page hasn't updated, the brief is wrong in a way no reviewer can catch. I add a "verify the date on the source page" line to every brief. That's the human-in-the-loop moment, and I don't try to automate past it.
+
+## The trade-off I accepted
+
+I chose a single-writer call over a multi-agent debate setup. A debate between a "researcher" and a "skeptic" agent sounds better in a demo and produces marginally better briefs —
