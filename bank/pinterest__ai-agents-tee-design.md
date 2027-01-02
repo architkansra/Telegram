@@ -2,74 +2,84 @@
 
 # How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've been running a print-on-demand shop for years, and somewhere along the line I stopped designing every tee by hand and started building AI agent workflows that handle everything from concept to mockup. Here's exactly how it works, what tools I use, and where the process still falls short.
+I run a small print-on-demand operation. I've been designing tees on and off for several years, and about eighteen months ago I started using AI agents to handle parts of my workflow that were eating hours I didn't have. I'm not talking about typing a prompt into Midjourney and uploading the result. I'm talking about chaining tools together so that an agent can take a niche idea from concept to a listed product with minimal hand-holding from me.
 
-## The Core Idea
+Here's the exact setup, what works, what doesn't, and where I still have to do everything myself.
 
-Instead of opening one tool and staring at a blank canvas, I chain multiple AI agents together — each handling a specific job — so that a single prompt can produce a publishable, niche-targeted t-shirt design in under fifteen minutes. The agents don't replace my taste. They replace my bottleneck.
+## The Stack I Actually Use
 
-## The Agent Stack
+Four tools form the backbone of my agent pipeline:
 
-I run four agents in sequence. Each one takes the output of the previous agent as its input.
+1. **GPT-4 via API** — handles copywriting, niche research synthesis, and prompt engineering for image generation.
+2. **Stable Diffusion XL** (self-hosted on a RunPod instance at roughly $0.45/hour) — generates the actual graphic art.
+3. **Custom Python scripts** — glue logic that passes outputs from one step into the next, handles upscaling, background removal, and file prep for print providers.
+4. **Printful API** — pushes finished designs directly to product listings without me touching a dashboard.
 
-**Agent 1: Niche Research & Hook Generation**
+I built the orchestration layer in Python using a simple state machine. Each design moves through stages: `niche_idea → copy_concept → image_prompt → generated_image → upscaled_asset → listed_product`. A failed step halts the pipeline and flags the design for my review. Nothing auto-publishes without passing through a final manual check.
 
-This agent pulls keyword data and audience pain points from my product research spreadsheet (a Google Sheet I update manually). I feed it a broad category — say, "outdoor hobbies" — and it returns ten specific audience micro-niches with a one-sentence hook for each. Example output: *"Hikers who carry too much gear — the 'heavy pack, light jokes' crowd."*
+## Step One: Niche Research and Concept Generation
 
-I use Claude for this step because it handles structured prompts well and doesn't hallucinate market data when I supply the source data myself.
+I feed the agent a seed list of audiences I've identified as underserved (nurses who garden, retro synthwave fans who lift weights, people who collect vintage maps and also care about sourdough). The agent takes that seed and generates 15–20 specific design concepts per seed. Each concept includes:
 
-**Agent 2: Design Concept Writer**
+- A working title
+- The humor angle or visual metaphor
+- Three to five keywords a buyer might search
+- A suggested color palette direction
 
-This agent takes the winning hook and produces three design concepts. Each concept includes:
+I review these in a spreadsheet. I typically kill about 60% of what the agent generates. The survivors move forward. This filtering step is non-negotiable — raw AI output is mediocre more often than it's brilliant.
 
-- A visual description (style, layout, color palette)
-- The exact text to place on the shirt (headline + subtext, max 8 words combined)
-- A target aesthetic reference (e.g., "70s national park poster" or "minimalist line-art")
+## Step Two: Prompt Engineering the Image
 
-I run this through GPT-4 with a system prompt that forces it to avoid cliché phrases like "life is good" or "explore everything." If the output uses any of my banned phrases (a list I maintain), the agent regenerates.
+For each surviving concept, the agent writes a detailed Stable Diffusion prompt. I've spent months tuning the prompt template the agent uses. It always includes:
 
-**Agent 3: Image Generation Prompt Builder**
+- Style anchor (e.g., "vintage screen print, limited color palette, bold outlines")
+- Subject description pulled from the concept
+- Negative prompts (no gradients, no photorealism, no text rendering — I add all text in Canva afterward because AI-generated text on shirts looks terrible)
+- Composition constraints (centered, suitable for 12x16 inch print area)
 
-This is the agent most people skip, and it's the one that matters most. Rather than typing a prompt into Midjourney or DALL·E directly, I have an agent that converts the design concept into a polished generation prompt with specific parameters — aspect ratio, style tokens, negative prompts, and composition instructions.
+The agent also generates three prompt variations per concept. I generate all three in Stable Diffusion, pick the best one, and sometimes re-run with minor tweaks.
 
-My prompt template looks like this:
+## Step Three: Image Processing
 
-```
-[subject description], [art style], [color constraint], 
-flat vector illustration, white background, 
-no gradients, no photorealism, centered composition, 
-suitable for screen printing --ar 4:5 --no photographic, blurry, text
-```
+Once I select a generated image, a Python script handles the rest automatically:
 
-The agent fills in the bracketed sections based on the concept. I generate in Midjourney v6.1 and pick the strongest of four outputs.
+- **Upscaling** via Real-ESRGAN at 4x resolution to hit print-ready dimensions
+- **Background removal** using the rembg library
+- **File conversion** to PNG with transparency, verified at 300 DPI
+- **Mockup generation** — the script composites the design onto a blank tee template using PIL for listing photos
 
-**Agent 4: Mockup Assembler**
+Each of these steps takes seconds. The whole processing chain runs in under a minute per design.
 
-Once I have a clean PNG design, this agent places it on a t-shirt mockup template using a script I wrote that calls the Placeit API. It generates front-view and back-view mockups, adds the product title and bullet points to my listing draft, and outputs everything into a folder ready for upload to Merch by Amazon or Etsy.
+## Step Four: Listing and Publishing
 
-## The Numbers
+The agent writes the product title, description, and selects tags for my print-on-demand platform. I've trained it on my top-performing listings so the tone matches what has actually converted buyers. It pushes the finished design to Printful via API, attaches the mockups, and sets the base product (I standardize on Bella+Canvas 3001 for most niches).
 
-Before automation, I could produce about 3 designs per day with quality output. With this agent pipeline, I produce 15–20 per day. I still review each one — I'm not publishing blindly — but the review takes me 90 seconds per design instead of 20 minutes of creation time.
+## What Works Well
 
-My acceptance rate is roughly 40%. That means from 20 generated designs, about 8 go live. Six of those 8 typically earn under $2/month. One or two gain traction. That's normal for POD.
+**Volume with consistency.** I can push 20–30 designs through the pipeline in a single working session. Before automation, I could manage maybe 5–7 per week doing everything manually. The agent doesn't get bored or sloppy on design number 18.
 
-## Where It Still Fails
+**Prompt quality improves over time.** I keep a log of which prompts produced the best images and feed those examples back into the agent's context. It's gotten noticeably better at predicting what will render cleanly versus what will produce artifacts.
 
-Text rendering. No image generation tool I've tested places readable, well-kerned text on a shirt reliably enough to use directly. Every design still gets its text added in Canva or Illustrator after the AI generates the illustration layer. This is the single biggest time cost remaining — about 3–4 minutes per approved design just to handle typography.
+**Mockups and listings are the real time-saver.** Honestly, the image generation was never my biggest bottleneck. Writing descriptions, formatting mockups, and filling out listing fields was. Automating that alone cut my per-design time from about 45 minutes to under 10.
 
-I've tried having the image generator include text in the prompt. It never works cleanly. Letters merge, spacing goes wrong, or the model invents extra words. The workaround is to prompt with `no text` and add type separately. It's not elegant, but it's reliable.
+## What Doesn't Work
 
-## My Setup for Replicating This
+**Genuine originality.** The agent can remix, combine, and iterate. It cannot look at a cultural moment and produce a design that feels culturally inevitable. Every design that has broken $1,000/month for me started as a human idea — a specific joke I thought of, a frustration I felt, an inside reference from a community I belong to. The agent executes. I still have to originate.
 
-- **Orchestration:** I run the agents through a simple Python script using the Anthropic and OpenAI APIs. Each agent is a function call with a fixed system prompt and the previous output injected as context.
-- **Image generation:** Midjourney via Discord (I batch my prompts Sunday nights to manage queue time).
-- **Mockups:** Placeit API at $15/month for the premium tier.
-- **Listing copy:** A separate lightweight agent (GPT-4o-mini) that writes titles and bullet points from the design concept — costs me fractions of a cent per listing.
+**Text-heavy designs.** I've tried having the agent handle typography placement and custom lettering. It's worse than doing it myself in Canva or Illustrator every single time. AI-generated text has kerning issues, looks generic, and print providers sometimes reject it for resolution problems.
 
-Total monthly tool cost: around $65–80 depending on Midjourney usage.
+**Complex illustrations.** If a design requires more than roughly 3–4 visual elements composed together, Stable Diffusion starts producing incoherent results. Simple, bold graphics — one strong image with a tagline — work best. Detailed scenes, multi-character compositions, anything with fine text embedded in the art: these still require manual illustration or heavy post-processing.
 
-## What I'd Tell Someone Starting Out
+## The Honest Trade-Off
 
-Don't try to build all four agents at once. Start with the concept writer. Get good at prompting it so that the hooks and design briefs are genuinely specific and niche — not generic "live laugh love" garbage. Once your concept output is strong, everything downstream gets easier because the image prompts and listings inherit that specificity.
+Self-hosting Stable Diffusion and maintaining a Python pipeline means I'm responsible for infrastructure. GPU availability on RunPod fluctuates. Dependencies break when libraries update. I spend maybe 2–3 hours per month on maintenance that I wouldn't think about if I was just using a SaaS tool like Creative Fabrica or Placeit. For some people, that maintenance cost outweighs the time saved. I think it's worth it at my volume, but if you're only making 5 designs a month, a simpler tool probably serves you better.
 
-The agents handle volume and consistency. You handle taste and final judgment. That division is the whole point.
+## Getting Started If You Want to Try This
+
+You don't need to build the full pipeline on day one. Start with one piece:
+
+- If writing listings takes you forever, set up a GPT-4 script that takes a design description and outputs title + bullets + tags in your platform's format.
+- If coming up with concepts is the bottleneck, build a simple prompt that takes a niche and returns 20 concepts with keywords.
+- If image generation is your slow step, experiment with SDXL prompts using a consistent style template until you find one that matches your aesthetic.
+
+Automate the slowest part first. Add pieces as you go. The whole system is only as good as the human filtering at each stage — and that filtering is where the actual earning power lives.
