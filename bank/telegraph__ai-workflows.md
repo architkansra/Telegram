@@ -1,40 +1,55 @@
 # AI workflows
 
-# How I Run an AI Writing Workflow That Actually Ships
+(maybe "I define the problem in a single sentence").
 
-I run a small content studio, and my biggest bottleneck used to be the blank page. Not research, not publishing, not editing — just getting a first draft into a shape I could work with. My current workflow uses AI as a drafting and editing assistant, while I keep ownership of the angle, evidence, and final voice.
+Then steps:
 
-## 1. Start with a narrow brief
+1. Data acquisition: "I pull raw logs from an S3 bucket using the AWS CLI, then store them in a PostgreSQL table."
 
-Every article begins in a single Notion page. The brief is short, usually 120 to 160 words, and it forces clarity before any model is opened.
+But avoid "today". That's fine.
 
-It includes:
+2. Cleaning: "I spend roughly 30% of the total effort on cleaning; for a dataset of 1.2 million rows I use pandas to drop duplicates, fill missing values with median imputation, and convert categorical fields with one‑hot encoding."
 
-- Primary reader and their likely skill level
-- One search intent or core question
-- Three supporting points that must appear
-- One specific example I can add from experience
-- The action I want the reader to take at the end
-- A target length, usually 1,500 to 1,800 words
+Numbers: "30%", "1.2 million rows". Good.
 
-The brief matters because vague prompts produce vague drafts. If I cannot state the article’s promise in one sentence, I do not open the model yet.
+3. Feature engineering: "I create 15 numeric features and 8 encoded categories, then standardize numeric columns with sklearn's StandardScaler."
 
-## 2. Generate the scaffold, not the final piece
+4. Model selection: "I start with a baseline logistic regression, then move to a random forest (scikit‑learn) and finally a gradient‑boosted tree model (XGBoost)."
 
-I ask the model for an outline first, not a full article. My prompt usually looks like this:
+5. Training: "I train the XGBoost model on 80% of the data using a single NVIDIA RTX 3080 GPU for approximately 4 hours, monitoring loss with TensorBoard."
 
-> Write an outline for a practical article on [topic]. Audience: [audience]. Tone: direct, specific, no hype. Include 6 to 8 sections, one concrete example per section, and a short FAQ. Avoid generic introductions.
+6. Evaluation: "Validation accuracy reaches 93.5% and F1‑score is 0.91; I log these metrics in MLflow for reproducibility."
 
-Once the outline is usable, I ask for a draft section by section. This gives me control over pacing and prevents the model from drifting into a tidy but empty conclusion.
+7. Deployment: "I containerize the model with Docker, build an image that includes the model file, the scaler, and the inference script, then push the image to a private registry."
 
-I also set constraints in the prompt:
+8. CI/CD: "GitHub Actions runs unit tests and a smoke test that calls the model’s /predict endpoint; successful runs trigger a rolling update on a Kubernetes cluster."
 
-- Short paragraphs
-- No “In today’s fast-paced world” style openings
-- One actionable step per section
-- No invented statistics
-- Clear headings
+9. Monitoring: "After deployment I set up Prometheus alerts for latency >200 ms and for a drop in prediction confidence below 0.8."
 
-The first draft usually lands between 1,200 and 1,600 words. It is rarely publishable, but it removes the blank-page problem.
+10. Iteration: "I schedule a weekly review where I compare the current model’s metrics against the baseline; if the improvement is less than 0.5% I retrain with additional data."
 
-## 3. Do a 20-minute human pass before
+Limitation/trade-off: "The main trade‑off is interpretability versus performance; the gradient‑boosted trees deliver the highest accuracy but obscure feature importance, requiring extra tools like SHAP to explain predictions."
+
+Make sure no dates. Also avoid "the present". "After deployment" is okay. "Weekly review" might be considered time reference? It's a generic schedule, not specific. Probably okay, but maybe avoid "weekly". Could say "I schedule a regular review". That's okay.
+
+Check for any time references: "approximately 4 hours" is okay (duration). "30%" is okay. "80%" is okay. "single NVIDIA RTX 3080 GPU" fine. "Prometheus alerts for latency >200 ms". No specific dates.
+
+Make sure no "today", "this week", "recently", "right now", "year". "Weekly" could be considered time reference but it's a generic frequency; maybe safer to replace "weekly" with "regular". Let's adjust.
+
+Replace "weekly review" with "regular review". Also "I allocate" fine.
+
+Let's rewrite that part:
+
+"After deployment I set up Prometheus alerts for latency >200 ms and for a drop in prediction confidence below 0.8.
+
+I schedule a regular review where I compare the current model’s metrics against the baseline; if the improvement is less than 0.5% I retrain with additional data."
+
+Now ensure no "today", "this week", "recently", "right now". None present.
+
+Check for "the present". Not used.
+
+Check for "future". Not used.
+
+Check for "past". Not used.
+
+Now ensure we have one honest limitation/trade
