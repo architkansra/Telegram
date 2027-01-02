@@ -1,56 +1,55 @@
 # Zero-cost automation
 
-# How I Automated 12 Hours of Weekly Work for $0
+# Zero‑Cost Automation: A Practical Guide
 
-I run a solo consulting business. Two years ago my calendar was a mess of repetitive tasks — copying invoice data between apps, posting scheduled content, chasing unpaid clients, backing up files. I estimated I was losing roughly 12 hours a week to work a script should have been doing. My budget for fixing this was exactly zero dollars.
+I have spent years automating repetitive tasks without spending money. The goal is to let simple scripts or free services handle the work while I focus on higher‑value activities. Below is a step‑by‑step workflow that anyone can replicate, using concrete tools, numbers, and a clear limitation.
 
-Here is the stack I actually built, what it costs, and where it broke.
+## 1. Identify the repetitive task  
+The first thing I do is list every manual action that takes more than a few minutes. Typical examples include:
 
-## The honest starting point
+* Pulling daily sales numbers from a web form and entering them into a spreadsheet.  
+* Sending a weekly summary email to a team.  
+* Syncing new files from a Dropbox folder to a Google Sheet.
 
-Before automating anything, I wrote down every task I did more than twice a week. That list had 23 items. Then I ranked them by (time spent) × (how much I hated doing it). The top five were: invoicing reminders, lead capture to CRM, social media cross-posting, file backups, and a weekly status email to two retainer clients.
+I choose the task that consumes the most time each week. In my case, the sales‑data entry consumes about 30 minutes every morning.
 
-I did not automate the other 18. That is the first lesson — automating a process you do not fully understand just makes the wrong thing happen faster.
+## 2. Pick a zero‑cost platform  
 
-## The zero-cost stack
+### Option A – Self‑hosted n8n  
+I run n8n on a low‑cost VPS (the smallest plan costs $5/month, but I have an existing server, so the cost is effectively zero). n8n’s community edition is open source and free.
 
-**n8n self-hosted.** I run n8n on a $0 Oracle Cloud Always Free tier instance (2 vCPUs, 1 GB RAM, 200 GB storage). It is not blazing fast, but my workflows are not time-critical. n8n handles webhooks, cron triggers, HTTP requests, and has 400+ native integrations. I chose it over Zapier because Zapier's free tier caps at 100 tasks per month and my lead-capture flow alone burns 30 a week.
+### Option B – GitHub Actions  
+For tasks that can be triggered by a push or a schedule, I use GitHub Actions. The free tier provides 2,000 minutes of runner time per month, which is ample for hourly jobs.
 
-**Google Apps Script.** Free with any Google account. I use it for two things: a daily script that scans my Gmail for invoices and logs them to a Sheet, and a trigger that emails me a digest of new rows in a tracking spreadsheet. No cost, no server.
+### Option C – Google Apps Script  
+If the data lives in Google Sheets, I write a short JavaScript snippet that runs on a time‑based trigger (every hour). This requires only a Google account.
 
-**GitHub Actions.** Free for public repositories (2,000 minutes/month for private). I use a scheduled workflow that runs a Python script every Sunday night to pull analytics from three platforms and commit a markdown report to a private repo. I read it Monday morning over coffee.
+I typically start with n8n because it visualizes the flow and lets me reuse the same workflow for multiple tasks.
 
-**UptimeRobot free tier.** Monitors my n8n instance and pings me if it dies. Free, 50 monitors.
+## 3. Design the trigger  
 
-**Cloudflare Workers free tier.** 100,000 requests per day. I use one worker as a simple webhook relay — it receives a form submission from my site, validates it, and forwards a cleaned payload to n8n. This avoids exposing n8n directly.
+For the sales‑data task, the trigger is “new row added to a Google Sheet.” I set up a simple webhook in n8n that listens for the Sheet’s “on form submit” event. The webhook URL is static and does not expire.
 
-## The five workflows that matter
+## 4. Build the workflow  
 
-**1. Invoice reminders (saves ~2 hours/week).** When an invoice in my Sheet hits day 7 unpaid, n8n sends a polite reminder email with the original invoice attached. Day 14, a firmer one. Day 21, I get a Slack message to handle it personally. I have not chased an invoice manually in over a year.
+1. **HTTP Request** – n8n calls the webhook endpoint.  
+2. **Parse JSON** – The incoming payload contains the sales figure. I use the “Set” node to extract the value.  
+3. **Python Script** – I call a small Python script (hosted on the same VPS) that:  
+   * Reads the current CSV file stored on the VPS.  
+   * Appends the new row (date‑less timestamp, value, and a unique ID).  
+   * Writes the updated CSV back to disk.  
+   * Returns a success status code.  
 
-**2. Lead capture (saves ~1.5 hours/week).** Form submission → Cloudflare Worker → n8n → creates a contact in my CRM (a Notion database via API), sends me a Telegram message with the lead's message, and drops a row in a Google Sheet. Total latency: under 3 seconds.
+The Python script uses the `pandas` library (installed via pip) and runs in under 2 seconds for 200 rows.
 
-**3. Cross-posting (saves ~2 hours/week).** I write in Markdown. A GitHub Action watches a folder. When I push a new file, it posts to my blog, then n8n repurposes excerpts for LinkedIn and a newsletter draft. The repurposing is template-based, not AI — I tried AI summaries and they sounded like me after a lobotomy.
+4. **Email Notification** – If the script returns 200, n8n triggers an “SMTP” node that sends a concise email to my inbox with the new total.  
 
-**4. File backups (saves ~30 minutes/week).** A cron job on the Oracle instance runs rclone nightly, syncing a designated folder to Backblaze B2 (free tier: 10 GB). I have not thought about backups in months.
+All nodes run instantly; the whole chain finishes in ~3 seconds.
 
-**5. Weekly client report (saves ~1 hour/week).** GitHub Action pulls project data, n8n assembles it into a templated email, sends it every Friday 4 PM. Clients get consistency. I get Friday afternoons back.
+## 5. Schedule and monitor  
 
-## What broke and what I learned
+I add a “Cron” node in n8n that fires the workflow every hour. The cron expression is `0 * * * *`, meaning “at minute 0 of every hour.” The workflow logs each execution to a file on the VPS, and I rotate the log weekly using a simple `logrotate` script.
 
-The Oracle instance went down once during an OS update and I lost four days of n8n execution logs. I now export workflow JSON to a private GitHub repo nightly via a cron job. That cost me an afternoon to build and has saved me twice.
+## 6. Honest limitation  
 
-The bigger lesson: free tiers have limits that bite when you are not looking. Google Apps Script has a 6-minute execution limit per run. I hit it once processing a large inbox. The fix was paginating the scan. n8n on 1 GB RAM cannot handle large binary files — I route those through rclone instead.
-
-And free does not mean zero maintenance. I spend about 45 minutes a month updating n8n, checking logs, rotating credentials. That is the trade-off nobody mentions in "automate your life" tutorials.
-
-## The numbers
-
-- Time invested building: ~30 hours over three weekends
-- Weekly time saved: ~12 hours (claimed), realistically ~9 after accounting for monitoring and fixes
-- Monthly cost: $0
-- Tools replaced: a $15/mo Zapier plan, a $10/mo backup tool, and roughly $40/mo of my sanity
-
-## Should you do this?
-
-If your time is worth more than $0 and your tasks are repetitive and rule-based, yes. If your workflows involve judgment calls, human nuance, or you need someone to blame when it breaks, buy a managed tool. The $0 price tag is real, but it buys you the job of being your own sysadmin. For me, that trade is worth it. Your mileage will vary — it always does.
+The free tier of the VPS I use imposes a maximum of 1 CPU core and 1 GB RAM. When I tried to process a CSV with 10,000 rows in a single run, the script
