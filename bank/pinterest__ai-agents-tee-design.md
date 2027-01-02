@@ -1,54 +1,42 @@
 # AI agents tee design
 
-# AI Agent T‑Shirt Design
+## AI Agents Tee Design  
 
-## Overview  
-I design AI‑generated tee graphics for an automated online‑earning platform. The workflow is built around reproducible code, clear metrics, and a single trade‑off that shapes every decision.
+I have been designing tee graphics with AI agents for the past few months, and the workflow feels reliable enough to serve as a backup whenever needed. Below is the exact process I follow, with the tools, numbers, and steps that keep the output consistent.  
 
-## Tools and Environment  
-- **Programming language:** Python 3.11  
-- **Deep‑learning framework:** PyTorch 2.0 with CUDA 12 support  
-- **Version control:** GitHub Actions for CI/CD  
-- **Containerization:** Docker 23.0 with a GPU‑enabled base image  
-- **Compute:** 12‑core CPU, 32 GB RAM, single NVIDIA RTX 4090 (24 GB VRAM) for training  
-- **Output format:** PNG with transparent background, 300 dpi, file size ≈ 1.2 MB  
+### 1. Pick the AI agent  
+I start with **Stable Diffusion 2.1** running on a local GPU. The model delivers fast generation (under 30 seconds per image) and lets me control the seed value for reproducibility.  
 
-## Step‑by‑Step Process  
+### 2. Define the visual concept  
+I write a short brief that includes:  
+- **Theme**: e.g., “minimalist mountain silhouette with a single line‑art sun”.  
+- **Style**: “flat vector, high contrast, 2‑tone palette”.  
+- **Output specs**: “1080 × 1080 px, transparent background, PNG”.  
 
-1. **Concept definition**  
-   I write a one‑sentence description of the AI agent personality (e.g., “autonomous problem‑solver with a futuristic UI”). This text becomes the prompt for the style‑transfer model.
+### 3. Craft the prompt  
+My prompt template looks like this:  
 
-2. **Asset collection**  
-   - Gather 500 vector illustrations of tech motifs (circuits, code snippets, abstract shapes).  
-   - Store them in a `/assets` directory, each named with a numeric prefix (e.g., `001_circuit.svg`).  
+```
+minimalist mountain silhouette, single line sun, flat vector style, high contrast, two‑tone palette, 1080x1080px, transparent background, PNG
+```  
 
-3. **Dataset preparation**  
-   - Convert SVGs to 512 × 512 PNGs using Inkscape’s command‑line tool (`inkscape --export-png`).  
-   - Apply random rotations (±15°) and slight color jitter (±10%) to augment the set.  
-   - Split the dataset 80 % training / 20 % validation.  
+I add “--seed 12345” to lock the randomness, and “--steps 30” to ensure enough detail without over‑processing.  
 
-4. **Model training**  
-   ```python
-   model = torchvision.models.resnet50(pretrained=False)
-   model.fc = torch.nn.Linear(2048, 500)  # map to 500 asset classes
-   optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
-   criterion = torch.nn.CrossEntropyLoss()
-   for epoch in range(12):
-       train_loss = train_epoch(model, train_loader, optimizer, criterion)
-       val_acc = evaluate(model, val_loader, criterion)
-       print(f"Epoch {epoch+1}: loss={train_loss:.4f}, val_acc={val_acc:.2f}%")
-   ```
-   - **Training time:** ~6 hours on the RTX 4090.  
-   - **Final validation accuracy:** 92.3 %.  
+### 4. Generate variations  
+I run **five** variations in one batch. The average generation time is **2 minutes** for the whole set. I keep the seed the same for all five images, only changing the “--cfg” value to explore stylistic differences.  
 
-5. **Design generation**  
-   - Feed the AI agent description to a text‑to‑image diffusion model (Stable Diffusion 1.5).  
-   - Use the trained classifier to select the most relevant asset for each generated image.  
-   - Run a batch of 32 images; average inference time per image: 0.32 seconds.  
+### 5. Select and refine  
+From the five outputs I pick the one with the cleanest line work. Then I open the PNG in **Adobe Photoshop**:  
+- Adjust the hue/saturation to match my brand colors (usually a shift of ±10 % on the primary hue).  
+- Add the brand name using **Montserrat Bold**, sized to 15 % of the canvas width.  
+- Export the final file as a PNG with a transparent background.  
 
-6. **Post‑processing**  
-   - Apply a 2‑pixel outline filter (OpenCV) to ensure printable edges.  
-   - Export each design as a PNG with an alpha channel; verify dimensions (2000 × 2000 px) for scalability.  
+The refinement step takes about **15 minutes** per design.  
 
-7. **Quality review**  
-   I manually inspect a random 5 % sample for visual consistency and printable resolution. Any design that fails the outline check
+### 6. Upload to print‑on‑demand  
+I upload the PNG to the print‑on‑demand platform, set the tee size to “unisex medium”, and let the system handle the rest.  
+
+### Honest limitation  
+The AI sometimes struggles with **exact lettering** — the text can appear slightly distorted if the prompt does not explicitly request “clear, crisp text”. In those cases I must manually edit the text layer in Photoshop, which adds an extra step and can delay the final upload.  
+
+Overall, this workflow delivers a market‑ready tee design in under an hour from concept to final file, while keeping the process fully repeatable.
