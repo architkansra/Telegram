@@ -1,35 +1,46 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Without Losing My Mind
+# How I Use AI to Ship Features Faster (Without Trusting It Blindly)
 
-I spend most of my writing time in a text editor, not a chat window. When I need to build a new API endpoint, I do not ask an AI to generate the entire feature at once. I open the file, highlight the function signature, and ask for a docstring and three unit tests. Then I write the implementation myself, run the tests, and only then ask the AI to refactor the messy parts.
+I stopped treating AI as an oracle and started treating it as a very fast junior developer who never gets tired but also never gets the context right on the first try. That single shift took my average feature from roughly two days of focused work down to about a day and a half, with fewer late-night debugging sessions.
 
-That is the core rule I have stuck to for years: AI writes snippets, I write systems.
+Here is the workflow I have settled into after a lot of trial and error.
 
-## My daily workflow
+## The 3-step loop I run on every ticket
 
-I break every task into pieces small enough to fit in a single prompt. If I am adding a pagination component to a React table, I do not paste the whole table component and ask for pagination. I copy just the data-fetching hook and the column definitions, then ask: "Add cursor-based pagination to this hook. Return the new hook and a usage example."
+**1. Design in a chat window, not in code.** Before I touch the editor, I paste the ticket description and the relevant existing code into a chat model and ask for a plan, not code. I want: data model changes, API surface, edge cases, and what tests I would write. If the plan is wrong, I correct it in seconds instead of refactoring three files.
 
-Here is the sequence I follow:
+**2. Generate code in small, reviewable chunks.** I let the editor assistant autocomplete only one function or one test at a time. Long generations look impressive but hide subtle bugs. A 15-line function I can read in 20 seconds; a 200-line generated module is a trap.
 
-1. **Write a failing test first.** I write one test that describes the behavior I want. It fails because the code does not exist yet.
-2. **Ask for an implementation skeleton.** I paste the test and the surrounding file into my editor's AI chat. I ask for the minimum code to make the test pass.
-3. **Run the test suite.** If it passes, I move on. If it fails, I paste the error message back into the chat and ask for a fix.
-4. **Refactor only after it works.** Once the test is green, I ask: "Refactor this function for readability. Keep the same public interface and do not change behavior."
-5. **Review every line.** I read the AI-generated code as if a junior teammate wrote it. I do not merge anything I cannot explain.
+**3. Verify before I commit.** Every generated snippet gets three checks: it compiles, the tests I wrote actually fail before the change and pass after, and I read the diff line by line. The diff review is non-negotiable. It catches the confident mistakes.
 
-## Numbers I track
+## A concrete example: adding cursor pagination
 
-I measure productivity by cycle time, not lines of code. Before I integrated AI into my editor, a standard CRUD endpoint with validation, database writes, and tests took me about four hours. Now it takes roughly two and a half hours. The time savings come almost entirely from boilerplate: writing repository interfaces, mapping DTOs, and generating test fixtures.
+Last month I added cursor-based pagination to an existing list endpoint. The naive version would have taken me about three hours. With the loop above it took just under ninety minutes.
 
-On test writing specifically, I am about twice as fast. I used to spend forty minutes writing edge-case tests for a single utility function. Now I spend fifteen minutes reviewing AI-generated cases and writing the two or three it misses.
+The assistant suggested a generic `CursorPage<T>` wrapper and a `decodeCursor` helper. The wrapper was fine. The helper was subtly wrong: it assumed base64 input and our existing cursors were plain IDs. Because I reviewed the diff, I caught it, kept the wrapper, and rewrote five lines by hand. Total time saved: roughly two hours, with zero regressions.
 
-## One honest limitation
+## Where AI actually saves me time
 
-The code AI writes is usually syntactically correct but logically shallow. It handles the happy path well and often misses error states, race conditions, or unusual input shapes. Because it looks polished, I am tempted to trust it more than I should. I have merged AI-generated code that passed every test but failed under concurrent load because the AI did not consider transaction isolation. That trade-off is real: I write code faster, but I spend more time reviewing it to catch the subtle mistakes the AI does not see.
+- **Boilerplate and wiring.** DTOs, mappers, route registration, test setup. Things I have written a hundred times and could write in my sleep, but still take fifteen minutes each.
+- **Explaining unfamiliar code.** "What does this regex do, line by line?" is a legitimate use. I paste it and get a breakdown faster than reading docs.
+- **Refactoring with a target.** "Rename this concept across these files, keeping behavior identical." I verify with the test suite, but the mechanical rename is done in seconds.
+- **Drafting tests.** I let it generate the happy path and two edge cases, then I add the ones it missed. Coverage goes up; I still own the assertions.
 
-## What I will not do
+## The honest limitation
 
-I never paste API keys, database credentials, or customer data into an AI chat window, even if the tool promises privacy. I also do not let AI choose my architecture. It can suggest a folder structure or a design pattern, but I decide where boundaries live. The AI is a pair programmer who types fast and knows a lot of syntax; I am still the engineer responsible for the system.
+AI is confidently wrong about APIs, especially version-specific ones. It will invent a method on a library that does not exist, use a deprecated flag as if current, or assume a default that your version changed three releases ago. The cost is not the bad code itself; it is the ten minutes you spend trusting it before you realize the test failure is not your fault.
 
-If you want to adopt this, start with one file. Pick a function you have written before, ask the AI to write tests for it, and compare the results to what you would have written. Expand from there only when the review process feels faster than writing from scratch.
+My mitigation is boring: pin versions in the prompt, paste the actual signature from the docs, and never let it touch dependency files without a manual read. I also keep a running note of "things the assistant got wrong this month" so I stop falling for the same hallucination twice.
+
+## Rules I follow
+
+1. AI writes first drafts; I write the final version.
+2. No generated code merges without a human-reviewed diff.
+3. Tests are mine. I may accept suggested test cases, but I write and own the assertions.
+4. If I cannot explain a generated line, it does not ship.
+5. Speed is a metric, not a goal. A feature that ships in one day but breaks in production costs more than one that ships in two.
+
+## Closing
+
+The productivity gain is real, but it is not automatic. The developers who get the most out of these tools are the ones who stay skeptical: they use AI to compress the boring parts and spend the saved time on the parts that actually require judgment. If you try this loop for two weeks and track your own cycle time, you will know pretty quickly whether it fits your codebase. It fit mine.
