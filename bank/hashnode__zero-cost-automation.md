@@ -1,71 +1,64 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Use to Run Five Workflows for $0
+# Zero-Cost Automation: A Practitioner’s Playbook for Saving Hours Without Paying for Tools
 
-I run five automations that save me roughly six hours a week, and my monthly bill for all of them is zero. That is not a trick or a coupon code. It is a set of free tiers, open-source tools, and one self-hosted app stitched together with a rule: automate the repeats, keep the humans for decisions.
+Zero-cost automation is not magic, and it is not “set it and forget it.” It is the craft of taking boring, repeatable work and pushing it onto free tools you already have: email filters, spreadsheets, webhooks, forms, schedulers, and the free tiers of automation platforms. I have used this approach to tame lead capture, file naming, status reminders, content repurposing, and reporting without opening a purchase order. The trick is to think like a systems integrator, not like someone hunting for discounts.
 
-This is the exact stack, the five workflows, and the one trade-off that makes "free" less free than it sounds.
+This article is a practical field guide: what to automate first, which free building blocks are worth learning, how to wire them together, where the traps are, and how to measure whether the automation is actually worth the setup time.
 
-## The Principle I Build Around
+## The rule that keeps zero-cost automation honest
 
-Automation fails when it tries to replace judgment. So I only automate steps that are identical every time: moving data between tools, sending a templated message, checking a condition, copying a file. If a step requires taste, context, or a decision that could change the outcome, it stays manual. That single rule keeps my automations boring, reliable, and cheap.
+Before touching any tool, write one sentence:
 
-## The Stack (and What Each Piece Actually Does)
+> When X happens, do Y, unless Z, and record the result in W.
 
-- **Google Apps Script** — free, runs inside Google Sheets/Docs/Gmail. I use it for anything involving Google data. Limits: 6 minutes per execution, 90 minutes per day total. Enough for my use.
-- **Make (free tier)** — 1,000 operations per month. I use it as the glue between non-Google apps (Airtable, Stripe, Mailchimp). One "operation" = one module run, so a 4-step scenario costs 4 operations per trigger.
-- **GitHub Actions (free tier)** — 2,000 minutes per month. I use it for scheduled jobs and small scripts in Python or Node.
-- **n8n self-hosted** — open source. I run it on a free Oracle Cloud Always Free ARM instance. No operation limits, but I own the uptime.
-- **cron-job.org** — free cron triggers for public URLs. Used to wake up endpoints or fire lightweight webhooks.
+Example: “When a new lead submits the contact form, add a row to the tracking sheet, send a Slack notification, and tag the email as Leads; skip newsletter signups; log failures to the Errors tab.”
 
-## Workflow 1: Lead Capture to Sheet + Welcome Email
+If you cannot fill that sentence, you do not have an automation yet. You have a wish.
 
-Trigger: a form submission on my site (Tally, free tier).
-1. Tally webhook fires to a Make scenario.
-2. Make adds a row to Google Sheets with timestamp, name, email, source.
-3. Make checks the source field; if "newsletter", it adds the contact to my Mailchimp audience.
-4. Make sends a templated welcome email via Gmail.
+Zero-cost automation works best for work that is frequent, rule-based, reversible, and low-stakes. It works poorly for ambiguous judgment, sensitive approvals, or anything that must never fail silently. A good first target is something that happens at least a few times per week and takes five to fifteen minutes each time. If it saves ten minutes and happens ten times, that is nearly two hours back. If it fails occasionally and sends a duplicate, that is tolerable. If it pays invoices, it is not.
 
-Cost: ~4 operations per lead. At 1,000 free operations, that's ~250 leads a month before I touch a paid plan.
+## Start with a ruthless inventory
 
-## Workflow 2: Scheduled Content Checks
+For one week, keep a plain list of every repeated task you do. Do not automate from memory; memory flatters the interesting work and hides the glue work. Capture:
 
-Trigger: GitHub Actions cron, every morning at 06:00 UTC.
-1. A Python script pulls my published article URLs from a CSV.
-2. It checks HTTP status and flags anything returning non-200.
-3. Results push to a Slack webhook (free Slack workspace).
-4. If any URL is dead, the script opens a GitHub issue with the list.
+- What triggered the task: email, form, file drop, calendar event, chat message, payment alert, spreadsheet row.
+- What you did: copy, rename, paste, forward, tag, check off, remind, summarize, reformat.
+- Where the data came from and where it went.
+- What “done” looked like.
+- What could go wrong.
 
-Cost: ~2 minutes of Actions time per run. Negligible against 2,000 free minutes.
+Then score each candidate from 1 to 5 on frequency, annoyance, and rule clarity. Automate the high-annoyance, high-frequency, high-clarity items first. Leave low-frequency emotional decisions alone.
 
-## Workflow 3: Invoice Reminder Sequence
+A simple payback formula helps:
 
-Trigger: Google Apps Script, time-driven, daily at 09:00.
-1. Script reads a "Invoices" sheet with columns: client, amount, due date, status.
-2. For rows where due date is 3 days away and status is "sent", it emails the client a reminder.
-3. For rows 7 days overdue, it emails me a escalation note.
-4. It updates the status column to "reminded" to prevent duplicate sends.
+`setup_minutes < (minutes_saved_per_run × runs_per_month × months_you_expect_to_keep_it)`
 
-This one paid for itself in recovered invoices within the first month. The script is 40 lines of JavaScript.
+If setup takes 90 minutes, saves 6 minutes per run, and runs 40 times before you would naturally revisit it, that is 240 minutes saved. Good trade. If it saves 30 seconds and runs twice, even a free tool is not free; your attention is the budget.
 
-## Workflow 4: Social Cross-Post with Manual Approval
+## The free building blocks worth learning
 
-Trigger: new row in an Airtable "Publish queue" table.
-1. Make detects the new row.
-2. Make formats the post for X and LinkedIn and posts to a private Slack channel as a draft with buttons.
-3. I click "Approve" or "Edit" in Slack.
-4. On approve, Make publishes to both platforms.
+You do not need dozens of services. Learn a small kit deeply.
 
-The approval step is the human checkpoint. I tried full auto-posting once and published a typo to 2,000 followers. Never again.
+### Email filters and rules
+Gmail, Outlook, and most business mail systems can label, forward, archive, star, or trigger templates based on sender, subject, keywords, or headers. This is the most underrated zero-cost automation layer because email is already the nervous system of many small operations.
 
-## Workflow 5: Weekly Backup and Export
+Useful patterns:
 
-Trigger: GitHub Actions, Sunday 02:00 UTC.
-1. Script exports my Airtable base to JSON via the Airtable API.
-2. Script exports my Google Sheet (invoices, leads) to CSV.
-3. Both are committed to a private GitHub repo with a dated commit message.
-4. A final step pings me on Slack: "Backup done, N files."
+- Auto-label invoices, receipts, leads, or support requests.
+- Forward form notifications to a processing inbox.
+- Apply “Needs reply” labels and filter them into a review queue.
+- Create canned responses for repeated questions.
 
-Total: one commit per week, ~3 minutes of Actions time.
+### Google Apps Script
+Apps Script is excellent for sheet-centric workflows: read a row, call an API, write a value, send an email, create a calendar event, or run on a time-driven trigger. It is JavaScript-like, cheap to prototype, and close to the data many teams already keep in Sheets and Docs.
 
-## The Honest Trade-Off:
+Good uses:
+
+- Add a timestamp when a status column changes.
+- Send a digest of rows marked “Ready”.
+- Normalize phone numbers or URLs.
+- Pull a JSON endpoint into a sheet on a schedule.
+
+### Zapier, Make, IFTTT, and n8n free tiers
+Hosted automation
