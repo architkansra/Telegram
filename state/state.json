@@ -98,12 +98,11 @@
   "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Stale Feature Flags: Seven Tills Took 10% Off. One Took It Personally [discuss]",
+    "topic": "A.I. Coaxes Us to Turn Off Our Brains. We May Not Be Able to Turn Them Back On. - The New York Times",
     "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -218,7 +217,8 @@
     "how-i-set-up-a-bluesky-starter-pack-that-auto-delivers-my-no": 1798847264.6124072,
     "zero-cost-automation-playbooks": 1798847468.211678,
     "ai-at-work-perceived-productivity-gains-and-expectations-in-": 1798850575.8975923,
-    "stale-feature-flags-seven-tills-took-10-off-one-took-it-pers": 1798854593.833239
+    "stale-feature-flags-seven-tills-took-10-off-one-took-it-pers": 1798854593.833239,
+    "a-i-coaxes-us-to-turn-off-our-brains-we-may-not-be-able-to-t": 1798855142.0316837
   },
   "warmup": {
     "last_run": "2027-01-02 01:53",
