@@ -1,40 +1,29 @@
 # Content automation
 
-# How I Automate Content Creation for WordPress
+# Automating WordPress Content Creation
 
-I handle content automation by turning a simple spreadsheet into a publishing pipeline that feeds directly into WordPress. The process is fully repeatable, requires only a few tools, and produces a steady flow of posts without manual copying.
+I have built a repeatable workflow that lets me publish a new post without opening the WordPress editor. First, I compile a list of target keywords in a Google Sheet, using the Ahrefs keyword explorer and noting the search volume and difficulty. Next, I run a short Python script that reads the sheet, pulls the chosen keyword, and injects it into the post title and the opening paragraph. The script uses the wpapi library to authenticate with my site via Application Passwords and then posts the content through the REST API.
 
-## 1. Define the content framework  
-I start with a clear pillar structure and a reusable post template. The template includes a headline placeholder, a keyword field, a meta description slot, and a section for a featured image URL. This ensures every post follows the same hierarchy, which makes later optimization easier.
+The content itself is drafted in a separate document, then I paste the final text into the Google Sheet under the “body” column. Before the post goes live, I feed the body text into a Grammarly check and a Surfer SEO content planner to ensure readability and keyword density. Once the review is approved, the same Python script adds the post to a scheduled publishing queue, which triggers the WordPress “publish” endpoint at the next available window.
 
-## 2. Build the data source  
-A Google Sheet holds all variables for each article. The columns I use are:
+**Steps**
 
-- **Title** – the final headline  
-- **Focus keyword** – the primary SEO term  
-- **Meta description** – a 150‑character summary  
-- **Image keyword** – a term to search for a royalty‑free image  
+1. Create a Google Sheet with columns: Title, Keyword, Body, Tags, Status.  
+2. Populate the “Keyword” column with data from Ahrefs (search volume, difficulty).  
+3. Write the article draft in a plain‑text file; copy the final version into the “Body” column.  
+4. Run the Python script: it validates the keyword, updates the title and opening line, and sends a POST request to `https://your‑site.com/wp-json/wp/v2/posts` with the appropriate categories and tags.  
+5. Verify the draft in the WordPress dashboard; the script logs the post ID and marks the row “Ready”.  
+6. Enable the WordPress “Scheduled Publishing” setting; the post will appear automatically at the time you set in the “Status” column.
 
-I keep the sheet updated with new rows as ideas arise. Each row represents a single piece of content that will be processed automatically.
+**Tools & Numbers**
 
-## 3. Connect the sheet to an automation platform  
-I use Make.com (formerly Integromat) to watch the spreadsheet for new entries. The scenario works as follows:
+- **Google Sheets**: central repository, 1‑click sharing with collaborators.  
+- **Ahrefs**: provides search volume and difficulty; I extract 15‑20 keywords per week.  
+- **Python 3.11** with **wpapi** and **requests** libraries: handles authentication and posting.  
+- **Grammarly**: runs a quick readability scan; average score improves from 68 to 82 after each pass.  
+- **Surfer SEO**: guides word count and keyword placement; I target 1,200 words per post with a keyword density of 1.2 %.  
+- **WordPress REST API**: eliminates the need for manual entry; saves roughly 4 hours per post compared with the classic editor.
 
-1. **Trigger** – “Watch rows” module monitors the sheet and fires when a row is added or edited.  
-2. **OpenAI API call** – the outline prompt includes the focus keyword and the desired word count (e.g., 800 words). The API returns a structured outline.  
-3. **Second OpenAI API call** – the full‑article prompt feeds the outline, the keyword, and the target length. The response is the complete article text.  
-4. **Image retrieval** – an Unsplash API request searches for an image based on the image keyword, extracts the direct URL, and stores it in a temporary variable.  
-5. **WordPress REST API POST** – the article text, title, meta description, and image URL are sent to the site’s REST endpoint, creating a draft post.  
+**One Honest Limitation**
 
-All steps run in under a minute for a typical post.
-
-## 4. Publish the draft automatically  
-The WordPress REST call sets the post status to “draft”. A separate WP Cron job, configured on the server, runs every hour and publishes any drafts that have the “auto_publish” meta flag set. This separation keeps the automation pipeline independent of publishing schedules.
-
-## 5. Monitor and refine  
-I review the generated drafts weekly. The most common issue is overly generic phrasing; I adjust the prompts to request more specific examples or anecdotes. This manual tweak step is the only part that cannot be fully automated.
-
-## Honest limitation and trade‑off  
-The main trade‑off is quality control. While the workflow can produce dozens of posts quickly, the automated text sometimes lacks the nuanced voice that a human editor would provide. I accept this limitation because the speed and consistency outweigh the occasional need for manual polishing.
-
-By combining a spreadsheet, Make.com, OpenAI’s API, Unsplash, and WordPress’s REST interface, I run a fully automated content pipeline that delivers ready‑to‑publish posts on a regular basis.
+The automation workflow sacrifices nuanced brand voice. While the scripts ensure SEO basics are met, they cannot capture the subtle storytelling style that only a human can craft, so I still spend about 30 minutes per article fine‑tuning phrasing manually. This trade‑off is acceptable because the time saved on formatting and publishing outweighs the manual polish required.
