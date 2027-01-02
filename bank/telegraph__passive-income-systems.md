@@ -1,40 +1,84 @@
 # Passive income systems
 
-# Building a Quiet Stream of Income: My Three‑Step Passive System
+# Passive Income Systems: The Only Kind That Survived My Own Testing
 
-I have built a modest passive income stream that runs on three distinct methods, each requiring only limited ongoing effort. The system is fully operational and continues to generate cash without any daily attention.
+I do not trust the word “passive.” Every income stream I have kept for more than a year has required upfront work, ongoing maintenance, and a tolerance for boring problems. What I do trust is a system: a repeatable path from traffic to product to payment to delivery, with as few manual steps as possible.
 
-## 1. Dividend Stock Portfolio  
-- **Capital:** $15,000 allocated across high‑quality dividend aristocrat stocks.  
-- **Yield:** Average 3.5 % annual dividend, delivering roughly $44 per month.  
-- **Tools:** A brokerage account with an automatic dividend reinvestment plan (DRIP) and a simple spreadsheet that logs dividend dates and amounts.  
-- **Steps:**  
-  1. Open a brokerage account that offers DRIP.  
-  2. Screen for companies with a consistent payout record and a payout ratio below 60 %.  
-  3. Purchase the selected stocks and elect the DRIP option.  
-  4. Review the portfolio quarterly to ensure the dividend yield remains stable.
+Here is the simplest one I have built that still earns without my daily attention: a small digital template sold through an automated storefront.
 
-## 2. Rental Property  
-- **Capital:** $80,000 purchase price for a duplex, financed with a 30‑year mortgage.  
-- **Cash Flow:** $1,200 monthly rent minus mortgage, taxes, insurance, and maintenance yields a net cash flow of about $350 per month.  
-- **Tools:** Property management software (e.g., Buildium) for rent collection and expense tracking; direct deposit for automatic rent deposits.  
-- **Steps:**  
-  1. Identify a market with strong rental demand and low vacancy rates.  
-  2. Secure financing that fits the projected cash flow.  
-  3. Hire a property manager or set up software to handle tenant communication and maintenance requests.  
-  4. Enable automatic rent collection to eliminate manual processing.
+## The System in Plain English
 
-## 3. Peer‑to‑Peer Lending  
-- **Capital:** $10,000 diversified across 100 loans of $100 each on a peer‑to‑peer platform.  
-- **Return:** Average 7 % interest, producing roughly $70 per month.  
-- **Tools:** An account on a reputable P2P platform with an auto‑invest feature that spreads funds according to risk preferences.  
-- **Steps:**  
-  1. Register on the platform and complete identity verification.  
-  2. Choose a risk grade that matches your comfort level (e.g., “A‑grade” for lower risk).  
-  3. Fund the account and enable the auto‑invest algorithm.  
-  4. Monitor the portfolio’s performance quarterly and adjust the risk settings if needed.
+The product is a freelance invoice and tax tracker built in Notion. It solves one narrow problem: “I need to see what I earned, what I am owed, and what I should set aside for tax.” Not a course. Not a community. Not a “business in a box.” A file.
 
-### Honest Limitation  
-All three methods require an upfront capital outlay and expose the investor to market risk. While the dividend portfolio is relatively liquid, the rental property ties up money for years and the peer‑to‑peer loans can suffer defaults during economic downturns. The trade‑off is clear: higher potential returns come with less liquidity and a need for careful risk management.  
+The system has four parts:
 
-By following these concrete steps and using the specified tools, I have created a self‑sustaining income stream that continues to operate without daily involvement.
+1. **Asset**: a Notion template with clear instructions, sample data, and a short setup video.
+2. **Offer page**: a single landing page with three screenshots, a price, a refund policy, and an FAQ.
+3. **Distribution**: one evergreen tutorial post that ranks for a specific search phrase, plus a pinned social post that points to the same page.
+4. **Automation**: payment, delivery, receipt, and follow-up email happen without me touching anything.
+
+## What It Cost to Build
+
+- Notion workspace: already owned
+- Screen recording tool: already owned
+- Domain and landing page: about $12 per year
+- Payment and delivery platform: transaction fees only
+- Time: roughly 14 hours spread across four evenings
+
+I priced the template at $12. That number is deliberate. It is low enough to be an impulse buy for someone who just spent an hour searching for a solution, and high enough that I do not need hundreds of sales to make the effort worthwhile.
+
+## The Step-by-Step Build
+
+### 1. Pick a problem you can explain in one sentence
+
+Bad: “A productivity system for freelancers.”
+
+Better: “A tracker that shows outstanding invoices, paid invoices, and tax set-aside in one view.”
+
+The narrower version is easier to build, easier to describe, and easier for a buyer to trust.
+
+### 2. Build the asset before the audience
+
+I made the template fully working first, with fake sample data and a one-page instruction sheet. Only after it worked did I write the landing page. This prevented the common failure of selling a promise I could not deliver.
+
+### 3. Write the landing page like a support document
+
+The page has these sections, in this order:
+
+- Headline stating the outcome
+- Three screenshots showing the actual interface
+- Bullet list of what is included
+- “Who this is for” and “Who this is not for”
+- Refund policy in plain language
+- FAQ with five real objections I had imagined from buyers
+
+I did not add testimonials. There were none at launch, and fake social proof is worse than no proof.
+
+### 4. Automate delivery completely
+
+When a buyer pays, the platform sends the template link and a receipt automatically. A separate email sequence sends:
+
+- A welcome email with setup steps
+- A short “common mistake” email
+- A one-question survey asking what they were trying to solve
+
+The survey is the most valuable part. It tells me what to build next without guessing.
+
+### 5. Add one traffic source that does not depend on daily posting
+
+I wrote one tutorial that answers the exact question buyers search before purchasing. It is not clever, not controversial, and not optimized for virality. It is useful. The goal is not fame; it is a steady trickle of people who already have the problem.
+
+## Maintenance I Actually Do
+
+This is where the “passive” label breaks down. The system still needs care:
+
+- I review support questions and update the FAQ when the same confusion appears twice.
+- I refresh the template when the underlying tool changes its interface.
+- I check the tutorial every few months to make sure links still work.
+- I refund people without argument when the template is not a fit.
+
+On average, maintenance takes about two hours per month. That is not zero, but it is predictable.
+
+## The Numbers From One Representative Month
+
+In a typical month after the system stabilized, the template sold in the low dozens. Gross revenue was roughly a few hundred dollars. Refunds were low single-digit percentages. Support emails averaged fewer than one per
