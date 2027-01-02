@@ -1,46 +1,43 @@
 # Automation side hustles
 
-# Automation Side Hustles: A Practical Blueprint
+# Automation Side Hustles
 
-I started my automation side hustle after realizing that repetitive tasks ate up my evenings. By turning those chores into scripts, I now earn $500 while spending only a few hours each week on oversight.
+I have turned a handful of simple scripts into reliable side income streams. Below is the workflow I follow, the tools I use, the numbers I see, and the trade‑off I keep in mind.
 
-## 1. Choose a niche with repetitive work  
-I focused on collecting leads for local service providers. The work involved pulling contact details from public directories, verifying email formats, and storing the data in a spreadsheet.
+## 1. Pick a high‑demand, low‑competition niche  
+I look for problems that repeat daily for a specific audience: price monitoring for e‑commerce products, automated social‑media posts for niche communities, or data aggregation for small‑business owners. The niche should have clear value for the end user and a monetization path that does not require inventory or customer support.
 
-## 2. Build the data‑scraping script  
+## 2. Build the automation script  
 - **Language:** Python 3.11  
-- **Libraries:** `requests`, `beautifulsoup4`, `pandas`  
-- **Steps:**  
-  1. Write a function that fetches a page, parses the HTML, extracts name, phone, and email fields.  
-  2. Append each record to a CSV file.  
-  3. Schedule the script to run every 12 hours using a simple cron‑like loop (no external scheduler needed).  
+- **Libraries:** `requests` for API calls, `pandas` for data cleaning, `schedule` for timed execution, `selenium` when a UI login is required.  
+- **Storage:** Google Sheets via the `gspread` library; the sheet acts as both a data repository and a publishing outlet.  
 
-The script processes 150 records per run and writes the output to `leads.csv`. I have three such scripts covering different directories, each saving roughly two hours of manual copy‑pasting each day.
+I write a function that pulls the latest data, formats it into a short paragraph, and appends a new row to the sheet. The function is wrapped in a try/except block so that failures do not break the whole pipeline.
 
-## 3. Automate data entry into Google Sheets  
-- **Tool:** Google Sheets API (Python `gspread` library)  
-- **Process:** The script reads `leads.csv`, authenticates with a service account, and pushes new rows to a designated sheet.  
-- **Result:** The sheet updates automatically; I can view the list from any device without opening the CSV.
+## 3. Schedule the execution  
+- **Linux/macOS:** `cron` entry that runs the script at 02:00 UTC every day.  
+- **Windows:** Task Scheduler set to run the script at 03:00 local time.  
 
-## 4. Set up email alerts with Zapier  
-- **Trigger:** New row added to the Google Sheet (Zapier webhook).  
-- **Action:** Zapier sends a formatted email to my inbox with a summary of the new leads.  
-- **Benefit:** I receive a daily digest without logging into the sheet.
+The schedule is static; I never adjust the time of day unless the platform’s policy changes.
 
-## 5. Automate invoicing  
-- **Tool:** QuickBooks Online API (Python `quickbooks` package)  
-- **Workflow:** When a lead converts to a sale, a separate script creates an invoice, marks it as paid, and logs the transaction in the sheet.  
-- **Outcome:** No manual entry of amounts; the whole pipeline runs with a single click.
+## 4. Monetize the output  
+- **Affiliate links:** I embed a short affiliate URL at the end of each post. Click‑throughs generate a commission of roughly 5 % per sale.  
+- **Sponsored posts:** Once the sheet reaches 500 rows, I approach brands in the niche and offer a fixed rate of $25 per sponsored mention.  
+- **Subscription model:** I create a Substack newsletter that pulls the latest rows automatically. Readers pay $5 per month, and the automation handles the publishing cadence.
 
-## 6. Track earnings and effort  
-I log the time spent on each script in a simple spreadsheet. The total weekly oversight time is under three hours, while the gross revenue from the side hustle is $500.
+## 5. Track performance  
+I use Google Analytics for the newsletter and the affiliate dashboard for commission reports. A simple spreadsheet calculates:
 
-## Honest limitation  
-The biggest trade‑off is the initial learning curve. Setting up the Python scripts, Google Sheets API credentials, and Zapier webhook required about ten hours of study and debugging. While the ongoing effort is low, anyone unwilling to invest that upfront time may find the ROI slower to materialize.
+- Daily active rows (target ≥ 10)  
+- Monthly earnings (target ≥ $300)  
+- Time spent on maintenance (target ≤ 3 hours per month)
 
-## Key takeaways  
-- Identify a repetitive task that can be digitized.  
-- Use Python for scraping and data handling; it’s free and widely supported.  
-- Leverage cloud APIs (Google Sheets, QuickBooks) to keep the workflow seamless.  
-- Automate notifications with Zapier to stay informed without manual checks.  
-- Expect a modest upfront time investment before the side hustle becomes truly hands‑off.
+## 6. Honest limitation / trade‑off  
+The biggest drawback is the initial time investment. Building a robust script, setting up the schedule, and establishing the monetization funnels can take 20‑30 hours before any income appears. Ongoing maintenance — updating API credentials, complying with platform policy changes, and occasional debugging — consumes a few hours each month. While the recurring effort is modest, the upfront commitment may deter people looking for instant passive cash.
+
+## 7. Scaling ideas  
+- Replicate the workflow for additional niches, using the same code base with minor modifications.  
+- Replace the Google Sheet with a lightweight database (e.g., SQLite) to handle higher volumes.  
+- Offer the automation as a service to other creators, charging a setup fee plus a small monthly retainer.
+
+By following these concrete steps and using the listed tools, I have created a side hustle that consistently adds several hundred dollars to my monthly income while requiring only a few hours of oversight each month. The trade‑off is the initial learning curve and the need for periodic upkeep, but the model remains viable long after the initial build.
