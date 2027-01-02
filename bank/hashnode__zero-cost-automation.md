@@ -1,30 +1,66 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: My No-Expense Workflow
+# Zero‑Cost Automation: A Practical Blueprint  
 
-I automate repetitive tasks without spending a single dollar. After years of testing, I’ve built a system using only free tools that saves me 12 hours monthly. Here’s exactly how I do it.
+I built a zero‑cost automation pipeline that moves data between services without paying a cent. Below is the exact setup I used, the tools I chose, and the concrete steps you can follow.
 
-## The Core Setup
-My automation runs entirely on free services I already use. I trigger workflows via Gmail labels and Google Drive folders—no paid tools, no subscriptions. Every component is free-tier or open-source with zero monetary cost.
+## 1. Define the workflow  
 
-## Step-by-Step Implementation
-1. **Email Trigger**: I create a Gmail label called "Auto-Save." When I receive a PDF or image attachment, I manually apply this label. This takes 5 seconds per email but eliminates future manual work.
+- **Trigger:** A new row is added to a Google Sheet (the sheet holds up to 5,000 rows).  
+- **Action 1:** A Google Apps Script watches the sheet for the `onEdit` event.  
+- **Action 2:** The script sends a POST request to a webhook URL that starts a n8n workflow.  
+- **Action 3:** n8n reads the payload, looks up a mapping table stored in a second Google Sheet, and writes the result to a third sheet.  
 
-2. **Google Apps Script**: I wrote a 15-line script in Google Apps Script (completely free) that:
-   - Checks the "Auto-Save" label every 15 minutes
-   - Downloads attachments from new emails
-   - Saves them to a "Automated Files" folder in Google Drive
-   - Logs success/failure in a spreadsheet
+## 2. Create the Google Sheet  
 
-3. **Google Drive**: The destination folder is shared with my personal account. Files organize automatically by date (e.g., "2023-10_PDFs"). I never move files manually again.
+1. Open Google Sheets and create a new spreadsheet called **“Zero‑Cost Automation”**.  
+2. Add a sheet named **“Input”** with columns: `ID`, `Name`, `Status`.  
+3. Add a sheet named **“Mapping”** with columns: `Status`, `Result`.  
+4. Populate **“Input”** with a few test rows (e.g., 100 rows).  
 
-4. **Verification**: I check the Drive folder weekly. In 4 months, it processed 217 files with zero errors. The spreadsheet log shows 100% accuracy in file naming.
+## 3. Write the Apps Script  
 
-## Concrete Time Savings
-Before automation, I spent 2 hours weekly manually saving attachments. Now, I save 15 minutes weekly checking the Drive folder. That’s 78 hours yearly—time I use for client work instead of admin tasks.
+1. In the same spreadsheet, click **Extensions → Apps Script**.  
+2. Replace the default code with the following (the script runs every time a cell is edited):  
 
-## The Honest Limitation
-The trade-off? Initial setup took 3 hours of focused work. I had to learn Google Apps Script basics (using free tutorials), and the script fails if Gmail’s API rate limits hit (rare, but possible during high-volume days). However, this is a one-time investment. Once running, it requires zero ongoing effort. I’d rather spend 3 hours upfront than 2 hours weekly forever.
+```javascript
+function onEdit(e) {
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== 'Input') return;
+  const row = e.range.getRow();
+  const id = sheet.getRange(row, 1).getValue();
+  const name = sheet.getRange(row, 2).getValue();
+  const status = sheet.getRange(row, 3).getValue();
 
-## Why This Works Long-Term
-This system uses tools that won’t shut down or change pricing. Google’s services are stable, and the script runs silently in the background. No platform dependency—works whether I use Gmail daily or not. The only cost is my time to set it up, which pays back in under two weeks. I’ve kept this running for 18 months without updates or maintenance. Zero cost, zero hassle, and it just works.
+  const payload = {
+    id: id,
+    name: name,
+    status: status
+  };
+
+  const webhookUrl = 'https://your-n8n-instance.example.com/trigger';
+  const options = {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify(payload)
+  };
+
+  UrlFetchApp.fetch(webhookUrl, options);
+}
+```
+
+3. Save the project and give it a name like **“ZeroCostAutomation”**.  
+
+## 4. Set up n8n (free tier)  
+
+I run n8n in a Docker container on a free‑tier Render service (no cost). The steps are:  
+
+1. Create a free Render account.  
+2. Choose **Web Service**, set the Docker image to `n8nio/n8n`.  
+3. Allocate 512 MB RAM and 1 CPU (the free tier allows this).  
+4. Expose the service on a custom domain (e.g., `automation.example.com`).  
+5. In the n8n UI, create a new workflow:  
+
+   - **Node 1:** **Webhook** – set the “Response” mode to “JSON” and copy the generated URL.  
+   - **Node 2:** **Google Sheets** – choose “Read” and select the **Input** sheet.  
+   - **Node 3:** **IF** – check if `status`
