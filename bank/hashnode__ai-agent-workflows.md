@@ -1,71 +1,88 @@
 # AI agent workflows
 
-# I Built 14 AI Agent Workflows So You Don't Have To: Patterns That Actually Survive Production
+# How I Build AI Agent Workflows That Actually Ship
 
-I run a small consulting practice where I build AI agent workflows for clients who have already burned money on demos that looked great in a Loom video and fell apart on real inputs. This is the field guide I wish someone had handed me before I lost three weeks debugging an agent that kept re-querying the same API endpoint in a loop.
+I have shipped eleven agent workflows into production over the last two years. Seven of them were quietly retired within a month. The failures were almost never about model quality. They were about workflow shape: agents that could plan but not act, agents that acted without checking, and agents that looped until the bill arrived.
 
-## What "Agent" Means When You Stop Marketing
+This is the architecture I settled on after burning through those seven. It is not clever. It is deliberately boring, and that is why it holds up.
 
-Strip away the launch tweets. An agent workflow is a program where an LLM makes a decision about what to do next, performs an action through a tool, observes the result, and decides again. That loop — plan, act, observe, reflect — is the whole thing. Everything else is plumbing.
+## The Three Roles I Always Separate
 
-The moment you accept that definition, two consequences follow. First, determinism is gone; you are now running a probabilistic state machine. Second, the failure modes shift from "syntax error" to "quietly wrong for four hours before anyone notices."
+Every workflow I build has three distinct roles, implemented as separate prompts with separate tool sets:
 
-I design every workflow around those two facts.
+1. **Planner** — reads the user request and the available tools, then emits a numbered plan as JSON. It is not allowed to call any tool. Its only output is a plan.
+2. **Executor** — receives one step from the plan at a time, calls the tools needed for that step, and returns a structured result. It cannot rewrite the plan.
+3. **Critic** — reviews the accumulated results against the original request. It either marks the task complete or returns a revised plan to the Planner.
 
-## The Four Patterns I Actually Ship
+The reason this matters: a single agent doing all three tends to skip verification. Splitting them forces an explicit checkpoint between "deciding what to do" and "doing it." In my own testing, this alone cut failed runs by more than half.
 
-After 14 workflows across six clients, I have settled on four patterns. Each one solves a specific shape of problem.
+## Tool Design: Fewer, Broader, Stricter
 
-### 1. The ReAct loop for bounded tasks
+I used to give agents twenty narrow tools. That produced constant tool-selection errors. I now give four to six tools, each with a clear verb-noun name and a strict JSON schema.
 
-A single agent with three to six tools, a hard cap on iterations, and an explicit stop condition. I set `max_iterations=8` by default and require the model to return a structured `{"done": bool, "reason": str}` object every cycle. If it hits eight cycles without `done=true`, the workflow aborts and routes to a human queue.
+Example tool set for a support triage workflow:
 
-This pattern handles about 60% of what clients ask for: "read these 12 PDFs and extract a compliance table," "classify these 400 support tickets into our taxonomy," "find the three most relevant internal docs for this question."
+- `fetch_ticket(ticket_id)` — returns subject, body, customer tier, prior threads
+- `classify_issue(ticket, categories)` — returns category and severity
+- `draft_reply(ticket, policy_snippet)` — returns a draft, never sends
+- `escalate(ticket_id, team, reason)` — creates an escalation record
 
-### 2. Planner-executor split for long tasks
+Two rules I never break:
 
-One expensive model writes a plan as a JSON array of steps. A cheaper model executes each step with its own tools. The planner runs once; the executor runs N times. On a 12-step research task, this cut my token bill from roughly $4.20 to $0.90 per run while keeping output quality within 5% on my eval set.
+- **Every tool returns a small, fixed schema.** No free-text blobs. If I need prose, I put it in a named field like `summary`, capped at 300 characters.
+- **No tool has side effects the agent cannot undo.** Sending email, charging cards, deleting records — these require a human approval gate.
 
-The trick is making the plan steps atomic and independently verifiable. "Research competitor pricing" is a bad step. "Fetch pricing page for vendor X and extract the enterprise tier monthly rate" is a good step.
+## The Human Approval Gate
 
-### 3. Map-reduce over documents
+I insert a gate between the Executor and any irreversible action. The agent produces a "proposed action" object with three fields: `action`, `target`, `reasoning`. That object is shown to a human. The human clicks approve or reject, or edits the target.
 
-For anything over 30 pages, I chunk, summarize each chunk in parallel with cheap calls, then reduce with one strong call. Chunk size matters more than people think. I use 1,800-token chunks with 200-token overlap. Below 1,200 tokens I lose too much context; above 2,500 tokens the per-chunk summaries start dropping specifics.
+For high-volume workflows, I do not approve every item. I approve the first twenty, sample ten percent thereafter, and route edge cases (low confidence, high value, sensitive category) to a manual queue. This keeps throughput high without surrendering control.
 
-### 4. Human-in-the-loop checkpoints
+## Memory: Two Stores, Not One
 
-Not a pattern so much as a discipline. Any action with external side effects — sending an email, writing to a database, posting to a CMS — passes through a checkpoint where a human approves a rendered preview. I build the preview as a plain text diff, not a chat message, because reviewers scan diffs faster than prose.
+I keep two separate stores:
 
-## The Tool Layer That Survived
+- **Working memory** — the plan, step results, and current state. Stored in Redis with a 30-minute TTL. Discarded after the run completes.
+- **Long-term memory** — customer facts, prior decisions, policy versions. Stored in a vector database with metadata filters. Queried only when the Planner explicitly requests context.
 
-I have standardized on a boring stack because boring stacks page me less at 2 a.m.
+Mixing these was a mistake I made early. The agent would pull stale context into a live task and produce answers that referenced last week's ticket. Separating them by retrieval path, not just by table, fixed that.
 
-- **Orchestration:** LangGraph for stateful loops, plain Python for linear pipelines. I stopped using AutoGen after two projects; the abstraction cost exceeded the benefit.
-- **Models:** Claude Sonnet for planning and synthesis, Claude Haiku for execution and classification, GPT-4o-mini as a fallback when a client is already on Azure. I pin model versions by string rather than using "latest" aliases. A `latest` alias silently changed behavior once and cost me a day.
-- **Tools:** Function calling with strict JSON schemas. Every tool returns `{"ok": bool, "data": ..., "error": str}`. No exceptions thrown across the boundary.
-- **Memory:** Postgres with pgvector for retrieval, Redis for short-term state. I tried three vector databases; Postgres won on operability.
-- **Observability:** LangSmith traces plus a custom logger that records every tool call, its arguments, and its result. When something breaks, I need the exact tool call, not a summary.
+## Observability: Log the Plan, Not Just the Output
 
-## The Eval Harness I Refuse to Skip
+I log four things per run:
 
-Every workflow ships with an eval set of 40 to 120 cases before it touches production traffic. I build them by hand from real inputs, never from synthetic data. Synthetic evals measure whether the model can pass your imagination of the problem, which is not the problem.
+1. The original request
+2. Every plan version the Planner emitted
+3. Every tool call with inputs and outputs
+4. The Critic's verdict and reasoning
 
-Each case has an input, an expected output in structured form, and a grading function. For extraction tasks I use exact-match on normalized fields. For classification I use F1 per class. For open-ended synthesis I use an LLM judge with a rubric, calibrated against 20 human-graded examples until the judge agrees with me 90% of the time.
+I store these as structured rows, not as prose. When a run fails, I can replay it step by step against the same inputs. This has saved more debugging time than any other practice. I use Langfuse for tracing, but any tool that captures spans with metadata works.
 
-I run the full eval set on every model change, every prompt change, and every tool schema change. A run takes roughly four minutes and costs about $3. I consider that the cheapest insurance I have ever bought.
+## Cost Control: Hard Caps Per Run
+
+Agents loop. I set three hard caps:
+
+- **Step cap:** 8 tool calls per run. If exceeded, the run stops and is marked `needs_human`.
+- **Token cap:** 25,000 tokens per run across all three roles.
+- **Cost cap:** $0.50 per run. When any cap trips, the workflow halts and the partial result is saved with a `halted` status.
+
+These caps feel aggressive. They are. Without them, a single confusing ticket can consume $15 in retries. With them, the worst case is bounded and predictable.
+
+## A Concrete Example: Support Triage
+
+Here is the flow for one real workflow, handling incoming support tickets:
+
+1. Trigger: new ticket arrives via webhook.
+2. Planner reads the ticket and emits a plan: classify, fetch customer tier, fetch similar resolved tickets, draft reply.
+3. Executor runs `classify_issue`. If severity is `critical`, the plan is discarded and the ticket is escalated immediately.
+4. Executor fetches customer tier and similar tickets in parallel.
+5. Executor calls `draft_reply` with the policy snippet matching the category.
+6. Critic reviews the draft. If it references a feature the customer does not have, it returns a revised plan with a correction step.
+7. If approved by the Critic, the draft enters the human approval queue.
+8. On approval, a human sends the reply.
+
+Average runtime: 9 seconds. Average cost: $0.11 per ticket. Escalation rate: 14 percent.
 
 ## The Honest Limitation
 
-Here is the trade-off I will not dress up. Agent workflows are hard to make deterministic, and your clients will ask you to make them deterministic. You cannot promise that. What you can promise is a bounded error rate measured on a held-out eval set, plus a checkpoint for anything destructive. I have walked away from two contracts where the buyer wanted 100% accuracy on open-ended extraction. That bar does not exist, and pretending otherwise is how consultants get fired.
-
-## A Checklist Before You Ship
-
-1. Hard cap on iterations, enforced in code not in the prompt.
-2. Every tool returns a structured result; the model never parses free text from a tool.
-3. Eval set built from real inputs, run before and after any change.
-4. Checkpoint before any external side effect.
-5. Pinned model versions.
-6. A human queue for failures, not a retry loop.
-7. A cost ceiling per run, enforced by aborting at a dollar threshold.
-
-Item seven is the one everyone skips. I skipped
+Here is the trade-off I cannot engineer away: the Critic is only as good as its criteria
