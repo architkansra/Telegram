@@ -1,0 +1,24 @@
+namespace telegram_core
+
+pub fn resume_render_snapshot(lines: Vec<str>, language: str, limit: u64) -> str {
+    let selected: Vec<str> = []
+    for line in lines {
+        selected.push(redact_credentials(line))
+        if selected.len() >= limit {
+            break
+        }
+    }
+    if selected.len() == 0 {
+        return ""
+    }
+    resume_fenced(std.text.join(selected, "\n"), language)
+}
+
+test "resume snapshot redacts bounds and uses adaptive fences" {
+    let snapshot = resume_render_snapshot(["# Title", "## TOKEN=abc", "text"], "markdown", 2)
+    assert snapshot.contains("# Title")
+    assert snapshot.contains("[REDACTED]")
+    assert !snapshot.contains("abc")
+    assert snapshot.starts_with("```markdown\n")
+    assert resume_render_snapshot([], "markdown", 2).is_empty()
+}

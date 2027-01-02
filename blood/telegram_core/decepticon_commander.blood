@@ -1,0 +1,90 @@
+namespace telegram_core
+
+pub struct CommanderTask {
+    id: str,
+    title: str,
+    category: str,
+    status: str,
+}
+
+fn commander_truncate(text: str, limit: u64) -> str {
+    if text.len() > limit {
+        text[..std.text.floor_char_boundary(text, limit)].clone()
+    } else {
+        text.clone()
+    }
+}
+
+pub fn commander_slug(text: str) -> str {
+    let lowered = std.text.ascii_lower_str(text)
+    let out = ""
+    let last_dash = true
+    for i in 0..lowered.len() {
+        let byte = lowered.byte(i)
+        let alnum = (byte >= 'a' && byte <= 'z') || (byte >= '0' && byte <= '9')
+        if alnum {
+            out.push(lowered[i..i + 1].clone())
+            last_dash = false
+        } else if !last_dash {
+            out.push("-")
+            last_dash = true
+        }
+        if out.len() >= 60 {
+            break
+        }
+    }
+    let trimmed = out.trim_matches("-")
+    if trimmed.is_empty() {
+        "project-task"
+    } else {
+        trimmed.clone()
+    }
+}
+
+pub fn commander_next_task(tasks: Vec<CommanderTask>, seen: Vec<str>, pending: Vec<str>) -> Option<CommanderTask> {
+    for task in tasks {
+        if task.status != "open" {
+            continue
+        }
+        let title = redact_credentials(task.title)
+        let task_id = if task.id.is_empty() {
+            commander_slug(title)
+        } else {
+            task.id.clone()
+        }
+        if seen.contains(task_id) || pending.contains(task_id) {
+            continue
+        }
+        return .Some(CommanderTask {
+            id: task_id,
+            title: commander_truncate(title, 300),
+            category: commander_truncate(task.category, 80),
+            status: task.status.clone(),
+        })
+    }
+    .None
+}
+
+test "commander slug is lowercase collapsed and bounded" {
+    assert commander_slug("Fix: TOKEN=abc def!") == "fix-token-abc-def"
+    assert commander_slug("!!!") == "project-task"
+}
+
+test "commander next task redacts and skips seen or pending" {
+    let tasks: Vec<CommanderTask> = [
+        CommanderTask { id: "t1", title: "Fix TOKEN=abc", category: "setup", status: "open" },
+        CommanderTask { id: "t2", title: "Second task", category: "fix", status: "open" },
+    ]
+    let first = commander_next_task(tasks, [], [])
+    assert first is .Some
+    if first is .Some(task) {
+        assert task.id == "t1"
+        assert !task.title.contains("abc")
+    }
+    let second = commander_next_task(tasks, ["t1"], [])
+    assert second is .Some
+    if second is .Some(task) {
+        assert task.id == "t2"
+    }
+    assert commander_next_task(tasks, ["t1", "t2"], []).is_none()
+}
