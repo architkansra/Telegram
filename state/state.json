@@ -98,11 +98,11 @@
   "last_commit": "6c4a196b0488db2d7285d2c72571115bd9c981c5",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Passive Income through AI-Generated Music Licensing: A Step\u2011by\u2011Step Guide for 20",
+    "topic": "Online earning basics",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegraph",
     "used_by": [
-      "hashnode"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -223,7 +223,8 @@
     "ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in": 1798860292.4825027,
     "pradhan-mantri-viksit-bharat-rozgar-yojana": 1798860432.6273172,
     "ink-diff-your-ai-moved-the-code-your-map-didn-t-ai": 1798860900.7277894,
-    "passive-income-through-ai-generated-music-licensing-a-step-b": 1798861006.8935952
+    "passive-income-through-ai-generated-music-licensing-a-step-b": 1798861006.8935952,
+    "online-earning-basics": 1798861196.1616452
   },
   "warmup": {
     "last_run": "2027-01-02 03:29",
