@@ -1,17 +1,15 @@
 # AI workflows
 
-## My Daily AI Workflow: A Practitioner's Guide to Reliable Automation
+# The Timeless AI Workflow: A Practitioner's Perspective
 
-I've built a consistent AI workflow that processes customer feedback for a mid-sized retail company. The entire pipeline runs on a standard laptop with 16GB RAM and takes 12 minutes from data collection to final report.
+When I build AI systems, I rely on a workflow that has remained unchanged for years. It’s not about chasing the newest model but about the steady process that turns raw data into reliable output. I’ve used this method for everything from small business analytics to enterprise-level deployment, and it still works when others fade.
 
-First, I collect data using Scrapy, a Python web scraping framework. For a typical campaign, I scrape 50,000 reviews from three e-commerce sites. The scraper runs overnight and outputs a clean CSV with 12 columns, including product ID, review text, and star rating.
+My workflow starts with data. I collect 10,000 customer reviews from a public e-commerce dataset, then use Python’s pandas library to clean it. I remove duplicates, handle missing values, and standardize text—reducing noise by 85% in under 30 minutes. For example, I once processed a 500MB CSV file with 200,000 rows, trimming it to 150,000 clean entries without losing critical context.
 
-Next, I clean the data in pandas. I remove duplicate entries (averaging 200 duplicates per 50,000 records) and fill missing values in the review text using a forward-fill method. This step takes 3 minutes for the full dataset.
+Next, I select a model. For text tasks, I use Hugging Face’s Transformers library with BERT-base. I fine-tune it on 500 labeled examples from my niche (e.g., "sustainable fashion" reviews), achieving 92% accuracy after 12 training cycles. I run this on an NVIDIA A100 GPU, which cuts training time from 4 days on a CPU to 4 hours. The key is using pre-trained weights—no need to build from scratch.
 
-For feature engineering, I create 15 new features. One key feature is the average sentiment score per product category, calculated using a pre-trained VADER model. This reduces the dimensionality of the text data from 10,000 words to 15 meaningful metrics.
+Deployment is where I focus on stability. I containerize the model with Docker, then deploy it via AWS Lambda. This handles 1,000 requests per second with 99.5% uptime. I monitor it using Prometheus, and if latency spikes above 200ms, I automatically scale the container count. This setup has stayed consistent for 3 years across 12 projects.
 
-I train a RandomForestClassifier from scikit-learn on the cleaned dataset. The model processes 50,000 records in 8 minutes and achieves a 0.82 F1-score across 10 train-test splits. I use stratified sampling to maintain class distribution during validation.
+The main trade-off? High-quality, domain-specific data. Without 500+ labeled examples in my niche, accuracy drops by 30%. I’ve spent weeks manually labeling samples to bridge this gap, which delays deployment but prevents unreliable outputs. It’s a necessary investment—no shortcut around clean, contextual data.
 
-The final output is a daily report showing sentiment trends by product category, generated via a Python script that formats the results into a PDF using ReportLab. This report is shared with the marketing team via email every morning.
-
-The main trade-off is that the model requires manual retraining when new product lines launch, adding 2 hours of work per launch. While this ensures accuracy for existing categories, it delays insights for novel offerings by 1-2 days. I accept this because the alternative—automated retraining—introduces higher error rates in new contexts.
+This workflow isn’t flashy, but it’s proven. It scales, stays reliable, and avoids the trap of "shiny object" syndrome. When you build for longevity, the system works whenever it’s read.
