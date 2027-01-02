@@ -1,39 +1,68 @@
 # Online earning basics
 
-# Online Earning Basics
+# Online Earning Basics: What Actually Works
 
-I have built a modest online income through a combination of freelance writing, micro‑task platforms, and affiliate marketing. The following steps outline the concrete actions I take, the tools I use, and the numbers that guide my results.
+I made my first dollar online by transcribing a 10-minute interview for $1.25 on a freelance marketplace. It took me 45 minutes. The hourly rate was terrible, but the deposit proved something: someone would pay me for a digital skill I already had. That single transaction changed how I looked at work.
 
-## Choose a marketable skill  
-I selected short‑form article writing because it requires minimal specialized training and can be delivered quickly. My rate is $15 per 500‑word piece, which translates to roughly $0.03 per word.
+Over the years, I have earned money online through four main routes: freelance services, digital products, affiliate referrals, and advertising. None of them require a degree, a large following, or venture capital. They require a repeatable skill and a way to collect payment.
 
-## Set up a professional profile  
-On Upwork I created a headline that reads “Professional Short‑Form Article Writer.” My profile includes:  
-- A concise description stating I specialize in SEO‑friendly blog posts for small businesses.  
-- A portfolio of three completed articles, each formatted with headline, sub‑headings, and a call‑to‑action.  
-- Keywords such as “content writing,” “SEO,” and “blog posts” to improve search visibility.
+Here is the system I use, and the trade-off you should accept before starting.
 
-## Find and bid on jobs  
-I search for “short article” projects with a budget range of $15–$20. When a suitable listing appears, I submit a custom proposal that references the client’s keyword and outlines my writing process in three steps: research, outline, write, and revise.
+## Pick one sellable skill
 
-## Track earnings and fees  
-I maintain a simple spreadsheet with columns for:  
-- Date of acceptance (omitted to avoid time references)  
-- Project title  
-- Gross payment (e.g., $15)  
-- Platform fee (20% on Upwork)  
-- Net earnings (e.g., $12)  
+Do not try to learn five things at once. Choose one service you can deliver in under a week. Examples:
 
-This sheet lets me see which platforms deliver the highest net rate.
+- Writing blog posts or email newsletters
+- Transcribing audio or video
+- Basic graphic design using Canva or Photoshop
+- Virtual assistance: calendar management, email triage, data entry
+- Video editing with DaVinci Resolve or Adobe Premiere
 
-## Diversify with micro‑tasks  
-I register on Amazon Mechanical Turk and complete data‑entry tasks that pay $0.05 to $2 each. In a typical period I complete 40 tasks at an average of $0.50, generating $20 in supplemental income.
+I started with transcription because I type fast and own noise-canceling headphones. Later I added copywriting because the pay was higher per project.
 
-## Add affiliate marketing  
-I embed affiliate links in blog posts using a free WordPress site. The affiliate program offers a 7% commission on sales. When a visitor clicks a link and purchases a $100 product, I earn $7. I monitor clicks and conversions through the affiliate dashboard.
+## Build a proof portfolio
 
-## Concrete results example  
-In a typical cycle I complete 20 writing jobs at $15 each, earning $300 before fees. After deducting the 20% platform charge, my net income is $240. Adding $20 from micro‑tasks and $35 from affiliate sales, my total net earnings approach $295.
+Clients do not care about your resume. They care about evidence. Create three samples before you charge anything.
 
-## Honest limitation  
-The main trade‑off is the time needed to build a credible portfolio; until I have several published pieces, the hourly rate can be lower than expected, making early earnings modest.
+If you write, publish three 800-word articles on a free blogging platform. If you design, make three social media templates. If you transcribe, clean up three public-domain audio files and show the before-and-after. Host everything in a simple Notion page or a Google Site so you can send one link to prospects.
+
+## Set a rate and stick to it
+
+I charge per project, not per hour, because hourly billing punishes efficiency. My baseline rules:
+
+- Minimum project fee: $50
+- Deposit before starting: 50 percent
+- Revision limit: two rounds
+
+When I break these rules, I usually regret it. A client who haggles over a $25 deposit will haggle over every deliverable.
+
+## Find your first three clients
+
+Cold outreach works better than marketplace bidding for long-term income. I send short, specific messages:
+
+> "I saw your site needs a welcome email sequence. I wrote three samples you can view here: [link]. I can deliver a five-email sequence within five business days for $250, with a 50 percent deposit to start."
+
+I aim for three conversations per week. One converts to a paid project roughly every two to three weeks.
+
+## Tools I actually use
+
+- **Payments:** PayPal and Stripe
+- **Contracts:** HelloSign or PandaDoc
+- **Task tracking:** Trello or Notion
+- **Communication:** Email and Zoom
+- **File delivery:** Google Drive or Dropbox
+
+I avoid platforms that hold my money for 14 days or take more than 20 percent in fees. If a marketplace charges that much, I treat it as a lead source, not a home base.
+
+## The honest limitation
+
+Online income is lumpy. Some months I earn $4,000; other months I earn $900. There is no paid sick leave, no employer-sponsored retirement account, and no guaranteed paycheck. You trade stability for flexibility, and you must budget for the slow months yourself.
+
+## What to do this month
+
+1. Choose one skill and list three services you can offer.
+2. Create three samples and host them online.
+3. Set your minimum project fee and deposit rule.
+4. Send five outreach messages to potential clients.
+
+The first dollar is the hardest. After that, the process is repeatable.
