@@ -1,41 +1,43 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows
+# I Built a 4-Step AI Agent Workflow That Actually Ships Work
 
-I design AI agent workflows that run continuously without relying on any external schedule. Below is the exact setup I use, with concrete tools, numbers, and steps that keep the process stable no matter when the article is read.
+Most agent demos I see online stop at "it wrote a thing." That's not a workflow. A workflow ships something into a system where a human reviews it, edits it, and publishes it. Here's the one I settled on after three failed iterations.
 
-## 1. Define the Core Task  
-I start by writing a single sentence that describes the agent’s objective, for example: “Summarize a news article and store the result in a Google Sheet.” This clear statement becomes the trigger for every step that follows.
+## The Problem I Was Solving
 
-## 2. Choose a Framework  
-I use **LangChain** (version 0.2.10) because it provides modular components for prompt handling, tool calling, and memory. The framework integrates cleanly with the OpenAI API and lets me chain actions without writing boilerplate code.
+I needed a repeatable way to turn a rough idea into a first draft that was 70% done, not 10% done. The gap between those two numbers is where all the wasted hours live. My first attempt was a single prompt with a giant system message. It produced plausible text that ignored half my constraints. My second attempt chained five agents with no memory between them. Each one re-asked questions the previous one had already answered.
 
-## 3. Set Up API Access  
-I configure the OpenAI endpoint with a dedicated API key stored in a Docker secret. Each request is limited to **500 tokens** and a **2‑second timeout**. The cost is roughly **$0.02 per 1,000 tokens**, which I track in a simple spreadsheet.
+The version that stuck uses four agents with explicit handoffs and a shared scratchpad.
 
-## 4. Build the Chain  
-My typical chain looks like this:
+## The Four Agents
 
-1. **Input Parser** – a Python function that extracts the article URL from the incoming message.  
-2. **Prompt Template** – a fixed prompt that instructs the model to produce a 150‑word summary.  
-3. **API Call** – `openai.ChatCompletion.create` with `model="gpt-4"`, `max_tokens=500`, `temperature=0.3`.  
-4. **Post‑Processing** – a short script that trims the output to 150 words and formats it as JSON.  
-5. **Storage** – the JSON is posted to a Google Sheet via the `gspread` library, using a service account with read/write permissions.
+**1. Intake agent.** Takes my raw idea (usually 2-3 sentences) and produces a brief: target reader, one core claim, three supporting points, and what to explicitly avoid. I force it to output JSON so nothing drifts. Typical runtime: 4-6 seconds.
 
-## 5. Handle Errors Gracefully  
-I wrap every external call in a try/except block. If the API returns a 5xx error, I retry up to **3 times** with exponential backoff (1 s, 2 s, 4 s). All failures are logged to a file using the standard library `logging` module, and a metric counter increments a Prometheus gauge called `agent_failure_total`.
+**2. Research agent.** Given the brief, it pulls 5-8 sources (I cap it; more than that and the draft becomes a citation salad). It summarizes each in 3 bullets and flags contradictions. This is the agent I watch most carefully — it hallucinates citations when I don't constrain it, so I require URLs and verify them in a later step.
 
-## 6. Deploy with Docker  
-I containerize the whole workflow in a Docker image based on **Python 3.11‑slim**. The container runs a simple while‑loop that checks for new messages every **5 seconds**. Resource limits are set to **256 MiB RAM** and **0.5 CPU** to keep costs predictable.
+**3. Draft agent.** Writes the first draft from the brief plus research summaries. I give it a word budget (usually 900-1200 words) and a structure: hook, three sections, close. It does not get to invent new claims. Anything not in the research summaries must be flagged with `[CHECK]`.
 
-## 7. Monitor and Alert  
-Prometheus scrapes the container’s metrics, and I have a Grafana dashboard that shows:
+**4. Editor agent.** Tightens prose, cuts redundancy, and produces a diff-style list of changes. It also runs the checklist: Does every claim trace to research? Are `[CHECK]` flags resolved or escalated? Is the tone consistent?
 
-- Requests per minute (average **45**).  
-- Average latency (typically **1.8 s**).  
-- Cost per day (around **$0.60**).  
+## The Shared Scratchpad
 
-If latency exceeds **3 s** for two consecutive minutes, an alert is sent to my Slack channel via a webhook.
+The single biggest improvement was a shared markdown file — the scratchpad — that every agent reads and appends to. Without it, agent 3 re-derived what agent 1 decided. With it, agent 3 just reads the brief and research sections already written above its own working area.
 
-## 8. One Honest Limitation  
-The biggest trade‑off I face is **cost versus latency**. Reducing the timeout to 1 second speeds up processing but raises the failure rate, which in turn forces more retries and inflates the token count. Conversely, extending the timeout lowers failure rates but increases the monetary cost per run. I balance this by capping the token limit and monitoring the cost metric daily.
+I use a simple convention: each agent writes under a heading named after itself (`## Intake`, `## Research`, `## Draft`, `## Editor`) and never edits sections above its own. This is a soft rule, enforced by prompt, and it works about 90% of the time. The other 10% I catch in review.
+
+## Handoff Mechanics
+
+I don't use a framework. I use a Python script of about 120 lines that calls an API four times in sequence, passing the scratchpad string forward. Each call gets the full scratchpad so far as context. Total token cost per run: roughly 12,000-18,000 input tokens, 2,500-4,000 output tokens. At my provider's rates that's under $0.15 per draft. I ran the math because I was terrified it would be $3 a draft. It isn't.
+
+## Where It Breaks
+
+The research agent. Every workflow has a weak link, and mine is agent 2. When a topic is niche or the sources disagree, it either over-summarizes (losing nuance) or confidently invents a consensus that doesn't exist. My mitigation is manual: I spend 10 minutes checking its source list before the draft agent runs. If I skip that step, the draft looks fine and is subtly wrong, which is worse than obviously wrong.
+
+## What I'd Change Next
+
+I'd add a fifth agent — a fact-checker that runs after the editor and only verifies claims with URLs. I haven't built it because the manual 10-minute check has been "good enough," and good enough is the enemy of better. But I know it's the next piece.
+
+## The Honest Limitation
+
+This workflow produces a 70%-done draft. That remaining 30% — voice, judgment, the decision about what not to say — is mine. If you want 100% automation, you will get 100% of something, just not something you'll be proud to sign. The agents handle the parts I'm bad at (structure, completeness, consistency). I handle the parts they're bad at (taste). That split is the whole point.
