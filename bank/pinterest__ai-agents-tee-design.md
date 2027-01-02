@@ -1,31 +1,45 @@
 # AI agents tee design
 
-# Designing AI Agent Tee Prints with Precision
+# AI Agents Tee Design: How I Built a Repeatable Print-on-Demand Workflow
 
-I start every tee design by selecting a square canvas sized at 1080 × 1080 pixels in Canva Pro. This resolution balances print quality with file manageability for most screen‑printing vendors.
+I started designing tees around AI agents after noticing that most tech apparel leaned on tired robot clipart or generic "Hello World" slogans. What sold for me were designs that felt like insider jokes for people who actually build with agents—tool-call diagrams, prompt loops, handoff patterns. Here's the exact workflow I use now, refined across roughly 60 listed designs.
 
-**Step 1 – Define the concept**  
-I write a one‑sentence description of the AI agent I want to portray, focusing on three core attributes: role, personality, and visual hook. For example, “A futuristic courier delivering glowing parcels with a sleek cyber‑aesthetic.”
+## The Concept Phase
 
-**Step 2 – Build the prompt**  
-I structure the prompt using a fixed format that I have refined over dozens of iterations:  
-`[subject] + [action] + [style reference] + [color palette] + [detail level]`.  
-A typical prompt looks like: “futuristic courier delivering glowing parcels, cyberpunk illustration, neon blue and magenta, high detail”. I keep the detail level at “high” to ensure the agent’s features remain distinct on fabric.
+Each design begins with a single concrete behavior, not a buzzword. Examples that have worked:
 
-**Step 3 – Generate the image**  
-I feed the prompt into Midjourney v5 via Discord. I run three variations, each with a different seed number (e.g., 11234, 56789, 98765) to explore composition options. I select the version where the agent’s pose is dynamic yet legible at small sizes.
+- A flowchart tee showing "Think → Call Tool → Observe → Repeat" with a small retry arrow
+- A minimalist line drawing of an agent handing off a task to three smaller sub-agents
+- A typographic design reading "I prompt, therefore I ship" with a tool icon set
 
-**Step 4 – Refine in Photoshop**  
-After download, I open the chosen PNG in Photoshop. I crop to a 4500 × 5400 pixel canvas (300 dpi) for print‑ready quality. I adjust contrast using the Levels tool, targeting a 1.2 – 1.4 mid‑tone range to preserve color vibrancy on cotton. I also add a 2 px stroke in a complementary shade to improve edge definition when the design is printed on dark garments.
+I keep a running list in Notion. When I hit 10 solid concepts, I batch-design. Batching cut my per-design time from about 45 minutes to 12.
 
-**Step 5 – Export for production**  
-I export the final file as a PNG with a transparent background and a separate CMYK PDF for the printer. I name the files using a consistent pattern: `agent_[role]_[color]_[date].png`, which helps the print shop locate the correct version quickly.
+## Tool Stack
 
-**Tool summary**  
-- Canvas: 1080 × 1080 px, Canva Pro  
-- Prompt generator: custom template, Midjourney v5  
-- Editing: Photoshop CC, Levels adjustment, stroke addition  
-- Export: PNG (transparent), CMYK PDF, 300 dpi
+- **Illustration:** Figma with a reusable component library (canvas 4500x5400px, 300 DPI, transparent background)
+- **Vector cleanup:** Inkscape for tracing hand sketches into SVGs
+- **Mockups:** Printify's mockup generator plus 3 of my own photographed blank tees for lifestyle shots
+- **Fonts:** Inter for body text, JetBrains Mono for code-style snippets, both OFL-licensed
 
-**Limitation / trade‑off**  
-The primary trade‑off is rendering time versus detail. Pushing the “high detail” parameter often extends the generation process to 30 minutes or more per variation, which can slow down batch production for multiple tee designs. I mitigate this by pre‑selecting a moderate detail level for routine items and reserving the high‑detail setting for special‑edition prints.
+The component library matters more than any single tool. I have pre-built nodes (arrows, tool icons, chip shapes, retry loops) that I snap together. A new design is usually remixing 6-8 existing components.
+
+## Color Rules I Actually Follow
+
+- Dark tees: one or two accent colors max, high contrast
+- Light tees: monochrome black or navy, never gradients
+- Never more than 4 colors total; print costs scale with color count
+- Always test on heather grey—designs that look great on black often vanish on grey
+
+## File Prep and Upload
+
+I export PNG at 300 DPI, max 25MB, then run through TinyPNG. Upload to Printify, set the design 0.5 inches from the collar on the front, 2 inches down on the back for neck labels. I keep a checklist: transparent background, no stray pixels, text kerning checked at 100% zoom.
+
+## Honest Limitation
+
+The trade-off: agent-specific humor has a narrow audience. A design about tool calling resonates with developers but confuses everyone else. Broad-appeal "AI" tees sell more units but I compete with thousands of generic listings. I chose the niche path, which means slower volume but better margin and repeat buyers. If you need fast revenue, broaden the angle; if you want a defensible catalog, stay specific.
+
+## Listing Copy
+
+Title format: [Concept] + [Audience hook] + "Tee". Example: "Tool-Call Loop Agent Diagram Tee". Description stays under 120 words, names the tech context plainly, lists fabric and fit. Tags: ai agent, developer shirt, machine learning, llm, prompt engineering, plus 3 design-specific tags.
+
+That's the system. Consistency in file prep and concept discipline beat cleverness every time.
