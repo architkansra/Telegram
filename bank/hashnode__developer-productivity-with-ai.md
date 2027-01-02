@@ -1,50 +1,54 @@
 # Developer productivity with AI
 
-# AI‑Powered Workflow for Developer Productivity
+# How AI Changed My Day-to-Day Coding (For Better and Worse)
 
-I have integrated an AI coding assistant into my daily routine and observed measurable gains in output speed and code quality. The following practices detail how I structure the workflow, the tools I rely on, and the trade‑offs I manage.
+I used to spend entire afternoons wiring up CRUD endpoints, writing migration scripts, and chasing down why a type error wouldn't compile. The work wasn't hard, but it was repetitive, and it drained the energy I needed for the parts of the job that actually matter: architecture, performance, and talking to users. These days a meaningful chunk of that typing is handled by AI tools, and I want to walk through exactly how I use them, what numbers I've seen, and where they've quietly cost me time.
 
-## Tool Setup
+## The Tools I Actually Reach For
 
-- **IDE**: Visual Studio Code with the official GitHub Copilot extension enabled.
-- **Configuration**: I enable “Suggest as you type” and set the suggestion frequency to “Medium” to balance relevance and minimal interruption.
-- **Keyboard shortcuts**: I bind `Ctrl+Enter` to accept a Copilot suggestion and `Ctrl+Shift+P` to invoke the “Generate Tests” command.
+My setup is boring and deliberate. I run Cursor as my editor with Claude Sonnet as the default model for multi-file edits, and GitHub Copilot inline for single-line completions while I'm typing. For anything that needs to run in a terminal (scaffolding a project, bulk refactors, generating test fixtures), I use Claude Code from the CLI. I keep all three because they're good at different shapes of work: Copilot for micro-completions, Cursor for scoped refactors across three to five files, Claude Code for anything that touches a dozen files or runs shell commands.
 
-## Step‑by‑Step Process
+I stopped trying to make one tool do everything. The friction of switching is smaller than the friction of fighting a tool outside its sweet spot.
 
-1. **Define the intent in a comment**  
-   I write a concise comment above the function I need, for example:  
-   `// Create a REST endpoint that returns a list of active users`.  
-   The comment serves as the prompt for the AI.
+## Where I See Real Gains
 
-2. **Accept the skeleton**  
-   Within two seconds, Copilot proposes a full function signature and imports. I press `Ctrl+Enter` to insert the skeleton directly into the file.
+The biggest win isn't generating new features from scratch. It's removing the boring middle of a task. A concrete example: adding a new field to a model used to mean editing the migration, the ORM model, the serializer, the validator, the API docs, and two test files. That's maybe forty minutes of mechanical work. With Cursor, I select the relevant files, describe the field and its constraints in one sentence, review the diff, and run the test suite. The whole thing lands in under ten minutes, and most of that is waiting for tests.
 
-3. **Refine the body**  
-   I ask the assistant to flesh out the logic:  
-   `// Fill in the body to query the database and return JSON`.  
-   The AI returns a block of code that iterates over the user collection and formats the response. I copy‑paste the block and adjust variable names as needed.
+Three places where this consistently pays off:
 
-4. **Generate unit tests**  
-   I invoke the “Generate Tests” command, which creates a test file containing three test cases: successful response, empty list, and error handling. This step typically saves me about five minutes per module.
+1. **Test scaffolding.** I ask for edge cases I might miss (empty arrays, null values, unicode in string fields). The model is good at exhausting inputs; I'm good at deciding which ones matter.
+2. **Boilerplate integration glue.** Webhook handlers, retry wrappers, logging middleware. Code that follows a pattern I already own but don't want to retype.
+3. **Explaining unfamiliar code.** Pointing at a function and asking "what invariants does this assume?" is faster than reading it cold, and it catches assumptions I'd otherwise learn the hard way.
 
-5. **Run static analysis**  
-   I run `npm run lint` and `npm test` to verify that the AI‑generated code passes the project’s style and test suites. If any lint warnings appear, I correct them manually.
+On the numbers side, I tracked this informally for a while: tasks I estimated at a half day were landing in two to three hours, and the difference was almost entirely typing and context-switching, not thinking. I'd call it a 30-40% reduction on mechanical work, and close to zero on genuinely novel design.
 
-## Concrete Gains
+## My Actual Workflow (Steps I Follow Every Time)
 
-- **Boilerplate reduction**: On average, the AI cuts the time to write a CRUD endpoint from 15 minutes to 4 minutes, a 73 % decrease.
-- **Error detection**: The AI suggests correct import statements and variable types in 92 % of cases, reducing the number of type‑related compile errors by roughly 30 %.
-- **Test coverage**: By automatically generating tests for new functions, I increase overall test coverage from 68 % to 85 % without additional manual effort.
+1. Write the intent in a comment or a short prompt before touching code. One or two sentences, including constraints ("must not break the public API", "idempotent on retry").
+2. Let the tool generate a first pass across the scoped files.
+3. Read the diff line by line. This is non-negotiable. I've caught hallucinated method names, wrong import paths, and a swallowed exception that would have hidden failures.
+4. Run the full test suite, not just the changed tests. AI edits love to break something three files away.
+5. Commit in small chunks with messages that state what I verified, not what the tool did.
 
-## Honest Limitation
+The review step is where most of the value lives. Generation is cheap; judgment is the job.
 
-The primary trade‑off is the need for manual verification. While the AI rarely produces syntactically incorrect code, it sometimes hallucinates API calls or assumes the existence of certain libraries. I spend approximately 10 % of the total coding time reviewing each suggestion for functional correctness, which can offset the time saved in generation. This verification step is essential to maintain reliability.
+## Where It Slows Me Down (The Honest Part)
 
-## Maintaining the Workflow
+Two failure modes keep showing up.
 
-- **Periodic prompt tuning**: I adjust the comment style to be more explicit when the AI’s output drifts, for example by specifying the exact return type or error handling pattern.
-- **Tool updates**: I keep the extension updated monthly to benefit from the latest model improvements, ensuring the suggestions remain accurate.
-- **Team sharing**: I document the comment conventions and shortcut keys in our internal wiki so that new team members can adopt the same productivity boost without a steep learning curve.
+First, the tools are confident about APIs that don't exist. I've had generated code reference methods that sound plausible and aren't there, and the only way to know is to run it. This is worse than a compiler error because it looks right on the screen.
 
-By structuring my coding sessions around these concrete steps and tools, I consistently achieve faster delivery of functional features while maintaining code quality. The workflow is adaptable across languages and project sizes, making it a sustainable addition to any developer’s toolkit.
+Second, over-reliance creeps in. On a recent refactor I accepted a generated abstraction that worked but was harder to reason about than what I'd have written by hand. It passed review, passed tests, and cost me an hour two weeks later when I had to change it. The tool optimized for "makes tests green," not "reads well in six months."
+
+The trade-off I've settled on: I let AI handle the scaffolding and the mechanical edits, and I keep the design decisions, the naming, and the final review entirely mine. When I break that rule to save five minutes, I usually pay for it later.
+
+## A Few Things That Made It Click
+
+- Give the model the actual types and interfaces, not a description of them. Paste the code, don't summarize.
+- Ask for the smallest change that works, then iterate. Big one-shot prompts produce big one-shot diffs that are painful to review.
+- Tell it what not to do. "Don't add new dependencies" and "don't change the public signature" are as important as the task itself.
+- Keep a running note of prompts that worked for your codebase. Half of what I do is reusing patterns I've already tuned.
+
+## Closing
+
+AI didn't make me a better programmer.
