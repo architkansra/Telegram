@@ -1,13 +1,3 @@
-{"type": "bank_publish", "id": "nostr", "work": "nostr", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation tips", "ts": "2027-01-02T11:39:46Z"}
-{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: Automation tips", "ts": "2027-01-02T11:39:46Z"}
-{"type": "approval_needed", "id": "nostr", "work": "nostr", "detail": "poster: ✅ Posted: Nostr post: Automation tips", "ts": "2027-01-02T11:39:59Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2027-01-02T11:39:59Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): What Do People Do All Day?", "ts": "2027-01-02T11:51:18Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: What Do People Do All Day?", "ts": "2027-01-02T11:51:18Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2027-01-02-115118-wha", "ts": "2027-01-02T11:51:19Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2027-01-02-115125-wha", "ts": "2027-01-02T11:51:26Z"}
-{"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: What Do People Do All Day?", "ts": "2027-01-02T11:51:38Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2027-01-02T11:51:38Z"}
 {"type": "bank_publish", "id": "telegram_channel", "work": "telegram_channel", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation guides", "ts": "2027-01-02T11:51:44Z"}
 {"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: Automation guides", "ts": "2027-01-02T11:51:44Z"}
 {"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2027-01-02T11:51:45Z"}
@@ -398,3 +388,13 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T13:34:18Z"}
 {"type": "survival_bake", "id": "medium", "work": "medium", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI earning systems", "ts": "2027-01-02T13:34:18Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 38/40, queue total 17, bank total 11", "ts": "2027-01-02T13:37:29Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2027-01-02T13:49:35Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2027-01-02T13:49:35Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T13:49:35Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2027-01-02T13:49:35Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Project Overview ‹ 12 Predictions for AI 2027 - MI - 6h window, sab content works isko use karenge", "ts": "2027-01-02T13:49:44Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T13:50:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2027-01-02T13:50:14Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3897 -> 3358 chars)", "ts": "2027-01-02T13:50:14Z"}
+{"type": "reserve_bank2_used", "id": "electronhub", "work": "electronhub", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2027-01-02T13:54:16Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2027-01-02T13:54:16Z"}
